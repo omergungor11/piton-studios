@@ -16,6 +16,7 @@ export const BLOG_ART_KEYS = [
   'chatgpt-ads',
   'e-archive-invoice-2027',
   'ecommerce-cro',
+  'efsane-cuma-2026-lessons',
   'erp-vs-excel',
   'eu-ai-act-transparency',
   'fast-website',
