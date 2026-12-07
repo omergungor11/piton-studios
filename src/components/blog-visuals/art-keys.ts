@@ -30,6 +30,7 @@ export const BLOG_ART_KEYS = [
   'multilingual-site',
   'nextjs-vs-wordpress',
   'november-sales-readiness',
+  'organic-ctr-decline-2026',
   'project-process',
   'pwa-vs-native-app',
   'seo-to-geo',
