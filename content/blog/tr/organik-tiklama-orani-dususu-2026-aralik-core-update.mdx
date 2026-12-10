@@ -1,0 +1,236 @@
+---
+title: "Sıralama aynı, tıklama yarıya indi: 2026'da organik tıklama oranı ve Google'ın aralık güncellemesi"
+description: "Yeni araştırmalara göre Google'da 1. sıranın tıklama oranı yüzde 44 düştü. Aralık core update öncesi trafiği doğru ölçmek ve tahmin etmek için rehber."
+date: 2026-12-07
+tags: ["seo", "geo", "google"]
+author: "Piton"
+draft: false
+translationKey: organic-ctr-decline-2026
+sources:
+  - title: "SE Ranking — Google Organic CTR Study 2026: CTR at #1 Fell 44% (30 Kasım 2026)"
+    url: "https://seranking.com/blog/google-organic-ctr-benchmarks/"
+  - title: "Ahrefs — AI Overviews Cut CTR by −24.4% in France (26 Kasım 2026)"
+    url: "https://ahrefs.com/blog/ai-overviews-ctr-france/"
+  - title: "Search Engine Roundtable — Google December 2026 Core Update Preannounced (24 Kasım 2026)"
+    url: "https://www.seroundtable.com/google-december-2026-core-update-preannounced-42615.html"
+  - title: "PPC Land — Google preannounces a December core update as AI Overview links slide down (25 Kasım 2026)"
+    url: "https://ppc.land/google-preannounces-a-december-core-update-as-ai-overview-links-slide-down/"
+faq:
+  - q: "Google'da 1. sıranın tıklama oranı ne kadar düştü?"
+    a: "SE Ranking'in 33.553 sitenin Search Console verisiyle yaptığı araştırmaya göre markasız aramalarda 1. sıranın medyan tıklama oranı Ocak-Nisan 2025'te yüzde 15,9 iken Mayıs-Ağustos 2026'da yüzde 9,0'a indi; düşüş yüzde 44. Aynı dönemde 2. sıra yüzde 5,6'dan 4,0'a, 3. sıra yüzde 4,6'dan 3,0'a geriledi."
+  - q: "Tıklama düşüşünün tamamı yapay zekâ özetlerinden mi kaynaklanıyor?"
+    a: "Hayır. SE Ranking, yapay zekâ özetlerindeki kaynak linklerinin Search Console'da 1. sırada raporlanmasının ve dört metin reklamının organik sonuçların üstünde gruplanmasının da etkili olduğunu belirtiyor. Ahrefs'in kontrol gruplu Fransa çalışması ise yapay zekâ özeti çıkan aramalarda net etkiyi yaklaşık yüzde 24 olarak ölçtü."
+  - q: "Mobilde de tıklamalar aynı oranda düştü mü?"
+    a: "Hayır. SE Ranking verisinde 1. sıranın tıklama oranı masaüstünde yüzde 16,7'den yüzde 2,1'e indi, mobilde ise yüzde 15,6'dan yüzde 15,2'ye geriledi. Düşüşün büyük kısmı masaüstünde görülüyor."
+  - q: "Google'ın aralık 2026 core update'i ne zaman başlıyor?"
+    a: "Google güncellemeyi 24 Kasım 2026'da önceden duyurdu ve aralık ayı içinde yayınlanacağını söyledi; kesin tarih verilmedi. Google'a göre güncelleme uzun ve karmaşık soruların daha iyi anlaşılmasına ve kişiselleştirilmiş sonuçlara odaklanıyor ve tüm dillerde geçerli."
+  - q: "Tıklama oranı düşerken SEO hâlâ değerli mi?"
+    a: "Evet, ama ölçüsü değişti. Görünürlük, yapay zekâ özetlerinde kaynak olarak geçmek ve gelen ziyaretçinin dönüşümü artık tıklama sayısı kadar önemli. Trafik tahminlerini yeni tıklama oranlarıyla yapmak ve Search Console verisini cihaz ve sorgu tipine göre ayırmak gerekiyor."
+---
+
+Search Console'da sıralamanız aynı kalırken tıklamalarınız azaldıysa yalnız değilsiniz. Kasım sonunda yayımlanan iki
+büyük araştırma bunu rakamlarla gösteriyor: Google'da 1. sıranın tıklama oranı bir yılı biraz aşan sürede yaklaşık
+yarıya indi ve yapay zekâ özeti çıkan aramalarda tıklamalar dörtte bir azaldı. Aynı günlerde Google, aralık ayında
+yeni bir core update yayınlayacağını ilk kez önceden duyurdu. Bu yazıda verilerin ne söylediğini, düşüşün ne kadarının
+gerçek ne kadarının raporlama etkisi olduğunu ve bir işletmenin trafiğini nasıl yeniden ölçmesi gerektiğini anlatıyoruz.
+Yapay zekâ çağında görünürlüğün temelini [SSS sayfamızdaki GEO sorusunda](/tr/sss#faq-what-is-geo) bulabilirsiniz.
+
+<KeyTakeaways
+  title="Özet"
+  items={[
+    "SE Ranking'e göre markasız aramalarda 1. sıranın tıklama oranı yüzde 15,9'dan yüzde 9,0'a indi; düşüş yüzde 44.",
+    "Düşüşün çoğu masaüstünde: 1. sıra masaüstünde yüzde 16,7'den 2,1'e indi, mobilde 15,6'dan 15,2'ye geriledi.",
+    "Ahrefs'in kontrol gruplu Fransa çalışmasında yapay zekâ özeti çıkan aramalarda net tıklama kaybı yüzde 24,4.",
+    "Google aralık 2026 core update'ini önceden duyurdu; güncelleme karmaşık sorulara ve kişiselleştirmeye odaklanıyor.",
+    "Trafik tahminleri yeni oranlarla yapılmalı; Search Console verisi cihaz ve sorgu tipine göre ayrılarak okunmalı.",
+  ]}
+/>
+
+## Araştırmalar neyi ölçtü?
+
+[SE Ranking'in 30 Kasım 2026'da yayımladığı araştırma](https://seranking.com/blog/google-organic-ctr-benchmarks/)
+ABD, Fransa, Almanya, İspanya ve Hollanda'dan 33.553 sitenin Search Console verisine dayanıyor. Yalnızca markasız
+aramalar ve ayda en az 50 gösterim alan masaüstü ve mobil gözlemler incelendi; toplam 1.282.933 aylık gözlem var.
+Karşılaştırılan dönemler Ocak-Nisan 2025 ve Mayıs-Ağustos 2026.
+
+[Ahrefs'in 26 Kasım 2026 tarihli Fransa çalışması](https://ahrefs.com/blog/ai-overviews-ctr-france/) ise farklı bir
+soruya bakıyor: yapay zekâ özetleri (AI Overviews) 22 Temmuz 2026'da Fransa'da açıldıktan sonra özet çıkan aramalarla
+çıkmayanların tıklama oranı nasıl ayrıştı? 31.612 Fransızca anahtar kelimeyi Haziran-Ekim 2026 arasında izledi ve özet
+çıkmayan aramaları kontrol grubu olarak kullandı.
+
+İki çalışmada da Türkiye yok. Ama Türkiye'de de yapay zekâ özetleri ve AI Mode yayında; bu yüzden eğilim buradaki
+siteler için de yol gösterici. Türkiye'deki açılışı ve Google'ın yeni kontrolünü
+[yapay zekâ arama kontrolü yazımızda](/tr/blog/google-yapay-zeka-kontrolu-ai-bakisi-ai-modu) anlattık.
+
+## 1. sıranın tıklama oranı ne kadar düştü?
+
+SE Ranking'in ana bulgusu ilk üç sıranın tamamında düşüş:
+
+| Sıra | Ocak-Nisan 2025 | Mayıs-Ağustos 2026 | Değişim |
+| --- | --- | --- | --- |
+| 1. sıra | %15,9 | %9,0 | -%44 |
+| 2. sıra | %5,6 | %4,0 | -%29 |
+| 3. sıra | %4,6 | %3,0 | -%35 |
+
+Somut bir örnekle: 1.000 aramada 1. sıra eskiden 159 tıklama alıyordu, şimdi 90. Medyan değerlerle 1. sıradaki bir
+markasız sorgu ayda 19 yerine 10 tıklama getiriyor. Aynı dönemde 1. sıradaki sorgunun medyan aylık gösterimi 111'den
+101'e indi; yani düşüşün büyük kısmı daha az aramadan değil, aynı aramada daha az tıklamadan kaynaklanıyor.
+
+Asıl çarpıcı fark cihazlar arasında:
+
+<BarChart
+  title="1. sıranın tıklama oranı, masaüstü ve mobil"
+  caption="Markasız aramalarda medyan tıklama oranı, yüzde. Ocak-Nisan 2025 ve Mayıs-Ağustos 2026. Kaynak: SE Ranking, 33.553 site, 5 ülke."
+  unit="%"
+  max={20}
+  dataTableLabel="Veriyi tablo olarak göster"
+  data={[
+    { label: "Masaüstü, 2025 başı", value: 16.7 },
+    { label: "Masaüstü, 2026 ortası", value: 2.1, highlight: true },
+    { label: "Mobil, 2025 başı", value: 15.6 },
+    { label: "Mobil, 2026 ortası", value: 15.2 },
+  ]}
+/>
+
+Masaüstünde 1. sıranın tıklama oranı yüzde 88 düşerken mobilde düşüş yalnızca yüzde 3. 2. ve 3. sıralarda da masaüstü
+kaybı (yüzde 67 ve yüzde 64) mobilden (yüzde 11 ve yüzde 21) çok daha büyük. Ziyaretçilerinin çoğu masaüstünden gelen
+bir B2B sitesi ile çoğu mobilden gelen bir e-ticaret sitesi bu yüzden aynı tabloyu görmüyor.
+
+## Düşüşün ne kadarı gerçek, ne kadarı raporlama?
+
+SE Ranking rakamları dikkatle okumayı öneriyor ve üç açıklama veriyor. Birincisi, yapay zekâ özetleri: SE Ranking'in
+kendi takibinde özet çıkan sorguların oranı Mayıs 2025'te yüzde 28,66 iken Eylül 2026'da yüzde 84,16'ya çıktı.
+İkincisi, Google'ın Ekim 2025'te dört metin reklamını organik sonuçların üstünde tek bir başlık altında gruplaması.
+Üçüncüsü bir raporlama etkisi: Search Console, yapay zekâ özetindeki tüm kaynak linklerini özetin konumunda, yani 1.
+sırada raporluyor. Organik sonucu çok daha aşağıda olan bir sayfa, özette kaynak gösterildiği için 1. sırada gösterim
+alıyor ama az tıklanıyor. Bu da 1. sıranın medyan oranını aşağı çekiyor.
+
+<Callout type="warn" title="İki dönem arasında bir Search Console hatası var">
+  SE Ranking'e göre karşılaştırılan iki dönemin arasında, 13 Mayıs 2025 - 27 Nisan 2026 arasında Search Console'da
+  gösterim, tıklama oranı ve ortalama sırayı etkileyen bir raporlama hatası vardı. Kendi verinizde bu dönemi kapsayan
+  yıllık karşılaştırmaları temkinli okuyun.
+</Callout>
+
+Raporlama etkisini ayıklamanın bir yolu kontrol grubu kullanmak. Ahrefs bunu yaptı: özet çıkmayan aramalarda tıklama
+oranı haziran ayına göre yüzde 2,6 arttı, özet çıkan aramalarda ise yüzde 2,53'ten yüzde 1,964'e, yani yüzde 22,4 düştü.
+Kontrol grubundaki artış hesaba katıldığında net etki yüzde 24,4. Ahrefs'e göre 1. sırada tıklama oranı yüzde 11,06'dan
+yüzde 8,69'a indi ve her sıra yüzde 20'den fazla kaybetti.
+
+## Yapay zekâ özetleri ne kadar hızlı yayıldı?
+
+Ahrefs'in Fransa verisi, özetlerin bir pazara girdikten sonra ne kadar hızlı yayıldığını gösteriyor:
+
+<TrendChart
+  title="Yapay zekâ özeti çıkan aramaların oranı, Fransa"
+  caption="İzlenen masaüstü anahtar kelimelerin yüzdesi. Özetler Fransa'da 22 Temmuz 2026'da açıldı. Kaynak: Ahrefs."
+  labels={["Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "25 Kasım"]}
+  unit="%"
+  max={120}
+  dataTableLabel="Veriyi tablo olarak göster"
+  series={[
+    { name: "Özet çıkan aramalar", points: [0, 10.6, 45.9, 58, 70.8, 88.5] },
+  ]}
+/>
+
+Dört ayda sıfırdan yüzde 88,5'e. En büyük sıçrama ağustosta (35,4 puan). Ahrefs'in tahmini basit: bir sitenin organik
+trafiğinin yüzde 40'ı özet çıkan aramalardan geliyorsa ve bu aramalarda tıklama yüzde 25 düşüyorsa, gösterim sabit
+kaldığında toplam organik trafik yaklaşık yüzde 10 azalır.
+
+Özetin içindeki konum da değişiyor. [PPC Land'in aktardığına göre](https://ppc.land/google-preannounces-a-december-core-update-as-ai-overview-links-slide-down/)
+Peec AI'dan bir uzmanın kendi takibinde, özetin üst üçte birinde yer alan ilk satır içi linkin oranı 21 Eylül'de yüzde
+76,8 iken 20 Kasım'da yüzde 51,8'e indi. Bu tek bir kişinin ölçümü ve Google bir açıklama yapmadı; ama kaynak
+linklerinin aşağı kaydığına işaret ediyor.
+
+<StatGrid
+  items={[
+    { value: "-%44", label: "Markasız aramalarda 1. sıranın tıklama oranındaki düşüş, 2025 başı - 2026 ortası", note: "SE RANKING" },
+    { value: "%84", label: "Eylül 2026'da yapay zekâ özeti çıkan izlenen sorgular", note: "SE RANKING" },
+    { value: "-%24,4", label: "Fransa'da özet çıkan aramalarda kontrol grubuna göre net tıklama kaybı", note: "AHREFS" },
+  ]}
+/>
+
+## Aralık core update'i neden önceden duyuruldu?
+
+[Search Engine Roundtable'ın aktardığına göre](https://www.seroundtable.com/google-december-2026-core-update-preannounced-42615.html)
+Google 24 Kasım 2026'da, kasım core update'i tamamlandığı gün, aralık ayında yeni bir core update yayınlayacağını
+duyurdu. Google daha önce core update'leri önceden duyurmadığını söylüyordu. Güncellemenin iki hedefi var: sistemlerin
+uzun ve karmaşık soruları da içeren içerikleri daha iyi anlaması ve sıralaması, ve kişiselleştirmeyi açık tutan
+kullanıcılar için kişiselleştirilmiş sonuçların iyileştirilmesi. Güncelleme tüm ülke ve dillerde geçerli. Kesin tarih
+yok; bir Google sözcüsü "yakın değil" dedi ve başladığı gün duyurulacağını söyledi.
+
+Önceden duyurunun sebebi İngiltere. PPC Land'e göre İngiltere Rekabet ve Piyasalar Kurumu (CMA), Google'ı genel aramada
+stratejik piyasa gücüne sahip ilan ettikten sonra 17 Haziran 2026'da adil sıralama yükümlülükleri getirdi. Google artık
+İngiltere'deki kullanıcıların belirgin sıralama değişikliği görebileceği güncellemeleri site sahiplerine önceden
+bildiriyor ve bu bildirimi tüm dünyada uyguluyor. Bu, Türkiye'deki site sahipleri için de ilk kez hazırlık süresi
+demek.
+
+<BlogFigure name="organic-ctr-decline-2026" alt="İkiye bölünmüş bir karşılaştırma şeması. Solda, önceki durumda, bir arama kutusundan sade bir sonuç listesine ok iniyor; listenin en üstündeki parlak sonuçtan kalın bir ışık çizgisi bir web sitesi paneline gidiyor ve altında onay işareti var. Sağda, şimdiki durumda, arama kutusundan inen listenin en üstünde parlayan bir yapay zekâ özeti bloğu, altında üç reklam plakası var ve organik sonuç aşağı itilmiş. Organik sonuçtan siteye yalnızca ince bir çizgi gidiyor. Özetin içindeki kaynak çipinden siteye ayrı, kesik ve hareketli bir yol uzanıyor. Özetten çıkan bir konuşma balonu ise kesik bir çizgiyle bir çarpıda bitiyor." caption="Önce: 1. sıradaki sonuç tıklamaların çoğunu siteye taşıyordu. Şimdi: yapay zekâ özeti ve reklamlar organik sonucu aşağı itiyor, siteye giden tıklama inceliyor. Özette kaynak gösterilmek ayrı bir yol açıyor; cevabı özette alan kullanıcı ise hiç tıklamıyor." />
+
+## Kendi verinizi nasıl okumalısınız?
+
+Sektör ortalamaları kendi sitenizin durumunu göstermez. Search Console'da şu ayrımları yapın:
+
+| Ne yapılır | Neden |
+| --- | --- |
+| Performans raporunu masaüstü ve mobil olarak ayrı görüntüleyin | Masaüstünde 1. sıra kaybı yüzde 88, mobilde yüzde 3 |
+| Marka içeren ve içermeyen sorguları ayırın | Araştırmalar yalnızca markasız sorguları ölçüyor |
+| Sıralaması değişmeyen ama tıklaması düşen sorguları listeleyin | Bunlar büyük olasılıkla yapay zekâ özeti çıkan sorgular |
+| 13 Mayıs 2025 - 27 Nisan 2026 dönemini içeren karşılaştırmaları ayrıca not edin | O dönemde raporlama hatası vardı |
+| Aralık güncellemesinin başlangıç tarihini not edin | Güncelleme öncesi ve sonrası iki haftayı ayrı karşılaştırmak için |
+| Organik trafikten gelen dönüşümü de izleyin | Daha az ama daha nitelikli ziyaret mümkün |
+
+Core update dönemlerinde neye bakılacağını ve ne zaman harekete geçileceğini
+[kasım core update yazımızda](/tr/blog/google-kasim-2026-core-update-kara-cuma) ayrıntılı anlattık.
+
+## Trafik tahminleri nasıl güncellenmeli?
+
+Birçok SEO planı hâlâ eski tıklama oranlarıyla hesaplanıyor: "1. sıraya çıkarsak aramaların yüzde 15-20'si bize gelir".
+SE Ranking, 2026 ortası için tahmin referansı olarak 1. sırada yüzde 9, 2. sırada yüzde 4, 3. sırada yüzde 3 öneriyor.
+Masaüstü ağırlıklı sitelerde bu oranlar daha da düşük olabilir.
+
+Bu, SEO yatırımının değersizleştiği anlamına gelmiyor; hesap değişiyor. Bir sorguda 1. sıra artık daha az tıklama
+getiriyorsa, iki şey daha önemli hale geliyor: yapay zekâ özetinde kaynak olarak görünmek ve gelen ziyaretçiyi
+dönüştürmek. Ücretli reklamla organik görünürlüğün nasıl dengeleneceğini
+[Google Ads mi SEO mu yazımızda](/tr/blog/google-ads-mi-seo-mu), yapay zekâ özetlerinde görünürlüğün mantığını da
+[SEO'dan GEO'ya yazımızda](/tr/blog/yapay-zeka-caginda-arama-gorunurlugu-seo-geo) anlattık.
+
+<Callout type="tip" title="Karmaşık sorulara net cevap verin">
+  Google aralık güncellemesinde uzun ve karmaşık soruları vurguluyor. Hizmet ve ürün sayfalarınızda müşterilerinizin
+  gerçekten sorduğu soruları, kısa ve doğrudan bir ilk cevapla ve ardından ayrıntıyla yanıtlamak hem bu sorgularda hem
+  de yapay zekâ özetlerinde kaynak olma şansını artırır.
+</Callout>
+
+## Aralık güncellemesinden önce yapılacaklar
+
+| Adım | Ne yapılır |
+| --- | --- |
+| Referans al | Son 28 günün tıklama, gösterim ve sıra verisini cihaz bazında kaydedin |
+| Kayıpları ayır | Sırası aynı ama tıklaması düşen sayfaları ayrı bir liste yapın |
+| Soruları güçlendir | Bu sayfalarda müşteri sorularına doğrudan cevap veren bölümler ekleyin |
+| Teknik kontrol | Yapılandırılmış veri, sayfa hızı ve dizine eklenme hatalarını giderin |
+| Panik yapma | Güncelleme sürerken büyük içerik veya URL değişikliği yapmayın |
+| Ölçüyü değiştir | Raporlarınıza tıklamanın yanında dönüşüm ve yapay zekâ özetinde görünürlüğü ekleyin |
+
+## Yaygın hatalar
+
+- **Tıklama düşüşünü sıralama kaybı sanmak.** Sıra aynıysa sorun büyük olasılıkla sayfada değil, arama sonuçlarının
+  yapısında.
+- **Masaüstü ve mobili birlikte okumak.** İki cihazdaki kayıp arasında çok büyük fark var.
+- **Eski tıklama oranlarıyla bütçe ve hedef koymak.** 1. sıra için yüzde 15-20 varsaymak 2026'da gerçekçi değil.
+- **Güncelleme sırasında siteyi baştan değiştirmek.** Core update birkaç hafta sürebilir; erken değişiklik etkiyi
+  okumayı imkânsız hale getirir.
+- **Yapay zekâ özetini yalnızca tehdit görmek.** Özette kaynak olmak, tıklamasız aramada markanın görünür kalmasının
+  yolu.
+
+## Sonuç
+
+Kasım sonundaki iki araştırma aynı yöne işaret ediyor: Google'da sıralama aynı kalsa bile organik tıklama azalıyor,
+özellikle masaüstünde ve yapay zekâ özeti çıkan aramalarda. Düşüşün bir kısmı Search Console'un raporlama biçiminden
+kaynaklanıyor, ama kontrol gruplu ölçümde bile kayıp yaklaşık dörtte bir. Aralık core update'inin önceden duyurulması
+ise ilk kez hazırlık süresi veriyor. Bir işletme için doğru adım, verisini cihaz ve sorgu tipine göre ayırmak, trafik
+tahminlerini yeni oranlarla yapmak ve sayfalarını müşterilerin gerçek sorularına cevap verecek şekilde güçlendirmek.
+
+Organik görünürlüğünüzü yeni arama düzenine göre planlamak isterseniz [SEO & GEO](/tr/hizmetler/seo-geo),
+[Google Ads](/tr/hizmetler/google-ads) ve [Web Tasarım](/tr/hizmetler/web-tasarim) hizmet sayfalarımıza bakabilir,
+paket ücretlerini [fiyatlar sayfamızda](/tr/fiyatlandirma) inceleyebilir ya da doğrudan
+[iletişime geçebilirsiniz](/tr/iletisim).

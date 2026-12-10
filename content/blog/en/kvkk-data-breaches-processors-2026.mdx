@@ -1,0 +1,205 @@
+---
+title: "The breach is at your vendor, not you: KVKK data breach notifications in autumn 2026"
+description: "Most breaches reported to Turkey's KVKK from September to November started at a vendor. A checklist for chat, call center and booking providers."
+date: 2026-12-10
+tags: ["kvkk", "regulation", "security", "e-commerce"]
+author: "Piton"
+draft: false
+translationKey: kvkk-processor-breaches-2026
+sources:
+  - title: "CyberArts — KVKK: 26 data breach notifications, vendors, health and e-consent (6 November 2026, in Turkish)"
+    url: "https://www.cyberartspro.com/tr/kvkk-26-veri-ihlali-bildirimi-tedarikci-saglik-e-riza-kasim-2026/"
+  - title: "CyberArts — KVKK: 28 data breach notifications, September 2026, processor-caused breaches (in Turkish)"
+    url: "https://www.cyberartspro.com/tr/kvkk-28-veri-ihlali-bildirimi-eylul-2026-veri-isleyen/"
+  - title: "CyberArts — KVKK principle decision on corporate email monitoring and 17 data breaches (14 October 2026, in Turkish)"
+    url: "https://www.cyberartspro.com/tr/kvkk-ilke-karari-kurumsal-eposta-denetimi-17-veri-ihlali-ekim-2026/"
+  - title: "Erdem & Erdem — Personal Data Protection Bulletin, Q3 2026 (in Turkish)"
+    url: "https://www.erdem-erdem.av.tr/bilgi-bankasi/kisisel-verilerin-korunmasi-bulteni-2026-3-ceyrek"
+faq:
+  - q: "Are we responsible for a data breach at our vendor?"
+    a: "Yes. Under Turkey's data protection law (KVKK), the data controller is jointly responsible for the security measures of the vendor that processes data on its behalf, the data processor. In the notifications the Board published in autumn 2026, the client companies filed the notifications even when the breach happened at the vendor. Chat, call center, booking and e-commerce providers are therefore your risk too."
+  - q: "How quickly must a data breach be reported to the Board?"
+    a: "Article 12 of the law requires notification 'as soon as possible', and the Board applies this as 72 hours in practice. The clock starts when you learn of the breach. If your vendor tells you late, your window shrinks, so contracts should oblige the vendor to report a breach to you very quickly."
+  - q: "If we are exempt from VERBİS registration, do we still have to report breaches?"
+    a: "Yes. According to the guide cited in Erdem & Erdem's Q3 2026 bulletin, an exemption from registering in VERBİS, the data controllers' registry, does not remove the duty to report a data breach within 72 hours. A small business that suffers a breach must still notify the Board and the people affected."
+  - q: "How many data breach notifications did KVKK publish in autumn 2026?"
+    a: "According to the Board decisions compiled by CyberArts, 33 notifications were published on 2 September, 28 on 16 September, 17 on 7 October and 26 in the decisions of 21 October to 4 November. All 28 of the 16 September notifications and 16 of the 26 in early November involved a breach at the data processor."
+  - q: "How can a small online store reduce vendor risk?"
+    a: "Start by listing every provider that touches your data: payments, shipping, live chat, call center, email and plugins. Ask each in writing about its security measures and recent incidents, enforce multi-factor authentication on admin panels, close unused accounts and add a fast breach notification clause to the contract."
+---
+
+Put the data breach notifications that Turkey's data protection authority, KVKK, published this autumn side by side and
+one picture emerges: most breaches did not happen in the reporting company's own systems but at the vendor that
+processes data on its behalf. Live chat software, call centers, booking engines, e-commerce infrastructure and
+third-party libraries top the list. This post explains what the September to November notifications say, why the
+responsibility stays with you, and how a small business can review its vendors. For the basics of KVKK and GDPR
+compliance, see the [related question on our FAQ page](/en/faq#faq-kvkk-gdpr).
+
+<Callout type="warn" title="This post is not legal advice">
+  We describe trends compiled from the notifications the Board published, and the technical measures that follow from
+  them. For obligations specific to your situation, talk to a lawyer. We deliberately do not name the companies in the
+  notifications; the point is not who was breached but where breaches come from.
+</Callout>
+
+<KeyTakeaways
+  title="Summary"
+  items={[
+    "All 28 data breach notifications published by the Board decision of 16 September 2026 involved a breach at the vendor, the data processor.",
+    "In the decisions of 21 October to 4 November, 16 of 26 notifications came from vendors, led by booking, chat and call center infrastructure.",
+    "The 22 September notifications that state a count cover 10.8 million people in total; 13 point to a third-party library vulnerability.",
+    "The Board expects notification within 72 hours and the clock runs for you; how fast a vendor tells you must be written into the contract.",
+    "An exemption from VERBİS registration does not remove the breach notification duty; small businesses are covered too.",
+  ]}
+/>
+
+## Where does the data come from?
+
+KVKK publishes the data breach notifications it receives on its website by Board decision. Read one by one, they look
+like one company's problem; read together, they show a trend. The cybersecurity firm CyberArts summarized each
+publication wave this autumn by category:
+[the September summary](https://www.cyberartspro.com/tr/kvkk-28-veri-ihlali-bildirimi-eylul-2026-veri-isleyen/),
+[the October summary](https://www.cyberartspro.com/tr/kvkk-ilke-karari-kurumsal-eposta-denetimi-17-veri-ihlali-ekim-2026/)
+and [the November summary](https://www.cyberartspro.com/tr/kvkk-26-veri-ihlali-bildirimi-tedarikci-saglik-e-riza-kasim-2026/)
+(all in Turkish). The figures in this post come from these three summaries. For the legal framework we drew on
+[Erdem & Erdem's Q3 2026 bulletin](https://www.erdem-erdem.av.tr/bilgi-bankasi/kisisel-verilerin-korunmasi-bulteni-2026-3-ceyrek).
+
+Two terms matter for the rest of this post. The **data controller** is the company that decides why and how personal
+data is processed: you, the business collecting your customers' data. The **data processor** is the vendor that
+processes this data on your behalf: live chat software, a call center, a booking system, an email service, a hosting
+company.
+
+## How many notifications were published this autumn?
+
+<BarChart
+  title="Data breach notifications per publication wave"
+  caption="Data breach notifications published by KVKK Board decision, count. The last bar is the total of the 21 October, 27 October and 4 November decisions. Source: CyberArts summaries."
+  unit=""
+  max={40}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "2 September", value: 33 },
+    { label: "16 September", value: 28 },
+    { label: "7 October", value: 17 },
+    { label: "21 October - 4 November", value: 26, highlight: true },
+  ]}
+/>
+
+More than a hundred notifications were published in three months. Their content matters more than the count. In **all**
+28 notifications published by the 16 September decision, the breach happened at the data processor. Most belonged to
+retail and e-commerce companies, and 13 pointed to a vulnerability in a third-party library. The 22 notifications that
+state the number of people affected add up to 10,843,552; in the remaining 6 the number had not yet been determined.
+
+The October wave was different: in 12 of the 17 notifications announced on 7 October, attackers had encrypted the data,
+so ransomware and direct access took the lead. In the 26 notifications of early November, vendor-caused breaches were
+back in the majority.
+
+<StatGrid
+  items={[
+    { value: "28/28", label: "Notifications from the 16 September decision caused at a vendor", note: "CYBERARTS" },
+    { value: "16/26", label: "Vendor-caused notifications in the 21 October - 4 November decisions", note: "CYBERARTS" },
+    { value: "10.8 million", label: "People affected in September notifications that state a count", note: "CYBERARTS" },
+  ]}
+/>
+
+## Which vendors stood out?
+
+The category breakdown of the 26 notifications in early November shows where the risk concentrates:
+
+<BarChart
+  title="21 October - 4 November notifications by category"
+  caption="Number of notifications. 16 notifications in the first three categories were caused at the data processor: 7 of 8 in hospitality and booking, 5 of 5 in chat and call center, 4 of 4 in e-commerce infrastructure. Source: CyberArts."
+  unit=""
+  max={10}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "Hospitality, tourism and booking", value: 8, highlight: true },
+    { label: "Chat and call center", value: 5, highlight: true },
+    { label: "E-commerce infrastructure and third-party library", value: 4, highlight: true },
+    { label: "Ransomware and direct attack", value: 3 },
+    { label: "Social engineering and phone fraud", value: 2 },
+    { label: "Corporate email", value: 2 },
+    { label: "Software and vendor support app", value: 2 },
+  ]}
+/>
+
+What they have in common: none of these companies reported because its own server was hacked. The software holding
+customer chats, the system taking bookings or a library the site used was compromised, and every company using that
+vendor had to file its own notification. The 11 notifications that state a count cover 160,134 people; in 15 the number
+had not yet been determined. In one notification, the attack started on 4 August and was noticed on 6 October, two
+months later.
+
+<BlogFigure name="kvkk-processor-breaches-2026" alt="A data flow diagram. On the left, a company panel stands for the data controller. Light beams run from it to three vendor panels on the right: a chat bubble, a server stack and a library list. The third vendor panel carries a cross; a moving dashed path runs from it back to the company panel. A line from the company reaches a clock panel, then a document and finally a check mark. At the bottom right, three measure panels sit next to a shield: a contract document, a lock and log lines." caption="Even when the breach happens at the vendor, the reporting burden comes back to the data controller: the vendor tells you, the 72-hour clock starts for you, and you notify the Board. Contracts, access control and logs are three measures that shorten this chain." />
+
+## Why does the responsibility stay with you?
+
+Article 12 of KVKK holds the data controller jointly responsible for security measures together with the people who
+process data on its behalf. So if your live chat provider suffers a leak, the notification and any sanction also point
+at you, as the company that entrusted customer data to that software. In a Board decision of 10 June 2026, reported in
+the Erdem & Erdem bulletin, a data controller that failed its Article 12 obligations received an administrative fine of
+TRY 1,000,000 (about €22,200).
+
+The clock runs for you too. The law requires notification "as soon as possible", and the Board applies this as 72 hours
+in practice. If your vendor tells you about a breach a week later, the delay toward the Board may be counted against
+you. According to the guide cited in the bulletin, an exemption from VERBİS registration does not remove this duty.
+
+A Board principle decision published in Turkey's Official Gazette in October added one more piece: even reviewing only
+the traffic and log data of corporate email accounts counts as processing personal data. Looking at email logs for
+security reasons can be legitimate, but it also requires transparency toward staff and proportionality.
+
+<Callout type="tip" title="Start with a vendor list">
+  Most businesses do not know how many firms touch their data. Writing payments, shipping, live chat, call center,
+  newsletter, booking, hosting and site plugins into a single table is the precondition for every step below.
+</Callout>
+
+## Vendor checklist
+
+The recommendations in the CyberArts November summary translate into a list a small or medium business can follow:
+
+| What to do | Why |
+| --- | --- |
+| List chat, call center, booking and e-commerce providers and ask each in writing about recent incidents | 16 of the November notifications came from such vendors |
+| Enforce multi-factor authentication on admin and seller panels and close unused accounts | A single stolen password can open all customer data |
+| Write into the contract that the vendor must report a breach to you very quickly | The 72-hour clock starts for you |
+| Ask vendors how long they keep logs, call recordings and archives | Data kept without need grows the number of people affected |
+| Review forwarding and delete rules in mailboxes | Attackers use these rules to stay unnoticed |
+| Give staff a callback verification rule against phone fraud | Social engineering was the direct cause in two notifications |
+| Ask vendors for an inventory of their third-party components and audit them regularly | 13 September notifications pointed to a library vulnerability |
+| Configure SPF, DKIM and DMARC strictly | Makes it harder to send fake email from your domain |
+| Run a tabletop exercise on a ransomware scenario once a year | In the October wave, data was encrypted in 12 of 17 notifications |
+
+## What should happen on the website side?
+
+An e-commerce or booking site is often the place that brings the most vendors together: payment infrastructure, a live
+chat widget, analytics tools, shipping integrations and dozens of packages. The third-party library vulnerabilities in
+the September notifications show the risk of sites that are not updated regularly. We explained why updates and
+maintenance are a business continuity issue in our [website maintenance post](/en/blog/why-website-maintenance-matters),
+and the difference between a hosted platform and custom infrastructure in
+[Shopify vs custom e-commerce](/en/blog/shopify-vs-custom-ecommerce).
+
+In practice three things make a big difference: removing unused plugins and integrations, updating dependencies
+regularly and knowing which third-party scripts the site loads. Whether a widget can access visitor data also decides
+whether that provider is your data processor.
+
+## Common mistakes
+
+- **Saying "we don't hold the data, the vendor does".** In the eyes of the law, you are the data controller.
+- **Leaving the breach notification deadline out of the contract.** If it is not written down when the vendor will tell
+  you, missing the 72 hours is very easy.
+- **Assuming you are out of scope because you are small.** A VERBİS exemption does not remove breach notification.
+- **Leaving former staff and agency accounts open.** Anyone with panel access is a potential entry point.
+- **Not updating the site's packages for years.** Third-party library vulnerabilities were among the most frequent
+  causes in September.
+
+## Conclusion
+
+The data breach notifications filed with KVKK this autumn show that attacks now come mostly through vendors. One whole
+September wave and close to two thirds of the early November wave were caused at data processors. The responsibility
+and the 72-hour clock, however, stay with the reporting company. For a business, the right move is to list the vendors
+that touch its data, write fast breach notification into contracts, enforce multi-factor authentication on panels and
+keep the site's dependencies up to date. Turkey's Medium-Term Program targets completing KVKK's alignment with GDPR in
+the third quarter of 2027, so the rules are expected to tighten, not loosen.
+
+If you want to review your site's infrastructure and vendor integrations, take a look at our
+[Maintenance & Support](/en/services/maintenance-support), [E-commerce](/en/services/ecommerce) and
+[Cloud](/en/services/cloud-infrastructure) service pages, check package prices on our [pricing page](/en/pricing), or
+simply [get in touch](/en/contact).
