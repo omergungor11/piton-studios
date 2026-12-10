@@ -26,6 +26,7 @@ export const BLOG_ART_KEYS = [
   'google-ai-search-controls',
   'google-ai-mode-ads',
   'google-november-2026-core-update',
+  'kvkk-processor-breaches-2026',
   'meta-ads-2026-changes',
   'multilingual-site',
   'nextjs-vs-wordpress',
