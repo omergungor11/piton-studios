@@ -254,3 +254,4 @@
 | TASK-125 | Salih Defterali, Cyprokey, Gabfest 2025, Orchid Tent ve mükerrer Aydın Transfer hikâyesini kaldır; önceki/sonraki gezintisini tablodaki projelerle sınırla | S | COMPLETED |
 | TASK-126 | Daily Food, Maurice, Cinetic, Blue, Jefferson, Favori, 31 for 31, Horizonte konsept projelerini portfolyonun başına ekle (Vercel deploy, önizleme, canlı link, 3 dil) | S | COMPLETED |
 | TASK-127 | Grail, Apekon ve Futurist konsept projelerini portfolyonun başına ekle (önizleme, canlı link, 3 dil) | S | COMPLETED |
+| TASK-128 | FurCRM vaka çalışması (repodan doğrulanmış, rakamsız, 3 dil) | S | COMPLETED |

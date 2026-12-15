@@ -1317,7 +1317,29 @@
       "body": [
         "FurCRM is a comprehensive CRM and accounts-management system we built for furniture manufacturers. Product & variant management, customer CRM, accounts & finance, the quote–order–invoice flow and dealer management come together in a single panel.",
         "With production tracking, reporting, staff and commission & performance modules it covers a furniture business's entire operation. Built as our own product, it is our most complete example of industry-specific SaaS productization."
-      ]
+      ],
+      "caseStudy": {
+        "challenge": "Furniture manufacturers rarely find their own vocabulary in general-purpose accounting and CRM software. The same sofa is sold in different fabrics, woods, leg types and sizes; a quote becomes an order, the order goes into production and then out for delivery; dealers get special discounts while retail customers pay in in-house instalments. In most businesses this information is scattered across spreadsheets, ledgers and separate programs. The need was a system that runs the whole flow in one panel, from product variants to account balances and from production status to staff commissions, in the language of the furniture trade.",
+        "solution": "We built FurCRM as a single service: a React and Vite front end on top of an Express-based REST API. Product cards carry fabric colour, wood type, leg type and dimension variants, along with SKU, barcode and a critical stock threshold. Customers are split into individuals and companies; company records hold tax details, and dealers carry a dealer code, a special discount rate, a region and a credit limit. Quotes, orders and invoices share one document model: discount and VAT are calculated per line, with VAT withholding where it applies, and an accepted quote turns into an order or invoice in one step while stock is deducted automatically. Account movements are recorded as debit, credit, collection or payment, with payment method and due date. Orders are tracked from production to warehouse, ready for delivery and delivered; each can be assigned a production lead, an estimated delivery date and production notes. Instalment plans with a down payment support partial payments, customer conversations are tracked with a next follow-up date, staff roles and permissions are defined, and sales commission is calculated from turnover.",
+        "highlights": [
+          "A furniture-specific product variant model that keeps fabric, wood, leg type and dimensions in separate fields, with critical stock alerts.",
+          "Quotes, orders and invoices unified in a single document model; a quote converts to an order or invoice in one step and stock updates automatically.",
+          "A document engine that calculates discount and VAT per line, plus VAT withholding where required.",
+          "Dealer management with dealer codes, special discount rates and credit limits; account tracking with due dates for cash, card, bank transfer and promissory notes.",
+          "Order tracking by production status, assignee and estimated delivery date; in-house instalment plans with down payments and partial payments.",
+          "A summary dashboard bringing daily and monthly sales, outstanding collections, the last seven days of sales, best sellers and critical stock onto one screen."
+        ],
+        "stack": [
+          "TypeScript",
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Motion"
+        ],
+        "outcome": "The result is a CRM that runs a furniture business's sales, production, collections and staff workflows in one panel, in the trade's own terms. Developed as our own product, FurCRM is live with demo data and was designed as a core that can grow into an industry-specific SaaS product."
+      }
     },
     "lithos": {
       "title": "Lithos",
