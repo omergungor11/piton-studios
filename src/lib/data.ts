@@ -454,7 +454,7 @@ export const WORKS: Work[] = [
     kind: "Web App · SaaS",
     year: "2026",
     role: "Product / Development",
-    tags: ["Next.js", "CRM", "ERP", "SaaS"],
+    tags: ["React", "Vite", "CRM", "ERP", "SaaS"],
     image: "story-01.jpg",
     summary: "Advanced CRM for the furniture industry — accounts, invoicing, dealers, production tracking.",
     body: [
