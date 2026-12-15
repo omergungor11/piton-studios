@@ -73,6 +73,73 @@ export function getAllProjectSlugs(): string[] {
 export const WORKS: Work[] = [
   {
     n: "01",
+    slug: "grail",
+    title: "Grail",
+    client: "Piton",
+    kind: "Web Design · Mobile App Landing",
+    year: "2026",
+    role: "Front-end Development",
+    tags: ["Next.js", "three.js", "matter-js", "Lenis", "Scroll Animation"],
+    image: "story-04.jpg",
+    summary: "Motion study landing for a fictional app, rebuilt in Next.js — three.js card deck, pinned scroll chapters, a draggable bronze owl and a physics-driven stats scene.",
+    body: [
+      "Grail, grail-app.com sayfasının yapısını ve kaydırma koreografisini inceleyerek Next.js ile yeniden kurduğumuz bir hareket çalışması. Sayfa, Offpath adlı kurgusal bir \"günde bir küçük cesaret\" uygulamasını anlatıyor; marka, metinler, logo, desenler, piktogramlar, çizimler ve 3B figür özgün. Açılışta bir kitap açılıyor ve sayfaların arasından canlı hero görünüyor; hero'da three.js ile çizilen spiral kart destesi imlece doğru eğiliyor.",
+      "Sekiz bölüm ve alt bilgi, sabitlenen bölümler ve birbirine devredilen sabit katmanlarla ilerliyor: zamanlayıcı bölümünde kart telefonun içine geçiyor, sesli bölümde telefonun içinde bir sayfa açılıyor, totem bölümünde sürükleyerek döndürülen dökme bronz bir baykuş duruyor. İstatistik bölümünde imleç top bırakıyor, matter-js bunları yığıyor ve yığın her özelliğin posterini ortaya çıkarıyor. Baykuş, kodda tanımlanan bir mesafe alanından üretilip sıkıştırılmış bir .glb olarak yükleniyor; hiçbir şey tarayıcıda çokgenleştirilmiyor.",
+      "Masaüstü ve mobil (768 px altı) ayrı düzenler izliyor; kaydırmaya bağlı değerler 1440×900 ve 390×844'te referansla ölçülüp karşılaştırıldı. Bekleme listesi formu yalnızca istemci tarafında çalışıyor. Çalışma, özgün sayfanın hareket yapısını inceleyen bağımsız bir ön yüz geliştirme konsepti olarak Vercel'de yayınlandı; Grail ile bir bağı yok.",
+    ],
+    scope: "Front-end development, 3D scenes, scroll choreography, physics",
+    url: "https://grail-konsept.vercel.app/",
+    previews: {
+      desktop: '/assets/previews/desktop/grail.webp',
+      mobile: '/assets/previews/mobile/grail.webp',
+    },
+  },
+  {
+    n: "02",
+    slug: "apekon",
+    title: "Apekon",
+    client: "Piton",
+    kind: "Web Design · Digital Product Studio",
+    year: "2026",
+    role: "Front-end Development",
+    tags: ["Next.js", "TypeScript", "three.js", "GSAP", "Lenis"],
+    image: "story-04.jpg",
+    summary: "Digital product studio concept rebuilt in Next.js — draggable three.js orb, GSAP and Lenis scroll animation, a guided tour and an audio-reactive scene.",
+    body: [
+      "Apekon, apekon.com tasarım referansını Next.js App Router ve TypeScript ile yeniden geliştirdiğimiz dijital ürün stüdyosu konsepti. Altı sayfa ayrı rotalarda yer alıyor: ana sayfa, stüdyo, iki ürün sayfası, gizlilik politikası ve kullanım koşulları. Ana sayfada sürüklenebilir bir küre, ipek yüzey katmanı, arka plan dalgaları, 3B amblem ve HDR ışıklı bir kafa modeli gibi three.js sahneleri kullanılıyor.",
+      "Kaydırma Lenis ile yumuşatılıyor; başlık efektleri, ürün yığını, sürüklenebilir sektör listesi ve bölüm geçişleri GSAP ScrollTrigger ile kaydırmaya bağlanıyor. Otomatik tur, klavye kısayolları, müzik çalar ve sese tepki veren küre, özel imleç, mobil menü, erişilebilirlik paneli, çerez bildirimi ve sayfa geçiş animasyonları da var. Hedef, masaüstünde 1440×900 ve mobilde 390×844 görünümünde referansla aynı görünüm ve hareketti. Çalışma, özgün Apekon sitesini referans alan bir ön yüz geliştirme konsepti olarak Vercel'de yayınlandı; marka, metin, görsel ve yazı tipleri Apekon'a aittir.",
+    ],
+    scope: "Front-end development, WebGL scenes, scroll animation, multi-page site",
+    url: "https://apekon-konsept.vercel.app/",
+    previews: {
+      desktop: '/assets/previews/desktop/apekon.webp',
+      mobile: '/assets/previews/mobile/apekon.webp',
+    },
+  },
+  {
+    n: "03",
+    slug: "futurist",
+    title: "Futurist",
+    client: "Piton",
+    kind: "Web Design · AI Consultancy",
+    year: "2026",
+    role: "Front-end Development",
+    tags: ["Next.js", "TypeScript", "Particles", "Animation", "Responsive"],
+    image: "story-04.jpg",
+    summary: "AI consultancy site concept rebuilt in Next.js — particle background, scroll-driven section transitions and an animated showcase chart.",
+    body: [
+      "Futurist, Futurist-IQ sitesini referans alarak Next.js App Router ile yeniden geliştirdiğimiz yapay zeka danışmanlığı ve mühendisliği konsepti. Ana sayfa, hakkında, hizmetler, örnek işler, içgörüler ve iletişim sayfaları ayrı rotalarda yer alıyor; ana sayfada parçacıklardan oluşan bir logo arka planı ve dört yetenek bölümü var.",
+      "Parçacık arka planı, görünür alana göre çalışan bölüm geçişleri, mobil gezinme, kart etkileşimleri ve Showcase sayfasındaki grafik yeniden oluşturuldu; düzenler masaüstü ve mobil için birlikte ele alındı. İletişim formu yalnızca yerel bir arayüz, mesajları e-postayla ya da API üzerinden göndermiyor. Çalışma, özgün Futurist-IQ sitesini referans alan bir ön yüz geliştirme konsepti olarak Vercel'de yayınlandı.",
+    ],
+    scope: "Front-end development, particle background, multi-page site",
+    url: "https://futurist-konsept.vercel.app/",
+    previews: {
+      desktop: '/assets/previews/desktop/futurist.webp',
+      mobile: '/assets/previews/mobile/futurist.webp',
+    },
+  },
+  {
+    n: "04",
     slug: "daily-food",
     title: "Daily Food",
     client: "Piton",
@@ -94,7 +161,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "02",
+    n: "05",
     slug: "maurice",
     title: "Maurice",
     client: "Piton",
@@ -116,7 +183,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "03",
+    n: "06",
     slug: "cinetic",
     title: "Cinetic",
     client: "Piton",
@@ -138,7 +205,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "04",
+    n: "07",
     slug: "blue",
     title: "Blue",
     client: "Piton",
@@ -160,7 +227,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "05",
+    n: "08",
     slug: "jefferson",
     title: "Jefferson",
     client: "Piton",
@@ -182,7 +249,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "06",
+    n: "09",
     slug: "favori",
     title: "Favori",
     client: "Piton",
@@ -204,7 +271,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "07",
+    n: "10",
     slug: "31-for-31",
     title: "31 for 31",
     client: "Piton",
@@ -226,7 +293,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "08",
+    n: "11",
     slug: "horizonte",
     title: "Horizonte",
     client: "Piton",
@@ -248,7 +315,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "09",
+    n: "12",
     slug: "evolve",
     title: "Evolve",
     client: "Piton",
@@ -270,7 +337,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "10",
+    n: "13",
     slug: "coffi",
     title: "Coffi",
     client: "Piton",
@@ -292,7 +359,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "11",
+    n: "14",
     slug: "karga",
     title: "Karga",
     client: "Piton",
@@ -314,7 +381,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "12",
+    n: "15",
     slug: "neuneu",
     title: "Neuneu",
     client: "Piton",
@@ -336,7 +403,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "13",
+    n: "16",
     slug: "naiben",
     title: "naiben",
     client: "Piton",
@@ -358,7 +425,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "14",
+    n: "17",
     slug: "kabizzu",
     title: "Kabizzu",
     client: "Piton",
@@ -380,7 +447,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "15",
+    n: "18",
     slug: "fur-crm",
     title: "FurCRM",
     client: "FurCRM",
@@ -402,7 +469,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "16",
+    n: "19",
     slug: "bt-elevator",
     title: "BT Elevator",
     client: "BT Elevator",
@@ -423,7 +490,7 @@ export const WORKS: Work[] = [
     }
   },
   {
-    n: "17",
+    n: "20",
     slug: "gel-gez-gor",
     title: "Gel Gez Gör",
     client: "Gel Gez Gör",
@@ -445,7 +512,7 @@ export const WORKS: Work[] = [
     }
   },
   {
-    n: "18",
+    n: "21",
     slug: "nexos-investment",
     title: "Nexos Investment",
     client: "Nexos Investment",
@@ -466,7 +533,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "19",
+    n: "22",
     slug: "alp-sigorta",
     title: "Alp Sigorta",
     client: "Alp Sigorta",
@@ -487,7 +554,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "20",
+    n: "23",
     slug: "pampas-investment",
     title: "Pampas Investment",
     client: "Pampas Investment",
@@ -509,7 +576,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "21",
+    n: "24",
     slug: "ambalaj-cini",
     title: "Ambalaj Cini",
     client: "Ambalaj Cini",
@@ -532,7 +599,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "22",
+    n: "25",
     slug: "velair-experience",
     title: "VELAIR",
     client: "VELAIR",
@@ -554,7 +621,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "23",
+    n: "26",
     slug: "velis-ltd",
     title: "Velis LTD",
     client: "Velis Ticaret LTD",
@@ -576,7 +643,7 @@ export const WORKS: Work[] = [
     }
   },
   {
-    n: "24",
+    n: "27",
     slug: "3monkeys-bozuyuk",
     title: "3 Monkeys Bozüyük",
     client: "Piton",
@@ -598,7 +665,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "25",
+    n: "28",
     slug: "mindloop",
     title: "Mindloop",
     client: "Mindloop",
@@ -620,7 +687,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "26",
+    n: "29",
     slug: "dental-health",
     title: "Dental Health",
     client: "Dental Health",
@@ -641,7 +708,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "27",
+    n: "30",
     slug: "securify",
     title: "Securify",
     client: "Securify",
@@ -662,7 +729,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "28",
+    n: "31",
     slug: "arac-takip-yolo",
     title: "Araç Takip Sistemi",
     client: "Piton",
@@ -682,7 +749,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "29",
+    n: "32",
     slug: "fuze-gudum-simulasyonu",
     title: "Füze Güdüm Görselleştirme",
     client: "Piton",
@@ -702,7 +769,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "30",
+    n: "33",
     slug: "lithos",
     title: "Lithos",
     client: "Lithos",
@@ -724,7 +791,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "31",
+    n: "34",
     slug: "vanguard",
     title: "Vanguard",
     client: "Vanguard",
@@ -746,7 +813,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "32",
+    n: "35",
     slug: "jack-portfolio",
     title: "Jack — 3D Creator",
     client: "Jack Portfolio",
@@ -768,7 +835,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "33",
+    n: "36",
     slug: "veldara",
     title: "Veldara",
     client: "Veldara",
@@ -790,7 +857,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "34",
+    n: "37",
     slug: "radyo-juke",
     title: "Radyo Juke",
     client: "Radyo Juke",
@@ -812,7 +879,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "35",
+    n: "38",
     slug: "ozge-ozler",
     title: "Özge Özler",
     client: "Özge Özler",
@@ -834,7 +901,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "36",
+    n: "39",
     slug: "rnv-trading",
     title: "RNV Trading",
     client: "RNV Trading",
@@ -856,7 +923,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "37",
+    n: "40",
     slug: "pinnacle-yatirim",
     title: "Pinnacle Yatırım",
     client: "Pinnacle Yatırım",
@@ -878,7 +945,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "38",
+    n: "41",
     slug: "jet-transfer-cyprus",
     title: "Jet Transfer Cyprus",
     client: "Jet Transfer Cyprus",
@@ -896,7 +963,7 @@ export const WORKS: Work[] = [
     scope: "Web design, transportation, booking",
   },
   {
-    n: "39",
+    n: "42",
     slug: "boon-fresh",
     title: "Boon Fresh",
     client: "Boon Fresh",
@@ -914,7 +981,7 @@ export const WORKS: Work[] = [
     scope: "Web design, e-commerce, delivery",
   },
   {
-    n: "40",
+    n: "43",
     slug: "halas-exchange",
     title: "Halas Exchange",
     client: "Halas Exchange",
@@ -935,7 +1002,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "41",
+    n: "44",
     slug: "arslan-estates",
     title: "Arslan Estates",
     client: "Arslan Estates",
@@ -956,7 +1023,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "42",
+    n: "45",
     slug: "arslan-coin-center",
     title: "Arslan Coin Center",
     client: "Arslan Coin Center",
@@ -977,7 +1044,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "43",
+    n: "46",
     slug: "arslan-group",
     title: "Arslan Group",
     client: "Arslan Group",
@@ -998,7 +1065,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "44",
+    n: "47",
     slug: "homes-in-mediterranean",
     title: "Homes in Mediterranean",
     client: "Homes in Mediterranean",
@@ -1020,7 +1087,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "45",
+    n: "48",
     slug: "sosyal-piton",
     title: "Sosyal Piton",
     client: "Sosyal Piton",
@@ -1037,7 +1104,7 @@ export const WORKS: Work[] = [
     scope: "Web design, agency, portfolio",
   },
   {
-    n: "46",
+    n: "49",
     slug: "kibris-lefkosa-taksi",
     title: "Kıbrıs Lefkoşa Taksi",
     client: "Kıbrıs Lefkoşa Taksi",
@@ -1058,7 +1125,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "47",
+    n: "50",
     slug: "aydin-transfer",
     title: "Aydın Transfer",
     client: "Aydın Transfer",
@@ -1079,7 +1146,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "48",
+    n: "51",
     slug: "kardesler-taxi",
     title: "Kardeşler Taxi",
     client: "Kardeşler Taxi",
@@ -1099,7 +1166,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "49",
+    n: "52",
     slug: "sammys-hotel",
     title: "Sammys Hotel",
     client: "Sammys Hotel",
@@ -1121,7 +1188,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "50",
+    n: "53",
     slug: "all-pro-cyprus",
     title: "All Pro Cyprus",
     client: "All Pro Cyprus",
@@ -1143,7 +1210,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "51",
+    n: "54",
     slug: "alert-muhendislik",
     title: "Alert Mühendislik",
     client: "Alert Mühendislik",
@@ -1165,7 +1232,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "52",
+    n: "55",
     slug: "beton-store",
     title: "Beton Store",
     client: "Beton Store",
@@ -1186,7 +1253,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "53",
+    n: "56",
     slug: "virginia-ice-cream",
     title: "Virginia Ice Cream",
     client: "Virginia Ice Cream",
@@ -1208,7 +1275,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "54",
+    n: "57",
     slug: "welcome-pickups",
     title: "Welcome Pickups",
     client: "Welcome Pickups",
@@ -1228,7 +1295,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "55",
+    n: "58",
     slug: "odeme-takip-botu",
     title: "Ödeme Takip Botu",
     client: "Piton",
@@ -1245,7 +1312,7 @@ export const WORKS: Work[] = [
     scope: "Automation, backend, Telegram integration",
   },
   {
-    n: "56",
+    n: "59",
     slug: "deprem-erken-uyari",
     title: "Deprem Erken Uyarı",
     client: "Piton",
@@ -1262,7 +1329,7 @@ export const WORKS: Work[] = [
     scope: "Deep learning, time series, research",
   },
   {
-    n: "57",
+    n: "60",
     slug: "trafik-levha-okuma",
     title: "Trafik Levha Okuma",
     client: "Piton",
@@ -1279,7 +1346,7 @@ export const WORKS: Work[] = [
     scope: "Computer vision, classification pipeline, research",
   },
   {
-    n: "58",
+    n: "61",
     slug: "yuz-duygu-analizi",
     title: "Yüz Duygu Analizi",
     client: "Piton",
@@ -1296,7 +1363,7 @@ export const WORKS: Work[] = [
     scope: "Computer vision, real-time analysis, research",
   },
   {
-    n: "59",
+    n: "62",
     slug: "hava-goruntu-segmentasyonu",
     title: "Hava Görüntüsü Segmentasyonu",
     client: "Piton",
@@ -1313,7 +1380,7 @@ export const WORKS: Work[] = [
     scope: "Semantic segmentation, satellite imagery, research",
   },
   {
-    n: "60",
+    n: "63",
     slug: "contentflow-ai",
     title: "ContentFlow AI",
     client: "ContentFlow AI",
@@ -1330,7 +1397,7 @@ export const WORKS: Work[] = [
     scope: "SaaS product, AI content, prototype",
   },
   {
-    n: "61",
+    n: "64",
     slug: "social-pro",
     title: "Social Pro",
     client: "Social Pro",
@@ -1347,7 +1414,7 @@ export const WORKS: Work[] = [
     scope: "SaaS product, social media management, prototype",
   },
   {
-    n: "62",
+    n: "65",
     slug: "holly-trader",
     title: "Holly Trader",
     client: "Holly Trader",
@@ -1364,7 +1431,7 @@ export const WORKS: Work[] = [
     scope: "Fintech tool, analytics, prototype",
   },
   {
-    n: "63",
+    n: "66",
     slug: "emlak-sync",
     title: "Emlak Sync",
     client: "Emlak Sync",
@@ -1381,7 +1448,7 @@ export const WORKS: Work[] = [
     scope: "Listing sync, portal integrations, automation",
   },
   {
-    n: "64",
+    n: "67",
     slug: "dolmus-kontrol",
     title: "Dolmuş Güzergah Kontrol",
     client: "Piton",
@@ -1398,7 +1465,7 @@ export const WORKS: Work[] = [
     scope: "Automation, data processing, reporting",
   },
   {
-    n: "65",
+    n: "68",
     slug: "ekh-yapi",
     title: "EKH Yapı",
     client: "EKH Yapı",

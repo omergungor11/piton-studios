@@ -662,6 +662,34 @@
     }
   },
   "works": {
+    "grail": {
+      "title": "Grail",
+      "kind": "Web Design · Mobile App Landing",
+      "summary": "Motion study landing for a fictional app, rebuilt in Next.js — three.js card deck, pinned scroll chapters, a draggable bronze owl and a physics-driven stats scene.",
+      "body": [
+        "Grail is a motion study we rebuilt in Next.js after studying the structure and scroll choreography of grail-app.com. The page presents Offpath, a fictional \"one small dare a day\" app; the brand, copy, logo, patterns, pictograms, illustrations and the 3D figure are all original. It opens with a book whose pages reveal the live hero, where a spiral card deck drawn with three.js tilts toward the pointer.",
+        "Eight chapters and a footer move through pinned sections and fixed layers that hand over to one another: in the timer chapter the card passes into the phone, in the voice chapter a sheet opens inside the phone, and the totem chapter holds a cast-bronze owl you can drag to rotate. In the stats chapter the pointer drops balls, matter-js piles them up, and the pile reveals the poster for each trait. The owl is generated from a distance field defined in code and loaded as a compressed .glb; nothing is polygonized in the browser.",
+        "Desktop and mobile (below 768 px) follow separate layouts, and scroll-linked values were measured against the reference at 1440×900 and 390×844. The waitlist form works client-side only. Published on Vercel, this is an independent front-end development concept that studies the motion structure of the original page; it has no affiliation with Grail."
+      ]
+    },
+    "apekon": {
+      "title": "Apekon",
+      "kind": "Web Design · Digital Product Studio",
+      "summary": "Digital product studio concept rebuilt in Next.js — draggable three.js orb, GSAP and Lenis scroll animation, a guided tour and an audio-reactive scene.",
+      "body": [
+        "Apekon is a digital product studio concept we rebuilt in the Next.js App Router and TypeScript, using the apekon.com design as the reference. Six pages live on separate routes: the home page, the studio, two product pages, the privacy policy and the terms. The home page uses three.js scenes, including a draggable orb, a silk-surface layer, background waves, a 3D emblem and an HDR-lit head model.",
+        "Scrolling is smoothed with Lenis, while heading effects, the product stack, the draggable sector list and section transitions are tied to scroll with GSAP ScrollTrigger. There is also a guided tour, keyboard shortcuts, a music player with an audio-reactive orb, a custom cursor, a mobile menu, an accessibility panel, a cookie notice and page-transition animations. The goal was to match the reference in look and motion at 1440×900 on desktop and 390×844 on mobile. Published on Vercel, this is a front-end development concept based on the original Apekon site; the brand, copy, images and typeface belong to Apekon."
+      ]
+    },
+    "futurist": {
+      "title": "Futurist",
+      "kind": "Web Design · AI Consultancy",
+      "summary": "AI consultancy site concept rebuilt in Next.js — particle background, scroll-driven section transitions and an animated showcase chart.",
+      "body": [
+        "Futurist is an AI consultancy and engineering concept we rebuilt in the Next.js App Router, using the Futurist-IQ site as the reference. The home, about, services, showcase, insights and contact pages live on separate routes; the home page has a particle-made logo as its background and four capability sections.",
+        "The particle background, section transitions that run on what is in view, the mobile navigation, card interactions and the Showcase chart were recreated, with layouts handled for desktop and mobile together. The contact form is a local interface only and does not send messages by email or through an API. Published on Vercel, this is a front-end development concept based on the original Futurist-IQ site."
+      ]
+    },
     "daily-food": {
       "title": "Daily Food",
       "kind": "Web Design · Food Export",
@@ -3431,7 +3459,7 @@
     },
     "industries": {
       "q": "Which industries do you have experience in?",
-      "a": "The portfolio includes 65 projects across construction/engineering, real estate, tourism, finance, transportation, e-commerce, food/packaging, and SaaS/AI-ML. The leading sector shifts year to year with demand, but the way of working, process, and team have stayed the same since 2021.",
+      "a": "The portfolio includes 68 projects across construction/engineering, real estate, tourism, finance, transportation, e-commerce, food/packaging, and SaaS/AI-ML. The leading sector shifts year to year with demand, but the way of working, process, and team have stayed the same since 2021.",
       "detail": [
         "2021-2022 leaned toward corporate sites and branding, 2022-2023 toward e-commerce and real estate/tourism, 2024 toward finance and transportation, and 2025 toward AI/ML and SaaS projects.",
         "For regulated fields requiring deep sector-specific compliance knowledge, such as healthcare or legal, extra research is done before the project starts — this can extend the discovery timeline slightly."
