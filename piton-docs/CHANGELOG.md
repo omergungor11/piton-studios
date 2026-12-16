@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 — Üç yeni konsept proje (TASK-127)
+
+- WORKS başına eklendi: Grail (#01, grail-app.com hareket çalışması; kurgusal Offpath uygulaması, marka ve içerik özgün), Apekon (#02, apekon.com), Futurist (#03, Futurist-IQ). Diğer projeler 04–68 olarak yeniden numaralandı.
+- Konseptlerde `client: "Piton"`, metin referansı açıkça anar. Canlı Vercel linkleri, tr/en/ru `works` çevirileri.
+- Önizlemeler canlı sitelerden: desktop 1440x810, mobil 860x1856 (webp).
+- SSS portföy sayısı 65 → 68 (3 dil).
+- Doğrulama: content:check 660/0, typecheck, build.
+
 ## 2026-11-21 — Sekiz yeni konsept proje (TASK-126)
 
 - WORKS başına eklendi: Daily Food (#01, Dairy Food Bulgaria referansı), Maurice (#02, Maurice Moynihan), Cinetic (#03, Cinetic Creatives), Blue (#04, Blue Square X), Jefferson (#05, jjettas.com), Favori (#06, TIGRIS / Loro Labs), 31 for 31 (#07, 31-for-31.com), Horizonte (#08, Horizonte Village). Diğer projeler 09–65 olarak yeniden numaralandı.

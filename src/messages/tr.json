@@ -661,6 +661,34 @@
     }
   },
   "works": {
+    "grail": {
+      "title": "Grail",
+      "kind": "Web Tasarım · Mobil Uygulama Tanıtımı",
+      "summary": "Kurgusal bir uygulama için Next.js ile geliştirilen hareket çalışması — three.js kart destesi, sabitlenen kaydırma bölümleri, sürüklenebilir bronz baykuş ve fizik tabanlı istatistik sahnesi.",
+      "body": [
+        "Grail, grail-app.com sayfasının yapısını ve kaydırma koreografisini inceleyerek Next.js ile yeniden kurduğumuz bir hareket çalışması. Sayfa, Offpath adlı kurgusal bir \"günde bir küçük cesaret\" uygulamasını anlatıyor; marka, metinler, logo, desenler, piktogramlar, çizimler ve 3B figür özgün. Açılışta bir kitap açılıyor ve sayfaların arasından canlı hero görünüyor; hero'da three.js ile çizilen spiral kart destesi imlece doğru eğiliyor.",
+        "Sekiz bölüm ve alt bilgi, sabitlenen bölümler ve birbirine devredilen sabit katmanlarla ilerliyor: zamanlayıcı bölümünde kart telefonun içine geçiyor, sesli bölümde telefonun içinde bir sayfa açılıyor, totem bölümünde sürükleyerek döndürülen dökme bronz bir baykuş duruyor. İstatistik bölümünde imleç top bırakıyor, matter-js bunları yığıyor ve yığın her özelliğin posterini ortaya çıkarıyor. Baykuş, kodda tanımlanan bir mesafe alanından üretilip sıkıştırılmış bir .glb olarak yükleniyor; hiçbir şey tarayıcıda çokgenleştirilmiyor.",
+        "Masaüstü ve mobil (768 px altı) ayrı düzenler izliyor; kaydırmaya bağlı değerler 1440×900 ve 390×844'te referansla ölçülüp karşılaştırıldı. Bekleme listesi formu yalnızca istemci tarafında çalışıyor. Çalışma, özgün sayfanın hareket yapısını inceleyen bağımsız bir ön yüz geliştirme konsepti olarak Vercel'de yayınlandı; Grail ile bir bağı yok."
+      ]
+    },
+    "apekon": {
+      "title": "Apekon",
+      "kind": "Web Tasarım · Dijital Ürün Stüdyosu",
+      "summary": "Next.js ile yeniden geliştirilen dijital ürün stüdyosu konsepti — sürüklenebilir three.js küresi, GSAP ve Lenis kaydırma animasyonları, rehberli tur ve sese tepki veren sahne.",
+      "body": [
+        "Apekon, apekon.com tasarım referansını Next.js App Router ve TypeScript ile yeniden geliştirdiğimiz dijital ürün stüdyosu konsepti. Altı sayfa ayrı rotalarda yer alıyor: ana sayfa, stüdyo, iki ürün sayfası, gizlilik politikası ve kullanım koşulları. Ana sayfada sürüklenebilir bir küre, ipek yüzey katmanı, arka plan dalgaları, 3B amblem ve HDR ışıklı bir kafa modeli gibi three.js sahneleri kullanılıyor.",
+        "Kaydırma Lenis ile yumuşatılıyor; başlık efektleri, ürün yığını, sürüklenebilir sektör listesi ve bölüm geçişleri GSAP ScrollTrigger ile kaydırmaya bağlanıyor. Otomatik tur, klavye kısayolları, müzik çalar ve sese tepki veren küre, özel imleç, mobil menü, erişilebilirlik paneli, çerez bildirimi ve sayfa geçiş animasyonları da var. Hedef, masaüstünde 1440×900 ve mobilde 390×844 görünümünde referansla aynı görünüm ve hareketti. Çalışma, özgün Apekon sitesini referans alan bir ön yüz geliştirme konsepti olarak Vercel'de yayınlandı; marka, metin, görsel ve yazı tipleri Apekon'a aittir."
+      ]
+    },
+    "futurist": {
+      "title": "Futurist",
+      "kind": "Web Tasarım · Yapay Zeka Danışmanlığı",
+      "summary": "Next.js ile yeniden geliştirilen yapay zeka danışmanlığı sitesi konsepti — parçacık arka planı, kaydırmaya bağlı bölüm geçişleri ve animasyonlu showcase grafiği.",
+      "body": [
+        "Futurist, Futurist-IQ sitesini referans alarak Next.js App Router ile yeniden geliştirdiğimiz yapay zeka danışmanlığı ve mühendisliği konsepti. Ana sayfa, hakkında, hizmetler, örnek işler, içgörüler ve iletişim sayfaları ayrı rotalarda yer alıyor; ana sayfada parçacıklardan oluşan bir logo arka planı ve dört yetenek bölümü var.",
+        "Parçacık arka planı, görünür alana göre çalışan bölüm geçişleri, mobil gezinme, kart etkileşimleri ve Showcase sayfasındaki grafik yeniden oluşturuldu; düzenler masaüstü ve mobil için birlikte ele alındı. İletişim formu yalnızca yerel bir arayüz, mesajları e-postayla ya da API üzerinden göndermiyor. Çalışma, özgün Futurist-IQ sitesini referans alan bir ön yüz geliştirme konsepti olarak Vercel'de yayınlandı."
+      ]
+    },
     "daily-food": {
       "title": "Daily Food",
       "kind": "Web Tasarım · Gıda İhracatı",
@@ -1238,7 +1266,29 @@
       "body": [
         "FurCRM, mobilya üreticileri için geliştirdiğimiz kapsamlı bir CRM ve cari yönetim sistemi. Ürün & varyant yönetimi, müşteri CRM'i, cari & finans takibi, teklif–sipariş–fatura akışı ve bayi yönetimi tek panelde birleşiyor.",
         "Üretim takip paneli, raporlama ekranı, personel ve prim & performans modülleriyle bir mobilya işletmesinin tüm operasyonunu kapsıyor. Kendi ürünümüz olarak geliştirdiğimiz bu sistem, sektöre özel SaaS ürünleştirme yetkinliğimizin en kapsamlı örneği."
-      ]
+      ],
+      "caseStudy": {
+        "challenge": "Mobilya üreticileri genel amaçlı muhasebe ve CRM yazılımlarında kendi işlerinin dilini bulamıyor. Aynı koltuk farklı kumaş, ahşap, ayak tipi ve ölçüyle satılıyor; teklif siparişe, sipariş üretime, üretim teslimata dönüşüyor; bayilere özel iskonto, perakende müşteriye elden taksit uygulanıyor. Bu bilgiler çoğu işletmede Excel, defter ve ayrı programlara dağılmış durumda. İhtiyaç; ürün varyantından cari bakiyeye, üretim durumundan personel primine kadar akışı tek panelde, mobilya sektörünün terimleriyle yöneten bir sistemdi.",
+        "solution": "FurCRM'i React ve Vite ile yazılmış bir arayüz ile Express tabanlı bir REST API'den oluşan tek servis olarak kurduk. Ürün kartları kumaş rengi, ahşap türü, ayak tipi ve ölçü varyantlarını, stok kodu ve barkodu, kritik stok eşiğini taşıyor. Müşteriler bireysel ve kurumsal olarak ayrılıyor; kurumsal kayıtlarda vergi bilgileri, bayilerde bayi kodu, özel iskonto oranı, bölge ve kredi limiti tutuluyor. Teklif, sipariş ve fatura aynı belge modelini paylaşıyor: satır bazında iskonto ve KDV, gerekirse KDV tevkifatı hesaplanıyor; kabul edilen teklif tek adımda siparişe ya da faturaya dönüşüyor ve stok otomatik düşüyor. Cari hareketler borç, alacak, tahsilat ve ödeme olarak, ödeme yöntemi ve vade tarihiyle kaydediliyor. Siparişler üretimden depoya, teslimata hazırdan teslim edildiye kadar izleniyor; her siparişe üretim görevlisi, tahmini teslim tarihi ve üretim notu atanabiliyor. Peşinatlı taksit planları kısmi ödemeyi destekliyor, müşteri görüşmeleri sonraki arama tarihiyle takip ediliyor, personel rolleri ve yetkileri tanımlanıyor, satış primi ciro üzerinden hesaplanıyor.",
+        "highlights": [
+          "Kumaş, ahşap, ayak tipi ve ölçüyü ayrı alanlarda tutan, mobilyaya özel ürün varyant modeli ve kritik stok uyarısı.",
+          "Teklif, sipariş ve faturanın tek belge modelinde birleşmesi; teklifin tek adımda siparişe veya faturaya dönüşmesi ve stoğun otomatik güncellenmesi.",
+          "Satır bazında iskonto ve KDV, gerektiğinde KDV tevkifatı hesaplayan belge motoru.",
+          "Bayi kodu, özel iskonto oranı ve kredi limitiyle bayi yönetimi; nakit, kart, havale ve senetle vadeli cari takibi.",
+          "Üretim durumu, görevli ve tahmini teslim tarihiyle sipariş izleme; peşinatlı ve kısmi ödemeli elden taksit planları.",
+          "Günlük ve aylık satış, bekleyen tahsilat, son yedi günün satışları, en çok satan ürünler ve kritik stoğu tek ekranda toplayan özet paneli."
+        ],
+        "stack": [
+          "TypeScript",
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Motion"
+        ],
+        "outcome": "Sonuç, bir mobilya işletmesinin satış, üretim, tahsilat ve personel akışını tek panelde, sektörün kendi terimleriyle yöneten bir CRM. Kendi ürünümüz olarak geliştirdiğimiz FurCRM, demo verisiyle canlıda inceleniyor ve sektöre özel bir SaaS ürününe dönüştürülebilecek bir çekirdek olarak tasarlandı."
+      }
     },
     "lithos": {
       "title": "Lithos",
@@ -3380,7 +3430,7 @@
     },
     "industries": {
       "q": "Hangi sektörlerde deneyiminiz var?",
-      "a": "Portfolyoda inşaat/mühendislik, emlak, turizm, finans, taşımacılık, e-ticaret, gıda/ambalaj ve SaaS/AI-ML sektörlerinden 65 proje bulunur. Öne çıkan sektör yıldan yıla talebe göre değişse de çalışma biçimi, süreç ve ekip 2021'den bu yana aynı kalmıştır.",
+      "a": "Portfolyoda inşaat/mühendislik, emlak, turizm, finans, taşımacılık, e-ticaret, gıda/ambalaj ve SaaS/AI-ML sektörlerinden 68 proje bulunur. Öne çıkan sektör yıldan yıla talebe göre değişse de çalışma biçimi, süreç ve ekip 2021'den bu yana aynı kalmıştır.",
       "detail": [
         "2021-2022 döneminde kurumsal site ve marka işleri, 2022-2023'te e-ticaret ve emlak/turizm, 2024'te finans ve taşımacılık, 2025'te AI/ML ve SaaS ağırlıklı projeler öne çıktı.",
         "Sektöre özel derin mevzuat bilgisi gerektiren regüle alanlarda (sağlık, hukuk gibi) proje öncesi ek araştırma yapılır; bu durum keşif süresini biraz uzatabilir."
