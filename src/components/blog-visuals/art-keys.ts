@@ -12,6 +12,7 @@ export const BLOG_ART_KEYS = [
   'agentic-commerce',
   'ai-automation-roi',
   'ai-impact-on-web-design-and-coding',
+  'android-developer-verification-2027',
   'b2b-landing-page-lead-generation',
   'chatgpt-ads',
   'e-archive-invoice-2027',
