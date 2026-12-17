@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Piton site-v2: 404 fikirleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--soft:rgba(250,250,250,.62);--red:#c4202f}*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#fafafa;font:16px/1.55 Inter,sans-serif}h1,h2,h3{font-family:Outfit;font-weight:400;letter-spacing:-.035em;line-height:1}
+.w{max-width:1400px;margin:0 auto;padding:60px 28px}h1{font-size:clamp(36px,5vw,72px)}.idea{margin-top:64px}.cap{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;margin-bottom:20px;align-items:end}.cap h2{font-size:32px}.cap p{color:var(--soft);max-width:66ch}
+.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(250,250,250,.14);background:#0a0a0a}a{color:inherit}
+.links{display:flex;gap:26px;flex-wrap:wrap;font-size:17px}.links a{text-underline-offset:5px}
+/* A */
+#win .row{display:flex;gap:10px;width:max-content;margin-bottom:10px;animation:mv 60s linear infinite}#win .row:nth-child(even){animation-direction:reverse}#win img{height:11.5vw;max-height:170px;border-radius:6px;display:block}@keyframes mv{to{transform:translateX(-50%)}}
+#win svg{position:absolute;inset:0;width:100%;height:100%}#win .b{position:absolute;left:4%;right:4%;bottom:5%;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}#win h3{font-size:clamp(22px,2.8vw,42px)}
+/* B */
+#light{cursor:none;--x:50%;--y:50%}#light .hid{position:absolute;inset:0;background:#f4f3f1;color:#111;clip-path:circle(17% at var(--x) var(--y))}#light .big{position:absolute;inset:0;display:grid;place-items:center;font:700 31vw/1 Outfit;font-size:min(31vw,450px);letter-spacing:-.06em}
+#light .hid a{position:absolute;font:400 clamp(20px,2.7vw,40px) Outfit;letter-spacing:-.03em;background:#f4f3f1;padding:0 .2em;cursor:none}#light .base{position:absolute;inset:0;color:#141414}#light .hint{position:absolute;left:4%;top:7%;font:400 clamp(22px,2.8vw,42px)/1.05 Outfit;letter-spacing:-.03em;max-width:15ch}
+#light .rim{position:absolute;width:27.6%;aspect-ratio:1;border-radius:50%;left:var(--x);top:var(--y);transform:translate(-50%,-50%);box-shadow:inset 0 0 44px rgba(0,0,0,.4),0 0 90px rgba(255,255,255,.12);pointer-events:none}
+/* C */
+#addr{background:#f7f6f4;color:#111;padding:5% 4%;display:flex;flex-direction:column;justify-content:space-between}#addr .u{font:400 clamp(28px,6.4vw,96px)/1 Outfit;letter-spacing:-.045em;display:flex;flex-wrap:wrap}#addr .u span{opacity:.28}#addr input{font:inherit;letter-spacing:inherit;border:0;background:none;color:inherit;width:100%;max-width:10ch;outline:0;border-bottom:4px solid var(--red)}
+#addr .r{font:400 clamp(22px,3.2vw,48px)/1.1 Outfit;letter-spacing:-.035em}#addr .r a{text-decoration-thickness:2px;text-underline-offset:8px}#addr .links{color:#444}
+@media(max-width:800px){.cap{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#win .row{animation:none}}
+</style></head><body><div class="w"><h1>404 için üç yeni fikir</h1>
+<div class="idea"><div class="cap"><h2>A. Pencere</h2><p>Dev 404 rakamları, arkada akan gerçek işlerimize açılan pencerelerdir. Kaybolan ziyaretçi portfolyoyu görür.</p></div>
+<div class="stage" id="win"><div class="wall"></div><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><mask id="k"><rect width="1600" height="900" fill="#fff"/><text x="800" y="590" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="680" letter-spacing="-30" fill="#000">404</text></mask></defs><rect width="1600" height="900" fill="#0a0a0a" mask="url(#k)"/></svg>
+<div class="b"><h3>Bu sayfa yok. Bunlar var.</h3><div class="links"><a href="#">Projeler</a><a href="#">Hizmetler</a><a href="#">Ana sayfa</a></div></div></div></div>
+<div class="idea"><div class="cap"><h2>B. Karanlıkta ara</h2><p>Ekran karanlık, imleç ışık. Gezdirdikçe sayfa bağlantıları ortaya çıkar. Proje detayındaki mercekle aynı dil. Klavye ve telefonda bağlantılar açık durur.</p></div>
+<div class="stage" id="light"><div class="base"><div class="big">404</div></div><div class="hint">Işığı gezdir, yolu bul.</div><div class="hid"><div class="big">404</div><a style="left:12%;top:66%">Projeler</a><a style="left:44%;top:14%">Ana sayfa</a><a style="left:74%;top:30%">Hizmetler</a><a style="left:66%;top:78%">İletişim</a><a style="left:33%;top:84%">Blog</a></div><div class="rim"></div></div></div>
+<div class="idea"><div class="cap"><h2>C. Adresi düzelt</h2><p>Yazılan adres ekranda dev harflerle durur ve en yakın gerçek sayfa önerilir. En faydalı olanı bu. Kırmızı çizgili kısma başka bir şey yazıp dene: hizmtler, blok, fiyat.</p></div>
+<div class="stage" id="addr"><div class="u"><span>pitonstudios.com/</span><input value="projlr" aria-label="Adres" spellcheck="false"></div><div class="r"></div><div class="links"><a href="#">Ana sayfa</a><a href="#">Tüm projeler</a><a href="#">Bize yazın</a></div></div></div>
+</div><script>
+const P='../../public/assets/previews/desktop/',S='velair-experience,nexos-investment,grail,coffi,futurist,ambalaj-cini,evolve,karga,apekon,alp-sigorta,sammys-hotel,31-for-31,radyo-juke,fur-crm,arslan-estates'.split(',');
+document.querySelector('.wall').innerHTML=[0,1,2,3,4].map(i=>{const r=[...S.slice(i*3),...S.slice(0,i*3)].map(s=>`<img src="${P+s}.webp" alt="">`).join('');return `<div class="row">${r+r}</div>`}).join('');
+const L=document.getElementById('light');let x=50,y=50,a=62,b=34;L.onpointermove=e=>{const r=L.getBoundingClientRect();a=(e.clientX-r.left)/r.width*100;b=(e.clientY-r.top)/r.height*100};(function f(){x+=(a-x)*.13;y+=(b-y)*.13;L.style.setProperty('--x',x+'%');L.style.setProperty('--y',y+'%');requestAnimationFrame(f)})();
+const G={projeler:'Projeler',hizmetler:'Hizmetler',fiyatlar:'Fiyatlar',blog:'Blog',sss:'Sık sorulan sorular',hakkinda:'Hakkında',iletisim:'İletişim',sektorler:'Sektörler',cozumler:'Çözümler'};
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const I=document.querySelector('#addr input'),R=document.querySelector('#addr .r');(I.oninput=()=>{const v=I.value.toLowerCase(),o=Object.keys(G).map(k=>[lev(v,k)/Math.max(v.length,k.length,1),k]).sort((a,b)=>a[0]-b[0])[0];R.innerHTML=o[0]<=.6?`Bu adreste sayfa yok. <a href="#">${G[o[1]]}</a> sayfasını mı aradınız?`:'Bu adreste sayfa yok. Aşağıdakilerden biriyle devam edebilirsiniz.'})();
+</script></body></html>
