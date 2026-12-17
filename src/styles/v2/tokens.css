@@ -36,7 +36,7 @@
   --v2-inset: 20px;
   --v2-gutter: clamp(20px, 2.8vw, 40px);
   --v2-section-y: clamp(96px, 11vw, 176px);
-  --v2-frame-h: 40px;
+  --v2-frame-h: 44px;
   --v2-header-clear: calc(var(--v2-inset) + 96px);
   --v2-radius-sheet: clamp(18px, 1.8vw, 28px);
   --v2-radius-media: 14px;
