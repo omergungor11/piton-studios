@@ -1,0 +1,26 @@
+# site-v2 planı
+
+**Karar (2026-12-17):** Tasarım yönü = Solvapps konsept-1 çizgisi (kaynak: `Work-Restored/piton-v2/solv/`,
+Piton'a uyarlanmış taslak, `npx next dev -p 3201`). Evolve taslağı (`piton-v2/evolve/`) Piton için elendi,
+ailedeki başka bir markaya ayrıldı.
+
+İçerik, URL'ler, 3 dil, SEO/GEO kuralları ve veri dosyaları (`data.ts`, `messages/*.json`) değişmez;
+değişen görsel katman.
+
+## Adımlar
+
+| # | Adım | Çıktı / doğrulama |
+|---|---|---|
+| 1 | Anasayfayı dev-only `/[locale]/v2` rotasına taşı (solv runtime + CSS, Piton verisi, tr/en/ru metinler `messages → homeV2`) | 3 dilde 1440 + 390 ekran görüntüsü; `typecheck`, `lint`, `content:check`, `build` temiz; prod'da 404 |
+| 2 | Eksikleri doldur (logo/wordmark, ekip fotoğrafı, ses lisansları, çerez metni) | Ömer'den gelen dosyalar; `piton-v2/solv/EKSIKLER.md` kapanır |
+| 3 | Akan proje video/görüntü şeridi (Vitrin yönünden) | Yer kararı Ömer'de; öneri: Projeler bölümünün girişi ya da `/projeler` hero'su |
+| 4 | Header/footer'ı tüm siteye yay (`chrome.tsx` + `page-shell.tsx` + `site-footer.tsx`) | İç sayfalar yeni çerçevede açılır |
+| 5 | İç sayfalar: projeler, proje detay, hizmetler, hizmet detay, fiyatlar, blog, SSS, hakkında, sektör/çözüm/şehir, hukuki | Sayfa başına ekran görüntüsü |
+| 6 | Geçiş: `/v2` → `/`; eski sahneler, R3F bulutu, glass/yüzen şekil katmanı kaldırılır | Lighthouse (CI ayarıyla) JS bütçesi, SEO denetimi |
+| 7 | Preview deploy (onayla) → production (onayla) | — |
+
+## Bilinen riskler
+- Solv runtime kendi Lenis/scroll döngüsünü kuruyor; sitenin `smooth-scroll.tsx` Lenis'iyle çakışmamalı.
+- Runtime DOM'u class/`data-*` ile buluyor: React render'ı ile sıralama, rota değişiminde temizlik.
+- `public/sounds/` lisansı belirsiz; netleşmeden canlıya çıkmaz.
+- Konseptin Next.js sürümü 16.5.1, sitenin 16.2.4: taşıma sitenin sürümünde yapılır.
