@@ -1753,7 +1753,9 @@ function Ac() {
     }
     const b = Bv / eq,
       S = -0.22 * (2 * Math.tan((Lt.fov * Math.PI) / 180 / 2) * Lt.position.z) * b,
-      T = Tt.lerp(0, S, x),
+      // Dar ekranda küre başlığın üstünde durur (data-orb-lift, ekran yüksekliğinin oranı); kaydırınca ortaya iner.
+      lift = window.innerWidth < 768 && a ? parseFloat(a.dataset.orbLift) || 0 : 0,
+      T = Tt.lerp(lift * 2 * Math.tan((Lt.fov * Math.PI) / 360) * (Lt.position.z - h) * (1 - Tt.smoothstep(nr, 0, 0.3)), S, x),
       E = Lt.position.z - (Lt.position.z - 5) * b,
       w = Tt.lerp(h, E, x);
     if ((Zw(r, k0), Je)) {

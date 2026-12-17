@@ -174,6 +174,100 @@
   color: var(--muted);
 }
 
+/* Proje galerisi */
+.hv2 .gallery {
+  overflow: clip;
+}
+.hv2 .gallery__wall {
+  --tile: clamp(15rem, 28vw, 34rem);
+  display: grid;
+  gap: clamp(0.6rem, 1vw, 1rem);
+  margin: clamp(2.5rem, 7vh, 5rem) calc(var(--frame-inset-end) * -1) 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hv2 .gallery__wall.is-dragging {
+  cursor: grabbing;
+}
+.hv2 .gallery__row {
+  position: relative;
+  height: calc(var(--tile) * 0.5625);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .gallery__tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--tile);
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--media-radius);
+  background: #141416;
+  color: #fff;
+  text-decoration: none;
+}
+.hv2 .gallery__tile img,
+.hv2 .gallery__tile canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hv2 .gallery__tile img {
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.5);
+  opacity: 0.9;
+  transition: opacity 0.5s var(--ease-out);
+}
+.hv2 .gallery__wall.has-active .gallery__tile:not(.is-on) img {
+  opacity: 0.45;
+}
+.hv2 .gallery__tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.hv2 .gallery__tile:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.hv2 .gallery__name {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 3.5rem 1.1rem 0.95rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.82));
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+.hv2 .gallery__tile.is-on .gallery__name {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.18s;
+}
+.hv2 .gallery__name span:first-child {
+  font-size: var(--type-lead);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.hv2 .gallery__name span:last-child {
+  font-size: 0.75rem;
+  text-align: right;
+}
+
 /* Proje dizini */
 .hv2 .index__filters {
   display: flex;

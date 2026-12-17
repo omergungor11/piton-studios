@@ -36,11 +36,17 @@ export const waLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComp
 export const projectHref = (locale: Locale, slug: string) =>
   Object.hasOwn(PROJECT_SAMPLES, slug) ? `${getPathname({ locale, href: '/v2' })}/${slug}` : getPathname({ locale, href: { pathname: '/projects/[slug]', params: { slug } } });
 
+/** Kürenin içinde akan ekran görüntüsü duvarı (runtime/gl/scene.ts → loadOrbWall): anasayfa ve projeler sayfası. */
+export const ORB_WALL = PROJECT_LIST_WORKS.filter((w) => w.previews?.desktop)
+  .slice(0, 24)
+  .map((w) => `/v2/images/river/${w.slug}.webp`)
+  .join(',');
+
 export async function Hero() {
   const wa = await waProps();
   const t = await getTranslations('homeV2');
   return (
-    <section className="hero hero--statement" id="hero" data-autoscroll-wait="" data-autoscroll-invite="" data-orb="" data-orb-range="2.8" data-autoscroll-exit="match" data-insight-name={t('hero.insight')} {...wa('default')}>
+    <section className="hero hero--statement" id="hero" data-autoscroll-wait="" data-autoscroll-invite="" data-orb="" data-orb-range="2.8" data-orb-start="2.6" data-orb-lift="0.19" data-orb-project={ORB_WALL} data-autoscroll-exit="match" data-insight-name={t('hero.insight')} {...wa('default')}>
       <h1 className="visually-hidden">{t('hero.h1')}</h1>
       <div className="hero__content">
         <span className="hero__location">{t('hero.location')}</span>

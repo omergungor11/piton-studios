@@ -155,6 +155,12 @@
 .hv2 .hero--statement .hero__title {
   max-width: 21ch;
 }
+@media screen and (min-width: 768px) {
+  /* Başlık kürenin soluna sığsın */
+  .hv2 [data-orb-lift] .hero__title {
+    max-width: 17ch;
+  }
+}
 .hv2 .hero__actions {
   display: flex;
   flex-wrap: wrap;

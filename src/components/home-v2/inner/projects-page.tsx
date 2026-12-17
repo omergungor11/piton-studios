@@ -3,8 +3,8 @@ import type { Locale } from '@/i18n/config';
 import { WORKS } from '@/lib/data';
 import { PROJECT_LIST_WORKS } from '@/lib/project-list';
 import { AREA_KEYS, isInArea } from '@/lib/studio-stats';
-import { projectHref, waProps } from '../sections';
-import ProjectRiver from '../project-river';
+import { ORB_WALL, projectHref, waProps } from '../sections';
+import ProjectGallery from './project-gallery';
 import ProjectIndex, { type IndexRow } from './project-index';
 import { Closing, InnerShell, Label, Opening } from './shell';
 
@@ -38,13 +38,13 @@ export default async function ProjectsPage() {
         line1={t('line1', { count: WORKS.length })}
         line2={t('line2')}
         copy={[page('subtitle')]}
-        image={rows.filter((row) => row.image).slice(0, 24).map((row) => `/v2/images/river/${row.slug}.webp`).join(',')}
+        image={ORB_WALL}
       />
 
-      <section className="home-section river" id="stream" data-nav-compact="" {...wa('projects')}>
+      <section className="home-section gallery" id="gallery" data-nav-compact="" {...wa('projects')}>
         <Label n={2}>{t('stream')}</Label>
-        <h2 className="home-section__heading river__title">{t('streamTitle')}</h2>
-        <ProjectRiver items={rows.filter((row) => row.image).map(({ slug, title, kind, href }) => ({ slug, title, kind, href }))} />
+        <h2 className="home-section__heading">{t('streamTitle')}</h2>
+        <ProjectGallery items={rows.filter((row) => row.image).map(({ slug, title, kind, href }) => ({ slug, title, kind, href }))} />
       </section>
 
       <section className="home-section inner-index" id="index" data-nav-compact="" {...wa('projects')}>
