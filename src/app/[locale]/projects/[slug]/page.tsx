@@ -18,7 +18,8 @@ import {
 } from "@/lib/seo";
 import type { Locale } from "@/lib/site";
 
-const NAMESPACES = ["projectDetail", "works", "stories", "common"] as const;
+// Proje detayı sunucu bileşeni; istemciye yalnız kabuğun ve kit parçalarının metni gider (common + v2).
+const NAMESPACES = ["common"] as const;
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;

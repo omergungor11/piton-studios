@@ -1,0 +1,385 @@
+/* site-v2 · proje detayı (paket: project). Bütün seçiciler .v2 altında ve .v2-project- önekli. */
+
+/* ================= 1. Açılış ================= */
+.v2 .v2-project-hero {
+  position: relative;
+  isolation: isolate;
+  padding: var(--v2-header-clear) var(--v2-gutter) calc(var(--v2-inset) + var(--v2-frame-h) + 20px);
+  background: var(--v2-bg);
+  color: var(--v2-fg);
+}
+.v2 .v2-project-hero__kind {
+  margin: 0 0 18px;
+  color: var(--v2-fg-muted);
+}
+.v2 .v2-project-hero__title {
+  max-width: 13ch;
+  font-size: clamp(52px, 10vw, 176px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.v2:lang(ru) .v2-project-hero__title {
+  font-size: clamp(40px, 7.6vw, 132px);
+  letter-spacing: -0.035em;
+}
+
+/* Mercekli açılış: başlık merceğin sol altına biner; imleç olaylarını merceğe bırakır. */
+.v2 .v2-project-hero--lens {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+}
+.v2 .v2-project-hero--lens > * {
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+.v2 .v2-project-hero__lens.v2-lens {
+  aspect-ratio: auto;
+  height: 100%;
+}
+/* Başlık taşıyan açılışta gri zemin kit'ten bir kademe koyu (açık renkli sitelerde başlık okunsun). */
+.v2 .v2-project-hero__lens .v2-lens__base {
+  filter: grayscale(1) brightness(0.24);
+}
+.v2 .v2-project-hero__scrim {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--v2-radius-media);
+  background:
+    radial-gradient(130% 95% at 0% 100%, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.6) 36%, transparent 70%);
+  pointer-events: none;
+}
+.v2 .v2-project-hero--lens .v2-project-hero__head {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  max-width: 78%;
+  padding: 0 clamp(20px, 3vw, 48px) clamp(24px, 5vh, 56px);
+  color: var(--v2-white);
+  pointer-events: none;
+}
+.v2 .v2-project-hero--lens .v2-project-hero__kind {
+  color: rgba(250, 250, 250, 0.62);
+}
+
+/* Görüntüsüz açılış: tipografik, ekranın dörtte üçü; yıl sağ altta sessiz. */
+.v2 .v2-project-hero--type {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 48px;
+  min-height: 74vh;
+  min-height: 74svh;
+}
+.v2 .v2-project-hero__year {
+  margin: 0;
+  padding-bottom: 0.3em;
+  color: var(--v2-fg-faint);
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-title);
+  letter-spacing: var(--v2-track-title);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 899px) {
+  .v2 .v2-project-hero--lens {
+    grid-template: auto auto / minmax(0, 1fr);
+    gap: 28px;
+    height: auto;
+    min-height: 0;
+  }
+  .v2 .v2-project-hero--lens > * {
+    grid-area: auto;
+  }
+  .v2 .v2-project-hero__scrim {
+    display: none;
+  }
+  .v2 .v2-project-hero--lens .v2-project-hero__head {
+    max-width: none;
+    padding: 10vh 0 0;
+  }
+  .v2 .v2-project-hero__lens.v2-lens {
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+  .v2 .v2-project-hero--type {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+    gap: 12px;
+    min-height: 64svh;
+  }
+}
+
+/* ================= 2. Özet ve künye ================= */
+.v2 .v2-project-overview__summary {
+  max-width: 24ch;
+}
+.v2 .v2-project-overview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px clamp(32px, 6vw, 112px);
+  margin-top: clamp(56px, 8vw, 128px);
+  padding-top: 32px;
+  border-top: 1px solid var(--v2-line);
+}
+.v2 .v2-project-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  margin: 0;
+}
+.v2 .v2-project-facts__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.v2 .v2-project-facts dd {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+.v2 .v2-project-live {
+  margin-top: 40px;
+}
+.v2 .v2-project-overview__phone {
+  width: min(200px, 48%);
+  margin-bottom: 40px;
+  border-radius: var(--v2-radius-media);
+  overflow: hidden;
+}
+.v2 .v2-project-prose {
+  max-width: var(--v2-measure);
+  margin: 0;
+  font-size: var(--v2-t-body);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.v2 .v2-project-prose p {
+  margin: 0;
+}
+.v2 .v2-project-prose p + p {
+  margin-top: 1em;
+}
+.v2 .v2-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .v2-project-tags li {
+  padding: 6px 14px;
+  border: 1px solid var(--v2-line);
+  border-radius: 999px;
+  color: var(--v2-fg-muted);
+  font-size: var(--v2-t-small);
+  line-height: 1.4;
+}
+.v2 .v2-project-row .v2-project-tags {
+  margin-top: 0;
+}
+
+@media (max-width: 899px) {
+  .v2 .v2-project-overview__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ================= 3. Tek site, her ekran ================= */
+/* Kit 280svh; ardından vaka metni ve ikinci sabitlenen bölüm geldiği için burada kısaltıldı. */
+@media (prefers-reduced-motion: no-preference) {
+  .v2 .v2-project-morph.v2-morph {
+    height: 220vh;
+    height: 220svh;
+  }
+}
+.v2 .v2-project-morph .v2-morph__copy p {
+  max-width: 30ch;
+  font-size: var(--v2-t-body);
+  line-height: 1.55;
+}
+
+/* ================= 4. Vaka ================= */
+.v2 .v2-project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 16px var(--v2-gutter);
+  padding-block: clamp(36px, 4.5vw, 64px);
+  border-top: 1px solid var(--v2-line);
+}
+.v2 .v2-project-case > .v2-project-row:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+/* Satır başlıkları içerikten bir kademe sessiz: altı satırlık vakada başlıklar değil metin öne çıksın. */
+.v2 .v2-project-row__k {
+  color: var(--v2-fg-muted);
+  font-size: clamp(20px, 1.9vw, 28px);
+}
+.v2 .v2-project-case__lead {
+  max-width: 52ch;
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: clamp(19px, 1.55vw, 24px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.v2 .v2-project-case__layers {
+  margin: clamp(24px, 4vw, 64px) calc(-1 * var(--v2-gutter));
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .v2 .v2-project-stack.v2-layers {
+    height: 210vh;
+    height: 210svh;
+  }
+}
+/* Katman metinleri vaka cümlesinin tamamı (kit örneğinden uzun): kart biraz genişler, yazı bir kademe küçülür ki
+   üç satırı aşmasın ve arkadaki kartın başlığına binmesin. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .v2 .v2-project-stack .v2-layers__stack {
+    width: min(100%, 650px, 88vh);
+  }
+  .v2 .v2-project-stack .v2-layers__layer:not(.v2-layers__layer--image) {
+    gap: 6px;
+    padding: 3.2% 4%;
+    font-size: clamp(12px, 0.98vw, 15px);
+    line-height: 1.4;
+  }
+  .v2 .v2-project-stack .v2-layers__layer strong {
+    font-size: 1.35em;
+  }
+}
+.v2 .v2-project-stack .v2-layers__copy p {
+  max-width: 32ch;
+  font-size: var(--v2-t-body);
+  line-height: 1.55;
+}
+/* Görüntüsüz projede üst katman tipografik kapak: kutuyu doldursun. */
+.v2 .v2-project-stack .v2-layers__layer--image > .v2-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.v2 .v2-project-points {
+  max-width: var(--v2-measure);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .v2-project-points li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--v2-line);
+  font-size: var(--v2-t-body);
+  line-height: 1.6;
+}
+.v2 .v2-project-points li:first-child {
+  padding-top: 0;
+}
+.v2 .v2-project-points li:last-child {
+  border-bottom: 0;
+}
+.v2 .v2-project-outcome__text {
+  max-width: 34ch;
+  margin: 0;
+  font-size: var(--v2-t-lead);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@media (max-width: 899px) {
+  .v2 .v2-project-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ================= 5. İlgili çözümler ve gezinme ================= */
+.v2 .v2-project-links {
+  margin-top: clamp(24px, 3vw, 48px);
+}
+.v2 .v2-project-overview > .v2-project-links {
+  margin-top: clamp(56px, 7vw, 112px);
+}
+.v2 .v2-project-pager__prev + .v2-button {
+  margin-left: auto;
+}
+.v2 .v2-project-tail {
+  padding-top: clamp(64px, 7vw, 112px);
+}
+.v2 .v2-project-tail .v2-project-links {
+  margin-top: 0;
+}
+.v2 .v2-project-tail .v2-project-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.v2 .v2-project-related {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--v2-line);
+}
+.v2 .v2-project-related__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--v2-line);
+  color: var(--v2-fg);
+  font-family: var(--v2-font-display);
+  font-size: clamp(20px, 1.8vw, 28px);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.v2 .v2-project-related__link svg,
+.v2 .v2-project-pager__prev {
+  transition: transform 200ms var(--v2-ease-out), opacity 200ms ease;
+}
+.v2 .v2-project-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.v2 .v2-project-pager__prev {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--v2-fg);
+  text-decoration: none;
+}
+.v2 .v2-project-pager__title {
+  font-family: var(--v2-font-display);
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.02em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2 .v2-project-related__link:hover svg {
+    transform: translateX(4px);
+  }
+  .v2 .v2-project-pager__prev:hover {
+    opacity: 0.62;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2 .v2-project-related__link svg,
+  .v2 .v2-project-pager__prev {
+    transition: opacity 200ms ease;
+  }
+  .v2 .v2-project-related__link:hover svg {
+    transform: none;
+  }
+}

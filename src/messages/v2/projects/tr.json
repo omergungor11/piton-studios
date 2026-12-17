@@ -1,1 +1,13 @@
-{}
+{
+  "heroTitle": "Yaptığımız işler.",
+  "wallLabel": "Proje ekran görüntüleri",
+  "pause": "Akışı durdur",
+  "resume": "Akışı sürdür",
+  "directoryLabel": "Tüm projeler",
+  "directoryTitle": "Tüm projeler",
+  "count": "{count} proje",
+  "filterLabel": "Alana göre filtrele",
+  "open": "Projeyi aç",
+  "processLabel": "Nasıl çalışıyoruz",
+  "processTitle": "Fikirden çalışan sisteme, altı adımda."
+}

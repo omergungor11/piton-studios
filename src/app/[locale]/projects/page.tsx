@@ -10,15 +10,18 @@ import { PROJECT_LIST_WORKS, SHOWCASE_HIDDEN_SLUGS } from "@/lib/project-list";
 import { AREA_KEYS, isInArea } from "@/lib/studio-stats";
 import { getLocalizedProject } from "@/lib/content-i18n";
 import type { Locale } from "@/lib/site";
-import ProjectsPageClient from "./page-client";
-import type {
-  DeliveryExample,
-  ProjectArea,
-  ProjectListingRow,
-  ProjectShowcaseItem,
-} from "./page-client";
+import PageShell from "@/components/page-shell";
+import Surface from "@/components/v2/surface";
+import SplitHeading from "@/components/v2/split-heading";
+import CounterList from "@/components/v2/counter-list";
+import ClosingBlock from "@/components/v2/closing-block";
+import { workKind } from "@/components/v2/work-kind";
+import ProjectsWall, { type WallItem } from "@/components/v2-projects/projects-wall";
+import ProjectsDirectory, { type DirectoryRow, type DirectoryArea } from "@/components/v2-projects/projects-directory";
+import { Link } from "@/components/navigation/intent-link";
+import "@/styles/v2/pages/projects.css";
 
-const NAMESPACES = ["projectsPage", "delivery", "spark", "common"] as const;
+const NAMESPACES = ["projectsPage", "v2Projects", "common"] as const;
 
 const DELIVERY_EXAMPLE_SLUGS = {
   discovery: "emlak-sync",
@@ -49,54 +52,85 @@ export default async function Page({ params }: Props): Promise<ReactElement> {
   const { locale } = await params;
   setRequestLocale(locale);
   const l = locale as Locale;
-  const [messages, tm, tc, tw, ta] = await Promise.all([
+  const [messages, tm, tc, tw, ta, tp, tv, td] = await Promise.all([
     getMessages(),
     getTranslations({ locale, namespace: "pageMeta" }),
     getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "works" }),
     getTranslations({ locale, namespace: "areas" }),
+    getTranslations({ locale, namespace: "projectsPage" }),
+    getTranslations({ locale, namespace: "v2Projects" }),
+    getTranslations({ locale, namespace: "delivery" }),
   ]);
 
   const localizedTitle = (work: Work): string =>
     tw.has(`${work.slug}.title`) ? tw(`${work.slug}.title`) : work.title;
-  const localizedKind = (work: Work): string =>
-    tw.has(`${work.slug}.kind`) ? tw(`${work.slug}.kind`) : work.kind;
 
-  // Tam proje govdeleri ve ceviri kataloglari istemciye gecmez; filtre icin
-  // alan uyeligi sunucuda hesaplanir, sira ve ortusen alanlar aynen korunur.
-  const projects: ProjectListingRow[] = PROJECT_LIST_WORKS.map((work) => ({
-    n: work.n,
-    slug: work.slug,
-    title: localizedTitle(work),
-    client: work.client,
-    kind: localizedKind(work),
-    year: work.year,
-    preview: work.previews?.desktop,
-    areas: AREA_KEYS.filter((key) => isInArea(work, key)),
-  }));
-  const previews: ProjectShowcaseItem[] = WORKS.flatMap((work): ProjectShowcaseItem[] => {
-    const desktop = work.previews?.desktop;
-    if (!desktop || SHOWCASE_HIDDEN_SLUGS.has(work.slug)) return [];
-    return [{
-      n: work.n,
+  const rows: DirectoryRow[] = PROJECT_LIST_WORKS.map((work) => {
+    const kind = workKind(tw, work);
+    return {
       slug: work.slug,
       title: localizedTitle(work),
-      desktop,
-      mobile: work.previews?.mobile,
-    }];
+      kind: kind.text,
+      kindLang: kind.lang,
+      year: work.year,
+      preview: work.previews?.desktop,
+      areas: AREA_KEYS.filter((key) => isInArea(work, key)),
+    };
   });
-  const areas: ProjectArea[] = AREA_KEYS.map((key) => ({
+  const areas: DirectoryArea[] = AREA_KEYS.map((key) => ({
     key,
     label: ta(`${key}.label`),
-    count: projects.filter((work) => work.areas.includes(key)).length,
+    count: rows.filter((row) => row.areas.includes(key)).length,
   }));
-  const deliveryExamples: Readonly<Record<string, DeliveryExample>> = Object.fromEntries(
-    Object.entries(DELIVERY_EXAMPLE_SLUGS).map(([step, slug]): [string, DeliveryExample] => {
-      const work = WORKS.find((project) => project.slug === slug);
-      if (!work) throw new Error(`Delivery example project not found: ${slug}`);
-      return [step, { slug, title: localizedTitle(work), kind: localizedKind(work) }];
-    })
-  );
+
+  // Duvar: gercek ekran goruntusu olan projeler, uc siraya dagitilir.
+  const wallItems: WallItem[] = WORKS.flatMap((work): WallItem[] => {
+    const src = work.previews?.desktop;
+    if (!src || SHOWCASE_HIDDEN_SLUGS.has(work.slug)) return [];
+    return [{ slug: work.slug, title: localizedTitle(work), src }];
+  });
+  const wallRows = [0, 1, 2].map((r) => wallItems.filter((_, i) => i % 3 === r).slice(0, 12));
+
+  const steps = ["discovery", "design", "build", "test", "launch", "grow"] as const;
+  const counterItems = steps.map((step) => {
+    const slug = DELIVERY_EXAMPLE_SLUGS[step];
+    const work = WORKS.find((project) => project.slug === slug);
+    return {
+      id: step,
+      title: td(`steps.${step}.name`),
+      meta: td(`steps.${step}.duration`),
+      body: (
+        <div className="v2-projects-step">
+          <p className="v2-projects-step__detail">{td(`steps.${step}.detail`)}</p>
+          <ul className="v2-projects-step__items">
+            {(td.raw(`steps.${step}.items`) as string[]).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <dl className="v2-projects-step__facts">
+            <div>
+              <dt>{td("labelOutput")}</dt>
+              <dd>{td(`steps.${step}.output`)}</dd>
+            </div>
+            <div>
+              <dt>{td("labelYou")}</dt>
+              <dd>{td(`steps.${step}.you`)}</dd>
+            </div>
+          </dl>
+          {work ? (
+            <Link
+              href={{ pathname: "/projects/[slug]", params: { slug } }}
+              className="v2-link v2-projects-step__example"
+            >
+              {td("labelExample")}: {localizedTitle(work)}
+            </Link>
+          ) : null}
+        </div>
+      ),
+    };
+  });
+
   const url = absoluteUrl(l, "/projects");
   const items = await Promise.all(
     PROJECT_LIST_WORKS.map(async (work) => ({
@@ -120,12 +154,30 @@ export default async function Page({ params }: Props): Promise<ReactElement> {
           items,
         })}
       />
-      <ProjectsPageClient
-        projects={projects}
-        previews={previews}
-        areas={areas}
-        deliveryExamples={deliveryExamples}
-      />
+      <PageShell bare>
+        <section className="v2-projects-hero" data-v2-surface="dark" data-v2-section={tp("title")}>
+          <ProjectsWall rows={wallRows} />
+          <div className="v2-projects-hero__text">
+            <SplitHeading as="h1" size="display-lg" hero text={tv("heroTitle")} className="v2-projects-hero__title" />
+            <p className="v2-projects-hero__meta">{tp("subtitle")}</p>
+          </div>
+        </section>
+
+        <Surface tone="light" enter="sheet" label={tv("directoryLabel")}>
+          <SplitHeading as="h2" size="heading" text={tv("directoryTitle")} />
+          <ProjectsDirectory rows={rows} areas={areas} />
+        </Surface>
+
+        <Surface tone="dark" enter="sheet" label={tv("processLabel")}>
+          <SplitHeading as="h2" size="heading" text={tv("processTitle")} />
+          <p className="v2-lead v2-muted v2-projects-process__lead">{td("desc")}</p>
+          <div className="v2-projects-process__list">
+            <CounterList items={counterItems} headingLevel="h3" label={tv("processLabel")} />
+          </div>
+        </Surface>
+
+        <ClosingBlock />
+      </PageShell>
     </NextIntlClientProvider>
   );
 }
