@@ -4,7 +4,7 @@
 const head = (k) => `
   <header class="k-top" data-over-media data-scrim="#666666">
     <span data-role="micro">${k.esc(k.brand)}</span>
-    <span data-role="micro">${k.esc(k.series)}${k.counter ? ` · ${k.counter}` : ""}</span>
+    <span data-role="micro">${k.esc(k.tag)}</span>
   </header>`;
 
 export default {

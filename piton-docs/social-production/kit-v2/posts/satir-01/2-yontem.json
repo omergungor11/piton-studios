@@ -1,0 +1,60 @@
+{
+  "id": "satir-01-2-yontem",
+  "layout": "piton",
+  "series": "Müşteri yolu",
+  "row": {
+    "name": "Müşteri yolu",
+    "of": 3,
+    "index": 2,
+    "label": "Yöntem"
+  },
+  "formats": [
+    "feed45",
+    "story"
+  ],
+  "caption": "Önce yol, sonra tasarım. Her sayfayı ziyaretçinin atacağı bir sonraki adıma göre kuruyoruz.\n\nKaydırın: dört adımda nasıl çalıştığımız.",
+  "alt": [
+    "Ambalaj Çini e-ticaret sitesinin büyütülmüş ekran görüntüsü üstünde: Önce yol, sonra tasarım.",
+    "Dört adım: keşif, yapı, tasarım ve geliştirme, ölçüm.",
+    "Ambalaj Çini sitesinin telefon ekranı üstünde: Mobilde de aynı yol."
+  ],
+  "slides": [
+    {
+      "template": "cover",
+      "eyebrow": "Müşteri yolu · 02",
+      "title": "Önce *yol*, sonra tasarım.",
+      "lead": "Her sayfayı ziyaretçinin atacağı bir sonraki adıma göre kuruyoruz.",
+      "image": "/assets/previews/desktop/ambalaj-cini.webp"
+    },
+    {
+      "template": "points",
+      "eyebrow": "Nasıl çalışıyoruz",
+      "title": "Dört adımda *müşteri yolu.*",
+      "items": [
+        {
+          "title": "Keşif",
+          "text": "İşinizi, müşterinizi ve bugünkü sitenizi birlikte inceliyoruz."
+        },
+        {
+          "title": "Yapı",
+          "text": "Sayfaları ve metinleri ziyaretçinin sorularına göre sıralıyoruz."
+        },
+        {
+          "title": "Tasarım ve geliştirme",
+          "text": "Hızlı, mobil öncelikli ve aramada bulunan bir site kuruyoruz."
+        },
+        {
+          "title": "Ölçüm",
+          "text": "Arama, WhatsApp ve form taleplerini kaynağıyla birlikte görüyorsunuz."
+        }
+      ]
+    },
+    {
+      "template": "cover",
+      "eyebrow": "Mobil",
+      "title": "Telefonda da *aynı yol.*",
+      "lead": "Her adım tek elle, birkaç dokunuşla atılabiliyor.",
+      "image": "/assets/previews/mobile/ambalaj-cini.webp"
+    }
+  ]
+}

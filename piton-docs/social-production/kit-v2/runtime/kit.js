@@ -47,7 +47,15 @@ async function main() {
       index: i + 1,
       total,
       counter: total > 1 ? `${pad(i + 1)} / ${pad(total)}` : "",
-      series: post.series || "",
+      series: post.series || post.row?.name || "",
+      // Üst şeridin sağı: satırdaki gönderinin kapağında bölüm etiketi (profilde satırı birbirine bağlar),
+      // iç sayfalarda sayfa sayacı, tek gönderide seri adı.
+      tag:
+        i === 0 && post.row
+          ? `${post.row.label} · ${post.row.index}/${post.row.of}`
+          : total > 1
+            ? `${post.series || post.row?.name || ""} · ${pad(i + 1)} / ${pad(total)}`
+            : post.series || "",
       format: formatKey,
       brand: post.brand || "Piton",
       site: post.site || "pitonstudios.com",

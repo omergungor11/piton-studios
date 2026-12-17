@@ -12,6 +12,7 @@ cd piton-docs/social-production/kit-v2
 pnpm install --ignore-workspace          # yalnız playwright-core; sistemdeki Chrome kullanılır
 node render.mjs posts/ornek-proje.json   # gönderinin yerleşimi × formatları
 node render.mjs --all-layouts            # tüm gönderiler × tüm yönler
+node render.mjs rows/satir-01.json       # satırın 3 gönderisi + satır önizlemesi (out/satir-01/index.html)
 node render.mjs --serve                  # canlı önizleme (&guides=1 güvenli alanı çizer)
 ```
 
@@ -28,6 +29,14 @@ node render.mjs --serve                  # canlı önizleme (&guides=1 güvenli 
 | `tokens/<tema>.css` | Renk, font, köşe. Şimdilik `neutral.css` (geçici); site-v2'den sonra yenisi |
 | `layouts/<yön>.js|css` | Yerleşim paketi: şablon adı → HTML fonksiyonu (`cover`, `project`…) |
 | `posts/*.json` | Gönderi verisi: şablon, metin (`*vurgu*`), görseller, formatlar, gönderi metni, alt metin |
+
+## Satırlar (3'lü yayın)
+
+Gönderiler profilde 3'lü satırlar hâlinde paylaşılır; her satır bir hikâye anlatır (ör. Sorun → Yöntem → Kanıt).
+`rows/<satır>.json` gönderileri **profil sırasıyla** (soldan sağa) listeler; yükleme sırası tersidir (sağdan sola, 5 dk arayla).
+Her gönderi JSON'u `row: { name, index, of, label }` taşır: kapağın üst şeridinde bölüm etiketi (`SORUN · 1/3`) çıkar,
+iç sayfalarda sayfa sayacı. Kapaklar ritim için farklı teknikle kurulur (yazı `statement` · kadraj `cover` · cihaz `project`).
+Satırlar arası kesintisiz kompozisyon yok: her gönderi tek başına da okunur.
 
 ## Kurallar
 

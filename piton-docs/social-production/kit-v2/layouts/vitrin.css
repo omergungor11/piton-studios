@@ -32,7 +32,7 @@
 }
 .v-laptop {
   position: relative;
-  width: min(88cqw, 138cqh);
+  width: min(100cqw, 138cqh);
   margin-bottom: 4cqh;
   transform: rotateX(8deg); transform-origin: 50% 100%;
 }

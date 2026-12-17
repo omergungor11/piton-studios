@@ -11,7 +11,7 @@ const top = (k, right) => `
     <span data-role="micro">${right}</span>
   </header>`;
 
-const seriesRight = (k) => `${k.esc(k.series)}${k.counter ? ` · ${k.counter}` : ""}`;
+const seriesRight = (k) => k.esc(k.tag);
 
 const devices = (desk, mob) => `
   <div class="v-devices">
@@ -50,6 +50,20 @@ export default {
           )
           .join("")}
       </ol>
+      ${s.footer ? `<p data-role="micro" class="h-foot">${k.esc(s.footer)}</p>` : ""}
+    </div>`,
+
+  // Yalnız tipografi: büyük cümle. Satırda görsel kapakların arasında ritim, carousel'de geçiş sayfası.
+  statement: (s, k) => `
+    <div class="v-light"></div>
+    <div class="v-col h-left h-statement" data-scrim="--surface-2">
+      ${top(k, seriesRight(k))}
+      <div class="h-st">
+        ${s.eyebrow ? `<p data-role="micro" class="v-name">${k.esc(s.eyebrow)}</p>` : ""}
+        <h1 data-role="display">${k.rich(s.title)}</h1>
+        <span class="h-rule"></span>
+        ${s.lead ? `<p data-role="lead" class="v-sub">${k.esc(s.lead)}</p>` : ""}
+      </div>
       ${s.footer ? `<p data-role="micro" class="h-foot">${k.esc(s.footer)}</p>` : ""}
     </div>`,
 

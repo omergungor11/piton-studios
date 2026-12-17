@@ -1,0 +1,65 @@
+{
+  "id": "satir-01-3-kanit",
+  "layout": "piton",
+  "series": "Müşteri yolu",
+  "row": {
+    "name": "Müşteri yolu",
+    "of": 3,
+    "index": 3,
+    "label": "Kanıt"
+  },
+  "formats": [
+    "feed45",
+    "story"
+  ],
+  "caption": "Alp Sigorta için hazırladığımız kurumsal site: hizmetler ve iletişim ilk ekranda.\n\nSıra sizin sitenizde. Adresinizi gönderin, birlikte bakalım: pitonstudios.com",
+  "alt": [
+    "Alp Sigorta kurumsal sitesinin dizüstü ve telefon ekranları; üstte proje adı ve kısa açıklama.",
+    "Alp Sigorta sitesinin büyütülmüş ekran görüntüsü üstünde: Hizmet kataloğu tek yerde.",
+    "İletişim sayfası: site adresi, WhatsApp numarası ve e-posta."
+  ],
+  "slides": [
+    {
+      "template": "project",
+      "name": "Alp Sigorta",
+      "sector": "Sigorta",
+      "year": "2026",
+      "title": "Hizmetler ve iletişim *ilk ekranda.*",
+      "summary": "Sigorta acentesi için kurumsal site ve hizmet kataloğu.",
+      "tags": [
+        "Kurumsal site",
+        "Mobil uyum",
+        "SEO"
+      ],
+      "desktop": "/assets/previews/desktop/alp-sigorta.webp",
+      "mobile": "/assets/previews/mobile/alp-sigorta.webp"
+    },
+    {
+      "template": "cover",
+      "eyebrow": "Alp Sigorta",
+      "title": "Hizmet kataloğu *tek yerde.*",
+      "lead": "Sigorta acentesinin hizmetleri tek bir katalogda toplandı.",
+      "image": "/assets/previews/desktop/alp-sigorta.webp"
+    },
+    {
+      "template": "cta",
+      "eyebrow": "Ücretsiz ön inceleme",
+      "title": "Sıra *sizin* sitenizde.",
+      "lead": "Adresinizi gönderin; dört noktada nerede müşteri kaybettiğinizi birlikte bakalım.",
+      "contact": [
+        {
+          "label": "Web",
+          "value": "pitonstudios.com"
+        },
+        {
+          "label": "WhatsApp",
+          "value": "+90 543 950 07 50"
+        },
+        {
+          "label": "E-posta",
+          "value": "hi@pitonstudios.com"
+        }
+      ]
+    }
+  ]
+}
