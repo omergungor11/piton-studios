@@ -47,3 +47,19 @@ Proje sayfası örneği onaylandı (2026-12-17); sonuna footer'dan önce proje c
 **Uygulandı (2026-12-17, /v2):** A1 `project-river.tsx`, B1 hero eylemleri, B2 `service-scene.tsx` + fiyat bandı, B3 `runtime/sections/panel-flip.ts`,
 B4 `runtime/visuals/persona.ts` (model kodla üretilir), C1 `runtime/chrome/section-whatsapp.ts` (`data-wa` / `data-wa-message`).
 Nehir görselleri `public/v2/images/river/<slug>.webp` (960×540). Kalan: C2 bütçe cetveli, hizmetler sayfası yeni motorla kurulurken.
+
+## Devam notu (2026-12-18)
+
+**Biten:** hizmetler (bütçe cetveliyle), projeler (kürede akan ekran görüntüsü duvarı, süzgeçli dizin) ve hakkımızda anasayfa
+motorunda, 3 dilde. Muhatap figürü Gölge. Yeni logo (Kangal p) yükleme ekranı, alt çerçeve, footer kromu, favicon ve e-postada;
+tek kaynak `src/lib/brand-mark.ts` + `public/v2/models/mark.glb`. Build ve geri tuşu production'da denendi.
+
+**Yeni iç sayfa nasıl eklenir:** `src/components/home-v2/inner/<ad>-page.tsx` (`InnerShell` + `Opening` + bölümler + `Closing`),
+metin `src/messages/v2/inner/{tr,en,ru}.json`, yol `not-on-v2.tsx` → `ENGINE_PAGES`. Rotadaki metadata ve JSON-LD yerinde kalır.
+
+**Sıra:** hizmet detay, proje detay (3 dil; `project-sample.ts` metinleri messages'a), blog, fiyatlar, SSS, iletişim, süreç,
+sektör/çözüm/şehir, hukuki, 404. Sonra `/v2` → `/`, eski `src/components/v2*` temizliği.
+
+**Canlıdan önce:** `public/v2/sounds` lisansı doğrulanmadı ve motorlu iç sayfalar da bu sesleri yükler (artık yalnız dev rotası
+değil). Lighthouse, gerçek telefon, Kiril başlık fontu bakılmadı. Geliştirme sunucusunda seyrek hydration uyarısı çıkıyor
+(production'da 15 açılışta yok).
