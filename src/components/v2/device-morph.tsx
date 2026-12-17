@@ -133,8 +133,9 @@ export default function DeviceMorph({ desktop, mobile, name, children, className
             <div ref={screenRef} className="v2-morph__screen">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img ref={deskRef} className="v2-morph__desk" src={desktop} alt={`${name}: ${t('desktop')}`} loading="lazy" decoding="async" />
+              {/* Tembel değil: hızlı kaydırmada geç inerse çerçeve siyah kalıyor (dosya ~35 KB). */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img ref={phoneRef} className="v2-morph__phone" src={mobile} alt={`${name}: ${t('phone')}`} loading="lazy" decoding="async" />
+              <img ref={phoneRef} className="v2-morph__phone" src={mobile} alt={`${name}: ${t('phone')}`} fetchPriority="low" decoding="async" />
             </div>
           </div>
         </div>

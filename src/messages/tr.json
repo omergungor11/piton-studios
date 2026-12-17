@@ -812,7 +812,8 @@
       "body": [
         "Velis LTD için 25 yılı aşkın sektör deneyimini yansıtan kurumsal bir web sitesi tasarladık. WordPress altyapısı üzerine ürün kataloğu, çok dilli yapı ve SEO optimizasyonu dahil.",
         "İnşaat ve imalat sektörüne yönelik profesyonel bir dijital kimlik oluşturduk. Responsive tasarım, hızlı yüklenme süreleri ve kolay içerik yönetimi ile müşterinin dijital varlığını güçlendirdik."
-      ]
+      ],
+      "kind": "Web Tasarım · CMS"
     },
     "bt-elevator": {
       "title": "BT Elevator",
@@ -820,7 +821,8 @@
       "body": [
         "BT Elevator için Eskişehir merkezli asansör firmasının kurumsal web sitesini tasarladık ve geliştirdik. Çok dilli yapı, SEO optimizasyonu ve modern tasarım anlayışıyla sektörde fark yaratan bir dijital varlık oluşturduk.",
         "Teknik SEO çalışmaları, schema markup ve performans optimizasyonu ile arama motorlarında üst sıralarda yer almayı hedefledik. Kurumsal kimliğe uygun, güven veren bir kullanıcı deneyimi sunduk."
-      ]
+      ],
+      "kind": "Web Tasarım · SEO"
     },
     "gel-gez-gor": {
       "title": "Gel Gez Gör",
@@ -852,7 +854,8 @@
           "Google Gemini"
         ],
         "outcome": "Sonuç, Gel Gez Gör için trend ilanlarını scrape'ten WhatsApp bildirimine ve sosyal medya paylaşımına kadar tek bir otomatik akışta birleştiren bir pipeline. Panel üzerinden manuel kontrol ve dry-run modu, üretime geçmeden önce güvenle test imkânı sağlıyor. Sistem, hem SQLite ile tek makinede hem bulut PostgreSQL ile Vercel üzerinde çalışacak şekilde taşınabilir kuruldu."
-      }
+      },
+      "kind": "Otomasyon · İçerik Akışı"
     },
     "nexos-investment": {
       "title": "Nexos Investment",
@@ -884,7 +887,8 @@
           "Playwright"
         ],
         "outcome": "Nexos Investment artık ilan ve proje verisini, haritayı, çok dilli içeriği ve yatırımcı tekliflerini tek bir sistemden, danışmanların kendi kontrolünde yönetiyor. Elle hazırlanan sunumlar yerini otomatik üretilen PDF/PowerPoint tekliflere bıraktı; ilanlar tüm dillerde tek panelden güncelleniyor. Firma, hazır temaların sınırlarından çıkıp kendi iş akışına özel, ölçeklenebilir bir teknik altyapıya kavuştu."
-      }
+      },
+      "kind": "Web Uygulaması · Full-Stack"
     },
     "ambalaj-cini": {
       "title": "Ambalaj Cini",
@@ -916,7 +920,8 @@
           "Vitest"
         ],
         "outcome": "Ambalaj Cini artık katalog, sipariş, ödeme, kargo ve muhasebe süreçlerini tek bir sistemden, kendi ekibiyle uçtan uca yönetebiliyor. Kart ödemeleri ve kargo takibi otomatikleşti, admin erişimi çok faktörlü kimlik doğrulamayla güvence altına alındı, müşteri ve ekip bildirimleri anlık akıyor. Geliştirmenin yanında yürüttüğümüz Google Ads ve Meta reklam kampanyaları sonucunda firma %30 büyüme elde etti."
-      }
+      },
+      "kind": "E-ticaret · Web"
     },
     "alp-sigorta": {
       "title": "Alp Sigorta",
@@ -924,7 +929,8 @@
       "body": [
         "Alp Sigorta için sigorta hizmetlerini sergileyen, güven veren ve profesyonel bir kurumsal web sitesi tasarladık. Hizmet kataloğu, teklif formu ve müşteri bilgilendirme sayfaları ile kapsamlı bir dijital platform oluşturduk.",
         "Responsive tasarım, hızlı yüklenme süreleri ve SEO optimizasyonu ile potansiyel müşterilerin kolayca ulaşmasını sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Sigorta"
     },
     "pampas-investment": {
       "title": "Pampas Investment",
@@ -932,7 +938,8 @@
       "body": [
         "Kuzey Kıbrıs Esentepe merkezli Pampas Investment için gayrimenkul yatırım ve satış odaklı kurumsal bir web sitesi geliştirdik. Proje portföyü, arazi detayları ve yatırımcı bilgilendirme sayfaları ile güçlü bir dijital varlık oluşturduk.",
         "SEO optimizasyonu, çok dilli yapı ve responsive tasarım ile uluslararası yatırımcılara ulaşmayı hedefledik. Emlak ilan entegrasyonları ve sosyal medya bağlantıları ile müşteri edinimini artırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Gayrimenkul"
     },
     "ekh-yapi": {
       "title": "EKH Yapı",
@@ -940,7 +947,8 @@
       "body": [
         "EKH Yapı için inşaat ve müteahhitlik hizmetlerini sergileyen kurumsal bir web sitesi tasarladık. Tamamlanan ve devam eden projelerin portföyü, hizmet detayları ve referanslar ile sektörde güçlü bir dijital kimlik oluşturduk.",
         "Proje galerisi, iletişim formları ve mobil uyumlu tasarım ile müşteri edinimini kolaylaştırdık. WordPress altyapısı ile kolay içerik yönetimi sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · İnşaat"
     },
     "radyo-juke": {
       "title": "Radyo Juke",
@@ -948,7 +956,8 @@
       "body": [
         "Radyo Juke için canlı yayın akışını hazır bir çözümle değil, özel entegrasyon kodlamasıyla kurduk — kesintisiz streaming, program rehberi ve dinleyici etkileşimi tek platformda.",
         "Responsive yapı ile mobil ve masaüstünde sorunsuz dinleme deneyimi sağladık; sosyal medya entegrasyonu ve paylaşım akışlarıyla dinleyici kitlesini büyüttük. Özel geliştirme yetkinliğimizin somut bir örneği."
-      ]
+      ],
+      "kind": "Web Uygulaması · Eğlence"
     },
     "ozge-ozler": {
       "title": "Özge Özler",
@@ -956,7 +965,8 @@
       "body": [
         "Özge Özler için kişisel markayı ön plana çıkaran, profesyonel ve şık bir portfolyo web sitesi tasarladık. Minimalist tasarım anlayışı ile içeriklerin öne çıkmasını sağladık.",
         "SEO optimizasyonu, hızlı yüklenme süreleri ve mobil uyumlu yapı ile güçlü bir dijital varlık oluşturduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Kişisel Site"
     },
     "rnv-trading": {
       "title": "RNV Trading",
@@ -964,7 +974,8 @@
       "body": [
         "RNV Trading için uluslararası ticaret ve ithalat-ihracat faaliyetlerini sergileyen kurumsal bir web sitesi geliştirdik. Profesyonel imaj, ürün kataloğu ve iş ortaklığı bilgileri ile güçlü bir dijital kimlik oluşturduk.",
         "Çok dilli yapı, SEO optimizasyonu ve modern tasarım ile global müşterilere ulaşmayı hedefledik."
-      ]
+      ],
+      "kind": "Web Tasarım · Kurumsal"
     },
     "pinnacle-yatirim": {
       "title": "Pinnacle Yatırım",
@@ -972,7 +983,8 @@
       "body": [
         "Pinnacle Yatırım için Kuzey Kıbrıs gayrimenkul yatırım sektörüne yönelik profesyonel bir kurumsal web sitesi geliştirdik. Yatırım portföyü, proje detayları ve danışmanlık hizmetlerini sergileyen kapsamlı bir platform oluşturduk.",
         "Modern tasarım, SEO optimizasyonu ve mobil uyumlu yapı ile potansiyel yatırımcılara güçlü bir dijital deneyim sunduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Gayrimenkul"
     },
     "jet-transfer-cyprus": {
       "title": "Jet Transfer Cyprus",
@@ -980,7 +992,8 @@
       "body": [
         "Jet Transfer Cyprus için havalimanı transfer ve VIP ulaşım hizmetlerini sunan profesyonel bir web sitesi geliştirdik. Online rezervasyon sistemi, rota bilgileri ve fiyat hesaplama araçları ile kullanıcı deneyimini ön plana çıkardık.",
         "Mobil uyumlu tasarım, WhatsApp entegrasyonu ve çok dilli yapı ile yerli ve yabancı turistlere kolayca ulaşmayı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "boon-fresh": {
       "title": "Boon Fresh",
@@ -988,7 +1001,8 @@
       "body": [
         "Boon Fresh için taze gıda ve market ürünleri teslimat platformu geliştirdik. Ürün kataloğu, sipariş yönetimi ve teslimat takibi ile kapsamlı bir e-ticaret altyapısı kurduk.",
         "Kullanıcı dostu arayüz, hızlı sipariş akışı ve mobil uyumlu tasarım ile müşteri memnuniyetini ön plana çıkardık. SEO optimizasyonu ile organik trafik artışı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · E-ticaret"
     },
     "halas-exchange": {
       "title": "Halas Exchange",
@@ -996,7 +1010,8 @@
       "body": [
         "Halas Exchange için döviz alım-satım hizmetlerini sunan, güvenilir ve profesyonel bir web sitesi geliştirdik. Canlı kur bilgileri, şube lokasyonları ve kurumsal bilgiler ile kapsamlı bir platform oluşturduk.",
         "Hızlı yüklenme süreleri, responsive tasarım ve SEO optimizasyonu ile müşterilerin kolayca ulaşmasını sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Finans"
     },
     "arslan-estates": {
       "title": "Arslan Estates",
@@ -1004,7 +1019,8 @@
       "body": [
         "Arslan Estates için emlak ilan yönetimi, mülk detay sayfaları ve müşteri iletişimi sunan profesyonel bir gayrimenkul web sitesi geliştirdik. Modern tasarım ve gelişmiş filtreleme sistemi ile alıcı deneyimini iyileştirdik.",
         "SEO optimizasyonu, harita entegrasyonu ve sosyal medya bağlantıları ile dijital görünürlüğü artırdık. Çok dilli yapı ile uluslararası müşterilere ulaşmayı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Gayrimenkul"
     },
     "arslan-coin-center": {
       "title": "Arslan Coin Center",
@@ -1012,7 +1028,8 @@
       "body": [
         "Arslan Coin Center için kripto para alım-satım ve takas hizmetlerini sunan modern bir web sitesi geliştirdik. Güvenilirlik ve şeffaflık vurgulayan profesyonel bir tasarım uyguladık.",
         "Hizmet bilgileri, konum detayları ve iletişim araçları ile müşteri edinimini kolaylaştırdık. SEO ve sosyal medya entegrasyonu ile dijital varlığı güçlendirdik."
-      ]
+      ],
+      "kind": "Web Tasarım · Finans"
     },
     "arslan-group": {
       "title": "Arslan Group",
@@ -1020,7 +1037,8 @@
       "body": [
         "Arslan Group için emlak, finans ve ticaret alanlarındaki şirketlerini tek çatı altında sunan kurumsal bir holding web sitesi geliştirdik. Grup yapısını, iş kollarını ve kurumsal vizyonu profesyonel şekilde sergileyen kapsamlı bir platform oluşturduk.",
         "Modern tasarım, çok dilli yapı ve SEO optimizasyonu ile güçlü bir kurumsal dijital kimlik oluşturduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Kurumsal"
     },
     "homes-in-mediterranean": {
       "title": "Homes in Mediterranean",
@@ -1028,7 +1046,8 @@
       "body": [
         "Homes in Mediterranean için Akdeniz bölgesindeki gayrimenkul fırsatlarını uluslararası yatırımcılara sunan kapsamlı bir emlak platformu geliştirdik. Mülk detayları, bölge rehberleri ve yatırım bilgileri ile zengin bir içerik yapısı oluşturduk.",
         "Çok dilli yapı, gelişmiş arama ve filtreleme özellikleri, SEO optimizasyonu ile global müşteri kitlesine ulaşmayı hedefledik."
-      ]
+      ],
+      "kind": "Web Tasarım · Gayrimenkul"
     },
     "sosyal-piton": {
       "title": "Sosyal Piton",
@@ -1036,7 +1055,8 @@
       "body": [
         "Sosyal Piton için sosyal medya yönetimi ve dijital pazarlama hizmetlerini sergileyen yaratıcı bir ajans web sitesi geliştirdik. Portfolyo, hizmet detayları ve müşteri referansları ile güçlü bir marka imajı oluşturduk.",
         "Dinamik tasarım, animasyonlar ve görsel odaklı içerik ile ajansın yaratıcı kimliğini dijitale taşıdık. SEO ve performans optimizasyonu ile organik erişimi artırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Ajans"
     },
     "kibris-lefkosa-taksi": {
       "title": "Kıbrıs Lefkoşa Taksi",
@@ -1044,7 +1064,8 @@
       "body": [
         "Kıbrıs Lefkoşa Taksi için online taksi çağırma, rota hesaplama ve fiyat bilgisi sunan profesyonel bir web sitesi geliştirdik. WhatsApp ve telefon entegrasyonu ile hızlı iletişim sağladık.",
         "Yerel SEO optimizasyonu ile 'lefkoşa taksi', 'kıbrıs taksi' gibi aramalarda üst sıralarda yer almayı başardık. Mobil öncelikli tasarım ile hareket halindeki kullanıcılara kolay erişim sunduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "aydin-transfer": {
       "title": "Aydın Transfer",
@@ -1052,7 +1073,8 @@
       "body": [
         "Aydın Transfer için havalimanı transfer ve şehirlerarası ulaşım hizmetlerini sunan profesyonel bir web sitesi geliştirdik. Online rezervasyon, rota bilgileri ve fiyat hesaplama ile kullanıcı deneyimini ön plana çıkardık.",
         "Yerel SEO optimizasyonu, WhatsApp entegrasyonu ve mobil öncelikli tasarım ile müşteri edinimini artırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "kardesler-taxi": {
       "title": "Kardeşler Taxi",
@@ -1060,7 +1082,8 @@
       "body": [
         "Kardeşler Taxi için online taksi çağırma, fiyat bilgisi ve rota hesaplama sunan modern bir web sitesi geliştirdik. Hızlı iletişim butonları ve WhatsApp entegrasyonu ile anında ulaşım sağladık.",
         "Yerel SEO çalışmaları ile taksi aramalarında üst sıralarda yer almayı hedefledik. Mobil uyumlu tasarım ile hareket halindeki kullanıcılara kolay erişim sunduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "sammys-hotel": {
       "title": "Sammys Hotel",
@@ -1068,7 +1091,8 @@
       "body": [
         "Sammys Hotel için hazır eklenti yerine otelin iş akışına göre özel kodlanmış bir rezervasyon sistemi geliştirdik — oda seçimi, tarih ve talep akışı markaya özel tasarımla bütünleşik.",
         "Fotoğraf galerisi, çok dilli yapı ve SEO optimizasyonu ile uluslararası turistlere ulaşan şık bir dijital vitrin teslim ettik. Özel fonksiyon geliştirme yetkinliğimizin en güçlü kanıtlarından."
-      ]
+      ],
+      "kind": "Web Tasarım · Otelcilik"
     },
     "all-pro-cyprus": {
       "title": "All Pro Cyprus",
@@ -1076,7 +1100,8 @@
       "body": [
         "All Pro Cyprus için çoklu hizmet alanlarını kapsayan profesyonel bir kurumsal web sitesi geliştirdik. Hizmet detayları, referanslar ve iletişim bilgileri ile güçlü bir dijital varlık oluşturduk.",
         "Modern tasarım, SEO optimizasyonu ve mobil uyumlu yapı ile müşteri edinimini kolaylaştırdık. Çok dilli yapı ile yerli ve yabancı müşterilere ulaşmayı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Hizmet"
     },
     "alert-muhendislik": {
       "title": "Alert Mühendislik",
@@ -1084,7 +1109,8 @@
       "body": [
         "Alert Mühendislik için mühendislik ve inşaat hizmetlerini sergileyen kurumsal bir web sitesi tasarladık. Proje portföyü, hizmet detayları ve iletişim bilgileri ile güçlü bir dijital kimlik oluşturduk.",
         "Responsive tasarım, hızlı yüklenme süreleri ve SEO optimizasyonu ile potansiyel müşterilerin kolayca ulaşmasını sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Kurumsal"
     },
     "beton-store": {
       "title": "Beton Store",
@@ -1092,7 +1118,8 @@
       "body": [
         "Beton Store için yapı malzemeleri ve beton ürünlerinin satışını yapan bir e-ticaret platformu geliştirdik. Ürün kataloğu, sipariş yönetimi ve iletişim sistemi ile kapsamlı bir dijital mağaza oluşturduk.",
         "Modern tasarım ve kullanıcı dostu arayüz ile müşteri deneyimini ön plana çıkardık. SEO optimizasyonu ile organik trafik artışı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · E-ticaret"
     },
     "virginia-ice-cream": {
       "title": "Virginia Ice Cream",
@@ -1100,7 +1127,8 @@
       "body": [
         "Virginia Ice Cream için premium dondurma markasının dijital kimliğini oluşturan şık ve renkli bir web sitesi tasarladık. Menü, lezzet kataloğu ve şube bilgileri ile müşteri deneyimini ön plana çıkardık.",
         "Markanın enerjik ve eğlenceli kişiliğini yansıtan görsel tasarım, animasyonlar ve responsive yapı ile güçlü bir marka dijitale taşıdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Yeme İçme"
     },
     "welcome-pickups": {
       "title": "Welcome Pickups",
@@ -1108,7 +1136,8 @@
       "body": [
         "Welcome Pickups için havalimanı karşılama ve transfer hizmetlerini sunan profesyonel bir web sitesi geliştirdik. Online rezervasyon, rota bilgileri ve müşteri yorumları ile kapsamlı bir platform oluşturduk.",
         "Uluslararası müşterilere yönelik çok dilli yapı, hızlı yüklenme ve mobil uyumlu tasarım ile güçlü bir dijital varlık oluşturduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "mindloop": {
       "title": "Mindloop",
@@ -1116,7 +1145,8 @@
       "body": [
         "Mindloop, kişisel markamı 3D ve interaktif bir deneyimle sergilediğim bireysel bir proje. Koyu temalı, atmosferik bir 3D sahne üzerine kurulu hero bölümü ve scroll ile derinleşen bir anlatım kurguladım.",
         "Newsletter aboneliği, sosyal medya entegrasyonu ve Home / How It Works / Philosophy / Use Cases sayfalarıyla teknoloji ve derinlik temalı bir içerik akışı sunuyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Kişisel Site"
     },
     "dental-health": {
       "title": "Dental Health",
@@ -1124,7 +1154,8 @@
       "body": [
         "Dental Health için West New York merkezli diş kliniğinin hizmetlerini sergileyen temiz ve güven veren bir web sitesi tasarladık. Gelişmiş diş tedavileri, kaliteli ekipman ve uzman kadro vurgusu ile hasta güveni oluşturan bir dijital kimlik oluşturduk.",
         "Ücretsiz konsültasyon çağrısı, acil durum iletişim bilgileri ve responsive tasarım ile hasta edinimini kolaylaştırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Sağlık"
     },
     "securify": {
       "title": "Securify",
@@ -1132,7 +1163,8 @@
       "body": [
         "Securify için veri güvenliği ve gizlilik odaklı bir SaaS platformunun landing page'ini tasarladık. Koyu temalı, büyük tipografi ve etkileyici istatistiklerle (1.5B+ korunan veri, 65K+ girişim kullanıcısı) güven veren bir marka anlatımı kurguladık.",
         "Platform, çözümler, şirket ve destek sayfalarını kapsayan modern bir navigasyon yapısı ile SaaS ürününü net şekilde konumlandırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · SaaS"
     },
     "odeme-takip-botu": {
       "title": "Ödeme Takip Botu",
@@ -1162,7 +1194,8 @@
           "bcrypt"
         ],
         "outcome": "Şirket artık tüm ödeme türlerini tek panelden takip edebiliyor ve vade tarihlerini elle hatırlamak zorunda kalmıyor; Telegram üzerinden gelen otomatik hatırlatmalar ve günlük/haftalık özetlerle gecikme riski azaldı. Ödenmiş kayıtlar düzenleme sırasında korunduğu için finansal geçmiş güvenilir kalıyor, dönem sonu raporlama filtrelerle uyumlu CSV dışa aktarımla hızlanıyor ve oturumlar sunucu yeniden başlasa da kesintiye uğramıyor."
-      }
+      },
+      "kind": "Otomasyon · Backend"
     },
     "deprem-erken-uyari": {
       "title": "Deprem Erken Uyarı",
@@ -1170,7 +1203,8 @@
       "body": [
         "Sismik zaman serisi verisinden P-dalgalarını tespit ederek deprem erken uyarı senaryosunu simüle eden bir derin öğrenme projesi geliştirdik. Python ile kurulan 1D CNN mimarisi, ham sinyalden hızlı ve doğru dalga tespiti yapıyor.",
         "Bir Ar-Ge projesi olarak; veri hazırlama, model eğitimi ve değerlendirme adımlarının tamamını kapsıyor. Zaman serisi derin öğrenme yetkinliğimizin somut bir kanıtı."
-      ]
+      ],
+      "kind": "Yapay Zeka · Derin Öğrenme"
     },
     "arac-takip-yolo": {
       "title": "Araç Takip Sistemi",
@@ -1178,7 +1212,8 @@
       "body": [
         "Video akışında birden fazla aracı gerçek zamanlı tespit edip takip eden bir bilgisayarlı görü sistemi geliştirdik. Ultralytics YOLO11 modelini kendi veri setimizle fine-tune ederek, ByteTrack ile kimlik korumalı takip sağladık.",
         "Trafik analizi, güvenlik ve akıllı şehir senaryolarına uyarlanabilir bu Ar-Ge projesi; nesne tespiti, takip ve model iyileştirme yetkinliklerimizi bir arada sergiliyor."
-      ]
+      ],
+      "kind": "Yapay Zeka · Görüntü İşleme"
     },
     "trafik-levha-okuma": {
       "title": "Trafik Levha Okuma",
@@ -1186,7 +1221,8 @@
       "body": [
         "Görüntüdeki trafik levhalarını önce YOLO ile tespit eden, ardından kırpılan bölgeleri CNN ile sınıflandıran iki aşamalı bir bilgisayarlı görü pipeline'ı geliştirdik.",
         "Sürücü destek sistemleri ve harita güncelleme senaryolarına temel olabilecek bu Ar-Ge çalışması; tespit ve sınıflandırma modellerini tek üretim hattında birleştirme deneyimimizi gösteriyor."
-      ]
+      ],
+      "kind": "Yapay Zeka · Görüntü İşleme"
     },
     "yuz-duygu-analizi": {
       "title": "Yüz Duygu Analizi",
@@ -1194,7 +1230,8 @@
       "body": [
         "MediaPipe Face Mesh'in çıkardığı 468 yüz noktasını kullanarak gerçek zamanlı duygu tahmini yapan bir sistem geliştirdik. Kara kutu yerine kural tabanlı ve açıklanabilir bir yaklaşım tercih ettik — her tahminin gerekçesi izlenebilir.",
         "Web kamerasıyla anlık çalışan bu Ar-Ge projesi; kullanıcı deneyimi araştırmaları ve etkileşimli uygulamalar için temel oluşturabilecek pratik bir bilgisayarlı görü örneği."
-      ]
+      ],
+      "kind": "Yapay Zeka · Görüntü İşleme"
     },
     "hava-goruntu-segmentasyonu": {
       "title": "Hava Görüntüsü Segmentasyonu",
@@ -1202,7 +1239,8 @@
       "body": [
         "Uydu görüntülerini bina, yol, bitki örtüsü gibi 6 sınıfa ayıran bir semantik segmentasyon modeli geliştirdik. U-Net mimarisi ile piksel bazında yüksek doğruluklu ayrım sağladık.",
         "Üretime yakın bir yapıda kurgulanan bu Ar-Ge projesi; şehir planlama, tarım ve afet analizi gibi alanlarda kullanılabilecek coğrafi veri işleme yetkinliğimizi gösteriyor."
-      ]
+      ],
+      "kind": "Yapay Zeka · Görüntü İşleme"
     },
     "fuze-gudum-simulasyonu": {
       "title": "Füze Güdüm Görselleştirme",
@@ -1210,7 +1248,8 @@
       "body": [
         "Güdüm algoritmalarının davranışını simüle eden ve adım adım görselleştiren bir Python projesi geliştirdik. Takip geometrisi ve yörünge hesaplamaları etkileşimli grafiklerle izlenebiliyor.",
         "Matematiksel modelleme ile görselleştirmeyi birleştiren bu Ar-Ge çalışması; karmaşık algoritmaları anlaşılır çıktılara dönüştürme yetkinliğimizin bir örneği."
-      ]
+      ],
+      "kind": "Simülasyon · Görselleştirme"
     },
     "contentflow-ai": {
       "title": "ContentFlow AI",
@@ -1218,7 +1257,8 @@
       "body": [
         "ContentFlow AI, içerik üretim sürecini yapay zekâ ile hızlandıran bir SaaS ürün prototipi. Next.js üzerinde kurulan yapı; içerik fikrinden taslağa ve yayın akışına uzanan adımları tek panelde topluyor.",
         "Kendi ürün fikrimiz olarak geliştirdiğimiz bu prototip; AI entegrasyonu, SaaS mimarisi ve ürünleştirme deneyimimizi bir arada gösteriyor."
-      ]
+      ],
+      "kind": "SaaS · Yapay Zeka"
     },
     "social-pro": {
       "title": "Social Pro",
@@ -1226,7 +1266,8 @@
       "body": [
         "Social Pro, birden fazla sosyal medya hesabını tek panelden yönetmeyi hedefleyen bir SaaS prototipi. İçerik planlama, takvim ve performans görünümleri Next.js üzerinde kurgulandı.",
         "Kendi ürün fikrimiz olan bu çalışma; dashboard tasarımı, çoklu hesap mimarisi ve SaaS ürünleştirme adımlarındaki deneyimimizi yansıtıyor."
-      ]
+      ],
+      "kind": "SaaS · Sosyal Medya"
     },
     "holly-trader": {
       "title": "Holly Trader",
@@ -1258,7 +1299,8 @@
           "Turborepo"
         ],
         "outcome": "Sonuç, kripto, hisse ve emtia piyasalarını tek arayüzde birleştiren, riski sunucu tarafında denetleyen bir trading altyapısı prototipi. Backend ve frontend ayrı paketlerde, ortak tipler paylaşılan bir paket üzerinden kullanılacak şekilde kuruldu. Proje, gerçek zamanlı veri işleme, kuyruklu iş yürütme ve çoklu borsa entegrasyonu konusundaki teknik yetkinliğimizi gösteren bir yan çalışma; canlı sermaye veya işlem performansı iddiası taşımıyor."
-      }
+      },
+      "kind": "Web Uygulaması · Fintek"
     },
     "fur-crm": {
       "title": "FurCRM",
@@ -1288,7 +1330,8 @@
           "Motion"
         ],
         "outcome": "Sonuç, bir mobilya işletmesinin satış, üretim, tahsilat ve personel akışını tek panelde, sektörün kendi terimleriyle yöneten bir CRM. Kendi ürünümüz olarak geliştirdiğimiz FurCRM, demo verisiyle canlıda inceleniyor ve sektöre özel bir SaaS ürününe dönüştürülebilecek bir çekirdek olarak tasarlandı."
-      }
+      },
+      "kind": "Web Uygulaması · SaaS"
     },
     "lithos": {
       "title": "Lithos",
@@ -1296,7 +1339,8 @@
       "body": [
         "Lithos, jeolojiyi interaktif bir deneyimle anlatan bir eğitim platformu konsepti. 'Layers hold tales of time' teması etrafında; imleç hareketiyle yer kabuğunun katmanlarını keşfettiren etkileşimli bir hero deneyimi kurguladık.",
         "Kurs, saha rehberleri ve canlı tur bölümleriyle kurgulanan bu kendini geliştirme projesi; interaktif storytelling ve deneysel arayüz tasarımı yetkinliğimizi gösteriyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Etkileşimli"
     },
     "vanguard": {
       "title": "Vanguard",
@@ -1304,7 +1348,8 @@
       "body": [
         "Vanguard, kreatif ajans kimliği için tasarladığımız cesur bir landing page konsepti. 'Design. Disrupt. Conquer.' sloganı etrafında büyük tipografi, güçlü kontrast ve etkileyici istatistik blokları (250+ marka, %95 müşteri sadakati) kullandık.",
         "Kendini geliştirme amaçlı bu çalışma; marka dili kurma, tipografik hiyerarşi ve yüksek etkili landing tasarımı becerilerimizi sergiliyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Açılış Sayfası"
     },
     "jack-portfolio": {
       "title": "Jack — 3D Creator",
@@ -1312,7 +1357,8 @@
       "body": [
         "Jack, bir 3D içerik üreticisi için tasarladığımız portfolyo sitesi konsepti. Scroll ile harf harf açılan metin animasyonları, projeler galerisi ve fiyatlar bölümüyle kişisel marka anlatısı kurduk.",
         "Kendini geliştirme amaçlı bu çalışma; animasyon koreografisi ve kişisel marka portfolyosu tasarımındaki yaklaşımımızı gösteriyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Portfolyo"
     },
     "veldara": {
       "title": "Veldara",
@@ -1320,7 +1366,8 @@
       "body": [
         "Veldara, Svelte 5 ile Three.js'i birleştiren bir geliştirici kütüphanesi konsepti için tasarladığımız landing page. Dokümantasyon, showcase ve modüller bölümleriyle developer-first bir ürün anlatımı kurduk.",
         "3D web deneyimlerine odaklanan bu kendini geliştirme projesi; teknik ürün pazarlaması ve developer-tool arayüz tasarımı yetkinliğimizi gösteriyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Geliştirici Aracı"
     },
     "emlak-sync": {
       "title": "Emlak Sync",
@@ -1328,7 +1375,8 @@
       "body": [
         "Emlak Sync, emlak ofisleri için geliştirdiğimiz çoklu-platform ilan senkronizasyon paneli. İlan tek yerden girilir; KKTC emlak portallarına (HangiEv, 101evler) otomatik yayınlanır ve senkron tutulur.",
         "Mükerrer veri girişini ortadan kaldıran bu kendi ürünümüz; portal entegrasyonları, veri senkronizasyonu ve emlak sektörüne özel otomasyon yetkinliğimizi gösteriyor."
-      ]
+      ],
+      "kind": "Web Uygulaması · Otomasyon"
     },
     "dolmus-kontrol": {
       "title": "Dolmuş Güzergah Kontrol",
@@ -1336,7 +1384,8 @@
       "body": [
         "Şehirdeki dolmuş hatlarının zamanında çalışıp çalışmadığını denetleyen bir otomasyon sistemi geliştirdik. GPS takip programından alınan Excel verisi işlenerek hat bazında güzergah kontrol raporları üretiliyor.",
         "Flask tabanlı bu web uygulaması; elle yapılan saatlerce süren kontrolü dakikalara indiriyor — veri işleme ve süreç otomasyonu yetkinliğimizin sahadan bir örneği."
-      ]
+      ],
+      "kind": "Otomasyon · Veri"
     },
     "velair-experience": {
       "title": "VELAIR",
@@ -1366,7 +1415,8 @@
           "Vercel"
         ],
         "outcome": "Sonuç, canlıda yayınlanan ve altı bölümü tek scroll akışında kesintisiz gezdiren bir konsept demo. WebGL yokluğunda, azaltılmış harekette ve mobilde okunabilir kalan yapısıyla üç boyutlu anlatım ve motion tasarımı yetkinliğimizi gösteren bir referans niteliğinde. Kendi dokümantasyonumuzda not ettiğimiz gibi, lisanslı sanatçı modeli ve cihaz bazlı performans ölçümleri sonraki üretim turunun konusu."
-      }
+      },
+      "kind": "Web Tasarım · 3B Deneyim"
     },
     "kabizzu": {
       "title": "Kabizzu",
@@ -1395,7 +1445,8 @@
           "Vercel"
         ],
         "outcome": "Sonuç, canlıda yayınlanan ve masaüstünde olduğu kadar mobilde de akıcı ilerleyen bir konsept stüdyo sitesi. Mimarlık, iç mimarlık ve butik markalar için editoryal görünümlü, hareketle anlatan siteler kurma yetkinliğimizi gösteriyor. İç mekân görselleri bu konsept için yapay zekâ ile üretildi; gerçek bir uygulamada yerlerini stüdyonun kendi proje fotoğrafları alır."
-      }
+      },
+      "kind": "Web Tasarım · Mimarlık"
     },
     "3monkeys-bozuyuk": {
       "title": "3 Monkeys Bozüyük",
@@ -1424,7 +1475,8 @@
           "Vercel"
         ],
         "outcome": "Sonuç, canlıda yayınlanan dört sayfalık bir konsept site: güçlü bir hero, ürünü katman katman anlatan bir scroll sahnesi ve menüye doğrudan erişim. Restoran, kafe ve yerel işletmeler için hafif ama akılda kalan siteler kurma yaklaşımımızı gösteriyor. Sahne ve menü görselleri temsilîdir ve bu konsept için yapay zekâ ile üretildi; marka ve logo ilgili sahibine aittir."
-      }
+      },
+      "kind": "Web Tasarım · Restoran"
     }
   },
   "areas": {

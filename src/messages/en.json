@@ -834,7 +834,7 @@
         "We built an automation layer for Gel Gez Gor, a classifieds site in North Cyprus, that detects trending listings automatically. The platform itself belongs to the client; our work was the pipeline that reads featured listings from the site and notifies listing owners via WhatsApp.",
         "The same system generates a ready-to-post social media visual and an AI-assisted caption for each listing and can publish them to Instagram and Facebook. The team now runs the monitoring and posting work it used to do by hand from a single panel."
       ],
-      "kind": "Web App · Platform",
+      "kind": "Automation · Content Pipeline",
       "role": "Full-stack / Design",
       "caseStudy": {
         "challenge": "At Gel Gez Gor, manually tracking trending listings, reaching out to listing owners one by one, and preparing a separate social media graphic for every listing took time and produced inconsistent results. The platform itself had no API for trend detection. What was needed was an automation layer that could detect trending listings straight from the site's own HTML structure, notify listing owners over WhatsApp, and generate a ready-made Instagram/Facebook graphic and caption for each listing — one that wouldn't break easily if the site's structure changed, and that would run on its own several times a day.",
@@ -868,7 +868,7 @@
         "Off-the-shelf themes couldn't meet Nexos Investment's needs (advanced listing management, map-based display, multi-language, automated proposal generation). We built a scalable listing management system from scratch with Next.js, PostgreSQL and Vercel: an interactive Google Maps + Leaflet clustered map, multi-language via next-intl, and automated PDF/PowerPoint proposal generation from listing data.",
         "An admin panel with TipTap editing and drag-and-drop, PWA/offline support, Zod validation, Upstash rate-limiting and Playwright E2E tests delivered a production-grade platform. The firm now runs maps, proposals and content from one fully-controlled system — the technical peak of our portfolio."
       ],
-      "kind": "Web Design · Corporate",
+      "kind": "Web App · Full-Stack",
       "role": "Design / Development",
       "caseStudy": {
         "challenge": "Nexos Investment, a real estate investment firm managing many projects and listings in North Cyprus, was working with off-the-shelf real estate themes. Those themes couldn't support map-based, location-driven presentation, multilingual content (most investors are foreign), or generating an instant proposal document from listing data. Consultants had to build a presentation by hand for every proposal and manage listings separately in each language. The firm wanted a single platform, shaped around its own workflow, that would bring all of these processes together in one system.",
@@ -1135,7 +1135,8 @@
       "body": [
         "We designed a corporate website for Alert Mühendislik showcasing engineering and construction services. We built a strong digital identity with a project portfolio, service details, and contact information.",
         "Responsive design, fast load times, and SEO optimization made it easy for potential clients to reach out."
-      ]
+      ],
+      "kind": "Web Design · Corporate"
     },
     "beton-store": {
       "title": "Beton Store",
@@ -1143,7 +1144,8 @@
       "body": [
         "We built an e-commerce platform for Beton Store selling construction materials and concrete products. We created a comprehensive digital store with a product catalog, order management, and contact system.",
         "Modern design and a user-friendly interface put the customer experience first. SEO optimization drove organic traffic growth."
-      ]
+      ],
+      "kind": "Web Design · E-commerce"
     },
     "virginia-ice-cream": {
       "title": "Virginia Ice Cream",
@@ -1151,7 +1153,8 @@
       "body": [
         "We designed a stylish, colorful website building the digital identity for Virginia Ice Cream's premium brand. We put the customer experience first with a menu, flavor catalog, and store locations.",
         "Visual design, animations, and a responsive build reflecting the brand's energetic, playful personality brought a strong brand to the digital space."
-      ]
+      ],
+      "kind": "Web Design · F&B"
     },
     "welcome-pickups": {
       "title": "Welcome Pickups",
@@ -1159,7 +1162,8 @@
       "body": [
         "We built a professional website for Welcome Pickups offering airport welcome and transfer services. We created a comprehensive platform with online booking, route information, and customer reviews.",
         "A multi-language build for international customers, fast load times, and a mobile-friendly design delivered a strong digital presence."
-      ]
+      ],
+      "kind": "Web Design · Transportation"
     },
     "mindloop": {
       "title": "Mindloop",
@@ -1167,7 +1171,8 @@
       "body": [
         "Mindloop is a personal project where I showcase my personal brand through a 3D, interactive experience. I built a dark-themed, atmospheric 3D hero scene with a narrative that deepens as the user scrolls.",
         "Newsletter subscription, social media integration, and Home / How It Works / Philosophy / Use Cases pages deliver a content flow centered on technology and depth."
-      ]
+      ],
+      "kind": "Web Design · Personal"
     },
     "dental-health": {
       "title": "Dental Health",
@@ -1175,7 +1180,8 @@
       "body": [
         "We designed a clean, trust-building website for Dental Health showcasing the services of a West New York-based dental clinic. Highlights on advanced dentistry, quality equipment, and a friendly staff built a digital identity that earns patient trust.",
         "A free consultation call-to-action, emergency contact information, and a responsive build made it easy to attract new patients."
-      ]
+      ],
+      "kind": "Web Design · Healthcare"
     },
     "securify": {
       "title": "Securify",
@@ -1183,7 +1189,8 @@
       "body": [
         "We designed a landing page for Securify, a data security and privacy-focused SaaS platform. A dark theme, bold typography, and compelling stats (1.5B+ GB protected, 65K+ startup users) built a trust-driven brand narrative.",
         "A modern navigation structure spanning platform, solutions, company, and support pages clearly positioned the SaaS product."
-      ]
+      ],
+      "kind": "Web Design · SaaS"
     },
     "odeme-takip-botu": {
       "title": "Payment Tracker Bot",
@@ -1213,7 +1220,8 @@
           "bcrypt"
         ],
         "outcome": "The company now tracks every payment type from a single panel and no longer has to remember due dates by hand; automatic Telegram reminders plus daily and weekly summaries have cut late-payment risk. Settled records stay protected during edits, so financial history remains trustworthy; period-end reporting is faster with a filter-aware CSV export, and sessions survive a server restart without interruption."
-      }
+      },
+      "kind": "Automation · Backend"
     },
     "deprem-erken-uyari": {
       "title": "Earthquake Early Warning",
@@ -1221,7 +1229,8 @@
       "body": [
         "We built a deep-learning project that simulates an earthquake early-warning scenario by detecting P-waves in seismic time-series data. The 1D CNN architecture in Python performs fast, accurate wave detection from raw signals.",
         "As an R&D project it covers the full pipeline — data preparation, model training and evaluation — and stands as concrete proof of our time-series deep-learning capability."
-      ]
+      ],
+      "kind": "AI / ML · Deep Learning"
     },
     "arac-takip-yolo": {
       "title": "Vehicle Tracking System",
@@ -1229,7 +1238,8 @@
       "body": [
         "We developed a computer-vision system that detects and tracks multiple vehicles in a video stream in real time. We fine-tuned Ultralytics YOLO11 on our own dataset and paired it with ByteTrack for identity-preserving tracking.",
         "Adaptable to traffic analytics, security and smart-city scenarios, this R&D project showcases object detection, tracking and model-tuning capabilities together."
-      ]
+      ],
+      "kind": "AI / ML · Computer Vision"
     },
     "trafik-levha-okuma": {
       "title": "Traffic Sign Recognition",
@@ -1237,7 +1247,8 @@
       "body": [
         "We built a two-stage computer-vision pipeline that first detects traffic signs with YOLO, then classifies the cropped regions with a CNN.",
         "A potential foundation for driver-assistance and map-updating scenarios, this R&D work demonstrates our experience combining detection and classification models in a single production line."
-      ]
+      ],
+      "kind": "AI / ML · Computer Vision"
     },
     "yuz-duygu-analizi": {
       "title": "Facial Emotion Analysis",
@@ -1245,7 +1256,8 @@
       "body": [
         "We built a system that estimates emotions in real time from the 468 facial landmarks extracted by MediaPipe Face Mesh. Instead of a black box we chose a rule-based, explainable approach — every prediction's reasoning is traceable.",
         "Running live on a webcam, this R&D project is a practical computer-vision example that can underpin UX research and interactive applications."
-      ]
+      ],
+      "kind": "AI / ML · Computer Vision"
     },
     "hava-goruntu-segmentasyonu": {
       "title": "Aerial Image Segmentation",
@@ -1253,7 +1265,8 @@
       "body": [
         "We developed a semantic-segmentation model that separates satellite imagery into six classes such as buildings, roads and vegetation, achieving high pixel-level accuracy with a U-Net architecture.",
         "Structured close to production quality, this R&D project demonstrates geospatial data capability applicable to urban planning, agriculture and disaster analysis."
-      ]
+      ],
+      "kind": "AI / ML · Computer Vision"
     },
     "fuze-gudum-simulasyonu": {
       "title": "Missile Guidance Visualization",
@@ -1261,7 +1274,8 @@
       "body": [
         "We built a Python project that simulates guidance-algorithm behavior and visualizes it step by step; pursuit geometry and trajectory calculations can be followed through interactive plots.",
         "Combining mathematical modeling with visualization, this R&D work exemplifies our ability to turn complex algorithms into understandable output."
-      ]
+      ],
+      "kind": "Simulation · Visualization"
     },
     "contentflow-ai": {
       "title": "ContentFlow AI",
@@ -1269,7 +1283,8 @@
       "body": [
         "ContentFlow AI is a SaaS product prototype that accelerates content production with AI. Built on Next.js, it gathers the journey from idea to draft to publishing flow in a single panel.",
         "Developed as our own product idea, this prototype shows AI integration, SaaS architecture and productization experience in one place."
-      ]
+      ],
+      "kind": "SaaS · AI"
     },
     "social-pro": {
       "title": "Social Pro",
@@ -1277,7 +1292,8 @@
       "body": [
         "Social Pro is a SaaS prototype aimed at managing multiple social accounts from one panel. Content planning, calendar and performance views were built on Next.js.",
         "As our own product idea, it reflects experience in dashboard design, multi-account architecture and SaaS productization."
-      ]
+      ],
+      "kind": "SaaS · Social Media"
     },
     "holly-trader": {
       "title": "Holly Trader",
@@ -1309,7 +1325,8 @@
           "Turborepo"
         ],
         "outcome": "The result is a trading-infrastructure prototype that unifies crypto, equity and commodity markets in one interface while enforcing risk on the server side. Backend and frontend live in separate packages that share common types through a shared package. The project is a side venture demonstrating our technical capability in real-time data processing, queued job execution and multi-exchange integration — it makes no claim of live capital or trading performance."
-      }
+      },
+      "kind": "Web App · Fintech"
     },
     "fur-crm": {
       "title": "FurCRM",
@@ -1339,7 +1356,8 @@
           "Motion"
         ],
         "outcome": "The result is a CRM that runs a furniture business's sales, production, collections and staff workflows in one panel, in the trade's own terms. Developed as our own product, FurCRM is live with demo data and was designed as a core that can grow into an industry-specific SaaS product."
-      }
+      },
+      "kind": "Web App · SaaS"
     },
     "lithos": {
       "title": "Lithos",
@@ -1347,7 +1365,8 @@
       "body": [
         "Lithos is an education-platform concept that teaches geology through an interactive experience. Around the theme 'Layers hold tales of time', we designed a hero experience where cursor movement peels back the layers of the bedrock.",
         "Structured with course, field-guide and live-tour sections, this self-development project demonstrates our interactive storytelling and experimental interface design skills."
-      ]
+      ],
+      "kind": "Web Design · Interactive"
     },
     "vanguard": {
       "title": "Vanguard",
@@ -1355,7 +1374,8 @@
       "body": [
         "Vanguard is a bold landing-page concept designed around a creative-agency identity. Around the 'Design. Disrupt. Conquer.' slogan we used oversized typography, strong contrast and striking stat blocks (250+ brands, 95% client retention).",
         "This self-development piece showcases brand-language building, typographic hierarchy and high-impact landing design."
-      ]
+      ],
+      "kind": "Web Design · Landing Page"
     },
     "jack-portfolio": {
       "title": "Jack — 3D Creator",
@@ -1363,7 +1383,8 @@
       "body": [
         "Jack is a portfolio-site concept designed for a 3D content creator. Letter-by-letter scroll-driven text animations, a project gallery and a pricing section build the personal-brand narrative.",
         "This self-development piece shows our approach to animation choreography and personal-brand portfolio design."
-      ]
+      ],
+      "kind": "Web Design · Portfolio"
     },
     "veldara": {
       "title": "Veldara",
@@ -1371,7 +1392,8 @@
       "body": [
         "Veldara is a landing page designed for a developer-library concept merging Svelte 5 with Three.js. Documentation, showcase and modules sections build a developer-first product story.",
         "Focused on 3D web experiences, this self-development project demonstrates technical product marketing and developer-tool interface design."
-      ]
+      ],
+      "kind": "Web Design · Developer Tool"
     },
     "emlak-sync": {
       "title": "Emlak Sync",
@@ -1379,7 +1401,8 @@
       "body": [
         "Emlak Sync is a multi-platform listing synchronization panel we built for real estate agencies. Listings are entered once and automatically published and kept in sync across Northern Cyprus property portals (HangiEv, 101evler).",
         "Eliminating duplicate data entry, this own product demonstrates portal integrations, data synchronization and real-estate-specific automation."
-      ]
+      ],
+      "kind": "Web App · Automation"
     },
     "dolmus-kontrol": {
       "title": "Minibus Route Control",
@@ -1387,7 +1410,8 @@
       "body": [
         "We built an automation system that checks whether a city's minibus (dolmuş) lines run on schedule. Excel data from a GPS tracking program is processed into per-line route control reports.",
         "This Flask-based web app turns hours of manual checking into minutes — a field-proven example of data processing and process automation."
-      ]
+      ],
+      "kind": "Automation · Data"
     },
     "velair-experience": {
       "title": "VELAIR",
@@ -1417,7 +1441,8 @@
           "Vercel"
         ],
         "outcome": "The result is a live concept demo that carries visitors through six sections in one uninterrupted scroll flow. Staying readable without WebGL, under reduced motion, and on mobile, it stands as a reference showcasing our 3D storytelling and motion-design capability. As we note in our own documentation, a licensed artist model and device-level performance benchmarking are subjects for the next production round."
-      }
+      },
+      "kind": "Web Design · 3D Experience"
     },
     "kabizzu": {
       "title": "Kabizzu",
@@ -1446,7 +1471,8 @@
           "Vercel"
         ],
         "outcome": "The result is a live concept studio site that flows as smoothly on mobile as on desktop. It shows our ability to build editorial-looking, motion-led websites for architecture, interior design and boutique brands. The interior images were generated with AI for this concept; in a real engagement they would be replaced by the studio's own project photography."
-      }
+      },
+      "kind": "Web Design · Architecture"
     },
     "3monkeys-bozuyuk": {
       "title": "3 Monkeys Bozüyük",
@@ -1475,7 +1501,8 @@
           "Vercel"
         ],
         "outcome": "The result is a live four-page concept site: a strong hero, a scroll scene that explains the product layer by layer, and direct access to the menu. It shows our approach to building lightweight but memorable websites for restaurants, cafés and local businesses. Scene and menu imagery is representative and was generated with AI for this concept; the brand and logo belong to their respective owner."
-      }
+      },
+      "kind": "Web Design · Restaurant"
     }
   },
   "areas": {
