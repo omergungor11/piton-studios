@@ -39,7 +39,7 @@ function eyeOf(pts, L, o) {
 const circ = (c) => `M${(c.x - c.r).toFixed(2)} ${c.y.toFixed(2)}a${c.r} ${c.r} 0 1 0 ${(2 * c.r).toFixed(2)} 0a${c.r} ${c.r} 0 1 0 ${(-2 * c.r).toFixed(2)} 0Z`;
 
 // Üçgen ağ çizgileri (üç yönde paralel çizgi), maskede oyulur → kenarları temiz pullar
-function latticeLines(s = 6.4, box = [-20, -20, 140, 140]) {
+export function latticeLines(s = 6.4, box = [-20, -20, 140, 140]) {
   const [x0, y0, x1, y1] = box, h = (s * Math.sqrt(3)) / 2; let d = "";
   for (let y = y0; y <= y1; y += h) d += `M${x0} ${y.toFixed(2)}H${x1}`;
   const k = Math.tan(Math.PI / 3), span = (y1 - y0) / k;
@@ -54,10 +54,30 @@ function makeSnake(id, line, o) {
   const L = arcLen(line), w = snakeProfile(L, o), body = taperRing(line, w).d, eye = eyeOf(line, L, o);
   const flat = () => `<path d="${body}" fill="currentColor"/>`;
   const withEye = () => `<path d="${body}${circ(eye)}" fill="currentColor" fill-rule="evenodd"/>`;
-  const scaled = (s = 6.4, g = 0.9) => () =>
-    `<defs><mask id="S_${id}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/>` +
-    `<path d="${latticeLines(s)}" stroke="#000" stroke-width="${g}" fill="none"/><path d="${circ({ ...eye, r: eye.r + g })}" fill="#000"/></mask></defs>` +
-    `<path d="${body}" fill="currentColor" mask="url(#S_${id})"/>` + `<path d="${circ(eye)}" fill="none"/>`;
+  // Pullar gövdenin akışına göre: her adımda kenar → orta → kenar zikzakı, ortada boylamasına çizgi (üçgen şerit, sitenin ağı gibi)
+  const scaled = (k = 0.62, g = 0.8) => () => {
+    const n = line.length, hl = o.head * 1.42; let acc = 0, next = 0, d = "", prevC = null; const S = [];
+    for (let i = 0; i < n; i++) {
+      if (i) acc += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
+      const ww = w(i / (n - 1));
+      if (acc >= next && ww > 5.5 && acc < L - hl * 1.15) {
+        const a = line[Math.max(0, i - 1)], b = line[Math.min(n - 1, i + 1)], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+        S.push({ p: line[i], nx: -(b[1] - a[1]) / m, ny: (b[0] - a[0]) / m, h: ww / 2 + 0.6 });
+        next = acc + ww * k;
+      }
+    }
+    const pt = (q, v) => `${(q.p[0] + q.nx * q.h * v).toFixed(2)} ${(q.p[1] + q.ny * q.h * v).toFixed(2)}`;
+    for (let j = 0; j + 1 < S.length; j++) {
+      const A = S[j], B = S[j + 1], C = { p: [(A.p[0] + B.p[0]) / 2, (A.p[1] + B.p[1]) / 2], nx: 0, ny: 0, h: 0 };
+      const c = pt(C, 0);
+      d += `M${pt(A, -1)}L${c}L${pt(B, -1)}M${pt(A, 1)}L${c}L${pt(B, 1)}`;
+      if (prevC) d += `M${prevC}L${c}`;
+      prevC = c;
+    }
+    return `<defs><mask id="S_${id}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/>` +
+      `<path d="${d}" stroke="#000" stroke-width="${g}" stroke-linejoin="round" fill="none"/></mask></defs>` +
+      `<path d="${body}${circ(eye)}" fill="currentColor" fill-rule="evenodd" mask="url(#S_${id})"/>`;
+  };
   return { L, w, eye, flat, withEye, scaled, tube: { pts: line, w, eye: [eye.x, eye.y, eye.r] } };
 }
 
@@ -92,7 +112,7 @@ const kp = (() => {
   const stem = bezier([[30, 96], [[30, 80], [30, 62], [30, 44]], [[30, 26], [41, 15], [56, 15]]], 160);
   const cx = 56, cy = 40, R0 = 25;
   const coil = Array.from({ length: 500 }, (_, i) => {
-    const th = (i / 499) * Math.PI * 2 * 1.18, r = R0 - 7.4 * (th / (Math.PI * 2)) * 1.55;
+    const th = (i / 499) * Math.PI * 2 * 1.13, r = R0 - 18.2 * (th / (Math.PI * 2)) ** 1.08;
     return [cx + r * Math.cos(-Math.PI / 2 + th), cy + r * Math.sin(-Math.PI / 2 + th), 0];
   });
   return resample([...stem, ...coil.slice(1)], 440);
@@ -101,20 +121,20 @@ const p2b = makeSnake("P2b", kp, { body: 11.5, swell: 0.08, tail: 40, tip: 1.8, 
 
 /* ───────── P3 · Düğüm p (yeni) ───────── */
 // Sap yukarı çıkar, göbeği çizer, sapın ÖNÜNDEN geçip dışarı çıkar; baş sola bakar. Önden geçen bölüm 3B'de gerçekten öndedir.
-const knotBase = bezier([[36, 97], [[36, 80], [36, 58], [36, 40]], [[36, 23], [47, 14], [61, 14]], [[76, 14], [86, 25], [86, 40]],
-  [[86, 55], [75, 65], [60, 65]], [[48, 65], [38, 60], [26, 58]], [[19, 57], [14, 54], [11, 49]]], 440);
-const knotLine = knotBase.map((p, i) => [p[0], p[1], i > 300 ? -7 * Math.exp(-(((p[0] - 36) / 11) ** 2)) : i < 180 ? 2 * Math.exp(-(((p[1] - 61) / 12) ** 2)) : 0]);
-const knot = makeSnake("P3a", knotLine, { body: 12, swell: 0.1, tail: 40, tip: 1.8, head: 14.5, eyeSide: -1 });
-const knotSvg = (scaledLook) => () => {
-  // Önden geçen bölümün çevresinde, arkadaki sapta ince boşluk
-  const over = knotLine.map((_, i) => i).filter((i) => i > 300 && knotLine[i][0] < 50);
-  const pts = over.map((i) => knotLine[i]), t0 = over[0] / 439, t1 = over[over.length - 1] / 439;
-  const gap = taperRing(pts, (t) => knot.w(t0 + (t1 - t0) * t) + 5.2).d;
-  const front = taperRing(knotLine.slice(over[0]), (t) => knot.w(t0 + (1 - t0) * t)).d;
-  const id = scaledLook ? "K2" : "K1";
+const knotBase = bezier([[41, 97], [[41, 80], [41, 58], [41, 40]], [[41, 24], [51, 15], [64, 15]], [[78, 15], [88, 25], [88, 39]],
+  [[88, 53], [78, 62], [64, 62]], [[52, 62], [44, 60], [30, 57.5]], [[19, 55.5], [11, 53], [6, 48]]], 440);
+const knotLine = knotBase.map((p, i) => [p[0], p[1], i > 300 ? -7 * Math.exp(-(((p[0] - 41) / 11) ** 2)) : i < 180 ? 2 * Math.exp(-(((p[1] - 59) / 12) ** 2)) : 0]);
+const knot = makeSnake("P3a", knotLine, { body: 11.5, swell: 0.08, tail: 40, tip: 2, head: 13.5, neck: 0.86, eyeSide: -1 });
+const knotSvg = (withEyeLook) => () => {
+  // Önden geçen bölümün çevresinde yalnızca alttaki SAPTA ince boşluk; göbek ve ön gövde kesilmez
+  const N = knotLine.length - 1, W = (a, b) => (t) => knot.w((a + (b - a) * t) / N);
+  const over = knotLine.map((_, i) => i).filter((i) => i > 300 && knotLine[i][0] < 55 && knotLine[i][0] > 27);
+  const iB = knotLine.findIndex((p) => p[1] < 44); // sapın düz bölümü burada biter
+  const gap = taperRing(over.map((i) => knotLine[i]), (t) => W(over[0], over[over.length - 1])(t) + 5).d;
+  const id = withEyeLook ? "K2" : "K1";
   return `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/><path d="${gap}" fill="#000"/></mask></defs>` +
-    `<g mask="url(#${id})"><path d="${taperRing(knotLine.slice(0, over[0] + 1), (t) => knot.w(t * t0)).d}" fill="currentColor"/></g>` +
-    `<path d="${front}${scaledLook ? circ(knot.eye) : ""}" fill="currentColor" fill-rule="evenodd"/>`;
+    `<path d="${taperRing(knotLine.slice(0, iB + 1), W(0, iB)).d}" fill="currentColor" mask="url(#${id})"/>` +
+    `<path d="${taperRing(knotLine.slice(iB), W(iB, N)).d}${withEyeLook ? circ(knot.eye) : ""}" fill="currentColor" fill-rule="evenodd"/>`;
 };
 
 export const DIRS = [
@@ -129,13 +149,13 @@ export const MARKS = [
   { id: "P1b", dir: "P1", name: "p-piton · ağır", note: "Apekon ağırlığı: kalın tek kütle, kısa ve küt kuyruk. 16 px'te en sağlam duran.",
     svg: p1h.withEye, icon: p1h.withEye, fav: p1h.flat, tube: p1h.tube },
   { id: "P1c", dir: "P1", name: "p-piton · pullu", note: "Pullar sitenin üçgen ağı, düzgün silüetin içine oyulmuş. Küçükte düz silüete döner; 3B'de ağ dili.",
-    svg: p1s.scaled(6.2, 0.85), icon: p1s.withEye, fav: p1s.flat, tube: { ...p1s.tube, mesh: true } },
+    svg: p1s.scaled(0.6, 0.8), icon: p1s.withEye, fav: p1s.flat, tube: { ...p1s.tube, mesh: true } },
   { id: "P2a", dir: "P2", name: "Kangal", note: "İki tur; aralıklar eşit, gövde dışa doğru kalınlaşır. Profil yuvarlağına tam oturur.",
     svg: p2.withEye, icon: p2.withEye, fav: p2.flat, tube: p2.tube },
   { id: "P2b", dir: "P2", name: "Kangal p", note: "Sap yukarı çıkar, göbekte içe doğru kangal olur; baş merkezde dinlenir.",
     svg: p2b.withEye, icon: p2b.withEye, fav: p2b.flat, tube: p2b.tube },
   { id: "P2c", dir: "P2", name: "Kangal · pullu", note: "Kangalın pulları üçgen ağ: sahnenin küresiyle aynı malzeme.",
-    svg: p2s.scaled(5.6, 0.8), icon: p2s.withEye, fav: p2s.flat, tube: { ...p2s.tube, mesh: true } },
+    svg: p2s.scaled(0.6, 0.75), icon: p2s.withEye, fav: p2s.flat, tube: { ...p2s.tube, mesh: true } },
   { id: "P3a", dir: "P3", name: "Düğüm p", note: "Gövde sapın önünden geçer, baş dışarıda sola bakar. Geçişteki ince boşluk derinlik verir.",
     svg: knotSvg(true), icon: knotSvg(true), fav: knotSvg(false), tube: knot.tube },
 ];
