@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satır 01 · Müşteri yolu · inceleme</title>
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #000; color: #f4f2ee; font: 15px/1.55 Inter, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 28px 120px; }
+  h1 { font: 300 56px/1 Outfit; letter-spacing: -.04em; margin: 0; }
+  .lede { color: rgba(244,242,238,.66); max-width: 62ch; margin: 14px 0 0; }
+  h2 { font: 400 30px/1.1 Outfit; letter-spacing: -.02em; margin: 72px 0 6px; }
+  h2 + p { color: rgba(244,242,238,.6); margin: 0 0 22px; }
+  /* Profil benzetimi */
+  .phone { width: 420px; border: 1px solid #262628; border-radius: 34px; padding: 22px 0 0; background: #000; }
+  .prof { display: flex; gap: 18px; align-items: center; padding: 0 18px 16px; }
+  .prof .av { width: 74px; height: 74px; border-radius: 50%; background: #000 url(assets/mark-white.svg) center / 30px no-repeat; border: 1px solid #333; }
+  .prof b { font: 600 15px Inter; } .prof span { color: #9a9a9a; font-size: 13px; display: block; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .grid div { aspect-ratio: 3/4; overflow: hidden; background: #111; }
+  .grid img { width: 100%; height: 100%; object-fit: cover; }
+  .grid .old { background: #161617; }
+  .side { display: flex; gap: 48px; align-items: flex-start; flex-wrap: wrap; }
+  .side .notes { flex: 1; min-width: 280px; color: rgba(244,242,238,.72); }
+  /* Carousel */
+  .post { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; margin-top: 18px; }
+  .strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .strip img { width: min(560px, 80vw); aspect-ratio: 4/5; scroll-snap-align: start; border-radius: 4px; cursor: zoom-in; }
+  .cap { white-space: pre-line; color: rgba(244,242,238,.78); font-size: 14px; }
+  .cap b { display: block; color: #fff; font-weight: 600; margin-bottom: 6px; }
+  .alt { margin-top: 14px; font-size: 13px; color: rgba(244,242,238,.5); }
+  .stories { display: flex; gap: 18px; flex-wrap: wrap; }
+  .stories img { width: 300px; aspect-ratio: 9/16; border-radius: 14px; cursor: zoom-in; }
+  dialog { border: 0; padding: 0; background: transparent; } dialog::backdrop { background: rgba(0,0,0,.92); }
+  dialog img { max-height: 94vh; max-width: 94vw; display: block; }
+  .miss { color: #c4202f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Satır 01 · Müşteri yolu</h1>
+  <p class="lede">Üç gönderi, profilde yan yana. Satırın hikâyesini küre anlatıyor: dağılıyor, şekilleniyor, bütünleşiyor. Görsellere tıklayınca tam boy açılır. Kareler <code>out/</code> klasöründen okunur; yeniden üretmek için <code>node render.mjs</code>.</p>
+
+  <h2>Profilde</h2>
+  <p>Instagram profil ızgarası 3:4 kırpar. Yükleme sırası sağdan sola: önce Kanıt, sonra Yöntem, en son Sorun (en solda o durur).</p>
+  <div class="side">
+    <div class="phone">
+      <div class="prof"><div class="av"></div><div><b>pitonstudios</b><span>Dijital çözümler, otomasyonlar ve yapay zekâ</span></div></div>
+      <div class="grid">
+        <div><img src="out/1-sorun-s1.png" alt=""></div><div><img src="out/2-yontem-s1.png" alt=""></div><div><img src="out/3-kanit-s1.png" alt=""></div>
+        <div class="old"></div><div class="old"></div><div class="old"></div>
+      </div>
+    </div>
+    <div class="notes" id="notes"></div>
+  </div>
+
+  <div id="posts"></div>
+
+  <h2>Story'ler</h2>
+  <p>Her gönderiyle aynı gün, gönderiye çağıran kısa versiyon. Üst 270 px ve alt 672 px arayüze ayrıldı.</p>
+  <div class="stories" id="stories"></div>
+</div>
+<dialog id="z"><img alt=""></dialog>
+<script>
+  const POSTS = [["1-sorun", "1 · Sorun"], ["2-yontem", "2 · Yöntem"], ["3-kanit", "3 · Kanıt"]];
+  const host = document.getElementById("posts"), st = document.getElementById("stories");
+  (async () => {
+    const report = await fetch("out/report.json").then((r) => r.json()).catch(() => ({}));
+    for (const [id, name] of POSTS) {
+      const meta = await fetch(`posts/${id}.json`).then((r) => r.json()).catch(() => null);
+      const sec = document.createElement("section");
+      sec.innerHTML = `<h2>${name}</h2><p>3 kare, 4:5. Yana kaydırın.</p>
+        <div class="post"><div class="strip">${["s1", "s2", "s3"].map((s) => `<img src="out/${id}-${s}.png" alt="${meta?.alt?.[["s1","s2","s3"].indexOf(s)] ?? ""}">`).join("")}</div>
+        <div><div class="cap"><b>pitonstudios</b>${meta ? meta.caption : '<span class="miss">caption yok</span>'}</div>
+        <div class="alt">${meta ? meta.alt.map((a, i) => `${i < 3 ? "Kare " + (i + 1) : "Story"}: ${a}`).join("<br>") : ""}</div></div></div>`;
+      host.append(sec);
+      st.insertAdjacentHTML("beforeend", `<img src="out/${id}-story.png" alt="${meta?.alt?.[3] ?? ""}">`);
+    }
+    const ids = Object.keys(report).filter((k) => !k.startsWith("_"));
+    const bad = ids.filter((k) => report[k].length);
+    document.getElementById("notes").innerHTML = `<p><b>Denetim:</b> ${ids.length} kare, ${bad.length ? `<span class="miss">${bad.length} karede sorun</span>` : "hepsi temiz"} (font ≥ 20 px, güvenli alan, çakışma, gerçek piksele karşı kontrast).</p>
+      <p>Sol: dağılan küre, kullanıcı siteden düşüyor. Orta: tel kafes, yol kuruluyor. Sağ: bütün küre, çalışan site.</p>`;
+  })();
+  const z = document.getElementById("z");
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(".strip img, .stories img, .grid img")) { z.querySelector("img").src = e.target.src; z.showModal(); }
+    else if (e.target.closest("dialog")) z.close();
+  });
+</script>
+</body>
+</html>

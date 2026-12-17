@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>2 · Yöntem</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  /* ── Kapak: sahne yukarı kayar, başlıkla küre arasında ≥ 60 px ── */
+  .cover .scene { object-position: 50% 40%; transform: translateY(-190px); }
+  .cover .copy { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  .cover .copy p { margin-top: 26px; max-width: 26ch; }
+  .story.cover .copy { bottom: calc(var(--bottom) + 110px); }
+  .story.cover .scene { transform: translateY(-435px) scale(.62); transform-origin: 50% 50%;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 98%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 98%); }
+
+  /* ── s2: tek ışık eğrisi ── */
+  .path-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; }
+  .beam { position: absolute; left: 0; top: 0; width: 100%; height: 420px; object-fit: cover; object-position: 50% 0; opacity: .3; z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 100%); }
+  .s2 .head { position: absolute; left: var(--x); top: 176px; z-index: 3; }
+  .step { position: absolute; left: 388px; right: var(--x); z-index: 3; }
+  .step .n { font: 400 22px/1 Outfit; letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .step h3 { margin-top: 10px; }
+  .step p { margin-top: 8px; max-width: 24em; }
+
+  /* ── s3: telefon ── */
+  .phone { position: absolute; z-index: 3; width: 380px; height: 820px; right: var(--x); top: 380px; border-radius: 52px; padding: 9px;
+    background: #0c0c0d; border: 1.5px solid rgba(244,242,238,.26);
+    box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.8), 0 0 120px rgba(244,242,238,.06); }
+  .phone img { width: 100%; height: 100%; border-radius: 43px; object-fit: cover; object-position: 50% 0; }
+  .glow { position: absolute; z-index: 1; width: 900px; height: 900px; right: -230px; top: 190px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(244,242,238,.10), rgba(244,242,238,0)); }
+  .s3 .head { position: absolute; left: var(--x); top: 176px; z-index: 3; }
+  .s3 .lead { position: absolute; left: var(--x); top: 410px; width: 420px; z-index: 3; }
+
+  /* ── story ── */
+  .story.cover .copy p { max-width: 28ch; }
+</style>
+</head>
+<body>
+
+  <!-- s1 · kapak -->
+  <div class="post cover" data-id="2-yontem-s1">
+    <img class="scene" src="../assets/sekil-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <span class="wordmark">piton</span><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Önce yol,<br><span class="later">sonra tasarım.</span></h1>
+      <p class="t-body dim">Siteyi çizmeden önce ziyaretçinin yolunu kuruyoruz.</p>
+    </div>
+    <div class="foot"><img src="../assets/mark-white.svg" alt=""><span class="no">02</span><span>Müşteri yolu</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <!-- s2 · dört adım -->
+  <div class="post s2" data-id="2-yontem-s2">
+    <img class="beam" src="../assets/sekil-feed.jpg" alt="">
+    <svg class="path-svg" viewBox="0 0 1080 1350" aria-hidden="true">
+      <defs>
+        <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="1160" y1="300" x2="240" y2="1190">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".14" stop-color="#fff" stop-opacity=".55"/>
+          <stop offset=".4" stop-color="#fff" stop-opacity=".95"/>
+          <stop offset=".75" stop-color="#fff" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="g2c" gradientUnits="userSpaceOnUse" x1="1160" y1="300" x2="240" y2="1190">
+          <stop offset="0" stop-color="#7fb8ff" stop-opacity="0"/>
+          <stop offset=".3" stop-color="#7fb8ff" stop-opacity=".55"/>
+          <stop offset=".7" stop-color="#ffb08a" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#ffb08a" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <path id="p2" d="M1200 270 C1133,278 910,307 800 320 C690,333 622,328 540 350 C458,372 364,401 310 451 C256,501 219,584 215 651 C211,718 283,784 285 851 C287,918 230,995 225 1051 C220,1108 250,1167 255 1190" fill="none" stroke="url(#g2)" stroke-width="12" filter="url(#b2)" opacity=".55"/>
+      <use href="#p2" transform="translate(-3 0)" fill="none" stroke="url(#g2c)" stroke-width="1.5" style="filter:none" opacity=".8"/>
+      <use href="#p2" transform="translate(3 0)" fill="none" stroke="url(#g2c)" stroke-width="1.5" style="filter:none" opacity=".5"/>
+      <path d="M1200 270 C1133,278 910,307 800 320 C690,333 622,328 540 350 C458,372 364,401 310 451 C256,501 219,584 215 651 C211,718 283,784 285 851 C287,918 230,995 225 1051 C220,1108 250,1167 255 1190" fill="none" stroke="url(#g2)" stroke-width="2.2" stroke-linecap="round"/>
+      <g>
+        <circle cx="310" cy="451" r="30" fill="#fff" opacity=".12" filter="url(#b3)"/>
+        <circle cx="215" cy="651" r="30" fill="#fff" opacity=".12" filter="url(#b3)"/>
+        <circle cx="285" cy="851" r="30" fill="#fff" opacity=".12" filter="url(#b3)"/>
+        <circle cx="225" cy="1051" r="30" fill="#fff" opacity=".12" filter="url(#b3)"/>
+        <g fill="#000" stroke="#f4f2ee" stroke-width="1.6">
+          <circle cx="310" cy="451" r="8"/><circle cx="215" cy="651" r="8"/><circle cx="285" cy="851" r="8"/><circle cx="225" cy="1051" r="8"/>
+        </g>
+        <g fill="none" stroke="rgba(244,242,238,.24)" stroke-width="1">
+          <circle cx="310" cy="451" r="19"/><circle cx="215" cy="651" r="19"/><circle cx="285" cy="851" r="19"/><circle cx="225" cy="1051" r="19"/>
+        </g>
+      </g>
+    </svg>
+    <span class="wordmark">piton</span><span class="count">2 / 3</span>
+    <div class="head"><h2 class="t-h1">Dört adımda <span class="later">müşteri yolu.</span></h2></div>
+    <div class="step" style="top:440px"><span class="n">01</span><h3 class="t-h3">Keşif</h3><p class="t-small dim">İşinizi, müşterinizi ve bugünkü sitenizi birlikte inceliyoruz.</p></div>
+    <div class="step" style="top:640px"><span class="n">02</span><h3 class="t-h3">Yapı</h3><p class="t-small dim">Sayfaları ziyaretçinin sorularına göre sıralıyoruz.</p></div>
+    <div class="step" style="top:840px"><span class="n">03</span><h3 class="t-h3">Tasarım ve geliştirme</h3><p class="t-small dim">Hızlı, mobil öncelikli, aramada bulunan site.</p></div>
+    <div class="step" style="top:1040px"><span class="n">04</span><h3 class="t-h3">Ölçüm</h3><p class="t-small dim">Arama, WhatsApp ve form talepleri kaynağıyla görünür.</p></div>
+    <div class="foot"><img src="../assets/mark-white.svg" alt=""><span class="no">02</span><span>Müşteri yolu</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <!-- s3 · telefon -->
+  <div class="post s3" data-id="2-yontem-s3">
+    <div class="glow"></div>
+    <svg class="path-svg" viewBox="0 0 1080 1350" aria-hidden="true">
+      <defs>
+        <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="-40" y1="1040" x2="610" y2="790">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#fff" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".95"/>
+        </linearGradient>
+        <linearGradient id="g3c" gradientUnits="userSpaceOnUse" x1="-40" y1="1040" x2="610" y2="790">
+          <stop offset="0" stop-color="#7fb8ff" stop-opacity="0"/>
+          <stop offset=".6" stop-color="#7fb8ff" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#ffb08a" stop-opacity=".5"/>
+        </linearGradient>
+        <filter id="b4" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="b5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <path id="p3" d="M-40 1040 C8,1037 165,1043 250 1020 C335,997 411,938 470 900 C529,862 580,808 602 790" fill="none" stroke="url(#g3)" stroke-width="12" filter="url(#b4)" opacity=".5"/>
+      <use href="#p3" transform="translate(0 -3)" fill="none" stroke="url(#g3c)" stroke-width="1.5" opacity=".8"/>
+      <use href="#p3" transform="translate(0 3)" fill="none" stroke="url(#g3c)" stroke-width="1.5" opacity=".5"/>
+      <path d="M-40 1040 C8,1037 165,1043 250 1020 C335,997 411,938 470 900 C529,862 580,808 602 790" fill="none" stroke="url(#g3)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="594" cy="797" r="26" fill="#fff" opacity=".2" filter="url(#b5)"/>
+      <circle cx="594" cy="797" r="7" fill="#000" stroke="#f4f2ee" stroke-width="1.6"/>
+    </svg>
+    <span class="wordmark">piton</span><span class="count">3 / 3</span>
+    <div class="head"><h2 class="t-h1">Telefonda da <span class="later">aynı yol.</span></h2></div>
+    <div class="lead"><p class="t-h3">Her adım tek elle, birkaç dokunuşla.</p></div>
+    <div class="phone"><img src="../assets/ambalaj-cini-mobile.webp" alt=""></div>
+    <div class="foot"><img src="../assets/mark-white.svg" alt=""><span class="no">02</span><span>Müşteri yolu</span></div>
+  </div>
+
+  <!-- story -->
+  <div class="post story cover" data-id="2-yontem-story">
+    <img class="scene" src="../assets/sekil-story.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <span class="wordmark">piton</span>
+    <div class="copy">
+      <h1 class="t-display">Önce yol,<br><span class="later">sonra tasarım.</span></h1>
+      <p class="t-body dim">Dört adım, profildeki gönderide.</p>
+    </div>
+    <div class="foot"><img src="../assets/mark-white.svg" alt=""><span class="no">02</span><span>Müşteri yolu</span></div>
+  </div>
+</body>
+</html>

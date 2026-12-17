@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>1 · Sorun</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  .copy { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  .copy p { margin-top: 26px; max-width: 30ch; }
+
+  /* s1 kapak: küre yukarı alınır, dökülen üçgenler başlığa değmez */
+  .cover .scene { transform: translateY(-175px); object-position: 50% 40%; -webkit-mask-image: linear-gradient(to bottom,#000 80%,transparent); }
+  .cover .copy { bottom: calc(var(--bottom) + 92px); }
+  .story.cover .scene { transform-origin: 533px 947px; transform: translateY(-359px) scale(.7); -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%); }
+  .story.cover .copy { bottom: 750px; }
+
+  /* s2 imza: teknik çizim açıklamaları */
+  .s2 .scene { transform-origin: 538px 671px; transform: translate(2px,-21px) scale(1.25); }
+  .s2 .veil { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 48%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%); }
+  .s2 svg { position: absolute; inset: 0; width: 1080px; height: 1350px; z-index: 2; }
+  .s2 svg .ln { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+  .s2 svg .dot { fill: var(--ink); }
+  .s2 svg .ring { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+  .co { position: absolute; width: 330px; z-index: 3; }
+  .co b { display: block; font: 400 36px/1.15 Outfit; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .co span { text-wrap: balance; display: block; font: 400 24px/1.4 Inter; color: var(--ink-2); }
+  .co.l { left: var(--x); } .co.r { right: var(--x); text-align: right; }
+  .co.t { bottom: calc(1350px - 338px); } .co.b { top: 974px; }
+  .s2 .head { bottom: calc(var(--bottom) + 92px); }
+
+  /* s3: sakin, dökülen parça */
+  .s3 .scene { transform-origin: 0 0; transform: translate(-460px,-1490px) scale(2); width: 1080px; height: 1350px; object-fit: fill; }
+  .s3 .top { position: absolute; inset: 0 0 auto 0; height: 240px; background: linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,0)); }
+  .s3 .copy { bottom: calc(var(--bottom) + 92px); }
+  .s3 .copy p { max-width: 24ch; }
+</style>
+</head>
+<body>
+  <div class="post cover" data-id="1-sorun-s1">
+    <img class="scene" src="../assets/dokulen-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <span class="wordmark">piton</span><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Ziyaretçi geliyor, <span class="later">telefon çalmıyor.</span></h1>
+      <p class="t-body dim">Müşteri sitede bir yerden düşüyor. Nereden düştüğünü kaydırarak görün.</p>
+    </div>
+    <div class="foot"><img src="../assets/mark-white.svg" alt=""><span class="no">01</span><span>Müşteri yolu</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s2" data-id="1-sorun-s2">
+    <img class="scene" src="../assets/eksik-feed.jpg" alt="">
+    <div class="veil"></div>
+    <svg viewBox="0 0 1080 1350" aria-hidden="true">
+      <g>
+        <path class="ln" d="M390 500 L300 350 H98"/><circle class="ring" cx="390" cy="500" r="13"/><circle class="dot" cx="390" cy="500" r="5"/>
+        <path class="ln" d="M690 500 L780 350 H982"/><circle class="ring" cx="690" cy="500" r="13"/><circle class="dot" cx="690" cy="500" r="5"/>
+        <path class="ln" d="M390 800 L300 950 H98"/><circle class="ring" cx="390" cy="800" r="13"/><circle class="dot" cx="390" cy="800" r="5"/>
+        <path class="ln" d="M690 800 L780 950 H982"/><circle class="ring" cx="690" cy="800" r="13"/><circle class="dot" cx="690" cy="800" r="5"/>
+      </g>
+    </svg>
+    <span class="wordmark">piton</span><span class="count">2 / 3</span>
+    <div class="co l t"><b>Dikkat</b><span>Ne yaptığınız ilk ekranda anlaşılıyor mu?</span></div>
+    <div class="co r t"><b>Güven</b><span>Gerçek işler ve iletişim görünür mü?</span></div>
+    <div class="co l b"><b>Aksiyon</b><span>Her sayfada tek net adım var mı?</span></div>
+    <div class="co r b"><b>Ölçüm</b><span>Talepler kaynağıyla görünüyor mu?</span></div>
+    <div class="copy head"><h2 class="t-h2">Ziyaretçi bu dört yerden <span class="later">düşüyor.</span></h2></div>
+    <div class="foot"><img src="../assets/mark-white.svg" alt=""><span class="no">01</span><span>Müşteri yolu</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s3" data-id="1-sorun-s3">
+    <img class="scene" src="../assets/dokulen-feed.jpg" alt="">
+    <div class="veil-bottom"></div><div class="top"></div>
+    <span class="wordmark">piton</span><span class="count">3 / 3</span>
+    <div class="copy">
+      <h2 class="t-display">İyi haber:<br><span class="later">dördü de<br>düzeltilebilir.</span></h2>
+      <p class="t-body dim">Sıradaki gönderide nasıl kurduğumuzu anlatıyoruz.</p>
+    </div>
+    <div class="foot"><img src="../assets/mark-white.svg" alt=""><span class="no">01</span><span>Müşteri yolu</span></div>
+  </div>
+
+  <div class="post story cover" data-id="1-sorun-story">
+    <img class="scene" src="../assets/dokulen-story.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <span class="wordmark">piton</span>
+    <div class="copy">
+      <h1 class="t-display">Ziyaretçi <span class="later">nereden düşüyor?</span></h1>
+      <p class="t-body dim">Dört kayıp noktası profildeki gönderide.</p>
+    </div>
+    <div class="foot"><img src="../assets/mark-white.svg" alt=""><span class="no">01</span><span>Müşteri yolu</span></div>
+  </div>
+</body>
+</html>
