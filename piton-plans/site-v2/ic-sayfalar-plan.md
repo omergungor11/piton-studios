@@ -1,5 +1,7 @@
 # site-v2 iç sayfalar: tasarım ve iş paketleri
 
+> **Geçersiz (2026-12-18):** Bu plandaki hafif iç sayfalar reddedildi. Geçerli yön `plan.md` karar tablosunda: iç sayfalar anasayfa motorunu kullanır.
+
 Durum: **onaylandı** (2026-12-17): proje detayı = üç fikir birlikte, Hakkımızda = iki fikir birlikte, gerçek rotalar branch üzerinde dönüştürülür. 404 = "Karanlıkta ara", sitenin siyah ve küreli dilinde; merceğin içinde 404 rakamlarının arkasından projeler akar (`404-secilen.html`). Mock'lar: `ic-sayfalar.html`. Referans: apekon.com/apekon-studio
 (hero cümlesi → beyaz özet → sayaçlı adımlar → tek mesajlı bölüm → iletişim + sonraki ürün → footer).
 

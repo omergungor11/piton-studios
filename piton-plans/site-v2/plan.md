@@ -37,6 +37,9 @@ değişen görsel katman.
 | C1 Bölümü bilen WhatsApp | Yapılacak, arayüzle aynı dilde |
 | C2 Bütçe cetveli | Anasayfada değil, hizmetler sayfasında |
 | C3 Footer formu | Yok, e-posta yeterli |
+| B3 sonrası (2026-12-18) | Arka yüz kaldırıldı; butonlar liquid glass; hizmet slayt çubukları kaldırıldı |
+| Muhatap figürü (2026-12-18) | "1 · Gölge" (`figur-fikirler.html`), saçlı; alttaki üçgenler kaydırmayla hareket eder |
+| İç sayfalar (2026-12-18) | Anasayfa motoruyla: ortak iskelet `src/components/home-v2/inner/shell.tsx`, her sayfa üçgen dağılmayla açılır. Taşınan yollar `not-on-v2.tsx` → `ENGINE_PAGES`. Yapılan: hizmetler, projeler, hakkımızda. Sıra: hizmet detay, proje detay (3 dil), blog, fiyatlar, SSS, iletişim, süreç, sektör/çözüm/şehir, hukuki, 404 |
 | A2 Sektör seçici, A3 Çizgiden koda | Ömer görüş belirtmedi, sorulacak |
 
 Proje sayfası örneği onaylandı (2026-12-17); sonuna footer'dan önce proje carousel'i eklendi.

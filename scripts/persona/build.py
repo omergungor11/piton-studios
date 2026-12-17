@@ -74,15 +74,6 @@ def head(p):
     d = smax(d, -capsule(q, (0, -0.532, 0.885), (0.185, -0.54, 0.77), 0.011, 0.012), 0.018)
     d = smax(d, -capsule(q, (0, -0.37, 0.89), (0, -0.44, 0.88), 0.018, 0.022), 0.03)
     d = smax(d, -capsule(q, (0, -0.71, 0.82), (0.08, -0.7, 0.79), 0.02), 0.08)
-    # kulak
-    e = q - V(0.715, 0.0, -0.1)
-    c, s = np.cos(0.4), np.sin(0.4)
-    e = np.stack([c * e[..., 0] - s * e[..., 2], e[..., 1], s * e[..., 0] + c * e[..., 2]], -1)
-    ear = ellipsoid(e, (0.04, 0.01, -0.02), (0.045, 0.2, 0.125))
-    ear = smax(ear, -ellipsoid(e, (0.085, 0.03, 0.0), (0.05, 0.125, 0.07)), 0.03)
-    ear = smin(ear, ellipsoid(e, (0.045, -0.15, 0.03), (0.035, 0.055, 0.045)), 0.03)
-    ear = smin(ear, ellipsoid(e, (0.05, -0.02, 0.085), (0.025, 0.04, 0.025)), 0.02)
-    d = smin(d, ear, 0.04)
     # boyun
     n = capsule(q, (0, -0.6, -0.22), (0, -1.9, -0.32), 0.38, 0.37)
     n = smin(n, capsule(q, (0.42, -0.42, -0.25), (0.12, -1.6, -0.02), 0.06, 0.05), 0.12)
@@ -91,15 +82,19 @@ def head(p):
 
 
 def hair(p):
+    """Gür, dalgalı, kulak memesi hizasında saç: kulakları örter, tutam tutam ayrılır, şapkanın içine doğru yatar."""
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]
     q = mirror(p)
-    grain = 0.008 * np.sin(q[..., 2] * 60 + 14 * np.sin(q[..., 1] * 5)) * np.sin(q[..., 1] * 17 + q[..., 0] * 9)
-    d = head_smooth(q) - 0.035 - grain
-    y, z = q[..., 1], q[..., 2]
-    line = 0.2 - 0.06 * step(y, -0.25, 0.5)  # yüz sınırı (z)
-    region = smax(z - line, -(y + 0.2 + 0.75 * step(-z, 0.12, 0.6)), 0.08)  # favori önde, ense arkada iner
-    around = -ellipsoid(q, (0.76, -0.02, -0.1), (0.16, 0.24, 0.17))  # kulak çevresi
-    nape = -(y + 0.62 + 0.1 * np.abs(q[..., 0]))
-    return smax(smax(smax(d, region, 0.05), around, 0.03), nape, 0.06)
+    turn = np.arctan2(x, z + 0.12)
+    flow = turn + 0.16 * np.sin(y * 4.2 + 1.3 * np.sin(turn * 2)) + 0.05 * np.sin(y * 11 + turn * 5)
+    lock = np.abs(np.sin(flow * 8.5)) ** 0.7  # tutam sırtı 1, arası 0
+    fine = np.sin(flow * 47 + 2 * np.sin(y * 6))
+    free = 1 - step(y, 0.2, 0.52)  # şapkanın altında serbest, içinde yatık
+    body = 0.035 + free * (0.075 + 0.03 * step(-y, -0.3, 0.1)) * (1 - 0.55 * step(-y, 0.1, 0.6))
+    d = head_smooth(q) - body - free * 0.05 * (lock - 0.5) - (0.004 + 0.005 * free) * fine
+    line = 0.36 - 0.34 * step(-y, -0.2, 0.3) + 0.04 * (lock - 0.5)  # şakaktan çeneye geri çekilir
+    hem = -0.22 - 0.46 * step(-z, -0.05, 0.6) - 0.08 * lock + 0.04 * np.sin(turn * 5 + 1)
+    return smax(smax(d, (z - line) * 0.7, 0.16), hem - y, 0.12)
 
 
 def head_smooth(q):
@@ -218,8 +213,8 @@ def mesh(sdf, low, high, cell, faces):
 
 
 PARTS = {
-    "skin": (head, (-0.95, -1.4, -1.15), (0.95, 1.2, 1.2), 0.0125, 32000),
-    "hair": (hair, (-0.95, -1.2, -1.2), (0.95, 1.2, 0.5), 0.016, 9000),
+    "skin": (head, (-0.95, -1.4, -1.15), (0.95, 1.2, 1.2), 0.0125, 24000),
+    "hair": (hair, (-1.1, -1.3, -1.35), (1.1, 1.2, 0.6), 0.013, 30000),
     "sweater": (sweater, (-0.95, -3.3, -0.95), (0.95, -1.0, 0.8), 0.018, 12000),
     "coat": (coat, (-1.98, -3.4, -1.15), (1.98, -1.25, 0.85), 0.017, 30000),
     "hat": (hat, (-1.4, 0.2, -1.65), (1.4, 1.65, 1.45), 0.014, 30000),
