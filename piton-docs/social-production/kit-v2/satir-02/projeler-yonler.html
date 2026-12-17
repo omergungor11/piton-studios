@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Satır 02 · Proje gönderileri: üç yön</title>
+<link rel="stylesheet" href="cihaz.css">
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  body { margin: 0; background: #1c1c1e; color: #f4f2ee; font: 16px/1.5 Inter, sans-serif; }
+  .wrap { padding: 48px 40px 120px; }
+  h1 { font: 300 48px/1 Outfit; letter-spacing: -.03em; margin: 0 0 10px; }
+  h2 { font: 400 30px/1.1 Outfit; margin: 64px 0 6px; }
+  p.n { color: rgba(244,242,238,.66); margin: 0 0 22px; max-width: 80ch; }
+  .set { display: flex; gap: 6px; align-items: flex-start; }
+  .z { width: calc(1080px * .4); height: calc(1440px * .4); overflow: hidden; flex: none; }
+  .z > .post { transform: scale(.4); transform-origin: 0 0; }
+
+  /* ── Gönderi tuvali (1080×1440, profil ızgarası 3:4) ── */
+  .post { position: relative; width: 1080px; height: 1440px; overflow: hidden; background: #000; color: #f4f2ee;
+    -webkit-font-smoothing: antialiased; --x: 98px; }
+  .post .lk { position: absolute; left: var(--x); top: 64px; height: 46px; }
+  .post .ct { position: absolute; right: var(--x); top: 72px; font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .post .ttl { font: 300 84px/1 Outfit; letter-spacing: -.035em; }
+  .post .sum { font: 400 30px/1.4 Inter; color: rgba(244,242,238,.68); max-width: 30ch; margin-top: 22px; }
+  .post .tg { font: 400 24px Inter; color: rgba(244,242,238,.5); margin-top: 26px; }
+  .abs { position: absolute; }
+
+  /* A · Vitrin: ışık altında cihaz ikilisi */
+  .A .spot { position: absolute; inset: 0; background: radial-gradient(60% 42% at 50% 34%, rgba(255,255,255,.13), rgba(255,255,255,0) 70%); }
+  .A .floor { position: absolute; left: 6%; right: 6%; top: 890px; height: 90px; background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.9), transparent 70%); filter: blur(10px); }
+  .A .txt { position: absolute; left: var(--x); right: var(--x); bottom: 96px; }
+
+  /* B · Üçlü set: büyük telefon, arkada sitenin kendi ekranı karanlık ve bulanık */
+  .B .bg { position: absolute; inset: -60px; background-size: cover; background-position: top; filter: blur(38px) brightness(.38) saturate(1.2); }
+  .B .txt { position: absolute; left: var(--x); right: var(--x); bottom: 92px; }
+  .B .ttl { font-size: 64px; }
+  .B .sum { font-size: 26px; }
+
+  /* C · Yakın plan: dev ekran kadrajdan taşar, başlık işi anlatır */
+  .C .head { position: absolute; left: var(--x); right: var(--x); top: 190px; font: 300 76px/1.04 Outfit; letter-spacing: -.035em; }
+  .C .head span { color: rgba(244,242,238,.4); }
+  .C .foot { position: absolute; left: var(--x); top: 400px; font: 400 26px Inter; color: rgba(244,242,238,.68); }
+  .C .foot b { font-weight: 500; color: #f4f2ee; }
+</style></head>
+<body><div class="wrap">
+<h1>Proje gönderileri: üç yön</h1>
+<p class="n">Cihazlar kodla çizildi (lisanslı mockup yok). Ekranlar sitedeki gerçek ekran görüntüleri; metinler sitedeki proje özetlerinden. Boyut 1080×1440 (profil ızgarası 3:4).</p>
+
+<h2>A · Vitrin</h2>
+<p class="n">Tek proje, tek kapak. Işık altında MacBook ve önünde iPhone; altta ad, özet, kullanılan teknoloji. Karuselin ilk karesi olur, içeride detay kareleri gelir.</p>
+<div class="set"><div class="z"><div class="post A">
+  <div class="spot"></div><div class="floor"></div>
+  <img class="lk" src="assets/piton-yatay-beyaz.svg" alt=""><span class="ct">1 / 4</span>
+  <div class="macbook abs" style="font-size:9.4px; left:60px; top:250px"><div class="lid"><img src="assets/ekran/nexos-investment.webp" alt=""><div class="gloss"></div></div><div class="base"></div></div>
+  <div class="iphone abs" style="font-size:2.5px; left:740px; top:470px"><img src="assets/ekran/nexos-investment-m.webp" alt=""><div class="gloss"></div></div>
+  <div class="txt"><div class="ttl">Nexos Investment</div><div class="sum">Sıfırdan özel emlak ilan ve yönetim sistemi: harita, çok dil, otomatik PDF/PPT teklif.</div><div class="tg">Next.js, PostgreSQL, Google Maps</div></div>
+</div></div></div>
+
+<h2>B · Üçlü set</h2>
+<p class="n">Profil ızgarasında bir satır = bir sektör. Her gönderi tek proje, aynı kurgu; arka plan o sitenin kendi renginden. Örnek satır: gayrimenkul.</p>
+<div class="set">
+  <div class="z"><div class="post B"><div class="bg" style="background-image:url(assets/ekran/nexos-investment.webp)"></div>
+    <img class="lk" src="assets/piton-yatay-beyaz.svg" alt=""><span class="ct">Gayrimenkul 1/3</span>
+    <div class="iphone abs" style="font-size:3.5px; left:365px; top:210px; transform:rotate(-6deg)"><img src="assets/ekran/nexos-investment-m.webp" alt=""><div class="gloss"></div></div>
+    <div class="txt"><div class="ttl">Nexos Investment</div><div class="sum">Harita, çok dil ve otomatik teklif üretimli ilan sistemi.</div></div></div></div>
+  <div class="z"><div class="post B"><div class="bg" style="background-image:url(assets/ekran/pampas-investment.webp)"></div>
+    <img class="lk" src="assets/piton-yatay-beyaz.svg" alt=""><span class="ct">Gayrimenkul 2/3</span>
+    <div class="iphone abs" style="font-size:3.5px; left:365px; top:210px; transform:rotate(-6deg)"><img src="assets/ekran/pampas-investment-m.webp" alt=""><div class="gloss"></div></div>
+    <div class="txt"><div class="ttl">Pampas Investment</div><div class="sum">Proje portföylü, çok dilli kurumsal site.</div></div></div></div>
+  <div class="z"><div class="post B"><div class="bg" style="background-image:url(assets/ekran/pinnacle-yatirim.webp)"></div>
+    <img class="lk" src="assets/piton-yatay-beyaz.svg" alt=""><span class="ct">Gayrimenkul 3/3</span>
+    <div class="iphone abs" style="font-size:3.5px; left:365px; top:210px; transform:rotate(-6deg)"><img src="assets/ekran/pinnacle-yatirim-m.webp" alt=""><div class="gloss"></div></div>
+    <div class="txt"><div class="ttl">Pinnacle Yatırım</div><div class="sum">Portföy ve danışmanlık hizmetlerini sergileyen kurumsal site.</div></div></div></div>
+</div>
+
+<h2>C · Yakın plan</h2>
+<p class="n">Başlık işi anlatır, cihaz kadrajdan taşar. Daha editoryal; "ne çözdük" sorusuna cevap veren gönderiler için.</p>
+<div class="set"><div class="z"><div class="post C">
+  <img class="lk" src="assets/piton-yatay-beyaz.svg" alt="">
+  <div class="head">Harita, çok dil, otomatik teklif. <span>Tek sistemde.</span></div>
+  <div class="macbook abs" style="font-size:15px; left:250px; top:560px"><div class="lid"><img src="assets/ekran/nexos-investment.webp" alt=""><div class="gloss"></div></div><div class="base"></div></div>
+  <div class="iphone abs" style="font-size:2.6px; left:98px; top:760px"><img src="assets/ekran/nexos-investment-m.webp" alt=""><div class="gloss"></div></div>
+  <div class="foot"><b>Nexos Investment</b> için sıfırdan geliştirildi</div>
+</div></div></div>
+</div></body></html>

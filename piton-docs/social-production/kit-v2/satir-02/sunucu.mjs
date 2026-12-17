@@ -7,9 +7,9 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
 const PREVIEWS = resolve(ROOT, "../../../../public/assets/previews");
-const TYPES = { ".html": "text/html", ".woff2": "font/woff2", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mp4": "video/mp4", ".woff2": "font/woff2", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png" };
 
-export async function sunucu() {
+export async function sunucu(port = 0) {
   const server = createServer(async (req, res) => {
     try {
       const u = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -20,6 +20,9 @@ export async function sunucu() {
       res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream" }); res.end(body);
     } catch { res.writeHead(404); res.end(); }
   });
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  await new Promise((r) => server.listen(port, "127.0.0.1", r));
   return { base: `http://127.0.0.1:${server.address().port}`, close: () => server.close() };
 }
+
+// Doğrudan çalıştırılırsa tarayıcı önizlemesi için açık kalır: node satir-02/sunucu.mjs [port]
+if (process.argv[1] === fileURLToPath(import.meta.url)) console.log((await sunucu(+process.argv[2] || 4520)).base);
