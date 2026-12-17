@@ -1,0 +1,180 @@
+import type { CSSProperties } from 'react';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { SITE } from '@/lib/site';
+
+// /v2 prototipi: taslağın (piton-v2/solv) kabuk işaretlemesi. Sınıf adları, öznitelikler ve sıra taslakla aynı kalmalı:
+// runtime (./runtime) her şeyi seçiciyle bulur. Davranış runtime'dadır, burada değil.
+
+const LINKEDIN = 'https://www.linkedin.com/company/piton-studios';
+const INSTAGRAM = 'https://instagram.com/pitonstudios';
+const BEHANCE = 'https://www.behance.net/pitonstudios';
+const FONT = { fontFamily: 'var(--hv2-outfit)' } as const;
+
+/** Taslaktaki "piton" kelime işareti: her harf üç satırlı bir rulo (kalın / ince / kalın), harf rulosu animasyonu için. */
+const WORDMARK: ReadonlyArray<readonly [string, number]> = [
+  ['p', 0],
+  ['i', 112],
+  ['t', 164],
+  ['o', 232],
+  ['n', 342],
+];
+
+export async function LoadingScreen() {
+  const t = await getTranslations('homeV2.loader');
+  return (
+    <div className="loading-screen" id="loading-screen">
+      <canvas className="loader__canvas" aria-hidden="true"></canvas>
+      <p className="loader__count" aria-hidden="true">
+        <span className="loader__count-value">000</span>
+        <span>{t('label')}</span>
+      </p>
+      <div className="loading-screen__logo-container">
+        <svg className="loading-screen__emblem" viewBox="0 0 89 103" role="progressbar" aria-label={t('aria')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
+          <path fill="#505050" d="M12 4h14a4 4 0 0 1 4 4v87a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM60 11a27 27 0 1 0 0 54 27 27 0 1 0 0-54z" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+export async function Header({ homeHref }: { homeHref: string }) {
+  const t = await getTranslations('homeV2.header');
+  const nav: ReadonlyArray<readonly [string, string]> = [
+    ['#about', t('about')],
+    ['#services', t('services')],
+    ['#products', t('projects')],
+    ['#industries', t('process')],
+    ['#footer', t('contact')],
+  ];
+  return (
+    <header className="header">
+      <div className="header__container">
+        <a href={homeHref} className="header__logo" aria-label={t('logoAria')} data-hover-say={t('logoSay')}>
+          <svg className="header__logo-img header__wordmark" viewBox="0 0 450 190.6" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false">
+            {WORDMARK.map(([letter, x], i) => (
+              <g key={letter} className="header__wordmark-track" style={{ '--i': String(i) } as CSSProperties}>
+                {[
+                  [0, 700],
+                  [196, 200],
+                  [392, 700],
+                ].map(([y, weight]) => (
+                  <g key={y} transform={`translate(0 ${y})`}>
+                    <text x={x} y="154" style={FONT} fontSize="170" fontWeight={weight}>
+                      {letter}
+                    </text>
+                  </g>
+                ))}
+              </g>
+            ))}
+          </svg>
+        </a>
+        <nav className="header__nav" id="site-nav" aria-label={t('navAria')}>
+          <ul className="header__nav-list">
+            {nav.map(([href, label]) => (
+              <li key={href} className="header__nav-item" data-surface-own="">
+                <a href={href} className="header__nav-link" data-letter-roll="" data-cut="">{label}</a>
+              </li>
+            ))}
+          </ul>
+          <a href={`mailto:${SITE.email}`} className="header__nav-email btn-white">{SITE.email}</a>
+          <ul className="header__nav-social">
+            <li>
+              <a href={LINKEDIN} lang="en" target="_blank" rel="noopener">LinkedIn</a>
+            </li>
+            <li>
+              <a href={INSTAGRAM} lang="en" target="_blank" rel="noopener">Instagram</a>
+            </li>
+          </ul>
+        </nav>
+        <div className="header__actions">
+          <a href={`mailto:${SITE.email}`} className="header__email btn-white" data-copy-email="" data-magnetic="" data-magnetic-pull="0.35" data-magnetic-reach="220" data-magnetic-field="165" data-tooltip-title={t('bookTip')}>{SITE.email}</a>
+          <button className="header__menu-toggle btn-white" aria-label={t('menuToggle')} aria-controls="site-nav" aria-expanded="false">
+            <span className="header__menu-text">{t('menu')}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export async function FrameBottom() {
+  const t = await getTranslations('homeV2.frame');
+  return (
+    <div className="frame__bottom">
+      <div className="frame__start">
+        <a href="#" className="page-emblem" aria-label={t('toTop')} data-tooltip-title={t('toTop')}>
+          <span className="page-emblem__marks" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="page-emblem__mark--brand" src="/v2/icons/mark-white.svg" alt="" width={26} height={30} />
+            {' '}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="page-emblem__mark--founder" src="/v2/icons/star-white.svg" alt="" width={30} height={30} />
+          </span>
+        </a>
+        <div className="frame__section" aria-hidden="true" hidden>
+          <span className="frame__section-number" hidden></span>
+          <span className="frame__section-label"></span>
+        </div>
+      </div>
+      <div className="frame__end">
+        <div className="frame__player"></div>
+        <div className="page-tools"></div>
+      </div>
+    </div>
+  );
+}
+
+export async function Footer() {
+  const t = await getTranslations('homeV2.footer');
+  const common = await getTranslations('common');
+  return (
+    <footer className="footer" id="footer" data-autoscroll-stop="3" data-autoscroll-ease="flow" role="contentinfo" data-reveal-line="0.3">
+      <div className="footer__content">
+        <div className="footer__row">
+          <div className="footer__middle">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/v2/icons/mark-white.svg" alt={t('emblemAlt')} width={89} height={103} />
+          </div>
+        </div>
+        <div className="footer__contact">
+          <button type="button" className="footer__email" data-reveal="triangles" data-triangle-button="" data-email={SITE.email} data-tooltip-title={t('copyTip')} aria-label={t('copyAria', { email: SITE.email })}>{SITE.email}</button>
+          <div className="footer__contact-status">
+            <span className="footer__copied" aria-live="polite"></span>
+          </div>
+        </div>
+        <p className="footer__tagline">{t('tagline')}</p>
+        <div className="footer__meta">
+          <ul className="footer__social-links" data-reveal="fade">
+            <li>
+              <a href={LINKEDIN} lang="en" target="_blank" rel="noopener">LinkedIn</a>
+            </li>
+            <li>
+              <a href={INSTAGRAM} lang="en" target="_blank" rel="noopener">Instagram</a>
+            </li>
+            <li>
+              <a href={BEHANCE} lang="en" target="_blank" rel="noopener">Behance</a>
+            </li>
+          </ul>
+          <ul className="footer__quick-links" data-reveal="fade">
+            <li>
+              <Link href="/terms" className="footer__link">{common('terms')}</Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="footer__link">{common('privacy')}</Link>
+            </li>
+            <li>
+              <a href="#" className="footer__link cookie-consent-banner-open" aria-haspopup="dialog">{common('cookies')}</a>
+            </li>
+            <li>
+              <span className="footer__link">
+                {'© '}
+                <span className="footer__year">{new Date().getFullYear()}</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}

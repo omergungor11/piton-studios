@@ -5744,5 +5744,188 @@
         }
       }
     }
+  },
+  "homeV2": {
+    "meta": {
+      "title": "Ana sayfa V2 · Yerel prototip — Piton",
+      "description": "Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz. Web, mobil, e-ticaret, AI entegrasyonu ve SEO."
+    },
+    "skip": "İçeriğe geç",
+    "loader": {
+      "label": "Yükleniyor",
+      "aria": "Piton yükleniyor"
+    },
+    "header": {
+      "logoAria": "Piton ana sayfa",
+      "logoSay": "Ana sayfa",
+      "navAria": "Ana menü",
+      "about": "Hakkımızda",
+      "services": "Hizmetler",
+      "projects": "Projeler",
+      "process": "Süreç",
+      "contact": "İletişim",
+      "menu": "Menü",
+      "menuToggle": "Menüyü aç/kapat",
+      "bookTip": "Görüşme planlayın"
+    },
+    "frame": {
+      "toTop": "Başa dön"
+    },
+    "hero": {
+      "h1": "Piton: Lefkoşa, KKTC merkezli dijital stüdyo. Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz. Web, mobil, e-ticaret, AI entegrasyonu ve SEO.",
+      "location": "Lefkoşa, KKTC · Dijital stüdyo",
+      "title": "Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz.",
+      "insight": "açılış"
+    },
+    "studio": {
+      "text": "Tasarım, kod ve yapay zekâ. Fikirden yayına, tek ekip.",
+      "insight": "giriş"
+    },
+    "about": {
+      "label": "Hakkımızda",
+      "line1": "Tasarımı çizen ekip,",
+      "line2": "kodu da yazan ekip.",
+      "copy": "Projenizin her adımında yanınızdayız: fikirden yayına, tasarımdan koda kadar. Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz. Startup’tan kurumsal markaya her ölçekte; hız, kalite ve ölçülebilir iş değeriyle."
+    },
+    "services": {
+      "label": "Hizmetler",
+      "insight": "Hizmetler",
+      "h1": "Fikirden",
+      "h2": "yayına,",
+      "h3": "tek ekip.",
+      "intro": "Piton’un {count} hizmetinden öne çıkan beşi. Web sitesi, uygulama, e-ticaret ya da yapay zekâ: ihtiyacınızı birlikte netleştirelim."
+    },
+    "products": {
+      "label": "Projeler",
+      "heading": "Seçilmiş projeler",
+      "speedSay": "Üç proje, sırayla.",
+      "status": {
+        "nexos": "Web App · {year}",
+        "ambalaj": "E-ticaret · {year}",
+        "velair": "3D · Konsept · {year}"
+      },
+      "link": {
+        "contact": "Benzer bir proje konuşalım",
+        "site": "Siteyi inceleyin",
+        "experience": "Deneyimi inceleyin"
+      }
+    },
+    "process": {
+      "label": "Süreç",
+      "heading": "Belirsizlik yok: altı adımda fikirden yayına",
+      "note": "Her projede aynı akışı izliyoruz.",
+      "chips": {
+        "1": {
+          "a": "İhtiyaç ve hedefler",
+          "b": "Rakip analizi"
+        },
+        "2": {
+          "a": "Net fiyat bandı",
+          "b": "Yazılı kapsam"
+        },
+        "3": {
+          "a": "Wireframe’den arayüze",
+          "b": "Onay turları"
+        },
+        "4": {
+          "a": "Projeye uygun teknoloji",
+          "b": "Haftalık çalışan sürüm"
+        },
+        "5": {
+          "a": "SEO ve performans kontrolü",
+          "b": "Birlikte doğrulama"
+        },
+        "6": {
+          "a": "Bakım",
+          "b": "İçerik",
+          "c": "Veriye dayalı iterasyon"
+        }
+      },
+      "prompt": "Önce bir saatlik sohbet, yükümlülük yok.",
+      "cta1": "Projenizi",
+      "cta2": "konuşalım."
+    },
+    "numbers": {
+      "label": "Rakamlar",
+      "insight": "Rakamlar",
+      "unit": "proje",
+      "aside": "(Rakamlarla)",
+      "portraitAlt": "Nexos Investment, Ambalaj Cini ve VELAIR mobil ekranları",
+      "tickle": "Merhaba.",
+      "statement": "Portfolyomuzda {projects} proje var; bir kısmı konsept çalışmamız. {services} hizmet, {sectors} sektör, {languages} dilde yayın: Türkçe, İngilizce ve Rusça."
+    },
+    "footer": {
+      "emblemAlt": "Piton işareti",
+      "copyTip": "E-posta adresini kopyala",
+      "copyAria": "E-posta adresini kopyala: {email}",
+      "tagline": "Lefkoşa · KKTC — tasarım, kod ve yapay zekâ ile dijital stüdyo."
+    },
+    "rt": {
+      "player": {
+        "prev": "Önceki şarkı",
+        "next": "Sonraki şarkı",
+        "loading": "Yükleniyor...",
+        "upload": "Kendi şarkını çal",
+        "badFile": "Lütfen geçerli bir MP3 dosyası yükleyin.",
+        "playFailed": "Yüklenen dosya çalınamadı. Lütfen tekrar deneyin.",
+        "ownSong": "Senin şarkın: {name}",
+        "noMic": "Kullanılabilir mikrofon yok",
+        "micDenied": "Mikrofon erişimine izin verilmedi",
+        "micOn": "Mikrofonunu kullan",
+        "micOff": "Mikrofonu kapat",
+        "micListening": "Mikrofonun dinleniyor"
+      },
+      "say": {
+        "idle": "Hâlâ orada mısın?",
+        "back": "Aa, merhaba.",
+        "dizzy": "Yavaş…",
+        "late": "Geç saate kadar mı çalışıyorsun?",
+        "waves": "Dalgaları buldun.",
+        "loop": "Yine mi?",
+        "secret": "Buldun.",
+        "bye": "Yine bekleriz. Piton"
+      },
+      "backToTop": "Başa dön",
+      "email": {
+        "copy": "E-posta adresini kopyala",
+        "follow": "Görüşmek üzere.",
+        "copied": "E-posta kopyalandı"
+      },
+      "volume": {
+        "mute": "Müziğin sesini kapat",
+        "unmute": "Müziğin sesini aç",
+        "play": "Müziği çal"
+      },
+      "scroll": {
+        "aria": "Sayfayı benim için kaydır",
+        "tip": "Benim için kaydır",
+        "stopAria": "Kaydırmayı durdur",
+        "stop": "Durdur",
+        "restart": "Turu yeniden başlat",
+        "join": "Tura katıl",
+        "countdown": "{n} sn içinde başlıyor"
+      },
+      "loader": {
+        "failed": "İçerik yüklenemedi. Lütfen sayfayı yenileyin."
+      },
+      "events": {
+        "playKey": "Çalmak için tıkla ya da M’ye bas",
+        "play": "Çalmak için tıkla"
+      },
+      "cookie": {
+        "title": "Çerezler",
+        "hide": "Seçenekleri gizle",
+        "text": "Analitik ve pazarlama çerezleri siz izin vermedikçe kapalı kalır.",
+        "privacy": "Gizlilik politikası",
+        "categories": "Çerez kategorileri",
+        "necessary": "Zorunlu",
+        "analytics": "Analitik",
+        "marketing": "Pazarlama",
+        "rejectAll": "Tümünü reddet",
+        "acceptAll": "Tümünü kabul et",
+        "customize": "Özelleştir",
+        "save": "Seçimi kaydet"
+      }
+    }
   }
 }

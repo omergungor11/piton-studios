@@ -1,0 +1,91 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { setRuntimeStrings } from './runtime/core/strings';
+import { installRuntimeTracker } from './runtime-tracker';
+
+/**
+ * /v2 prototipi: taslağın runtime'ını (./runtime, DOM'u sınıf/data-* ile bulan tekil sistemler) sayfa ömrüne bağlar.
+ *
+ * - Başlatma bir tick ertelenir: React StrictMode (dev) efekti mount → cleanup → mount çalıştırır, runtime'ın modül düzeyi
+ *   kodu ise yalnızca gerçek bir mount'ta değerlendirilmeli.
+ * - Başlamadan önce `installRuntimeTracker` tarayıcı API'lerini sarar; çıkışta `shutdown()` (Lenis, ScrollTrigger, gsap)
+ *   ve tracker (dinleyici, rAF/zamanlayıcı, observer, WebGL, ses) her şeyi geri alır.
+ * - Runtime modülleri bir kez değerlendirilir ve kapatıldıktan sonra yeniden başlatılamaz; kapatılmış bir belgede /v2'ye
+ *   istemci içi dönüş sayfayı yeniler (dev-only prototip için bilinçli, bkz. `used`).
+ * - Sitenin SmoothScroll/Preloader/SnakeScroll/RevealObserver bileşenleri bu rotada kendilerini kapatır
+ *   (components/home-v2/not-on-v2.tsx), runtime kendi Lenis ve yükleme ekranını kurar.
+ *
+ * Ses: public/v2/sounds altındaki 4 parçanın ve click.ogg'nin lisansı DOĞRULANMADI (taslak EKSIKLER.md). Ses anahtarı çalışır,
+ * ama lisans netleşmeden bu rota canlıya çıkmaz.
+ */
+let used = false;
+
+type Runtime = typeof import('./runtime/boot');
+
+export default function RuntimeHost({ strings }: { strings: Record<string, string> }) {
+  const stringsRef = useRef(strings);
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>('.hv2');
+    if (!root) return;
+
+    let cancelled = false;
+    let started = false;
+    let runtime: Runtime | null = null;
+    let uninstall: (() => void) | null = null;
+    const html = document.documentElement;
+    const hadGtag = 'gtag' in window;
+    // Sitenin reveal sistemi (globals.css) bu rotada kapalı; öğeleri gizli başlatan sınıflar taslakla çakışmasın, çıkışta geri gelir.
+    const hadRevealReady = html.classList.contains('reveal-ready');
+    const hadPreloading = html.classList.contains('is-preloading');
+
+    const stop = () => {
+      try {
+        runtime?.shutdown();
+      } finally {
+        uninstall?.();
+        uninstall = null;
+        html.classList.remove('hv2-active');
+        if (hadRevealReady) html.classList.add('reveal-ready');
+        if (hadPreloading) html.classList.add('is-preloading');
+        html.style.removeProperty('--scrollbar-gutter');
+        html.style.removeProperty('font-size');
+        document.body.style.removeProperty('overflow');
+        if (!hadGtag) {
+          const w = window as unknown as Record<string, unknown>;
+          delete w.gtag;
+          delete w.dataLayer;
+        }
+      }
+    };
+
+    const timer = window.setTimeout(async () => {
+      if (used) {
+        window.location.reload();
+        return;
+      }
+      used = true;
+      started = true;
+      html.classList.add('hv2-active');
+      html.classList.remove('reveal-ready', 'is-preloading');
+      // Taslağın <head> betiği: dar ekranda menü kipi, ilk boyamadan önce.
+      if (window.matchMedia('(max-width: 1023px)').matches) root.classList.add('menu-mode');
+      setRuntimeStrings(stringsRef.current);
+      uninstall = installRuntimeTracker();
+      runtime = await import('./runtime/boot');
+      if (cancelled) {
+        stop();
+        return;
+      }
+      runtime.boot();
+    }, 0);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      if (started && runtime) stop();
+    };
+  }, []);
+
+  return null;
+}

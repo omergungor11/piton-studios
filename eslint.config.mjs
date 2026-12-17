@@ -18,6 +18,17 @@ const eslintConfig = defineConfig([
     files: ["**/*.cjs"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
+  // /v2 prototipi: piton-v2/solv taslaginin dekompile edilmis runtime'i (~16K satir, tekil sistemler). Tipli yeniden yazim kapsam disi;
+  // bu klasorde dosya basi `@ts-nocheck` ve eski stil kaliplari kabul edilir. Yeni kod (home-v2/*.ts(x)) kurallara tabidir.
+  {
+    files: ["src/components/home-v2/runtime/**/*.ts"],
+    rules: {
+      "@typescript-eslint/ban-ts-comment": "off",
+      "@typescript-eslint/no-this-alias": "off",
+      "@typescript-eslint/no-unused-expressions": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

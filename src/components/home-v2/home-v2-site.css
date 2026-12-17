@@ -1,0 +1,47 @@
+/* /v2: taslak CSS'inin (home-v2.css) site içinde çalışması için gereken birkaç ek kural. */
+
+/* Taslağın <html>/<body> rolünü .hv2 üstlenir. */
+.hv2 {
+  --hv2-outfit: var(--hv2-f-outfit), var(--hv2-f-outfit-ext), sans-serif;
+  --hv2-inter: var(--hv2-f-inter), var(--hv2-f-inter-ext), sans-serif;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #000;
+  color: #fafafa;
+  /* Sitenin body'sindeki cursor:none / overflow ayarları taslakta yok; imleci yalnız taslağın kuralı (geniş ekran) gizler. */
+  cursor: auto;
+  text-align: start;
+}
+
+/* Sitenin Tailwind taban katmanı (preflight) taslağın bazı öğe varsayılanlarını değiştirir. */
+.hv2 button,
+.hv2 input {
+  font: inherit;
+}
+
+/* Sitenin kendi reveal sistemi ([data-reveal=fade|rise|mask|line|words], globals.css "Hareket sistemi") taslakla aynı
+   öznitelik adlarını kullanır; taslakta bu öğeleri runtime canlandırır, site geçişleri araya girmesin. */
+.hv2 [data-reveal='fade'],
+.hv2 [data-reveal='rise'],
+.hv2 [data-reveal='line'],
+.hv2 [data-reveal='mask'] > *,
+.hv2 [data-reveal='words'] .rw-i {
+  transition: none;
+  transition-delay: 0s;
+}
+
+/* Sitenin global öğe kuralları (globals.css: h1-h3 yazı tipi/ağırlık, img/video display, a, button cursor) taslakta yok;
+   :where ile sıfır özgüllükte geri alınır, taslağın kendi sınıf kuralları üstün kalır. */
+.hv2 :where(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+.hv2 :where(img, video) {
+  display: revert;
+  max-width: revert;
+}
+.hv2 :where(button) {
+  cursor: revert;
+}

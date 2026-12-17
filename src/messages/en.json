@@ -5795,5 +5795,188 @@
         }
       }
     }
+  },
+  "homeV2": {
+    "meta": {
+      "title": "Home V2 · Local prototype — Piton",
+      "description": "We grow your brand with digital solutions, automation and AI. Web, mobile, e-commerce, AI integration and SEO."
+    },
+    "skip": "Skip to content",
+    "loader": {
+      "label": "Loading",
+      "aria": "Piton is loading"
+    },
+    "header": {
+      "logoAria": "Piton home",
+      "logoSay": "Home",
+      "navAria": "Main menu",
+      "about": "About",
+      "services": "Services",
+      "projects": "Projects",
+      "process": "Process",
+      "contact": "Contact",
+      "menu": "Menu",
+      "menuToggle": "Open or close the menu",
+      "bookTip": "Book a call"
+    },
+    "frame": {
+      "toTop": "Back to top"
+    },
+    "hero": {
+      "h1": "Piton: a digital studio based in Nicosia, Northern Cyprus. We grow your brand with digital solutions, automation and AI. Web, mobile, e-commerce, AI integration and SEO.",
+      "location": "Nicosia, Northern Cyprus · Digital studio",
+      "title": "We grow your brand with digital solutions, automation and artificial intelligence.",
+      "insight": "opening"
+    },
+    "studio": {
+      "text": "Design, code and AI. From idea to launch, one team.",
+      "insight": "intro"
+    },
+    "about": {
+      "label": "About us",
+      "line1": "The team that draws the design,",
+      "line2": "also writes the code.",
+      "copy": "We are with you at every step of your project: from idea to launch, from design to code. We are an independent studio that brings design, code and AI under one roof. From startups to established brands, at any scale; with speed, quality and measurable business value."
+    },
+    "services": {
+      "label": "Services",
+      "insight": "Services",
+      "h1": "From idea",
+      "h2": "to launch,",
+      "h3": "one team.",
+      "intro": "Five highlights from Piton’s {count} services. A website, an app, e-commerce or AI: let’s define what you need together."
+    },
+    "products": {
+      "label": "Projects",
+      "heading": "Selected projects",
+      "speedSay": "Three projects, one by one.",
+      "status": {
+        "nexos": "Web App · {year}",
+        "ambalaj": "E-commerce · {year}",
+        "velair": "3D · Concept · {year}"
+      },
+      "link": {
+        "contact": "Let’s talk about a similar project",
+        "site": "Visit the site",
+        "experience": "Explore the experience"
+      }
+    },
+    "process": {
+      "label": "Process",
+      "heading": "No guesswork: from idea to launch in six steps",
+      "note": "We follow the same flow on every project.",
+      "chips": {
+        "1": {
+          "a": "Needs and goals",
+          "b": "Competitor analysis"
+        },
+        "2": {
+          "a": "Clear price range",
+          "b": "Written scope"
+        },
+        "3": {
+          "a": "From wireframe to interface",
+          "b": "Approval rounds"
+        },
+        "4": {
+          "a": "Technology that fits the project",
+          "b": "A working build every week"
+        },
+        "5": {
+          "a": "SEO and performance checks",
+          "b": "Verified together"
+        },
+        "6": {
+          "a": "Maintenance",
+          "b": "Content",
+          "c": "Data-driven iteration"
+        }
+      },
+      "prompt": "First, a one-hour chat, no obligation.",
+      "cta1": "Tell us about",
+      "cta2": "your project."
+    },
+    "numbers": {
+      "label": "Numbers",
+      "insight": "Numbers",
+      "unit": "projects",
+      "aside": "(In numbers)",
+      "portraitAlt": "Mobile screens of Nexos Investment, Ambalaj Cini and VELAIR",
+      "tickle": "Hello.",
+      "statement": "Our portfolio has {projects} projects; some of them are our own concept work. {services} services, {sectors} sectors, published in {languages} languages: Turkish, English and Russian."
+    },
+    "footer": {
+      "emblemAlt": "Piton mark",
+      "copyTip": "Copy the email address",
+      "copyAria": "Copy the email address: {email}",
+      "tagline": "Nicosia · Northern Cyprus — a digital studio of design, code and AI."
+    },
+    "rt": {
+      "player": {
+        "prev": "Previous track",
+        "next": "Next track",
+        "loading": "Loading...",
+        "upload": "Play your own song",
+        "badFile": "Please upload a valid MP3 file.",
+        "playFailed": "The uploaded file could not be played. Please try again.",
+        "ownSong": "Your song: {name}",
+        "noMic": "No microphone available",
+        "micDenied": "Microphone access was denied",
+        "micOn": "Use your microphone",
+        "micOff": "Turn the microphone off",
+        "micListening": "Listening to your microphone"
+      },
+      "say": {
+        "idle": "Still there?",
+        "back": "Oh, hello.",
+        "dizzy": "Slow down…",
+        "late": "Working late?",
+        "waves": "You found the waves.",
+        "loop": "Again?",
+        "secret": "You found it.",
+        "bye": "See you again. Piton"
+      },
+      "backToTop": "Back to top",
+      "email": {
+        "copy": "Copy the email address",
+        "follow": "Talk soon.",
+        "copied": "Email copied"
+      },
+      "volume": {
+        "mute": "Mute the music",
+        "unmute": "Unmute the music",
+        "play": "Play music"
+      },
+      "scroll": {
+        "aria": "Scroll the page for me",
+        "tip": "Scroll for me",
+        "stopAria": "Stop scrolling",
+        "stop": "Stop",
+        "restart": "Restart the tour",
+        "join": "Join the tour",
+        "countdown": "Starting in {n} s"
+      },
+      "loader": {
+        "failed": "The content could not be loaded. Please refresh the page."
+      },
+      "events": {
+        "playKey": "Click to play or press M",
+        "play": "Click to play"
+      },
+      "cookie": {
+        "title": "Cookies",
+        "hide": "Hide options",
+        "text": "Analytics and marketing cookies stay off unless you allow them.",
+        "privacy": "Privacy policy",
+        "categories": "Cookie categories",
+        "necessary": "Necessary",
+        "analytics": "Analytics",
+        "marketing": "Marketing",
+        "rejectAll": "Reject all",
+        "acceptAll": "Accept all",
+        "customize": "Customize",
+        "save": "Save choice"
+      }
+    }
   }
 }
