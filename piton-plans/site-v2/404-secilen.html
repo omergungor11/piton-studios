@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Piton site-v2: seçilen 404</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{background:#0a0a0a;color:#fafafa;font-family:Outfit,sans-serif;overflow:hidden}a{color:inherit;text-decoration:none}
+#s{position:fixed;inset:0;--x:60vw;--y:45vh;--r:min(25vw,36vh);cursor:none}
+#s::before{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 37%,transparent 43%,transparent 58%,rgba(255,255,255,.045) 64%,transparent 71%);filter:blur(26px)}
+svg{position:absolute;inset:0;width:100%;height:100%}.ghost text{fill:none;stroke:rgba(250,250,250,.1);stroke-width:1.5}
+.in{position:absolute;inset:0;background:#0a0a0a;clip-path:circle(var(--r) at var(--x) var(--y))}
+.wall{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px}.row{display:flex;gap:12px;width:max-content;animation:mv 55s linear infinite}.row:nth-child(even){animation-direction:reverse}.row img{height:17vh;border-radius:8px;display:block}@keyframes mv{to{transform:translateX(-50%)}}
+.lk a{position:absolute;font-size:clamp(22px,2.5vw,40px);letter-spacing:-.03em;cursor:none}
+.ball{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:inset 0 0 70px rgba(0,0,0,.85),inset 12px 16px 34px rgba(255,255,255,.22),inset -10px -14px 30px rgba(255,255,255,.1),0 0 110px rgba(255,255,255,.07)}
+.logo{position:absolute;left:24px;top:18px;font-size:30px;font-weight:500}nav{position:absolute;right:24px;top:20px;text-align:right;font-size:13px;line-height:2.5;letter-spacing:.08em;text-transform:uppercase}
+h1{position:absolute;left:24px;bottom:84px;font-weight:400;font-size:clamp(30px,3.5vw,54px);line-height:1.02;letter-spacing:-.035em;max-width:15ch}.bar{position:absolute;left:24px;right:24px;bottom:26px;display:flex;justify-content:space-between;font-size:13px;color:rgba(250,250,250,.7)}
+@media(prefers-reduced-motion:reduce){.row{animation:none}}
+</style></head><body><div id="s">
+<svg class="ghost" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><text x="800" y="665" text-anchor="middle" font-weight="700" font-size="620" letter-spacing="-26">404</text></svg>
+<div class="in"><div class="wall"></div><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><mask id="k"><rect width="1600" height="900" fill="#fff"/><text x="800" y="665" text-anchor="middle" font-weight="700" font-size="620" letter-spacing="-26" fill="#000">404</text></mask></defs><rect width="1600" height="900" fill="#0a0a0a" mask="url(#k)"/></svg>
+<div class="lk"><a href="#" style="left:13%;top:15%">Projeler</a><a href="#" style="left:45%;top:11%">Ana sayfa</a><a href="#" style="left:70%;top:15%">Hizmetler</a><a href="#" style="left:74%;top:80%">İletişim</a><a href="#" style="left:47%;top:82%">Blog</a></div></div>
+<div class="ball"></div><div class="logo">piton</div><nav>Hizmetler<br>Projeler<br>Fiyatlar<br>İletişim</nav><h1>Bu sayfa yok. Işığı gezdirin, yolu bulun.</h1><div class="bar"><span>Sayfa bulunamadı</span><span>Projeler sayfasını mı aradınız?</span></div></div>
+<script>
+const S='velair-experience,nexos-investment,grail,coffi,futurist,ambalaj-cini,evolve,karga,apekon,alp-sigorta,sammys-hotel,31-for-31,radyo-juke,fur-crm,arslan-estates'.split(',');
+document.querySelector('.wall').innerHTML=[0,1,2,3,4].map(i=>{const r=[...S.slice(i*3),...S.slice(0,i*3)].map(s=>`<img src="../../public/assets/previews/desktop/${s}.webp" alt="">`).join('');return `<div class="row">${r+r}</div>`}).join('');
+const s=document.getElementById('s');let x=innerWidth*.6,y=innerHeight*.45,a=x,b=y,m=0;s.onpointermove=e=>{a=e.clientX;b=e.clientY;m=1};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;(function f(t){if(!m&&!still){a=innerWidth*(.5+.2*Math.cos(t/2600));b=innerHeight*(.46+.12*Math.sin(t/1900))}x+=(a-x)*.12;y+=(b-y)*.12;s.style.setProperty('--x',x+'px');s.style.setProperty('--y',y+'px');requestAnimationFrame(f)})(0);
+</script></body></html>

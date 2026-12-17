@@ -1,6 +1,6 @@
 # site-v2 iç sayfalar: tasarım ve iş paketleri
 
-Durum: **onaylandı** (2026-12-17): proje detayı = üç fikir birlikte, Hakkımızda = iki fikir birlikte, gerçek rotalar branch üzerinde dönüştürülür. **404 fikri reddedildi**, yenisi seçilecek. Mock'lar: `ic-sayfalar.html`. Referans: apekon.com/apekon-studio
+Durum: **onaylandı** (2026-12-17): proje detayı = üç fikir birlikte, Hakkımızda = iki fikir birlikte, gerçek rotalar branch üzerinde dönüştürülür. 404 = "Karanlıkta ara", sitenin siyah ve küreli dilinde; merceğin içinde 404 rakamlarının arkasından projeler akar (`404-secilen.html`). Mock'lar: `ic-sayfalar.html`. Referans: apekon.com/apekon-studio
 (hero cümlesi → beyaz özet → sayaçlı adımlar → tek mesajlı bölüm → iletişim + sonraki ürün → footer).
 
 **Amaç:** Tüm iç sayfalar seçilen anasayfayla aynı dili konuşsun; proje detayı ve Hakkımızda özgün olsun.
