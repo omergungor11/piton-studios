@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton site-v2 · Yön paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Geist+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=nippo@500,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0c0d; --panel: #151517; --panel-2: #1c1c1f; --ink: #f2efe9; --muted: rgba(242,239,233,.58);
+    --line: rgba(242,239,233,.12); --red: oklch(0.58 0.19 24); --solv: #fafafa; --evo: #e4007c; --evo2: #f5b90a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.55 "Inter Tight", system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
+  /* top */
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(12,12,13,.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .brand { font: 700 20px "nippo", "Space Grotesk", sans-serif; letter-spacing: .01em; }
+  .brand small { font: 500 11px "Geist Mono", monospace; color: var(--muted); margin-left: 10px; letter-spacing: .08em; }
+  nav.tabs { display: flex; gap: 4px; margin-left: auto; }
+  nav.tabs a { text-decoration: none; font: 500 12px "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; color: var(--muted); }
+  nav.tabs a:hover { color: var(--ink); background: var(--panel-2); }
+
+  section.block { padding: 96px 0 40px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font: 500 12px "Geist Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+  h1 { font: 500 clamp(40px, 6vw, 84px)/0.98 "Inter Tight"; letter-spacing: -0.035em; max-width: 16ch; }
+  h2 { font: 500 clamp(30px, 3.6vw, 52px)/1.02 "Inter Tight"; letter-spacing: -0.03em; margin-bottom: 18px; }
+  h3 { font: 600 20px/1.2 "Inter Tight"; letter-spacing: -0.01em; margin-bottom: 10px; }
+  p.lead { font-size: 18px; color: var(--muted); max-width: 64ch; margin-top: 18px; }
+  .mono { font-family: "Geist Mono", monospace; }
+
+  /* hero summary */
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 48px; }
+  .summary div { background: var(--panel); padding: 22px; }
+  .summary b { display: block; font: 500 34px "Inter Tight"; letter-spacing: -0.03em; }
+  .summary span { color: var(--muted); font-size: 13px; }
+
+  /* reference cards */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+  .ref { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .ref-head { padding: 22px 24px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .ref-head a { font: 12px "Geist Mono"; color: var(--muted); }
+  .strip { display: flex; gap: 8px; overflow-x: auto; padding: 0 24px 18px; scroll-snap-type: x mandatory; }
+  .strip img { height: 170px; border-radius: 8px; border: 1px solid var(--line); cursor: zoom-in; scroll-snap-align: start; flex: none; }
+  .dna { border-top: 1px solid var(--line); }
+  .dna-row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .dna-row:last-child { border-bottom: 0; }
+  .dna-row > span:first-child { font: 500 11px "Geist Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .dna-row ul { list-style: none; display: grid; gap: 4px; }
+  .dna-row li::before { content: "— "; color: var(--muted); }
+  .swatches { display: flex; gap: 6px; margin-top: 8px; }
+  .sw { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line); position: relative; }
+  .sw i { position: absolute; bottom: -18px; left: 0; font: 9px "Geist Mono"; color: var(--muted); font-style: normal; white-space: nowrap; }
+  .specimen { margin-top: 6px; line-height: 1; }
+
+  /* compare */
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 36px; font-size: 14px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  table.cmp thead th { font: 500 11px "Geist Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); position: sticky; top: 60px; background: var(--bg); }
+  table.cmp tbody th { font: 500 11px "Geist Mono"; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); width: 150px; }
+  table.cmp td.piton { background: rgba(255,255,255,.02); }
+  .bad { color: #ff8a7a; } .good { color: #9be3b0; }
+  .chart-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; margin-top: 40px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .bars { display: grid; gap: 14px; margin-top: 18px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; gap: 12px; align-items: center; font-size: 13px; }
+  .bar-track { height: 14px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-row b { font: 500 12px "Geist Mono"; text-align: right; }
+  .diag li { margin: 0 0 10px 18px; color: var(--ink); }
+  .diag li span { color: var(--muted); }
+
+  /* directions */
+  .dirs { display: grid; gap: 40px; margin-top: 44px; }
+  .dir { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .dir-info { padding: 10px 8px; }
+  .tag { display: inline-block; font: 500 11px "Geist Mono"; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); margin: 0 6px 8px 0; }
+  .tag.hot { border-color: var(--red); color: var(--ink); }
+  .dir-info h2 { font-size: 40px; margin: 10px 0 8px; }
+  .dir-info p { color: var(--muted); margin-bottom: 14px; }
+  .kv { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; font-size: 13.5px; margin-top: 12px; }
+  .kv dt { font: 500 11px "Geist Mono"; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .meter { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--panel-2); }
+  .meter i.on { background: var(--red); }
+
+  /* mock frame */
+  .frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .frame-bar { height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #1a1a1c; }
+  .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a3e; }
+  .frame-bar span { margin-left: 10px; font: 11px "Geist Mono"; color: var(--muted); }
+  .mock { position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size; }
+
+  /* Mock A — Gece Küresi */
+  .mA { background: radial-gradient(60% 70% at 50% 42%, #1a1418 0%, #050505 70%); font-family: "Outfit"; color: #fafafa; }
+  .mA video { position: absolute; left: 50%; top: 37%; width: 38%; transform: translate(-50%, -50%); mix-blend-mode: screen; border-radius: 50%; }
+  .mA .streak { position: absolute; inset: -20% -10%; background: conic-gradient(from 200deg at 50% 45%, transparent 0 20%, rgba(255,255,255,.05) 24%, transparent 30% 60%, rgba(183,23,39,.12) 66%, transparent 72%); filter: blur(18px); animation: spin 26s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .mA .logo { position: absolute; top: 4.2cqw; left: 3.4cqw; font: 700 2.6cqw "nippo"; letter-spacing: .02em; }
+  .mA .nav { position: absolute; top: 4cqw; right: 3.4cqw; text-align: right; font: 500 1.05cqw "Outfit"; letter-spacing: .16em; line-height: 2.1; text-transform: uppercase; }
+  .mA h4 { position: absolute; left: 3.4cqw; bottom: 9cqw; font: 400 5.4cqw/0.98 "Outfit"; letter-spacing: -0.04em; max-width: 13ch; }
+  .mA h4 em { font-style: normal; color: var(--red); }
+  .mA .meta { position: absolute; right: 3.4cqw; bottom: 9.6cqw; font: 500 1.05cqw "Outfit"; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+  .mA .bottom { position: absolute; left: 3.4cqw; right: 3.4cqw; bottom: 3cqw; display: flex; justify-content: space-between; font: 500 1.05cqw "Outfit"; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+  .mA .bottom b { color: var(--red); font-weight: 500; }
+
+  /* Mock B — Metot */
+  .mB { background: #171717; color: #f0f0f8; font-family: "Geist Mono"; }
+  .mB .grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(240,240,248,.09) 1px, transparent 1px); background-size: 1.6cqw 1.6cqw; }
+  .mB .pill { position: absolute; top: 2.2cqw; left: 50%; transform: translateX(-50%); width: 86%; height: 4.6cqw; border-radius: 99px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: space-between; padding: 0 2cqw; font-size: 1cqw; letter-spacing: .1em; text-transform: uppercase; color: rgba(240,240,248,.6); }
+  .mB .pill b { color: #f0f0f8; font: 700 1.5cqw "nippo"; letter-spacing: 0; text-transform: none; }
+  .mB .pill .wa { color: #f0f0f8; border: 1px solid rgba(255,255,255,.15); padding: .5cqw 1.2cqw; border-radius: 99px; text-transform: none; letter-spacing: 0; }
+  .mB .globe { position: absolute; left: 50%; top: 40%; width: 36cqw; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 55%), radial-gradient(rgba(240,240,248,.55) 0.9px, transparent 1.3px);
+    background-size: 100% 100%, 0.85cqw 0.85cqw; box-shadow: inset -4cqw -3cqw 6cqw rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.08);
+    -webkit-mask: radial-gradient(circle, #000 69%, transparent 70%); mask: radial-gradient(circle, #000 69%, transparent 70%); animation: drift 30s linear infinite; }
+  @keyframes drift { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 36cqw 0; } }
+  .mB .loc { position: absolute; left: 63%; top: 17%; font-size: .95cqw; letter-spacing: .1em; text-transform: uppercase; color: rgba(240,240,248,.7); }
+  .mB .loc::before { content: ""; display: inline-block; width: .7cqw; height: .7cqw; border-radius: 50%; background: var(--red); margin-right: .6cqw; box-shadow: 0 0 1cqw var(--red); }
+  .mB h4 { position: absolute; left: 0; right: 0; bottom: 6.5cqw; text-align: center; font: 800 6.2cqw/1 "Geist Mono"; letter-spacing: -0.04em; }
+  .mB h4 span { color: var(--red); }
+  .mB .steps { position: absolute; left: 0; right: 0; bottom: 2.8cqw; text-align: center; font-size: 1.05cqw; letter-spacing: .14em; text-transform: uppercase; color: rgba(240,240,248,.55); }
+  .mB .steps b { color: var(--red); font-weight: 400; }
+  .mB .friction { position: absolute; font-size: .95cqw; color: rgba(240,240,248,.42); white-space: nowrap; }
+
+  /* Mock C — Vitrin */
+  .mC { background: #f3f1ec; color: #0b0b0b; font-family: "Inter Tight"; display: grid; grid-template-columns: 44% 56%; }
+  .mC .left { position: relative; padding: 4cqw 3.4cqw; display: flex; flex-direction: column; z-index: 2; }
+  .mC .logo { font: 700 2.4cqw "nippo"; }
+  .mC .logo span { color: var(--red); }
+  .mC h4 { margin-top: auto; font: 600 4.7cqw/0.96 "Inter Tight"; letter-spacing: -0.045em; }
+  .mC h4 em { font-style: normal; color: var(--red); }
+  .mC p { font-size: 1.25cqw; color: rgba(11,11,11,.6); margin: 1.6cqw 0 2cqw; max-width: 34ch; }
+  .mC .ctas { display: flex; gap: 1cqw; }
+  .mC .ctas span { font-size: 1.1cqw; font-weight: 600; padding: 1cqw 1.8cqw; border-radius: 99px; border: 1px solid rgba(11,11,11,.18); }
+  .mC .ctas span:first-child { background: #0b0b0b; color: #f3f1ec; border-color: #0b0b0b; }
+  .mC .count { position: absolute; top: 4.4cqw; right: 3cqw; font: 500 1cqw "Geist Mono"; letter-spacing: .1em; color: rgba(11,11,11,.55); }
+  .mC .wall { position: relative; display: grid; grid-template-columns: 1fr 1fr 0.55fr; gap: 1cqw; padding: 0 1cqw; overflow: hidden; background: #0b0b0b; }
+  .mC .col { display: flex; flex-direction: column; gap: 1cqw; animation: up 28s linear infinite; }
+  .mC .col.d { animation-direction: reverse; animation-duration: 34s; }
+  .mC .col img { width: 100%; border-radius: .6cqw; display: block; }
+  @keyframes up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+  .mC .wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b0b0b, transparent 14%, transparent 86%, #0b0b0b); pointer-events: none; }
+  .mC .chip { position: absolute; left: calc(44% + 2cqw); bottom: 2.2cqw; z-index: 3; background: #f3f1ec; color: #0b0b0b; font: 500 1cqw "Geist Mono"; padding: .8cqw 1.2cqw; border-radius: .5cqw; letter-spacing: .04em; }
+  .mC .chip b { color: var(--red); }
+
+  /* next */
+  .steps-list { counter-reset: s; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 36px; }
+  .steps-list li { list-style: none; counter-increment: s; background: var(--panel); padding: 20px 24px 20px 76px; position: relative; }
+  .steps-list li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 24px; top: 20px; font: 500 14px "Geist Mono"; color: var(--red); }
+  .steps-list li b { display: block; margin-bottom: 4px; }
+  .steps-list li span { color: var(--muted); font-size: 14px; }
+  .keep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+
+  /* lightbox */
+  #lb { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; padding: 32px; }
+  #lb.on { display: flex; }
+  #lb img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  footer { padding: 40px 0 80px; color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+  @media (max-width: 980px) { .refs, .chart-grid, .dir, .keep { grid-template-columns: 1fr; } .summary { grid-template-columns: 1fr 1fr; } nav.tabs { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand">piton<small>SITE-V2 · YÖN PANELİ · 17.12.2026</small></div>
+  <nav class="tabs">
+    <a href="#referanslar">Referanslar</a><a href="#karsilastirma">Karşılaştırma</a><a href="#yonler">Yönler</a><a href="#sonraki">Sonraki adım</a>
+  </nav>
+</div></header>
+
+<section class="block" style="padding-top:80px"><div class="wrap">
+  <div class="eyebrow">Branch: site-v2</div>
+  <h1>Piton'a yeni görünüm: iki referans, üç yön.</h1>
+  <p class="lead">Solvapps konsepti (sinematik, tek renk, WebGL küre) ile Evolve konsepti (mono tipografi, metot anlatısı, etkileşimli teşhis) incelendi, mevcut pitonstudios.com ile yan yana kondu. Aşağıdaki üç yön birbirinden <b>teknik olarak</b> ayrışıyor: biri sinematik 3B, biri tipografi + etkileşim, biri gerçek iş görüntüsüyle vitrin.</p>
+  <div class="summary">
+    <div><b>8</b><span>mevcut anasayfa sahnesi (Hero → İletişim)</span></div>
+    <div><b>42–52 px</b><span>bugünkü H2 boyu; referanslarda 80–117 px</span></div>
+    <div><b>3 + 1</b><span>bugünkü font ailesi (nippo, Space Grotesk, Plex Mono) + glass katmanı</span></div>
+    <div><b>68</b><span>WORKS'teki proje; vitrin malzemesi hazır</span></div>
+  </div>
+</div></section>
+
+<!-- ===================== REFERANSLAR ===================== -->
+<section class="block" id="referanslar"><div class="wrap">
+  <div class="eyebrow">01 · Referans analizi</div>
+  <h2>İki sitenin DNA'sı</h2>
+  <p class="lead">Ekran görüntülerine tıklayınca büyür. Değerler canlı sitelerden <span class="mono">getComputedStyle</span> ile ölçüldü (1440×900).</p>
+
+  <div class="refs">
+    <!-- Solvapps -->
+    <article class="ref">
+      <div class="ref-head"><h3>Solvapps konsept</h3><a href="https://solvapps-konsept-1.vercel.app/" target="_blank">solvapps-konsept-1.vercel.app ↗</a></div>
+      <div class="strip">
+        <img src="shots/solv-1-hero.jpeg" alt="Solvapps hero: siyah zemin, ortada WebGL küre">
+        <img src="shots/solv-2-studio.jpeg" alt="Solvapps: küre büyüyor, tek cümle">
+        <img src="shots/solv-3-about.jpeg" alt="Solvapps: beyaz yüzeye geçiş, hakkımızda">
+        <img src="shots/solv-4-services.jpeg" alt="Solvapps: sabitlenen hizmet sayacı 05/05">
+        <img src="shots/solv-5-products.jpeg" alt="Solvapps: üst üste binen ürün kartları">
+        <img src="shots/solv-6-footer.jpeg" alt="Solvapps footer">
+      </div>
+      <div class="dna">
+        <div class="dna-row"><span>Yapı</span><ul>
+          <li>Tam ekran hero (900 px) → küre büyüyerek tek cümlelik "manifesto" sahnesine dönüşüyor (3.200 px pinned)</li>
+          <li>Hakkımızda: koyudan <b>beyaz yüzeye</b> geçiş, aynı başlık iki kez (maske reveal)</li>
+          <li>Hizmetler: solda dev sayaç <span class="mono">05 /05</span>, sağda akordeon liste (sticky)</li>
+          <li>Referanslar: <b>üst üste binen sticky kartlar</b>, içinde telefon mockup'ları</li>
+          <li>Rakamlar sahnesi, 900 px boş "pre-footer", tam ekran footer; toplam 19.350 px</li>
+        </ul></div>
+        <div class="dna-row"><span>Tipografi</span><div>
+          <div class="specimen" style="font:400 46px/0.95 Outfit;letter-spacing:-0.04em">Tasarımdan bakıma.</div>
+          <ul style="margin-top:10px"><li>Tek aile: <b>Outfit</b> 400 (başlıkta bile ince), gövdede Inter</li><li>H2 92 px / satır 0.95 / harf aralığı −4 %</li><li>Nav ve etiketler: 11 px, büyük harf, geniş aralık</li></ul></div></div>
+        <div class="dna-row"><span>Hareket</span><ul>
+          <li>Lenis yumuşak kaydırma + WebGL küre (three.js) kaydırmaya bağlı ölçekleniyor</li>
+          <li>Pinned sahneler, sayaç geçişi, kart yığını</li><li>Ses aç/kapa ve erişilebilirlik paneli (alt bar)</li></ul></div>
+        <div class="dna-row"><span>Renk</span><div>
+          <div class="swatches"><div class="sw" style="background:#121212"><i>#121212</i></div><div class="sw" style="background:#fafafa"><i>#FAFAFA</i></div><div class="sw" style="background:rgba(250,250,250,.55)"><i>55 % ink</i></div><div class="sw" style="background:#2b2bff"><i>vitrin mavi</i></div></div>
+          <p style="color:var(--muted);margin-top:26px;font-size:13px">Neredeyse saf siyah-beyaz; renk yalnızca ürün görsellerinden geliyor.</p></div></div>
+      </div>
+    </article>
+
+    <!-- Evolve -->
+    <article class="ref">
+      <div class="ref-head"><h3>Evolve konsept</h3><a href="https://evolve-konsept.vercel.app/" target="_blank">evolve-konsept.vercel.app ↗</a></div>
+      <div class="strip">
+        <img src="shots/evo-1-hero.jpeg" alt="Evolve hero: nokta matrisli dünya, mono dev başlık">
+        <img src="shots/evo-2-testimonials.jpeg" alt="Evolve: yorum kartları">
+        <img src="shots/evo-3-method.jpeg" alt="Evolve: beyaz zemin, The 5 method">
+        <img src="shots/evo-4-phases.jpeg" alt="Evolve: yatay kayan aşamalar, dev hayalet rakam">
+        <img src="shots/evo-5-audit.jpeg" alt="Evolve: What's slowing you down etkileşimli bulut">
+        <img src="shots/evo-6-footer.jpeg" alt="Evolve footer">
+      </div>
+      <div class="dna">
+        <div class="dna-row"><span>Yapı</span><ul>
+          <li>Hero: nokta matrisli dünya (canvas) + "Online · Ankara" etiketi + dev başlık</li>
+          <li>Kayan müşteri yorumları şeridi</li>
+          <li><b>"The 5 method"</b>: beyaz zemin, Discover → Evolve yatay kayan aşamalar, dev hayalet rakamlar, alt ilerleme çubuğu</li>
+          <li><b>"What's slowing you down?"</b>: sürtünme cümleleri uçuşuyor, ziyaretçi kendi derdini yazıyor (canlı sayaç)</li>
+          <li>Manifesto + popüler hizmetler; toplam 9.550 px (Solvapps'in yarısı)</li>
+        </ul></div>
+        <div class="dna-row"><span>Tipografi</span><div>
+          <div class="specimen" style="font:800 42px/1 'Geist Mono';letter-spacing:-0.04em">The 5 method.</div>
+          <ul style="margin-top:10px"><li>Başlık <b>Geist Mono</b> 800, gövde JetBrains Mono: tamamı monospace</li><li>H1 111 px / −4 %; aşama başlıkları 117–156 px</li><li>Köşeli parantezli etiketler: <span class="mono">[ THE AUDIT ]</span></li></ul></div></div>
+        <div class="dna-row"><span>Hareket</span><ul>
+          <li>GSAP + Lenis; aşamalarda yatay pinned kaydırma</li><li>matter-js ile fizik (düşen/çarpışan öğeler), three.js küre</li><li>Yüzen hap nav, kenarda yüzde göstergesi</li></ul></div>
+        <div class="dna-row"><span>Renk</span><div>
+          <div class="swatches"><div class="sw" style="background:#171717"><i>#171717</i></div><div class="sw" style="background:#f0f0f8"><i>#F0F0F8</i></div><div class="sw" style="background:#e4007c"><i>#E4007C</i></div><div class="sw" style="background:#f5b90a"><i>#F5B90A</i></div></div>
+          <p style="color:var(--muted);margin-top:26px;font-size:13px">Kömür / soğuk beyaz; magenta tek nokta vurgu, sarı ikincil.</p></div></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ===================== KARŞILAŞTIRMA ===================== -->
+<section class="block" id="karsilastirma"><div class="wrap">
+  <div class="eyebrow">02 · Mevcut siteyle karşılaştırma</div>
+  <h2>Piton bugün neresi, referanslar nerede</h2>
+  <div class="strip" style="padding:20px 0 0">
+    <img src="shots/piton-1-hero.jpeg" alt="Piton bugün: hero, glass kutu içinde yılanlı küre">
+    <img src="shots/piton-2-projects.jpeg" alt="Piton bugün: 3B proje bulutu">
+    <img src="shots/piton-3-note.jpeg" alt="Piton bugün: Neden Piton">
+    <img src="shots/piton-4-services.jpeg" alt="Piton bugün: hizmet kart ızgarası">
+  </div>
+
+  <table class="cmp">
+    <thead><tr><th></th><th>Piton (bugün)</th><th>Solvapps</th><th>Evolve</th></tr></thead>
+    <tbody>
+      <tr><th>Hero</th><td class="piton">Yılanlı küre görseli <b>glass kutunun içinde</b>, altında rakam şeridi, etrafta yüzen altıgenler</td><td>Kenarsız tam ekran WebGL küre, başlık sol altta</td><td>Nokta matrisli dünya + ortada dev mono başlık</td></tr>
+      <tr><th>Sahne çerçevesi</th><td class="piton"><span class="bad">Her sahne yuvarlak köşeli cam panel</span>; içerik kutu içinde kutu</td><td class="good">Çerçeve yok, sahne = ekran</td><td class="good">Çerçeve yok, zemin rengi değişiyor</td></tr>
+      <tr><th>Başlık ölçeği</th><td class="piton"><span class="bad">H2 42–52 px</span>, Space Grotesk 600–700</td><td>92 px, Outfit 400, −4 %</td><td>111–156 px, Geist Mono 800</td></tr>
+      <tr><th>Font sayısı</th><td class="piton">nippo + Space Grotesk + IBM Plex Mono</td><td>Outfit (+ Inter)</td><td>Geist Mono + JetBrains Mono</td></tr>
+      <tr><th>Renk</th><td class="piton">Siyah + sıcak beyaz + kırmızı, üstüne <span class="bad">mavi/kırmızı ışık lekeleri</span></td><td>Siyah ↔ beyaz yüzey geçişi, vurgu yok</td><td>Kömür ↔ beyaz, tek magenta vurgu</td></tr>
+      <tr><th>Projeler</th><td class="piton">3B proje bulutu (R3F), küçük ekran görüntüleri</td><td>Üst üste binen büyük kartlar, mockup'lı</td><td>Vaka çalışmaları ayrı sayfada</td></tr>
+      <tr><th>Hizmetler</th><td class="piton">6'lı kart ızgarası (18'den), ikon + etiket + madde</td><td>Sabit sayaç + akordeon liste</td><td>5 aşamalı metot anlatısı</td></tr>
+      <tr><th>Hareket</th><td class="piton">Lenis + reveal + R3F bulut + yüzen şekiller</td><td>Lenis + three.js + pinned sahneler</td><td>GSAP + Lenis + matter-js + three.js</td></tr>
+      <tr><th>Etkileşim</th><td class="piton">Form, WhatsApp/telefon butonları</td><td>Ses, erişilebilirlik paneli</td><td><span class="good">"Ne sizi yavaşlatıyor?" teşhis girdisi</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-grid">
+    <div class="card">
+      <h3>Başlık ölçeği (en büyük bölüm başlığı, px)</h3>
+      <div class="bars">
+        <div class="bar-row"><span>Piton</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--red)"></div></div><b>52</b></div>
+        <div class="bar-row"><span>Solvapps</span><div class="bar-track"><div class="bar-fill" style="width:59%;background:#fafafa"></div></div><b>92</b></div>
+        <div class="bar-row"><span>Evolve</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--evo)"></div></div><b>156</b></div>
+      </div>
+      <h3 style="margin-top:30px">Anasayfa uzunluğu (px, 1440 geniş)</h3>
+      <div class="bars">
+        <div class="bar-row"><span>Piton</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--red)"></div></div><b>6.356</b></div>
+        <div class="bar-row"><span>Solvapps</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#fafafa"></div></div><b>19.353</b></div>
+        <div class="bar-row"><span>Evolve</span><div class="bar-track"><div class="bar-fill" style="width:49%;background:var(--evo)"></div></div><b>9.550</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Teşhis: bugünkü site neden "kalabalık" duruyor</h3>
+      <ul class="diag" style="margin-top:14px">
+        <li>Glass panel + ışık lekesi + yüzen altıgen + yılan: <span>dört dekor katmanı aynı anda konuşuyor.</span></li>
+        <li>Başlıklar küçük, kutular büyük: <span>hiyerarşiyi tipografi değil çerçeve kuruyor.</span></li>
+        <li>Projeler bulutta küçük kalıyor: <span>68 projelik portfolyo en güçlü varlık, ama ekranda pul boyutunda.</span></li>
+        <li>Hizmetler 6 kartlık ızgara: <span>18 hizmet birbirinin aynı kartı, anlatı yok.</span></li>
+      </ul>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:14px">İki referansın ortak dersi: <b style="color:var(--ink)">çerçeveyi kaldır, tipografiyi büyüt, tek bir güçlü görsel nesne seç.</b></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== YÖNLER ===================== -->
+<section class="block" id="yonler"><div class="wrap">
+  <div class="eyebrow">03 · Üç yön · yalnızca ilk ekran</div>
+  <h2>Hangisiyle ilerleyelim?</h2>
+  <p class="lead">Mock'lar canlı HTML/CSS (video ve proje görüntüleri sitenin kendi dosyaları). Seçilen yön önce Next.js'te tek ekran olarak kurulur, sonra sayfaya yayılır.</p>
+
+  <div class="dirs">
+    <!-- A -->
+    <article class="dir">
+      <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>pitonstudios.com · Yön A</span></div>
+        <div class="mock mA">
+          <div class="streak"></div>
+          <video src="../../public/assets/brand/piton-globe-python-squeeze-v1.mp4" autoplay muted loop playsinline></video>
+          <div class="logo">piton</div>
+          <div class="nav">Projeler<br>Hizmetler<br>Fiyatlar<br>Blog<br>İletişim</div>
+          <h4>Markanız için web, uygulama ve <em>yapay zekâ</em>.</h4>
+          <div class="meta">Lefkoşa · KKTC · 3 dil</div>
+          <div class="bottom"><span>▶ Projeleri gez</span><span><b>●</b> Yeni projelere açığız</span><span>TR · EN · RU</span></div>
+        </div>
+      </div>
+      <div class="dir-info">
+        <span class="tag hot">Solvapps çizgisi</span><span class="tag">Teknik: sinematik 3B / video</span>
+        <h2>A · Gece Küresi</h2>
+        <p>Yılanlı küre kutudan çıkar, ekranın kendisi olur. Kaydırdıkça küre büyür ve sahneden sahneye taşır; siyah ↔ beyaz yüzey geçişleriyle bölümler ayrılır.</p>
+        <dl class="kv">
+          <dt>Font</dt><dd>Tek aile, ince ağırlık (Outfit / General Sans 400), logo nippo kalır</dd>
+          <dt>Renk</dt><dd>#0A0A0A / #F2EFE9, kırmızı yalnızca tek kelimede</dd>
+          <dt>Projeler</dt><dd>Üst üste binen sticky kartlar, masaüstü + mobil önizleme</dd>
+          <dt>Hizmetler</dt><dd>Sabit dev sayaç <span class="mono">01/18</span> + liste</dd>
+          <dt>Hareket</dt><dd>Mevcut küre videosu / R3F; pinned sahneler</dd>
+          <dt>JS yükü</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> yüksek (three.js zaten var)</dd>
+          <dt>İş</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></dd>
+        </dl>
+      </div>
+    </article>
+
+    <!-- B -->
+    <article class="dir">
+      <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>pitonstudios.com · Yön B</span></div>
+        <div class="mock mB">
+          <div class="grid"></div>
+          <div class="pill"><b>piton</b><span>Hizmetler ▾</span><span>Metot</span><span>Projeler ▾</span><span>Fiyatlar</span><span>Blog</span><span class="wa">WhatsApp</span></div>
+          <div class="globe"></div>
+          <div class="loc">Online · Lefkoşa</div>
+          <span class="friction" style="left:4%;top:30%">sitem yavaş açılıyor 12 ↗</span>
+          <span class="friction" style="right:4%;top:24%">her şey excel'de 9 ↗</span>
+          <span class="friction" style="left:7%;top:58%">reklam satış getirmiyor 17 ↗</span>
+          <span class="friction" style="right:6%;top:55%">whatsapp'a yetişemiyoruz 21 ↗</span>
+          <h4>Dijital ortağınız<span>.</span></h4>
+          <div class="steps">Keşif · Teşhis · Tasarım · Teslim · <b>Büyüme</b></div>
+        </div>
+      </div>
+      <div class="dir-info">
+        <span class="tag hot">Evolve çizgisi</span><span class="tag">Teknik: mono tipografi + etkileşim</span>
+        <h2>B · Metot</h2>
+        <p>Piton'u "işinizi teşhis eden ekip" olarak anlatır. Dev mono başlık, nokta matrisli küre, 5 aşamalı metot yatay kayar; ziyaretçi derdini yazar, ilgili hizmete ve forma yönlenir.</p>
+        <dl class="kv">
+          <dt>Font</dt><dd>Geist Mono 800 başlık + okunur sans gövde (blog / SSS uzun metin için)</dd>
+          <dt>Renk</dt><dd>Kömür ↔ beyaz bölüm geçişi, magenta yerine Piton kırmızısı</dd>
+          <dt>Projeler</dt><dd>Aşama başına örnek vaka (6 caseStudy zaten var)</dd>
+          <dt>Hizmetler</dt><dd>Teşhis girdisi → 18 hizmetten eşleşen 2–3 tanesi</dd>
+          <dt>Hareket</dt><dd>GSAP yatay pin, nokta küre (canvas), uçuşan sürtünme cümleleri</dd>
+          <dt>JS yükü</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> orta</dd>
+          <dt>İş</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> en çok yeni metin (3 dil)</dd>
+        </dl>
+      </div>
+    </article>
+
+    <!-- C -->
+    <article class="dir">
+      <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>pitonstudios.com · Yön C</span></div>
+        <div class="mock mC">
+          <div class="left">
+            <div class="logo">piton<span>.</span></div>
+            <div class="count">68 PROJE · 13 SEKTÖR</div>
+            <h4>Yayındaki işlerimiz <em>konuşsun.</em></h4>
+            <p>Web sitesi, e-ticaret, mobil uygulama ve yapay zekâ otomasyonları. Kıbrıs'tan, üç dilde.</p>
+            <div class="ctas"><span>Projeleri gör</span><span>Teklif al</span></div>
+          </div>
+          <div class="wall">
+            <div class="col">
+              <img src="../../public/assets/previews/desktop/nexos-investment.webp" alt=""><img src="../../public/assets/previews/desktop/ambalaj-cini.webp" alt=""><img src="../../public/assets/previews/desktop/velair-experience.webp" alt=""><img src="../../public/assets/previews/desktop/grail.webp" alt="">
+              <img src="../../public/assets/previews/desktop/nexos-investment.webp" alt=""><img src="../../public/assets/previews/desktop/ambalaj-cini.webp" alt=""><img src="../../public/assets/previews/desktop/velair-experience.webp" alt=""><img src="../../public/assets/previews/desktop/grail.webp" alt="">
+            </div>
+            <div class="col d">
+              <img src="../../public/assets/previews/desktop/coffi.webp" alt=""><img src="../../public/assets/previews/desktop/sammys-hotel.webp" alt=""><img src="../../public/assets/previews/desktop/alp-sigorta.webp" alt=""><img src="../../public/assets/previews/desktop/futurist.webp" alt="">
+              <img src="../../public/assets/previews/desktop/coffi.webp" alt=""><img src="../../public/assets/previews/desktop/sammys-hotel.webp" alt=""><img src="../../public/assets/previews/desktop/alp-sigorta.webp" alt=""><img src="../../public/assets/previews/desktop/futurist.webp" alt="">
+            </div>
+            <div class="col">
+              <img src="../../public/assets/previews/mobile/fur-crm.webp" alt=""><img src="../../public/assets/previews/mobile/nexos-investment.webp" alt=""><img src="../../public/assets/previews/mobile/coffi.webp" alt="">
+              <img src="../../public/assets/previews/mobile/fur-crm.webp" alt=""><img src="../../public/assets/previews/mobile/nexos-investment.webp" alt=""><img src="../../public/assets/previews/mobile/coffi.webp" alt="">
+            </div>
+          </div>
+          <div class="chip"><b>●</b> Nexos Investment · Full-stack</div>
+        </div>
+      </div>
+      <div class="dir-info">
+        <span class="tag hot">İkisinin karışımı + ticari</span><span class="tag">Teknik: gerçek iş görüntüsü / video</span>
+        <h2>C · Vitrin</h2>
+        <p>Dekoru kaldırıp vitrine 68 projenin kendisini koyar. Açık kâğıt zemin, Solvapps'in büyük başlık disiplini, Evolve'un net bölüm geçişleri; WebGL yok, hareket ekran görüntüsü ve kısa video döngülerinden gelir.</p>
+        <dl class="kv">
+          <dt>Font</dt><dd>Inter Tight 600 sıkı başlık + Geist Mono etiket, logo nippo</dd>
+          <dt>Renk</dt><dd>Kâğıt #F3F1EC + siyah vitrin bandı, kırmızı nokta vurgu</dd>
+          <dt>Projeler</dt><dd>Hero'nun kendisi; ardından tam genişlik vaka şeritleri</dd>
+          <dt>Hizmetler</dt><dd>Hizmet başına "bu hizmetle yaptığımız işler" görsel şeridi</dd>
+          <dt>Hareket</dt><dd>CSS kayan sütunlar, hover'da video önizleme; reduced-motion'da durur</dd>
+          <dt>JS yükü</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> düşük (R3F bulut çıkabilir)</dd>
+          <dt>İş</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> malzeme hazır</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ===================== SONRAKİ ===================== -->
+<section class="block" id="sonraki"><div class="wrap">
+  <div class="eyebrow">04 · Seçimden sonra</div>
+  <h2>Adım adım plan</h2>
+  <ol class="steps-list">
+    <li><b>Yön seçimi</b><span>A, B, C ya da karışım (örn. C'nin vitrini + B'nin teşhis girdisi).</span></li>
+    <li><b>İlk ekran, Next.js'te</b><span><span class="mono">site-v2</span> branch'inde dev-only <span class="mono">/v2</span> rotası; gerçek veriyle (WORKS, messages) tek ekran. Masaüstü + iPhone ekran görüntüsüyle onay.</span></li>
+    <li><b>Tasarım token'ları</b><span><span class="mono">globals.css</span> renk/font/ölçek; glass ve yüzen şekil katmanı kaldırılır. Lighthouse JS bütçesi CI ayarıyla lokalde ölçülür.</span></li>
+    <li><b>Anasayfa sahneleri</b><span>Hero → Projeler → Hizmetler → Süreç → İletişim; <span class="mono">chrome.tsx</span> ve <span class="mono">page-shell.tsx</span> nav'ı birlikte.</span></li>
+    <li><b>İç sayfalar</b><span>Proje detay, hizmet, blog, SSS, fiyatlar yeni token'larla; içerik ve URL'ler değişmez.</span></li>
+    <li><b>Kontrol ve birleştirme</b><span><span class="mono">pnpm typecheck · lint · content:check · build</span>, sonra preview deploy (onayınla).</span></li>
+  </ol>
+  <h3 style="margin-top:40px">Değişmeyenler</h3>
+  <div class="keep">
+    <div class="card"><b>İçerik ve URL'ler</b><p style="color:var(--muted);font-size:14px;margin-top:6px">68 proje, 18 hizmet, 20 blog yazısı × 3 dil, yerel slug'lar ve yönlendirmeler.</p></div>
+    <div class="card"><b>SEO / GEO</b><p style="color:var(--muted);font-size:14px;margin-top:6px">Metadata, JSON-LD, sitemap, SSS'nin DOM'da kalma kuralı, llms.txt.</p></div>
+    <div class="card"><b>Marka</b><p style="color:var(--muted);font-size:14px;margin-top:6px">"Piton" adı, nippo logo, kırmızı vurgu, yılanlı küre varlıkları.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Panel: <span class="mono">piton-plans/site-v2/index.html</span> · ekran görüntüleri <span class="mono">shots/</span> · 17.12.2026</div></footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.strip img').forEach(img => img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>
