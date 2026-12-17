@@ -1,1 +1,30 @@
-{}
+{
+  "open": "Tasarım, kod ve yapay zekâ üzerine notlar.",
+  "postCount": "{count} yazı",
+  "latest": "Son yazı",
+  "readingTime": "{minutes} dk okuma",
+  "readPost": "Yazıyı oku",
+  "topics": "Konular",
+  "allTopics": "Tüm konular ({count})",
+  "allPosts": "Tüm yazılar",
+  "posts": "Yazılar",
+  "article": "Yazı",
+  "topic": "Konu",
+  "empty": "Bu dilde henüz yazı yok.",
+  "emptyTag": "Bu konuda henüz yazı yok.",
+  "back": "Bloga dön",
+  "updated": "Güncelleme",
+  "toc": "İçindekiler",
+  "faq": "Sık sorulan sorular",
+  "sources": "Kaynaklar ve ileri okuma",
+  "related": "İlgili yazılar",
+  "nextPost": "Sıradaki yazı",
+  "legalNav": "Diğer hukuki metinler",
+  "pagination": {
+    "label": "Sayfalama",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "goToPage": "Sayfa {page}",
+    "status": "Sayfa {page} / {total}"
+  }
+}

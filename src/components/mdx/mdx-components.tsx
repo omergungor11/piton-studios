@@ -30,12 +30,12 @@ export function Callout({
   children: ReactNode;
 }) {
   return (
-    <aside className={`mdx-callout mdx-callout-${type}`}>
-      <span className="mdx-callout-mark" aria-hidden="true">
+    <aside className={`v2-blog-mdx-callout v2-blog-mdx-callout-${type}`}>
+      <span className="v2-blog-mdx-callout-mark" aria-hidden="true">
         {CALLOUT_MARK[type]}
       </span>
-      <div className="mdx-callout-body">
-        {title && <p className="mdx-callout-title">{title}</p>}
+      <div className="v2-blog-mdx-callout-body">
+        {title && <p className="v2-blog-mdx-callout-title">{title}</p>}
         {children}
       </div>
     </aside>
@@ -50,9 +50,9 @@ export function Callout({
  */
 export function KeyTakeaways({ title, items }: { title: string; items: string[] }) {
   return (
-    <section className="mdx-takeaways" aria-label={title}>
-      <p className="mdx-takeaways-title">{title}</p>
-      <ul className="mdx-takeaways-list">
+    <section className="v2-blog-mdx-takeaways" aria-label={title}>
+      <p className="v2-blog-mdx-takeaways-title">{title}</p>
+      <ul className="v2-blog-mdx-takeaways-list">
         {items.map((item, i) => (
           <li key={i}>{item}</li>
         ))}
@@ -69,12 +69,12 @@ export function StatGrid({
   items: { value: string; label: string; note?: string }[];
 }) {
   return (
-    <div className="mdx-stats">
+    <div className="v2-blog-mdx-stats">
       {items.map((s, i) => (
-        <div className="mdx-stat" key={i}>
-          <span className="mdx-stat-value">{s.value}</span>
-          <span className="mdx-stat-label">{s.label}</span>
-          {s.note && <span className="mdx-stat-note">{s.note}</span>}
+        <div className="v2-blog-mdx-stat" key={i}>
+          <span className="v2-blog-mdx-stat-value">{s.value}</span>
+          <span className="v2-blog-mdx-stat-label">{s.label}</span>
+          {s.note && <span className="v2-blog-mdx-stat-note">{s.note}</span>}
         </div>
       ))}
     </div>
@@ -108,32 +108,32 @@ export function BarChart({
   const ceiling = Math.max(max ?? 0, ...data.map((d) => d.value));
 
   return (
-    <figure className="mdx-chart">
-      <figcaption className="mdx-chart-head">
-        <span className="mdx-chart-title">{title}</span>
-        {caption && <span className="mdx-chart-caption">{caption}</span>}
+    <figure className="v2-blog-mdx-chart">
+      <figcaption className="v2-blog-mdx-chart-head">
+        <span className="v2-blog-mdx-chart-title">{title}</span>
+        {caption && <span className="v2-blog-mdx-chart-caption">{caption}</span>}
       </figcaption>
 
-      <div className="mdx-bars">
+      <div className="v2-blog-mdx-bars">
         {data.map((d, i) => {
           const pct = ceiling > 0 ? Math.max(1.5, (d.value / ceiling) * 100) : 0;
           return (
-            <div className={`mdx-bar-row${d.highlight ? ' is-highlight' : ''}`} key={i}>
-              <span className="mdx-bar-label">{d.label}</span>
-              <span className="mdx-bar-track">
-                <span className="mdx-bar-fill" style={{ width: `${pct}%` }} />
+            <div className={`v2-blog-mdx-bar-row${d.highlight ? ' is-highlight' : ''}`} key={i}>
+              <span className="v2-blog-mdx-bar-label">{d.label}</span>
+              <span className="v2-blog-mdx-bar-track">
+                <span className="v2-blog-mdx-bar-fill" style={{ width: `${pct}%` }} />
               </span>
-              <span className="mdx-bar-value">
+              <span className="v2-blog-mdx-bar-value">
                 {d.value.toLocaleString('tr-TR')}
                 {unit}
-                {d.note && <em className="mdx-bar-note">{d.note}</em>}
+                {d.note && <em className="v2-blog-mdx-bar-note">{d.note}</em>}
               </span>
             </div>
           );
         })}
       </div>
       {dataTableLabel && (
-        <details className="mdx-chart-data">
+        <details className="v2-blog-mdx-chart-data">
           <summary>{dataTableLabel}</summary>
           <table>
             <caption>{title}{unit ? ` (${unit})` : ''}</caption>
@@ -194,23 +194,23 @@ export function TrendChart({
   const gridValues = [0, 0.25, 0.5, 0.75, 1].map((r) => Number((ceiling * r).toFixed(2)));
 
   return (
-    <figure className="mdx-chart">
-      <figcaption className="mdx-chart-head">
-        <span className="mdx-chart-title">{title}</span>
-        {caption && <span className="mdx-chart-caption">{caption}</span>}
+    <figure className="v2-blog-mdx-chart">
+      <figcaption className="v2-blog-mdx-chart-head">
+        <span className="v2-blog-mdx-chart-title">{title}</span>
+        {caption && <span className="v2-blog-mdx-chart-caption">{caption}</span>}
       </figcaption>
 
-      <div className="mdx-legend">
+      <div className="v2-blog-mdx-legend">
         {series.map((s, i) => (
-          <span className={`mdx-legend-item${s.muted ? ' is-muted' : ''}`} key={i}>
-            <span className="mdx-legend-swatch" aria-hidden="true" />
+          <span className={`v2-blog-mdx-legend-item${s.muted ? ' is-muted' : ''}`} key={i}>
+            <span className="v2-blog-mdx-legend-swatch" aria-hidden="true" />
             {s.name}
           </span>
         ))}
       </div>
 
       <svg
-        className="mdx-svg"
+        className="v2-blog-mdx-svg"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={caption ? `${title} — ${caption}` : title}
@@ -223,9 +223,9 @@ export function TrendChart({
               x2={W - PAD_X}
               y1={y(v)}
               y2={y(v)}
-              className="mdx-svg-grid"
+              className="v2-blog-mdx-svg-grid"
             />
-            <text x={PAD_X - 10} y={y(v) + 4} className="mdx-svg-tick" textAnchor="end">
+            <text x={PAD_X - 10} y={y(v) + 4} className="v2-blog-mdx-svg-tick" textAnchor="end">
               {v}
               {unit}
             </text>
@@ -237,7 +237,7 @@ export function TrendChart({
             key={label + i}
             x={x(i)}
             y={H - PAD_BOTTOM + 22}
-            className="mdx-svg-tick"
+            className="v2-blog-mdx-svg-tick"
             textAnchor="middle"
           >
             {label}
@@ -245,19 +245,19 @@ export function TrendChart({
         ))}
 
         {series.map((s, si) => (
-          <g key={si} className={s.muted ? 'mdx-svg-serie is-muted' : 'mdx-svg-serie'}>
+          <g key={si} className={s.muted ? 'v2-blog-mdx-svg-serie is-muted' : 'v2-blog-mdx-svg-serie'}>
             <polyline
-              className="mdx-svg-line"
+              className="v2-blog-mdx-svg-line"
               points={s.points.map((v, i) => `${x(i)},${y(v)}`).join(' ')}
             />
             {s.points.map((v, i) => (
-              <circle key={i} cx={x(i)} cy={y(v)} r={3.5} className="mdx-svg-dot" />
+              <circle key={i} cx={x(i)} cy={y(v)} r={3.5} className="v2-blog-mdx-svg-dot" />
             ))}
           </g>
         ))}
       </svg>
       {dataTableLabel && (
-        <details className="mdx-chart-data">
+        <details className="v2-blog-mdx-chart-data">
           <summary>{dataTableLabel}</summary>
           <table>
             <caption>{title}{unit ? ` (${unit})` : ''}</caption>
@@ -298,25 +298,25 @@ export function FlowDiagram({
   humanLabel?: string;
 }) {
   return (
-    <figure className="mdx-chart mdx-flow">
-      <figcaption className="mdx-chart-head">
-        <span className="mdx-chart-title">{title}</span>
-        {caption && <span className="mdx-chart-caption">{caption}</span>}
+    <figure className="v2-blog-mdx-chart v2-blog-mdx-flow">
+      <figcaption className="v2-blog-mdx-chart-head">
+        <span className="v2-blog-mdx-chart-title">{title}</span>
+        {caption && <span className="v2-blog-mdx-chart-caption">{caption}</span>}
       </figcaption>
 
-      <ol className="mdx-flow-list">
+      <ol className="v2-blog-mdx-flow-list">
         {steps.map((step, i) => (
-          <li className="mdx-flow-step" key={step.label}>
-            <span className="mdx-flow-n" aria-hidden="true">
+          <li className="v2-blog-mdx-flow-step" key={step.label}>
+            <span className="v2-blog-mdx-flow-n" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <span className="mdx-flow-label">{step.label}</span>
-            <span className="mdx-flow-role is-ai">
-              <span className="mdx-flow-role-name">{aiLabel}</span>
+            <span className="v2-blog-mdx-flow-label">{step.label}</span>
+            <span className="v2-blog-mdx-flow-role is-ai">
+              <span className="v2-blog-mdx-flow-role-name">{aiLabel}</span>
               {step.ai}
             </span>
-            <span className="mdx-flow-role is-human">
-              <span className="mdx-flow-role-name">{humanLabel}</span>
+            <span className="v2-blog-mdx-flow-role is-human">
+              <span className="v2-blog-mdx-flow-role-name">{humanLabel}</span>
               {step.human}
             </span>
           </li>
@@ -337,14 +337,14 @@ function MdxLink({ href = '', children, ...rest }: React.ComponentProps<'a'>) {
 
   if (isInternal) {
     return (
-      <NextLink href={href} data-cursor="hover" {...rest}>
+      <NextLink href={href} {...rest}>
         {children}
       </NextLink>
     );
   }
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" data-cursor="hover" {...rest}>
+    <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>
       {children}
     </a>
   );

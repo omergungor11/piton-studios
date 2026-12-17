@@ -1,6 +1,4 @@
-import '@/styles/blog.css';
-import '@/styles/legal.css';
-import '@/styles/page-scoped/blog-motion.css';
+import '@/styles/v2/pages/blog.css';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
@@ -9,6 +7,7 @@ import { MDXRemote, type MDXRemoteProps } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import { pickMessages } from '@/lib/pick-messages';
+import Surface from '@/components/v2/surface';
 import { Link } from '@/components/navigation/intent-link';
 import PageShell from '@/components/page-shell';
 import JsonLd from '@/components/json-ld';
@@ -78,31 +77,35 @@ export default async function LegalPageView({ locale, page }: { locale: string; 
         ]}
       />
 
-      <PageShell>
-        <article className="blog-post legal-page">
-          <header className="blog-post-head">
-            <h1 className="blog-post-title">{doc.title}</h1>
-            <p className="blog-post-desc">{doc.description}</p>
-          </header>
+      <PageShell bare>
+        <Surface tone="dark" label={doc.title} className="v2-blog-post-head v2-blog-legal-head">
+          <h1 className="v2-blog-post-title">{doc.title}</h1>
+          <p className="v2-blog-post-desc v2-muted">{doc.description}</p>
+        </Surface>
 
-          {headings.length > 2 && <BlogToc title={t('toc')} headings={headings} />}
+        <Surface tone="light" enter="sheet" as="article" label={t(page)} className="v2-blog-article">
+          <div className="v2-blog-article__grid">
+            {headings.length > 2 && <BlogToc title={t('toc')} headings={headings} />}
 
-          <div className="blog-prose">
-            <MDXRemote
-              source={doc.content}
-              options={mdxOptions}
-              components={{ ...mdxComponents, ...legalMdxComponents(locale as Locale) }}
-            />
+            <div className="v2-blog-article__main">
+              <div className="v2-blog-prose">
+                <MDXRemote
+                  source={doc.content}
+                  options={mdxOptions}
+                  components={{ ...mdxComponents, ...legalMdxComponents(locale as Locale) }}
+                />
+              </div>
+
+              <nav className="v2-blog-legal-nav" aria-label={t('navLabel')}>
+                {LEGAL_PAGES.filter((p) => p !== page).map((p) => (
+                  <Link key={p} href={LEGAL_HREF[p]} className="v2-blog-legal-nav__link">
+                    {t(p)} <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
+              </nav>
+            </div>
           </div>
-
-          <nav className="legal-nav" aria-label={t('navLabel')}>
-            {LEGAL_PAGES.filter((p) => p !== page).map((p) => (
-              <Link key={p} href={LEGAL_HREF[p]} className="legal-nav-link" data-cursor="hover">
-                {t(p)} →
-              </Link>
-            ))}
-          </nav>
-        </article>
+        </Surface>
       </PageShell>
     </NextIntlClientProvider>
   );

@@ -1,8 +1,6 @@
-import '@/styles/blog.css';
-import '@/styles/page-scoped/blog-motion.css';
+import '@/styles/v2/pages/blog.css';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import type { CSSProperties } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { MDXRemote, type MDXRemoteProps } from 'next-mdx-remote/rsc';
@@ -15,7 +13,9 @@ import PageShell from '@/components/page-shell';
 import JsonLd from '@/components/json-ld';
 import BlogToc from '@/components/blog-toc';
 import BlogHeroArt from '@/components/blog-visuals/blog-hero-art';
-import SplitWords from '@/components/motion/split-words';
+import Surface from '@/components/v2/surface';
+import ClosingBlock from '@/components/v2/closing-block';
+import PostRows from '@/components/blog-post-list';
 import { mdxComponents } from '@/components/mdx/mdx-components';
 import {
   getPost,
@@ -35,7 +35,7 @@ import {
 } from '@/lib/seo';
 import { SITE_URL, locales, defaultLocale, type Locale } from '@/lib/site';
 
-const NAMESPACES = ['blog', 'common'] as const;
+const NAMESPACES = ['common'] as const;
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -107,18 +107,22 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const t = await getTranslations('blog');
+  const v = await getTranslations('v2Blog');
   const messages = await getMessages();
   const url = absoluteUrl(locale as Locale, { pathname: '/blog/[slug]', params: { slug } });
-  const sourcesTitle = { tr: 'Kaynaklar ve ileri okuma', en: 'Sources and further reading', ru: 'Источники и дополнительные материалы' }[locale as Locale];
+  const sourcesTitle = v('sources');
   const headings = [
     ...post.headings,
     ...(post.sources?.length ? [{ depth: 2 as const, id: 'blog-sources', text: sourcesTitle }] : []),
-    ...(post.faq?.length ? [{ depth: 2 as const, id: 'sss', text: t('faqTitle') }] : []),
+    ...(post.faq?.length ? [{ depth: 2 as const, id: 'sss', text: v('faq') }] : []),
   ];
 
-  // Ilgili yazilar: ortak etiket sayisina gore, en fazla 3 tane.
-  const related = getAllPosts(locale as Locale)
-    .filter((p) => p.slug !== post.slug)
+  // Sıradaki yazı: listede bir sonraki (en eskide en yeniye döner). İlgili yazılar: ortak etiket sayısına göre, en fazla 3.
+  const all = getAllPosts(locale as Locale);
+  const at = all.findIndex((p) => p.slug === post.slug);
+  const next = all.length > 1 ? all[(at + 1) % all.length] : undefined;
+  const related = all
+    .filter((p) => p.slug !== post.slug && p.slug !== next?.slug)
     .map((p) => ({ post: p, shared: p.tags.filter((tag) => post.tags.includes(tag)).length }))
     .filter((p) => p.shared > 0)
     .sort((a, b) => b.shared - a.shared)
@@ -152,108 +156,97 @@ export default async function BlogPostPage({ params }: Props) {
         ]}
       />
 
-      <PageShell>
-        <article className="blog-post">
-          <header className="blog-post-head">
-            <Link href="/blog" className="blog-back" data-cursor="hover">
-              ← {t('backToBlog')}
-            </Link>
-
-            <SplitWords as="h1" hero className="blog-post-title" text={post.title} />
-            <p className="blog-post-desc" data-reveal="fade-hero" style={{ '--reveal-delay': '160ms' } as CSSProperties}>
-              {post.description}
-            </p>
-
-            <div className="blog-post-meta" data-reveal="fade-hero" style={{ '--reveal-delay': '280ms' } as CSSProperties}>
-              <span>{post.author}</span>
-              <span className="blog-card-dot">•</span>
-              <time dateTime={post.date}>{formatPostDate(post.date, locale as Locale)}</time>
-              <span className="blog-card-dot">•</span>
-              <span>{t('readingTime', { minutes: post.readingMinutes })}</span>
-            </div>
-
+      <PageShell bare>
+        <Surface tone="dark" label={t('title')} className="v2-blog-post-head">
+          <Link href="/blog" className="v2-blog-back">
+            <span aria-hidden="true">←</span> {v('back')}
+          </Link>
+          <h1 className="v2-blog-post-title">{post.title}</h1>
+          <p className="v2-blog-post-desc v2-muted">{post.description}</p>
+          <p className="v2-blog-post-meta v2-muted">
+            <span>{post.author}</span>
+            <time dateTime={post.date}>{formatPostDate(post.date, locale as Locale)}</time>
+            <span>{v('readingTime', { minutes: post.readingMinutes })}</span>
             {post.updated && post.updated !== post.date && (
-              <div className="blog-post-updated">
-                {t('updatedOn')}: {formatPostDate(post.updated, locale as Locale)}
-              </div>
+              <span>
+                {v('updated')}: <time dateTime={post.updated}>{formatPostDate(post.updated, locale as Locale)}</time>
+              </span>
             )}
-
-            {post.tags.length > 0 && (
-              <div className="blog-post-tags">
-                {post.tags.map((tag) => (
-                  <Link
-                    key={tag}
-                    href={{ pathname: '/blog/tag/[tag]', params: { tag: slugifyTag(tag) } }}
-                    className="blog-tag"
-                    data-cursor="hover"
-                  >
+          </p>
+          {post.tags.length > 0 && (
+            <ul className="v2-blog-post-tags">
+              {post.tags.map((tag) => (
+                <li key={tag}>
+                  <Link href={{ pathname: '/blog/tag/[tag]', params: { tag: slugifyTag(tag) } }} className="v2-blog-topic">
                     {tag}
                   </Link>
-                ))}
-              </div>
-            )}
-          </header>
-
+                </li>
+              ))}
+            </ul>
+          )}
           {/* Hero sahnesi (translationKey basina); sahnesi olmayan yazida null doner. */}
           <BlogHeroArt artKey={post.translationKey} label={post.title} />
+        </Surface>
 
-          <BlogToc title={t('tableOfContents')} headings={headings} />
+        <Surface tone="light" enter="sheet" as="article" label={v('article')} className="v2-blog-article">
+          <div className="v2-blog-article__grid">
+            <BlogToc title={v('toc')} headings={headings} />
 
-          <div className="blog-prose">
-            <MDXRemote source={post.content} options={mdxOptions} components={mdxComponents} />
-            {post.sources && post.sources.length > 0 && (
-              <section aria-labelledby="blog-sources">
-                <h2 id="blog-sources">{sourcesTitle}</h2>
-                <ol>
-                  {post.sources.map((source) => (
-                    <li key={source.url}>
-                      <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-          </div>
-
-          {post.faq && post.faq.length > 0 && (
-            <section className="blog-faq" aria-labelledby="sss">
-              <h2 className="blog-faq-title" id="sss" data-reveal="fade">
-                {t('faqTitle')}
-              </h2>
-              <dl className="blog-faq-list">
-                {post.faq.map((item) => (
-                  <div className="blog-faq-item" key={item.q}>
-                    <dt>{item.q}</dt>
-                    <dd>{item.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-
-          {related.length > 0 && (
-            <aside className="blog-related">
-              <h2 className="blog-related-title" data-reveal="fade">{t('relatedPosts')}</h2>
-              <div className="blog-related-grid">
-                {related.map((p, i) => (
-                  <Link
-                    key={p.slug}
-                    href={{ pathname: '/blog/[slug]', params: { slug: p.slug } }}
-                    className="blog-related-card"
-                    data-cursor="hover"
-                    data-reveal="rise"
-                    style={{ '--i': i } as CSSProperties}
-                  >
-                    <span className="blog-related-card-title">{p.title}</span>
-                    <span className="blog-related-card-meta">
-                      {t('readingTime', { minutes: p.readingMinutes })}
-                    </span>
-                  </Link>
-                ))}
+            <div className="v2-blog-article__main">
+              <div className="v2-blog-prose">
+                <MDXRemote source={post.content} options={mdxOptions} components={mdxComponents} />
+                {post.sources && post.sources.length > 0 && (
+                  <section aria-labelledby="blog-sources">
+                    <h2 id="blog-sources">{sourcesTitle}</h2>
+                    <ol>
+                      {post.sources.map((source) => (
+                        <li key={source.url}>
+                          <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
               </div>
-            </aside>
-          )}
-        </article>
+
+              {post.faq && post.faq.length > 0 && (
+                <section className="v2-blog-faq" aria-labelledby="sss">
+                  <h2 className="v2-blog-faq__title" id="sss">{v('faq')}</h2>
+                  <dl className="v2-blog-faq__list">
+                    {post.faq.map((item) => (
+                      <div className="v2-blog-faq__item" key={item.q}>
+                        <dt>{item.q}</dt>
+                        <dd>{item.a}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
+
+              {related.length > 0 && (
+                <aside className="v2-blog-related" aria-labelledby="blog-related">
+                  <h2 className="v2-blog-related__title" id="blog-related">{v('related')}</h2>
+                  <PostRows posts={related} locale={locale as Locale} headingAs="h3" />
+                </aside>
+              )}
+            </div>
+          </div>
+        </Surface>
+
+        <ClosingBlock
+          tone="dark"
+          next={
+            next
+              ? {
+                  href: { pathname: '/blog/[slug]', params: { slug: next.slug } },
+                  title: next.title,
+                  label: v('nextPost'),
+                  kind: next.tags[0],
+                  kindLang: locale,
+                }
+              : undefined
+          }
+        />
       </PageShell>
     </NextIntlClientProvider>
   );

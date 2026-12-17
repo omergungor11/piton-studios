@@ -1,1 +1,30 @@
-{}
+{
+  "open": "Notes on design, code and artificial intelligence.",
+  "postCount": "{count} posts",
+  "latest": "Latest post",
+  "readingTime": "{minutes} min read",
+  "readPost": "Read the post",
+  "topics": "Topics",
+  "allTopics": "All topics ({count})",
+  "allPosts": "All posts",
+  "posts": "Posts",
+  "article": "Post",
+  "topic": "Topic",
+  "empty": "No posts in this language yet.",
+  "emptyTag": "No posts on this topic yet.",
+  "back": "Back to blog",
+  "updated": "Updated",
+  "toc": "Contents",
+  "faq": "Frequently asked questions",
+  "sources": "Sources and further reading",
+  "related": "Related posts",
+  "nextPost": "Next post",
+  "legalNav": "Other legal documents",
+  "pagination": {
+    "label": "Pagination",
+    "prev": "Previous",
+    "next": "Next",
+    "goToPage": "Page {page}",
+    "status": "Page {page} of {total}"
+  }
+}

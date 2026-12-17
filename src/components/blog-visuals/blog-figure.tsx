@@ -13,11 +13,11 @@ export default function BlogFigure({ name, alt, caption }: { name: string; alt: 
   if (!Art) return null;
 
   return (
-    <figure className={`mdx-chart ${styles.figure}`}>
-      <div className={`sv-stage ${styles.stage}`}>
+    <figure className={`v2-blog-mdx-chart ${styles.figure}`}>
+      <div className={`sv-stage v2-blog-stage ${styles.stage}`}>
         <Art label={alt} />
       </div>
-      {caption && <figcaption className={`mdx-chart-caption ${styles.caption}`}>{caption}</figcaption>}
+      {caption && <figcaption className={`v2-blog-mdx-chart-caption ${styles.caption}`}>{caption}</figcaption>}
     </figure>
   );
 }

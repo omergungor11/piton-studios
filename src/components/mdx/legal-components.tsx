@@ -42,7 +42,7 @@ export function legalMdxComponents(locale: Locale) {
 
   return {
     ControllerCard: () => (
-      <dl className="legal-card">
+      <dl className="v2-blog-legal-card">
         <div>
           <dt>{label.controller}</dt>
           <dd>{LEGAL.controllerName}</dd>
@@ -68,7 +68,7 @@ export function legalMdxComponents(locale: Locale) {
     LegalEmail: () => <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>,
     RetentionYears: () => <>{LEGAL.retentionYears}</>,
     LegalUpdated: () => (
-      <p className="legal-updated">
+      <p className="v2-blog-legal-updated">
         {label.updated}: <time dateTime={LEGAL.updated}>{updated}</time>
       </p>
     ),

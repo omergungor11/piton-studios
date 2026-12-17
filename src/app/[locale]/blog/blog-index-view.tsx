@@ -1,32 +1,35 @@
-import '@/styles/blog.css';
-import '@/styles/page-scoped/blog-motion.css';
+import '@/styles/v2/pages/blog.css';
 import type { Metadata } from 'next';
-import type { CSSProperties } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { pickMessages } from '@/lib/pick-messages';
-import { Link } from '@/components/navigation/intent-link';
 import PageShell from '@/components/page-shell';
 import JsonLd from '@/components/json-ld';
-import SplitWords from '@/components/motion/split-words';
+import Surface from '@/components/v2/surface';
+import SplitHeading from '@/components/v2/split-heading';
+import FeaturedPost from '@/components/v2-blog/featured-post';
+import TopicBar from '@/components/v2-blog/topic-bar';
 import BlogPostList from '@/components/blog-post-list';
 import BlogPagination from '@/components/blog-pagination';
-import { getAllPosts, getAllTags, getPageCount, paginatePosts, slugifyTag } from '@/lib/blog';
+import { getAllPosts, getAllTags, getPageCount, paginatePosts } from '@/lib/blog';
 import { blogPageHref } from '@/lib/blog-links';
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, organizationJsonLd } from '@/lib/seo';
 import { SITE_URL, type Locale } from '@/lib/site';
 
-export const BLOG_NAMESPACES = ['blog', 'common'] as const;
+export const BLOG_NAMESPACES = ['common'] as const;
 
 /** Blog listesinin tum sayfalarinda ortak govde — /blog ve /blog/sayfa/[page] ayni gorunur. */
 export default async function BlogIndexView({ locale, page }: { locale: Locale; page: number }) {
   const t = await getTranslations('blog');
+  const v = await getTranslations('v2Blog');
   const messages = await getMessages();
 
   const allPosts = getAllPosts(locale);
   const totalPages = getPageCount(allPosts.length);
   const posts = paginatePosts(allPosts, page);
   const tags = getAllTags(locale);
+  const featured = page === 1 ? posts[0] : undefined;
+  const rows = featured ? posts.slice(1) : posts;
 
   const url = absoluteUrl(locale, blogPageHref(page));
   const prevUrl = page > 1 ? absoluteUrl(locale, blogPageHref(page - 1)) : undefined;
@@ -62,33 +65,20 @@ export default async function BlogIndexView({ locale, page }: { locale: Locale; 
         ]}
       />
 
-      <PageShell>
-        <section className="sp-hero">
-          <div className="sp-hero-eyebrow" data-reveal="fade-hero">{t('title')}</div>
-          <SplitWords as="h1" hero className="sp-hero-title" text={t('subtitle')} />
-          <p className="sp-hero-sub" data-reveal="fade-hero" style={{ '--reveal-delay': '180ms' } as CSSProperties}>
-            {t('postCount', { count: allPosts.length })}
-          </p>
-        </section>
+      <PageShell bare>
+        <Surface tone="dark" label={t('title')} className="v2-blog-open">
+          <div className="v2-blog-open__head">
+            <SplitHeading as="h1" hero size="display" text={v('open')} />
+            <p className="v2-blog-open__count v2-muted">{v('postCount', { count: allPosts.length })}</p>
+          </div>
+          {featured && <FeaturedPost post={featured} locale={locale} />}
+        </Surface>
 
-        {tags.length > 0 && (
-          <nav className="blog-tagbar" aria-label={t('tags')}>
-            {tags.map(({ tag, count }) => (
-              <Link
-                key={tag}
-                href={{ pathname: '/blog/tag/[tag]', params: { tag: slugifyTag(tag) } }}
-                className="blog-tag"
-                data-cursor="hover"
-              >
-                {tag} <span className="blog-tag-count">{count}</span>
-              </Link>
-            ))}
-          </nav>
-        )}
-
-        <BlogPostList posts={posts} locale={locale} showTags />
-
-        <BlogPagination page={page} totalPages={totalPages} hrefFor={blogPageHref} />
+        <Surface tone="light" enter="sheet" label={v('posts')} className="v2-blog-index">
+          <TopicBar tags={tags} />
+          <BlogPostList posts={rows} locale={locale} />
+          <BlogPagination page={page} totalPages={totalPages} hrefFor={blogPageHref} />
+        </Surface>
       </PageShell>
     </NextIntlClientProvider>
   );
