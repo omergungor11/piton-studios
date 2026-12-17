@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton sosyal kit v2: denetim, sistem, yönler</title>
+<style>
+  :root { --bg:#101011; --card:#18181a; --line:#2c2c30; --ink:#f1f0ec; --ink2:#a9a7a1; --keep:#4fc98a; --fix:#e8b84a; --drop:#ff6b5e; --blue:#5aa9ff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, "Helvetica Neue", sans-serif; }
+  header.top { position: sticky; top: 0; z-index: 9; background: rgba(16,16,17,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav { max-width: 1280px; margin: 0 auto; display: flex; gap: 6px; padding: 12px 24px; align-items: center; }
+  nav b { margin-right: auto; }
+  nav button { background: none; border: 1px solid var(--line); color: var(--ink2); padding: 8px 14px; border-radius: 999px; font: inherit; cursor: pointer; }
+  nav button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 24px 80px; }
+  section[hidden] { display: none; }
+  h1 { font-size: 34px; letter-spacing: -.02em; margin-bottom: 8px; }
+  h2 { font-size: 22px; margin: 36px 0 12px; }
+  h3 { font-size: 17px; margin-bottom: 6px; }
+  p.lede { color: var(--ink2); max-width: 70ch; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .stat strong { display: block; font-size: 32px; letter-spacing: -.02em; }
+  .stat span { color: var(--ink2); font-size: 14px; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .col { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .col h3 { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .col ul { list-style: none; display: grid; gap: 12px; margin-top: 10px; }
+  .col li { border-top: 1px solid var(--line); padding-top: 10px; font-size: 14.5px; }
+  .col li b { display: block; font-size: 15px; }
+  .col li span { color: var(--ink2); }
+  .col li i { font-style: normal; color: var(--ink); }
+  figure.wide { margin: 14px 0; }
+  figure.wide img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 6px; }
+  .bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 8px 0 4px; }
+  .bar div { display: flex; align-items: center; padding-left: 8px; font-size: 12px; color: #111; white-space: nowrap; }
+
+  /* formatlar */
+  .formats { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; margin-top: 18px; }
+  .fmt { text-align: left; width: 200px; }
+  .fmt .box { position: relative; background: #26262a; border-radius: 6px; overflow: hidden; }
+  .fmt .safe { position: absolute; border: 2px dashed var(--keep); border-radius: 3px; }
+  .fmt .grid { position: absolute; border: 2px solid var(--blue); }
+  .fmt .ui { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(45deg, rgba(255,107,94,.22) 0 6px, transparent 6px 12px); }
+  .fmt h3 { margin-top: 10px; }
+  .fmt p { color: var(--ink2); font-size: 13.5px; }
+  .legend { display: flex; gap: 18px; color: var(--ink2); font-size: 14px; margin-top: 18px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: middle; }
+  .l-safe::before { border: 2px dashed var(--keep); }
+  .l-grid::before { border: 2px solid var(--blue); }
+  .l-ui::before { background: repeating-linear-gradient(45deg, rgba(255,107,94,.6) 0 3px, transparent 3px 6px); }
+
+  /* hat şeması */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 16px; }
+  .node { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; position: relative; }
+  .node:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translate(50%, -50%); color: var(--ink2); }
+  .node small { color: var(--blue); font: 600 12px/1 Menlo, monospace; letter-spacing: .06em; }
+  .node h3 { margin-top: 8px; }
+  .node p { color: var(--ink2); font-size: 14px; }
+  .node code, td code, p code, li code { font: 13px Menlo, monospace; color: var(--ink); background: #222226; padding: 1px 5px; border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink2); font-weight: 500; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .t-err { background: rgba(255,107,94,.15); color: var(--drop); }
+  .t-ok { background: rgba(79,201,138,.15); color: var(--keep); }
+
+  /* yönler */
+  .switch { display: flex; gap: 6px; margin: 16px 0; flex-wrap: wrap; }
+  .switch button { background: var(--card); border: 1px solid var(--line); color: var(--ink2); padding: 7px 13px; border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+  .dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dir { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .dir .shots { display: flex; gap: 10px; align-items: flex-start; }
+  .dir .shots img { border-radius: 6px; display: block; cursor: zoom-in; }
+  .dir .shots .feed { width: 62%; }
+  .dir .shots .story { width: calc(38% - 10px); }
+  .dir h3 { font-size: 20px; }
+  .dir .tech { color: var(--blue); font: 600 12px/1.4 Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; }
+  .dir dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; }
+  .dir dt { color: var(--ink2); }
+  .gridsim { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 100%; margin-top: 4px; }
+  .gridsim div { aspect-ratio: 3/4; overflow: hidden; background: #222; }
+  .gridsim img { width: 100%; height: 100%; object-fit: cover; }
+  .note { background: #1b1a14; border: 1px solid #3a3420; border-radius: 12px; padding: 14px 16px; color: #e9dcb4; font-size: 14.5px; margin-top: 18px; }
+  dialog { border: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; }
+  dialog img { max-width: 96vw; max-height: 92vh; display: block; border-radius: 8px; }
+  dialog::backdrop { background: rgba(0,0,0,.85); }
+  @media (max-width: 900px) { .cols, .dirs, .flow, .stats { grid-template-columns: 1fr; } .node::after { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <nav role="tablist">
+    <b>Piton sosyal kit v2</b>
+    <button role="tab" aria-selected="true" data-tab="denetim">1 · Denetim</button>
+    <button role="tab" aria-selected="false" data-tab="sistem">2 · Formatlar ve hat</button>
+    <button role="tab" aria-selected="false" data-tab="yonler">3 · Yönler</button>
+  </nav>
+</header>
+<main>
+
+<!-- ───────────────── DENETİM ───────────────── -->
+<section id="denetim">
+  <h1>Eski setlerin denetimi</h1>
+  <p class="lede">Ağustos–Kasım 2026 arasında üretilen <code>piton-docs/social-production/</code> setleri ve <code>public/assets/social/</code> çıktıları incelendi. Çoğu iş içerik olarak sağlam. Sorunlar format tutarsızlığında, elle kontrolde ve her set için yeniden yazılan render kodunda.</p>
+
+  <div class="stats">
+    <div class="stat"><strong>25</strong><span>set dizini: 11 proje triptiği, 5 içerik satırı, 9 reklam / video / vitrin seti</span></div>
+    <div class="stat"><strong>11</strong><span>tek seferlik render script'i, toplam 1.494 satır</span></div>
+    <div class="stat"><strong>143 MB</strong><span>çıktı; PNG + JPG + zip + 4 tür önizleme aynı anda</span></div>
+    <div class="stat"><strong>3</strong><span>Ağustos gönderisi okunabilirlik yüzünden Meta'da silinip yeniden planlandı</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h3><span class="dot" style="background:var(--keep)"></span>Tutalım</h3>
+      <ul>
+        <li><b>Carousel kurgusu</b><span>Kapak → iki içerik sayfası → aksiyon; sayaç <i>01 / 04</i>. Kapak tek başına anlaşılıyor.</span></li>
+        <li><b>Gerçek proje kanıtı</b><span>Masaüstü + mobil ekran görüntüsü çifti. Sitenin <code>previews/</code> dosyalarından doğrudan okunuyor.</span></li>
+        <li><b>Her gönderide metin + alt metin</b><span><code>captions-tr.txt</code> ve <code>alt-text-tr.txt</code> iyi alışkanlık. v2'de gönderi JSON'unun alanı.</span></li>
+        <li><b>Mobil okunabilirlik standardı</b><span>26–29 / 24 / 18–20 px kuralı doğru yön. v2'de ölçülen bir kural.</span></li>
+        <li><b>Reklamda feed + story çifti</b><span>ad-campaign ve web-offer setlerindeki gibi her kreatif iki boyutta.</span></li>
+        <li><b>Video hattı</b><span>AI entegrasyon reklamı: site kaydırma kaydı + cihaz çerçevesi + ffmpeg. En "ticari modern" duran iş. Cihaz çerçevelerinin lisans yüzünden repoya girmemesi kuralı korunur.</span></li>
+        <li><b>Seri ve yükleme sırası</b><span>Satır olarak planlama ve sağdan sola yükleme kuralı. Satırlar artık birbirine bağlı kompozisyon değil (aşağıda).</span></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3><span class="dot" style="background:var(--fix)"></span>İyileştirelim</h3>
+      <ul>
+        <li><b>Format tutarsızlığı</b><span>Ana kompozisyon 1080×1440 çiziliyor, yüklenirken üstten ve alttan 45 px kesilip 1350'ye iniyor. README'ler 1440, yayın planı 1350 diyor. Profil ızgarası 2025'ten beri 3:4 olduğu için 4:5 gönderinin iki yanından da ~34 px kesiliyor. → <i>Tek format tablosu, ölçülen güvenli alanlar.</i></span></li>
+        <li><b>Okunabilirlik elle kontrol ediliyordu</b><span>19, 22 ve 25 Ağustos kreatifleri yayından sonra düzeltildi. → <i>Render anında otomatik kontrol: font, kontrast, güvenli alan, örtüşme. Hatada çıktı "geçmedi" olur.</i></span></li>
+        <li><b>Her set için yeni render script'i</b><span>Playwright ve sharp <code>package.json</code>'da yok, <code>NODE_PATH</code> ile başka projeden ödünç alınıyor. → <i>Tek <code>render.mjs</code>, kitin kendi küçük bağımlılığı.</i></span></li>
+        <li><b>Stil her sette farklı</b><span>JetBrains Mono + Press Start 2P; sonra Space Grotesk + IBM Plex Mono; köşe yuvarlatma ayrı CSS. → <i>Renk ve font tek token dosyasında.</i></span></li>
+        <li><b>İçerik HTML'e gömülü</b><span>Metni değiştirmek için 20–30 KB HTML açılıyordu. → <i>Veri JSON'da, yerleşim ayrı.</i></span></li>
+        <li><b>Proje panellerinde küçük ürün</b><span>Ekran görüntüleri panelin ~%40'ı; açıklama metni telefonda okunmuyor.</span></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3><span class="dot" style="background:var(--drop)"></span>Bırakalım</h3>
+      <ul>
+        <li><b>3240 px kesintisiz triptik</b><span>Paneller arası çizgi ve ortak kompozisyon. Tek gönderi, silme ya da araya giren bir reel satırı kaydırıyor; 3:4 ızgara kırpması da birleşim yerlerini bozuyor. Satır görünümü korunur ama her gönderi kendi başına durur.</span></li>
+        <li><b>Çıktı tekrarı</b><span>PNG + JPG + zip + önizleme panoları, sitenin <code>public/</code> dizininde (gitignore'lu). → <i>Çıktı <code>kit-v2/out/</code>'a, sitenin dışına; zip yok.</i></span></li>
+        <li><b>"Piton Studios" adı</b><span>Marka 2026-10-02'den beri "Piton". Eski setler tarihsel kayıt olarak kalır.</span></li>
+        <li><b>Set başına yuvarlak/düz varyantı</b><span><code>ad-campaign-rounded-v1</code> tek bir CSS farkı için ayrı set. → <i><code>--radius</code> tokenı.</i></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Eski işten iki örnek</h2>
+  <figure class="wide"><img src="panel/eski-project-triptych-v8.jpg" alt="Eski proje triptiği: üç panele bölünmüş kesintisiz kompozisyon"><figcaption>project-triptych-v8: paneller arası bağlantı çizgisi ve küçük ekran görüntüleri. Profilde bir gönderi kayınca kompozisyon dağılır.</figcaption></figure>
+  <figure class="wide"><img src="panel/eski-content-triptych-v4.jpg" alt="Eski içerik satırı: iki carousel kapağı ve bir teklif gönderisi"><figcaption>content-triptych-v4: içerik ve kurgu sağlam; v2 bu kurguyu şablona çeviriyor.</figcaption></figure>
+</section>
+
+<!-- ───────────────── SİSTEM ───────────────── -->
+<section id="sistem" hidden>
+  <h1>Formatlar ve render hattı</h1>
+  <p class="lede">Bu kısım stilden bağımsız ve kullanıma hazır. Renk ve tipografi site-v2 yönü seçilince <code>tokens/</code> altına tek dosya olarak gelecek; şablonlar ve hat değişmeyecek.</p>
+
+  <h2>Formatlar (ölçekli çizim)</h2>
+  <div class="formats" id="formats"></div>
+  <div class="legend"><span class="l-safe">Metin güvenli alanı</span><span class="l-grid">Profil ızgarasında görünen 3:4</span><span class="l-ui">Story/Reel arayüzü (yalnız görsel taşabilir)</span></div>
+  <div class="note"><b>Ana format neden 4:5?</b> Instagram uygulaması artık 3:4 (1080×1440) gönderiyi kırpmadan yayınlıyor, ama Meta'nın planlayıcısı ve API'si feed'de en fazla 4:5 kabul ediyor. Gönderiler Business Suite'ten planlandığı için ana format 4:5. Metin, ızgaradaki 3:4 kırpmanın içinde tutuluyor. Elle uygulamadan yüklenecek işler için <code>feed34</code> hazır.</div>
+
+  <h2>Hat</h2>
+  <div class="flow">
+    <div class="node"><small>01 · VERİ</small><h3>posts/*.json</h3><p>Şablon adı, metin, görsel yolu, formatlar, gönderi metni, alt metin. <code>*vurgu*</code> yazımı.</p></div>
+    <div class="node"><small>02 · YERLEŞİM</small><h3>layouts/&lt;yön&gt;</h3><p>Her yön bir JS + CSS paketi: <code>cover</code>, <code>project</code>… Yalnız token değişkenleri kullanır.</p></div>
+    <div class="node"><small>03 · TEMA</small><h3>tokens/&lt;tema&gt;.css</h3><p>Renk, font, köşe. Şimdilik <code>neutral.css</code>; site-v2'den sonra yenisi.</p></div>
+    <div class="node"><small>04 · KONTROL</small><h3>runtime/checks.js</h3><p>Font alt sınırı, kontrast, güvenli alan, taşma, örtüşme, görsel üstünde metin, yüklenmeyen görsel.</p></div>
+    <div class="node"><small>05 · ÇIKTI</small><h3>render.mjs</h3><p>PNG + JPG, <code>report.json</code>, ızgara kırpma önizlemeli temas sayfası. Hata varsa çıkış kodu 1.</p></div>
+  </div>
+
+  <h2>Kontroller ve eşikler</h2>
+  <table>
+    <tr><th>Kural</th><th>Ölçülen</th><th>Eşik</th><th>Bu turda yakaladığı</th></tr>
+    <tr><td>font-küçük</td><td>Her metin öğesinin <code>data-role</code>'üne göre px (1080 genişlikte)</td><td>display 56 · title 44 · lead/body 26 · card 24 · micro 20</td><td><span class="tag t-err">yakaladı</span> Parça kapağında 20 px adım numaraları</td></tr>
+    <tr><td>kontrast</td><td>Metin rengi / gerçek arka plan (yarı saydam katmanlar birleştirilerek)</td><td>WCAG 4.5, büyük metinde 3</td><td><span class="tag t-ok">temiz</span></td></tr>
+    <tr><td>güvenli-alan</td><td>Metin kutusu format güvenli alanında mı</td><td>formats.js</td><td><span class="tag t-ok">temiz</span></td></tr>
+    <tr><td>örtüşme</td><td>Metnin 9 noktasında en üstteki öğe metnin kendisi mi</td><td>0 nokta</td><td><span class="tag t-err">yakaladı</span> Vitrin story'de dizüstü başlığa, kadraj story'de telefon başlığa biniyordu</td></tr>
+    <tr><td>görsel-üstünde-metin</td><td>Metnin altında görsel var mı; kasıtlıysa <code>data-over-media</code> + gerçek koyuluk</td><td>işaretsiz 0</td><td><span class="tag t-err">yakaladı</span> Kadraj yönünde metin beyaz ekran görüntüsüne biniyordu</td></tr>
+    <tr><td>taşma / görsel-yok</td><td>Kutuya sığmayan metin, yüklenmeyen görsel</td><td>0</td><td><span class="tag t-ok">temiz</span></td></tr>
+  </table>
+
+  <h2>Kullanım</h2>
+  <table>
+    <tr><td><code>cd piton-docs/social-production/kit-v2 && pnpm install --ignore-workspace</code></td><td>Bir kez. Sistemdeki Chrome kullanılır, tarayıcı indirilmez.</td></tr>
+    <tr><td><code>node render.mjs posts/x.json</code></td><td>Gönderinin kendi yerleşimi ve formatları</td></tr>
+    <tr><td><code>node render.mjs --all-layouts</code></td><td>Tüm gönderiler × tüm yönler (karşılaştırma)</td></tr>
+    <tr><td><code>node render.mjs --serve</code></td><td>Tarayıcıda canlı önizleme; <code>&amp;guides=1</code> güvenli alanı çizer</td></tr>
+  </table>
+</section>
+
+<!-- ───────────────── YÖNLER ───────────────── -->
+<section id="yonler" hidden>
+  <h1>Üç yön: ilk ekran taslakları</h1>
+  <p class="lede">Aynı veri, aynı formatlar, aynı nötr tema; fark yalnız üretim tekniğinde. Renk ve font bilerek geçici (gri + mevcut kırmızı, Helvetica). Seçilen yön carousel'in diğer sayfalarına, teklif ve aksiyon şablonlarına genişletilecek. Görsele tıklayınca büyür.</p>
+
+  <div class="switch" id="postSwitch">
+    <button aria-pressed="true" data-post="ornek-proje">Proje gönderisi (Nexos)</button>
+    <button aria-pressed="false" data-post="ornek-kapak">Carousel kapağı</button>
+  </div>
+
+  <div class="dirs">
+    <article class="dir" data-dir="vitrin">
+      <p class="tech">A · Cihaz vitrini</p>
+      <h3>Ürün sahnede</h3>
+      <div class="shots"><img class="feed" alt="Vitrin yönü, feed 4:5"><img class="story" alt="Vitrin yönü, story 9:16"></div>
+      <dl>
+        <dt>Teknik</dt><dd>CSS ile kurulmuş dizüstü + telefon, perspektif, stüdyo ışığı degradesi</dd>
+        <dt>Güçlü</dt><dd>"Pahalı görünen gerçek site" hissi; AI reklam videosuyla aynı dil, videoya kolay geçer</dd>
+        <dt>Zayıf</dt><dd>Her gönderi birbirine benzeyebilir; içerik carousel'inde cihaz zorlama durabilir</dd>
+      </dl>
+    </article>
+    <article class="dir" data-dir="kadraj">
+      <p class="tech">B · Tam kadraj</p>
+      <h3>Ekran görüntüsü fotoğraf gibi</h3>
+      <div class="shots"><img class="feed" alt="Kadraj yönü, feed 4:5"><img class="story" alt="Kadraj yönü, story 9:16"></div>
+      <dl>
+        <dt>Teknik</dt><dd>Büyütülmüş, döndürülmüş, maske ile zemine eriyen kırpma; afiş tipografisi</dd>
+        <dt>Güçlü</dt><dd>Akışta en çok durduran; büyük başlık telefonda rahat okunur</dd>
+        <dt>Zayıf</dt><dd>Müşteri sitesinin kendi yazısı kadraja girip başlıkla yarışabilir (kapakta görülüyor); iyi kırpma noktası her projede elle seçilmeli</dd>
+      </dl>
+    </article>
+    <article class="dir" data-dir="parca">
+      <p class="tech">C · Arayüz parçaları</p>
+      <h3>Bento ızgara</h3>
+      <div class="shots"><img class="feed" alt="Parça yönü, feed 4:5"><img class="story" alt="Parça yönü, story 9:16"></div>
+      <dl>
+        <dt>Teknik</dt><dd>Tek ekran görüntüsü farklı noktalardan kırpılıp karolara bölünür; metin ve veri karolarıyla ızgara</dd>
+        <dt>Güçlü</dt><dd>En çok bilgi taşıyan; içerik carousel'leri ve süreç anlatımı için doğal</dd>
+        <dt>Zayıf</dt><dd>Küçük karolar telefonda kalabalık görünebilir; görsel etkisi en düşük</dd>
+      </dl>
+    </article>
+  </div>
+
+  <h2>Profil ızgarasında (3:4 kırpma)</h2>
+  <p class="lede">Üç yönün gönderisi yan yana, Instagram'ın 3:4 profil kırpmasıyla.</p>
+  <div class="gridsim" id="gridsim" style="max-width:560px"></div>
+
+  <div class="note">Seçim yaparken bakılacak tek soru: Piton'un akışta en çok neyi satması gerekiyor? Bitmiş siteyi (A), dikkat çeken tek bir kareyi (B) ya da süreç ve bilgiyi (C). A ile B'nin karması da olur: proje gönderileri A, kapaklar B.</div>
+</section>
+</main>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+  // Sekmeler
+  const tabs = document.querySelectorAll("[role=tab]");
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    tabs.forEach((x) => x.setAttribute("aria-selected", x === t));
+    document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== t.dataset.tab));
+    history.replaceState(null, "", "#" + t.dataset.tab);
+    scrollTo(0, 0);
+  }));
+  const start = location.hash.slice(1);
+  if (start) document.querySelector(`[data-tab="${start}"]`)?.click();
+
+  // Formatlar: runtime/formats.js ile aynı değerler (ölçekli çizim)
+  const F = [
+    { k: "feed45", label: "Feed 4:5 · ana", w: 1080, h: 1350, safe: [64, 98, 64, 98], grid: true, use: "Organik + reklam. Planlayıcı en fazla 4:5 kabul eder." },
+    { k: "feed34", label: "Feed 3:4", w: 1080, h: 1440, safe: [64, 64, 64, 64], grid: true, use: "Uygulamadan elle yükleme; ızgarada kırpılmaz." },
+    { k: "square", label: "Kare 1:1", w: 1080, h: 1080, safe: [64, 64, 64, 64], grid: true, use: "Facebook feed ve reklam yerleşimleri." },
+    { k: "story", label: "Story 9:16", w: 1080, h: 1920, safe: [270, 65, 672, 65], ui: true, use: "Üst %14, alt %35, yan %6 boş (Meta reklam rehberi)." },
+    { k: "reel", label: "Reel kapağı 9:16", w: 1080, h: 1920, safe: [270, 65, 672, 65], ui: true, grid: true, use: "Profilde ortadaki 1080×1440 görünür." },
+  ];
+  const s = 200 / 1080;
+  document.getElementById("formats").innerHTML = F.map((f) => {
+    const [t, r, b, l] = f.safe.map((v) => v * s);
+    const W = f.w * s, H = f.h * s;
+    let grid = "";
+    if (f.grid) {
+      const gw = Math.min(W, H * 0.75), gh = Math.min(H, W / 0.75);
+      grid = `<div class="grid" style="left:${(W - gw) / 2}px;top:${(H - gh) / 2}px;width:${gw}px;height:${gh}px"></div>`;
+    }
+    const ui = f.ui ? `<div class="ui" style="top:0;height:${t}px"></div><div class="ui" style="bottom:0;height:${b}px"></div>` : "";
+    return `<div class="fmt"><div class="box" style="width:${W}px;height:${H}px">${ui}${grid}<div class="safe" style="top:${t}px;right:${r}px;bottom:${b}px;left:${l}px"></div></div><h3>${f.label}</h3><p>${f.w}×${f.h} · ${f.use}</p></div>`;
+  }).join("");
+
+  // Yön görselleri
+  const setPost = (post) => {
+    document.querySelectorAll("#postSwitch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.post === post));
+    document.querySelectorAll(".dir").forEach((d) => {
+      d.querySelector(".feed").src = `panel/${post}-${d.dataset.dir}-feed45.jpg`;
+      d.querySelector(".story").src = `panel/${post}-${d.dataset.dir}-story.jpg`;
+    });
+    document.getElementById("gridsim").innerHTML = ["vitrin", "kadraj", "parca"].map((d) => `<div><img src="panel/${post}-${d}-feed45.jpg" alt=""></div>`).join("");
+  };
+  document.querySelectorAll("#postSwitch button").forEach((b) => b.addEventListener("click", () => setPost(b.dataset.post)));
+  setPost("ornek-proje");
+
+  // Büyütme
+  const zoom = document.getElementById("zoom");
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(".shots img")) { zoom.querySelector("img").src = e.target.src; zoom.showModal(); }
+    else if (e.target.closest("dialog")) zoom.close();
+  });
+</script>
+</body>
+</html>

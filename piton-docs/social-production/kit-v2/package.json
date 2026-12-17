@@ -1,0 +1,13 @@
+{
+  "name": "piton-social-kit-v2",
+  "private": true,
+  "type": "module",
+  "description": "Piton sosyal medya kiti v2: şablon runtime + render hattı (sitenin parçası değil)",
+  "scripts": {
+    "render": "node render.mjs",
+    "serve": "node render.mjs --serve"
+  },
+  "dependencies": {
+    "playwright-core": "1.58.2"
+  }
+}

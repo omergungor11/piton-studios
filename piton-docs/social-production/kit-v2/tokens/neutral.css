@@ -1,0 +1,23 @@
+/* GEÇİCİ nötr tema. Renk ve tipografi site-v2 yönü seçilince bu dosyanın yerine
+   tokens/<site-v2>.css yazılacak; şablonlar yalnız bu değişkenleri kullanır.
+   Vurgu kırmızısı mevcut markadan ödünç (#D33A3E); karar değildir. */
+:root {
+  --bg: #0e0e0f;
+  --surface: #19191b;
+  --surface-2: #232326;
+  --line: rgba(255, 255, 255, 0.14);
+  --ink: #f3f2ef;
+  --ink-2: #c9c7c2;
+  --accent: #ff5a4e;
+  --accent-ink: #ffffff;
+  --accent-bg: #c8323a;
+
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-micro: Menlo, "SF Mono", monospace;
+  --weight-display: 700;
+  --track-display: -0.03em;
+  --track-micro: 0.08em;
+
+  --radius: 28px;
+}

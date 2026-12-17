@@ -1,0 +1,43 @@
+/* Yön B — Tam kadraj. */
+.k-wrap { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; }
+.k-media { position: relative; min-height: 0; }
+.k-shot {
+  position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+.k-shot img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 30% top;
+  transform: scale(1.45) rotate(-4deg); transform-origin: 35% 25%;
+  filter: saturate(1.05) contrast(1.05);
+}
+.k-shot--cover img { transform: scale(1.7) rotate(-6deg); }
+/* Üst şerit: başlık satırı görselin üstünde okunsun diye sabit koyuluk (#666 = beyaz üstünde %60 siyah). */
+.k-media::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: calc(var(--safe-top) + 120px);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.6) 55%, transparent 100%);
+}
+.k-inset {
+  position: absolute; right: 7%; top: 18%; width: 26%; z-index: 1;
+  border-radius: 34px; overflow: hidden; border: 6px solid var(--bg);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7);
+  transform: rotate(5deg);
+}
+.k-inset img { display: block; width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
+
+.k-top {
+  position: absolute; top: var(--safe-top); left: var(--safe-left); right: var(--safe-right);
+  display: flex; justify-content: space-between; color: #ffffff; z-index: 2;
+}
+.k-text {
+  padding: 8px var(--safe-right) var(--safe-bottom) var(--safe-left);
+  display: flex; flex-direction: column; gap: 22px;
+}
+.k-meta { display: flex; gap: 28px; color: var(--accent); }
+.k-meta span + span { color: var(--ink-2); }
+.k-text h1 { max-width: 13ch; }
+.k-sub { color: var(--ink-2); max-width: 34ch; }
+
+/* Story: görsel alt arayüz bölgesine kadar iner, metin güvenli alanın altına yaslanır. */
+.frame[data-ratio="tall"] .k-wrap { grid-template-rows: 1fr auto; }
+.frame[data-ratio="tall"] .k-inset { top: auto; bottom: 6%; width: 30%; }

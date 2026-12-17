@@ -1,0 +1,57 @@
+/* Yapısal katman: ölçek, güvenli alan, tip rolleri. Renk ve font burada YOK;
+   onlar tokens/<tema>.css'ten gelir (site-v2 yönü seçilince yazılacak). */
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { background: #2a2a2a; padding: 40px; }
+#stage { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.fatal { color: #fff; background: #a00; padding: 16px; font: 20px/1.4 monospace; }
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* Tip rolleri. Kontroller bu rollere göre en küçük boyutu ölçer (runtime/formats.js MIN_FONT). */
+[data-role="display"] { font: var(--weight-display) var(--fs-display)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+[data-role="title"]   { font: var(--weight-display) var(--fs-title)/1.02 var(--font-display); letter-spacing: var(--track-display); }
+[data-role="lead"]    { font-size: var(--fs-lead); line-height: 1.35; }
+[data-role="body"]    { font-size: var(--fs-body); line-height: 1.4; }
+[data-role="card"]    { font-size: var(--fs-card); line-height: 1.35; }
+[data-role="micro"]   { font: 600 var(--fs-micro)/1.2 var(--font-micro); letter-spacing: var(--track-micro); text-transform: uppercase; }
+em { font-style: normal; color: var(--accent); }
+
+:root {
+  --fs-display: 112px;
+  --fs-title: 68px;
+  --fs-lead: 32px;
+  --fs-body: 28px;
+  --fs-card: 24px;
+  --fs-micro: 20px;
+}
+
+/* Güvenli alan içi: yerleşimler içeriği buna göre konumlar. */
+.safe {
+  position: absolute;
+  top: var(--safe-top); right: var(--safe-right); bottom: var(--safe-bottom); left: var(--safe-left);
+}
+
+/* ?guides=1 ile güvenli alan ve ızgara kırpması görünür (yalnız önizleme). */
+.guides .frame::after {
+  content: "";
+  position: absolute;
+  inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  outline: 2px dashed rgba(0, 255, 160, 0.8);
+  pointer-events: none;
+  z-index: 99;
+}
