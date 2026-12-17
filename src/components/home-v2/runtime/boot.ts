@@ -32,6 +32,7 @@ import { AwkSay } from "@/components/home-v2/runtime/chrome/say";
 import { AwkInsights } from "@/components/home-v2/runtime/chrome/insights";
 import { initSectionIndicator } from "@/components/home-v2/runtime/chrome/section-indicator";
 import { initSectionWhatsapp } from "@/components/home-v2/runtime/chrome/section-whatsapp";
+import { initServiceFollow } from "@/components/home-v2/runtime/sections/service-follow";
 import { initPanelFlips } from "@/components/home-v2/runtime/sections/panel-flip";
 import { initPersona } from "@/components/home-v2/runtime/visuals/persona";
 import { initSurfaceContrast, initFollowsLink } from "@/components/home-v2/runtime/chrome/surface-contrast";
@@ -111,6 +112,7 @@ function start() {
   initSectionIndicator();
   initSectionWhatsapp();
   initPanelFlips();
+  initServiceFollow();
   initPersona();
   initSurfaceContrast();
   initSurfaceShaders();

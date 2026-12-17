@@ -75,6 +75,21 @@
 }
 
 /* Hizmetler: sayacın yerinde hizmetin kendi çizimi, aynı rulo hareketiyle */
+.hv2 .services__aside {
+  position: relative;
+  top: auto;
+}
+/* Açık satırın hizası; runtime/sections/service-follow.ts yazar. */
+.hv2 .services__scenes,
+.hv2 .services__ticks {
+  translate: 0 var(--follow, 0);
+}
+.hv2 .services__ticks span.is-active {
+  border-top-color: var(--rule);
+}
+.hv2 .services__ticks span.is-lit {
+  border-top-color: var(--white);
+}
 .hv2 .services__scenes {
   display: block;
   font-size: inherit;
