@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import '@/styles/v2/pages/services.css';
 import type { ComponentType } from 'react';
 
 export type ArtProps = { label: string };

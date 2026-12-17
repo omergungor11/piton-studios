@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { pickMessages } from "@/lib/pick-messages";
@@ -9,14 +8,18 @@ import { SERVICES } from "@/lib/data";
 import { getLocalizedService } from "@/lib/content-i18n";
 import type { Locale } from "@/lib/site";
 import { Link } from "@/components/navigation/intent-link";
-import SERVICE_ICONS from "@/components/service-icons";
-import SparkScene from "@/components/scenes/spark";
-import ServicesPageClient from "./page-client";
-import ServiceCardArt from "./service-card-art";
-import { hasServiceArt } from "./service-art-loaders";
-import styles from "./services-list.module.css";
+import PageShell from "@/components/page-shell";
+import Surface from "@/components/v2/surface";
+import StatementHero from "@/components/v2/statement-hero";
+import SplitHeading from "@/components/v2/split-heading";
+import CounterList, { type CounterItem } from "@/components/v2/counter-list";
+import ClosingBlock from "@/components/v2/closing-block";
+import { ArrowIcon } from "@/components/v2/icons";
+import ServiceAside from "@/components/v2-services/service-aside";
+import "@/styles/v2/pages/services.css";
 
-const NAMESPACES = ["impact", "spark", "common"] as const;
+const NAMESPACES = ["common"] as const;
+const IMPACT_DIMS = ["automation", "ai", "performance", "visibility", "conversion", "maintenance"] as const;
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -44,49 +47,38 @@ export default async function Page({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "servicesPage" });
   const ts = await getTranslations({ locale, namespace: "servicesList" });
   const tv = await getTranslations({ locale, namespace: "serviceVisuals" });
+  const tx = await getTranslations({ locale, namespace: "v2Services" });
+  const ti = await getTranslations({ locale, namespace: "impact" });
   const url = absoluteUrl(l, "/services");
-  const categories = Array.from(new Set(SERVICES.map((service) => service.cat))).map((id) => ({
-    id,
-    label: t(`filterCat.${id}`),
-    count: SERVICES.filter((service) => service.cat === id).length,
-  }));
-  const cards = SERVICES.map((service, index) => {
-    const hasArt = hasServiceArt(service.slug);
-    const serviceItems = ts.raw(`${service.slug}.items`) as string[];
+
+  const rows: CounterItem[] = SERVICES.map((service) => {
+    const items = ts.raw(`${service.slug}.items`) as string[];
     return {
-      id: service.n,
-      category: service.cat,
-      content: (
-        <Link
-          href={{ pathname: "/services/[slug]", params: { slug: service.slug } }}
-          className={`svc ${styles.card}`}
-          data-cursor="hover"
-          data-cursor-label="+"
-          data-reveal="rise"
-          style={{ "--i": index % 6 } as CSSProperties}
-        >
-          {hasArt && <ServiceCardArt slug={service.slug} label={tv(`${service.slug}.alt`)} />}
-          <div className="svc-top">
-            <span className="n">{service.n}</span>
-            <span className="cat">{t(`filterCat.${service.cat}`)}</span>
-          </div>
-          {!hasArt && <div className="svc-icon">{SERVICE_ICONS[service.slug] || null}</div>}
-          <h4>{ts(`${service.slug}.title`)}</h4>
-          <p className="svc-desc">{ts(`${service.slug}.desc`)}</p>
-          <ul className="svc-items">
-            {serviceItems.map((item) => (
-              <li key={item}>
-                <span className="bullet">—</span>
-                <span>{item}</span>
-              </li>
+      id: service.slug,
+      title: ts(`${service.slug}.title`),
+      meta: t(`filterCat.${service.cat}`),
+      body: (
+        <div className="v2-services__row">
+          <p className="v2-services__desc">{ts(`${service.slug}.desc`)}</p>
+          <ul className="v2-services__items">
+            {items.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ul>
-          <span className="svc-arrow">↗</span>
-        </Link>
+          <Link
+            href={{ pathname: "/services/[slug]", params: { slug: service.slug } }}
+            className="v2-link v2-services__more"
+            aria-label={`${tx("list.details")}: ${ts(`${service.slug}.title`)}`}
+          >
+            {tx("list.details")} <ArrowIcon />
+          </Link>
+        </div>
       ),
+      aside: <ServiceAside slug={service.slug} label={tv.has(`${service.slug}.alt`) ? tv(`${service.slug}.alt`) : ts(`${service.slug}.title`)} />,
     };
   });
-  const items = await Promise.all(
+
+  const jsonItems = await Promise.all(
     SERVICES.map(async (service) => ({
       name: (await getLocalizedService(l, service.slug))?.title ?? service.title,
       url: absoluteUrl(l, { pathname: "/services/[slug]", params: { slug: service.slug } }),
@@ -105,24 +97,44 @@ export default async function Page({ params }: Props) {
             { name: "Piton", url: absoluteUrl(l, "/") },
             { name: tc("services"), url },
           ],
-          items,
+          items: jsonItems,
         })}
       />
-      <ServicesPageClient
-        hero={(
-          <section className="sp-hero">
-            <div className="sp-hero-eyebrow" data-reveal="fade-hero" style={{ "--reveal-delay": "0ms" } as CSSProperties}>{t("title")}</div>
-            <h1 className="sp-hero-title" data-reveal="fade-hero" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
-              {t.rich("headline", { accent: (chunks) => <span className="em">{chunks}</span> })}
-            </h1>
-            <p className="sp-hero-sub" data-reveal="fade-hero" style={{ "--reveal-delay": "380ms" } as CSSProperties}>{t("subtitle")}</p>
-          </section>
-        )}
-        cta={<SparkScene hideStats sub={t("ctaSub")} />}
-        filterAll={t("filterAll")}
-        categories={categories}
-        cards={cards}
-      />
+      <PageShell bare>
+        <StatementHero
+          kicker={t("title")}
+          title={tx("hero.title")}
+          size="md"
+          label={tc("services")}
+          meta={<p>{t("subtitle")}</p>}
+        />
+
+        <Surface tone="light" enter="sheet" label={tc("services")}>
+          <SplitHeading text={tx("list.title", { count: SERVICES.length })} size="display" className="v2-services__heading" />
+          <CounterList items={rows} label={tx("list.label")} />
+        </Surface>
+
+        <Surface tone="dark" enter="sheet" label={ti("dimsLabel")}>
+          <div className="v2-services__impact">
+            <div className="v2-services__impact-lead">
+              <SplitHeading text={(ti.raw("title") as string).replace(/<\/?accent>/g, "")} size="heading" />
+              <p className="v2-lead v2-muted">{ti("desc")}</p>
+            </div>
+            <ul className="v2-services__dims" aria-label={ti("dimsLabel")}>
+              {IMPACT_DIMS.map((id) => (
+                <li key={id}>
+                  <h3 className="v2-services__dim-title">{ti(`dims.${id}.label`)}</h3>
+                  <p className="v2-services__dim-head">{ti(`dims.${id}.head`)}</p>
+                  <p className="v2-muted">{ti(`dims.${id}.detail`)}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="v2-services__note v2-muted">{ti("note")}</p>
+          </div>
+        </Surface>
+
+        <ClosingBlock tone="light" title={t("ctaTitle")} text={t("ctaSub")} />
+      </PageShell>
     </NextIntlClientProvider>
   );
 }
