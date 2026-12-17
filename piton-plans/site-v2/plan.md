@@ -40,3 +40,7 @@ değişen görsel katman.
 | A2 Sektör seçici, A3 Çizgiden koda | Ömer görüş belirtmedi, sorulacak |
 
 Proje sayfası örneği onaylandı (2026-12-17); sonuna footer'dan önce proje carousel'i eklendi.
+
+**Uygulandı (2026-12-17, /v2):** A1 `project-river.tsx`, B1 hero eylemleri, B2 `service-scene.tsx` + fiyat bandı, B3 `runtime/sections/panel-flip.ts`,
+B4 `runtime/visuals/persona.ts` (model kodla üretilir), C1 `runtime/chrome/section-whatsapp.ts` (`data-wa` / `data-wa-message`).
+Nehir görselleri `public/v2/images/river/<slug>.webp` (960×540). Kalan: C2 bütçe cetveli, hizmetler sayfası yeni motorla kurulurken.

@@ -1,0 +1,344 @@
+/* Anasayfaya taslağın üstüne eklenen parçalar: hero eylemleri, bölümü bilen WhatsApp, hizmet sahneleri, panelin arka
+   yüzü, proje nehri, muhatap. */
+
+/* Alt çerçevedeki WhatsApp düğmesi */
+.hv2 .frame__wa {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 40px;
+  color: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hv2 .frame__wa-topic {
+  display: block;
+  overflow: hidden;
+}
+.hv2 .frame__wa-topic > span {
+  display: block;
+}
+.hv2 .frame__wa svg {
+  flex: none;
+}
+.hv2 .frame__wa:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Hero eylemleri */
+.hv2 .hero__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+.hv2 .hero--statement .hero__title {
+  max-width: 21ch;
+}
+.hv2 .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  pointer-events: auto;
+}
+.hv2 .hero__tour,
+.hv2 .product-panel__turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+.hv2 .hero__tour {
+  text-decoration-color: rgba(250, 250, 250, 0.4);
+}
+@media (hover: hover) {
+  .hv2 .hero__tour:hover,
+  .hv2 .product-panel__turn:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Hizmetler: sayacın yerinde hizmetin kendi çizimi, aynı rulo hareketiyle */
+.hv2 .services__scenes {
+  display: block;
+  font-size: inherit;
+  letter-spacing: 0;
+}
+.hv2 .services__scenes .services__digits {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--media-radius);
+  filter: grayscale(1) brightness(1.7) contrast(1.1);
+  mix-blend-mode: screen;
+}
+.hv2 .services__scenes .services__digits > span {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+.hv2 .services__scenes .services__digits svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hv2 .service__price {
+  margin: 0.75rem 0 0;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .service__price span {
+  margin-right: 0.5rem;
+  color: var(--muted);
+}
+.hv2 .service__more {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+/* Proje paneli: arka yüz */
+.hv2 .product-panel.is-turning {
+  transform: perspective(2200px) rotateY(var(--flip, 0deg)) scale(calc((1 - var(--depth) * 0.04) * (1 - var(--rest) * 0.06)));
+}
+.hv2 .product-panel.is-back > .product-panel__head,
+.hv2 .product-panel.is-back > .product-panel__body {
+  visibility: hidden;
+}
+.hv2 .product-panel__back {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  border-radius: inherit;
+  background: linear-gradient(155deg, #26262a, #151517 55%);
+  color: #fafafa;
+  --muted: rgba(250, 250, 250, 0.62);
+  visibility: hidden;
+}
+.hv2 .product-panel__back .btn-white {
+  background: #fafafa;
+  color: #0d0d0f;
+}
+.hv2 .product-panel__back :is(dt, dd, p, button) {
+  color: #fafafa;
+}
+.hv2 .product-panel__back dt {
+  color: var(--muted);
+}
+.hv2 .product-panel__turn:focus-visible,
+.hv2 .hero__tour:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.hv2 .product-panel.is-back .product-panel__back {
+  visibility: visible;
+}
+.hv2 .product-panel__back-name {
+  margin: 0;
+  font-size: var(--type-heading);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.hv2 .product-panel__case {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
+}
+.hv2 .product-panel__case dt {
+  margin-bottom: 0.75rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid rgba(250, 250, 250, 0.24);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.hv2 .product-panel__case dd {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+  line-height: 1.4;
+}
+.hv2 .product-panel__back-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+/* Proje nehri */
+.hv2 .river {
+  overflow: clip;
+}
+.hv2 .river__title {
+  margin: 0;
+  font-size: clamp(4rem, 13vw, 14rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.hv2 .river__box {
+  position: relative;
+  height: min(64vh, 46rem);
+  margin: -1rem calc(var(--frame-inset) * -1) 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hv2 .river__box.is-over {
+  cursor: pointer;
+}
+.hv2 .river__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hv2 .river__label {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.hv2 .river__label span + span {
+  color: var(--muted);
+}
+.hv2 .river__box.is-over .river__label {
+  opacity: 1;
+}
+.hv2 .river__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: 2.5rem;
+}
+.hv2 .river__statement {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.hv2 .river__foot .text-link {
+  white-space: nowrap;
+}
+
+/* Muhatap */
+.hv2 .persona {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 2rem;
+  min-height: 100svh;
+}
+.hv2 .persona__copy {
+  padding-bottom: clamp(5rem, 14vh, 9rem);
+}
+.hv2 .persona__statement {
+  max-width: 15ch;
+}
+.hv2 .persona__sign {
+  margin-top: 2rem;
+  color: var(--muted);
+}
+.hv2 .persona__sign p {
+  margin: 0.25rem 0 0;
+}
+.hv2 .persona__sign .persona__name {
+  color: var(--white);
+  font-size: 1.25rem;
+}
+.hv2 .persona__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+}
+.hv2 .persona__figure {
+  align-self: stretch;
+  min-height: min(84svh, 52rem);
+}
+
+@media screen and (max-width: 899px) {
+  .hv2 .frame__wa-topic {
+    display: none;
+  }
+  .hv2 .frame__wa {
+    justify-content: center;
+    width: 40px;
+  }
+  .hv2 .service__more {
+    justify-self: start;
+  }
+  .hv2 .product-panel__case {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .hv2 .product-panel__back {
+    gap: 0.875rem;
+    padding: 1.25rem;
+    overflow-y: auto;
+  }
+  .hv2 .product-panel__back-name {
+    font-size: 1.5rem;
+  }
+  .hv2 .product-panel__case dt {
+    margin-bottom: 0.25rem;
+    padding-top: 0.625rem;
+    font-size: 0.8125rem;
+  }
+  .hv2 .product-panel__case dd {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .hv2 .product-panel__back-actions {
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+  .hv2 .product-panel__back-actions > * {
+    padding-inline: 0.875rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .hv2 .river__box {
+    height: 46vh;
+    margin-top: 0;
+  }
+  .hv2 .persona {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .hv2 .persona__copy {
+    padding-bottom: 0;
+  }
+  .hv2 .persona__figure {
+    min-height: 62svh;
+  }
+}

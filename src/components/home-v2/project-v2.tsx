@@ -14,6 +14,7 @@ import { PROJECT_SAMPLES } from './project-sample';
 import RuntimeHost from './runtime-host';
 import './home-v2.css';
 import './home-v2-site.css';
+import './home-v2-sections.css';
 import './project-v2.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');

@@ -5826,8 +5826,10 @@
     "hero": {
       "h1": "Piton: Lefkoşa, KKTC merkezli dijital stüdyo. Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz. Web, mobil, e-ticaret, AI entegrasyonu ve SEO.",
       "location": "KKTC ve Türkiye · Dijital stüdyo",
-      "title": "Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz.",
-      "insight": "açılış"
+      "title": "KKTC ve Türkiye’deki işletmeler için web sitesi, uygulama ve yapay zekâ.",
+      "insight": "açılış",
+      "write": "WhatsApp’tan yazın",
+      "tour": "Turu başlatın"
     },
     "studio": {
       "text": "Tasarım, kod ve yapay zekâ. Fikirden yayına, tek ekip.",
@@ -5845,7 +5847,9 @@
       "h1": "Fikirden",
       "h2": "yayına,",
       "h3": "tek ekip.",
-      "intro": "Piton’un {count} hizmetinden öne çıkan beşi. Web sitesi, uygulama, e-ticaret ya da yapay zekâ: ihtiyacınızı birlikte netleştirelim."
+      "intro": "Piton’un {count} hizmetinden öne çıkan beşi. Web sitesi, uygulama, e-ticaret ya da yapay zekâ: ihtiyacınızı birlikte netleştirelim.",
+      "price": "Fiyat bandı",
+      "detail": "Hizmeti inceleyin"
     },
     "products": {
       "label": "Projeler",
@@ -5860,6 +5864,29 @@
         "contact": "Benzer bir proje konuşalım",
         "site": "Siteyi inceleyin",
         "experience": "Deneyimi inceleyin"
+      },
+      "flip": "Arka yüzü çevirin",
+      "front": "Ön yüze dönün",
+      "inspect": "Projeyi inceleyin",
+      "problem": "Sorun",
+      "work": "Ne yaptık",
+      "result": "Sonuç",
+      "back": {
+        "nexos": {
+          "problem": "İlanlar her dilde ayrı yönetiliyor, yatırımcı teklifleri elle hazırlanıyordu.",
+          "work": "Emlak yönetim sistemini sıfırdan kurduk: harita, beş dil, yönetim paneli ve otomatik teklif dosyası.",
+          "result": "Firma ilanı, haritayı ve teklifi tek sistemden kendisi yönetiyor."
+        },
+        "ambalaj": {
+          "problem": "Ödeme, kargo, stok ve muhasebe ayrı yerlerde yürüyordu.",
+          "work": "Mağazayı ve yönetim panelini tek platformda birleştirdik; kart ödemesi ve kargo takibi otomatik işliyor.",
+          "result": "Siparişten faturaya bütün akış tek sistemde, kendi ekibiyle."
+        },
+        "velair": {
+          "problem": "Hazır model ya da video kullanmadan bir özel jet anlatısı kurmak istedik.",
+          "work": "Uçağı tarayıcıda kodla ürettik; kamera, bulut ve kabin tek kaydırmaya bağlı.",
+          "result": "Altı bölümü kesintisiz gezdiren, canlıda duran bir 3B konsept."
+        }
       }
     },
     "process": {
@@ -5898,13 +5925,11 @@
       "cta2": "konuşalım."
     },
     "numbers": {
-      "label": "Rakamlar",
-      "insight": "Rakamlar",
+      "label": "Projeler",
+      "insight": "Projeler",
       "unit": "proje",
-      "aside": "(Rakamlarla)",
-      "portraitAlt": "Nexos Investment, Ambalaj Cini ve VELAIR mobil ekranları",
-      "tickle": "Merhaba.",
-      "statement": "Portfolyomuzda {projects} proje var; bir kısmı konsept çalışmamız. {services} hizmet, {sectors} sektör, {languages} dilde yayın: Türkçe, İngilizce ve Rusça."
+      "statement": "Portfolyomuzda {projects} proje var; bir kısmı konsept çalışmamız. {services} hizmet, {sectors} sektör, {languages} dilde yayın: Türkçe, İngilizce ve Rusça.",
+      "all": "Tüm projeler"
     },
     "footer": {
       "emblemAlt": "Piton işareti",
@@ -5978,6 +6003,48 @@
         "customize": "Özelleştir",
         "save": "Seçimi kaydet"
       }
+    },
+    "wa": {
+      "default": {
+        "topic": "WhatsApp’tan yazın",
+        "message": "Merhaba, bir proje hakkında konuşmak istiyorum."
+      },
+      "about": {
+        "topic": "Birlikte çalışalım",
+        "message": "Merhaba, sitenizi inceledim. Projemi sizinle konuşmak istiyorum."
+      },
+      "services": {
+        "topic": "Hizmet sorun",
+        "message": "Merhaba, hizmetleriniz hakkında bilgi almak istiyorum."
+      },
+      "service": {
+        "topic": "{title} için yazın",
+        "message": "Merhaba, {title} hizmetiniz hakkında bilgi almak istiyorum."
+      },
+      "project": {
+        "topic": "{title} gibi bir proje",
+        "message": "Merhaba, {title} projenize benzer bir iş düşünüyorum."
+      },
+      "process": {
+        "topic": "Süreci başlatalım",
+        "message": "Merhaba, bir projeye başlamak istiyorum. İlk görüşmeyi ne zaman yapabiliriz?"
+      },
+      "projects": {
+        "topic": "Benzer bir proje",
+        "message": "Merhaba, projelerinizi inceledim. Benzer bir iş düşünüyorum."
+      },
+      "person": {
+        "topic": "Ömer’e yazın",
+        "message": "Merhaba Ömer, projem hakkında konuşmak istiyorum."
+      }
+    },
+    "person": {
+      "label": "Muhatabınız",
+      "statement": "Teklifi veren, tasarlayan ve kodu yazan aynı kişi.",
+      "name": "Ömer Faruk Güngör",
+      "note": "Büyük işlerde Saiber ile ortak çalışırız.",
+      "figure": "Şapkalı ve güneş gözlüklü 3B büst",
+      "mail": "E-posta gönderin"
     }
   },
   "v2": {

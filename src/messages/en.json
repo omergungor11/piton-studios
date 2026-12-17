@@ -5852,8 +5852,10 @@
     "hero": {
       "h1": "Piton: a digital studio based in Nicosia, Northern Cyprus. We grow your brand with digital solutions, automation and AI. Web, mobile, e-commerce, AI integration and SEO.",
       "location": "Northern Cyprus and Türkiye · Digital studio",
-      "title": "We grow your brand with digital solutions, automation and artificial intelligence.",
-      "insight": "opening"
+      "title": "Websites, apps and AI for businesses in Northern Cyprus and Türkiye.",
+      "insight": "opening",
+      "write": "Message us on WhatsApp",
+      "tour": "Start the tour"
     },
     "studio": {
       "text": "Design, code and AI. From idea to launch, one team.",
@@ -5871,7 +5873,9 @@
       "h1": "From idea",
       "h2": "to launch,",
       "h3": "one team.",
-      "intro": "Five highlights from Piton’s {count} services. A website, an app, e-commerce or AI: let’s define what you need together."
+      "intro": "Five highlights from Piton’s {count} services. A website, an app, e-commerce or AI: let’s define what you need together.",
+      "price": "Price range",
+      "detail": "View the service"
     },
     "products": {
       "label": "Projects",
@@ -5886,6 +5890,29 @@
         "contact": "Let’s talk about a similar project",
         "site": "Visit the site",
         "experience": "Explore the experience"
+      },
+      "flip": "Turn it over",
+      "front": "Back to the front",
+      "inspect": "View the project",
+      "problem": "The problem",
+      "work": "What we did",
+      "result": "The result",
+      "back": {
+        "nexos": {
+          "problem": "Listings were managed separately in each language and investor proposals were made by hand.",
+          "work": "We built the real estate system from scratch: map, five languages, admin panel and automatic proposal files.",
+          "result": "The firm runs listings, map and proposals itself, from one system."
+        },
+        "ambalaj": {
+          "problem": "Payments, shipping, stock and accounting ran in separate places.",
+          "work": "We joined the store and its back office in one platform; card payments and shipment tracking run automatically.",
+          "result": "Everything from order to invoice in one system, run by their own team."
+        },
+        "velair": {
+          "problem": "We wanted a private jet story without stock models or video.",
+          "work": "We generated the aircraft in the browser with code; camera, clouds and cabin follow a single scroll.",
+          "result": "A live 3D concept that moves through six sections without a break."
+        }
       }
     },
     "process": {
@@ -5924,13 +5951,11 @@
       "cta2": "your project."
     },
     "numbers": {
-      "label": "Numbers",
-      "insight": "Numbers",
+      "label": "Projects",
+      "insight": "Projects",
       "unit": "projects",
-      "aside": "(In numbers)",
-      "portraitAlt": "Mobile screens of Nexos Investment, Ambalaj Cini and VELAIR",
-      "tickle": "Hello.",
-      "statement": "Our portfolio has {projects} projects; some of them are our own concept work. {services} services, {sectors} sectors, published in {languages} languages: Turkish, English and Russian."
+      "statement": "Our portfolio has {projects} projects; some of them are our own concept work. {services} services, {sectors} sectors, published in {languages} languages: Turkish, English and Russian.",
+      "all": "All projects"
     },
     "footer": {
       "emblemAlt": "Piton mark",
@@ -6004,6 +6029,48 @@
         "customize": "Customize",
         "save": "Save choice"
       }
+    },
+    "wa": {
+      "default": {
+        "topic": "Message on WhatsApp",
+        "message": "Hello, I would like to talk about a project."
+      },
+      "about": {
+        "topic": "Let’s work together",
+        "message": "Hello, I looked at your site and would like to discuss my project."
+      },
+      "services": {
+        "topic": "Ask about a service",
+        "message": "Hello, I would like to know more about your services."
+      },
+      "service": {
+        "topic": "Ask about {title}",
+        "message": "Hello, I would like to know more about your {title} service."
+      },
+      "project": {
+        "topic": "A project like {title}",
+        "message": "Hello, I am thinking of a project similar to {title}."
+      },
+      "process": {
+        "topic": "Let’s get started",
+        "message": "Hello, I would like to start a project. When can we have a first call?"
+      },
+      "projects": {
+        "topic": "A similar project",
+        "message": "Hello, I looked at your projects and have something similar in mind."
+      },
+      "person": {
+        "topic": "Message Ömer",
+        "message": "Hello Ömer, I would like to talk about my project."
+      }
+    },
+    "person": {
+      "label": "Your contact",
+      "statement": "The same person writes the quote, designs it and codes it.",
+      "name": "Ömer Faruk Güngör",
+      "note": "On larger projects we partner with Saiber.",
+      "figure": "3D bust with a hat and sunglasses",
+      "mail": "Send an email"
     }
   },
   "v2": {

@@ -1,8 +1,16 @@
 import { Fragment } from 'react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { getPathname } from '@/i18n/navigation';
+import type { Locale } from '@/i18n/config';
+import { WHATSAPP_URL } from '@/components/v2/contact';
+import { PROJECT_LIST_WORKS } from '@/lib/project-list';
+import { SITE } from '@/lib/site';
 import { SERVICES, WORKS } from '@/lib/data';
 import { SECTORS } from '@/lib/sectors';
 import { routing } from '@/i18n/routing';
+import ProjectRiver from './project-river';
+import { PROJECT_SAMPLES } from './project-sample';
+import ServiceScene from './service-scene';
 
 // /v2 prototipi: taslağın (piton-v2/solv) ana sayfa bölümleri. Sınıf adları, data-* öznitelikleri ve sıra taslakla aynı
 // kalmalı: runtime (./runtime) bölümleri seçiciyle bulur. Metinler messages -> homeV2; hizmet/proje/süreç başlıkları
@@ -14,14 +22,34 @@ const ARROW = (
   </svg>
 );
 
+type WaKey = 'default' | 'about' | 'services' | 'service' | 'project' | 'process' | 'projects' | 'person';
+
+/** Ekrandaki öğenin WhatsApp konusu ve hazır mesajı; alt çerçevedeki düğme okur (runtime/chrome/section-whatsapp.ts). */
+async function waProps() {
+  const t = await getTranslations('homeV2.wa');
+  return (key: WaKey, title = '') => ({ 'data-wa': t(`${key}.topic`, { title }), 'data-wa-message': t(`${key}.message`, { title }) });
+}
+const waLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+
+/** Yeni proje sayfası hazır olanlar ona, diğerleri mevcut detay sayfasına gider. */
+const projectHref = (locale: Locale, slug: string) =>
+  Object.hasOwn(PROJECT_SAMPLES, slug) ? `${getPathname({ locale, href: '/v2' })}/${slug}` : getPathname({ locale, href: { pathname: '/projects/[slug]', params: { slug } } });
+
 export async function Hero() {
+  const wa = await waProps();
   const t = await getTranslations('homeV2');
   return (
-    <section className="hero hero--statement" id="hero" data-autoscroll-wait="" data-autoscroll-invite="" data-orb="" data-orb-range="4.3" data-autoscroll-exit="match" data-insight-name={t('hero.insight')}>
+    <section className="hero hero--statement" id="hero" data-autoscroll-wait="" data-autoscroll-invite="" data-orb="" data-orb-range="4.3" data-autoscroll-exit="match" data-insight-name={t('hero.insight')} {...wa('default')}>
       <h1 className="visually-hidden">{t('hero.h1')}</h1>
       <div className="hero__content">
         <span className="hero__location">{t('hero.location')}</span>
-        <p className="hero__title">{t('hero.title')}</p>
+        <div className="hero__lead">
+          <p className="hero__title">{t('hero.title')}</p>
+          <div className="hero__actions">
+            <a href={waLink(t('wa.default.message'))} className="btn-white hero__write" target="_blank" rel="noopener">{t('hero.write')}</a>
+            <button type="button" className="hero__tour" data-tour-replay="">{t('hero.tour')}</button>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -40,8 +68,9 @@ export async function StudioDescription() {
 
 export async function About() {
   const t = await getTranslations('homeV2.about');
+  const wa = await waProps();
   return (
-    <section className="home-section home-about surface-white" data-surface-layer="silk" data-scroll-buffer="0.7" data-orb-reveal="" data-bend="0" id="about" data-insight-name={t('label')} data-autoscroll-stop="2.8" data-autoscroll-ease="steady" data-autoscroll-pace="0.8" data-scroll-next="">
+    <section className="home-section home-about surface-white" data-surface-layer="silk" data-scroll-buffer="0.7" data-orb-reveal="" data-bend="0" id="about" data-insight-name={t('label')} data-autoscroll-stop="2.8" data-autoscroll-ease="steady" data-autoscroll-pace="0.8" data-scroll-next="" {...wa('about')}>
       <div className="about__pin" data-bend-copy="" data-scroll-tail="0.6">
         <p className="section-label">
           <span>01</span>
@@ -62,23 +91,26 @@ export async function About() {
   );
 }
 
-/** Taslaktaki beş hizmet: SERVICES içinden; başlık, açıklama ve etiketler `servicesList.<slug>` altından. */
-const HOME_SERVICES: ReadonlyArray<{ slug: string; stop: string; ease: string; hold?: string }> = [
-  { slug: 'ai-integration', stop: '3.3', ease: 'cinematic', hold: '2' },
-  { slug: 'web-design', stop: '2', ease: 'linear' },
-  { slug: 'web-app', stop: '2', ease: 'linear' },
-  { slug: 'mobile-app', stop: '2', ease: 'linear' },
-  { slug: 'ecommerce', stop: '2', ease: 'linear', hold: '2' },
+/** Öne çıkan beş hizmet, yerel işletmenin arama sırasıyla. `price`: pricingPage içindeki bant anahtarı. */
+const HOME_SERVICES: ReadonlyArray<{ slug: string; price: string; stop: string; ease: string; hold?: string }> = [
+  { slug: 'web-design', price: 'packages.corporate', stop: '3.3', ease: 'cinematic', hold: '2' },
+  { slug: 'ecommerce', price: 'packages.ecommerce', stop: '2', ease: 'linear' },
+  { slug: 'web-app', price: 'packages.webapp', stop: '2', ease: 'linear' },
+  { slug: 'mobile-app', price: 'packages.mobile', stop: '2', ease: 'linear' },
+  { slug: 'ai-integration', price: 'ai', stop: '2', ease: 'linear', hold: '2' },
 ];
 
 export async function Services() {
   const t = await getTranslations('homeV2.services');
   const list = await getTranslations('servicesList');
+  const pricing = await getTranslations('pricingPage');
+  const locale = (await getLocale()) as Locale;
+  const wa = await waProps();
   const known = new Set(SERVICES.map((service) => service.slug));
   const rows = HOME_SERVICES.filter((row) => known.has(row.slug));
   const pad = (n: number) => String(n).padStart(2, '0');
   return (
-    <section className="home-section home-services" data-scroll-buffer="0.7" id="services" data-insight-name={t('insight')} data-autoscroll-pace="1">
+    <section className="home-section home-services" data-scroll-buffer="0.7" id="services" data-insight-name={t('insight')} data-autoscroll-pace="1" data-nav-compact="" {...wa('services')}>
       <p className="section-label">
         <span>02</span>
         {t('label')}
@@ -95,13 +127,14 @@ export async function Services() {
       </div>
       <div className="services">
         <aside className="services__aside" aria-hidden="true">
-          <div className="services__counter">
+          <div className="services__counter services__scenes">
             <span className="services__digits">
-              {rows.map((_, i) => (
-                <span key={i}>{pad(i + 1)}</span>
+              {rows.map((row) => (
+                <span key={row.slug}>
+                  <ServiceScene slug={row.slug} />
+                </span>
               ))}
             </span>
-            <span className="services__total">/{pad(rows.length)}</span>
           </div>
           <div className="services__ticks">
             {rows.map((_, i) => (
@@ -111,7 +144,7 @@ export async function Services() {
         </aside>
         <ol className="services__list">
           {rows.map((row, i) => (
-            <li key={row.slug} className="service" data-autoscroll-stop={row.stop} data-autoscroll-ease={row.ease} data-autoscroll-hold={row.hold} data-reveal="row" data-insight="">
+            <li key={row.slug} className="service" data-autoscroll-stop={row.stop} data-autoscroll-ease={row.ease} data-autoscroll-hold={row.hold} data-reveal="row" data-insight="" {...wa('service', list(`${row.slug}.title`))}>
               <span className="service__num" aria-hidden="true">{pad(i + 1)}</span>
               <h3 className="service__title">{list(`${row.slug}.title`)}</h3>
               <div className="service__body">
@@ -121,6 +154,12 @@ export async function Services() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+                <p className="service__price">
+                  <span>{t('price')}</span> {pricing(`${row.price}.price`)}
+                </p>
+                <a href={getPathname({ locale, href: { pathname: '/services/[slug]', params: { slug: row.slug } } })} className="text-link service__more">
+                  {t('detail')} {ARROW}
+                </a>
               </div>
             </li>
           ))}
@@ -137,11 +176,19 @@ const HOME_PRODUCTS: ReadonlyArray<{ slug: string; scene: string; id: string; st
   { slug: 'velair-experience', scene: 'velair', id: 'velair', status: 'velair', link: 'experience', stop: '3' },
 ];
 
+const TURN = (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M2 8c0-1.9 2.7-3.4 6-3.4S14 6.100 14 8s-2.700 3.400-6 3.400M10 9l-2.400 2.400L10 13.800" fill="none" stroke="currentColor" strokeWidth="1.3" />
+  </svg>
+);
+
 export async function Products() {
   const t = await getTranslations('homeV2.products');
   const works = await getTranslations('works');
+  const locale = (await getLocale()) as Locale;
+  const wa = await waProps();
   return (
-    <section className="home-section home-products" data-scroll-buffer="0.7" id="products" data-insight-name={t('label')} data-autoscroll-stop="1.3" data-autoscroll-hold="0" data-autoscroll-exit="match" data-autoscroll-pace="0.7" data-speed-say={t('speedSay')}>
+    <section className="home-section home-products" data-scroll-buffer="0.7" id="products" data-insight-name={t('label')} data-autoscroll-stop="1.3" data-autoscroll-hold="0" data-autoscroll-exit="match" data-autoscroll-pace="0.7" data-speed-say={t('speedSay')} {...wa('projects')}>
       <div className="products__intro">
         <p className="section-label">
           <span>03</span>
@@ -159,7 +206,7 @@ export async function Products() {
             const linkLabel = t(`link.${product.link}`);
             const external = product.link !== 'contact' && work.url;
             return (
-              <article key={product.id} aria-labelledby={`product-${product.id}-name`} className="product-panel surface-white" data-surface-layer="silk" data-bend="0.035" data-focus-stop="" data-insight="" data-autoscroll-stop={product.stop} data-autoscroll-hold="1" data-autoscroll-exit="match">
+              <article key={product.id} aria-labelledby={`product-${product.id}-name`} className="product-panel surface-white" data-surface-layer="silk" data-bend="0.035" data-focus-stop="" data-insight="" data-autoscroll-stop={product.stop} data-autoscroll-hold="1" data-autoscroll-exit="match" {...wa('project', works(`${product.slug}.title`))}>
                 <div className="product-panel__head" data-bend-copy="">
                   <h3 className="product-panel__name" id={`product-${product.id}-name`}>{works(`${product.slug}.title`)}</h3>
                   <span className="product-panel__status"><span lang="en">{t(`status.${product.status}`, { year: work.year })}</span></span>
@@ -180,8 +227,30 @@ export async function Products() {
                       {linkLabel}{' '}
                       {ARROW}
                     </a>
+                    <button type="button" className="product-panel__turn" data-flip="open" aria-expanded="false" aria-controls={`product-${product.id}-back`}>
+                      {TURN}
+                      {t('flip')}
+                    </button>
                   </div>
                   <canvas className="product-panel__media" data-follows-link={`product-${product.id}-link`} data-tooltip-title={linkLabel} data-visual="showcase" data-scene={product.scene} data-layout="banner" aria-hidden="true"></canvas>
+                </div>
+                <div className="product-panel__back" id={`product-${product.id}-back`} inert>
+                  <p className="product-panel__back-name">{works(`${product.slug}.title`)}</p>
+                  <dl className="product-panel__case">
+                    {(['problem', 'work', 'result'] as const).map((part) => (
+                      <div key={part}>
+                        <dt>{t(part)}</dt>
+                        <dd>{t(`back.${product.id}.${part}`)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="product-panel__back-actions">
+                    <a href={projectHref(locale, product.slug)} className="btn-white">{t('inspect')}</a>
+                    <button type="button" className="product-panel__turn" data-flip="close">
+                      {TURN}
+                      {t('front')}
+                    </button>
+                  </div>
                 </div>
               </article>
             );
@@ -204,8 +273,9 @@ const STEP_STOPS: ReadonlyArray<{ chips: string[]; stop?: string }> = [
 export async function Industries() {
   const t = await getTranslations('homeV2.process');
   const steps = await getTranslations('processScene.steps');
+  const wa = await waProps();
   return (
-    <section className="home-section home-industries" data-scroll-buffer="0.7" id="industries" data-insight-name={t('label')} data-autoscroll-stop="3.3" data-autoscroll-pace="0.75" aria-labelledby="industries-heading">
+    <section className="home-section home-industries" data-scroll-buffer="0.7" id="industries" data-insight-name={t('label')} data-autoscroll-stop="3.3" data-autoscroll-pace="0.75" aria-labelledby="industries-heading" {...wa('process')}>
       <div className="about-steps">
         <div className="about-steps__pin">
           <p className="section-label">
@@ -251,35 +321,63 @@ export async function Industries() {
   );
 }
 
-export async function Founder() {
+/** Proje nehri: ekran görüntüsü olan ve projeler tablosunda görünen işler akar. */
+export async function River() {
   const t = await getTranslations('homeV2.numbers');
+  const works = await getTranslations('works');
+  const locale = (await getLocale()) as Locale;
+  const wa = await waProps();
+  const items = PROJECT_LIST_WORKS.filter((w) => w.previews?.desktop).map((w) => ({
+    slug: w.slug,
+    title: works(`${w.slug}.title`),
+    kind: works(`${w.slug}.kind`),
+    href: projectHref(locale, w.slug),
+  }));
   return (
-    <section className="home-section founder" id="about-content" data-insight-name={t('insight')} data-autoscroll-pace="0.8" data-emblem="founder">
+    <section className="home-section river" id="about-content" data-insight-name={t('insight')} data-autoscroll-pace="0.8" data-autoscroll-stop="5" data-autoscroll-ease="linear" data-nav-compact="" {...wa('projects')}>
       <p className="section-label">
         <span>05</span>
         {t('label')}
       </p>
-      <div className="founder__stage" data-scroll-buffer="0.7" data-land="0.75" data-autoscroll-stop="6" data-autoscroll-ease="linear" data-autoscroll-exit="match">
-        <div className="founder__pin">
-          <figure className="founder__portrait" data-tickle-say={t('tickle')}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/v2/images/mark_portrait.webp" data-clay="/v2/images/mark_portrait_clay.webp" alt={t('portraitAlt')} width={1200} height={1680} loading="lazy" />
-          </figure>
-          <h2 className="home-section__heading founder__name" data-reveal="none">
-            <span className="founder__first">{WORKS.length}</span>
-            {' '}
-            <span className="founder__last">{t('unit')}</span>
-          </h2>
+      <h2 className="home-section__heading river__title">
+        {WORKS.length} {t('unit')}
+      </h2>
+      <ProjectRiver items={items} />
+      <div className="river__foot">
+        <p className="river__statement" data-reveal="fade">
+          {t('statement', { projects: WORKS.length, services: SERVICES.length, sectors: SECTORS.length, languages: routing.locales.length })}
+        </p>
+        <a href={getPathname({ locale, href: '/projects' })} className="text-link" data-reveal="triangles" data-triangle-button="">
+          {t('all')} {ARROW}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/** Muhatap: kodla üretilen 3B büst (runtime/visuals/persona.ts) ve tek cümle. */
+export async function Person() {
+  const t = await getTranslations('homeV2.person');
+  const home = await getTranslations('homeV2');
+  const wa = await waProps();
+  return (
+    <section className="home-section persona" id="person" data-insight-name={t('label')} data-autoscroll-pace="0.8" data-autoscroll-stop="3" {...wa('person')}>
+      <p className="section-label">
+        <span>06</span>
+        {t('label')}
+      </p>
+      <div className="persona__copy">
+        <h2 className="home-section__heading persona__statement">{t('statement')}</h2>
+        <div className="persona__sign" data-reveal="fade">
+          <p className="persona__name">{t('name')}</p>
+          <p>{t('note')}</p>
+        </div>
+        <div className="persona__actions">
+          <a href={waLink(home('wa.person.message'))} className="btn-white" target="_blank" rel="noopener">{home('hero.write')}</a>
+          <a href={`mailto:${SITE.email}`} className="text-link">{t('mail')}</a>
         </div>
       </div>
-      <div className="founder__story">
-        <div className="founder__story-pin" data-autoscroll-stop="2.4" data-autoscroll-exit="match">
-          <span className="founder__aside" data-reveal="fade">{t('aside')}</span>
-          <p className="founder__statement" data-autoscroll-stop="10" data-autoscroll-ease="linear" data-autoscroll-hold="0">
-            {t('statement', { projects: WORKS.length, services: SERVICES.length, sectors: SECTORS.length, languages: routing.locales.length })}
-          </p>
-        </div>
-      </div>
+      <div className="persona__figure" role="img" aria-label={t('figure')}></div>
     </section>
   );
 }

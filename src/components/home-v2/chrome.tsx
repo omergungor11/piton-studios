@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SITE } from '@/lib/site';
+import { WHATSAPP_URL } from '@/components/v2/contact';
 
 // /v2 prototipi: taslağın (piton-v2/solv) kabuk işaretlemesi. Sınıf adları, öznitelikler ve sıra taslakla aynı kalmalı:
 // runtime (./runtime) her şeyi seçiciyle bulur. Davranış runtime'dadır, burada değil.
@@ -101,6 +102,7 @@ export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav
 
 export async function FrameBottom() {
   const t = await getTranslations('homeV2.frame');
+  const wa = await getTranslations('homeV2.wa.default');
   return (
     <div className="frame__bottom">
       <div className="frame__start">
@@ -119,6 +121,23 @@ export async function FrameBottom() {
         </div>
       </div>
       <div className="frame__end">
+        {/* Konu ve hazır mesaj ekrandaki bölümden gelir: runtime/chrome/section-whatsapp.ts */}
+        <a
+          href={`${WHATSAPP_URL}?text=${encodeURIComponent(wa('message'))}`}
+          className="frame__wa"
+          target="_blank"
+          rel="noopener"
+          data-message={wa('message')}
+          aria-label={`WhatsApp: ${wa('topic')}`}
+        >
+          <span className="frame__wa-topic" aria-hidden="true">
+            <span>{wa('topic')}</span>
+          </span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M4 20l1.2-4.1A8.2 8.2 0 1 1 8.3 19z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d="M9.2 8.1c.3-.3.8-.2 1 .2l.6 1.3c.1.3.1.6-.1.8l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.6c.2-.2.5-.3.8-.1l1.3.6c.4.2.5.7.2 1-.6.8-1.5 1.1-2.4.8-2.3-.7-4.2-2.6-4.9-4.8-.3-.9 0-1.8.7-2.4z" fill="currentColor" />
+          </svg>
+        </a>
         <div className="frame__player"></div>
         <div className="page-tools"></div>
       </div>

@@ -3,11 +3,12 @@ import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/config';
 import { hv2FontClassName } from './fonts';
 import { LoadingScreen, Header, FrameBottom, Footer } from './chrome';
-import { Hero, StudioDescription, About, Services, Products, Industries, Founder, PreFooterSpacer } from './sections';
+import { Hero, StudioDescription, About, Services, Products, Industries, River, Person, PreFooterSpacer } from './sections';
 import { flattenRuntimeStrings } from './runtime-strings';
 import RuntimeHost from './runtime-host';
 import './home-v2.css';
 import './home-v2-site.css';
+import './home-v2-sections.css';
 
 /**
  * /v2 prototipi (yalnızca geliştirmede, bkz. app/[locale]/v2/page.tsx): taslağın ana sayfası, sitenin verisi ve 3 dille.
@@ -50,7 +51,8 @@ export default async function HomeV2() {
           <Services />
           <Products />
           <Industries />
-          <Founder />
+          <River />
+          <Person />
           <PreFooterSpacer />
           <Footer />
         </main>
