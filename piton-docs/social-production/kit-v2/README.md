@@ -43,8 +43,9 @@ node render.mjs --serve                  # canlı önizleme (&guides=1 güvenli 
 ## Durum (2026-12-17)
 
 - Stilden bağımsız katman hazır: formatlar, runtime, kontroller, render hattı.
-- Üç yön ilk ekran taslağı olarak duruyor (`vitrin`, `kadraj`, `parca`); her biri `cover` + `project`.
-- **Yön kararı (2026-12-17): A + B karma.** Proje gönderileri `vitrin`, carousel kapakları ve reklamlar `kadraj`.
-  `parca` elendi; dosyası karşılaştırma kaydı olarak duruyor.
-- Bekleyen: karma yönde `points`, `statement`, `offer`, `cta` şablonları; site-v2 renk/font tokenları;
-  video (reel) şablonu eski `render-ai-entegrasyon-ad.cjs` hattından taşınacak.
+- **Yön: A + B karma** (`layouts/piton.*`, varsayılan yerleşim). `project` ve `offer` cihaz vitrini, `cover` tam kadraj,
+  `points` ve `cta` vitrin sahnesi. `vitrin.*` ve `kadraj.*` karmanın parçaları olarak duruyor.
+- Bento yönü ("arayüz parçaları") kaldırıldı. Ömer'in notu: o yön kendisi için özel yazılmış içerikle güzel olabilir;
+  gerekirse git geçmişinde (`319e5c8`, `layouts/parca.*`).
+- Örnekler: `posts/ornek-carousel.json` (4 sayfa), `posts/ornek-proje.json`, `posts/ornek-reklam.json` (feed, story, kare).
+- Bekleyen: site-v2 renk/font tokenları; reel videosunun eski `render-ai-entegrasyon-ad.cjs` hattından taşınması.

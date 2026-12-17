@@ -86,6 +86,11 @@
   .gridsim div { aspect-ratio: 3/4; overflow: hidden; background: #222; }
   .gridsim img { width: 100%; height: 100%; object-fit: cover; }
   .note { background: #1b1a14; border: 1px solid #3a3420; border-radius: 12px; padding: 14px 16px; color: #e9dcb4; font-size: 14.5px; margin-top: 18px; }
+  .strip { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .strip figure { width: 290px; }
+  .strip figure.s { width: 190px; }
+  .strip img { width: 100%; display: block; border-radius: 8px; cursor: zoom-in; border: 1px solid var(--line); }
+  .muted { color: var(--ink2); font-weight: 400; font-size: 15px; }
   dialog { border: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; }
   dialog img { max-width: 96vw; max-height: 92vh; display: block; border-radius: 8px; }
   dialog::backdrop { background: rgba(0,0,0,.85); }
@@ -98,7 +103,7 @@
     <b>Piton sosyal kit v2</b>
     <button role="tab" aria-selected="true" data-tab="denetim">1 · Denetim</button>
     <button role="tab" aria-selected="false" data-tab="sistem">2 · Formatlar ve hat</button>
-    <button role="tab" aria-selected="false" data-tab="yonler">3 · Yönler</button>
+    <button role="tab" aria-selected="false" data-tab="yonler">3 · Seçilen yön</button>
   </nav>
 </header>
 <main>
@@ -194,54 +199,45 @@
   </table>
 </section>
 
-<!-- ───────────────── YÖNLER ───────────────── -->
+<!-- ───────────────── KARMA YÖN ───────────────── -->
 <section id="yonler" hidden>
-  <h1>Üç yön: ilk ekran taslakları</h1>
-  <p class="lede">Aynı veri, aynı formatlar, aynı nötr tema; fark yalnız üretim tekniğinde. Renk ve font bilerek geçici (gri + mevcut kırmızı, Helvetica). Seçilen yön carousel'in diğer sayfalarına, teklif ve aksiyon şablonlarına genişletilecek. Görsele tıklayınca büyür.</p>
+  <h1>Seçilen yön: vitrin + kadraj</h1>
+  <p class="lede">2026-12-17'de A ile B'nin karması seçildi, bento (C) çıkarıldı. Proje gönderileri <b>cihaz vitrini</b>, carousel kapakları <b>tam kadraj</b>; madde, teklif ve iletişim şablonları vitrin sahnesinin üstüne kuruldu. Renk ve font hâlâ geçici (site-v2 bekleniyor). Görsele tıklayınca büyür.</p>
 
-  <div class="switch" id="postSwitch">
-    <button aria-pressed="true" data-post="ornek-proje">Proje gönderisi (Nexos)</button>
-    <button aria-pressed="false" data-post="ornek-kapak">Carousel kapağı</button>
+  <h2>Carousel · 4 sayfa <small class="muted">kapak → madde → proje → iletişim</small></h2>
+  <div class="switch" id="fmtSwitch">
+    <button aria-pressed="true" data-fmt="feed45">Feed 4:5</button>
+    <button aria-pressed="false" data-fmt="story">Story 9:16</button>
+  </div>
+  <div class="strip" id="carousel"></div>
+
+  <h2>Tek gönderi ve reklam</h2>
+  <div class="strip">
+    <figure><img class="zoomable" src="panel/ornek-proje-feed45-01.jpg" alt="Proje gönderisi, feed"><figcaption>Proje · feed 4:5</figcaption></figure>
+    <figure class="s"><img class="zoomable" src="panel/ornek-proje-story-01.jpg" alt="Proje gönderisi, story"><figcaption>Proje · story</figcaption></figure>
+    <figure><img class="zoomable" src="panel/ornek-reklam-feed45-01.jpg" alt="Reklam, feed"><figcaption>Reklam · feed 4:5</figcaption></figure>
+    <figure class="s"><img class="zoomable" src="panel/ornek-reklam-story-01.jpg" alt="Reklam, story"><figcaption>Reklam · story</figcaption></figure>
+    <figure><img class="zoomable" src="panel/ornek-reklam-square-01.jpg" alt="Reklam, kare"><figcaption>Reklam · kare 1:1</figcaption></figure>
   </div>
 
-  <div class="dirs">
-    <article class="dir" data-dir="vitrin">
-      <p class="tech">A · Cihaz vitrini</p>
-      <h3>Ürün sahnede</h3>
-      <div class="shots"><img class="feed" alt="Vitrin yönü, feed 4:5"><img class="story" alt="Vitrin yönü, story 9:16"></div>
-      <dl>
-        <dt>Teknik</dt><dd>CSS ile kurulmuş dizüstü + telefon, perspektif, stüdyo ışığı degradesi</dd>
-        <dt>Güçlü</dt><dd>"Pahalı görünen gerçek site" hissi; AI reklam videosuyla aynı dil, videoya kolay geçer</dd>
-        <dt>Zayıf</dt><dd>Her gönderi birbirine benzeyebilir; içerik carousel'inde cihaz zorlama durabilir</dd>
-      </dl>
-    </article>
-    <article class="dir" data-dir="kadraj">
-      <p class="tech">B · Tam kadraj</p>
-      <h3>Ekran görüntüsü fotoğraf gibi</h3>
-      <div class="shots"><img class="feed" alt="Kadraj yönü, feed 4:5"><img class="story" alt="Kadraj yönü, story 9:16"></div>
-      <dl>
-        <dt>Teknik</dt><dd>Büyütülmüş, döndürülmüş, maske ile zemine eriyen kırpma; afiş tipografisi</dd>
-        <dt>Güçlü</dt><dd>Akışta en çok durduran; büyük başlık telefonda rahat okunur</dd>
-        <dt>Zayıf</dt><dd>Müşteri sitesinin kendi yazısı kadraja girip başlıkla yarışabilir (kapakta görülüyor); iyi kırpma noktası her projede elle seçilmeli</dd>
-      </dl>
-    </article>
-    <article class="dir" data-dir="parca">
-      <p class="tech">C · Arayüz parçaları</p>
-      <h3>Bento ızgara</h3>
-      <div class="shots"><img class="feed" alt="Parça yönü, feed 4:5"><img class="story" alt="Parça yönü, story 9:16"></div>
-      <dl>
-        <dt>Teknik</dt><dd>Tek ekran görüntüsü farklı noktalardan kırpılıp karolara bölünür; metin ve veri karolarıyla ızgara</dd>
-        <dt>Güçlü</dt><dd>En çok bilgi taşıyan; içerik carousel'leri ve süreç anlatımı için doğal</dd>
-        <dt>Zayıf</dt><dd>Küçük karolar telefonda kalabalık görünebilir; görsel etkisi en düşük</dd>
-      </dl>
-    </article>
-  </div>
+  <h2>Şablonlar</h2>
+  <table>
+    <tr><th>Şablon</th><th>Teknik</th><th>Ne için</th><th>Veri alanları</th></tr>
+    <tr><td><code>cover</code></td><td>Tam kadraj</td><td>Carousel kapağı, dikkat çeken tek kare</td><td>eyebrow, title, lead, image</td></tr>
+    <tr><td><code>points</code></td><td>Vitrin sahnesi</td><td>Carousel iç sayfası, 3–5 madde</td><td>eyebrow, title, lead, items[{title, text}], footer</td></tr>
+    <tr><td><code>project</code></td><td>Cihaz vitrini</td><td>Proje gönderisi ya da carousel'de kanıt sayfası</td><td>name, sector, year, title, summary, tags, desktop, mobile</td></tr>
+    <tr><td><code>offer</code></td><td>Cihaz vitrini</td><td>Reklam / teklif (feed, story, kare)</td><td>title, price, action, desktop, mobile</td></tr>
+    <tr><td><code>cta</code></td><td>Vitrin sahnesi</td><td>Son sayfa, iletişim</td><td>eyebrow, title, lead, contact[{label, value}]</td></tr>
+  </table>
 
   <h2>Profil ızgarasında (3:4 kırpma)</h2>
-  <p class="lede">Üç yönün gönderisi yan yana, Instagram'ın 3:4 profil kırpmasıyla.</p>
-  <div class="gridsim" id="gridsim" style="max-width:560px"></div>
+  <div class="gridsim" style="max-width:560px">
+    <div><img src="panel/ornek-carousel-feed45-01.jpg" alt=""></div>
+    <div><img src="panel/ornek-proje-feed45-01.jpg" alt=""></div>
+    <div><img src="panel/ornek-reklam-feed45-01.jpg" alt=""></div>
+  </div>
 
-  <div class="note">Seçim yaparken bakılacak tek soru: Piton'un akışta en çok neyi satması gerekiyor? Bitmiş siteyi (A), dikkat çeken tek bir kareyi (B) ya da süreç ve bilgiyi (C). A ile B'nin karması da olur: proje gönderileri A, kapaklar B.</div>
+  <div class="note"><b>Story'lerde alttaki boşluk bilinçli.</b> Story ve reklam arayüzü (gönderi metni, düğmeler) alttaki %35'i kaplıyor; metin oraya konmaz. Kapak ve proje sayfalarında görsel o bölgeye taşıyor, madde ve iletişim sayfalarında yalnız ışık degradesi var. İstenirse bu iki sayfaya da story'ye özel görsel eklenir.</div>
 </section>
 </main>
 
@@ -280,22 +276,19 @@
     return `<div class="fmt"><div class="box" style="width:${W}px;height:${H}px">${ui}${grid}<div class="safe" style="top:${t}px;right:${r}px;bottom:${b}px;left:${l}px"></div></div><h3>${f.label}</h3><p>${f.w}×${f.h} · ${f.use}</p></div>`;
   }).join("");
 
-  // Yön görselleri
-  const setPost = (post) => {
-    document.querySelectorAll("#postSwitch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.post === post));
-    document.querySelectorAll(".dir").forEach((d) => {
-      d.querySelector(".feed").src = `panel/${post}-${d.dataset.dir}-feed45.jpg`;
-      d.querySelector(".story").src = `panel/${post}-${d.dataset.dir}-story.jpg`;
-    });
-    document.getElementById("gridsim").innerHTML = ["vitrin", "kadraj", "parca"].map((d) => `<div><img src="panel/${post}-${d}-feed45.jpg" alt=""></div>`).join("");
+  // Carousel şeridi
+  const setFmt = (fmt) => {
+    document.querySelectorAll("#fmtSwitch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.fmt === fmt));
+    document.getElementById("carousel").innerHTML = [1, 2, 3, 4].map((n) =>
+      `<figure class="${fmt === "story" ? "s" : ""}"><img class="zoomable" src="panel/ornek-carousel-${fmt}-0${n}.jpg" alt="Carousel sayfa ${n}"><figcaption>0${n} / 04</figcaption></figure>`).join("");
   };
-  document.querySelectorAll("#postSwitch button").forEach((b) => b.addEventListener("click", () => setPost(b.dataset.post)));
-  setPost("ornek-proje");
+  document.querySelectorAll("#fmtSwitch button").forEach((b) => b.addEventListener("click", () => setFmt(b.dataset.fmt)));
+  setFmt("feed45");
 
   // Büyütme
   const zoom = document.getElementById("zoom");
   document.addEventListener("click", (e) => {
-    if (e.target.matches(".shots img")) { zoom.querySelector("img").src = e.target.src; zoom.showModal(); }
+    if (e.target.matches(".zoomable")) { zoom.querySelector("img").src = e.target.src; zoom.showModal(); }
     else if (e.target.closest("dialog")) zoom.close();
   });
 </script>

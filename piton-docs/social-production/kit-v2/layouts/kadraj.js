@@ -1,8 +1,10 @@
 // Yön B — Tam kadraj: ekran görüntüsü fotoğraf gibi kullanılır; büyütülür, döndürülür,
 // kenara taşar ve alttan zemine erir. Metin görselin altında kendi satırında, afiş düzeninde.
-const head = (left, right = "") => `
+// Üst şerit tüm şablonlarda aynı: solda marka, sağda seri + sayaç.
+const head = (k) => `
   <header class="k-top" data-over-media data-scrim="#666666">
-    <span data-role="micro">${left}</span><span data-role="micro">${right}</span>
+    <span data-role="micro">${k.esc(k.brand)}</span>
+    <span data-role="micro">${k.esc(k.series)}${k.counter ? ` · ${k.counter}` : ""}</span>
   </header>`;
 
 export default {
@@ -18,7 +20,7 @@ export default {
         <p data-role="lead" class="k-sub">${k.esc(s.summary)}</p>
       </div>
     </div>
-    ${head(`${k.esc(k.brand)} / ${k.esc(k.series)}`)}`,
+    ${head(k)}`,
 
   cover: (s, k) => `
     <div class="k-wrap">
@@ -29,5 +31,5 @@ export default {
         <p data-role="lead" class="k-sub">${k.esc(s.lead)}</p>
       </div>
     </div>
-    ${head(`${k.esc(k.brand)} / ${k.esc(k.series)}`, k.counter)}`,
+    ${head(k)}`,
 };

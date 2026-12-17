@@ -1,0 +1,23 @@
+{
+  "id": "ornek-reklam",
+  "layout": "piton",
+  "formats": [
+    "feed45",
+    "story",
+    "square"
+  ],
+  "caption": "Web siteniz için teklif alın. Özel tasarım, mobil uyum ve teknik SEO.\n\nWhatsApp'tan yazın: +90 543 950 07 50",
+  "alt": [
+    "Web sitesi teklifi reklamı: başlık, başlangıç fiyatı, WhatsApp düğmesi ve bir emlak sitesinin dizüstü ve telefon ekranları."
+  ],
+  "slides": [
+    {
+      "template": "offer",
+      "title": "İşinize *çalışan* bir web sitesi.",
+      "price": "10.000 TL'den başlayan fiyatlarla",
+      "action": "WhatsApp'tan yazın",
+      "desktop": "/assets/previews/desktop/nexos-investment.webp",
+      "mobile": "/assets/previews/mobile/nexos-investment.webp"
+    }
+  ]
+}

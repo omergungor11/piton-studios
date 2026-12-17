@@ -1,0 +1,47 @@
+/* Seçilen karma yön: vitrin + kadraj stilleri ve karma şablonların kendi kuralları. */
+@import url("vitrin.css");
+@import url("kadraj.css");
+
+/* Sola yaslı vitrin sütunu (points, cta) */
+.h-left { align-items: stretch; text-align: left; }
+.h-left .v-sub { max-width: 34ch; }
+
+.h-head { margin-top: 56px; display: flex; flex-direction: column; gap: 18px; }
+.h-head h1 { max-width: 16ch; }
+
+/* Liste kalan yüksekliği doldurur; satırlar eşit pay alır. */
+.h-points { list-style: none; margin-top: 48px; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+.h-points li { flex: 1; align-content: center; }
+.h-points li {
+  display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: baseline;
+  padding: 26px 30px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+}
+.h-num { color: var(--accent); }
+.h-pt { font-weight: 700; color: var(--ink); }
+.h-pd { color: var(--ink-2); margin-top: 6px; }
+.h-foot { color: var(--ink-2); padding-top: 24px; }
+
+/* Teklif */
+.h-offer { max-width: 12ch; }
+.h-price {
+  padding: 12px 28px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font-weight: 600;
+}
+.h-action {
+  padding: 16px 36px; border-radius: 999px; font-weight: 700;
+  background: var(--ink); color: var(--bg);
+}
+.h-left .h-action { align-self: flex-start; }
+
+/* İletişim */
+.h-cta { margin-top: auto; display: flex; flex-direction: column; gap: 22px; }
+.h-cta h1 { max-width: 11ch; }
+.h-contact { margin-top: 48px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.h-contact div { display: grid; grid-template-columns: 220px 1fr; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.h-contact dt { color: var(--ink-2); }
+.h-contact dd { color: var(--ink); font-weight: 600; }
+
+/* Story: iletişim ve madde sayfası metni güvenli alanda kalsın (vitrin story'de alt boşluğu sıfırlıyor). */
+.frame[data-ratio="tall"] .h-left { padding-bottom: var(--safe-bottom); }
+.frame[data-ratio="tall"] .h-points li { padding: 22px 26px; }

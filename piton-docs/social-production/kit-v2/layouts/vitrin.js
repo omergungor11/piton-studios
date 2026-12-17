@@ -18,10 +18,10 @@ export default {
     <div class="v-col" data-scrim="--surface-2">
       <header class="v-top">
         <span data-role="micro" class="v-brand">${k.esc(k.brand)}</span>
-        <span data-role="micro">${k.esc(s.sector)} · ${k.esc(s.year)}</span>
+        <span data-role="micro">${k.counter ? `${k.esc(k.series)} · ${k.counter}` : `${k.esc(s.sector)} · ${k.esc(s.year)}`}</span>
       </header>
       <div class="v-head">
-        <p data-role="micro" class="v-name">${k.esc(s.name)}</p>
+        <p data-role="micro" class="v-name">${k.esc(s.name)}${k.counter ? ` · ${k.esc(s.sector)} · ${k.esc(s.year)}` : ""}</p>
         <h1 data-role="title">${k.rich(s.title)}</h1>
         <p data-role="lead" class="v-sub">${k.esc(s.summary)}</p>
         <ul class="v-tags">${tags(s.tags, k.esc)}</ul>

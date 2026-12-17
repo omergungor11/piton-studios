@@ -25,7 +25,7 @@ const pad = (n) => String(n).padStart(2, "0");
 
 async function main() {
   const post = await (await fetch(`../${postPath}`)).json();
-  const layoutKey = q.get("layout") || post.layout || "vitrin";
+  const layoutKey = q.get("layout") || post.layout || "piton";
   await Promise.all([css(`../tokens/${theme}.css`), css(`../layouts/${layoutKey}.css`)]);
   const layout = (await import(`../layouts/${layoutKey}.js`)).default;
 

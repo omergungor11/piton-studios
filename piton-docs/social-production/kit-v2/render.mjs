@@ -111,7 +111,7 @@ async function main() {
   const base = `http://127.0.0.1:${server.address().port}`;
   if (has("serve")) {
     const first = postFiles[0] || "posts/ornek-proje.json";
-    console.log(`Önizleme: ${base}/kit/runtime/kit.html?post=${first}&layout=vitrin&format=feed45&guides=1`);
+    console.log(`Önizleme: ${base}/kit/runtime/kit.html?post=${first}&layout=piton&format=feed45&guides=1`);
     return;
   }
   const files = postFiles.length ? postFiles : (await readdir(path.join(kitDir, "posts"))).filter((f) => f.endsWith(".json")).map((f) => `posts/${f}`);
@@ -122,7 +122,7 @@ async function main() {
   try {
     for (const file of files) {
       const post = JSON.parse(await readFile(path.join(kitDir, file), "utf8"));
-      const layouts = has("all-layouts") ? allLayouts : [flag("layout") || post.layout || "vitrin"];
+      const layouts = has("all-layouts") ? allLayouts : [flag("layout") || post.layout || "piton"];
       const formats = flag("format") ? [flag("format")] : post.formats || ["feed45"];
       const results = [];
       for (const layout of layouts) for (const fmt of formats) results.push(await renderOne(browser, base, file, layout, fmt));
