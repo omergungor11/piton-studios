@@ -5890,29 +5890,6 @@
         "contact": "Let’s talk about a similar project",
         "site": "Visit the site",
         "experience": "Explore the experience"
-      },
-      "flip": "Turn it over",
-      "front": "Back to the front",
-      "inspect": "View the project",
-      "problem": "The problem",
-      "work": "What we did",
-      "result": "The result",
-      "back": {
-        "nexos": {
-          "problem": "Listings were managed separately in each language and investor proposals were made by hand.",
-          "work": "We built the real estate system from scratch: map, five languages, admin panel and automatic proposal files.",
-          "result": "The firm runs listings, map and proposals itself, from one system."
-        },
-        "ambalaj": {
-          "problem": "Payments, shipping, stock and accounting ran in separate places.",
-          "work": "We joined the store and its back office in one platform; card payments and shipment tracking run automatically.",
-          "result": "Everything from order to invoice in one system, run by their own team."
-        },
-        "velair": {
-          "problem": "We wanted a private jet story without stock models or video.",
-          "work": "We generated the aircraft in the browser with code; camera, clouds and cabin follow a single scroll.",
-          "result": "A live 3D concept that moves through six sections without a break."
-        }
       }
     },
     "process": {

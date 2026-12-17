@@ -161,6 +161,14 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
       if (event.button === 0) Object.assign(drag, { id: event.pointerId, on: false, moved: false, x: event.clientX, start: event.clientX });
     };
     const onUp = () => Object.assign(drag, { id: -1, on: false });
+    // Trackpad'de yana kaydırma: şerit parmağı izler; dikey kaydırma sayfada kalır.
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      offset += event.deltaX;
+      speed = 0;
+    };
     const onLeave = () => Object.assign(mouse, { x: -1, y: -1 });
     const onClick = (event: MouseEvent) => {
       if (drag.moved) return;
@@ -185,6 +193,7 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
     );
     view.observe(el);
     window.addEventListener('scroll', onScroll, { passive: true });
+    el.addEventListener('wheel', onWheel, { passive: false });
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointerup', onUp);
@@ -196,6 +205,7 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
       resize.disconnect();
       view.disconnect();
       window.removeEventListener('scroll', onScroll);
+      el.removeEventListener('wheel', onWheel);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerdown', onDown);
       el.removeEventListener('pointerup', onUp);

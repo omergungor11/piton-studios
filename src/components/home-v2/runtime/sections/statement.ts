@@ -11,7 +11,9 @@ import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 let od = null,
   ox = 0;
 const CL = 10,
-  Ro = { pause: 0.4, fadeIn: 0.5, fadeOut: 0.6, after: 0.25, pin: 2.55, pinNarrow: 2.8 },
+  // Yazı bölüm ekrana girerken netleşir (ENTER), sabitlenince hemen okunur; taslakta 2.55 ekran süren sabitleme 1.05'e indi.
+  ENTER = 0.6,
+  Ro = { fadeOut: 0.35, after: 0.1, pin: 1.05, pinNarrow: 1.05 },
   Sb = () => (window.matchMedia("(max-width: 899px)").matches ? Ro.pinNarrow : Ro.pin);
 function LW() {
   return ox;
@@ -25,8 +27,6 @@ function FT() {
     const n = s.offsetHeight,
       i = (a) => {
         const l = Sb(),
-          c = Ro.pause / l,
-          u = (Ro.pause + Ro.fadeIn) / l,
           h = 1 - Ro.after / l,
           d = h - Ro.fadeOut / l;
         ox = Math.min(1, Math.max(0, (a - d) / (h - d)));
@@ -36,14 +36,14 @@ function FT() {
           ((f.style.opacity = "1"), (f.style.filter = "none"));
           return;
         }
-        const p = a < u ? (a - c) / (u - c) : a > d ? (h - a) / (h - d) : 1,
+        const arrive = 1 - s.getBoundingClientRect().top / (window.innerHeight * ENTER),
+          p = a <= 0 ? arrive : a > d ? (h - a) / (h - d) : 1,
           m = Math.min(1, Math.max(0, p)),
           g = (1 - m) * CL;
         ((f.style.opacity = m), (f.style.filter = `blur(${g}px)`));
       },
       r = (a) => {
-        const l = (Ro.pause + Ro.fadeIn) / Sb();
-        s.dataset.autoscrollStopAt = String(Math.round(a.start + l * (a.end - a.start)));
+        s.dataset.autoscrollStopAt = String(Math.round(a.start + 0.2 * (a.end - a.start)));
       },
       o = ScrollTrigger.create({
         trigger: s,
@@ -57,6 +57,7 @@ function FT() {
         onUpdate: (a) => i(a.progress),
         onRefresh: (a) => r(a),
       });
+    ScrollTrigger.create({ trigger: s, start: "top bottom", end: "top top", onUpdate: () => i(0) });
     (r(o), (od = () => i(o.progress)), document.addEventListener("awk:motion-change", od), i(o.progress));
   }
   const e = document.querySelector(".pre-footer-spacer");

@@ -8,6 +8,7 @@ import { SITE } from '@/lib/site';
 import { SERVICES, WORKS } from '@/lib/data';
 import { SECTORS } from '@/lib/sectors';
 import { routing } from '@/i18n/routing';
+import ProcessIcon from './process-icon';
 import ProjectRiver from './project-river';
 import { PROJECT_SAMPLES } from './project-sample';
 import ServiceScene from './service-scene';
@@ -39,15 +40,15 @@ export async function Hero() {
   const wa = await waProps();
   const t = await getTranslations('homeV2');
   return (
-    <section className="hero hero--statement" id="hero" data-autoscroll-wait="" data-autoscroll-invite="" data-orb="" data-orb-range="4.3" data-autoscroll-exit="match" data-insight-name={t('hero.insight')} {...wa('default')}>
+    <section className="hero hero--statement" id="hero" data-autoscroll-wait="" data-autoscroll-invite="" data-orb="" data-orb-range="2.8" data-autoscroll-exit="match" data-insight-name={t('hero.insight')} {...wa('default')}>
       <h1 className="visually-hidden">{t('hero.h1')}</h1>
       <div className="hero__content">
         <span className="hero__location">{t('hero.location')}</span>
         <div className="hero__lead">
           <p className="hero__title">{t('hero.title')}</p>
           <div className="hero__actions">
-            <a href={waLink(t('wa.default.message'))} className="btn-white hero__write" target="_blank" rel="noopener">{t('hero.write')}</a>
-            <button type="button" className="hero__tour" data-tour-replay="">{t('hero.tour')}</button>
+            <a href={waLink(t('wa.default.message'))} className="btn-white btn-glass" target="_blank" rel="noopener">{t('hero.write')}</a>
+            <button type="button" className="btn-white btn-glass btn-glass--quiet" data-tour-replay="">{t('hero.tour')}</button>
           </div>
         </div>
       </div>
@@ -60,7 +61,11 @@ export async function StudioDescription() {
   return (
     <section className="studio-description" id="studio-description" data-autoscroll-stop="3.4" data-autoscroll-hold="1.4" data-scroll-next="" data-scroll-position="middle" data-background-waves="off" data-insight-name={t('insight')}>
       <div className="studio-description__content">
-        <p className="studio-description__text">{t('text')}</p>
+        <p className="studio-description__text">
+          {t('text').split(/(?<=\.)\s/).map((sentence) => (
+            <span key={sentence}>{sentence} </span>
+          ))}
+        </p>
       </div>
     </section>
   );
@@ -176,16 +181,9 @@ const HOME_PRODUCTS: ReadonlyArray<{ slug: string; scene: string; id: string; st
   { slug: 'velair-experience', scene: 'velair', id: 'velair', status: 'velair', link: 'experience', stop: '3' },
 ];
 
-const TURN = (
-  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-    <path d="M2 8c0-1.9 2.7-3.4 6-3.4S14 6.100 14 8s-2.700 3.400-6 3.400M10 9l-2.400 2.400L10 13.800" fill="none" stroke="currentColor" strokeWidth="1.3" />
-  </svg>
-);
-
 export async function Products() {
   const t = await getTranslations('homeV2.products');
   const works = await getTranslations('works');
-  const locale = (await getLocale()) as Locale;
   const wa = await waProps();
   return (
     <section className="home-section home-products" data-scroll-buffer="0.7" id="products" data-insight-name={t('label')} data-autoscroll-stop="1.3" data-autoscroll-hold="0" data-autoscroll-exit="match" data-autoscroll-pace="0.7" data-speed-say={t('speedSay')} {...wa('projects')}>
@@ -227,30 +225,8 @@ export async function Products() {
                       {linkLabel}{' '}
                       {ARROW}
                     </a>
-                    <button type="button" className="product-panel__turn" data-flip="open" aria-expanded="false" aria-controls={`product-${product.id}-back`}>
-                      {TURN}
-                      {t('flip')}
-                    </button>
                   </div>
                   <canvas className="product-panel__media" data-follows-link={`product-${product.id}-link`} data-tooltip-title={linkLabel} data-visual="showcase" data-scene={product.scene} data-layout="banner" aria-hidden="true"></canvas>
-                </div>
-                <div className="product-panel__back" id={`product-${product.id}-back`} inert>
-                  <p className="product-panel__back-name">{works(`${product.slug}.title`)}</p>
-                  <dl className="product-panel__case">
-                    {(['problem', 'work', 'result'] as const).map((part) => (
-                      <div key={part}>
-                        <dt>{t(part)}</dt>
-                        <dd>{t(`back.${product.id}.${part}`)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="product-panel__back-actions">
-                    <a href={projectHref(locale, product.slug)} className="btn-white">{t('inspect')}</a>
-                    <button type="button" className="product-panel__turn" data-flip="close">
-                      {TURN}
-                      {t('front')}
-                    </button>
-                  </div>
                 </div>
               </article>
             );
@@ -294,6 +270,7 @@ export async function Industries() {
             {STEP_STOPS.map((step, i) => (
               <li key={i} className="about-step" data-focus-stop="" data-reveal="row" data-insight="" data-autoscroll-stop={step.stop} data-autoscroll-hold="0.6">
                 <div className="about-step__body">
+                  <ProcessIcon step={i} />
                   <h3 className="about-step__title">{steps(`${i + 1}.title`)}</h3>
                   <p className="about-step__clients">
                     {step.chips.map((chip, j) => (
@@ -373,8 +350,8 @@ export async function Person() {
           <p>{t('note')}</p>
         </div>
         <div className="persona__actions">
-          <a href={waLink(home('wa.person.message'))} className="btn-white" target="_blank" rel="noopener">{home('hero.write')}</a>
-          <a href={`mailto:${SITE.email}`} className="text-link">{t('mail')}</a>
+          <a href={waLink(home('wa.person.message'))} className="btn-white btn-glass" target="_blank" rel="noopener">{home('hero.write')}</a>
+          <a href={`mailto:${SITE.email}`} className="btn-white btn-glass btn-glass--quiet">{t('mail')}</a>
         </div>
       </div>
       <div className="persona__figure" role="img" aria-label={t('figure')}></div>

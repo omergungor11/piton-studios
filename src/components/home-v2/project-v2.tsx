@@ -18,11 +18,6 @@ import './home-v2-sections.css';
 import './project-v2.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');
-const ARROW = (
-  <svg className="text-link__arrow" viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1" />
-  </svg>
-);
 
 function Label({ n, children }: { n: number; children: ReactNode }) {
   return (
@@ -187,7 +182,7 @@ export default async function ProjectV2({ slug }: { slug: string }) {
             <ProjectCarousel items={others} allHref={getPathname({ locale, href: '/projects' })} />
             <div className="project-more__contact" data-reveal="fade">
               <p>Benzer bir iş mi düşünüyorsunuz?</p>
-              <a href={WHATSAPP_URL} className="text-link" target="_blank" rel="noopener">WhatsApp’tan&nbsp;yazın {ARROW}</a>
+              <a href={WHATSAPP_URL} className="btn-white btn-glass" target="_blank" rel="noopener">WhatsApp’tan yazın</a>
             </div>
           </section>
 

@@ -5864,29 +5864,6 @@
         "contact": "Benzer bir proje konuşalım",
         "site": "Siteyi inceleyin",
         "experience": "Deneyimi inceleyin"
-      },
-      "flip": "Arka yüzü çevirin",
-      "front": "Ön yüze dönün",
-      "inspect": "Projeyi inceleyin",
-      "problem": "Sorun",
-      "work": "Ne yaptık",
-      "result": "Sonuç",
-      "back": {
-        "nexos": {
-          "problem": "İlanlar her dilde ayrı yönetiliyor, yatırımcı teklifleri elle hazırlanıyordu.",
-          "work": "Emlak yönetim sistemini sıfırdan kurduk: harita, beş dil, yönetim paneli ve otomatik teklif dosyası.",
-          "result": "Firma ilanı, haritayı ve teklifi tek sistemden kendisi yönetiyor."
-        },
-        "ambalaj": {
-          "problem": "Ödeme, kargo, stok ve muhasebe ayrı yerlerde yürüyordu.",
-          "work": "Mağazayı ve yönetim panelini tek platformda birleştirdik; kart ödemesi ve kargo takibi otomatik işliyor.",
-          "result": "Siparişten faturaya bütün akış tek sistemde, kendi ekibiyle."
-        },
-        "velair": {
-          "problem": "Hazır model ya da video kullanmadan bir özel jet anlatısı kurmak istedik.",
-          "work": "Uçağı tarayıcıda kodla ürettik; kamera, bulut ve kabin tek kaydırmaya bağlı.",
-          "result": "Altı bölümü kesintisiz gezdiren, canlıda duran bir 3B konsept."
-        }
       }
     },
     "process": {
