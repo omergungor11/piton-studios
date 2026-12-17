@@ -41,7 +41,8 @@ export const profile = (stops) => (t) => {
   return stops[stops.length - 1][1];
 };
 // Merkez çizgisi + genişlik → yuvarlak uçlu dolu şekil (SVG path)
-export function taper(pts, w) {
+export function taper(pts, w) { return taperRing(pts, w).d; }
+export function taperRing(pts, w) {
   const n = pts.length, L = [], R = [];
   for (let i = 0; i < n; i++) {
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
@@ -61,7 +62,7 @@ export function taper(pts, w) {
   };
   const tE = [pts[n - 1][0] - pts[n - 2][0], pts[n - 1][1] - pts[n - 2][1]], tS = [pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]];
   const ring = [...L, ...cap(pts[n - 1], L[n - 1], tE, w(1) / 2), ...R.slice().reverse(), ...cap(pts[0], R[0], tS, w(0) / 2)];
-  return `M${ring.map(f).join("L")}Z`;
+  return { d: `M${ring.map(f).join("L")}Z`, ring };
 }
 // Eşkenar üçgen kafes: merkezi koşulu sağlayan üçgenler, aralıklı (sahnenin ağı)
 export function lattice(inside, s = 7, gap = 0.16, box = [0, 0, 100, 100]) {
@@ -77,10 +78,10 @@ export function lattice(inside, s = 7, gap = 0.16, box = [0, 0, 100, 100]) {
   return d;
 }
 // Yazı: Outfit 500, 37 birim, -0.8 aralık; ölçüm: p 9.63, ı 30.29, t 38.08, o 50.74, n 70.77 (x başlangıçları)
-const WORD = (inner) => `<text x="50" y="62" text-anchor="middle" font-family="Outfit" font-weight="500" font-size="37" letter-spacing="-0.8" fill="currentColor">${inner}</text>`;
+export const WORD = (inner) => `<text x="50" y="62" text-anchor="middle" font-family="Outfit" font-weight="500" font-size="37" letter-spacing="-0.8" fill="currentColor">${inner}</text>`;
 // Halka: dış yarıçap r, kalınlık k (evenodd; 3B kabartmada da delikli çıkar)
-const RING = (cx, cy, r, k) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0ZM${cx - r + k} ${cy}a${r - k} ${r - k} 0 1 0 ${2 * (r - k)} 0a${r - k} ${r - k} 0 1 0 ${-2 * (r - k)} 0Z`;
-const path = (d, extra = "") => `<path d="${d}" fill="currentColor" fill-rule="evenodd" ${extra}/>`;
+export const RING = (cx, cy, r, k) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0ZM${cx - r + k} ${cy}a${r - k} ${r - k} 0 1 0 ${2 * (r - k)} 0a${r - k} ${r - k} 0 1 0 ${-2 * (r - k)} 0Z`;
+export const path = (d, extra = "") => `<path d="${d}" fill="currentColor" fill-rule="evenodd" ${extra}/>`;
 
 /* ───────── B · Pitondan: yılan gövdeleri ───────── */
 // B1: "p"yi çizen piton. Kuyruk sapın dibinde, gövde yukarı çıkıp göbeği çiziyor, baş göbeğin içinde sapa dönük.

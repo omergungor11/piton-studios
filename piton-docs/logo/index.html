@@ -58,7 +58,13 @@
 </div>
 <dialog id="dlg"><canvas></canvas><p>Sürükleyerek döndür · dışına tıkla: kapat</p></dialog>
 <script type="module">
-  import { DIRS, MARKS } from "./marks.js";
+  const tur2 = new URLSearchParams(location.search).get("tur") !== "1";
+  const { DIRS, MARKS } = await import(tur2 ? "./marks2.js" : "./marks.js");
+  if (tur2) {
+    document.querySelector("h1").textContent = "Piton logo arayışı · 2. tur";
+    document.querySelector(".lede").innerHTML = 'Seçim: B · Pitondan. Bu turda p-piton ve kangal inceltildi, sahnenin üçgen ağı pitonun pulları olarak eklendi. 3B kareye tıklayınca döndürülebilir görünüm açılır; pullu olanlar 3B\'de sitenin ağ diliyle (düz yüzler + tel kafes) gösterilir. <a href="?tur=1" style="color:inherit">1. tur: dört yön, on iki işaret</a>';
+    document.querySelector(".warn").remove();
+  }
   import { thumbs, openViewer } from "./viewer.js";
   const svg = (inner, attrs = "") => `<svg viewBox="0 0 100 100" ${attrs}>${inner}</svg>`;
   const icon = (m) => (m.icon ? m.icon() : m.svg());

@@ -7,7 +7,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const S = 0.02; // 100 birimlik çizim alanı → 2 birim
 const chrome = () => new THREE.MeshPhysicalMaterial({ color: 0xe9e9ec, metalness: 1, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08 });
 
-function tubeMesh({ pts, w, sphere }) {
+function tubeMesh({ pts, w, sphere, head, mesh }) {
   const v = pts.map(([x, y, z]) => new THREE.Vector3((x - 50) * S, (50 - y) * S, -(z || 0) * S));
   const curve = new THREE.CatmullRomCurve3(v, false, "centripetal");
   const segs = pts.length * 2, radial = 32;
@@ -22,9 +22,25 @@ function tubeMesh({ pts, w, sphere }) {
   }
   geo.computeVertexNormals();
   const g = new THREE.Group(), m = chrome();
-  g.add(new THREE.Mesh(geo, m));
+  if (mesh) {
+    // Sitenin ağ dili: düz gölgeli üçgen yüzler + ince tel kafes
+    m.flatShading = true; m.roughness = 0.34; m.color.set(0x9a9aa0);
+    const low = new THREE.TubeGeometry(curve, Math.round(pts.length / 7), 1, 6, false), lp = low.attributes.position, ls = Math.round(pts.length / 7);
+    for (let i = 0; i <= ls; i++) { const c = curve.getPointAt(i / ls), r = Math.max(0.0005, (w(i / ls) / 2) * S); for (let j = 0; j <= 6; j++) { const k = i * 7 + j; lp.setXYZ(k, c.x + (lp.getX(k) - c.x) * r, c.y + (lp.getY(k) - c.y) * r, c.z + (lp.getZ(k) - c.z) * r); } }
+    const flat = low.toNonIndexed(); flat.computeVertexNormals();
+    g.add(new THREE.Mesh(flat, m));
+    g.add(new THREE.LineSegments(new THREE.WireframeGeometry(low), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })));
+  } else g.add(new THREE.Mesh(geo, m));
   // uç kapakları: baş tam küre, kuyruk ince
-  for (const t of [0, 1]) {
+  if (head) {
+    // Badem baş: gidiş yönünde uzatılmış elipsoit (2B'deki headRing ile aynı ölçü)
+    const [len, wid] = head, e = curve.getPointAt(1), u = curve.getTangentAt(1).normalize();
+    const hm = new THREE.Mesh(new THREE.SphereGeometry(1, mesh ? 7 : 48, mesh ? 5 : 32), m);
+    hm.scale.set(len * 0.5 * S, (wid / 2) * S, (wid / 2) * 0.78 * S);
+    hm.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), u);
+    hm.position.copy(e).addScaledVector(u, len * 0.04 * S); g.add(hm);
+  }
+  for (const t of head ? [0] : [0, 1]) {
     const r = (w(t) / 2) * S; if (r < 0.002) continue;
     const s = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), m); s.position.copy(curve.getPointAt(t)); g.add(s);
   }
