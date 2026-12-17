@@ -40,10 +40,10 @@ body { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; align-items: fl
 .veil-full { position: absolute; inset: 0; background: rgba(0,0,0,.72); }
 
 /* ── Çerçeve (her karede aynı, sitenin header/footer düzeni) ── */
-.wordmark { position: absolute; left: var(--x); top: var(--top); font: 500 52px/1 Outfit; letter-spacing: -0.02em; z-index: 5; }
+.wordmark { position: absolute; left: var(--x); top: var(--top); height: 50px; width: auto; display: block; z-index: 5; } /* yatay kilit: kangal p + piton */
 .count { position: absolute; right: var(--x); top: calc(var(--top) + 12px); font: 400 24px/1 Outfit; color: var(--ink-2); z-index: 5; font-variant-numeric: tabular-nums; }
 .foot { position: absolute; left: var(--x); right: var(--x); bottom: var(--bottom); display: flex; align-items: center; gap: 16px; font: 400 22px/1 Outfit; color: var(--ink-2); z-index: 5; }
-.foot img { width: 26px; height: auto; }
+
 .foot .no { color: var(--ink); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 12px; }
 .foot .no::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }  /* kırmızı: tek nokta */
 .foot .end { margin-left: auto; color: var(--ink); }
