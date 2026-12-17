@@ -79,3 +79,8 @@ html[data-hv2-quick] .hv2 .loading-screen__logo-container {
     opacity: 0;
   }
 }
+
+/* Kaydırma düğmesi akışta yer kaplamaz (sayfanın üstünde 30px boşluk bırakıyordu). */
+.hv2 > .scroll-down-btn {
+  position: fixed;
+}
