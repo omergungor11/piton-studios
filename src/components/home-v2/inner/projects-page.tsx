@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/config';
 import { PROJECT_LIST_WORKS } from '@/lib/project-list';
 import { AREA_KEYS, isInArea } from '@/lib/studio-stats';
-import { ORB_WALL, projectHref, waProps } from '../sections';
+import { projectHref, waProps } from '../sections';
 import ProjectGallery from './project-gallery';
 import ProjectIndex, { type IndexRow } from './project-index';
 import { Closing, InnerShell, Label, Opening } from './shell';
@@ -33,7 +33,7 @@ export default async function ProjectsPage() {
         title={v2('heroTitle')}
         statement={t('statement')}
         label={t('open')}
-        image={ORB_WALL}
+        direct
       >
         <ProjectGallery items={rows.filter((row) => row.image).map(({ slug, title, kind, href }) => ({ slug, title, kind, href }))} />
       </Opening>

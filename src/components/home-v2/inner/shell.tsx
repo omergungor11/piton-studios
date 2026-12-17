@@ -80,8 +80,20 @@ export async function Opening(props: {
   image?: string;
   /** Verilirse açık yüzeyde başlık + metin yerine bu içerik durur (projeler: galeri); başlık `label` olur. */
   children?: ReactNode;
+  /** Kapak ve küre olmadan doğrudan açık yüzeyle başlar (projeler). */
+  direct?: boolean;
 }) {
   const wa = await waProps();
+  if (props.direct)
+    return (
+      <section className="home-section home-about home-about--direct surface-white" data-surface-layer="silk" data-bend="0" id="about" data-section-label={props.label} {...wa('about')}>
+        <div className="about__pin about__pin--stage">
+          <Label n={1}>{props.label}</Label>
+          <h1 className="home-section__heading">{props.label}</h1>
+          {props.children}
+        </div>
+      </section>
+    );
   return (
     <>
       <section className="hero hero--statement project-hero inner-hero" id="hero" data-orb="" data-orb-range="2.8" data-orb-start={props.image ? '2.6' : undefined} data-orb-project={props.image} data-section-label={props.label} {...wa('default')}>

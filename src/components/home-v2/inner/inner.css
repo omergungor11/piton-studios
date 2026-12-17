@@ -175,6 +175,12 @@
 }
 
 /* Proje galerisi */
+.hv2 [data-rhythm] .home-about--direct {
+  min-height: 100svh;
+}
+.hv2 .home-about--direct .about__pin {
+  position: relative;
+}
 .hv2 .about__pin--stage {
   justify-content: center;
   overflow: clip;
