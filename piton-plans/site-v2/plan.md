@@ -24,3 +24,19 @@ değişen görsel katman.
 - Runtime DOM'u class/`data-*` ile buluyor: React render'ı ile sıralama, rota değişiminde temizlik.
 - `public/sounds/` lisansı belirsiz; netleşmeden canlıya çıkmaz.
 - Konseptin Next.js sürümü 16.5.1, sitenin 16.2.4: taşıma sitenin sürümünde yapılır.
+
+## Anasayfa kararları (2026-12-17, Ömer; panel: `anasayfa-fikirler.html`)
+
+| Fikir | Karar |
+|---|---|
+| A1 Proje nehri | Yapılacak, "68 proje" mockup sahnesinin yerine |
+| B1 Hero | Yapılacak: somut cümle + WhatsApp + turu başlat |
+| B2 Hizmetler | Yapılacak: sayaç yerine hizmetin sahnesi, satırda fiyat bandı |
+| B3 Panelin arka yüzü | Yapılacak, arka yüzde proje sayfasına giden buton |
+| B4 Muhatap | Yapılacak, fotoğraf yerine 3B insan silüeti (güneş gözlüğü + şapka) |
+| C1 Bölümü bilen WhatsApp | Yapılacak, arayüzle aynı dilde |
+| C2 Bütçe cetveli | Anasayfada değil, hizmetler sayfasında |
+| C3 Footer formu | Yok, e-posta yeterli |
+| A2 Sektör seçici, A3 Çizgiden koda | Ömer görüş belirtmedi, sorulacak |
+
+Proje sayfası örneği onaylandı (2026-12-17); sonuna footer'dan önce proje carousel'i eklendi.

@@ -3,11 +3,13 @@ import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/config';
 import { WORKS } from '@/lib/data';
+import { PROJECT_LIST_WORKS } from '@/lib/project-list';
 import { WHATSAPP_URL } from '@/components/v2/contact';
 import { hv2FontClassName } from './fonts';
 import { LoadingScreen, Header, FrameBottom, Footer } from './chrome';
 import { PreFooterSpacer } from './sections';
 import { flattenRuntimeStrings } from './runtime-strings';
+import ProjectCarousel from './project-carousel';
 import { PROJECT_SAMPLES } from './project-sample';
 import RuntimeHost from './runtime-host';
 import './home-v2.css';
@@ -39,11 +41,19 @@ export default async function ProjectV2({ slug }: { slug: string }) {
   const [messages, works, nav] = await Promise.all([getMessages(), getTranslations('works'), getTranslations('homeV2.header')]);
   const copy = PROJECT_SAMPLES[slug];
   const work = WORKS.find((w) => w.slug === slug)!;
-  const next = WORKS.find((w) => w.slug === copy.next)!;
   const rt = flattenRuntimeStrings(messages);
   rt['cookie.privacyHref'] = getPathname({ locale, href: '/privacy' });
   const home = getPathname({ locale, href: '/v2' });
-  const nextHref = `${home}/${next.slug}`;
+  // Carousel: projeler tablosundaki işler, bu projeden sonraki sırayla başlar; yeni sayfası hazır olanlar örneğe gider.
+  const listed = PROJECT_LIST_WORKS.filter((w) => w.previews?.desktop);
+  const at = listed.findIndex((w) => w.slug === slug);
+  const others = [...listed.slice(at + 1), ...listed.slice(0, Math.max(0, at))].map((w) => ({
+    slug: w.slug,
+    title: works(`${w.slug}.title`),
+    meta: `${works(`${w.slug}.kind`)} · ${w.year}`,
+    image: w.previews!.desktop!,
+    href: Object.hasOwn(PROJECT_SAMPLES, w.slug) ? `${home}/${w.slug}` : getPathname({ locale, href: { pathname: '/projects/[slug]', params: { slug: w.slug } } }),
+  }));
   const stack = works.raw(`${slug}.caseStudy.stack`) as string[];
   const flow = copy.flow ? Array.from({ length: copy.flow }, (_, i) => `/v2/images/flow/${slug}/${i + 1}.webp`).join('|') : undefined;
   const kind = works(`${slug}.kind`);
@@ -76,8 +86,6 @@ export default async function ProjectV2({ slug }: { slug: string }) {
           data-barba-namespace="project"
           data-rhythm="compact"
           data-scroll-loop=""
-          data-scroll-loop-next={nextHref}
-          data-scroll-loop-prev={nextHref}
           className="barba-container barba-container--fade"
         >
           <section className="hero hero--statement project-hero" id="hero" data-orb="" data-orb-range="4.3" data-orb-start="2.6" data-orb-project={work.previews?.desktop} data-orb-focus={copy.focus} data-section-label="Proje">
@@ -173,13 +181,10 @@ export default async function ProjectV2({ slug }: { slug: string }) {
             </div>
           </section>
 
-          <section className="home-section project-next" id="next">
-            <Label n={5}>Sıradaki proje</Label>
-            <a href={nextHref} className="project-next__link">
-              <canvas className="project-next__canvas" data-visual="showcase" data-cutout="" data-desktop={next.previews?.desktop} data-mobile={next.previews?.mobile} data-layout="banner" aria-hidden="true"></canvas>
-              <span className="project-next__name" data-reveal="triangles" data-triangle-button="">{next.title}&nbsp;{ARROW}</span>
-            </a>
-            <div className="project-next__contact" data-reveal="fade">
+          <section className="home-section project-more" id="next" data-nav-compact="">
+            <Label n={5}>Diğer projeler</Label>
+            <ProjectCarousel items={others} allHref={getPathname({ locale, href: '/projects' })} />
+            <div className="project-more__contact" data-reveal="fade">
               <p>Benzer bir iş mi düşünüyorsunuz?</p>
               <a href={WHATSAPP_URL} className="text-link" target="_blank" rel="noopener">WhatsApp’tan&nbsp;yazın {ARROW}</a>
             </div>

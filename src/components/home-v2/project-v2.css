@@ -56,30 +56,155 @@
   aspect-ratio: 4 / 3;
 }
 
-.hv2 .project-next__link {
+/* Diğer projeler: ziyaretçinin çevresinde kavis yapan şerit. Konumları project-carousel.tsx yazar. */
+.hv2 .project-more {
+  overflow: clip;
+}
+.hv2 .carousel {
+  --card: min(44vw, 46rem);
+  position: relative;
+  outline: none;
+}
+.hv2 .carousel__stage {
+  position: relative;
+  height: calc(var(--card) * 0.5625 + 9rem);
+  margin-inline: calc(var(--frame-inset) * -1);
+  perspective: 1500px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hv2 .carousel__stage.is-dragging {
+  cursor: grabbing;
+}
+.hv2 .carousel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* Liste kartlarla aynı düzlemde: tıklamayı yutmasın. */
+  pointer-events: none;
+}
+.hv2 .carousel__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card);
+  aspect-ratio: 16 / 9;
+  margin-left: calc(var(--card) / -2);
+  margin-top: calc(var(--card) * -0.28125);
+  visibility: hidden;
+  will-change: transform;
+  pointer-events: auto;
+}
+.hv2 .carousel__link {
   position: relative;
   display: block;
-  color: inherit;
-  text-decoration: none;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--media-radius);
+  background: #141416;
 }
-.hv2 .project-next__canvas {
+.hv2 .carousel__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #050506;
+  opacity: var(--dim, 0);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+.hv2 .carousel__link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.hv2 .carousel__link img {
   display: block;
   width: 100%;
-  height: 72vh;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
-.hv2 .project-next__name {
-  display: inline-block;
-  white-space: nowrap;
+.hv2 .carousel__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem 2rem;
+}
+.hv2 .carousel__title {
+  margin: 0;
   font-size: var(--type-display-lg);
-  line-height: 1;
+  font-weight: 400;
+  line-height: 1.02;
   letter-spacing: -0.04em;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
 }
-.hv2 .project-next__name .text-link__arrow {
+.hv2 .carousel__title a {
   display: inline-block;
-  width: 0.6em;
-  height: 0.6em;
+  color: inherit;
+  text-decoration: none;
+  animation: carousel-title 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.hv2 .project-next__contact {
+@keyframes carousel-title {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+}
+.hv2.reduce-motion .carousel__title a {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2 .carousel__title a {
+    animation: none;
+  }
+}
+.hv2 .carousel__meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.hv2 .carousel__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hv2 .carousel__count {
+  margin-right: 1rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.hv2 .carousel__button {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 1px solid rgba(250, 250, 250, 0.28);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+.hv2 .carousel__button:active {
+  transform: scale(0.95);
+}
+.hv2 .carousel__button:first-of-type svg {
+  transform: scaleX(-1);
+}
+@media (hover: hover) {
+  .hv2 .carousel__button:hover {
+    background: #fafafa;
+    color: #0a0a0a;
+  }
+}
+.hv2 .project-more__contact {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -87,15 +212,16 @@
   margin-top: clamp(3rem, 8vh, 5rem);
   color: var(--muted);
 }
-.hv2 .project-next__contact .text-link {
+.hv2 .project-more__contact p {
+  margin: 0;
+}
+.hv2 .project-more__contact .text-link,
+.hv2 .carousel__all {
   white-space: nowrap;
 }
-.hv2 .project-next__contact .text-link__arrow {
+.hv2 .project-more .text-link__arrow {
   width: 14px;
   height: 14px;
-}
-.hv2 .project-next__contact p {
-  margin: 0;
 }
 
 @media screen and (max-width: 899px) {
@@ -114,7 +240,16 @@
   .hv2 .project-morph__width {
     bottom: 9vh;
   }
-  .hv2 .project-next__canvas {
-    height: 48vh;
+  .hv2 .carousel {
+    --card: 76vw;
+  }
+  .hv2 .carousel__stage {
+    height: calc(var(--card) * 0.5625 + 6rem);
+  }
+  .hv2 .carousel__bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hv2 .carousel__title {
+    min-height: 2.04em;
   }
 }

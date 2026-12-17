@@ -10,7 +10,6 @@ export interface ProjectSample {
   made: ReadonlyArray<{ title: string; text: string; tags: string[] }>;
   result: string;
   resultNote: string;
-  next: string;
   /** Ekran görüntüsünde kürenin ortasına gelen yatay nokta (0–1, varsayılan 0.5). */
   focus?: number;
   /** Sayfanın gerçek parçaları (public/v2/images/flow/<slug>/1..n.webp); yoksa sonuç bölümü cihazları gösterir. */
@@ -33,7 +32,6 @@ export const PROJECT_SAMPLES: Record<string, ProjectSample> = {
     ],
     result: 'Elle hazırlanan sunumların yerini otomatik teklifler aldı. İlanlar bütün dillerde tek panelden güncelleniyor.',
     resultNote: 'Firma ilan verisini, haritayı ve yatırımcı tekliflerini kendi kontrolünde, tek sistemden yönetiyor.',
-    next: 'velair-experience',
     flow: 6,
   },
   'velair-experience': {
@@ -50,7 +48,6 @@ export const PROJECT_SAMPLES: Record<string, ProjectSample> = {
     ],
     result: 'Altı bölümü kesintisiz gezdiren, canlıda yayınlanan bir 3B deneyim.',
     resultNote: 'Üç boyutlu anlatım ve hareket tasarımı için başvurduğumuz kendi referansımız.',
-    next: 'nexos-investment',
     focus: 0.7,
   },
 };
