@@ -143,7 +143,6 @@ export function initEventListeners() {
 
     const toggle = document.querySelector(".header__menu-toggle");
     const nav = document.querySelector(".header__nav");
-    const body = document.body;
     if (toggle && nav)
       try {
         /** `c` — toggle the menu */
@@ -151,7 +150,6 @@ export function initEventListeners() {
           if (!hv2Root().classList.contains("menu-mode") && !nav.classList.contains("header__nav--active")) return;
           const open = nav.classList.toggle("header__nav--active");
           toggle.classList.toggle("header__menu-toggle--active");
-          body.style.overflow = open ? "hidden" : "";
           if (open) lenis?.stop?.();
           else lenis?.start?.();
           if (open) {

@@ -164,15 +164,8 @@
   top: auto;
 }
 /* Açık satırın hizası; runtime/sections/service-follow.ts yazar. */
-.hv2 .services__scenes,
-.hv2 .services__ticks {
+.hv2 .services__scenes {
   translate: 0 var(--follow, 0);
-}
-.hv2 .services__ticks span.is-active {
-  border-top-color: var(--rule);
-}
-.hv2 .services__ticks span.is-lit {
-  border-top-color: var(--white);
 }
 .hv2 .services__scenes {
   display: block;
@@ -185,6 +178,7 @@
   border-radius: var(--media-radius);
   filter: grayscale(1) brightness(1.7) contrast(1.1);
   mix-blend-mode: screen;
+  mask: radial-gradient(farthest-side, #000 62%, transparent);
 }
 .hv2 .services__scenes .services__digits > span {
   flex: none;

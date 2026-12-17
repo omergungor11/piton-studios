@@ -13,14 +13,12 @@ export function initServiceFollow() {
   const root = document.querySelector<HTMLElement>(".services");
   const aside = root?.querySelector<HTMLElement>(".services__aside");
   const scene = aside?.querySelector<HTMLElement>(".services__scenes");
-  const ticks = aside ? [...aside.querySelectorAll<HTMLElement>(".services__ticks span")] : [];
   const rows = root ? [...root.querySelectorAll<HTMLElement>(".service")] : [];
   if (!root || !aside || !scene || !rows.length) return;
 
   let hovered = -1;
   let y: number | null = null;
   let index = 0;
-  let lit = -1;
   const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(Math.max(min, max), value));
 
   root.addEventListener("pointermove", (event) => {
@@ -43,10 +41,6 @@ export function initServiceFollow() {
     if (Math.abs(active - index) < 0.001) index = active;
     aside.style.setProperty("--follow", `${y.toFixed(1)}px`);
     scene.style.setProperty("--pos", index.toFixed(4));
-    if (lit !== active) {
-      lit = active;
-      ticks.forEach((tick, i) => tick.classList.toggle("is-lit", i <= active));
-    }
   };
   gsap.ticker.add(step);
 }

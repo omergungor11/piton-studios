@@ -52,3 +52,8 @@
     translate: 0 -1.4em;
   }
 }
+
+/* Kaydırmayı Lenis durdurur. body'de kalan bir overflow: hidden (menü, preloader kilidi) proje kartlarının sticky yığılmasını bozar. */
+html.hv2-active body {
+  overflow: clip !important;
+}

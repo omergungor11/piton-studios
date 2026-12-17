@@ -141,11 +141,6 @@ export async function Services() {
               ))}
             </span>
           </div>
-          <div className="services__ticks">
-            {rows.map((_, i) => (
-              <span key={i}></span>
-            ))}
-          </div>
         </aside>
         <ol className="services__list">
           {rows.map((row, i) => (

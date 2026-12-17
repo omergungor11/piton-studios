@@ -1,5 +1,6 @@
 /**
- * visuals/persona — "Muhatabınız" sahnesi: şapkalı, güneş gözlüklü büst. Modelin tamamı kodla üretilir (indirilen dosya yok).
+ * visuals/persona — "Muhatabınız" sahnesi: fötr şapkalı, güneş gözlüklü büst. Model bize ait, kodla yontulur (scripts/persona/build.py);
+ * gözlük burada kurulur.
  *
  * Ana sahnenin renderer'ına görünüm olarak çizilir (footer amblemi gibi). Baş imleci izler; sahneye girince ve
  * tıklanınca şapkasını kaldırıp selam verir.
@@ -10,12 +11,10 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
-  CylinderGeometry,
   DirectionalLight,
+  DoubleSide,
   ExtrudeGeometry,
   Group,
-  IcosahedronGeometry,
-  LatheGeometry,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
@@ -24,139 +23,204 @@ import {
   PMREMGenerator,
   Scene,
   Shape,
-  Vector2,
+  TorusGeometry,
+  Vector3,
+  Vector4,
   WebGLRenderer,
 } from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { deferUntilRevealed } from "@/components/home-v2/runtime/core/tasks";
 import { getRenderer, onFrame, precompile, rectInCanvas } from "@/components/home-v2/runtime/gl/scene";
 import { isReducedMotion } from "@/components/home-v2/runtime/sections/reveal";
+import { TRIANGLE_CUT_GLSL } from "@/components/home-v2/runtime/visuals/triangle-cut";
 import { ChromeScene } from "@/components/home-v2/runtime/visuals/chrome-text";
 
-type Point = [number, number];
+const MODEL = "/v2/models/persona.glb"; // kaynağı: scripts/persona/build.py
+/** Başın döndüğü eklem ve şapkanın kalktığı eksen, model koordinatında. */
+const NECK_Y = -1.15;
+const NECK_Z = -0.28;
+const HAT_Y = 0.55;
+const MODEL_END = -3.3;
 
-/** Her yüzey kendi normalini alır: sitenin üçgen diliyle aynı, yontulmuş görünüm. */
-function facet(geometry: BufferGeometry, bend?: (x: number, y: number, z: number) => [number, number, number]) {
-  const flat = geometry.index ? geometry.toNonIndexed() : geometry;
-  const at = flat.getAttribute("position");
-  if (bend) for (let i = 0; i < at.count; i++) at.setXYZ(i, ...bend(at.getX(i), at.getY(i), at.getZ(i)));
-  flat.computeVertexNormals();
-  return flat;
+/** Üçgenlerin tabanı ve ölçüsü; her karede çerçeveye göre yazılır (mount → draw). */
+const cut = { value: new Vector4(0, 0, 30, 1) };
+
+/** Kumaş ve keçe dokusu: modelin üstüne serilen ince gürültü, yüzeyi fotoğrafa yaklaştırır. */
+function grain(material: MeshPhysicalMaterial, scale: number, strength: number, fade = false, ribbed = false) {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uCut = cut;
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vModel;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvModel = position;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+        varying vec3 vModel;
+        ${fade ? TRIANGLE_CUT_GLSL : ""}
+        float hash3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+        float noise3(vec3 x) {
+          vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+                     mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z);
+        }`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+        float fibre = noise3(vModel * ${scale.toFixed(1)}) * 0.6 + noise3(vModel * ${(scale * 2.7).toFixed(1)}) * 0.4;
+        diffuseColor.rgb *= 1.0 + (fibre - 0.5) * ${(strength * 2).toFixed(2)};
+        roughnessFactor = clamp(roughnessFactor + (fibre - 0.5) * ${strength.toFixed(2)}, 0.05, 1.0);
+        ${ribbed ? "diffuseColor.rgb *= mix(1.0, 0.55 + 0.45 * cos(atan(vModel.x, vModel.z + 0.27) * 60.0), smoothstep(-1.75, -1.6, vModel.y));" : ""}
+        ${fade ? "vec2 torn = triangleCut(); if (torn.x < 0.01) discard; diffuseColor.a *= torn.x;" : ""}`,
+      )
+      .replace("#include <opaque_fragment>", `${fade ? "outgoingLight += torn.y * 0.5;" : ""}\n#include <opaque_fragment>`);
+  };
+  material.customProgramCacheKey = () => `persona-${scale}-${strength}-${fade}-${ribbed}`;
+  return material;
 }
-const lathe = (points: Point[], segments: number) => new LatheGeometry(points.map(([r, y]) => new Vector2(r, y)), segments);
-const bump = (d: number, width: number) => Math.exp(-(d * d) / (width * width));
 
-function buildPersona() {
-  const skin = new MeshPhysicalMaterial({ color: 0x2a2a2e, roughness: 0.5, metalness: 0.35, envMapIntensity: 0.55 });
-  const felt = new MeshPhysicalMaterial({ color: 0x0c0c0e, roughness: 0.7, metalness: 0.15, envMapIntensity: 0.5 });
-  const chrome = new MeshPhysicalMaterial({ color: 0xd2d2d6, roughness: 0.06, metalness: 1, envMapIntensity: 0.95 });
-  const glass = new MeshPhysicalMaterial({ color: 0x050506, roughness: 0.02, metalness: 0.9, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.5 });
+async function buildPersona() {
+  const { scene: model } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL);
+  model.updateMatrixWorld(true);
+
+  const skin = grain(new MeshPhysicalMaterial({ color: 0x6b625d, roughness: 0.58, metalness: 0, specularIntensity: 0.6, envMapIntensity: 0.1 }), 70, 0.12);
+  const locks = grain(new MeshPhysicalMaterial({ color: 0x0a0909, roughness: 0.6, metalness: 0, envMapIntensity: 0.15 }), 60, 0.4);
+  const felt = grain(new MeshPhysicalMaterial({ color: 0x17171a, roughness: 0.88, metalness: 0, sheen: 1, sheenRoughness: 0.55, sheenColor: new Color(0x55565c), envMapIntensity: 0.12 }), 90, 0.3);
+  const satin = new MeshPhysicalMaterial({ color: 0x08080a, roughness: 0.42, metalness: 0.1, envMapIntensity: 0.35 });
+  const wool = grain(new MeshPhysicalMaterial({ color: 0x101013, roughness: 0.85, metalness: 0, sheen: 0.8, sheenRoughness: 0.6, sheenColor: new Color(0x3c3d42), envMapIntensity: 0.12, transparent: true }), 80, 0.3, true);
+  const knit = grain(new MeshPhysicalMaterial({ color: 0x2a2a2e, roughness: 0.9, metalness: 0, sheen: 0.6, sheenRoughness: 0.6, sheenColor: new Color(0x606168), envMapIntensity: 0.12, transparent: true }), 70, 0.3, true, true);
+  const chrome = new MeshPhysicalMaterial({ color: 0xd2d2d6, roughness: 0.08, metalness: 1, envMapIntensity: 0.55 });
+  const glass = new MeshPhysicalMaterial({ color: 0x020203, roughness: 0.05, metalness: 0, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 0.28 });
+  const look: Record<string, MeshPhysicalMaterial> = { skin, hair: locks, hat: felt, ribbon: satin, coat: wool, sweater: knit };
 
   const body = new Group();
-  // Omuzlar aşağıda karanlığa karışır: köşe renginin alfası yükseklikle azalır.
-  const torso = facet(lathe([[0.4, -0.95], [0.46, -1.22], [0.72, -1.4], [1.22, -1.6], [1.56, -1.86], [1.7, -2.2], [1.74, -2.5], [1.76, -2.75], [1.78, -3]], 22), (x, y, z) => [x, y, z * 0.56]);
-  const height = torso.getAttribute("position");
-  const fade = new Float32Array(height.count * 4);
-  for (let i = 0; i < height.count; i++) fade.set([1, 1, 1, MathUtils.smoothstep(height.getY(i), -2.75, -1.7)], i * 4);
-  torso.setAttribute("color", new BufferAttribute(fade, 4));
-  const cloth = felt.clone();
-  cloth.vertexColors = true;
-  cloth.transparent = true;
-  body.add(
-    new Mesh(torso, cloth),
-    // Boğazlı kazak
-    new Mesh(facet(lathe([[0.42, -0.72], [0.5, -0.78], [0.5, -1.12], [0.56, -1.3]], 18), (x, y, z) => [x, y, z * 0.94]), felt),
-  );
-
   const head = new Group();
-  const skull = facet(new IcosahedronGeometry(1, 7), (x, y, z) => {
-    const low = Math.max(0, -y);
-    const front = Math.max(0, z);
-    const jaw = 1 - 0.24 * Math.pow(low, 2.2);
-    let nz = z * 0.9 * (1 - 0.1 * low);
-    nz += front * bump(x, 0.16) * (0.3 * bump(y + 0.12, 0.17) + 0.14 * bump(y - 0.1, 0.16)); // burun
-    nz += front * bump(x, 0.3) * 0.13 * bump(y + 0.82, 0.2); // çene
-    nz += front * bump(x, 0.26) * 0.05 * bump(y + 0.47, 0.1); // dudak
-    nz -= front * bump(Math.abs(x) - 0.34, 0.16) * 0.08 * bump(y - 0.12, 0.14); // göz çukuru
-    return [x * 0.76 * jaw, y * 1.04, nz];
+  const hat = new Group();
+  head.position.set(0, NECK_Y, NECK_Z);
+  hat.position.set(0, HAT_Y - NECK_Y, -NECK_Z);
+  head.add(hat);
+  model.traverse((node) => {
+    const source = node as Mesh;
+    if (!source.isMesh) return;
+    const name = Object.keys(look).find((key) => source.name.startsWith(key) || source.parent?.name.startsWith(key));
+    if (!name) return;
+    const mesh = new Mesh(source.geometry, look[name]);
+    source.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale);
+    // Sıkıştırılmış konumlar 0–1 aralığında; gölgelendirici dokuyu ve solmayı gerçek ölçüde okusun.
+    mesh.updateMatrix();
+    const real = mesh.geometry.clone();
+    const at = real.getAttribute("position");
+    const out = new Float32Array(at.count * 3);
+    const point = new Vector3();
+    for (let i = 0; i < at.count; i++) point.fromBufferAttribute(at, i).applyMatrix4(mesh.matrix).toArray(out, i * 3);
+    real.setAttribute("position", new BufferAttribute(out, 3));
+    real.computeBoundingBox();
+    real.computeBoundingSphere();
+    mesh.geometry = real;
+    mesh.position.set(0, 0, 0);
+    mesh.quaternion.identity();
+    mesh.scale.setScalar(1);
+    if (name === "coat" || name === "sweater") body.add(mesh);
+    else if (name === "hat" || name === "ribbon") {
+      mesh.position.y = -HAT_Y;
+      hat.add(mesh);
+    } else {
+      mesh.position.set(0, -NECK_Y, -NECK_Z);
+      head.add(mesh);
+    }
   });
-  head.add(new Mesh(skull, skin));
-  for (const side of [-1, 1]) {
-    const ear = new Mesh(facet(new IcosahedronGeometry(0.2, 1), (x, y, z) => [x * 0.4, y * 1.15, z * 0.75]), skin);
-    ear.position.set(side * 0.77, -0.02, -0.04);
-    ear.rotation.y = side * 0.35;
-    head.add(ear);
-  }
 
+  // Gözlük: kalın çerçeve, yüzün kavisini izleyen camlar
   const glasses = new Group();
+  glasses.position.set(0, -NECK_Y, -NECK_Z);
   const lens = new Shape();
-  lens.moveTo(-0.27, 0.15);
-  lens.lineTo(0.25, 0.17);
-  lens.quadraticCurveTo(0.31, 0.17, 0.3, 0.09);
-  lens.quadraticCurveTo(0.27, -0.17, 0.03, -0.18);
-  lens.quadraticCurveTo(-0.22, -0.18, -0.27, 0.02);
+  lens.moveTo(-0.25, 0.13);
+  lens.bezierCurveTo(-0.1, 0.155, 0.12, 0.16, 0.25, 0.15);
+  lens.bezierCurveTo(0.31, 0.145, 0.3, 0.08, 0.285, 0.02);
+  lens.bezierCurveTo(0.25, -0.13, 0.12, -0.165, 0, -0.16);
+  lens.bezierCurveTo(-0.16, -0.155, -0.235, -0.08, -0.25, 0.02);
   lens.closePath();
-  const lensGeometry = new ExtrudeGeometry(lens, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 4, curveSegments: 14 });
-  const rimGeometry = new ExtrudeGeometry(lens, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.05, bevelSegments: 4, curveSegments: 14 });
+  const options = { bevelEnabled: true, bevelSegments: 8, curveSegments: 40 };
+  const wrap = (geometry: BufferGeometry) => {
+    const at = geometry.getAttribute("position");
+    for (let i = 0; i < at.count; i++) at.setZ(i, at.getZ(i) - 0.55 * at.getX(i) * at.getX(i) - 0.35 * at.getY(i) * at.getY(i));
+    geometry.computeVertexNormals();
+    return geometry;
+  };
+  // Cam: dış çizgiden merkeze halkalar hâlinde örülür, yansıma kırılmadan aksın.
+  const outline = lens.getSpacedPoints(96);
+  const rings = 14;
+  const panePoints: number[] = [];
+  const paneNormals: number[] = [];
+  const paneIndex: number[] = [];
+  for (let ring = 0; ring <= rings; ring++)
+    outline.forEach((point, i) => {
+      const x = (point.x * ring) / rings;
+      const y = (point.y * ring) / rings;
+      panePoints.push(x, y, -0.55 * x * x - 0.35 * y * y);
+      paneNormals.push(...new Vector3(1.1 * x, 0.7 * y, 1).normalize().toArray());
+      if (!ring || !i) return;
+      const a = ring * outline.length + i;
+      const b = a - outline.length;
+      paneIndex.push(b - 1, a - 1, a, b - 1, a, b);
+    });
+  const paneGeometry = new BufferGeometry();
+  paneGeometry.setAttribute("position", new BufferAttribute(new Float32Array(panePoints), 3));
+  paneGeometry.setAttribute("normal", new BufferAttribute(new Float32Array(paneNormals), 3));
+  paneGeometry.setIndex(paneIndex);
+  glass.side = DoubleSide;
+  const frameGeometry = wrap(new ExtrudeGeometry(lens, { ...options, depth: 0.022, bevelThickness: 0.018, bevelSize: 0.034 }));
   for (const side of [-1, 1]) {
     const eye = new Group();
-    const rim = new Mesh(rimGeometry, chrome);
-    const pane = new Mesh(lensGeometry, glass);
-    pane.position.z = 0.035;
-    eye.add(rim, pane);
-    eye.position.set(side * 0.36, 0.1, 0.83);
-    eye.rotation.y = side * 0.26;
-    eye.scale.x = side; // sağ ve sol cam ayna simetrik
-    const temple = new Mesh(new BoxGeometry(0.035, 0.07, 0.86), chrome);
-    temple.position.set(side * 0.72, 0.17, 0.36);
-    temple.rotation.y = side * -0.1;
+    const pane = new Mesh(paneGeometry, glass);
+    pane.position.z = 0.046;
+    eye.add(new Mesh(frameGeometry, chrome), pane);
+    eye.position.set(side * 0.335, 0.06, 0.865);
+    eye.rotation.y = side * 0.24;
+    eye.scale.x = side;
+    const temple = new Mesh(new BoxGeometry(0.026, 0.055, 0.9), chrome);
+    temple.position.set(side * 0.7, 0.13, 0.33);
+    temple.rotation.y = side * -0.12;
     glasses.add(eye, temple);
   }
-  const bridge = new Mesh(new CylinderGeometry(0.028, 0.028, 0.22, 10), chrome);
-  bridge.rotation.z = Math.PI / 2;
-  bridge.position.set(0, 0.16, 0.95);
+  const bridge = new Mesh(new TorusGeometry(0.085, 0.02, 12, 32, Math.PI), chrome);
+  bridge.scale.y = 0.55;
+  bridge.position.set(0, 0.085, 0.925);
   glasses.add(bridge);
   head.add(glasses);
 
-  const hat = new Group();
-  const oval = (x: number, z: number): [number, number] => [x * 0.98, z * 1.12];
-  hat.add(
-    new Mesh(
-      facet(lathe([[0.86, 0], [0.84, 0.3], [0.76, 0.66], [0.66, 0.8], [0.46, 0.8], [0.22, 0.7], [0, 0.66]], 26), (x, y, z) => {
-        const pinch = y > 0.4 ? 1 - 0.3 * Math.max(0, z) * ((y - 0.4) / 0.4) : 1;
-        const [ox, oz] = oval(x * pinch, z);
-        return [ox, y, oz];
-      }),
-      felt,
-    ),
-    new Mesh(
-      facet(lathe([[0.8, 0.02], [1.08, -0.02], [1.4, 0], [1.46, 0.035], [1.4, 0.06], [1.08, 0.04], [0.8, 0.06]], 34), (x, y, z) => {
-        const [ox, oz] = oval(x, z);
-        return [ox, y + 0.13 * x * x - 0.09 * Math.max(0, z) * Math.max(0, z), oz];
-      }),
-      felt,
-    ),
-    new Mesh(facet(lathe([[0.872, 0.07], [0.866, 0.22]], 26), (x, y, z) => [x * 0.98, y, z * 1.12]), chrome),
-  );
-  hat.position.set(0, 0.44, -0.03);
-  hat.rotation.set(0.02, 0, -0.05);
-  head.add(hat);
-
   const rig = new Group();
   rig.add(body, head);
-  return { rig, head, hat, materials: [skin, felt, cloth, chrome, glass] };
+  return { rig, head, hat, materials: [...Object.values(look), chrome, glass] };
 }
 
 export function initPersona() {
   const slot = document.querySelector<HTMLElement>(".persona__figure");
   if (!slot || slot.dataset.gl) return;
   slot.dataset.gl = "pending";
-  deferUntilRevealed(() => mount(slot), { idleWait: 2000 });
+  deferUntilRevealed(
+    () => {
+      // Model yalnız bölüme yaklaşınca iner.
+      const near = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          near.disconnect();
+          mount(slot).catch((error) => console.error("Muhatap modeli yüklenemedi:", error));
+        },
+        { rootMargin: "250% 0px" },
+      );
+      near.observe(slot);
+    },
+    { idleWait: 2000 },
+  );
 }
 
-function mount(slot: HTMLElement) {
+async function mount(slot: HTMLElement) {
   const renderer = getRenderer() as WebGLRenderer | null;
   if (!renderer) return; // WebGL yok: bölüm yalnız metinle kalır
-  const { rig, head, hat, materials } = buildPersona();
+  const { rig, head, hat, materials } = await buildPersona();
   const scene = new Scene();
   const camera = new PerspectiveCamera(26, 1, 0.1, 50);
   scene.add(rig);
@@ -171,14 +235,26 @@ function mount(slot: HTMLElement) {
   pmrem.dispose();
   materials.forEach((material) => (material.envMap = env.texture));
 
-  // Karanlıkta siluet: iki güçlü arka ışık kenarları çizer, önden yalnız hafif bir dolgu.
-  const lights: ReadonlyArray<readonly [number, number, number, number]> = [[-4, 2.6, -2.6, 7], [4.4, 1.8, -2.2, 5], [-2.4, 0.6, 5, 1.5]];
-  for (const [x, y, z, power] of lights) {
+  // Film ışığı: iki arka ışık kenarları çizer, sol üstten gelen ana ışık yüzü yontar, şapkanın gölgesi alna düşer.
+  const lights: ReadonlyArray<readonly [number, number, number, number]> = [[-4, 2.6, -2.8, 6.5], [4.4, 1.8, -2.4, 5], [-3.4, 3.4, 3.6, 3.1], [3, -0.5, 4, 0.22]];
+  lights.forEach(([x, y, z, power], i) => {
     const light = new DirectionalLight(0xffffff, power);
     light.position.set(x, y, z);
+    if (i === 2) {
+      light.castShadow = true;
+      light.shadow.mapSize.set(1024, 1024);
+      light.shadow.radius = 5;
+      light.shadow.normalBias = 0.025;
+      Object.assign(light.shadow.camera, { left: -2.4, right: 2.4, top: 2.6, bottom: -2.8, near: 0.5, far: 11 });
+    }
     scene.add(light);
-  }
+  });
+  renderer.shadowMap.enabled = true; // sitedeki diğer sahnelerde gölge veren ışık yok, onları etkilemez
+  rig.traverse((node) => {
+    if (node instanceof Mesh) node.castShadow = node.receiveShadow = true;
+  });
 
+  const view = new Vector4();
   const look = { x: 0, y: 0, tx: 0, ty: 0 };
   const tip = { x: 0, v: 0, hold: 0 };
   let enter = 0;
@@ -224,8 +300,8 @@ function mount(slot: HTMLElement) {
     rig.position.y = 0.62 - (1 - rise) * 2.4 + Math.sin(t * 1.1) * 0.015;
     rig.rotation.y = -0.22 + (1 - rise) * 0.7 + look.x * 0.12;
     head.rotation.set(look.y * 0.26 + Math.sin(t * 0.7) * 0.015 + tip.x * 0.1, look.x * 0.62 + Math.sin(t * 0.43) * 0.03, -look.x * 0.06);
-    hat.position.set(tip.x * 0.12, 0.44 + tip.x * 0.34, -0.03 - tip.x * 0.04);
-    hat.rotation.set(0.02 - tip.x * 0.22, 0, -0.05 - tip.x * 0.26);
+    hat.position.set(tip.x * 0.1, HAT_Y - NECK_Y + tip.x * 0.3, -NECK_Z - tip.x * 0.04);
+    hat.rotation.set(0.05 - tip.x * 0.2, 0, -0.045 - tip.x * 0.24);
   };
 
   onFrame({
@@ -240,6 +316,11 @@ function mount(slot: HTMLElement) {
       // Dar ve uzun çerçevede omuzlar sığsın diye kamera geri çekilir.
       camera.position.set(0, 0, 9.4 * Math.max(1, 0.86 / camera.aspect));
       camera.updateProjectionMatrix();
+      gl.getCurrentViewport(view);
+      // Taban: çerçevenin altı ya da (telefonda) modelin kendi bitişi, hangisi yukarıdaysa.
+      const reach = Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+      const floor = Math.max(0, ((MODEL_END + rig.position.y) / reach + 1) / 2);
+      cut.value.set(view.x, view.y + floor * view.w, view.w / 24, view.w * 0.3);
       const { toneMapping, toneMappingExposure } = gl;
       gl.toneMapping = ACESFilmicToneMapping;
       gl.toneMappingExposure = 1;
