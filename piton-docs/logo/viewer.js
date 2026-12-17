@@ -7,7 +7,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const S = 0.02; // 100 birimlik çizim alanı → 2 birim
 const chrome = () => new THREE.MeshPhysicalMaterial({ color: 0xe9e9ec, metalness: 1, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08 });
 
-function tubeMesh({ pts, w, sphere, head, mesh }) {
+function tubeMesh({ pts, w, sphere, head, mesh, eye }) {
   const v = pts.map(([x, y, z]) => new THREE.Vector3((x - 50) * S, (50 - y) * S, -(z || 0) * S));
   const curve = new THREE.CatmullRomCurve3(v, false, "centripetal");
   const segs = pts.length * 2, radial = 32;
@@ -32,6 +32,14 @@ function tubeMesh({ pts, w, sphere, head, mesh }) {
     g.add(new THREE.LineSegments(new THREE.WireframeGeometry(low), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })));
   } else g.add(new THREE.Mesh(geo, m));
   // uç kapakları: baş tam küre, kuyruk ince
+  if (eye) {
+    // Göz: gövde yüzeyine gömülü koyu, parlak küçük küre (2B'deki boşluğun karşılığı)
+    const [ex, ey, er] = eye; let best = 0, bd = 1e9;
+    for (let i = 0; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - ex, pts[i][1] - ey); if (d < bd) { bd = d; best = i; } }
+    const tw = w(best / (pts.length - 1)) / 2, dz = Math.sqrt(Math.max(0, tw * tw - bd * bd));
+    const em = new THREE.Mesh(new THREE.SphereGeometry(er * 1.15 * S, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0x050505, metalness: 0.2, roughness: 0.05, clearcoat: 1 }));
+    em.position.set((ex - 50) * S, (50 - ey) * S, (-(pts[best][2] || 0) + dz * 0.82) * S); g.add(em);
+  }
   if (head) {
     // Badem baş: gidiş yönünde uzatılmış elipsoit (2B'deki headRing ile aynı ölçü)
     const [len, wid] = head, e = curve.getPointAt(1), u = curve.getTangentAt(1).normalize();
