@@ -1,0 +1,120 @@
+/* Proje sayfası (motorlu sürüm): yalnız anasayfada karşılığı olmayan bölümler. */
+.hv2 .project-hero .hero__title {
+  max-width: 9ch;
+  font-size: var(--type-display-lg);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.hv2 .project-morph {
+  height: 340vh;
+  height: 340svh;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.hv2 .project-morph__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.hv2 .project-morph__pin > .section-label {
+  position: absolute;
+  left: 0;
+  top: 16vh;
+  margin: 0;
+}
+.hv2 .project-morph__heading {
+  position: absolute;
+  left: 0;
+  bottom: 14vh;
+  margin: 0;
+  z-index: 1;
+}
+.hv2 .project-morph__canvas {
+  position: absolute;
+  right: 0;
+  top: 8vh;
+  width: 72%;
+  height: 84vh;
+}
+.hv2 .project-morph__width {
+  position: absolute;
+  right: 0;
+  bottom: 14vh;
+  margin: 0;
+  font-size: var(--type-lead);
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (min-width: 900px) {
+  .hv2 .studio-overview .studio-media.project-flow {
+    grid-column: 5 / 12;
+  }
+}
+.hv2 .project-flow .studio-media__visual {
+  aspect-ratio: 4 / 3;
+}
+
+.hv2 .project-next__link {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.hv2 .project-next__canvas {
+  display: block;
+  width: 100%;
+  height: 72vh;
+}
+.hv2 .project-next__name {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: var(--type-display-lg);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.hv2 .project-next__name .text-link__arrow {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+}
+.hv2 .project-next__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(3rem, 8vh, 5rem);
+  color: var(--muted);
+}
+.hv2 .project-next__contact .text-link {
+  white-space: nowrap;
+}
+.hv2 .project-next__contact .text-link__arrow {
+  width: 14px;
+  height: 14px;
+}
+.hv2 .project-next__contact p {
+  margin: 0;
+}
+
+@media screen and (max-width: 899px) {
+  .hv2 .project-morph__pin > .section-label {
+    top: 12vh;
+  }
+  .hv2 .project-morph__heading {
+    bottom: auto;
+    top: 16vh;
+  }
+  .hv2 .project-morph__canvas {
+    width: 100%;
+    top: 30vh;
+    height: 56vh;
+  }
+  .hv2 .project-morph__width {
+    bottom: 9vh;
+  }
+  .hv2 .project-next__canvas {
+    height: 48vh;
+  }
+}

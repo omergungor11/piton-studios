@@ -48,6 +48,115 @@ const SCENES = {
 };
 SCENES.studio = SCENES.nexos;
 
+/** Projenin gerçek sayfa parçaları, eğik sütunlar hâlinde karşılıklı akar; kaydırma akışı hızlandırır. */
+function drawFlow(ctx, w, h, st, t) {
+  ctx.fillStyle = "#0b0b0c";
+  ctx.fillRect(0, 0, w, h);
+  const tiles = st.scene.flow.map(image).filter((e) => e.ok);
+  if (!tiles.length) return;
+  const cols = w < 520 ? 2 : 3,
+    diag = Math.hypot(w, h),
+    gap = Math.max(8, w * 0.016),
+    cw = (diag * 0.98 - gap * (cols - 1)) / cols;
+  ctx.save();
+  ctx.translate(w / 2 - st.px * w * 0.015 - st.gx * w * 0.03, h / 2 - st.py * h * 0.02 - st.gy * h * 0.03);
+  ctx.rotate(-0.2);
+  for (let c = 0; c < cols; c++) {
+    const list = tiles.map((_, i) => tiles[(i * (c % 2 ? 1 : tiles.length - 1) + c * 2) % tiles.length].img),
+      sizes = list.map((img) => (cw * img.naturalHeight) / img.naturalWidth + gap),
+      loop = sizes.reduce((a, b) => a + b, 0),
+      dir = c % 2 ? 1 : -1,
+      off = (((t * h * 0.045 + window.scrollY * 0.16) * dir) % loop + loop) % loop,
+      x = (c - (cols - 1) / 2) * (cw + gap) - cw / 2;
+    let y = -diag / 2 + off - loop;
+    for (let i = 0; y < diag / 2; i = (i + 1) % list.length) {
+      const th = sizes[i] - gap;
+      if (y + th > -diag / 2) {
+        ctx.save();
+        roundRect(ctx, x, y, cw, th, Math.max(5, cw * 0.025));
+        ctx.clip();
+        ctx.drawImage(list[i], x, y, cw, th);
+        ctx.restore();
+      }
+      y += sizes[i];
+    }
+  }
+  ctx.restore();
+}
+
+/** Proje sayfaları: sahne canvas'ın data-desktop / data-mobile görüntülerinden kurulur; data-cutout: zemin yok, cihazlar dalganın üstünde. */
+function sceneOf(t) {
+  const { desktop, mobile } = t.dataset;
+  if (!desktop) return SCENES[t.dataset.scene] || SCENES.studio;
+  return {
+    ...(t.closest(".surface-white") ? SCENES.velair : SCENES.nexos),
+    cutout: "cutout" in t.dataset,
+    morph: "morph" in t.dataset,
+    flow: t.dataset.flow?.split("|"),
+    phones: [{ src: desktop, desk: true, wide: true }, ...(mobile ? [{ src: mobile }] : [])],
+  };
+}
+
+/** Kaydırdıkça masaüstünden telefona daralan tek ekran. `p`: 0 masaüstü, 1 telefon. */
+function drawMorph(ctx, w, h, st, t, p) {
+  const [desk, phone] = st.scene.phones,
+    k = p * p * (3 - 2 * p),
+    dw = Math.min(w * 0.94, h * 0.86 * 1.6),
+    dh = dw / 1.6,
+    mh = h * 0.92,
+    mw = mh / 2.05,
+    bw = dw + (mw - dw) * k,
+    bh = dh + (mh - dh) * k,
+    x = (w - bw) / 2 - st.px * w * 0.012 - st.gx * w * 0.03,
+    y = (h - bh) / 2 - st.py * h * 0.015 - st.gy * h * 0.03 + Math.sin(t * 0.7) * h * 0.006,
+    bezel = Math.max(5, h * 0.014),
+    r = h * (0.03 + 0.035 * k);
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.6)";
+  ctx.shadowBlur = h * 0.09;
+  ctx.shadowOffsetY = h * 0.03;
+  ctx.fillStyle = "#050506";
+  roundRect(ctx, x, y, bw, bh, r);
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  roundRect(ctx, x + bezel, y + bezel, bw - bezel * 2, bh - bezel * 2, r - bezel * 0.8);
+  ctx.clip();
+  const a = image(desk.src),
+    b = phone && image(phone.src),
+    wipe = Math.min(1, Math.max(0, (k - 0.35) / 0.5)),
+    line = y + bezel + (bh - bezel * 2) * wipe;
+  a.ok && cover(ctx, a.img, x + bezel, y + bezel, bw - bezel * 2, bh - bezel * 2);
+  // Telefon düzeni yukarıdan aşağı, ince bir ışık çizgisinin ardından gelir (iki görüntü üst üste binmez).
+  if (b?.ok && wipe > 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, bw, line - y);
+    ctx.clip();
+    cover(ctx, b.img, x + bezel, y + bezel, bw - bezel * 2, bh - bezel * 2);
+    ctx.restore();
+    if (wipe < 1) {
+      const beam = ctx.createLinearGradient(0, line - h * 0.07, 0, line);
+      beam.addColorStop(0, "rgba(255,255,255,0)");
+      beam.addColorStop(1, "rgba(255,255,255,0.3)");
+      ctx.fillStyle = beam;
+      ctx.fillRect(x, line - h * 0.07, bw, h * 0.07);
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.fillRect(x, line - 1, bw, 1.5);
+    }
+  }
+  const glass = ctx.createLinearGradient(x, y, x + bw, y + bh);
+  glass.addColorStop(0, "rgba(255,255,255,0.12)");
+  glass.addColorStop(0.4, "rgba(255,255,255,0)");
+  ctx.fillStyle = glass;
+  ctx.fillRect(x, y, bw, bh);
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 1;
+  roundRect(ctx, x + 0.5, y + 0.5, bw - 1, bh - 1, r);
+  ctx.stroke();
+}
+
 const cache = new Map();
 function image(src) {
   let entry = cache.get(src);
@@ -149,7 +258,7 @@ function drawPhone(ctx, phone, x, y, w, h, t, scene) {
   }
 }
 
-function drawScene(ctx, w, h, st, t, pointer) {
+function drawGround(ctx, w, h, st) {
   const scene = st.scene;
   const bg = ctx.createLinearGradient(0, 0, w, h);
   bg.addColorStop(0, scene.bg[0]);
@@ -166,6 +275,12 @@ function drawScene(ctx, w, h, st, t, pointer) {
   for (let x = ox; x < w; x += cell) (ctx.moveTo(Math.round(x) + 0.5, 0), ctx.lineTo(Math.round(x) + 0.5, h));
   for (let y = oy; y < h; y += cell) (ctx.moveTo(0, Math.round(y) + 0.5), ctx.lineTo(w, Math.round(y) + 0.5));
   ctx.stroke();
+}
+
+function drawScene(ctx, w, h, st, t, pointer) {
+  const scene = st.scene;
+  if (scene.cutout) ctx.clearRect(0, 0, w, h);
+  else drawGround(ctx, w, h, st);
   // devices: phones keep 1:2.17, desktop windows 16:9 and shorter
   const wide = w / h > 1.25;
   const items = scene.phones.filter((p) => wide || !p.wide);
@@ -194,10 +309,12 @@ function drawScene(ctx, w, h, st, t, pointer) {
 /** A showcase visual drawn into canvas `s`, its scene from the page's canvas `t` (data-scene). */
 export function createShowcaseVisual(s, t = s) {
   const ctx = s.getContext("2d"),
-    scene = SCENES[t.dataset.scene] || SCENES.studio,
+    scene = sceneOf(t),
+    track = scene.morph ? t.closest("[data-morph-track]") : null,
+    px = track?.querySelector("[data-morph-px]"),
     st = { scene, px: 0, py: 0, gx: 0, gy: 0, tilt: 0 },
     panel = t.closest(".product-panel"),
-    entries = scene.phones.flatMap((p) => [p.src, p.from].filter(Boolean)).map(image);
+    entries = (scene.flow || scene.phones.flatMap((p) => [p.src, p.from].filter(Boolean))).map(image);
   const visual = {
     ready: entries.every((e) => e.ok || e.failed),
     resize(w, h) {
@@ -220,7 +337,14 @@ export function createShowcaseVisual(s, t = s) {
         panel.style.setProperty("--tilt-x", st.gx.toFixed(3));
         panel.style.setProperty("--tilt-y", st.gy.toFixed(3));
       }
-      drawScene(ctx, w, h, st, time, pointer);
+      if (scene.flow) return drawFlow(ctx, w, h, st, time);
+      if (!track) return drawScene(ctx, w, h, st, time, pointer);
+      const box = track.getBoundingClientRect(),
+        raw = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - window.innerHeight))),
+        p = Math.min(1, Math.max(0, (raw - 0.12) / 0.7));
+      ctx.clearRect(0, 0, w, h);
+      drawMorph(ctx, w, h, st, time, p);
+      px && (px.textContent = String(Math.round(1440 + (390 - 1440) * p * p * (3 - 2 * p))));
     },
   };
   Promise.all(entries.map((e) => e.promise)).then(() => (visual.ready = true));

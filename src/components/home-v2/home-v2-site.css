@@ -45,3 +45,10 @@
 .hv2 :where(button) {
   cursor: revert;
 }
+
+/* Dar ekranda iki satıra düşen tanıtım cümlesi e-postanın üstüne binmesin. */
+@media screen and (max-width: 600px) {
+  .hv2 .footer__tagline {
+    translate: 0 -1.4em;
+  }
+}

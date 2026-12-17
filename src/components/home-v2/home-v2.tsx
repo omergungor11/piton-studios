@@ -4,17 +4,10 @@ import type { Locale } from '@/i18n/config';
 import { hv2FontClassName } from './fonts';
 import { LoadingScreen, Header, FrameBottom, Footer } from './chrome';
 import { Hero, StudioDescription, About, Services, Products, Industries, Founder, PreFooterSpacer } from './sections';
+import { flattenRuntimeStrings } from './runtime-strings';
 import RuntimeHost from './runtime-host';
 import './home-v2.css';
 import './home-v2-site.css';
-
-/** messages.homeV2.rt ({ player: { prev } }) -> { 'player.prev': ... }: runtime/core/strings.ts düz anahtar okur. */
-function flatten(node: unknown, prefix = '', out: Record<string, string> = {}): Record<string, string> {
-  if (typeof node === 'string') out[prefix] = node;
-  else if (node && typeof node === 'object')
-    for (const [key, value] of Object.entries(node)) flatten(value, prefix ? `${prefix}.${key}` : key, out);
-  return out;
-}
 
 /**
  * /v2 prototipi (yalnızca geliştirmede, bkz. app/[locale]/v2/page.tsx): taslağın ana sayfası, sitenin verisi ve 3 dille.
@@ -24,7 +17,7 @@ function flatten(node: unknown, prefix = '', out: Record<string, string> = {}): 
 export default async function HomeV2() {
   const locale = (await getLocale()) as Locale;
   const [messages, t] = await Promise.all([getMessages(), getTranslations('homeV2')]);
-  const rt = flatten((messages.homeV2 as { rt?: unknown } | undefined)?.rt);
+  const rt = flattenRuntimeStrings(messages);
   rt['cookie.privacyHref'] = getPathname({ locale, href: '/privacy' });
   const homeHref = getPathname({ locale, href: '/v2' });
 

@@ -11,6 +11,7 @@
  * the file. Client-only module (loaded through src/runtime/boot.ts).
  */
 /* eslint-disable */
+import { LinearFilter as OrbLinear, MirroredRepeatWrapping as OrbMirror, Texture as OrbTexture } from "three";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import * as $8 from "three";
 import {
@@ -682,6 +683,11 @@ function dq() {
         // Reflection appearance controls (set via config.active.sphere)
         uniform float u_reflectionBrightness; // 1.0 = no change, 0.5 = half as bright
         uniform float u_reflectionContrast;   // 1.0 = no change, >1.0 = more contrast
+        uniform sampler2D u_project;   // Piton: proje sayfası, kürenin içinden görünen ekran görüntüsü
+        uniform vec2 u_projectFit;     // görüntünün küreyi kaplama oranı (x: en/boy düzeltmesi, y: yakınlık)
+        uniform vec2 u_projectAt;      // görüntüde kürenin ortasına gelen nokta
+        uniform float u_projectMix;    // 0: anasayfa küresi (görüntü yok)
+        uniform float u_projectLight;  // küre büyürken görüntü kararır: üstüne gelen cümle okunur
         uniform float u_bleed; // the light rising at the end of a page (awkShaderBackground.js, bleed): caught on the lower rim
         varying vec3 vNormal;
         varying vec3 vReflect;
@@ -704,10 +710,12 @@ function dq() {
             float a = awkFront();
             float solid = smoothstep(n + 0.08, n + 0.24, a);
             float wire = smoothstep(n + 0.16, n + 0.46, a);
-            #ifdef AWK_SOLID
+            #ifdef AWK_PROJECT
+            float fill = solid * u_projectMix;
+            #elif defined(AWK_SOLID)
             float fill = solid * max(1.0 - wire, hover);
             #else
-            float fill = wire * (1.0 - hover * u_hoverFade);
+            float fill = wire * (1.0 - hover * u_hoverFade) * (1.0 - 0.72 * u_projectMix);
             #endif
             // Breaking (uFlip): each triangle shrinks into its centre as it goes, at its own moment, twinkling
             // (awkLeaving, awkShrunk, awkTwinkle; u_time runs at about 3 a second).
@@ -770,7 +778,22 @@ function dq() {
             // lower parts (at the footer only its upper half shows, so the whole visible arc catches some).
             finalColor += vec3(0.88, 0.91, 0.96) * u_bleed * 0.55 * pow(1.0 - abs(normal.z), 2.0) * (0.6 - 0.4 * normal.y);
 
+            #ifdef AWK_PROJECT
+            // Cam küre: merkezde görüntü düz, kenara doğru bükülür ve renkleri ayrışır; kenarda yansıma baskın.
+            float rim = 1.0 - abs(normal.z);
+            float bulge = u_projectFit.y * (0.72 + 0.55 * rim * rim);
+            vec2 look = normal.xy * bulge * vec2(u_projectFit.x, 1.0) + vec2(sin(u_rotationY), -sin(u_rotationX)) * 0.04;
+            vec2 part = normal.xy * rim * rim * 0.05;
+            vec3 shot = vec3(
+                texture2D(u_project, u_projectAt + look - part).r,
+                texture2D(u_project, u_projectAt + look).g,
+                texture2D(u_project, u_projectAt + look + part).b);
+            float edge = smoothstep(0.35, 1.0, rim);
+            vec3 glass = shot * u_projectLight * (1.0 - 0.85 * edge) + reflectedColor * (0.16 + 0.9 * edge);
+            gl_FragColor = vec4(glass, u_alpha * fill);
+            #else
             gl_FragColor = vec4(finalColor * u_brightness, u_alpha * fill);
+            #endif
         }
         `,
     t = `
@@ -836,6 +859,11 @@ function dq() {
       u_reflectionBrightness: { value: Nt.active.sphere.reflectionBrightness },
       u_reflectionContrast: { value: Nt.active.sphere.reflectionContrast },
       u_bleed: { value: 0 },
+      u_project: { value: null },
+      u_projectFit: { value: new be(1, 0.5) },
+      u_projectAt: { value: new be(0.5, 0.5) },
+      u_projectMix: { value: 0 },
+      u_projectLight: { value: 1 },
       ...Sr,
     },
     vertexShader: s,
@@ -875,6 +903,12 @@ function dq() {
     (Lr.visible = !1),
     (Lr.renderOrder = 1),
     (Fs.renderOrder = 2),
+    (Pj = new Ct(n, new un({ uniforms: Rt.uniforms, vertexShader: s, fragmentShader: e, defines: { AWK_PROJECT: 1 }, transparent: !0, depthWrite: !1 }))),
+    (Pj.frustumCulled = !1),
+    (Pj.renderOrder = -1),
+    (Pj.visible = !1),
+    Je.add(Pj),
+    loadOrbProject(),
     Lr.layers.set(rf),
     Fs.layers.set(rf),
     Jo && Lt.layers.enable(rf),
@@ -890,6 +924,21 @@ function dq() {
       o.pointerType === "touch" && kr.point(null);
     });
   (aq(), fq(), requestAnimationFrame(() => Ac()));
+}
+/** Piton: kapaktaki [data-orb-project] görüntüsünü kürenin içine yükler (proje sayfaları). */
+let Pj = null;
+function loadOrbProject() {
+  const hero = document.querySelector("[data-orb-project]"),
+    src = hero?.dataset.orbProject;
+  if (!src) return;
+  const img = new Image();
+  img.onload = () => {
+    const t = new OrbTexture(img);
+    ((t.minFilter = OrbLinear), (t.wrapS = t.wrapT = OrbMirror), (t.generateMipmaps = !1), (t.needsUpdate = !0));
+    ((Rt.uniforms.u_project.value = t), Rt.uniforms.u_projectAt.value.set(parseFloat(hero.dataset.orbFocus) || 0.5, 0.5), Rt.uniforms.u_projectFit.value.set(img.naturalHeight / img.naturalWidth, 0.7));
+    Ac();
+  };
+  img.src = src;
 }
 function fq() {
   if (!ce || !tn || !Lt) return;
@@ -1632,7 +1681,7 @@ function Ac() {
       const A = a ? Tt.smoothstep(nr, 0, 1) : 0;
       Dt.setZoom(1 + IW * A);
     }
-    let h = Tt.lerp(FL, 6, nr);
+    let h = Tt.lerp((parseFloat(a == null ? void 0 : a.dataset.orbStart) || FL) * (window.innerWidth < 768 ? 0.45 : 1), 6, nr);
     Je && (Je.position.z = h);
     let d = Nt.active.enableBrightness
         ? Tt.lerp(Nt.active.effects.brightnessRange[0], Nt.active.effects.brightnessRange[1], Math.sqrt(nr))
@@ -1696,6 +1745,11 @@ function Ac() {
       if (((e = Rt == null ? void 0 : Rt.uniforms) != null && e.u_alpha && (Rt.uniforms.u_alpha.value = ee), an)) {
         const X = Tt.smoothstep(nr, HT, GT);
         an.userData.appear = a ? Math.max(X * A, R) : R;
+      }
+      if (Pj) {
+        // Görüntü yalnız kapakta: footer'daki küre anasayfadakiyle aynı kalır.
+        const X = Rt.uniforms.u_project.value && a && a.dataset.orbProject ? 1 - Tt.smoothstep(x, 0, 0.1) : 0;
+        ((Rt.uniforms.u_projectMix.value = X), (Rt.uniforms.u_projectLight.value = 1 - 0.86 * Tt.smoothstep(nr, 0.12, 0.34)), (Pj.visible = X > 0.003));
       }
       ((Je.visible = ee > 0.003), (of.y = T), (of.z = w), ZL());
     }

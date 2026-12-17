@@ -13,7 +13,7 @@ const LOCALE_PREFIX = new RegExp(`^/(${locales.join('|')})(?=/|$)`);
 export function useIsHomeV2() {
   const pathname = usePathname();
   const path = pathname.replace(LOCALE_PREFIX, '').replace(/\/$/, '');
-  return path === '/v2';
+  return path === '/v2' || path.startsWith('/v2/');
 }
 
 /** /v2 (dev-only prototip) kendi kaydirma dongusunu ve yukleme ekranini getirir; sitenin genel katmanlari orada render edilmez. */

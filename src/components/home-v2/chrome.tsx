@@ -38,9 +38,10 @@ export async function LoadingScreen() {
   );
 }
 
-export async function Header({ homeHref }: { homeHref: string }) {
+/** `nav`: iç sayfalar kendi bağlantılarını verir; verilmezse anasayfanın bölüm bağlantıları. */
+export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav?: ReadonlyArray<readonly [string, string]> }) {
   const t = await getTranslations('homeV2.header');
-  const nav: ReadonlyArray<readonly [string, string]> = [
+  const nav: ReadonlyArray<readonly [string, string]> = pageNav ?? [
     ['#about', t('about')],
     ['#services', t('services')],
     ['#products', t('projects')],
@@ -164,7 +165,7 @@ export async function Footer() {
               <Link href="/privacy" className="footer__link">{common('privacy')}</Link>
             </li>
             <li>
-              <a href="#" className="footer__link cookie-consent-banner-open" aria-haspopup="dialog">{common('cookies')}</a>
+              <Link href="/cookies" className="footer__link">{common('cookies')}</Link>
             </li>
             <li>
               <span className="footer__link">

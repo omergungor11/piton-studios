@@ -37,7 +37,6 @@ import { initLetterRolls } from "@/components/home-v2/runtime/chrome/letter-roll
 import { initHeaderNav } from "@/components/home-v2/runtime/chrome/header-nav";
 import { initCopyEmail } from "@/components/home-v2/runtime/chrome/footer-email";
 import { initEventListeners } from "@/components/home-v2/runtime/chrome/events";
-import { initCookieConsent } from "@/components/home-v2/runtime/chrome/cookie-consent";
 import { initScrollLoop } from "@/components/home-v2/runtime/scroll/loop";
 import { stopAutoscroll } from "@/components/home-v2/runtime/scroll/autoscroll";
 import { createScrollButton } from "@/components/home-v2/runtime/scroll/scroll-button";
@@ -133,8 +132,7 @@ function start() {
     if (typeof (window as any).onScroll === "function") (window as any).onScroll();
     requestAnimationFrame(() => (lenis as any).emit("scroll"));
   });
-  // The original loads /cookie/cookieconsent.js as its own deferred script that waits for window.onload.
-  onWindowLoad(() => initCookieConsent());
+  // Çerez bildirimi yok: sitede onay gerektiren çerez kullanılmıyor (bkz. çerez politikası).
 }
 
 let booted = false;

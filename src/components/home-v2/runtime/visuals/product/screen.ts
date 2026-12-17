@@ -81,6 +81,10 @@ void main(){
   vec2 cp=vec2(gl_FragCoord.x/pxRatio,view.y-gl_FragCoord.y/pxRatio)+viewOrigin;
   c*=clamp(1.-(1.-silkShade(cp)/.988)*CURTAIN_STRENGTH,0.,1.02);
 #endif
+#ifdef CUTOUT
+  // Zeminsiz sahne: görüntünün kendi saydamlığı; gelirken ağ çizgileri yalnız nesnenin üstünde.
+  inside*=SOURCE(q).a;
+#endif
   gl_FragColor=vec4(c,gridOn*inside*opacity);
 #else
   gl_FragColor=vec4(c,gridOn);
@@ -186,7 +190,7 @@ export function createPageScreen(s) {
   const o = new Mesh(
     pageBendGeometry(),
     new ShaderMaterial({
-      defines: n ? { PAGE: "", CURTAINS: "" } : { PAGE: "" },
+      defines: { PAGE: "", ...(n ? { CURTAINS: "" } : {}), ...("cutout" in s.dataset ? { CUTOUT: "" } : {}) },
       vertexShader: PAGE_BEND_VERTEX,
       fragmentShader: n ? screenOnSilk() : SCREEN_FRAGMENT,
       uniforms: r,
