@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton video şablonları</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0e0e0f; color: #f3f2ef; font: 16px/1.5 "Helvetica Neue", Arial, sans-serif; padding: 48px 40px 80px; }
+  h1 { font-size: 34px; letter-spacing: -0.02em; }
+  .lede { color: #c9c7c2; max-width: 70ch; margin: 10px 0 40px; }
+  section { margin-bottom: 64px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 24px; }
+  h2 { font-size: 22px; } h2 small { color: #c9c7c2; font-weight: 400; font-size: 14px; margin-left: 10px; }
+  .badge { display: inline-block; font: 600 12px Menlo, monospace; padding: 3px 10px; border-radius: 99px; margin-left: 8px; }
+  .ok { background: #173d27; color: #7be0a4; } .bad { background: #4a1a1a; color: #ff9d9d; }
+  .row { display: flex; gap: 18px; align-items: flex-start; margin-top: 18px; flex-wrap: wrap; }
+  figure { flex: none; } figcaption { font: 12px Menlo, monospace; color: #c9c7c2; margin-top: 6px; }
+  img, video { display: block; border-radius: 10px; background: #19191b; }
+  .portrait img, .portrait video { width: 220px; } .feed img, .feed video { width: 264px; }
+  .player video { width: 300px; } .feed .player video { width: 360px; }
+  pre { white-space: pre-wrap; background: #19191b; padding: 12px 14px; border-radius: 10px; color: #c9c7c2; max-width: 70ch; margin-top: 12px; font: 13px/1.5 Menlo, monospace; }
+  .empty { color: #ff9d9d; }
+</style>
+</head>
+<body>
+<h1>Video şablonları</h1>
+<p class="lede">Kare kare render edilen üç şablon: <b>proje-reel</b> (cihaz vitrini), <b>kanca-reel</b> (tam kadraj), <b>teklif-reklam</b> (cihaz + fiyat + düğme).
+  Her videonun poster karesi (son kare), ara kareleri ve oynatıcısı aşağıda. Üretmek için:
+  <code>node video/render-video.mjs video/posts/&lt;gönderi&gt;.json</code></p>
+<div id="root"></div>
+<script src="out/manifest.js" onerror="document.getElementById('root').innerHTML='<p class=empty>out/manifest.js yok: önce bir video render edin.</p>'"></script>
+<script>
+  const list = (window.VIDEOS || []).slice().sort((a, b) => a.id.localeCompare(b.id) || a.format.localeCompare(b.format));
+  document.getElementById("root").innerHTML = list.map((v) => {
+    const cls = v.format === "feed45" ? "feed" : "portrait";
+    const ok = v.errors === 0;
+    return `<section class="${cls}">
+      <h2>${v.id}<small>${v.template} · ${v.format} ${v.width}×${v.height} · ${v.duration} sn</small>
+        <span class="badge ${ok ? "ok" : "bad"}">${ok ? "kontroller geçti" : v.errors + " hata"}</span></h2>
+      <div class="row">
+        <figure><img src="${v.poster}" alt=""><figcaption>poster (son kare)</figcaption></figure>
+        ${v.stills.map((s, i) => `<figure><img src="${s}" alt="" loading="lazy"><figcaption>ara kare ${i + 1}</figcaption></figure>`).join("")}
+        <figure class="player"><video src="${v.mp4}" poster="${v.poster}" controls loop playsinline preload="metadata"></video><figcaption>mp4</figcaption></figure>
+      </div>
+      <pre>${v.caption.replace(/</g, "&lt;")}</pre>
+    </section>`;
+  }).join("") || "<p class=empty>Henüz render yok.</p>";
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "id": "alp-kanca-reel",
+  "template": "kanca-reel",
+  "formats": ["story"],
+  "image": "/assets/previews/desktop/alp-sigorta.webp",
+  "question": "Web siteniz *iş getiriyor* mu?",
+  "answerTitle": "Dört adım:",
+  "steps": ["dikkat", "güven", "aksiyon", "ölçüm"],
+  "action": "Sitenize birlikte bakalım",
+  "site": "pitonstudios.com",
+  "caption": "Web siteniz iş getiriyor mu? Dört adım: dikkat, güven, aksiyon, ölçüm.\n\nSitenize birlikte bakalım · pitonstudios.com"
+}

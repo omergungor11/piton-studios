@@ -38,6 +38,21 @@ Her gönderi JSON'u `row: { name, index, of, label }` taşır: kapağın üst ş
 iç sayfalarda sayfa sayacı. Kapaklar ritim için farklı teknikle kurulur (yazı `statement` · kadraj `cover` · cihaz `project`).
 Satırlar arası kesintisiz kompozisyon yok: her gönderi tek başına da okunur.
 
+## Video (`video/`)
+
+Reel/story videoları aynı token ve yön diliyle (vitrin + kadraj), kare kare render edilir (30 fps, h264, ffmpeg).
+
+```bash
+node video/render-video.mjs video/posts/nexos-proje-reel.json            # gönderideki tüm formatlar
+node video/render-video.mjs video/posts/x.json --format story --limit 2 --fps 10   # kısa deneme
+node video/render-video.mjs video/posts/x.json --shot 1,4.5              # yalnız bu saniyelerin kareleri
+```
+
+Şablonlar: `proje-reel` (cihaz vitrini, ~12 sn), `kanca-reel` (tam kadraj + kinetik başlık, ~10 sn),
+`teklif-reklam` (story + feed45, ~12 sn). Başlık oturunca, ortada ve son karede `checkFrame` koşar; hata varsa video
+üretilmez. Çıktı `video/out/<id>/` (gitignore'lu), önizleme `video/index.html`. Video sessiz; müzik katmanı yok.
+Eski `scripts/render-ai-entegrasyon-ad.cjs` hattının yerini alır.
+
 ## Kurallar
 
 - Her metin öğesi `data-role` taşır: `display | title | lead | body | card | micro`. Rol yoksa uyarı.
@@ -57,4 +72,5 @@ Satırlar arası kesintisiz kompozisyon yok: her gönderi tek başına da okunur
 - Bento yönü ("arayüz parçaları") kaldırıldı. Ömer'in notu: o yön kendisi için özel yazılmış içerikle güzel olabilir;
   gerekirse git geçmişinde (`319e5c8`, `layouts/parca.*`).
 - Örnekler: `posts/ornek-carousel.json` (4 sayfa), `posts/ornek-proje.json`, `posts/ornek-reklam.json` (feed, story, kare).
-- Bekleyen: site-v2 renk/font tokenları; reel videosunun eski `render-ai-entegrasyon-ad.cjs` hattından taşınması.
+- Video şablonları ve ilk 4 video hazır (`video/`).
+- Bekleyen: site-v2 renk/font tokenları; ortak statik sunucu (`render.mjs` ve `video/render-video.mjs` aynı kodu tekrarlıyor).
