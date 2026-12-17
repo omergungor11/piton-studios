@@ -95,7 +95,10 @@ def hair(p):
     line = 0.52 - 0.2 * step(-y, -0.2, 0.5) + 0.04 * (lock - 0.5)  # şakaktan çeneye geri çekilir
     line = line + 1.2 * step(y, 0.2 + 0.1 * lock, 0.36 + 0.1 * lock)  # perçem: alın siperin altında çıplak kalmaz
     hem = -0.66 - 0.36 * step(-z, -0.05, 0.6) - 0.08 * lock + 0.04 * np.sin(turn * 5 + 1)
-    return smax(smax(d, (z - line) * 0.7, 0.16), hem - y, 0.12)
+    d = smax(smax(d, (z - line) * 0.7, 0.16), hem - y, 0.12)
+    # Şapkadan taşmaz: saç ya siperin altında kalır ya tepenin iç boşluğunda.
+    inside = np.minimum(y - (brim_height(q[..., 0], q[..., 2]) - 0.06), crown(q, -0.09, 0.0))
+    return smax(d, inside, 0.02)
 
 
 def head_smooth(q):
