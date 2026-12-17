@@ -44,5 +44,7 @@ node render.mjs --serve                  # canlı önizleme (&guides=1 güvenli 
 
 - Stilden bağımsız katman hazır: formatlar, runtime, kontroller, render hattı.
 - Üç yön ilk ekran taslağı olarak duruyor (`vitrin`, `kadraj`, `parca`); her biri `cover` + `project`.
-- Bekleyen: yön seçimi → seçilen yönde `points`, `statement`, `offer`, `cta` şablonları; site-v2 renk/font tokenları;
+- **Yön kararı (2026-12-17): A + B karma.** Proje gönderileri `vitrin`, carousel kapakları ve reklamlar `kadraj`.
+  `parca` elendi; dosyası karşılaştırma kaydı olarak duruyor.
+- Bekleyen: karma yönde `points`, `statement`, `offer`, `cta` şablonları; site-v2 renk/font tokenları;
   video (reel) şablonu eski `render-ai-entegrasyon-ad.cjs` hattından taşınacak.
