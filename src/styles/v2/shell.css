@@ -4,11 +4,13 @@
 
 .v2 {
   --v2-top-fg: var(--v2-white);
+  --v2-top-bg: var(--v2-night);
   --v2-bottom-fg: var(--v2-white);
   --v2-bottom-bg: var(--v2-night);
 }
 .v2[data-top-tone='light'] {
   --v2-top-fg: var(--v2-ink);
+  --v2-top-bg: var(--v2-paper);
 }
 .v2[data-bottom-tone='light'] {
   --v2-bottom-fg: var(--v2-ink);
@@ -28,6 +30,16 @@
   color: var(--v2-top-fg);
   pointer-events: none;
   transition: color var(--v2-dur-med) ease;
+}
+/* Kayan metin kelime isaretinin altinda kaybolsun: yuzey renginde yumusak perde. */
+.v2-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  height: 104px;
+  background: linear-gradient(var(--v2-top-bg) 45%, transparent);
+  pointer-events: none;
 }
 .v2-header > * {
   pointer-events: auto;

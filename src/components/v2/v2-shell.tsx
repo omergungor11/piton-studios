@@ -88,10 +88,12 @@ export default function V2Shell({ children, immersive = false, bare = false }: V
       if (value === null) root.removeAttribute(name);
       else root.setAttribute(name, value);
     };
+    // Soldaki işaretin ortası: koyu bölümün içindeki açık kart ancak işaretin altına giriyorsa sayılır.
     const toneAt = (y: number) => {
+      const x = window.innerWidth > 1440 ? 53 : 33;
       for (const el of lights) {
         const r = el.getBoundingClientRect();
-        if (r.top <= y && r.bottom >= y && r.width > 0) return 'light';
+        if (r.top <= y && r.bottom >= y && r.left <= x && r.right >= x) return 'light';
       }
       return 'dark';
     };
@@ -121,8 +123,15 @@ export default function V2Shell({ children, immersive = false, bare = false }: V
     };
 
     const stop = onScrollFrame(update);
+    // Kaydırma olmadan yükseklik değişince (açılan satır, SSS, filtre) çerçevenin altındaki yüzey de değişir.
+    const ro = new ResizeObserver(() => {
+      collect();
+      update();
+    });
+    ro.observe(root);
     return () => {
       stop();
+      ro.disconnect();
       mo.disconnect();
       cancelAnimationFrame(collectRaf);
     };

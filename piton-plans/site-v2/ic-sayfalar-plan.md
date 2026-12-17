@@ -29,8 +29,7 @@ olarak yazılır; sitenin mevcut Lenis'i kullanılır. Anasayfa runtime'ı yaln�
 | 7 | Entegrasyon: anasayfa geçişi, eski kodun temizliği, `isReady`/`domElement` hataları, Lighthouse | geneli | ana oturum | 1–6 |
 
 ## Agent kuralları
-- Yalnız kendi dosyaları; git yok, paket yok. Yeni metinler `messages/*.json`'a doğrudan değil,
-  `piton-plans/site-v2/i18n/<paket>.json` dosyasına (tr/en/ru); ana oturum birleştirir.
+- Güncel kurallar: `agent-brief.md`. Yalnız kendi dosyaları; git yok, paket yok. Yeni metinler `src/messages/v2/<paket>/{tr,en,ru}.json`.
 - Skill'ler: hepsi `frontend-design:frontend-design`; 0/1/4 ayrıca `animate` ve `emil-design-eng`; bitişte `impeccable` ile critique.
 - Kabul: 1440×900 ve 390×844 ekran görüntüsü (3 dil), konsol temiz, klavye odağı görünür, `prefers-reduced-motion`
   çalışır, ekran görüntüsü olmayan 13 proje için düzgün boş durum, `typecheck` + `lint` temiz.
