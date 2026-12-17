@@ -50,7 +50,7 @@ export function latticeLines(s = 6.4, box = [-20, -20, 140, 140]) {
   return d;
 }
 
-function makeSnake(id, line, o) {
+export function makeSnake(id, line, o) {
   const L = arcLen(line), w = snakeProfile(L, o), body = taperRing(line, w).d, eye = eyeOf(line, L, o);
   const flat = () => `<path d="${body}" fill="currentColor"/>`;
   const withEye = () => `<path d="${body}${circ(eye)}" fill="currentColor" fill-rule="evenodd"/>`;
@@ -93,18 +93,18 @@ const p1h = makeSnake("P1b", pLineH, { body: 17, swell: 0.06, tail: 30, tip: 3.4
 const p1s = makeSnake("P1c", pLine, { body: 12, swell: 0.1, tail: 40, tip: 2.2, head: 13.2, eyeSide: 1 });
 
 /* ───────── P2 · Kangal ───────── */
-const spiral = (turns, a, b, rot, n = 420) => resample(Array.from({ length: 900 }, (_, i) => {
+export const spiral = (turns, a, b, rot, n = 420) => resample(Array.from({ length: 900 }, (_, i) => {
   const th = (i / 899) * Math.PI * 2 * turns, r = a + b * th; return [50 + r * Math.cos(th + rot), 50 + r * Math.sin(th + rot), 0];
 }), n);
 // İç uç (kuyruk) ortada; dış uç (baş) kangaldan hafifçe ayrılıp yukarı-sağa bakar
 const cBase = spiral(2.08, 3.2, 2.62, -0.9);
-const cLine = (() => {
+export const cLine = (() => {
   const last = cBase[cBase.length - 1], prev = cBase[cBase.length - 8];
   const ux = last[0] - prev[0], uy = last[1] - prev[1], m = Math.hypot(ux, uy);
   const ext = bezier([[last[0], last[1]], [[last[0] + (ux / m) * 6, last[1] + (uy / m) * 6], [last[0] + (ux / m) * 10 + 2, last[1] + (uy / m) * 10 - 3], [last[0] + (ux / m) * 13 + 4, last[1] + (uy / m) * 13 - 6]]], 40);
   return resample([...cBase, ...ext.slice(1)], 440);
 })();
-const p2 = makeSnake("P2a", cLine, { body: 11, swell: 0.05, tail: 70, tip: 1.6, head: 14, eyeSide: 1 });
+export const p2 = makeSnake("P2a", cLine, { body: 11, swell: 0.05, tail: 70, tip: 1.6, head: 14, eyeSide: 1 });
 const p2s = makeSnake("P2c", cLine, { body: 11, swell: 0.05, tail: 70, tip: 1.6, head: 14, eyeSide: 1 });
 
 // Kangal p: kuyruk sapın dibinde, gövde yukarı çıkıp göbekte içe doğru kangal olur, baş merkezde dinlenir
@@ -117,7 +117,7 @@ const kp = (() => {
   });
   return resample([...stem, ...coil.slice(1)], 440);
 })();
-const p2b = makeSnake("P2b", kp, { body: 11.5, swell: 0.08, tail: 40, tip: 1.8, head: 12.5, eyeSide: 1 });
+export const p2b = makeSnake("P2b", kp, { body: 11.5, swell: 0.08, tail: 40, tip: 1.8, head: 12.5, eyeSide: 1 });
 
 /* ───────── P3 · Düğüm p (yeni) ───────── */
 // Sap yukarı çıkar, göbeği çizer, sapın ÖNÜNDEN geçip dışarı çıkar; baş sola bakar. Önden geçen bölüm 3B'de gerçekten öndedir.

@@ -50,7 +50,7 @@ function tubeMesh({ pts, w, sphere, head, mesh, eye }) {
   }
   for (const t of head ? [0] : [0, 1]) {
     const r = (w(t) / 2) * S; if (r < 0.002) continue;
-    const s = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), m); s.position.copy(curve.getPointAt(t)); g.add(s);
+    const s = new THREE.Mesh(new THREE.SphereGeometry(r, mesh ? 7 : 32, mesh ? 5 : 24), m); s.position.copy(curve.getPointAt(t)); g.add(s);
   }
   if (sphere) { const [x, y, z, r] = sphere; const s = new THREE.Mesh(new THREE.SphereGeometry(r * S, 96, 64), chrome()); s.position.set((x - 50) * S, (50 - y) * S, -z * S); g.add(s); }
   return g;

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Piton işaret paketi · dışa aktarım</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/loaders/SVGLoader.js": "../vendor/SVGLoader.js", "three/addons/environments/RoomEnvironment.js": "../vendor/RoomEnvironment.js", "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js", "three/addons/exporters/GLTFExporter.js": "../vendor/GLTFExporter.js" } }</script>
+</head><body style="background:#000">
+<script type="module">
+// Teslim paketini üretir: SVG, PNG (favicon, uygulama ikonları, profil), 3B GLB. export.mjs çağırır, dosyaları diske yazar.
+import { ANA, KUCUK, PULLU, YEDEK } from "./kangal.js";
+import { buildMark } from "../viewer.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+
+const INK = "#f4f2ee", BLACK = "#000000";
+const WORD = await (await fetch("./wordmark-path.txt")).text();
+const ns = "http://www.w3.org/2000/svg";
+const bbox = (inner, vb = "0 0 100 100") => {
+  const s = document.createElementNS(ns, "svg"); s.setAttribute("viewBox", vb); s.style.cssText = "position:absolute;width:1000px;height:1000px";
+  s.innerHTML = inner; document.body.append(s); const b = s.getBBox(); s.remove(); return b;
+};
+// Çizimi kendi sınırına göre ortalayan kare viewBox; pad = kenar payı oranı
+const square = (inner, pad) => { const b = bbox(inner), side = Math.max(b.width, b.height) * (1 + 2 * pad); return [b.x + b.width / 2 - side / 2, b.y + b.height / 2 - side / 2, side, side].map((v) => +v.toFixed(2)); };
+const svgDoc = (inner, vb, fill = "currentColor", extra = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(" ")}" fill="${fill}"${extra}>${inner.replace(/currentColor/g, fill)}</svg>\n`;
+
+const files = {};
+const T = (name, text) => (files[name] = { text });
+const B = (name, b64) => (files[name] = { b64 });
+
+// ── SVG ──
+const marks = { "piton-kangal": ANA.svg(), "piton-kangal-kucuk": KUCUK.svg(), "piton-kangal-pullu": PULLU.svg(), "piton-kangal-p": YEDEK.svg() };
+const VB = {};
+for (const [n, inner] of Object.entries(marks)) {
+  VB[n] = square(inner, 0.04);
+  T(`svg/${n}.svg`, svgDoc(inner, VB[n]));
+  T(`svg/${n}-beyaz.svg`, svgDoc(inner, VB[n], INK));
+  T(`svg/${n}-siyah.svg`, svgDoc(inner, VB[n], BLACK));
+}
+// Favicon SVG: sistem temasına göre renk değiştirir
+T("svg/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${square(KUCUK.svg(), 0.02).join(" ")}"><style>path{fill:#000}@media (prefers-color-scheme:dark){path{fill:${INK}}}</style>${KUCUK.svg().replace(/ fill="currentColor"/g, "")}</svg>\n`);
+
+// Yatay kilit: işaret yüksekliği = yazının tam yüksekliği (t'nin tepesi → p'nin inişi), dikeyde yazının ortasına hizalı
+const wb = bbox(`<path d="${WORD}"/>`, "0 0 450 190.6");
+const mv = VB["piton-kangal"], mh = wb.height * 1.02, k = mh / mv[3], gap = mh * 0.32;
+const markG = `<g transform="translate(0 ${(wb.y + wb.height / 2 - mh / 2).toFixed(2)}) scale(${k.toFixed(5)}) translate(${-mv[0]} ${-mv[1]})">${ANA.svg()}</g>`;
+const wordG = `<g transform="translate(${(mh + gap - wb.x).toFixed(2)} 0)"><path d="${WORD}"/></g>`;
+const lockVB = [0, wb.y - 2, +(mh + gap + wb.width + 2).toFixed(2), wb.height + 4].map((v) => +(+v).toFixed(2));
+for (const [suf, fill] of [["", "currentColor"], ["-beyaz", INK], ["-siyah", BLACK]]) T(`svg/piton-yatay${suf}.svg`, svgDoc(markG + wordG, lockVB, fill));
+
+// ── PNG ──
+async function png(svgText, w, h = w) {
+  const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText); await im.decode();
+  const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(im, 0, 0, w, h);
+  return c.toDataURL("image/png").split(",")[1];
+}
+// Zeminli kare ikon: siyah zemin, ortada işaret; scale = işaretin kenara oranı, radius = köşe yuvarlaklığı (oran)
+const tile = (inner, size, scale, radius = 0) => {
+  // Optik merkez: sınır kutusunun merkezi ile kangalın merkezi (50,50) arası; baş sağa taşsa da gövde ortada durur
+  const vb = square(inner, 0), s = 100 * scale / vb[2], cx = (vb[0] + vb[2] / 2 + 50) / 2, cy = (vb[1] + vb[3] / 2 + 50) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}"><rect width="100" height="100" rx="${radius * 100}" fill="${BLACK}"/>` +
+    `<g transform="translate(50 50) scale(${s}) translate(${-cx} ${-cy})" fill="${INK}">${inner.replace(/currentColor/g, INK)}</g></svg>`;
+};
+for (const s of [16, 32, 48]) B(`png/favicon-${s}.png`, await png(tile(KUCUK.svg(), s, 0.8, 0.22), s));
+B("png/apple-touch-icon.png", await png(tile(ANA.svg(), 180, 0.66), 180));
+B("png/icon-192.png", await png(tile(ANA.svg(), 192, 0.7, 0.22), 192));
+B("png/icon-512.png", await png(tile(ANA.svg(), 512, 0.7, 0.22), 512));
+B("png/icon-maskable-512.png", await png(tile(ANA.svg(), 512, 0.56), 512));
+B("png/instagram-profil-1080.png", await png(tile(ANA.svg(), 1080, 0.58), 1080));
+B("png/instagram-profil-pullu-1080.png", await png(tile(PULLU.svg(), 1080, 0.6), 1080));
+for (const [n, fill, bg] of [["piton-yatay-beyaz-siyah-zemin", INK, BLACK], ["piton-yatay-siyah-beyaz-zemin", BLACK, "#ffffff"]]) {
+  const W = 2400, H = Math.round((W * 0.5 * lockVB[3]) / lockVB[2]) * 2, pad = 0.25;
+  const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-lockVB[2] * pad} ${lockVB[1] - (lockVB[2] * (1 + 2 * pad) * H / W - lockVB[3]) / 2} ${lockVB[2] * (1 + 2 * pad)} ${lockVB[2] * (1 + 2 * pad) * H / W}" width="${W}" height="${H}"><rect x="-9999" y="-9999" width="99999" height="99999" fill="${bg}"/><g fill="${fill}">${(markG + wordG).replace(/currentColor/g, fill)}</g></svg>`;
+  B(`png/${n}.png`, await png(doc, W, H));
+}
+
+// ── 3B (GLB) ──
+const ex = new GLTFExporter();
+const glb = (obj) => new Promise((res, rej) => ex.parse(obj, (buf) => { let s = ""; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); res(btoa(s)); }, rej, { binary: true }));
+B("3b/piton-kangal.glb", await glb(buildMark({ tube: ANA.tube })));
+B("3b/piton-kangal-pullu.glb", await glb(buildMark({ tube: PULLU.tube })));
+B("3b/piton-kangal-p.glb", await glb(buildMark({ tube: YEDEK.tube })));
+
+window.__files = files;
+</script></body></html>
