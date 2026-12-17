@@ -16,7 +16,7 @@ biçim değişikliği yalnızca `kangal.js` / `../marks3.js` içinde yapılır.
 | Pullu | `svg/piton-kangal-p-pullu*.svg` | Büyük yüzeyler (400 px ve üstü): kapak, sahne. Pullar sitenin üçgen ağı. |
 | Yedek: Kangal | `svg/piton-kangal.svg`, `-kucuk`, `-pullu` | Ara sıra: rozet, desen, özel tasarımlar. |
 | Yazı | `svg/piton-yazi.svg` | Sitedeki yazı logosunun vektörü (Outfit 700, harf konumları site-v2 başlığıyla aynı). |
-| Yatay kilit | `svg/piton-yatay*.svg` | İşaret + yazı. İşaret yüksekliği yazının tam yüksekliğine eşit. |
+| Yatay kilit | `svg/piton-yatay*.svg` | İşaret + yazı. İşaret yüksekliği yazının tam yüksekliğine eşit. Yazının içinde "p" yerine kangal p kullanmak denendi (`yazi-dene.html`), tercih edilmedi: işaret ayrı, yazı "piton" olarak kalır. |
 
 Her SVG üç renkte: ek yok = `currentColor` (CSS ile renklenir), `-beyaz` = #f4f2ee, `-siyah` = #000.
 
