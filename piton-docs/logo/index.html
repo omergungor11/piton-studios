@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton · logo arayışı</title>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/loaders/SVGLoader.js": "./vendor/SVGLoader.js", "three/addons/environments/RoomEnvironment.js": "./vendor/RoomEnvironment.js", "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js" } }</script>
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  :root { color-scheme: dark; --ink: #f4f2ee; --dim: rgba(244,242,238,.62); --line: rgba(244,242,238,.12); }
+  body { margin: 0; background: #000; color: var(--ink); font: 15px/1.55 Inter, sans-serif; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 56px 28px 140px; }
+  h1 { font: 300 60px/1 Outfit; letter-spacing: -.04em; margin: 0; }
+  .lede { color: var(--dim); max-width: 70ch; margin-top: 16px; }
+  .warn { margin-top: 22px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; max-width: 80ch; color: var(--dim); display: flex; gap: 18px; align-items: center; }
+  .warn svg { width: 40px; flex: none; }
+  section.dir { margin-top: 84px; }
+  .dir h2 { font: 300 40px/1.05 Outfit; letter-spacing: -.03em; margin: 0; }
+  .dir > p { color: var(--dim); margin: 8px 0 0; max-width: 70ch; }
+  .mark { display: grid; grid-template-columns: 260px 1fr; gap: 28px; padding: 28px 0; border-top: 1px solid var(--line); margin-top: 24px; }
+  .mark h3 { font: 400 26px/1.1 Outfit; margin: 0; letter-spacing: -.02em; }
+  .mark h3 small { font: 500 14px Inter; color: var(--dim); margin-left: 8px; letter-spacing: 0; }
+  .mark .note { color: var(--dim); margin: 8px 0 0; }
+  .hero { aspect-ratio: 1; background: #0b0b0c; border-radius: 14px; display: grid; place-items: center; color: var(--ink); }
+  .hero svg { width: 72%; }
+  .ctx { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .cell { background: #0b0b0c; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; }
+  .cell .k { font-size: 12px; color: var(--dim); }
+  .cell.light { background: #f3f2ef; color: #111; } .cell.light .k { color: rgba(17,17,18,.55); }
+  .cell.light .big svg { width: 96px; } .big { display: grid; place-items: center; flex: 1; }
+  .avatar { width: 92px; height: 92px; border-radius: 50%; background: #000; border: 1px solid #2a2a2c; display: grid; place-items: center; color: var(--ink); margin: auto; }
+  .avatar svg { width: 58%; }
+  .tab { display: flex; align-items: center; gap: 8px; background: #202124; border-radius: 9px 9px 0 0; padding: 8px 12px; font: 12px Inter; color: #ddd; width: max-content; margin-top: 6px; }
+  .tab.light { background: #e9e9ec; color: #222; }
+  .tab svg { width: 16px; height: 16px; flex: none; }
+  .sizes { display: flex; align-items: end; gap: 14px; margin-top: 12px; }
+  .sizes svg { display: block; }
+  .lock { display: flex; align-items: center; gap: 10px; font: 500 30px/1 Outfit; letter-spacing: -.02em; margin: auto 0; }
+  .lock svg { width: 32px; height: 32px; }
+  .lock.word svg { width: 150px; height: auto; }
+  .three { cursor: zoom-in; border-radius: 10px; width: 100%; aspect-ratio: 1; object-fit: cover; background: #000; }
+  .tag { display: inline-block; font-size: 12px; color: var(--dim); border: 1px solid var(--line); padding: 2px 8px; border-radius: 99px; margin-top: 10px; }
+  dialog { border: 0; padding: 0; background: #000; border-radius: 16px; } dialog::backdrop { background: rgba(0,0,0,.9); }
+  dialog canvas { width: min(86vh, 92vw); height: min(86vh, 92vw); display: block; }
+  dialog p { position: absolute; left: 20px; bottom: 14px; margin: 0; color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Piton logo arayışı</h1>
+  <p class="lede">Dört yön, her yönde üç örnek. Her işaret aynı yerlerde sınanıyor: koyu ve açık zemin, Instagram profil yuvarlağı, tarayıcı sekmesinde gerçek boyutta favicon (16 ve 32 px), site başlığında yazıyla ve 3B krom nesne. 3B kareye tıklayınca döndürülebilir büyük görünüm açılır. Bunlar taslak: yön seçilince form inceltilir, çizim ızgarası ve küçük boy düzeltmeleri yapılır.</p>
+  <div class="warn"><svg viewBox="0 0 89 103"><g fill="#f4f2ee"><rect x="8" y="4" width="22" height="95" rx="4"/><circle cx="60" cy="38" r="27"/></g></svg>
+    <span>Neden yeni işaret: şu anki "p" (dikey çubuk + daire) Patreon'un logosuyla neredeyse aynı yapıda. Profil fotoğrafı ve favicon gibi tek başına durduğu yerlerde karıştırılabilir, tescilde de zayıf kalır.</span></div>
+  <main id="dirs"></main>
+</div>
+<dialog id="dlg"><canvas></canvas><p>Sürükleyerek döndür · dışına tıkla: kapat</p></dialog>
+<script type="module">
+  import { DIRS, MARKS } from "./marks.js";
+  import { thumbs, openViewer } from "./viewer.js";
+  const svg = (inner, attrs = "") => `<svg viewBox="0 0 100 100" ${attrs}>${inner}</svg>`;
+  const icon = (m) => (m.icon ? m.icon() : m.svg());
+  const host = document.getElementById("dirs");
+  host.innerHTML = DIRS.map((d) => `
+    <section class="dir"><h2>${d.id} · ${d.name}</h2><p>${d.note}</p>
+    ${MARKS.filter((m) => m.dir === d.id).map((m) => `
+      <article class="mark">
+        <div><div class="hero">${svg(m.svg(), m.wordmark ? 'style="width:92%"' : "")}</div>
+          <h3 style="margin-top:14px">${m.name}<small>${m.id}</small></h3><p class="note">${m.note}</p>
+          <span class="tag">3B: ${m.tube ? "yuvarlak gövde (tüp)" : "kabartma"}</span></div>
+        <div class="ctx">
+          <div class="cell light"><span class="k">Açık zemin</span><div class="big">${svg(m.svg(), m.wordmark ? 'style="width:170px"' : "")}</div></div>
+          <div class="cell"><span class="k">Instagram profili</span><div class="avatar">${svg(icon(m))}</div><span class="k" style="text-align:center">pitonstudios</span></div>
+          <div class="cell"><span class="k">Favicon, gerçek boy</span>
+            <div><div class="tab">${svg(icon(m), 'fill="#e8e8e8" style="color:#e8e8e8"')}Piton · Dijital</div>
+            <div class="tab light">${svg(icon(m), 'style="color:#111"')}Piton · Dijital</div>
+            <div class="sizes">${svg(icon(m), 'width="32" height="32"')}${svg(icon(m), 'width="16" height="16"')}</div></div></div>
+          <div class="cell"><span class="k">Site başlığı</span>
+            ${m.wordmark ? `<div class="lock word">${svg(m.svg())}</div>` : `<div class="lock">${svg(icon(m))}piton</div>`}</div>
+          <div class="cell" style="padding:8px"><img class="three" data-id="${m.id}" alt="${m.name} 3B"></div>
+        </div>
+      </article>`).join("")}
+    </section>`).join("");
+  document.fonts.ready.then(async () => {
+    const t = await thumbs(MARKS);
+    document.querySelectorAll("img.three").forEach((img) => (img.src = t[img.dataset.id]));
+    window.__ready = true;
+  });
+  const dlg = document.getElementById("dlg"); let stop;
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest("img.three");
+    if (img) { dlg.showModal(); stop = openViewer(dlg.querySelector("canvas"), MARKS.find((m) => m.id === img.dataset.id)); }
+    else if (e.target === dlg) { dlg.close(); }
+  });
+  dlg.addEventListener("close", () => stop && stop());
+</script>
+</body>
+</html>
