@@ -89,10 +89,11 @@ def hair(p):
     flow = turn + 0.16 * np.sin(y * 4.2 + 1.3 * np.sin(turn * 2)) + 0.05 * np.sin(y * 11 + turn * 5)
     lock = np.abs(np.sin(flow * 8.5)) ** 0.7  # tutam sırtı 1, arası 0
     fine = np.sin(flow * 47 + 2 * np.sin(y * 6))
-    free = 1 - step(y, 0.2, 0.52)  # şapkanın altında serbest, içinde yatık
+    free = 1 - step(y, 0.4, 0.62)  # şapkanın altında serbest, içinde yatık
     body = 0.04 + free * (0.15 + 0.04 * step(-y, -0.3, 0.1)) * (1 - 0.3 * step(-y, 0.3, 0.9))
     d = head_smooth(q) - body - free * 0.075 * (lock - 0.5) - (0.004 + 0.005 * free) * fine
     line = 0.52 - 0.2 * step(-y, -0.2, 0.5) + 0.04 * (lock - 0.5)  # şakaktan çeneye geri çekilir
+    line = line + 1.2 * step(y, 0.2 + 0.1 * lock, 0.36 + 0.1 * lock)  # perçem: alın siperin altında çıplak kalmaz
     hem = -0.66 - 0.36 * step(-z, -0.05, 0.6) - 0.08 * lock + 0.04 * np.sin(turn * 5 + 1)
     return smax(smax(d, (z - line) * 0.7, 0.16), hem - y, 0.12)
 
@@ -214,7 +215,7 @@ def mesh(sdf, low, high, cell, faces):
 
 PARTS = {
     "skin": (head, (-0.95, -1.4, -1.15), (0.95, 1.2, 1.2), 0.0125, 24000),
-    "hair": (hair, (-1.1, -1.3, -1.35), (1.1, 1.2, 0.6), 0.013, 30000),
+    "hair": (hair, (-1.1, -1.3, -1.35), (1.1, 1.2, 1.1), 0.013, 30000),
     "sweater": (sweater, (-0.95, -3.3, -0.95), (0.95, -1.0, 0.8), 0.018, 12000),
     "coat": (coat, (-1.98, -3.4, -1.15), (1.98, -1.25, 0.85), 0.017, 30000),
     "hat": (hat, (-1.4, 0.2, -1.65), (1.4, 1.65, 1.45), 0.014, 30000),
