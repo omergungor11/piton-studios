@@ -17,15 +17,9 @@ const DRAG_START_PX = 6;
 const pad = (n: number) => String(n).padStart(2, '0');
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
-const ARROW = (
-  <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
-    <path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-  </svg>
-);
-
 /**
  * Proje sayfasının sonundaki seçki: kartlar ziyaretçinin çevresinde kavis yapar (yandakiler yaklaşır), sonsuz döner.
- * Sürükleme, yatay tekerlek, ok tuşları ve düğmeler; dikey kaydırma sayfada kalır. Kartlar gerçek bağlantıdır.
+ * Sürükleme, yatay tekerlek ve ok tuşları; dikey kaydırma sayfada kalır. Kartlar gerçek bağlantıdır.
  */
 export default function ProjectCarousel({ items, allHref }: { items: CarouselProject[]; allHref: string }) {
   const n = items.length;
@@ -196,11 +190,7 @@ export default function ProjectCarousel({ items, allHref }: { items: CarouselPro
             <a key={current.slug} href={current.href} tabIndex={-1}>{current.title}</a>
           </h2>
         </div>
-        <div className="carousel__controls">
-          <span className="carousel__count">{pad(active + 1)} / {pad(n)}</span>
-          <button type="button" className="carousel__button" aria-label="Önceki proje" onClick={() => step(-1)}>{ARROW}</button>
-          <button type="button" className="carousel__button" aria-label="Sonraki proje" onClick={() => step(1)}>{ARROW}</button>
-        </div>
+        <span className="carousel__count">{pad(active + 1)} / {pad(n)}</span>
       </div>
       <p>
         <a href={allHref} className="text-link carousel__all">Tüm projeler</a>
