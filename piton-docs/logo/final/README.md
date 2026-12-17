@@ -1,7 +1,8 @@
-# Piton işareti: Kangal
+# Piton işareti: Kangal p
 
-Üstten görünen, sarılmış bir piton. Kuyruk ortada saklı, gövde dışa açıldıkça dolgunlaşır, baş kangaldan
-ayrılıp sağ üste bakar. Seçim: 2026-12-17 (logo arayışı 3. tur, `../index.html?tur=3`).
+Bir piton "p" çiziyor: kuyruk sapın dibinde incelir, gövde yukarı çıkıp göbeği saat yönünde çizer, sapın
+yanından içeri kıvrılır; baş göbeğin ortasında dinlenir. Seçim: 2026-12-17 (logo arayışı 3. tur, `../index.html?tur=3`).
+**Yedek işaret: Kangal** (üstten görünen sarılmış piton), ara sıra kullanılır; ana işaretin yerine geçmez.
 
 İşaret tek bir merkez çizgisi ve kalınlık profilinden üretilir. Düz SVG ve 3B gövde aynı kaynaktan çıkar,
 biçim değişikliği yalnızca `kangal.js` / `../marks3.js` içinde yapılır.
@@ -10,10 +11,10 @@ biçim değişikliği yalnızca `kangal.js` / `../marks3.js` içinde yapılır.
 
 | Çizim | Dosya | Ne zaman |
 |---|---|---|
-| Ana | `svg/piton-kangal*.svg` | 64 px ve üstü. Gözlü. |
-| Küçük boy | `svg/piton-kangal-kucuk*.svg`, `svg/favicon.svg` | 48 px ve altı: favicon, sekme, bildirim. Daha az tur, kalın gövde, iri baş, gözsüz. |
-| Pullu | `svg/piton-kangal-pullu*.svg` | Büyük yüzeyler (400 px ve üstü): kapak, sahne, sosyal kapak. Pullar sitenin üçgen ağı. |
-| Kangal p (yedek) | `svg/piton-kangal-p*.svg` | Ara sıra: "p" harfinin öne çıkması gereken yerler, özel tasarımlar. Ana işaretin yerine geçmez. |
+| Ana | `svg/piton-kangal-p*.svg` | 64 px ve üstü. Gözlü. |
+| Küçük boy | `svg/piton-kangal-p-kucuk*.svg`, `svg/favicon.svg` | 48 px ve altı: favicon, sekme, bildirim. Kalın gövde, kısa küt kuyruk, gözsüz. |
+| Pullu | `svg/piton-kangal-p-pullu*.svg` | Büyük yüzeyler (400 px ve üstü): kapak, sahne. Pullar sitenin üçgen ağı. |
+| Yedek: Kangal | `svg/piton-kangal.svg`, `-kucuk`, `-pullu` | Ara sıra: rozet, desen, özel tasarımlar. |
 | Yazı | `svg/piton-yazi.svg` | Sitedeki yazı logosunun vektörü (Outfit 700, harf konumları site-v2 başlığıyla aynı). |
 | Yatay kilit | `svg/piton-yatay*.svg` | İşaret + yazı. İşaret yüksekliği yazının tam yüksekliğine eşit. |
 
@@ -23,17 +24,17 @@ Her SVG üç renkte: ek yok = `currentColor` (CSS ile renklenir), `-beyaz` = #f4
 
 - `favicon.ico` (16, 32, 48), `png/favicon-*.png`: siyah yuvarlak kare zeminde küçük boy çizim.
 - `png/apple-touch-icon.png` (180), `png/icon-192.png`, `png/icon-512.png`, `png/icon-maskable-512.png` (güvenli alan içinde).
-- `png/instagram-profil-1080.png`, `png/instagram-profil-pullu-1080.png`: profil yuvarlağına göre boşluklu.
+- `png/instagram-profil-1080.png`, `png/instagram-profil-pullu-1080.png`: profil yuvarlağına göre boşluklu. `png/yedek-instagram-profil-1080.png`: Kangal.
 - `png/piton-yatay-*.png`: 2400 px yatay kilit, koyu ve açık zemin.
-- `3b/piton-kangal.glb` (krom tüp), `3b/piton-kangal-pullu.glb` (sitenin ağ dili: düz yüzler + tel kafes),
-  `3b/piton-kangal-p.glb`. Ölçü: 2 birim genişlik, merkez orijinde.
+- `3b/piton-kangal-p.glb` (krom tüp), `3b/piton-kangal-p-pullu.glb` (sitenin ağ dili: düz yüzler + tel kafes),
+  yedek için `3b/piton-kangal.glb`, `3b/piton-kangal-pullu.glb`. Ölçü: 100 birimlik çizim alanı 2 birime iner, merkez orijinde.
 
 ## Kurallar
 
 - **Renk:** koyu zeminde #f4f2ee, açık zeminde #000. Kırmızı (#c4202f) işaretin içine girmez; yanında nokta olarak kalır.
-- **Boşluk:** işaretin çevresinde en az başın genişliği kadar boş alan (yaklaşık işaret genişliğinin %15'i).
-- **Ortalama:** baş sağa taştığı için kare alanlarda optik merkez kullanılır (sınır kutusu merkezi ile kangal merkezinin ortası). Hazır ikonlar böyle üretildi.
-- **Yapılmaz:** döndürmek, aynalamak (yılan sola bakmaz), esnetmek, kontur/gölge/degrade eklemek, gözü küçük boyda geri koymak.
+- **Boşluk:** işaretin çevresinde en az başın genişliği kadar boş alan (yaklaşık işaret yüksekliğinin %15'i).
+- **Ortalama:** Kangal p kare alanlarda sınır kutusuna göre ortalanır. Yedek Kangal'da baş sağa taştığı için optik merkez kullanılır (kutu merkezi ile kangal merkezinin ortası). Hazır ikonlar böyle üretildi.
+- **Yapılmaz:** döndürmek, aynalamak (p ters dönmez), esnetmek, kontur/gölge/degrade eklemek, gözü küçük boyda geri koymak.
 - **3B:** krom hâl ürün ve kapak anları için; pullu ağ hâli sitenin küresiyle aynı sahnede.
 
 ## Siteye bağlama (öneri)

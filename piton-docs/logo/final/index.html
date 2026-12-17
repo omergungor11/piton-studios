@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Piton işareti · Kangal</title>
+<title>Piton işareti · Kangal p</title>
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="svg/favicon.svg" type="image/svg+xml">
 <script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/loaders/SVGLoader.js": "../vendor/SVGLoader.js", "three/addons/environments/RoomEnvironment.js": "../vendor/RoomEnvironment.js", "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js" } }</script>
 <style>
@@ -33,20 +33,20 @@
   @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } .three { grid-template-columns: 1fr; } }
 </style></head>
 <body><div class="wrap">
-  <h1>Piton işareti: Kangal</h1>
-  <p>Üstten görünen, sarılmış bir piton. Tek bir merkez çizgisinden çizilir; düz ikon ve 3B gövde aynı formdur. Dosyalar ve kullanım kuralları <code>README.md</code> içinde.</p>
-  <div class="lock"><img src="svg/piton-yatay-beyaz.svg" alt="Piton yatay logo: kangal işareti ve piton yazısı"></div>
+  <h1>Piton işareti: Kangal p</h1>
+  <p>Bir piton "p" çiziyor: kuyruk sapın dibinde incelir, gövde göbeği çizip içeri kıvrılır, baş göbeğin ortasında dinlenir. Tek bir merkez çizgisinden çizilir; düz ikon ve 3B gövde aynı formdur. Yedek işaret: Kangal. Dosyalar ve kullanım kuralları <code>README.md</code> içinde.</p>
+  <div class="lock"><img src="svg/piton-yatay-beyaz.svg" alt="Piton yatay logo: kangal p işareti ve piton yazısı"></div>
 
   <h2>Çizimler</h2>
   <div class="grid">
-    <figure><div class="t"><img src="svg/piton-kangal-beyaz.svg" alt=""></div><figcaption>Ana · 64 px ve üstü</figcaption></figure>
-    <figure><div class="t"><img src="svg/piton-kangal-kucuk-beyaz.svg" alt=""></div><figcaption>Küçük boy · 48 px ve altı</figcaption></figure>
-    <figure><div class="t"><img src="svg/piton-kangal-pullu-beyaz.svg" alt=""></div><figcaption>Pullu · büyük yüzeyler, sahne</figcaption></figure>
-    <figure><div class="t"><img src="svg/piton-kangal-p-beyaz.svg" alt=""></div><figcaption>Kangal p · yedek</figcaption></figure>
-    <figure><div class="t light"><img src="svg/piton-kangal-siyah.svg" alt=""></div><figcaption>Açık zeminde</figcaption></figure>
-    <figure><div class="t light"><img src="svg/piton-kangal-kucuk-siyah.svg" alt=""></div><figcaption>Küçük boy, açık zemin</figcaption></figure>
-    <figure><div class="t light"><img src="svg/piton-kangal-pullu-siyah.svg" alt=""></div><figcaption>Pullu, açık zemin</figcaption></figure>
-    <figure><div class="t light"><img src="svg/piton-kangal-p-siyah.svg" alt=""></div><figcaption>Kangal p, açık zemin</figcaption></figure>
+    <figure><div class="t"><img src="svg/piton-kangal-p-beyaz.svg" alt=""></div><figcaption>Ana · 64 px ve üstü</figcaption></figure>
+    <figure><div class="t"><img src="svg/piton-kangal-p-kucuk-beyaz.svg" alt=""></div><figcaption>Küçük boy · 48 px ve altı</figcaption></figure>
+    <figure><div class="t"><img src="svg/piton-kangal-p-pullu-beyaz.svg" alt=""></div><figcaption>Pullu · büyük yüzeyler, sahne</figcaption></figure>
+    <figure><div class="t"><img src="svg/piton-kangal-beyaz.svg" alt=""></div><figcaption>Yedek: Kangal</figcaption></figure>
+    <figure><div class="t light"><img src="svg/piton-kangal-p-siyah.svg" alt=""></div><figcaption>Açık zeminde</figcaption></figure>
+    <figure><div class="t light"><img src="svg/piton-kangal-p-kucuk-siyah.svg" alt=""></div><figcaption>Küçük boy, açık zemin</figcaption></figure>
+    <figure><div class="t light"><img src="svg/piton-kangal-p-pullu-siyah.svg" alt=""></div><figcaption>Pullu, açık zemin</figcaption></figure>
+    <figure><div class="t light"><img src="svg/piton-kangal-pullu-siyah.svg" alt=""></div><figcaption>Yedek pullu, açık zemin</figcaption></figure>
   </div>
 
   <h2>Kullanım yerleri</h2>
@@ -59,7 +59,7 @@
 
   <h2>3B</h2>
   <div class="three"><canvas aria-label="Döndürülebilir 3B işaret"></canvas>
-    <div class="pick"><button data-k="ANA" aria-pressed="true">Krom</button><button data-k="PULLU" aria-pressed="false">Ağ (sitenin küresiyle)</button><button data-k="YEDEK" aria-pressed="false">Kangal p</button>
+    <div class="pick"><button data-k="ANA" aria-pressed="true">Krom</button><button data-k="ANA" data-mesh="1" aria-pressed="false">Ağ (sitenin küresiyle)</button><button data-k="YEDEK" aria-pressed="false">Yedek: Kangal</button>
       <p style="font-size:13px;margin:8px 0 0">Sürükleyerek döndür. GLB dosyaları <code>3b/</code> içinde.</p></div></div>
 </div>
 <script type="module">
@@ -69,7 +69,7 @@
   let cur = canvas;
   document.querySelectorAll(".pick button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll(".pick button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    stop && stop(); const c = cur.cloneNode(); cur.replaceWith(c); cur = c; stop = openViewer(c, { tube: K[b.dataset.k].tube });
+    stop && stop(); const c = cur.cloneNode(); cur.replaceWith(c); cur = c; stop = openViewer(c, { tube: { ...K[b.dataset.k].tube, mesh: !!b.dataset.mesh } });
   }));
   stop = openViewer(cur, { tube: K.ANA.tube });
 </script>

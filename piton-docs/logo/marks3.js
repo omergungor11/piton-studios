@@ -17,7 +17,7 @@ function snakeProfile(L, o) {
       const v = (s - (L - hl)) / hl;
       if (v < 0.38) return body * neck + (head - body * neck) * smooth(v / 0.38);
       const u = (v - 0.38) / 0.62;
-      return head * (nose + (1 - nose) * Math.sqrt(clamp(1 - u * u)));
+      return head * (nose + (1 - nose) * (1 - u * u)); // parabol: burna eğimi sonlu, kenar kendi üstüne katlanmaz
     }
     const neckStart = L - hl * 2.1;
     let w = body * (1 + swell * Math.sin(Math.PI * clamp(s / neckStart)));
@@ -108,16 +108,11 @@ export const p2 = makeSnake("P2a", cLine, { body: 11, swell: 0.05, tail: 70, tip
 const p2s = makeSnake("P2c", cLine, { body: 11, swell: 0.05, tail: 70, tip: 1.6, head: 14, eyeSide: 1 });
 
 // Kangal p: kuyruk sapın dibinde, gövde yukarı çıkıp göbekte içe doğru kangal olur, baş merkezde dinlenir
-const kp = (() => {
-  const stem = bezier([[30, 96], [[30, 80], [30, 62], [30, 44]], [[30, 26], [41, 15], [56, 15]]], 160);
-  const cx = 56, cy = 40, R0 = 25;
-  const coil = Array.from({ length: 500 }, (_, i) => {
-    const th = (i / 499) * Math.PI * 2 * 1.13, r = R0 - 18.2 * (th / (Math.PI * 2)) ** 1.08;
-    return [cx + r * Math.cos(-Math.PI / 2 + th), cy + r * Math.sin(-Math.PI / 2 + th), 0];
-  });
-  return resample([...stem, ...coil.slice(1)], 440);
-})();
-export const p2b = makeSnake("P2b", kp, { body: 11.5, swell: 0.08, tail: 40, tip: 1.8, head: 12.5, eyeSide: 1 });
+// Kangal p (ana işaret): sap yukarı çıkar, göbeği saat yönünde çizer, sapın yanından içeri kıvrılır;
+// boyun ve baş neredeyse düz bir yolla göbeğin ortasına uzanır (sıkı kıvrımda baş kenarı kendi üstüne katlanmasın)
+const kp = resample(bezier([[30, 96], [[30, 80], [30, 62], [30, 42]], [[30, 23], [43, 13], [57, 13]], [[72, 13], [84, 25], [84, 40]],
+  [[84, 56], [72, 67], [57, 67]], [[50, 67], [46, 61.5], [46, 54]], [[46, 44], [52, 37], [66, 36]]], 600), 460);
+export const p2b = makeSnake("P2b", kp, { body: 10, swell: 0.08, tail: 46, tip: 2.4, head: 13.5, eyeSide: 1 });
 
 /* ───────── P3 · Düğüm p (yeni) ───────── */
 // Sap yukarı çıkar, göbeği çizer, sapın ÖNÜNDEN geçip dışarı çıkar; baş sola bakar. Önden geçen bölüm 3B'de gerçekten öndedir.
@@ -152,7 +147,7 @@ export const MARKS = [
     svg: p1s.scaled(0.6, 0.8), icon: p1s.withEye, fav: p1s.flat, tube: { ...p1s.tube, mesh: true } },
   { id: "P2a", dir: "P2", name: "Kangal", note: "İki tur; aralıklar eşit, gövde dışa doğru kalınlaşır. Profil yuvarlağına tam oturur.",
     svg: p2.withEye, icon: p2.withEye, fav: p2.flat, tube: p2.tube },
-  { id: "P2b", dir: "P2", name: "Kangal p", note: "Sap yukarı çıkar, göbekte içe doğru kangal olur; baş merkezde dinlenir.",
+  { id: "P2b", dir: "P2", name: "Kangal p", note: "Sap yukarı çıkar, göbeği çizip sapın yanından içeri kıvrılır; baş göbeğin ortasında dinlenir.",
     svg: p2b.withEye, icon: p2b.withEye, fav: p2b.flat, tube: p2b.tube },
   { id: "P2c", dir: "P2", name: "Kangal · pullu", note: "Kangalın pulları üçgen ağ: sahnenin küresiyle aynı malzeme.",
     svg: p2s.scaled(0.6, 0.75), icon: p2s.withEye, fav: p2s.flat, tube: { ...p2s.tube, mesh: true } },
