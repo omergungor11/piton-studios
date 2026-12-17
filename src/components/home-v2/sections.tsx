@@ -17,7 +17,7 @@ import ServiceScene from './service-scene';
 // kalmalı: runtime (./runtime) bölümleri seçiciyle bulur. Metinler messages -> homeV2; hizmet/proje/süreç başlıkları
 // mevcut servicesList, works ve processScene anahtarlarından gelir (çoğaltılmaz).
 
-const ARROW = (
+export const ARROW = (
   <svg className="text-link__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
     <path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.4" />
   </svg>
@@ -26,14 +26,14 @@ const ARROW = (
 type WaKey = 'default' | 'about' | 'services' | 'service' | 'project' | 'process' | 'projects' | 'person';
 
 /** Ekrandaki öğenin WhatsApp konusu ve hazır mesajı; alt çerçevedeki düğme okur (runtime/chrome/section-whatsapp.ts). */
-async function waProps() {
+export async function waProps() {
   const t = await getTranslations('homeV2.wa');
   return (key: WaKey, title = '') => ({ 'data-wa': t(`${key}.topic`, { title }), 'data-wa-message': t(`${key}.message`, { title }) });
 }
-const waLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+export const waLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 
 /** Yeni proje sayfası hazır olanlar ona, diğerleri mevcut detay sayfasına gider. */
-const projectHref = (locale: Locale, slug: string) =>
+export const projectHref = (locale: Locale, slug: string) =>
   Object.hasOwn(PROJECT_SAMPLES, slug) ? `${getPathname({ locale, href: '/v2' })}/${slug}` : getPathname({ locale, href: { pathname: '/projects/[slug]', params: { slug } } });
 
 export async function Hero() {
@@ -328,14 +328,14 @@ export async function River() {
 }
 
 /** Muhatap: kodla üretilen 3B büst (runtime/visuals/persona.ts) ve tek cümle. */
-export async function Person() {
+export async function Person({ n = 6 }: { n?: number }) {
   const t = await getTranslations('homeV2.person');
   const home = await getTranslations('homeV2');
   const wa = await waProps();
   return (
     <section className="home-section persona" id="person" data-insight-name={t('label')} data-autoscroll-pace="0.8" data-autoscroll-stop="3" {...wa('person')}>
       <p className="section-label">
-        <span>06</span>
+        <span>{String(n).padStart(2, '0')}</span>
         {t('label')}
       </p>
       <div className="persona__copy">

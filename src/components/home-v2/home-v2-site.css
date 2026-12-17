@@ -51,6 +51,9 @@
   .hv2 .footer__tagline {
     translate: 0 -1.4em;
   }
+  .hv2 .footer__middle {
+    translate: 0 -2.75rem;
+  }
 }
 
 /* Kaydırmayı Lenis durdurur. body'de kalan bir overflow: hidden (menü, preloader kilidi) proje kartlarının sticky yığılmasını bozar. */

@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "blog": "Blog",
+    "pricing": "Pricing"
+  },
+  "write": "Message on WhatsApp",
+  "all": "All projects",
+  "services": {
+    "location": "{count} services · 3 languages",
+    "statement": "First we talk about the need. Then we pick the right service.",
+    "open": "Services",
+    "line1": "{count} services,",
+    "line2": "one table.",
+    "listTitle1": "Whatever you need,",
+    "listTitle2": "it starts here.",
+    "more": "View the service",
+    "price": "Price range",
+    "ruler": {
+      "label": "Budget",
+      "title": "Drag your budget, see what it covers.",
+      "input": "Your budget",
+      "fits": "Can start with this budget",
+      "start": "Below this range",
+      "none": "Let’s talk about a small scope for this budget.",
+      "cta": "Get a quote for this budget",
+      "message": "Hello, my budget is around {budget}. I would like to talk through suitable options.",
+      "note": "These are starting ranges; the final price is set together with the scope."
+    },
+    "impact": "What changes",
+    "end": "Let’s find out which one fits you.",
+    "impactTitle": "What changes after launch?"
+  },
+  "projects": {
+    "location": "Since 2021",
+    "statement": "Some are client work, some are concepts. We always say which is which.",
+    "open": "Projects",
+    "line1": "{count} projects,",
+    "line2": "six fields.",
+    "stream": "Stream",
+    "streamTitle": "Move it by hand.",
+    "index": "Index",
+    "indexTitle": "{count} projects, one list.",
+    "filter": "Filter by field",
+    "allAreas": "All",
+    "shown": "Showing {count} projects",
+    "end": "Let the next one be yours."
+  },
+  "about": {
+    "location": "Northern Cyprus and Türkiye",
+    "statement": "You have an idea in mind. We take it live.",
+    "open": "Studio",
+    "line1": "Since 2021,",
+    "line2": "at the same table.",
+    "values": "How we work",
+    "valuesTitle1": "Four promises,",
+    "valuesTitle2": "on every project.",
+    "years": "Years",
+    "yearsTitle": "From day one to today, year by year",
+    "yearsNote": "A few projects from each year. The full list is on the projects page.",
+    "more": "+{count} more projects",
+    "areas": "What we do",
+    "areasTitle": "Six fields, one team.",
+    "clients": "Who we have worked with",
+    "selection": "Selection"
+  }
+}

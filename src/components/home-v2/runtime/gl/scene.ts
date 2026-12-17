@@ -11,7 +11,7 @@
  * the file. Client-only module (loaded through src/runtime/boot.ts).
  */
 /* eslint-disable */
-import { LinearFilter as OrbLinear, MirroredRepeatWrapping as OrbMirror, Texture as OrbTexture } from "three";
+import { LinearFilter as OrbLinear, MirroredRepeatWrapping as OrbMirror, RepeatWrapping as OrbRepeat, Texture as OrbTexture } from "three";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import * as $8 from "three";
 import {
@@ -686,6 +686,12 @@ function dq() {
         uniform sampler2D u_project;   // Piton: proje sayfası, kürenin içinden görünen ekran görüntüsü
         uniform vec2 u_projectFit;     // görüntünün küreyi kaplama oranı (x: en/boy düzeltmesi, y: yakınlık)
         uniform vec2 u_projectAt;      // görüntüde kürenin ortasına gelen nokta
+        uniform float u_projectRows;   // Piton: projeler sayfası, görüntü yerine bu kadar sıralı ekran görüntüsü duvarı (0: tek görüntü)
+        uniform float u_projectFlow;   // duvarın aktığı yol; komşu sıralar ters yöne gider
+        vec2 wallUv(vec2 uv) {
+            if (u_projectRows < 0.5) return uv;
+            return uv + vec2((mod(floor(uv.y * u_projectRows), 2.0) * 2.0 - 1.0) * u_projectFlow, 0.0);
+        }
         uniform float u_projectMix;    // 0: anasayfa küresi (görüntü yok)
         uniform float u_projectLight;  // küre büyürken görüntü kararır: üstüne gelen cümle okunur
         uniform float u_bleed; // the light rising at the end of a page (awkShaderBackground.js, bleed): caught on the lower rim
@@ -785,9 +791,9 @@ function dq() {
             vec2 look = normal.xy * bulge * vec2(u_projectFit.x, 1.0) + vec2(sin(u_rotationY), -sin(u_rotationX)) * 0.04;
             vec2 part = normal.xy * rim * rim * 0.05;
             vec3 shot = vec3(
-                texture2D(u_project, u_projectAt + look - part).r,
-                texture2D(u_project, u_projectAt + look).g,
-                texture2D(u_project, u_projectAt + look + part).b);
+                texture2D(u_project, wallUv(u_projectAt + look - part)).r,
+                texture2D(u_project, wallUv(u_projectAt + look)).g,
+                texture2D(u_project, wallUv(u_projectAt + look + part)).b);
             float edge = smoothstep(0.35, 1.0, rim);
             vec3 glass = shot * u_projectLight * (1.0 - 0.85 * edge) + reflectedColor * (0.16 + 0.9 * edge);
             gl_FragColor = vec4(glass, u_alpha * fill);
@@ -862,6 +868,8 @@ function dq() {
       u_project: { value: null },
       u_projectFit: { value: new be(1, 0.5) },
       u_projectAt: { value: new be(0.5, 0.5) },
+      u_projectRows: { value: 0 },
+      u_projectFlow: { value: 0 },
       u_projectMix: { value: 0 },
       u_projectLight: { value: 1 },
       ...Sr,
@@ -931,6 +939,7 @@ function loadOrbProject() {
   const hero = document.querySelector("[data-orb-project]"),
     src = hero?.dataset.orbProject;
   if (!src) return;
+  if (src.includes(",")) return loadOrbWall(src.split(","));
   const img = new Image();
   img.onload = () => {
     const t = new OrbTexture(img);
@@ -939,6 +948,33 @@ function loadOrbProject() {
     Ac();
   };
   img.src = src;
+}
+/** Piton: virgüllü liste verilirse (projeler sayfası) küre, sıraları ters yöne akan bir ekran görüntüsü duvarı taşır. */
+function loadOrbWall(list) {
+  const rows = 4,
+    cols = Math.floor(list.length / rows),
+    w = 384,
+    h = 240,
+    gap = 12,
+    wall = document.createElement("canvas");
+  ((wall.width = cols * (w + gap)), (wall.height = rows * (h + gap)));
+  const ctx = wall.getContext("2d"),
+    t = new OrbTexture(wall);
+  ((ctx.fillStyle = "#0b0b0d"), ctx.fillRect(0, 0, wall.width, wall.height));
+  ((t.minFilter = OrbLinear), (t.wrapS = t.wrapT = OrbRepeat), (t.generateMipmaps = !1), (t.colorSpace = ""));
+  ((Rt.uniforms.u_project.value = t), Rt.uniforms.u_projectAt.value.set(0.5, 0.5), Rt.uniforms.u_projectFit.value.set(wall.height / wall.width, 0.72), (Rt.uniforms.u_projectRows.value = rows));
+  list.slice(0, rows * cols).forEach((src, i) => {
+    const img = new Image();
+    img.onload = () => {
+      const x = (i % cols) * (w + gap) + gap / 2,
+        y = Math.floor(i / cols) * (h + gap) + gap / 2,
+        part = Math.min(img.naturalWidth, (img.naturalHeight * w) / h);
+      (ctx.save(), ctx.beginPath(), ctx.roundRect(x, y, w, h, 14), ctx.clip());
+      (ctx.drawImage(img, (img.naturalWidth - part) / 2, 0, part, img.naturalHeight, x, y, w, h), ctx.restore());
+      ((t.needsUpdate = !0), Ac());
+    };
+    img.src = src;
+  });
 }
 function fq() {
   if (!ce || !tn || !Lt) return;
@@ -1069,6 +1105,7 @@ function UL(s) {
     Vq();
     try {
       Rt && (Rt.uniforms.u_time.value += 0.05);
+      Rt && Rt.uniforms.u_projectRows.value && !hv2Root().classList.contains("reduce-motion") && (Rt.uniforms.u_projectFlow.value = (performance.now() / 8e4) % 1);
     } catch (e) {
       console.error("Error updating shader uniforms:", e);
     }

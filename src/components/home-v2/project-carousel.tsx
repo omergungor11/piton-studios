@@ -21,7 +21,7 @@ const wrap = (i: number, n: number) => ((i % n) + n) % n;
  * Proje sayfasının sonundaki seçki: kartlar ziyaretçinin çevresinde kavis yapar (yandakiler yaklaşır), sonsuz döner.
  * Sürükleme, yatay tekerlek ve ok tuşları; dikey kaydırma sayfada kalır. Kartlar gerçek bağlantıdır.
  */
-export default function ProjectCarousel({ items, allHref }: { items: CarouselProject[]; allHref: string }) {
+export default function ProjectCarousel({ items, allHref, allLabel = 'Tüm projeler' }: { items: CarouselProject[]; allHref: string; allLabel?: string }) {
   const n = items.length;
   const stage = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
@@ -193,7 +193,7 @@ export default function ProjectCarousel({ items, allHref }: { items: CarouselPro
         <span className="carousel__count">{pad(active + 1)} / {pad(n)}</span>
       </div>
       <p>
-        <a href={allHref} className="text-link carousel__all">Tüm projeler</a>
+        <a href={allHref} className="text-link carousel__all">{allLabel}</a>
       </p>
     </div>
   );

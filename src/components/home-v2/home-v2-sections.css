@@ -102,6 +102,11 @@
   display: block;
 }
 
+.hv2 .service-slot {
+  display: block;
+  height: 100%;
+}
+
 /* Süreç ikonları */
 .hv2 .step-icon {
   display: block;

@@ -3,20 +3,24 @@
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { locales } from '@/i18n/config';
+import { getPathname } from '@/i18n/navigation';
 
-const LOCALE_PREFIX = new RegExp(`^/(${locales.join('|')})(?=/|$)`);
+/** Anasayfanın motorunu (runtime) kullanan iç sayfalar; yeni sayfa taşındıkça buraya eklenir. */
+const ENGINE_PAGES = new Set(
+  locales.flatMap((locale) => (['/services', '/projects', '/about'] as const).map((href) => getPathname({ locale, href }))),
+);
+const V2 = new RegExp(`^/(${locales.join('|')})/v2(/|$)`);
 
 /**
- * Sitenin genel katmanlari (layout.tsx) icin: bu yol /v2 mi? Layout NextIntlClientProvider disinda oldugundan
- * next-intl'in usePathname'i kullanilamaz; ham yoldan dil oneki atilir. /v2 tum dillerde ayni yoldur (i18n/routing.ts).
+ * Sitenin genel katmanlari (layout.tsx) icin: bu yol anasayfa motorunu mu kullaniyor? Layout NextIntlClientProvider
+ * disinda oldugundan next-intl'in usePathname'i kullanilamaz, ham yola bakilir.
  */
 export function useIsHomeV2() {
-  const pathname = usePathname();
-  const path = pathname.replace(LOCALE_PREFIX, '').replace(/\/$/, '');
-  return path === '/v2' || path.startsWith('/v2/');
+  const path = usePathname().replace(/\/$/, '');
+  return V2.test(path) || ENGINE_PAGES.has(path);
 }
 
-/** /v2 (dev-only prototip) kendi kaydirma dongusunu ve yukleme ekranini getirir; sitenin genel katmanlari orada render edilmez. */
+/** Motorlu sayfalar kendi kaydirma dongusunu ve yukleme ekranini getirir; sitenin genel katmanlari orada render edilmez. */
 export default function NotOnV2({ children }: { children: ReactNode }) {
   return useIsHomeV2() ? null : <>{children}</>;
 }

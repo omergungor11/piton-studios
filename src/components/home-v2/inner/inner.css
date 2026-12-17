@@ -1,0 +1,343 @@
+/* İç sayfaların anasayfada karşılığı olmayan parçaları (inner/*.tsx). */
+.hv2 .inner-hero .hero__title {
+  max-width: 13ch;
+}
+
+.hv2 .inner-step__text {
+  max-width: 30ch;
+  margin: 0 0 1.5rem;
+  font-size: var(--type-small);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.hv2 .inner-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+/* Fiyat bandı olmayan hizmette bağlantı yine sağda durur. */
+.hv2 .service__tags + .service__more {
+  justify-self: end;
+  grid-column: -2 / -1;
+}
+.hv2 .about__copy p + p {
+  margin-top: 1.25rem;
+}
+
+/* Bütçe cetveli */
+.hv2 .ruler {
+  --edge: 1.5rem;
+  margin-top: clamp(2.5rem, 7vh, 5rem);
+}
+.hv2 .ruler__value {
+  width: max-content;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  /* Rakam çizgiyi izler, kenarda içeride kalır. */
+  margin-left: calc(var(--at) * 100%);
+  transform: translateX(calc(var(--at) * -100%));
+}
+.hv2 .ruler__field {
+  position: relative;
+  padding: 1rem 0 4rem;
+}
+.hv2 .ruler__bands {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .ruler__band {
+  opacity: 0.42;
+  transition: opacity 0.35s var(--ease-out);
+}
+.hv2 .ruler__band.is-on {
+  opacity: 1;
+}
+.hv2 .ruler__band p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.6rem;
+  font-size: var(--type-body);
+}
+.hv2 .ruler__price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hv2 .ruler__bar {
+  position: relative;
+  display: block;
+  height: 1.5rem;
+}
+.hv2 .ruler__bar::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--rule);
+}
+.hv2 .ruler__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc((1 - var(--to)) * 100%) 0 calc(var(--from) * 100%);
+  border-radius: 1rem;
+  background:
+    radial-gradient(6rem 3rem at calc((var(--at) - var(--from)) / (var(--to) - var(--from)) * 100%) 50%, rgb(255 255 255 / 0.95), transparent 75%),
+    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.12));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), inset 0 1px 1px rgb(255 255 255 / 0.5);
+}
+.hv2 .ruler__band.is-open .ruler__bar::after {
+  mask: linear-gradient(90deg, #000 55%, transparent);
+}
+.hv2 .ruler__line {
+  position: absolute;
+  top: 0;
+  bottom: 2.6rem;
+  left: calc(var(--at) * 100%);
+  width: 1px;
+  background: linear-gradient(transparent, #fff 12%);
+  box-shadow: 0 0 16px 1px rgb(255 255 255 / 0.55);
+  pointer-events: none;
+}
+.hv2 .ruler__input {
+  position: absolute;
+  inset: auto calc(var(--edge) * -1) 0;
+  width: calc(100% + var(--edge) * 2);
+  height: 3rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.hv2 .ruler__input:active {
+  cursor: grabbing;
+}
+.hv2 .ruler__input::-webkit-slider-runnable-track {
+  height: 1px;
+  margin-inline: var(--edge);
+  background: var(--rule);
+  overflow: visible;
+}
+.hv2 .ruler__input::-moz-range-track {
+  height: 1px;
+  background: var(--rule);
+}
+.hv2 .ruler__input::-webkit-slider-thumb {
+  appearance: none;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem calc(var(--edge) * -1) 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.95), transparent 22%),
+    radial-gradient(circle at 50% 50%, #17171a 45%, #4b4d54 68%, #fff 71%, transparent 73%);
+  box-shadow: 0 10px 28px -8px #000;
+}
+.hv2 .ruler__input::-moz-range-thumb {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.95), #17171a 24%, #4b4d54);
+}
+.hv2 .ruler__input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 2rem;
+}
+.hv2 .ruler__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.hv2 .ruler__foot p {
+  max-width: 44rem;
+  margin: 0;
+  font-size: var(--type-lead);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.hv2 .ruler__note {
+  margin: 1.5rem 0 0;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+
+/* Proje dizini */
+.hv2 .index__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: clamp(2rem, 6vh, 4rem) 0 2.5rem;
+}
+.hv2 .index__filters .btn-white.btn-glass {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+.hv2 .index__filters button span {
+  color: rgb(250 250 250 / 0.65);
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .index__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .index__row {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) auto;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  padding: 1.1rem 0;
+  border-top: var(--line) solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s, padding-left 0.5s var(--ease-out);
+}
+.hv2 .index__title {
+  font-size: var(--type-title);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.hv2 .index__kind,
+.hv2 .index__year {
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .index__year {
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .index__row:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .hv2 .index__list.has-hover .index__row {
+    opacity: 0.35;
+  }
+  .hv2 .index__list .index__row:hover {
+    opacity: 1;
+    padding-left: 1.5rem;
+  }
+}
+.hv2 .index__peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: min(26vw, 26rem);
+  pointer-events: none;
+}
+.hv2 .index__peek img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--media-radius);
+  box-shadow: 0 30px 70px -20px #000, 0 0 0 1px rgb(255 255 255 / 0.14);
+  margin: 1.5rem 0 0 1.5rem;
+  animation: index-peek 0.45s var(--ease-out);
+}
+@keyframes index-peek {
+  from {
+    clip-path: polygon(50% 50%, 50% 50%, 50% 50%);
+  }
+  to {
+    clip-path: polygon(50% -110%, 190% 130%, -90% 130%);
+  }
+}
+.hv2.reduce-motion .index__peek img {
+  animation: none;
+}
+
+/* Alanlar ve rakamlar */
+.hv2 .inner-areas__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 5vh, 3.5rem) clamp(1.5rem, 4vw, 4rem);
+  margin: clamp(3rem, 9vh, 6rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-areas__list h3 {
+  margin: 0 0 0.6rem;
+  font-size: var(--type-title);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.hv2 .inner-areas__list p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+.hv2 .inner-areas__numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: clamp(3rem, 10vh, 7rem) 0 0;
+}
+.hv2 .inner-areas__numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.hv2 .inner-areas__numbers dd {
+  margin: 0;
+  font-size: var(--type-display-lg);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.hv2 .inner-areas__numbers dt {
+  margin-top: 0.6rem;
+  font-size: var(--type-body);
+}
+.hv2 .inner-areas__clients {
+  margin: 3rem 0 0;
+  font-size: var(--type-lead);
+  line-height: 1.4;
+}
+.hv2 .inner-areas__clients span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: var(--type-small);
+  opacity: 0.65;
+}
+
+@media screen and (max-width: 899px) {
+  .hv2 .ruler__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hv2 .ruler__band p {
+    font-size: var(--type-small);
+  }
+  .hv2 .index__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .hv2 .index__kind {
+    grid-row: 2;
+  }
+  .hv2 .index__peek {
+    display: none;
+  }
+  .hv2 .inner-areas__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hv2 .inner-areas__numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

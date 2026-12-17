@@ -1,0 +1,80 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
+
+export interface IndexRow {
+  slug: string;
+  title: string;
+  kind: string;
+  year: string;
+  href: string;
+  image?: string;
+  areas: string[];
+}
+
+/** Bütün projeler: alana göre süzülür; imleç bir satıra gelince ekran görüntüsü imleci izler. Süzülen satırlar DOM'da kalır. */
+export default function ProjectIndex({ rows, areas, copy }: { rows: IndexRow[]; areas: { key: string; label: string; count: number }[]; copy: { all: string; filter: string; shown: string } }) {
+  const [area, setArea] = useState<string | null>(null);
+  const [hover, setHover] = useState<IndexRow | null>(null);
+  const peek = useRef<HTMLDivElement>(null);
+  const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  const visible = rows.filter((row) => !area || row.areas.includes(area)).length;
+
+  // Süzünce sayfa kısalır; motorun ölçüleri tazelensin.
+  useEffect(() => {
+    window.dispatchEvent(new Event('resize'));
+  }, [area]);
+
+  useEffect(() => {
+    if (!hover) return;
+    let raf = 0;
+    const step = () => {
+      const p = pos.current;
+      p.x += (p.tx - p.x) * 0.16;
+      p.y += (p.ty - p.y) * 0.16;
+      if (peek.current) peek.current.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${((p.tx - p.x) * 0.03).toFixed(2)}deg)`;
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [hover]);
+
+  const onMove = (event: PointerEvent) => {
+    if (event.pointerType === 'touch') return;
+    const p = pos.current;
+    p.tx = event.clientX;
+    p.ty = event.clientY;
+    if (!hover) Object.assign(p, { x: p.tx, y: p.ty });
+    const slug = (event.target as Element).closest<HTMLElement>('[data-slug]')?.dataset.slug;
+    if (slug !== hover?.slug) setHover(rows.find((row) => row.slug === slug && row.image) ?? null);
+  };
+
+  return (
+    <div className="index" onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
+      <div className="index__filters" role="group" aria-label={copy.filter}>
+        {[{ key: '', label: copy.all, count: rows.length }, ...areas].map((item) => (
+          <button key={item.key} type="button" className={`btn-white btn-glass${(area ?? '') === item.key ? '' : ' btn-glass--quiet'}`} aria-pressed={(area ?? '') === item.key} onClick={() => setArea(item.key || null)}>
+            {item.label} <span>{item.count}</span>
+          </button>
+        ))}
+      </div>
+      <p className="visually-hidden" aria-live="polite">{copy.shown.replace('{count}', String(visible))}</p>
+      <ul className={`index__list${hover ? ' has-hover' : ''}`}>
+        {rows.map((row) => (
+          <li key={row.slug} hidden={!!area && !row.areas.includes(area)}>
+            <a href={row.href} data-slug={row.slug} className="index__row">
+              <span className="index__title">{row.title}</span>
+              <span className="index__kind">{row.kind}</span>
+              <span className="index__year">{row.year}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div ref={peek} className={`index__peek${hover ? ' is-on' : ''}`} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {hover?.image ? <img key={hover.slug} src={hover.image} alt="" /> : null}
+      </div>
+    </div>
+  );
+}
