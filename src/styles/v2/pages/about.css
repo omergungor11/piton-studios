@@ -1,0 +1,587 @@
+/* site-v2 · Hakkımızda (paket: about). Bütün seçiciler .v2 altında ve .v2-about- önekli. */
+
+/* ================= Açılış: piton sıkıyor ================= */
+.v2 .v2-about-squeeze {
+  position: relative;
+  height: 320vh;
+  height: 320svh;
+  background: var(--v2-bg);
+  color: var(--v2-fg);
+}
+.v2 .v2-about-squeeze__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  /* Sticky kendi yığın bağlamını açar: screen karışımının arka planı bu zemin olur. */
+  background: var(--v2-bg);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: end;
+  padding: var(--v2-header-clear) var(--v2-gutter) calc(var(--v2-inset) + var(--v2-frame-h) + 48px);
+}
+.v2 .v2-about-squeeze__globe {
+  position: absolute;
+  top: 50%;
+  /* Sağ üstteki menü sütunundan (~140px) uzak dursun. */
+  right: calc(var(--v2-gutter) + clamp(80px, 10vw, 160px));
+  width: min(80svh, 52vw);
+  aspect-ratio: 1;
+  transform: translateY(-46%);
+  pointer-events: none;
+  /* Kaynak karelerin zemini saf siyah; screen karışımı zemini yüzey rengine bırakır (kenarda kutu görünmez).
+     Karışım kapsayıcıda: transform'lu kapsayıcı kendi grubunu açtığı için çocuklarda etkisiz kalırdı. */
+  mix-blend-mode: screen;
+}
+.v2 .v2-about-squeeze__globe :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.v2 .v2-about-squeeze__globe canvas {
+  opacity: 0;
+}
+.v2 .v2-about-squeeze__globe[data-ready] canvas {
+  opacity: 1;
+}
+.v2 .v2-about-squeeze__globe[data-ready] img {
+  visibility: hidden;
+}
+
+/* Cümleler üst üste aynı hücrede; yalnız biri görünür. Geçiş bulanıklıkla örtülür (iki metin yan yana okunmasın). */
+.v2 .v2-about-squeeze__line {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  margin: 0;
+  max-width: 11ch;
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-display);
+  line-height: 0.98;
+  letter-spacing: var(--v2-track-display);
+  text-wrap: balance;
+}
+.v2 .v2-about-squeeze__line > span {
+  grid-area: 1 / 1;
+  align-self: end;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.12em);
+  transition:
+    opacity 420ms var(--v2-ease-out),
+    filter 420ms var(--v2-ease-out),
+    transform 420ms var(--v2-ease-out);
+}
+.v2 .v2-about-squeeze__line > span[data-on] {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+.v2 .v2-about-squeeze__line > span[data-last] {
+  font-size: 1.5em;
+  line-height: 0.9;
+}
+
+@media (max-width: 899px) {
+  .v2 .v2-about-squeeze {
+    height: 260svh;
+  }
+  .v2 .v2-about-squeeze__pin {
+    grid-template-columns: 1fr;
+  }
+  .v2 .v2-about-squeeze__globe {
+    top: calc(var(--v2-header-clear) - 24px);
+    right: auto;
+    left: 50%;
+    width: min(100vw - 2 * var(--v2-gutter), 52svh);
+    transform: translateX(-50%);
+  }
+  .v2 .v2-about-squeeze__line {
+    max-width: 13ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2 .v2-about-squeeze {
+    height: auto;
+  }
+  .v2 .v2-about-squeeze__pin {
+    position: relative;
+  }
+  .v2 .v2-about-squeeze__line > span {
+    transition: none;
+    opacity: 0;
+    filter: none;
+    transform: none;
+  }
+  .v2 .v2-about-squeeze__line > span[data-last] {
+    opacity: 1;
+  }
+  .v2 .v2-about-squeeze__globe canvas {
+    display: none;
+  }
+  .v2 .v2-about-squeeze__globe[data-ready] img {
+    visibility: visible;
+  }
+}
+
+/* ================= Stüdyo (açık) ================= */
+.v2 .v2-about-studio {
+  display: grid;
+  gap: clamp(96px, 12vw, 200px);
+}
+.v2 .v2-about-studio__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px var(--v2-gutter);
+  align-items: start;
+}
+.v2 .v2-about-studio__h1 {
+  max-width: 14ch;
+}
+.v2 .v2-about-studio__story {
+  display: grid;
+  gap: 20px;
+  max-width: 46ch;
+  padding-top: 0.6em;
+  color: var(--v2-fg-muted);
+}
+.v2 .v2-about-studio__story .v2-lead {
+  color: var(--v2-fg);
+}
+.v2 .v2-about-studio__story p {
+  margin: 0;
+}
+.v2 .v2-about-studio__quote {
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--v2-line);
+  color: var(--v2-fg);
+}
+.v2 .v2-about-studio__quote p {
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-lead);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.v2 .v2-about-studio__quote cite {
+  display: block;
+  margin-top: 10px;
+  font-size: var(--v2-t-small);
+  font-style: normal;
+}
+
+/* Değerler: sıra değil, numarasız; ince çizgili iki sütun. */
+.v2 .v2-about-values,
+.v2 .v2-about-founder,
+.v2 .v2-about-clients {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px var(--v2-gutter);
+  align-items: start;
+}
+.v2 .v2-about-values__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--v2-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .v2-about-values__list li {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--v2-line);
+}
+.v2 .v2-about-values__list p {
+  max-width: 38ch;
+  margin: 0;
+}
+
+.v2 .v2-about-founder__body {
+  display: grid;
+  gap: 14px;
+  max-width: 52ch;
+}
+.v2 .v2-about-founder__body p {
+  margin: 0;
+}
+.v2 .v2-about-founder__name {
+  line-height: 1;
+}
+.v2 .v2-about-founder__body .v2-lead {
+  max-width: 46ch;
+  margin-top: 10px;
+}
+
+.v2 .v2-about-clients__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-title);
+  line-height: 1.25;
+  letter-spacing: var(--v2-track-title);
+}
+.v2 .v2-about-clients__list li:not(:last-child)::after {
+  content: '/';
+  margin: 0 0.4em;
+  color: var(--v2-fg-faint);
+}
+
+/* ================= Rakamlar + yıllar (koyu) ================= */
+.v2 .v2-about-work {
+  display: grid;
+  gap: clamp(96px, 12vw, 200px);
+}
+.v2 .v2-about-numbers {
+  display: grid;
+  gap: 24px;
+}
+.v2 .v2-about-numbers > h2 {
+  max-width: 18ch;
+}
+.v2 .v2-about-numbers__desc {
+  margin: 0;
+}
+.v2 .v2-about-numbers__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--v2-gutter);
+  margin: clamp(32px, 5vw, 72px) 0 0;
+}
+.v2 .v2-about-numbers__list > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--v2-line);
+}
+.v2 .v2-about-numbers__list dt {
+  display: grid;
+  gap: 2px;
+  font-size: var(--v2-t-small);
+}
+.v2 .v2-about-numbers__label {
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-body);
+}
+.v2 .v2-about-numbers__list dd {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-giant);
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.v2 .v2-about-years__head {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(48px, 6vw, 96px);
+}
+.v2 .v2-about-years__head > h2 {
+  max-width: 16ch;
+}
+.v2 .v2-about-years__head p {
+  margin: 0;
+}
+
+.v2 .v2-about-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--v2-gutter);
+  align-items: start;
+}
+.v2 .v2-about-ledger__aside {
+  position: sticky;
+  top: calc(var(--v2-header-clear) + 2vh);
+  display: grid;
+  gap: 20px;
+}
+.v2 .v2-about-ledger__year {
+  display: grid;
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-giant);
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+.v2 .v2-about-ledger__year > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(40%);
+  transition:
+    opacity 300ms var(--v2-ease-out),
+    transform 500ms var(--v2-ease-out);
+}
+.v2 .v2-about-ledger__year > span[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.v2 .v2-about-ledger__count {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-lead);
+  line-height: 1.25;
+}
+/* Her proje bir nokta: eski yıllar soluk, bu yıl tam, gelecek yıllar yalnız çizgi. */
+.v2 .v2-about-ledger__dots {
+  display: grid;
+  grid-template-columns: repeat(17, 10px);
+  gap: 6px;
+}
+.v2 .v2-about-ledger__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--v2-line);
+  transition:
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.v2 .v2-about-ledger__dots i[data-s='old'] {
+  background: var(--v2-fg-faint);
+  box-shadow: none;
+}
+.v2 .v2-about-ledger__dots i[data-s='new'] {
+  background: var(--v2-fg);
+  box-shadow: none;
+}
+
+.v2 .v2-about-ledger__years {
+  display: grid;
+  gap: clamp(72px, 8vw, 128px);
+}
+.v2 .v2-about-ledger__block {
+  display: grid;
+  gap: 28px;
+}
+.v2 .v2-about-ledger__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 8px 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--v2-line);
+}
+.v2 .v2-about-ledger__head p {
+  margin: 0;
+}
+.v2 .v2-about-ledger__note {
+  grid-column: 1 / -1;
+  max-width: 56ch;
+  color: var(--v2-fg-muted);
+}
+.v2 .v2-about-ledger__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 28px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .v2-about-ledger__tile {
+  display: grid;
+  gap: 4px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.v2 .v2-about-ledger__tile .v2-thumb {
+  margin-bottom: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 300ms var(--v2-ease-out);
+}
+.v2 .v2-about-ledger__name {
+  font-family: var(--v2-font-display);
+  font-size: 16px;
+  line-height: 1.25;
+}
+.v2 .v2-about-ledger__kind {
+  overflow: hidden;
+  color: var(--v2-fg-muted);
+  font-size: 13px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2 .v2-about-ledger__tile:hover .v2-thumb {
+    transform: scale(1.03);
+  }
+  .v2 .v2-about-ledger__tile:hover .v2-about-ledger__name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+}
+.v2 .v2-about-ledger__tile:active .v2-thumb {
+  transform: scale(0.98);
+}
+
+/* Yılın kareleri ekrana girerken açılır (JS hazırsa; yoksa ve hareket azaltmada hep açık). */
+@media (prefers-reduced-motion: no-preference) {
+  .v2 .v2-about-ledger[data-armed] .v2-about-ledger__block:not([data-shown]) li {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  .v2 .v2-about-ledger__block li {
+    transition:
+      opacity 500ms var(--v2-ease-out),
+      transform 600ms var(--v2-ease-out);
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2 .v2-about-ledger__year > span,
+  .v2 .v2-about-ledger__dots i {
+    transition: none;
+  }
+}
+
+/* ================= Yetenekler (açık) ================= */
+.v2 .v2-about-caps__head {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(48px, 6vw, 96px);
+}
+.v2 .v2-about-caps__head > h2 {
+  max-width: 16ch;
+}
+.v2 .v2-about-caps__head p {
+  margin: 0;
+}
+.v2 .v2-about-areas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--v2-line);
+}
+.v2 .v2-about-areas__row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+  gap: 12px var(--v2-gutter);
+  align-items: baseline;
+  padding: 28px 0;
+  border-top: 1px solid var(--v2-line);
+}
+.v2 .v2-about-areas__row p {
+  margin: 0;
+}
+.v2 .v2-about-areas__desc {
+  max-width: 40ch;
+  color: var(--v2-fg-muted);
+}
+.v2 .v2-about-areas__works {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-size: var(--v2-t-small);
+}
+.v2 .v2-about-areas__works .v2-link {
+  min-height: 32px;
+  background-size: 100% 1px;
+  background-image: linear-gradient(var(--v2-line), var(--v2-line));
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2 .v2-about-areas__works .v2-link:hover {
+    background-image: linear-gradient(currentColor, currentColor);
+  }
+}
+
+.v2 .v2-about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 0;
+  margin: clamp(56px, 7vw, 112px) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--v2-font-display);
+  letter-spacing: var(--v2-track-title);
+}
+.v2 .v2-about-tags li {
+  margin-right: 0.6em;
+  /* Yazı boyu kullanım sayısıyla orantılı (açıklama metni "çip büyüklüğü"nü anlatıyor). */
+  font-size: calc(18px + var(--w, 0) * clamp(18px, 3.2vw, 46px));
+  line-height: 1.15;
+}
+.v2 .v2-about-tags sup {
+  margin-left: 0.15em;
+  color: var(--v2-fg-muted);
+  font-family: var(--v2-font-body);
+  font-size: 12px;
+  letter-spacing: 0;
+  vertical-align: 0.9em;
+}
+
+/* ================= Dar ekran ================= */
+@media (max-width: 899px) {
+  .v2 .v2-about-studio__intro,
+  .v2 .v2-about-values,
+  .v2 .v2-about-founder,
+  .v2 .v2-about-clients,
+  .v2 .v2-about-ledger,
+  .v2 .v2-about-areas__row {
+    grid-template-columns: 1fr;
+  }
+  .v2 .v2-about-values__list {
+    grid-template-columns: 1fr;
+  }
+  .v2 .v2-about-numbers__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px var(--v2-gutter);
+  }
+  .v2 .v2-about-numbers__list dd {
+    font-size: clamp(72px, 22vw, 120px);
+  }
+  /* Sayaç dar ekranda üstte yapışkan ince bir şerit olur. */
+  .v2 .v2-about-ledger__aside {
+    top: 0;
+    z-index: 2;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 6px 16px;
+    margin-inline: calc(-1 * var(--v2-gutter));
+    padding: calc(var(--v2-inset) + 52px) var(--v2-gutter) 14px;
+    background: var(--v2-bg);
+    border-bottom: 1px solid var(--v2-line);
+  }
+  .v2 .v2-about-ledger__year {
+    font-size: 44px;
+  }
+  .v2 .v2-about-ledger__count {
+    font-size: var(--v2-t-small);
+  }
+  .v2 .v2-about-ledger__dots {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(34, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .v2 .v2-about-ledger__dots i {
+    width: auto;
+    height: 6px;
+    border-radius: 3px;
+  }
+  .v2 .v2-about-ledger__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+}

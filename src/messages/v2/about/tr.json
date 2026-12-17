@@ -1,1 +1,33 @@
-{}
+{
+  "squeeze": {
+    "states": [
+      "Aklınızda bir fikir, bir sürü istek ve az zaman var.",
+      "Bir fikir ve bir sürü istek var.",
+      "Bir fikir var.",
+      "Yayında."
+    ],
+    "summary": "Aklınızda bir fikir, bir sürü istek ve az zaman var. Biz o fikri gereksizinden arındırıp yayına alıyoruz."
+  },
+  "studio": {
+    "label": "Stüdyo",
+    "founderName": "Ömer Faruk Güngör"
+  },
+  "years": {
+    "label": "Yıllar",
+    "title": "{count, plural, other {# proje}}, yıl yıl.",
+    "desc": "Kendimizi anlatmak yerine işleri diziyoruz. Aşağı indikçe her yılın projeleri öncekilerin üstüne eklenir.",
+    "total": "{count, plural, other {Toplamda # proje}}",
+    "openProject": "{title} projesini aç"
+  },
+  "capabilities": {
+    "label": "Yetenekler"
+  },
+  "notFound": {
+    "title": "Bu sayfa yok. Işığı gezdirin, yolu bulun.",
+    "titleTouch": "Bu sayfa yok. Küreyi sürükleyin ya da aşağıdan seçin.",
+    "status": "Sayfa bulunamadı",
+    "suggest": "<link>{page}</link> sayfasını mı aradınız?",
+    "process": "Nasıl çalışıyoruz",
+    "locations": "Bölgeler"
+  }
+}

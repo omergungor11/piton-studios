@@ -1,1 +1,33 @@
-{}
+{
+  "squeeze": {
+    "states": [
+      "You have an idea, a long wish list and very little time.",
+      "An idea and a long wish list.",
+      "An idea.",
+      "Live."
+    ],
+    "summary": "You have an idea, a long wish list and very little time. We strip the idea down to what matters and put it live."
+  },
+  "studio": {
+    "label": "Studio",
+    "founderName": "Ömer Faruk Güngör"
+  },
+  "years": {
+    "label": "Years",
+    "title": "{count, plural, one {# project} other {# projects}}, year by year.",
+    "desc": "Instead of describing ourselves, we line up the work. As you scroll, each year's projects stack on top of the ones before.",
+    "total": "{count, plural, one {# project in total} other {# projects in total}}",
+    "openProject": "Open {title}"
+  },
+  "capabilities": {
+    "label": "Capabilities"
+  },
+  "notFound": {
+    "title": "This page doesn't exist. Move the light to find your way.",
+    "titleTouch": "This page doesn't exist. Drag the sphere or pick a page below.",
+    "status": "Page not found",
+    "suggest": "Were you looking for <link>{page}</link>?",
+    "process": "How we work",
+    "locations": "Locations"
+  }
+}
