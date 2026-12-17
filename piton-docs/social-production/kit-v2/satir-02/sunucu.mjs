@@ -1,0 +1,25 @@
+// Satır 02 yerel sunucusu. Proje ekranları sitenin kendi klasöründen okunur (kopya tutulmaz):
+// /assets/ekran/<slug>.webp → public/assets/previews/desktop, <slug>-m.webp → mobile.
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const ROOT = dirname(fileURLToPath(import.meta.url));
+const PREVIEWS = resolve(ROOT, "../../../../public/assets/previews");
+const TYPES = { ".html": "text/html", ".woff2": "font/woff2", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png" };
+
+export async function sunucu() {
+  const server = createServer(async (req, res) => {
+    try {
+      const u = decodeURIComponent(new URL(req.url, "http://x").pathname);
+      const e = u.match(/^\/assets\/ekran\/([a-z0-9-]+?)(-m)?\.webp$/);
+      const p = e ? join(PREVIEWS, e[2] ? "mobile" : "desktop", e[1] + ".webp") : resolve(ROOT, "." + u);
+      if (!e && !p.startsWith(ROOT)) throw 0;
+      const body = await readFile(p);
+      res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream" }); res.end(body);
+    } catch { res.writeHead(404); res.end(); }
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  return { base: `http://127.0.0.1:${server.address().port}`, close: () => server.close() };
+}
