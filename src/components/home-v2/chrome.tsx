@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { MARK_LARGE } from '@/lib/brand-mark';
 import { SITE } from '@/lib/site';
 import { WHATSAPP_URL } from '@/components/v2/contact';
 
@@ -31,8 +32,8 @@ export async function LoadingScreen() {
         <span>{t('label')}</span>
       </p>
       <div className="loading-screen__logo-container">
-        <svg className="loading-screen__emblem" viewBox="0 0 89 103" role="progressbar" aria-label={t('aria')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
-          <path fill="#505050" d="M12 4h14a4 4 0 0 1 4 4v87a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM60 11a27 27 0 1 0 0 54 27 27 0 1 0 0-54z" />
+        <svg className="loading-screen__emblem" viewBox={MARK_LARGE.viewBox} role="progressbar" aria-label={t('aria')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
+          <path fill="#505050" fillRule="evenodd" d={MARK_LARGE.path} />
         </svg>
       </div>
     </div>
@@ -154,7 +155,7 @@ export async function Footer() {
         <div className="footer__row">
           <div className="footer__middle">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/v2/icons/mark-white.svg" alt={t('emblemAlt')} width={89} height={103} />
+            <img src="/v2/icons/mark-large-white.svg" alt={t('emblemAlt')} width={96} height={96} />
           </div>
         </div>
         <div className="footer__contact">

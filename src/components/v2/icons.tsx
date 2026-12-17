@@ -1,13 +1,12 @@
+import { MARK_SMALL } from '@/lib/brand-mark';
+
 /** Kabuk ikonları (currentColor; yüzeye göre renk değiştirir). */
 
 /** Piton işareti (public/v2/icons/mark-current.svg ile aynı geometri). */
 export function MarkIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 89 103" aria-hidden="true" focusable="false">
-      <g fill="currentColor">
-        <rect x="8" y="4" width="22" height="95" rx="4" />
-        <circle cx="60" cy="38" r="27" />
-      </g>
+    <svg className={className} viewBox={MARK_SMALL.viewBox} aria-hidden="true" focusable="false">
+      <path fill="currentColor" d={MARK_SMALL.path} />
     </svg>
   );
 }
