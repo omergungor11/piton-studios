@@ -63,3 +63,23 @@ sektör/çözüm/şehir, hukuki, 404. Sonra `/v2` → `/`, eski `src/components/
 **Canlıdan önce:** `public/v2/sounds` lisansı doğrulanmadı ve motorlu iç sayfalar da bu sesleri yükler (artık yalnız dev rotası
 değil). Lighthouse, gerçek telefon, Kiril başlık fontu bakılmadı. Geliştirme sunucusunda seyrek hydration uyarısı çıkıyor
 (production'da 15 açılışta yok).
+
+## Devam notu 2 (2026-12-18, oturum sonu)
+
+**Bu oturumda eklenen:**
+- Anasayfa herosu: kürenin içinde akan ekran görüntüsü duvarı (`ORB_WALL`, `sections.tsx`); telefonda küre başlığın üstünde (`data-orb-lift`).
+- Projeler sayfası: kapak/küre YOK, doğrudan beyaz zeminde "Projeler" + etkileşimli galeri (`inner/project-gallery.tsx`:
+  üç sıra, sürükle / yatay kaydır, hover'da renk üçgenlerle açılır), altında dizin. `Opening` bileşeninde `direct` seçeneği.
+- Site içi geçiş: yükleme sayacı/logo yok, çıkan sayfa siyaha kararır, yeni sayfa üçgenlerle açılır
+  (`chrome.tsx` LoadingScreen betiği → `html[data-hv2-quick]`, `runtime/intro/loader.ts` `quick`, `runtime-host.tsx` `is-leaving-page`).
+- Anasayfa projeler bölümünün sonunda "Tüm projeleri gör" butonu (`.products__all`).
+- Figür: gür saç + perçem, şapkadan taşmaz (`scripts/persona/build.py` → `hair`, şapkayla kırpılır).
+- `.scroll-down-btn` artık `position: fixed` (sayfa üstünde 30px boşluk bırakıyordu).
+
+**Sıradaki (Ömer: "iç sayfalar düzenlenmeli"):** hizmetler ve hakkımızda sayfalarını gözden geçir (projelerdeki gibi yorucu
+küre kapağı gerekli mi sor), sonra hizmet detay ve proje detay (galeriden tıklanınca hâlâ eski tasarıma gidiyor), blog,
+fiyatlar, SSS, iletişim, süreç, sektör/çözüm/şehir, hukuki, 404.
+
+**Bakılmadı:** anasayfada `.scroll-down-btn` konumu (kontrol yarıda kaldı), gerçek telefon, Lighthouse, production build
+(son build galeri ve hızlı geçişten önceydi), galeri ve hızlı geçişte reduced-motion. `inner/tr|en|ru.json`'da kullanılmayan
+`statement` anahtarı kaldı (projeler). `project-river.tsx` yalnız anasayfada kullanılıyor.
