@@ -1,14 +1,16 @@
-import '@/styles/sectors.css';
-import '@/styles/page-scoped/sectors-motion.css';
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { pickMessages } from "@/lib/pick-messages";
 import { Link } from "@/components/navigation/intent-link";
 import PageShell from "@/components/page-shell";
+import Surface from "@/components/v2/surface";
+import StatementHero from "@/components/v2/statement-hero";
+import SplitHeading from "@/components/v2/split-heading";
+import ClosingBlock from "@/components/v2/closing-block";
+import { ArrowIcon } from "@/components/v2/icons";
+import "@/styles/v2/pages/pages.css";
 import JsonLd from "@/components/json-ld";
-import SplitWords from "@/components/motion/split-words";
 import { LOCATIONS, type Location } from "@/lib/locations";
 import { landingText } from "@/lib/landing";
 import {
@@ -74,60 +76,30 @@ export default async function LocationsPage({ params }: Props) {
         ]}
       />
 
-      <PageShell>
-        <section className="sp-hero sec-hero">
-          <div className="sp-hero-eyebrow" data-reveal="fade-hero" style={{ '--reveal-delay': '0ms' } as CSSProperties}>{t("eyebrow")}</div>
-          <SplitWords as="h1" className="sp-hero-title" text={t("title")} hero />
-          <p className="sp-hero-sub" data-reveal="fade-hero" style={{ '--reveal-delay': '380ms' } as CSSProperties}>{t("subtitle")}</p>
-        </section>
-
-        {groups.map((group) => (
-          <section key={group.region} className="sec-block">
-            <div className="sec-head">
-              <span className="sec-head-n" aria-hidden="true">
-                ◦
-              </span>
-              <SplitWords as="h2" className="sec-head-title" text={t(group.region)} />
-            </div>
-            <div className="sec-grid">
-              {group.items.map((l, i) => {
+      <PageShell bare>
+        <StatementHero title={t("title")} kicker={t("eyebrow")} size="md" label={t("title")} meta={<p>{t("subtitle")}</p>} />
+        {groups.map((group, gi) => (
+          <Surface key={group.region} tone={gi % 2 === 0 ? "light" : "dark"} enter="sheet" label={t(group.region)}>
+            <SplitHeading size="heading" text={t(group.region)} />
+            {/* Proje sayisi gosterilmez: sehir sayfasindaki projelerin bir kismi sektor referansidir,
+                o sehirde yapilmis is gibi okunmamali. */}
+            <ul className="v2-pages-cityindex">
+              {group.items.map((l) => {
                 const text = landingText(messages, "locationItems", l.slug);
                 return (
-                  <Link
-                    key={l.slug}
-                    href={{ pathname: "/locations/[slug]", params: { slug: l.slug } }}
-                    className="sec-card glass"
-                    data-cursor="hover"
-                    data-cursor-label="View ↗"
-                    data-reveal="rise"
-                    style={{ '--i': i } as CSSProperties}
-                  >
-                    <h3 className="sec-card-title">{text.title}</h3>
-                    {text.intro && <p className="sec-card-desc">{text.intro}</p>}
-                    <div className="sec-card-footer">
-                      {/* Proje sayisi gosterilmez: sehir sayfasindaki projelerin bir kismi
-                          sektor referansidir, o sehirde yapilmis is gibi okunmamali. */}
-                      <span className="sec-card-count">{t(group.region)}</span>
-                      <span className="sec-card-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </div>
-                  </Link>
+                  <li key={l.slug}>
+                    <Link href={{ pathname: "/locations/[slug]", params: { slug: l.slug } }}>
+                      <h3 className="v2-title">{text.title}</h3>
+                      {text.intro ? <p className="v2-muted">{text.intro}</p> : null}
+                      <ArrowIcon size={22} />
+                    </Link>
+                  </li>
                 );
               })}
-            </div>
-          </section>
+            </ul>
+          </Surface>
         ))}
-
-        <section className="sp-cta glass">
-          <div data-reveal="fade">
-            <h3>{t("ctaTitle")}</h3>
-            <p>{t("ctaSub")}</p>
-          </div>
-          <Link href="/contact" className="sp-cta-btn" data-cursor="hover">
-            {t("ctaButton")} <span aria-hidden="true">→</span>
-          </Link>
-        </section>
+        <ClosingBlock tone={groups.length % 2 === 0 ? "light" : "dark"} title={t("ctaTitle")} text={t("ctaSub")} />
       </PageShell>
     </NextIntlClientProvider>
   );

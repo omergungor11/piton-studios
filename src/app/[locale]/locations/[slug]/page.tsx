@@ -55,6 +55,7 @@ export default async function LocationPage({ params }: Props) {
   return (
     <NextIntlClientProvider messages={pickMessages(messages, NAMESPACES)}>
       <LandingView
+        variant="location"
         locale={loc}
         messages={messages}
         url={absoluteUrl(loc, { pathname: "/locations/[slug]", params: { slug } })}

@@ -15,7 +15,7 @@ import {
   faqJsonLd,
 } from '@/lib/seo';
 import type { Locale } from '@/lib/site';
-import FaqPageClient, { type FaqPostLink } from './page-client';
+import FaqView, { type FaqPostLink } from '@/components/v2-pages/faq-view';
 
 const NAMESPACES = ['faqPage', 'faqItems', 'servicesList', 'common'] as const;
 
@@ -87,7 +87,7 @@ export default async function FaqPage({ params }: Props) {
           },
         ]}
       />
-      <FaqPageClient postLinks={postLinks} />
+      <FaqView postLinks={postLinks} />
     </NextIntlClientProvider>
   );
 }

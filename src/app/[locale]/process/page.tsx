@@ -3,7 +3,11 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import JsonLd from '@/components/json-ld';
 import PageShell from '@/components/page-shell';
-import ProcessScene from '@/components/scenes/process';
+import Surface from '@/components/v2/surface';
+import StatementHero from '@/components/v2/statement-hero';
+import CounterList from '@/components/v2/counter-list';
+import ClosingBlock from '@/components/v2/closing-block';
+import '@/styles/v2/pages/pages.css';
 import { pickMessages } from '@/lib/pick-messages';
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from '@/lib/seo';
 import type { Locale } from '@/lib/site';
@@ -50,8 +54,25 @@ export default async function ProcessPage({ params }: Props) {
           '@id': `${url}#breadcrumb`,
         },
       ]} />
-      <PageShell>
-        <ProcessScene variant="page" />
+      <PageShell bare>
+        <StatementHero
+          title={t.raw('title').replace(/<\/?accent>/g, '')}
+          kicker={t('eyebrow')}
+          size="md"
+          label={t('eyebrow')}
+          meta={<p>{t('sub')}</p>}
+        />
+        <Surface tone="light" enter="sheet" label={t('eyebrow')}>
+          <CounterList
+            label={t('eyebrow')}
+            items={['1', '2', '3', '4', '5', '6'].map((k) => ({
+              id: k,
+              title: t(`steps.${k}.title`),
+              body: <p className="v2-lead v2-muted v2-pages-step">{t(`steps.${k}.desc`)}</p>,
+            }))}
+          />
+        </Surface>
+        <ClosingBlock tone="dark" title={t('cta')} text={t('footNote')} />
       </PageShell>
     </NextIntlClientProvider>
   );

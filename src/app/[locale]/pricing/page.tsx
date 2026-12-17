@@ -18,7 +18,7 @@ import PricingContent, { type PricingPostLink } from '@/components/pricing-conte
 const PRICING_UPDATED = '2026-09-20';
 
 // PageShell `common`, alt CTA ise `spark` namespace'ini kullaniyor.
-const NAMESPACES = ['common', 'spark'] as const;
+const NAMESPACES = ['common'] as const;
 
 type Props = { params: Promise<{ locale: string }> };
 

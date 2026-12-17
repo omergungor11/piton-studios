@@ -1,14 +1,15 @@
-import '@/styles/sectors.css';
-import '@/styles/page-scoped/sectors-motion.css';
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { pickMessages } from "@/lib/pick-messages";
 import { Link } from "@/components/navigation/intent-link";
 import PageShell from "@/components/page-shell";
+import Surface from "@/components/v2/surface";
+import StatementHero from "@/components/v2/statement-hero";
+import ClosingBlock from "@/components/v2/closing-block";
+import { ArrowIcon } from "@/components/v2/icons";
+import "@/styles/v2/pages/pages.css";
 import JsonLd from "@/components/json-ld";
-import SplitWords from "@/components/motion/split-words";
 import { SECTORS, sectorText, sectorFallbackTitle } from "@/lib/sectors";
 import {
   buildPageMetadata,
@@ -68,63 +69,29 @@ export default async function SectorsPage({ params }: Props) {
         ]}
       />
 
-      <PageShell>
-        <section className="sp-hero sec-hero">
-          <div className="sp-hero-eyebrow" data-reveal="fade-hero" style={{ '--reveal-delay': '0ms' } as CSSProperties}>{t("eyebrow")}</div>
-          <SplitWords as="h1" className="sp-hero-title" text={t("title")} hero />
-          <p className="sp-hero-sub" data-reveal="fade-hero" style={{ '--reveal-delay': '380ms' } as CSSProperties}>{t("subtitle")}</p>
-        </section>
-
-        <div className="sec-grid">
-          {SECTORS.map((sector, i) => {
-            const title =
-              sectorText(messages, sector.slug, "title") ??
-              sectorFallbackTitle(sector.slug);
-            const intro = sectorText(messages, sector.slug, "intro");
-            return (
-              <Link
-                key={sector.slug}
-                href={{ pathname: "/sectors/[slug]", params: { slug: sector.slug } }}
-                className="sec-card glass"
-                data-cursor="hover"
-                data-cursor-label="View ↗"
-                data-reveal="rise"
-                style={{ '--i': i } as CSSProperties}
-              >
-                <div className="sec-card-top">
-                  <span className="sec-card-n">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {sector.icon && (
-                    <span className="sec-card-icon" aria-hidden="true">
-                      {sector.icon}
+      <PageShell bare>
+        <StatementHero title={t("title")} kicker={t("eyebrow")} size="md" label={t("title")} meta={<p>{t("subtitle")}</p>} />
+        <Surface tone="light" enter="sheet" label={t("metaTitle")}>
+          <ul className="v2-pages-index">
+            {SECTORS.map((sector) => {
+              const title = sectorText(messages, sector.slug, "title") ?? sectorFallbackTitle(sector.slug);
+              const intro = sectorText(messages, sector.slug, "intro");
+              return (
+                <li key={sector.slug}>
+                  <Link href={{ pathname: "/sectors/[slug]", params: { slug: sector.slug } }}>
+                    <h2 className="v2-title">{title}</h2>
+                    {intro ? <p className="v2-muted">{intro}</p> : null}
+                    <span className="v2-pages-index__meta v2-muted">
+                      {sector.workSlugs.length > 0 ? t("projectCount", { count: sector.workSlugs.length }) : null}
                     </span>
-                  )}
-                </div>
-                <h2 className="sec-card-title">{title}</h2>
-                {intro && <p className="sec-card-desc">{intro}</p>}
-                <div className="sec-card-footer">
-                  <span className="sec-card-count">
-                    {t("projectCount", { count: sector.workSlugs.length })}
-                  </span>
-                  <span className="sec-card-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
-        <section className="sp-cta glass">
-          <div data-reveal="fade">
-            <h3>{t("ctaTitle")}</h3>
-            <p>{t("ctaSub")}</p>
-          </div>
-          <Link href="/contact" className="sp-cta-btn" data-cursor="hover">
-            {t("ctaButton")} <span aria-hidden="true">→</span>
-          </Link>
-        </section>
+                    <ArrowIcon size={22} />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Surface>
+        <ClosingBlock tone="dark" title={t("ctaTitle")} text={t("ctaSub")} />
       </PageShell>
     </NextIntlClientProvider>
   );
