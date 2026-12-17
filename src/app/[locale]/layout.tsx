@@ -8,6 +8,7 @@ import SnakeScroll from '@/components/snake-scroll';
 import ConversionTracker from '@/components/conversion-tracker';
 import SmoothScroll from '@/components/motion/smooth-scroll';
 import NotOnV2 from '@/components/home-v2/not-on-v2';
+import LegacyHomeOnly from '@/components/v2/legacy-home-only';
 import RevealObserver, { REVEAL_BOOT_SCRIPT } from '@/components/motion/reveal-observer';
 import { spaceGrotesk, ibmPlexMono, nippo } from '@/lib/fonts';
 import { SITE_URL } from '@/lib/site';
@@ -50,10 +51,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
       <body>
         <SmoothScroll>
-          <NotOnV2>
+          {/* Yalnız eski anasayfada: iç sayfalar v2 kabuğunu kullanır (components/v2). */}
+          <LegacyHomeOnly>
             <Preloader />
             <SnakeScroll />
-          </NotOnV2>
+          </LegacyHomeOnly>
           {children}
         </SmoothScroll>
         <NotOnV2>

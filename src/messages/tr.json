@@ -5927,5 +5927,47 @@
         "save": "Seçimi kaydet"
       }
     }
+  },
+  "v2": {
+    "shell": {
+      "skip": "İçeriğe geç",
+      "home": "Piton ana sayfa",
+      "nav": "Ana menü",
+      "menu": "Menü",
+      "openMenu": "Menüyü aç",
+      "closeMenu": "Menüyü kapat",
+      "servicesPanel": "Hizmetler alt menüsü",
+      "toTop": "Başa dön",
+      "scroll": "Kaydırın",
+      "whatsapp": "WhatsApp’tan yazın",
+      "phone": "Telefonla arayın",
+      "language": "Dil seçimi",
+      "languages": {
+        "tr": "Türkçe",
+        "en": "English",
+        "ru": "Русский"
+      }
+    },
+    "footer": {
+      "tagline": "Lefkoşa · KKTC — tasarım, kod ve yapay zekâ ile dijital stüdyo.",
+      "pages": "Sayfalar",
+      "social": "Sosyal medya",
+      "legal": "Yasal",
+      "email": "E-posta gönderin"
+    },
+    "kit": {
+      "next": "Sıradaki",
+      "contactTitle": "Benzer bir iş mi düşünüyorsunuz?",
+      "contactText": "Ne istediğinizi birkaç cümleyle yazın; kapsamı ve ilk adımı birlikte netleştirelim.",
+      "contactCta": "Projeyi konuşalım",
+      "whatsappCta": "WhatsApp’tan yazın",
+      "noPreview": "{title}: ekran görüntüsü henüz yok",
+      "lensHint": "İmleci gezdirin",
+      "lensHintTouch": "Sürükleyin",
+      "desktop": "Masaüstü",
+      "phone": "Telefon",
+      "width": "Ekran genişliği",
+      "layers": "Katmanlar"
+    }
   }
 }

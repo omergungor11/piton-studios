@@ -5978,5 +5978,47 @@
         "save": "Save choice"
       }
     }
+  },
+  "v2": {
+    "shell": {
+      "skip": "Skip to content",
+      "home": "Piton home",
+      "nav": "Main menu",
+      "menu": "Menu",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "servicesPanel": "Services submenu",
+      "toTop": "Back to top",
+      "scroll": "Scroll",
+      "whatsapp": "Message us on WhatsApp",
+      "phone": "Call us",
+      "language": "Language",
+      "languages": {
+        "tr": "Türkçe",
+        "en": "English",
+        "ru": "Русский"
+      }
+    },
+    "footer": {
+      "tagline": "Nicosia · Northern Cyprus — a digital studio of design, code and AI.",
+      "pages": "Pages",
+      "social": "Social",
+      "legal": "Legal",
+      "email": "Send an email"
+    },
+    "kit": {
+      "next": "Next",
+      "contactTitle": "Planning something similar?",
+      "contactText": "Tell us in a few sentences what you need; we will pin down the scope and the first step together.",
+      "contactCta": "Let’s talk about your project",
+      "whatsappCta": "Message us on WhatsApp",
+      "noPreview": "{title}: no screenshot yet",
+      "lensHint": "Move your cursor",
+      "lensHintTouch": "Drag",
+      "desktop": "Desktop",
+      "phone": "Phone",
+      "width": "Screen width",
+      "layers": "Layers"
+    }
   }
 }

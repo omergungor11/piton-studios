@@ -1,0 +1,217 @@
+/* site-v2 taban stilleri. Kapsam: `.v2` kökü. Eleman varsayılanları yalnız `.v2-main` (dönüştürülmüş sayfa gövdesi)
+   içinde; dönüşümü bekleyen eski gövdeler `.v2-legacy` ile eski yazı tipini ve ölçüsünü korur. */
+
+.v2 {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--v2-night);
+  color: var(--v2-fg);
+  font-family: var(--v2-font-body);
+  font-size: var(--v2-t-body);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* globals.css özel imleç için body ve birçok sınıfta cursor:none veriyor; iç sayfalarda özel imleç yok. */
+.v2,
+.v2 * {
+  cursor: auto !important;
+}
+.v2 :is(a[href], button:not(:disabled), summary, label[for], select, [role='button']) {
+  cursor: pointer !important;
+}
+
+.v2 ::selection {
+  background: var(--v2-fg);
+  color: var(--v2-bg);
+}
+
+.v2 :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Dönüşümü bekleyen sayfa gövdeleri: eski tipografi. */
+.v2 .v2-legacy {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* Dönüştürülmüş gövde: tam genişlik, yüzeyler kenardan kenara.
+   Eleman kuralları 0,0,1 özgüllükte: globals.css'teki h1-h3'ü (aynı özgüllük, daha önce yüklenir) geçer,
+   sayfaların sınıf kurallarına (0,1,0) her zaman yenilir. */
+.v2-main {
+  position: relative;
+  display: block;
+}
+.v2-main:focus {
+  outline: none;
+}
+:where(.v2-main) :is(h1, h2, h3, h4) {
+  font-family: var(--v2-font-display);
+  font-weight: 400;
+  letter-spacing: var(--v2-track-title);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+:where(.v2-main) :where(p) {
+  text-wrap: pretty;
+}
+:where(.v2-main) :where(a) {
+  color: inherit;
+}
+
+/* ---- Yardımcılar ---- */
+.v2-container {
+  padding-inline: var(--v2-gutter);
+}
+
+.v2-label {
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-label);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: var(--v2-track-label);
+  text-transform: uppercase;
+}
+
+.v2-muted {
+  color: var(--v2-fg-muted);
+}
+
+.v2-display,
+.v2-heading,
+.v2-title {
+  font-family: var(--v2-font-display);
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+}
+.v2-display {
+  font-size: var(--v2-t-display);
+  line-height: 0.96;
+  letter-spacing: var(--v2-track-display);
+}
+.v2-heading {
+  font-size: var(--v2-t-heading);
+  line-height: 1;
+  letter-spacing: var(--v2-track-heading);
+}
+.v2-title {
+  font-size: var(--v2-t-title);
+  line-height: 1.05;
+  letter-spacing: var(--v2-track-title);
+}
+.v2-lead {
+  font-size: var(--v2-t-lead);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.v2-prose {
+  max-width: var(--v2-measure);
+}
+
+.v2-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hap düğme (anasayfa .btn-white): koyu yüzeyde beyaz, açık yüzeyde mürekkep. */
+.v2-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--v2-fg);
+  color: var(--v2-bg);
+  font-family: var(--v2-font-display);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color var(--v2-dur-fast) ease,
+    color var(--v2-dur-fast) ease,
+    border-color var(--v2-dur-fast) ease,
+    transform 160ms var(--v2-ease-out);
+}
+.v2-button--ghost {
+  background: transparent;
+  color: var(--v2-fg);
+  border-color: var(--v2-line);
+}
+.v2-button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2-button:hover {
+    background: transparent;
+    color: var(--v2-fg);
+    border-color: var(--v2-fg);
+  }
+  .v2-button--ghost:hover {
+    background: var(--v2-fg);
+    color: var(--v2-bg);
+  }
+}
+
+/* Metin bağlantısı: alt çizgi soldan büyür. */
+.v2-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--v2-font-display);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 300ms var(--v2-ease-out);
+}
+.v2-link[aria-current='page'] {
+  background-size: 100% 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2-link:hover {
+    background-size: 100% 1px;
+  }
+}
+
+.v2-skip {
+  position: fixed;
+  top: var(--v2-inset);
+  left: var(--v2-inset);
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--v2-white);
+  color: var(--v2-ink);
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-label);
+  letter-spacing: var(--v2-track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--v2-inset) - 8px));
+  transition: transform var(--v2-dur-fast) var(--v2-ease-out);
+}
+.v2-skip:focus-visible {
+  transform: none;
+  outline-offset: 2px;
+}
