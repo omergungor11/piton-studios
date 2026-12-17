@@ -185,6 +185,8 @@ const HOME_PRODUCTS: ReadonlyArray<{ slug: string; scene: string; id: string; st
 export async function Products() {
   const t = await getTranslations('homeV2.products');
   const works = await getTranslations('works');
+  const cloud = await getTranslations('projectCloud');
+  const locale = (await getLocale()) as Locale;
   const wa = await waProps();
   return (
     <section className="home-section home-products" data-scroll-buffer="0.7" id="products" data-insight-name={t('label')} data-autoscroll-stop="1.3" data-autoscroll-hold="0" data-autoscroll-exit="match" data-autoscroll-pace="0.7" data-speed-say={t('speedSay')} {...wa('projects')}>
@@ -234,6 +236,11 @@ export async function Products() {
           })}
         </div>
       </div>
+      <p className="products__all">
+        <a href={getPathname({ locale, href: '/projects' })} className="btn-white btn-glass">
+          {cloud('allProjects')} <span>{PROJECT_LIST_WORKS.length}</span>
+        </a>
+      </p>
     </section>
   );
 }

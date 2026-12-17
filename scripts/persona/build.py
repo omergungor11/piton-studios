@@ -82,7 +82,7 @@ def head(p):
 
 
 def hair(p):
-    """Gür, dalgalı, kulak memesi hizasında saç: kulakları örter, tutam tutam ayrılır, şapkanın içine doğru yatar."""
+    """Gür, dalgalı, çeneyi geçen saç: yüzü iki yandan çerçeveler, kulakları örter, tutam tutam ayrılır, şapkanın içine doğru yatar."""
     x, y, z = p[..., 0], p[..., 1], p[..., 2]
     q = mirror(p)
     turn = np.arctan2(x, z + 0.12)
@@ -90,10 +90,10 @@ def hair(p):
     lock = np.abs(np.sin(flow * 8.5)) ** 0.7  # tutam sırtı 1, arası 0
     fine = np.sin(flow * 47 + 2 * np.sin(y * 6))
     free = 1 - step(y, 0.2, 0.52)  # şapkanın altında serbest, içinde yatık
-    body = 0.035 + free * (0.075 + 0.03 * step(-y, -0.3, 0.1)) * (1 - 0.55 * step(-y, 0.1, 0.6))
-    d = head_smooth(q) - body - free * 0.05 * (lock - 0.5) - (0.004 + 0.005 * free) * fine
-    line = 0.36 - 0.34 * step(-y, -0.2, 0.3) + 0.04 * (lock - 0.5)  # şakaktan çeneye geri çekilir
-    hem = -0.22 - 0.46 * step(-z, -0.05, 0.6) - 0.08 * lock + 0.04 * np.sin(turn * 5 + 1)
+    body = 0.04 + free * (0.15 + 0.04 * step(-y, -0.3, 0.1)) * (1 - 0.3 * step(-y, 0.3, 0.9))
+    d = head_smooth(q) - body - free * 0.075 * (lock - 0.5) - (0.004 + 0.005 * free) * fine
+    line = 0.52 - 0.2 * step(-y, -0.2, 0.5) + 0.04 * (lock - 0.5)  # şakaktan çeneye geri çekilir
+    hem = -0.66 - 0.36 * step(-z, -0.05, 0.6) - 0.08 * lock + 0.04 * np.sin(turn * 5 + 1)
     return smax(smax(d, (z - line) * 0.7, 0.16), hem - y, 0.12)
 
 

@@ -26,6 +26,13 @@ export async function LoadingScreen() {
   const t = await getTranslations('homeV2.loader');
   return (
     <div className="loading-screen" id="loading-screen">
+      {/* Site içinden gelindiyse sayaç ve logo gösterilmez: siyah perde doğrudan üçgenlerle açılır (runtime/intro/loader.ts). */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "try{var n=performance.getEntriesByType('navigation')[0];if(document.referrer&&new URL(document.referrer).origin===location.origin&&(!n||n.type!=='reload'))document.documentElement.dataset.hv2Quick=''}catch(e){}",
+        }}
+      />
       <canvas className="loader__canvas" aria-hidden="true"></canvas>
       <p className="loader__count" aria-hidden="true">
         <span className="loader__count-value">000</span>

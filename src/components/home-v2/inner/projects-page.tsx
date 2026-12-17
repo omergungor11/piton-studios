@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/config';
-import { WORKS } from '@/lib/data';
 import { PROJECT_LIST_WORKS } from '@/lib/project-list';
 import { AREA_KEYS, isInArea } from '@/lib/studio-stats';
 import { ORB_WALL, projectHref, waProps } from '../sections';
@@ -10,9 +9,8 @@ import { Closing, InnerShell, Label, Opening } from './shell';
 
 export default async function ProjectsPage() {
   const locale = (await getLocale()) as Locale;
-  const [t, page, works, areas, v2, wa] = await Promise.all([
+  const [t, works, areas, v2, wa] = await Promise.all([
     getTranslations('v2Inner.projects'),
-    getTranslations('projectsPage'),
     getTranslations('works'),
     getTranslations('areas'),
     getTranslations('v2Projects'),
@@ -35,20 +33,13 @@ export default async function ProjectsPage() {
         title={v2('heroTitle')}
         statement={t('statement')}
         label={t('open')}
-        line1={t('line1', { count: WORKS.length })}
-        line2={t('line2')}
-        copy={[page('subtitle')]}
         image={ORB_WALL}
-      />
-
-      <section className="home-section gallery" id="gallery" data-nav-compact="" {...wa('projects')}>
-        <Label n={2}>{t('stream')}</Label>
-        <h2 className="home-section__heading">{t('streamTitle')}</h2>
+      >
         <ProjectGallery items={rows.filter((row) => row.image).map(({ slug, title, kind, href }) => ({ slug, title, kind, href }))} />
-      </section>
+      </Opening>
 
       <section className="home-section inner-index" id="index" data-nav-compact="" {...wa('projects')}>
-        <Label n={3}>{t('index')}</Label>
+        <Label n={2}>{t('index')}</Label>
         <h2 className="home-section__heading">{t('indexTitle', { count: rows.length })}</h2>
         <ProjectIndex
           rows={rows}

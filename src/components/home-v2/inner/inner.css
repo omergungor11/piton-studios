@@ -175,8 +175,15 @@
 }
 
 /* Proje galerisi */
-.hv2 .gallery {
+.hv2 .about__pin--stage {
+  justify-content: center;
   overflow: clip;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+.hv2 .about__pin--stage .gallery__wall {
+  --tile: min(clamp(15rem, 28vw, 34rem), calc((100svh - 19rem) / 3 / 0.5625));
+  margin-top: clamp(1.25rem, 3vh, 2.5rem);
 }
 .hv2 .gallery__wall {
   --tile: clamp(15rem, 28vw, 34rem);

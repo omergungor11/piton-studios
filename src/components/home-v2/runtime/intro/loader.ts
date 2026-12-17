@@ -616,6 +616,9 @@ export class AwkPreloader {
     this.emblem = document.querySelector(".loading-screen__emblem");
     this.shown = 0;
     this.screen = this.loadingScreen ? createLoadingScreen(this.loadingScreen) : null;
+    // Site içi geçiş: bekleme süresi ve sayaç yok (chrome.tsx LoadingScreen'deki betik işaretler).
+    this.quick = "hv2Quick" in document.documentElement.dataset;
+    if (this.quick && this.screen) this.screen.minDuration = 0;
     this.isThreeJSPage = false;
     AwkPreloader.#instance = this;
   }
@@ -707,7 +710,7 @@ export class AwkPreloader {
     if (this.shown >= 100) this.resolveFull();
     this.setProgress(100);
     full
-      .then(() => (this.screen ? this.screen.settled() : null))
+      .then(() => (this.screen && !this.quick ? this.screen.settled() : null))
       .then(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       .then(() => flushDeferredTasks())
       .then(() =>

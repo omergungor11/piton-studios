@@ -80,8 +80,22 @@ export default function RuntimeHost({ strings }: { strings: Record<string, strin
       runtime.boot();
     }, 0);
 
+    // Site içi bağlantıya basınca sayfa siyaha kararır; yeni sayfa siyah perdeden üçgenlerle açılır.
+    const onLeave = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || link.target || link.hasAttribute('download')) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      root.classList.add('is-leaving-page');
+    };
+    const onShow = () => root.classList.remove('is-leaving-page');
+    document.addEventListener('click', onLeave);
+    window.addEventListener('pageshow', onShow);
+
     return () => {
       cancelled = true;
+      document.removeEventListener('click', onLeave);
+      window.removeEventListener('pageshow', onShow);
       window.clearTimeout(timer);
       if (started && runtime) stop();
     };

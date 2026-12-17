@@ -73,11 +73,13 @@ export async function Opening(props: {
   title: string;
   statement: string;
   label: string;
-  line1: string;
-  line2: string;
-  copy: string[];
+  line1?: string;
+  line2?: string;
+  copy?: string[];
   /** Kürenin içinde taşınan ekran görüntüsü; virgüllü liste verilirse akan duvar. */
   image?: string;
+  /** Verilirse açık yüzeyde başlık + metin yerine bu içerik durur (projeler: galeri); başlık `label` olur. */
+  children?: ReactNode;
 }) {
   const wa = await waProps();
   return (
@@ -98,6 +100,13 @@ export async function Opening(props: {
         </div>
       </section>
       <section className="home-section home-about surface-white" data-surface-layer="silk" data-scroll-buffer="0.7" data-orb-reveal="" data-bend="0" id="about" data-scroll-next="" {...wa('about')}>
+        {props.children ? (
+          <div className="about__pin about__pin--stage" data-scroll-tail="0.6">
+            <Label n={1}>{props.label}</Label>
+            <h2 className="home-section__heading">{props.label}</h2>
+            {props.children}
+          </div>
+        ) : (
         <div className="about__pin" data-bend-copy="" data-scroll-tail="0.6">
           <Label n={1}>{props.label}</Label>
           <h2 className="home-section__heading about__heading">
@@ -105,10 +114,11 @@ export async function Opening(props: {
           </h2>
           <div className="about__intro">
             <div className="home-section__copy about__copy" data-reveal="none">
-              {props.copy.map((text) => <p key={text}>{text}</p>)}
+              {props.copy?.map((text) => <p key={text}>{text}</p>)}
             </div>
           </div>
         </div>
+        )}
       </section>
     </>
   );

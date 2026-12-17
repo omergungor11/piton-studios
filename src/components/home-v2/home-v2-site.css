@@ -60,3 +60,22 @@
 html.hv2-active body {
   overflow: clip !important;
 }
+
+/* Site içi geçiş: yükleme ekranı yalnız siyah perde, çıkan sayfa siyaha kararır. */
+html[data-hv2-quick] .hv2 .loader__count,
+html[data-hv2-quick] .hv2 .loading-screen__logo-container {
+  opacity: 0;
+}
+.hv2.is-leaving-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  animation: hv2-leave 0.28s var(--ease-out) both;
+}
+@keyframes hv2-leave {
+  from {
+    opacity: 0;
+  }
+}

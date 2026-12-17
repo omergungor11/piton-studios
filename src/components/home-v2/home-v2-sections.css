@@ -344,3 +344,21 @@
     min-height: 62svh;
   }
 }
+
+/* Projeler bölümünün sonu: tüm projelere geçiş */
+.hv2 .products__all {
+  display: flex;
+  justify-content: center;
+  margin: calc(var(--section-pad, clamp(6rem, 16vh, 11rem)) * -0.45) 0 0;
+  padding: 0 var(--frame-inset-end) clamp(4rem, 10vh, 7rem);
+}
+.hv2 .products__all span {
+  margin-left: 0.6em;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (max-width: 767px) {
+  .hv2 .about__pin--stage {
+    padding-top: 7.5rem;
+  }
+}
