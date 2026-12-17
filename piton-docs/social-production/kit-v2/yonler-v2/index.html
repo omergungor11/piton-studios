@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton sosyal · site-v2 sistemi: yönler ve şablonlar</title>
+<link rel="stylesheet" href="sosyal.css">
+<style>
+  /* Sayfa kabuğu (karşılaştırma arayüzü; kreatiflerin parçası değil) */
+  html { background: #070708; }
+  body { margin: 0; color: #f2efe9; font: 16px/1.6 Inter, sans-serif; }
+  .page { max-width: 1400px; margin: 0 auto; padding: 56px 32px 120px; }
+  .page > header .eyebrow { font: 500 13px/1 Outfit, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #c4202f; }
+  .page > header h1 { font: 300 54px/1.02 Outfit, sans-serif; letter-spacing: -.035em; margin: 14px 0 0; max-width: 20ch; }
+  .page > header p { color: rgba(242,239,233,.62); max-width: 70ch; margin-top: 16px; }
+  nav.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; padding: 14px 0; background: rgba(7,7,8,.9); backdrop-filter: blur(10px); margin-top: 28px; }
+  nav.jump a { color: rgba(242,239,233,.7); text-decoration: none; font: 500 13px Outfit; letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgba(242,239,233,.16); padding: 9px 16px; border-radius: 999px; }
+  nav.jump a:hover { color: #fff; border-color: #fff; }
+  section.dir { padding-top: 64px; margin-top: 24px; border-top: 1px solid rgba(242,239,233,.1); }
+  .dir-head { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: end; }
+  .dir-head .k { font: 500 13px Outfit; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,239,233,.55); }
+  .dir-head h2 { font: 300 44px/1.05 Outfit; letter-spacing: -.03em; margin: 8px 0 0; }
+  .dir-head dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 15px; }
+  .dir-head dt { color: rgba(242,239,233,.5); }
+  .dir-head dd { margin: 0; }
+  h3.row-t { font: 500 13px Outfit; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,239,233,.55); margin: 36px 0 12px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 900px; }
+  .row .cell { aspect-ratio: 3 / 4; overflow: hidden; position: relative; }
+  .tpl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .slot { position: relative; width: 100%; aspect-ratio: 1080 / 1350; overflow: hidden; border-radius: 6px; cursor: zoom-in; }
+  .row .slot { border-radius: 0; aspect-ratio: auto; height: 100%; }
+  .slot > .post { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .row .slot > .post { top: 50%; left: 50%; transform-origin: 50% 50%; }
+  .tpl figcaption { font-size: 14px; color: rgba(242,239,233,.6); margin-top: 8px; }
+  .tpl figcaption b { color: #f2efe9; font-weight: 500; }
+  .pick { margin-top: 26px; font-size: 15px; color: rgba(242,239,233,.7); max-width: 80ch; }
+  dialog { border: 0; padding: 0; background: transparent; }
+  dialog::backdrop { background: rgba(0,0,0,.9); }
+  dialog .holder { position: relative; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow">Sosyal medya · site-v2 sistemi · öneri</p>
+    <h1>Aynı içerik, sitenin dilinden üç yön.</h1>
+    <p>Fontlar (Outfit, Inter), renk ve görseller doğrudan site-v2'den. A'daki sahneler sitenin kendi WebGL sahnesinden 2x çekildi; hiçbir görsel büyütülmedi ya da döndürülmedi. Her yönde profil satırı (3 kapak) ve üç iç şablon var. Kareye tıklayınca gerçek boyuta yakın açılır. İçerik: Satır 01 · Müşteri yolu.</p>
+  </header>
+  <nav class="jump"><a href="#a">A · Sahne</a><a href="#b">B · Kart</a><a href="#c">C · Okuma</a></nav>
+  <main id="dirs"></main>
+</div>
+<dialog id="zoom"><div class="holder"></div></dialog>
+<script src="sablonlar.js"></script>
+<script>
+  // Kareleri ölçekle: her .post 1080 px genişliğinde kurulur, kutusuna sığdırılır.
+  const fit = () => document.querySelectorAll(".slot").forEach((slot) => {
+    const post = slot.firstElementChild; if (!post) return;
+    const w = post.offsetWidth, h = post.offsetHeight;
+    const inRow = slot.closest(".row");
+    const s = inRow ? Math.max(slot.clientWidth / w, slot.clientHeight / h) : slot.clientWidth / w;
+    post.style.transform = inRow ? `translate(-50%, -50%) scale(${s})` : `scale(${s})`;
+  });
+  addEventListener("resize", fit);
+  document.fonts.ready.then(fit); fit();
+  const zoom = document.getElementById("zoom");
+  document.addEventListener("click", (e) => {
+    const slot = e.target.closest(".slot");
+    if (slot) {
+      const clone = slot.firstElementChild.cloneNode(true);
+      const s = Math.min((innerHeight * .94) / clone.dataset.h, (innerWidth * .94) / 1080);
+      clone.style.transform = `scale(${s})`; clone.style.left = 0; clone.style.top = 0; clone.style.transformOrigin = "0 0";
+      const holder = zoom.querySelector(".holder");
+      holder.style.width = 1080 * s + "px"; holder.style.height = clone.dataset.h * s + "px";
+      holder.replaceChildren(clone); zoom.showModal();
+    } else if (e.target.closest("dialog")) zoom.close();
+  });
+</script>
+</body>
+</html>

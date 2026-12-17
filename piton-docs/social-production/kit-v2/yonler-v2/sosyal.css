@@ -1,0 +1,130 @@
+/* Piton sosyal kreatifleri · site-v2 sistemi. Her .post 1080 px genişlikte kurulur (feed 4:5 = 1080×1350).
+   Fontlar ve renkler site-v2'den (piton-v2/solv): Outfit başlık/etiket, Inter gövde, marka kırmızısı #c4202f. */
+
+@font-face { font-family: Outfit; font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(assets/fonts/Outfit-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Outfit; font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(assets/fonts/Outfit-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(assets/fonts/Inter-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(assets/fonts/Inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+.post {
+  --ink: #f2efe9;
+  --ink-2: rgba(242, 239, 233, 0.66);
+  --ink-3: rgba(242, 239, 233, 0.42);   /* yalnız büyük metinde (≥ 48 px) */
+  --line: rgba(242, 239, 233, 0.16);
+  --bg: #0b0b0c;
+  --red: #c4202f;
+  --paper: #f3f2ef;
+  --paper-ink: #111112;
+  --paper-ink-2: rgba(17, 17, 18, 0.62);
+  --paper-line: rgba(17, 17, 18, 0.14);
+  --pad: 64px;
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font: 400 28px/1.42 Inter, sans-serif; letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased; box-sizing: border-box;
+}
+.post *, .post *::before, .post *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Ortak çerçeve: sitenin header/footer düzeni ── */
+.chrome { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.wordmark { position: absolute; left: var(--pad); top: 52px; font: 500 58px/1 Outfit; letter-spacing: -0.02em; }
+.nav { position: absolute; right: var(--pad); top: 58px; display: grid; gap: 10px; justify-items: end;
+  font: 500 20px/1 Outfit; letter-spacing: 0.08em; text-transform: uppercase; }
+.nav span { color: var(--ink-2); }
+.nav span.on { color: var(--ink); }
+.foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 50px; display: flex; align-items: center; gap: 18px;
+  font: 500 20px/1 Outfit; letter-spacing: 0.08em; text-transform: uppercase; }
+.foot img { width: 30px; height: auto; display: block; }
+.foot .n { color: var(--red); }
+.foot .r { margin-left: auto; color: var(--ink-2); }
+.post.paper-chrome .chrome { color: var(--ink); }
+
+/* Tipografi rolleri */
+.h-hero { font: 300 92px/1.02 Outfit; letter-spacing: -0.04em; }
+.h-xl   { font: 300 70px/1.04 Outfit; letter-spacing: -0.035em; }
+.h-l    { font: 400 46px/1.1 Outfit; letter-spacing: -0.025em; }
+.lbl    { font: 500 20px/1.2 Outfit; letter-spacing: 0.08em; text-transform: uppercase; }
+.body   { font: 400 28px/1.42 Inter; }
+.small  { font: 400 26px/1.4 Inter; }
+.dim    { color: var(--ink-2); }
+.red    { color: var(--red); }
+
+/* ═════════════ A · SAHNE ═════════════ */
+.A .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.A .portrait { position: absolute; left: 50%; top: 40px; width: 800px; transform: translateX(-50%);
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 48%, #000 62%, transparent 100%); mask-image: radial-gradient(60% 55% at 50% 48%, #000 62%, transparent 100%); }
+.A .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,11,12,0) 45%, rgba(11,11,12,.72) 78%, rgba(11,11,12,.9) 100%); }
+.A .shade.full { background: linear-gradient(to bottom, rgba(11,11,12,.55), rgba(11,11,12,.86) 40%, rgba(11,11,12,.92)); }
+.A .hero-copy { position: absolute; left: var(--pad); right: 160px; bottom: 140px; z-index: 2; }
+.A .hero-copy .lbl { color: var(--ink-2); margin-bottom: 22px; }
+
+.A .list-wrap { position: absolute; left: var(--pad); right: var(--pad); top: 200px; bottom: 140px; z-index: 2; display: flex; flex-direction: column; }
+.A .list { margin-top: 44px; border-top: 1px solid var(--line); }
+.A .list li { list-style: none; display: grid; grid-template-columns: 76px 1fr; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.A .list .no { font: 500 22px/1.6 Outfit; letter-spacing: .06em; color: var(--red); }
+.A .list b { display: block; font: 400 40px/1.15 Outfit; letter-spacing: -0.02em; margin-bottom: 8px; }
+
+.A .contact { position: absolute; left: var(--pad); right: var(--pad); bottom: 140px; z-index: 2; }
+.A .mail { font: 300 82px/1 Outfit; letter-spacing: -0.045em; margin: 30px 0 22px; }
+
+/* ═════════════ B · KART ═════════════ */
+.B { background:
+    radial-gradient(70% 50% at 85% 0%, rgba(255,255,255,.07), transparent 60%),
+    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.035) 42%, transparent 54%),
+    var(--bg); }
+.B .card { position: absolute; left: 76px; right: 76px; top: 150px; bottom: 120px; border-radius: 36px; overflow: hidden;
+  background: linear-gradient(160deg, #fbfaf8 0%, #f1f0ed 55%, #e7e6e2 100%); color: var(--paper-ink);
+  box-shadow: 0 40px 120px rgba(0,0,0,.55); padding: 56px; display: flex; flex-direction: column; }
+.B .card .dim { color: var(--paper-ink-2); }
+.B .card .rule { height: 1px; background: var(--paper-line); margin: 30px 0; }
+.B .card .meta { display: flex; justify-content: space-between; align-items: baseline; }
+.B .card .meta .lbl { color: var(--paper-ink-2); }
+.B .card .tail { margin-top: auto; }
+.B .cta { display: inline-flex; align-items: center; gap: 14px; font: 400 28px/1 Inter; color: var(--paper-ink); }
+.B .panel { margin-top: auto; height: 520px; border-radius: 22px; position: relative; overflow: hidden;
+  background:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(80% 90% at 50% 100%, #2a0f12, #0d0d0e 70%); }
+.B .panel .desk { position: absolute; left: 50px; bottom: -14px; width: 640px; border-radius: 10px 10px 0 0; border: 6px solid #1b1b1d; border-bottom: 0; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+.B .panel .phone { position: absolute; right: 56px; bottom: -150px; width: 236px; border-radius: 34px; border: 7px solid #1b1b1d; box-shadow: 0 30px 70px rgba(0,0,0,.7); }
+.B .steps { list-style: none; margin-top: auto; }
+.B .steps li { display: grid; grid-template-columns: 70px 1fr; padding: 24px 0; border-top: 1px solid var(--paper-line); }
+.B .steps .no { font: 500 22px/1.5 Outfit; letter-spacing: .06em; color: var(--red); }
+.B .steps b { display: block; font: 400 38px/1.15 Outfit; letter-spacing: -0.02em; margin-bottom: 6px; }
+.B .bigq { font: 300 118px/0.98 Outfit; letter-spacing: -0.05em; margin-top: auto; }
+.B .mail { font: 300 76px/1 Outfit; letter-spacing: -0.045em; }
+
+/* ═════════════ C · OKUMA ═════════════ */
+.C { background:
+    linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.05) 6%, rgba(255,120,150,.05) 8%, rgba(120,200,255,.05) 10%, rgba(255,255,255,0) 16%),
+    radial-gradient(60% 40% at 0% 100%, rgba(255,255,255,.06), transparent 70%),
+    var(--bg); }
+.C .counter { position: absolute; left: var(--pad); top: 200px; }
+.C .counter .big { font: 200 400px/0.8 Outfit; letter-spacing: -0.06em; display: flex; align-items: flex-start; }
+.C .counter .of { font: 400 30px/1 Outfit; color: var(--ink-2); margin-left: 14px; margin-top: 18px; letter-spacing: 0; }
+.C .bars { display: flex; gap: 12px; margin-top: 36px; }
+.C .bars i { display: block; width: 74px; height: 3px; background: var(--ink-3); }
+.C .bars i.on { background: var(--ink); }
+.C .read { position: absolute; left: var(--pad); right: 110px; bottom: 140px; font: 300 84px/1.04 Outfit; letter-spacing: -0.04em; }
+.C .read .rest { color: var(--ink-3); }
+.C .svc { position: absolute; left: var(--pad); right: var(--pad); top: 190px; bottom: 130px; display: flex; flex-direction: column; }
+.C .svc .row-i { border-bottom: 1px solid var(--line); padding: 26px 0; }
+.C .svc .row-i .lbl { color: var(--ink-2); font-size: 20px; }
+.C .svc .row-i .t { font: 300 60px/1.05 Outfit; letter-spacing: -0.035em; color: var(--ink-3); margin-top: 6px; }
+.C .svc .row-i.on { border-bottom-color: var(--ink); }
+.C .svc .row-i.on .t { color: var(--ink); }
+.C .svc .row-i .d { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; margin-top: 18px; }
+.C .svc .row-i .tags { text-align: right; font: 400 24px/1.6 Outfit; color: var(--ink); }
+.C .proof-img { position: absolute; left: 50%; top: 120px; width: 560px; transform: translateX(-50%); }
+.C .proof-img img { width: 100%; display: block; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.C .word { position: absolute; right: var(--pad); top: 640px; font: 300 200px/0.85 Outfit; letter-spacing: -0.06em; }
+.C .mail { font: 300 84px/1 Outfit; letter-spacing: -0.045em; }
