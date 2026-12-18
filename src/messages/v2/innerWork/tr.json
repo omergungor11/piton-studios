@@ -1,0 +1,59 @@
+{
+  "label": {
+    "project": "Proje",
+    "screens": "Her ekran",
+    "made": "Neler yaptık",
+    "result": "Sonuç",
+    "facts": "Künye",
+    "more": "Diğer projeler"
+  },
+  "screens1": "Tek site,",
+  "screens2": "her ekran.",
+  "why": {
+    "client1": "{client} için",
+    "client2": "ne yaptık?",
+    "own1": "Müşterisi yok,",
+    "own2": "kendi işimiz."
+  },
+  "made1": "Sorundan",
+  "made2": "çözüme.",
+  "tech": "Teknoloji",
+  "kind": "Tür",
+  "tags": "Etiketler",
+  "similar": "Benzer bir iş mi düşünüyorsunuz?",
+  "samples": {
+    "nexos-investment": {
+      "line": "İlanlar, harita ve yatırımcı teklifleri tek sistemde.",
+      "why1": "Hazır tema yetmedi,",
+      "why2": "sistemi sıfırdan kurduk.",
+      "whyText": "Nexos Investment, Kuzey Kıbrıs’ta çok sayıda proje ve ilan yönetiyor. Danışmanlar her teklif için elle sunum hazırlıyor, ilanları her dilde ayrı ayrı güncelliyordu. İhtiyaçları kendi iş akışlarına göre şekillenen tek bir sistemdi.",
+      "made1": "Ekranın arkasında",
+      "made2": "çalışan sistem.",
+      "made": [
+        { "title": "İnteraktif harita", "text": "İlan ve projeler haritada gruplanır, yakınlaştıkça tek tek açılır.", "tags": ["Google Maps", "Leaflet"] },
+        { "title": "Otomatik teklif", "text": "Seçilen ilan tek adımda PDF ya da PowerPoint teklife dönüşür.", "tags": ["PDF", "PowerPoint"] },
+        { "title": "Beş dil", "text": "Türkçe, İngilizce, Rusça, Almanca ve Farsça içerik tek panelden yönetilir.", "tags": ["TR · EN · RU", "DE · FA"] },
+        { "title": "Yönetim paneli", "text": "İlanlar, projeler ve kat planları sürükle bırak ile düzenlenir.", "tags": ["TipTap", "PostgreSQL"] },
+        { "title": "Çevrimdışı kullanım", "text": "Site telefona uygulama gibi kurulur, bağlantı kesilince de açılır.", "tags": ["PWA", "Playwright"] }
+      ],
+      "result": "Elle hazırlanan sunumların yerini otomatik teklifler aldı. İlanlar bütün dillerde tek panelden güncelleniyor.",
+      "resultNote": "Firma ilan verisini, haritayı ve yatırımcı tekliflerini kendi kontrolünde, tek sistemden yönetiyor."
+    },
+    "velair-experience": {
+      "line": "Kaydırdıkça uçan, tarayıcıda üretilen bir özel jet.",
+      "why1": "Hazır model yok,",
+      "why2": "uçağı kodla ürettik.",
+      "whyText": "VELAIR kendi konsept çalışmamız; arkasında gerçek bir müşteri ya da uçak üreticisi yok. Hedefimiz satın alınmış model ya da video kullanmadan, bulut geçişini, açılan kabini ve uçuşu tek bir kaydırma akışında birleştirmekti.",
+      "made1": "Tek kaydırma,",
+      "made2": "altı sahne.",
+      "made": [
+        { "title": "Kodla üretilen uçak", "text": "Uçak indirilen bir dosya değil; parçaları tarayıcıda üretilip birleştirilir.", "tags": ["Three.js", "Parametrik model"] },
+        { "title": "Tek ilerleme değeri", "text": "Kamera, jet ve bulutlar aynı anda, kaydırma konumuna göre hareket eder.", "tags": ["GSAP", "ScrollTrigger"] },
+        { "title": "Boşta durur", "text": "Sahne yalnız kaydırırken çizilir; beklerken cihazı yormaz.", "tags": ["React Three Fiber"] },
+        { "title": "Her cihazda okunur", "text": "3B desteklenmediğinde aynı modelden üretilmiş görseller devreye girer.", "tags": ["Mobil kadraj", "Azaltılmış hareket"] }
+      ],
+      "result": "Altı bölümü kesintisiz gezdiren, canlıda yayınlanan bir 3B deneyim.",
+      "resultNote": "Üç boyutlu anlatım ve hareket tasarımı için başvurduğumuz kendi referansımız."
+    }
+  }
+}

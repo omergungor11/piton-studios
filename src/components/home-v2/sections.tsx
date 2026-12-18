@@ -10,7 +10,6 @@ import { SECTORS } from '@/lib/sectors';
 import { routing } from '@/i18n/routing';
 import ProcessIcon from './process-icon';
 import ProjectRiver from './project-river';
-import { PROJECT_SAMPLES } from './project-sample';
 import ServiceScene from './service-scene';
 
 // /v2 prototipi: taslağın (piton-v2/solv) ana sayfa bölümleri. Sınıf adları, data-* öznitelikleri ve sıra taslakla aynı
@@ -32,9 +31,7 @@ export async function waProps() {
 }
 export const waLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 
-/** Yeni proje sayfası hazır olanlar ona, diğerleri mevcut detay sayfasına gider. */
-export const projectHref = (locale: Locale, slug: string) =>
-  Object.hasOwn(PROJECT_SAMPLES, slug) ? `${getPathname({ locale, href: '/v2' })}/${slug}` : getPathname({ locale, href: { pathname: '/projects/[slug]', params: { slug } } });
+export const projectHref = (locale: Locale, slug: string) => getPathname({ locale, href: { pathname: '/projects/[slug]', params: { slug } } });
 
 /** Kürenin içinde akan ekran görüntüsü duvarı (runtime/gl/scene.ts → loadOrbWall): anasayfa ve projeler sayfası. */
 export const ORB_WALL = PROJECT_LIST_WORKS.filter((w) => w.previews?.desktop)
