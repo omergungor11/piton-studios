@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { pickMessages } from "@/lib/pick-messages";
 import { getServiceBySlug, getAllServiceSlugs } from "@/lib/data";
-import ServiceDetail from "@/components/service-detail";
+import ServicePage from "@/components/home-v2/inner/service-page";
 import JsonLd from "@/components/json-ld";
 import { getLocalizedService } from "@/lib/content-i18n";
 import { getSolutionsByService } from "@/lib/solutions";
@@ -20,7 +20,7 @@ import {
 } from "@/lib/seo";
 import type { Locale } from "@/lib/site";
 
-const NAMESPACES = ["common"] as const;
+const NAMESPACES = ["common", "homeV2", "v2Inner"] as const;
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function ServicePage({ params }: Props) {
+export default async function Page({ params }: Props) {
   const { locale, slug: urlSlug } = await params;
   setRequestLocale(locale);
   const slug = resolveSlug("services", urlSlug, locale);
@@ -92,7 +92,7 @@ export default async function ServicePage({ params }: Props) {
           ]}
         />
       )}
-      <ServiceDetail
+      <ServicePage
         service={service}
         relatedSolutions={getSolutionsByService(slug).map((x) => ({
           slug: x.slug,
