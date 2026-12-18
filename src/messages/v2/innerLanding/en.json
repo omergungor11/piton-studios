@@ -1,1 +1,24 @@
-{}
+{
+  "allSectors": "All sectors",
+  "allSolutions": "All solutions",
+  "allLocations": "All cities",
+  "facts": {
+    "service": "Service",
+    "sector": "Sector",
+    "region": "Region",
+    "services": "Services",
+    "projects": "Related projects",
+    "solutions": "Solutions"
+  },
+  "refsCity": "We have no completed project in this city yet. The ones below are reference work from other cities.",
+  "refsNone": "No project is listed under this topic. The ones below are selected work from other fields.",
+  "moreWorks": "More projects",
+  "faqLabel": "Questions",
+  "readInFaq": "Open in the FAQ",
+  "related": "Related",
+  "hubCount": {
+    "sector": "{count} sectors",
+    "solution": "{count} solutions",
+    "location": "{count} cities"
+  }
+}

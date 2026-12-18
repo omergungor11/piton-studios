@@ -1,1 +1,24 @@
-{}
+{
+  "allSectors": "Tüm sektörler",
+  "allSolutions": "Tüm çözümler",
+  "allLocations": "Tüm şehirler",
+  "facts": {
+    "service": "Hizmet",
+    "sector": "Sektör",
+    "region": "Bölge",
+    "services": "Hizmet",
+    "projects": "İlgili proje",
+    "solutions": "Çözüm"
+  },
+  "refsCity": "Bu şehirde henüz tamamlanmış bir projemiz yok. Aşağıdakiler başka şehirlerdeki referans işlerimiz.",
+  "refsNone": "Bu başlıkta listelenmiş bir projemiz yok. Aşağıdakiler diğer alanlardan seçilmiş işlerimiz.",
+  "moreWorks": "Diğer projeler",
+  "faqLabel": "Sorular",
+  "readInFaq": "SSS sayfasında aç",
+  "related": "Bağlantılı",
+  "hubCount": {
+    "sector": "{count} sektör",
+    "solution": "{count} çözüm",
+    "location": "{count} şehir"
+  }
+}
