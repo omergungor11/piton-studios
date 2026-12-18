@@ -4,10 +4,20 @@ import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { locales } from '@/i18n/config';
 import { getPathname } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 
-/** Anasayfanın motorunu (runtime) kullanan iç sayfalar; yeni sayfa taşındıkça buraya eklenir. */
-const ENGINE_PAGES = new Set(
-  locales.flatMap((locale) => (['/services', '/projects', '/about'] as const).map((href) => getPathname({ locale, href }))),
+/**
+ * Anasayfanın motorunu (runtime) kullanan iç sayfalar; yeni sayfa taşındıkça buraya eklenir.
+ * STATIC tam eşleşir; UNDER o şablonun altındaki bütün yolları kapsar (detay, sayfalama, etiket).
+ */
+const STATIC = ['/services', '/projects', '/about', '/blog', '/pricing', '/faq', '/contact', '/process'] as const;
+const UNDER = ['/services/[slug]', '/projects/[slug]', '/blog/[slug]'] as const;
+const ENGINE_PAGES = new Set(locales.flatMap((locale) => STATIC.map((href) => getPathname({ locale, href }))));
+const ENGINE_PREFIXES = locales.flatMap((locale) =>
+  UNDER.map((key) => {
+    const template = routing.pathnames[key];
+    return `/${locale}${(typeof template === 'string' ? template : template[locale]).split('[')[0]}`;
+  }),
 );
 const V2 = new RegExp(`^/(${locales.join('|')})/v2(/|$)`);
 
@@ -17,7 +27,7 @@ const V2 = new RegExp(`^/(${locales.join('|')})/v2(/|$)`);
  */
 export function useIsHomeV2() {
   const path = usePathname().replace(/\/$/, '');
-  return V2.test(path) || ENGINE_PAGES.has(path);
+  return V2.test(path) || ENGINE_PAGES.has(path) || ENGINE_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
 
 /** Motorlu sayfalar kendi kaydirma dongusunu ve yukleme ekranini getirir; sitenin genel katmanlari orada render edilmez. */

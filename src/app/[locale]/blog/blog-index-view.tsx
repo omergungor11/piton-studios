@@ -1,35 +1,25 @@
-import '@/styles/v2/pages/blog.css';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { pickMessages } from '@/lib/pick-messages';
-import PageShell from '@/components/page-shell';
 import JsonLd from '@/components/json-ld';
-import Surface from '@/components/v2/surface';
-import SplitHeading from '@/components/v2/split-heading';
-import FeaturedPost from '@/components/v2-blog/featured-post';
-import TopicBar from '@/components/v2-blog/topic-bar';
-import BlogPostList from '@/components/blog-post-list';
-import BlogPagination from '@/components/blog-pagination';
+import BlogListPage from '@/components/home-v2/inner/blog-list-page';
 import { getAllPosts, getAllTags, getPageCount, paginatePosts } from '@/lib/blog';
 import { blogPageHref } from '@/lib/blog-links';
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, organizationJsonLd } from '@/lib/seo';
 import { SITE_URL, type Locale } from '@/lib/site';
 
-export const BLOG_NAMESPACES = ['common'] as const;
+export const BLOG_NAMESPACES = ['common', 'homeV2', 'v2Inner'] as const;
 
 /** Blog listesinin tum sayfalarinda ortak govde — /blog ve /blog/sayfa/[page] ayni gorunur. */
 export default async function BlogIndexView({ locale, page }: { locale: Locale; page: number }) {
   const t = await getTranslations('blog');
-  const v = await getTranslations('v2Blog');
   const messages = await getMessages();
 
   const allPosts = getAllPosts(locale);
   const totalPages = getPageCount(allPosts.length);
   const posts = paginatePosts(allPosts, page);
   const tags = getAllTags(locale);
-  const featured = page === 1 ? posts[0] : undefined;
-  const rows = featured ? posts.slice(1) : posts;
 
   const url = absoluteUrl(locale, blogPageHref(page));
   const prevUrl = page > 1 ? absoluteUrl(locale, blogPageHref(page - 1)) : undefined;
@@ -65,21 +55,7 @@ export default async function BlogIndexView({ locale, page }: { locale: Locale; 
         ]}
       />
 
-      <PageShell bare>
-        <Surface tone="dark" label={t('title')} className="v2-blog-open">
-          <div className="v2-blog-open__head">
-            <SplitHeading as="h1" hero size="display" text={v('open')} />
-            <p className="v2-blog-open__count v2-muted">{v('postCount', { count: allPosts.length })}</p>
-          </div>
-          {featured && <FeaturedPost post={featured} locale={locale} />}
-        </Surface>
-
-        <Surface tone="light" enter="sheet" label={v('posts')} className="v2-blog-index">
-          <TopicBar tags={tags} />
-          <BlogPostList posts={rows} locale={locale} />
-          <BlogPagination page={page} totalPages={totalPages} hrefFor={blogPageHref} />
-        </Surface>
-      </PageShell>
+      <BlogListPage page={page} totalPages={totalPages} posts={posts} total={allPosts.length} tags={tags} hrefFor={blogPageHref} />
     </NextIntlClientProvider>
   );
 }

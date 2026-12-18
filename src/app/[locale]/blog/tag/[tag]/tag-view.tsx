@@ -1,16 +1,9 @@
-import '@/styles/v2/pages/blog.css';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { pickMessages } from '@/lib/pick-messages';
-import { Link } from '@/components/navigation/intent-link';
-import PageShell from '@/components/page-shell';
 import JsonLd from '@/components/json-ld';
-import Surface from '@/components/v2/surface';
-import SplitHeading from '@/components/v2/split-heading';
-import TopicBar from '@/components/v2-blog/topic-bar';
-import BlogPostList from '@/components/blog-post-list';
-import BlogPagination from '@/components/blog-pagination';
+import BlogListPage from '@/components/home-v2/inner/blog-list-page';
 import {
   getAllTags,
   getPageCount,
@@ -22,7 +15,7 @@ import { blogTagPageHref } from '@/lib/blog-links';
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, clampText } from '@/lib/seo';
 import type { Locale } from '@/lib/site';
 
-const NAMESPACES = ['common'] as const;
+const NAMESPACES = ['common', 'homeV2', 'v2Inner'] as const;
 
 /** Slug'lastirilmis etiketten okunabilir orijinal etikete geri doner. */
 export function displayTag(locale: Locale, tagSlug: string): string | undefined {
@@ -47,7 +40,6 @@ export default async function BlogTagView({
   label: string;
 }) {
   const t = await getTranslations('blog');
-  const v = await getTranslations('v2Blog');
   const messages = await getMessages();
 
   const allPosts = getPostsByTag(locale, tag);
@@ -75,23 +67,15 @@ export default async function BlogTagView({
         ])}
       />
 
-      <PageShell bare>
-        <Surface tone="dark" label={v('topic')} className="v2-blog-open v2-blog-open--topic">
-          <div className="v2-blog-open__head">
-            <Link href="/blog" className="v2-blog-back">
-              <span aria-hidden="true">←</span> {v('allPosts')}
-            </Link>
-            <SplitHeading as="h1" hero size="display" text={label} />
-            <p className="v2-blog-open__count v2-muted">{v('postCount', { count: allPosts.length })}</p>
-          </div>
-        </Surface>
-
-        <Surface tone="light" enter="sheet" label={v('posts')} className="v2-blog-index">
-          <TopicBar tags={getAllTags(locale)} current={tag} />
-          <BlogPostList posts={posts} locale={locale} emptyKey="emptyTag" />
-          <BlogPagination page={page} totalPages={totalPages} hrefFor={(n) => blogTagPageHref(tag, n)} />
-        </Surface>
-      </PageShell>
+      <BlogListPage
+        page={page}
+        totalPages={totalPages}
+        posts={posts}
+        total={allPosts.length}
+        tags={getAllTags(locale)}
+        current={{ slug: tag, label }}
+        hrefFor={(n) => blogTagPageHref(tag, n)}
+      />
     </NextIntlClientProvider>
   );
 }

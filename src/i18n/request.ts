@@ -2,7 +2,7 @@ import { getRequestConfig } from 'next-intl/server';
 import { routing } from './routing';
 
 // site-v2 sayfa metinleri paket basina ayri dosyada: src/messages/v2/<paket>/<dil>.json, namespace `v2Project`, `v2Services`...
-const V2_PACKAGES = ['project', 'projects', 'services', 'about', 'blog', 'pages', 'inner'] as const;
+const V2_PACKAGES = ['project', 'projects', 'services', 'about', 'blog', 'pages', 'inner', 'innerService', 'innerWork', 'innerBlog', 'innerPages', 'innerLanding', 'innerLegal'] as const;
 
 async function loadMessages(locale: string) {
   const [base, ...packs] = await Promise.all([

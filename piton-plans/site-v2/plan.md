@@ -83,3 +83,18 @@ fiyatlar, SSS, iletişim, süreç, sektör/çözüm/şehir, hukuki, 404.
 **Bakılmadı:** anasayfada `.scroll-down-btn` konumu (kontrol yarıda kaldı), gerçek telefon, Lighthouse, production build
 (son build galeri ve hızlı geçişten önceydi), galeri ve hızlı geçişte reduced-motion. `inner/tr|en|ru.json`'da kullanılmayan
 `statement` anahtarı kaldı (projeler). `project-river.tsx` yalnız anasayfada kullanılıyor.
+
+## Gece çalışması (2026-12-18, otonom)
+
+Ana oturum orkestratör; agent brief'i `agent-brief-motor.md`. Her sayfa kendi mesaj paketinde (`src/messages/v2/inner<Ad>/`),
+motorlu yollar `not-on-v2.tsx` → `STATIC` / `UNDER`. Push ve deploy yok; commit'ler yerelde, dal `site-v2`.
+
+| Dalga | Paket | Model | Durum |
+|---|---|---|---|
+| 1 | Proje detay (`innerWork`) | opus | çalışıyor |
+| 1 | Hizmet detay (`innerService`) | opus | çalışıyor |
+| 1 | Blog liste/etiket/yazı (`innerBlog`) | sonnet | çalışıyor |
+| 2 | Fiyatlar, SSS, iletişim, süreç (`innerPages`) | sonnet | bekliyor |
+| 2 | Sektör/çözüm/şehir (`innerLanding`) | sonnet | bekliyor |
+| 2 | Hukuki sayfalar (`innerLegal`) | sonnet | bekliyor |
+| 3 | Entegrasyon: typecheck, lint, content:check, production build, ekran görüntüsü denetimi | ana oturum | bekliyor |
