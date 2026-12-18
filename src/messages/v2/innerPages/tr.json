@@ -1,0 +1,34 @@
+{
+  "pricing": {
+    "packagesLabel": "Paketler",
+    "packagesTitle1": "Ne yaptıracaksanız,",
+    "packagesTitle2": "bandı belli.",
+    "growthLabel": "Aylık",
+    "factorsLabel": "Kalemler",
+    "faqLabel": "SSS",
+    "faqMore": "Tüm sorular"
+  },
+  "faq": {
+    "jump": "Kategoriler",
+    "featured": "En çok sorulanlar",
+    "reset": "Aramayı temizle"
+  },
+  "contact": {
+    "title": "Projenizi konuşalım.",
+    "lead": "Ne yapmak istediğinizi kısaca yazın. Genellikle 24 saat içinde dönüş yapıyoruz.",
+    "emailNote": "En hızlı yanıt kanalı",
+    "whatsappNote": "Hızlı ön görüşme",
+    "phoneNote": "Hafta içi arayın",
+    "studioNote": "Uzaktan çalışıyoruz",
+    "channels": "İletişim kanalları",
+    "socials": "Hesaplarımız",
+    "formTitle": "Bize yazın",
+    "projectsTitle": "Önce işlerimize bakmak ister misiniz?",
+    "projectsCta": "Projeleri gör"
+  },
+  "process": {
+    "stepsLabel": "Adımlar",
+    "stepsTitle": "Altı adım, tek akış.",
+    "noteLabel": "İlk adım"
+  }
+}
