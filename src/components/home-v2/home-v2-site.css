@@ -2,8 +2,9 @@
 
 /* Taslağın <html>/<body> rolünü .hv2 üstlenir. */
 .hv2 {
-  --hv2-outfit: var(--hv2-f-outfit), var(--hv2-f-outfit-ext), sans-serif;
-  --hv2-inter: var(--hv2-f-inter), var(--hv2-f-inter-ext), sans-serif;
+  /* Kiril aileleri -ext'ten önce: -ext değişkeni yerel yedek fontu da taşır, o Kiril'i kapar. */
+  --hv2-outfit: var(--hv2-f-outfit), var(--hv2-f-head-cyr), var(--hv2-f-outfit-ext), sans-serif;
+  --hv2-inter: var(--hv2-f-inter), var(--hv2-f-inter-cyr), var(--hv2-f-inter-ext), sans-serif;
   position: relative;
   isolation: isolate;
   min-height: 100vh;
