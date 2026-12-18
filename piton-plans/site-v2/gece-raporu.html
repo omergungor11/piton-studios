@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>site-v2 gece raporu · 18 Aralık 2026</title>
+<style>
+  :root { color-scheme: dark; --bg:#0e0e0f; --card:#17171a; --line:#2a2a2f; --ink:#f2f1ee; --muted:#9a9aa2; --ok:#5fd08a; --warn:#f0b65a; --hot:#e0475a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Inter, sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:40px; font-weight:500; letter-spacing:-.02em; margin:0 0 8px; }
+  h2 { font-size:22px; font-weight:500; margin:56px 0 16px; }
+  p.lead { color:var(--muted); max-width:70ch; margin:0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:28px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .stat b { display:block; font-size:34px; font-weight:500; letter-spacing:-.02em; }
+  .stat span { color:var(--muted); font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; display:block; border-bottom:1px solid var(--line); }
+  .card div { padding:16px 18px 18px; }
+  .card h3 { margin:0 0 4px; font-size:17px; font-weight:500; }
+  .card small { color:var(--muted); }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  a { color:var(--ink); }
+  .links a { font-size:13px; text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 12px; min-height:32px; }
+  .links a:hover { border-color:var(--ink); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; font-size:15px; }
+  th { color:var(--muted); font-weight:500; font-size:13px; }
+  tr:last-child td { border-bottom:0; }
+  .tag { font-size:12px; border-radius:999px; padding:2px 10px; white-space:nowrap; }
+  .q { background:#3a2c12; color:var(--warn); } .b { background:#3a1620; color:#ff8a98; } .i { background:#143122; color:var(--ok); }
+  code { background:#222227; padding:1px 6px; border-radius:6px; font-size:13px; }
+  .note { color:var(--muted); font-size:14px; margin-top:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>site-v2 gece raporu</h1>
+  <p class="lead">18 Aralık 2026 gecesi. Sitenin kalan bütün iç sayfaları anasayfanın motoruna taşındı ve yeni anasayfa kök adrese bağlandı. Her şey <code>site-v2</code> dalında, yerelde; push ve deploy yapılmadı.</p>
+
+  <div class="stats">
+    <div class="stat"><b>590</b><span>sitemap adresi: hepsi 200, tek başlık, yeni motorda</span></div>
+    <div class="stat"><b>940</b><span>statik sayfa, production build temiz</span></div>
+    <div class="stat"><b>6</b><span>sayfa paketi + anasayfa geçişi + Kiril font</span></div>
+    <div class="stat"><b>0</b><span>typecheck, lint hatası; çeviri kontrolü 750 / 0 sorun</span></div>
+  </div>
+
+  <h2>Bakılacak sayfalar <small style="color:var(--muted);font-size:14px">(dev server: localhost:3000)</small></h2>
+  <div class="grid">
+    <div class="card"><img src="shots/innerService/tr-web-design-1440-top.jpeg" alt="Hizmet detay ilk ekran"><div>
+      <h3>Hizmet detay</h3><small>18 hizmet × 3 dil · kapaksız, sahne ve fiyat bandı ilk ekranda</small>
+      <div class="links"><a href="http://localhost:3000/tr/hizmetler/web-tasarim">Web Tasarım</a><a href="http://localhost:3000/tr/hizmetler/yapay-zeka-entegrasyonu">AI Entegrasyonu</a><a href="http://localhost:3000/ru/uslugi">ru liste</a></div></div></div>
+    <div class="card"><img src="shots/innerWork/tr-nexos-1440-1-hero.jpeg" alt="Proje detay kapağı"><div>
+      <h3>Proje detay</h3><small>68 proje × 3 dil · onayladığın örneğin genellenmiş hâli</small>
+      <div class="links"><a href="http://localhost:3000/tr/projeler/nexos-investment">Nexos</a><a href="http://localhost:3000/tr/projeler/ambalaj-cini">Ambalaj Cini</a><a href="http://localhost:3000/tr/projeler/sosyal-piton">görüntüsüz proje</a><a href="http://localhost:3000/en/projects/velair-experience">en VELAIR</a></div></div></div>
+    <div class="card"><img src="shots/innerBlog/d-list-top.jpeg" alt="Blog listesi"><div>
+      <h3>Blog</h3><small>liste, etiket, sayfalama, yazı · 20 yazı × 3 dil</small>
+      <div class="links"><a href="http://localhost:3000/tr/blog">Liste</a><a href="http://localhost:3000/tr/blog/sayfa/2">2. sayfa</a><a href="http://localhost:3000/tr/blog/etiket/seo">Etiket</a><a href="http://localhost:3000/ru/blog">ru</a></div></div></div>
+    <div class="card"><img src="shots/innerPages/pricing-1440-1.jpeg" alt="Fiyatlar"><div>
+      <h3>Fiyatlar · SSS · İletişim · Süreç</h3><small>bütçe cetveli fiyat sayfasında da var; SSS'de 75 soru DOM'da</small>
+      <div class="links"><a href="http://localhost:3000/tr/fiyatlandirma">Fiyatlar</a><a href="http://localhost:3000/tr/sss">SSS</a><a href="http://localhost:3000/tr/iletisim">İletişim</a><a href="http://localhost:3000/tr/nasil-calisiyoruz">Süreç</a><a href="http://localhost:3000/ru/voprosy">ru SSS</a></div></div></div>
+    <div class="card"><img src="shots/innerLanding/sector-d-1.jpeg" alt="Sektör sayfası"><div>
+      <h3>Sektör · Çözüm · Şehir</h3><small>3 hub + 45 detay × 3 dil</small>
+      <div class="links"><a href="http://localhost:3000/tr/sektorler">Sektörler</a><a href="http://localhost:3000/tr/sektorler/emlak">Emlak</a><a href="http://localhost:3000/tr/cozumler">Çözümler</a><a href="http://localhost:3000/tr/bolgeler">Şehirler</a><a href="http://localhost:3000/tr/web-tasarim/bursa">Bursa (projesiz)</a></div></div></div>
+    <div class="card"><img src="shots/innerLegal/privacy-1440-top.jpeg" alt="Hukuki sayfa"><div>
+      <h3>Hukuki sayfalar + anasayfa</h3><small>metne dokunulmadı · yeni anasayfa artık /tr, /en, /ru</small>
+      <div class="links"><a href="http://localhost:3000/tr">Anasayfa</a><a href="http://localhost:3000/tr/gizlilik-politikasi">Gizlilik</a><a href="http://localhost:3000/tr/cerez-politikasi">Çerez</a><a href="http://localhost:3000/tr/kullanim-kosullari">Koşullar</a></div></div></div>
+  </div>
+
+  <h2>Senden karar bekleyenler</h2>
+  <table>
+    <tr><th>Konu</th><th>Durum</th><th>Önerim</th></tr>
+    <tr><td>Hizmetler ve Hakkımızda'nın uzun küre kapağı</td><td>Yeni sayfaların hepsi kapaksız; bu ikisi hâlâ kapaklı</td><td><span class="tag q">karar</span> Projelerdeki gibi kapaksız yapalım</td></tr>
+    <tr><td>Rusça başlık fontu</td><td>Outfit'te Kiril yok; Geologica ekledim (gövde Inter)</td><td><span class="tag q">karar</span> Bir Rusça sayfaya bak, olmadıysa değiştiririz</td></tr>
+    <tr><td>Hizmet detayındaki rakamlar</td><td>"30+ teslim edilen site" gibi istatistikler eski sayfadan aynen geldi</td><td><span class="tag q">karar</span> Doğrulanamayanları kaldıralım</td></tr>
+    <tr><td>Eski kod temizliği</td><td>Eski anasayfa, <code>v2*</code> bileşenleri, eski detay görünümleri yerinde duruyor</td><td><span class="tag q">onay</span> Sayfaları beğenirsen tek commit'te silerim</td></tr>
+    <tr><td>404 sayfası</td><td>"Karanlıkta ara" eski kabukta; menüsü yeni sayfalardan farklı</td><td><span class="tag q">karar</span> Motora taşıyalım</td></tr>
+    <tr><td>Hareketi azalt tercihi</td><td>Motor sistem tercihini bilerek yok sayıyor; ayar erişilebilirlik panelinde</td><td><span class="tag q">karar</span> Sistem tercihine de uyalım</td></tr>
+  </table>
+
+  <h2>Bilinen sorunlar ve bakılmayanlar</h2>
+  <table>
+    <tr><td><span class="tag b">sorun</span></td><td>Anasayfada production'da bir kez hydration hatası (React #418) çıktı; sonraki üç yüklemede tekrarlamadı.</td></tr>
+    <tr><td><span class="tag b">sorun</span></td><td>VELAIR künyesinde "Müşteri: VELAIR" yazıyor, metin "gerçek müşteri yok" diyor.</td></tr>
+    <tr><td><span class="tag b">sorun</span></td><td>Hizmet detayında "Sıradaki hizmet" bazen ilgili hizmetler listesindekiyle aynı çıkıyor.</td></tr>
+    <tr><td><span class="tag i">bakılmadı</span></td><td>Gerçek telefon, Lighthouse, ses dosyalarının lisansı (canlıdan önce şart). Agent'lar her sayfayı tek tek gezmedi; 590 adres durum kodu ve başlık sayısıyla tarandı, görsel kontrol örnek sayfalarda yapıldı.</td></tr>
+  </table>
+  <p class="note">Ayrıntı: <code>piton-plans/site-v2/plan.md</code> → "Gece çalışması". Ekran görüntüleri: <code>piton-plans/site-v2/shots/inner*/</code>.</p>
+</main>
+</body>
+</html>
