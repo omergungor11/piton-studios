@@ -1,30 +1,30 @@
-/* Kodla çizilmiş cihaz çerçeveleri (lisanslı mockup yerine). Ölçek: font-size = genişlik / 100.
-   Kullanım: <div class="iphone" style="font-size:2.4px"><img src=…></div>  → 240 px genişlik
-             <div class="macbook" style="font-size:8px"><div class="lid"><img src=…></div><div class="base"></div></div> → 800 px */
+/* Cihaz mockup'ları: mockups-design.com (MD942 iPhone 16, MD254 MacBook Pro), Royalty Free lisans.
+   Katmanlar mockup/ klasöründe (PSD'den çıkarıldı, repoya girmez; bkz. MOCKUP.md). Ölçek: font-size = genişlik / 100.
+   Kullanım: <div class="iphone" style="font-size:4px"><img src=…><div class="gloss"></div></div>  → 400 px genişlik
+             <div class="macbook" style="font-size:9px"><div class="lid"><img src=…><div class="gloss"></div></div></div> → 900 px */
 
-/* ── iPhone (15 Pro oranları: 71,6 × 147,6 mm) ── */
-.iphone { position: relative; width: 100em; aspect-ratio: 71.6 / 147.6; border-radius: 16.5em; flex: none;
-  background: linear-gradient(135deg, #5d5d62 0%, #2b2b2e 22%, #1b1b1d 50%, #3a3a3e 78%, #77777c 100%);
-  padding: 1.35em; box-sizing: border-box;
-  box-shadow: 0 4em 10em rgba(0,0,0,.55), 0 1em 3em rgba(0,0,0,.4); }
-.iphone::before { /* siyah çerçeve */ content: ""; position: absolute; inset: 1.35em; border-radius: 15.2em; background: #050505; }
-.iphone > img { position: absolute; inset: 5em; width: calc(100% - 10em); height: calc(100% - 10em);
-  object-fit: cover; object-position: top; border-radius: 11.8em; display: block; }
-.iphone::after { /* Dynamic Island */ content: ""; position: absolute; left: 50%; top: 7.4em; width: 30em; height: 8.6em;
-  transform: translateX(-50%); border-radius: 5em; background: #000; z-index: 2; }
-.iphone .gloss { position: absolute; inset: 5em; border-radius: 11.8em; pointer-events: none; z-index: 3;
-  background: linear-gradient(120deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%); }
+/* ── iPhone 16 (gövde 1046×2159, ekran 37,25 → 1014,2137) ── */
+.iphone { position: relative; width: 100em; aspect-ratio: 1046 / 2159; flex: none;
+  background: url(mockup/iphone-govde.png) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4em 7em rgba(0,0,0,.5)) drop-shadow(0 1em 2em rgba(0,0,0,.35)); }
+.iphone > img { position: absolute; left: 3.537%; top: 1.158%; width: 93.403%; height: 97.823%;
+  object-fit: cover; object-position: top; display: block;
+  -webkit-mask: url(mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat;
+          mask: url(mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat; }
+.iphone .gloss { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: url(mockup/iphone-isik.png) center / 100% 100% no-repeat;
+  /* filter grubu yalıtır: siyah ışık katmanı gövdenin dışına taşmasın */
+  -webkit-mask: url(mockup/iphone-govde.png) center / 100% 100% no-repeat; mask: url(mockup/iphone-govde.png) center / 100% 100% no-repeat; }
 
-/* ── MacBook (14": ekran 16:10, ince çerçeve, çentik) ── */
-.macbook { position: relative; width: 100em; flex: none; }
-.macbook .lid { position: relative; margin: 0 6.2em; aspect-ratio: 16 / 10.6; border-radius: 3.2em 3.2em .6em .6em;
-  background: #0a0a0a; box-shadow: inset 0 0 0 .28em #3c3c40, 0 3em 8em rgba(0,0,0,.5); padding: 2.1em 2.1em 3.6em; box-sizing: border-box; }
-.macbook .lid > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: .9em; }
-.macbook .lid::before { /* çentik */ content: ""; position: absolute; left: 50%; top: 2.05em; width: 9em; height: 1.9em;
-  transform: translateX(-50%); background: #0a0a0a; border-radius: 0 0 .9em .9em; z-index: 2; }
-.macbook .base { position: relative; height: 3.1em; border-radius: .4em .4em 2.6em 2.6em / .4em .4em 2.2em 2.2em;
-  background: linear-gradient(to bottom, #d9d9de 0%, #a6a6ac 35%, #6b6b71 80%, #3d3d42 100%); }
-.macbook .base::before { /* açma oyuğu */ content: ""; position: absolute; left: 50%; top: 0; width: 15em; height: 1.1em;
-  transform: translateX(-50%); border-radius: 0 0 1.2em 1.2em; background: linear-gradient(#8a8a90, #b9b9be); }
-.macbook .gloss { position: absolute; inset: 2.1em 2.1em 3.6em; border-radius: .9em; pointer-events: none; z-index: 3;
-  background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 40%); }
+/* ── MacBook Pro (gövde 2020×1374, ekran dörtgeni 190,51 · 1831,51 · 1841,1080 · 181,1080) ── */
+.macbook { position: relative; width: 100em; aspect-ratio: 2020 / 1374; flex: none;
+  background: url(mockup/macbook-govde.png) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3em 5em rgba(0,0,0,.5)); }
+.macbook .lid { position: absolute; inset: 0; }
+.macbook .lid > img { position: absolute; left: 8.960%; top: 3.712%; width: 82.178%; height: 74.891%;
+  object-fit: cover; object-position: top center; display: block;
+  clip-path: polygon(.542% 0, 99.398% 0, 100% 100%, 0 100%); }
+.macbook .gloss { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .55;
+  background: url(mockup/macbook-isik.png) center / 100% 100% no-repeat;
+  -webkit-mask: url(mockup/macbook-govde.png) center / 100% 100% no-repeat; mask: url(mockup/macbook-govde.png) center / 100% 100% no-repeat; }
+.macbook .base { display: none; }

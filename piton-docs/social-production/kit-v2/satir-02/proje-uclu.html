@@ -30,13 +30,9 @@
   .url i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; margin-right: 14px; }
 
   /* Orta: telefon, ekran 430 px (kaynak boyutu, büyütme yok) */
-  .stage .iphone { position: absolute; font-size: 4.78px; left: 1381px; top: 228px; }
-  /* Sağ: tarayıcı penceresi, 1440 px kaynak 884 px'e küçülür */
-  .win { position: absolute; left: 2258px; top: 440px; width: 884px; border-radius: 14px; overflow: hidden; background: #111;
-    box-shadow: 0 50px 120px rgba(0,0,0,.6), inset 0 0 0 1px rgba(244,242,238,.14); }
-  .win .bar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #1b1b1d; }
-  .win .bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(244,242,238,.22); }
-  .win img { display: block; width: 100%; }
+  .stage .iphone { position: absolute; font-size: 4.6px; left: 1390px; top: 250px; }
+  /* Sağ: MacBook, ekran 805 px (1440 px kaynak küçülür) */
+  .stage .macbook { position: absolute; font-size: 9.8px; left: 2210px; top: 400px; }
 </style></head>
 <body><div id="all"></div>
 <script>
@@ -74,6 +70,6 @@
       <div class="feat">${p.feat.map(([i, a, b]) => `<div><svg viewBox="0 0 24 24">${I[i]}</svg>${a}<small>${b}</small></div>`).join("")}</div></div>
     <div class="url"><i></i>pitonstudios.com</div>
     <div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
-    <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/ekran/${p.slug}.webp" alt=""></div>
+    <div class="macbook"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>
   </div>`).join("");
 </script></body></html>
