@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Satır 02 · Proje üçlüsü (metin · mobil · masaüstü)</title>
+<link rel="stylesheet" href="cihaz.css">
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #2a2a2c; }
+  /* Bir satır = bir proje. Tek tuval 3 × 1080×1440; sonra üçe kesilir: sol metin, orta mobil, sağ masaüstü. */
+  .stage { position: relative; width: 3240px; height: 1440px; overflow: hidden; background: #000; color: #f4f2ee;
+    -webkit-font-smoothing: antialiased; margin-bottom: 8px; --x: 98px; }
+  .bg { position: absolute; inset: -80px; background-size: cover; background-position: center top; filter: blur(60px) brightness(.34) saturate(1.2); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72) 0, rgba(0,0,0,.35) 1080px, rgba(0,0,0,0) 1700px); }
+  .lk { position: absolute; left: var(--x); top: 64px; height: 46px; }
+  .cap { position: absolute; top: 72px; font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+
+  /* Sol: metin */
+  .txt { position: absolute; left: var(--x); width: 884px; bottom: 150px; }
+  .kind { font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .ttl { font: 300 104px/1 Outfit; letter-spacing: -.04em; margin-top: 18px; }
+  .sum { font: 300 46px/1.18 Outfit; letter-spacing: -.02em; margin-top: 34px; max-width: 17em; }
+  .sum span { display: block; color: rgba(244,242,238,.42); }
+  .feat { margin-top: 56px; border-top: 1px solid rgba(244,242,238,.22); }
+  .feat div { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 400 30px Inter; }
+  .feat svg { width: 40px; height: 40px; flex: none; fill: none; stroke: #f4f2ee; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .feat small { margin-left: auto; font: 400 24px Inter; color: rgba(244,242,238,.5); }
+  .url { position: absolute; left: var(--x); bottom: 72px; font: 400 24px Inter; color: rgba(244,242,238,.5); }
+  .url i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; margin-right: 14px; }
+
+  /* Orta: telefon, ekran 430 px (kaynak boyutu, büyütme yok) */
+  .stage .iphone { position: absolute; font-size: 4.78px; left: 1381px; top: 228px; }
+  /* Sağ: tarayıcı penceresi, 1440 px kaynak 884 px'e küçülür */
+  .win { position: absolute; left: 2258px; top: 440px; width: 884px; border-radius: 14px; overflow: hidden; background: #111;
+    box-shadow: 0 50px 120px rgba(0,0,0,.6), inset 0 0 0 1px rgba(244,242,238,.14); }
+  .win .bar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #1b1b1d; }
+  .win .bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(244,242,238,.22); }
+  .win img { display: block; width: 100%; }
+</style></head>
+<body><div id="all"></div>
+<script>
+  const I = { // 24×24 çizgi ikonlar
+    map: '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.4 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>',
+    lang: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"/>',
+    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
+    box: '<path d="M3.500 7.500 12 3l8.500 4.500v9L12 21l-8.500-4.500z"/><path d="M3.500 7.500 12 12l8.500-4.500M12 12v9"/>',
+    chart: '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    bed: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7h12v3"/>',
+    code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/>',
+  };
+  // Metinler sitedeki proje özetlerinden; özellikler vaka metni ve özetlerden. Rakam yok.
+  const P = [
+    { slug: "nexos-investment", sektor: "Gayrimenkul", kind: "Web uygulaması · Full-stack", ttl: "Nexos Investment",
+      sum: "Harita, çok dil, otomatik teklif. <span>Tek sistemde.</span>",
+      feat: [["map", "İnteraktif harita", "ilan ve proje konumları"], ["lang", "Beş dilli içerik", "tr · en · ru · de · fa"], ["doc", "Otomatik teklif", "PDF ve PowerPoint"]] },
+    { slug: "ambalaj-cini", sektor: "E-ticaret", kind: "E-ticaret · Web", ttl: "Ambalaj Cini",
+      sum: "Mağaza, ödeme ve kargo. <span>Reklam yönetimiyle birlikte.</span>",
+      feat: [["card", "Kart ödeme", "PayTR"], ["box", "Kargo takibi", "DHL entegrasyonu"], ["chart", "Reklam yönetimi", "Google Ads ve Meta"]] },
+    { slug: "sammys-hotel", sektor: "Otelcilik", kind: "Web tasarım · Otelcilik", ttl: "Sammys Hotel",
+      sum: "Butik otel sitesi. <span>Rezervasyonu kendi sisteminde.</span>",
+      feat: [["cal", "Rezervasyon sistemi", "özel kodlandı"], ["bed", "Oda ve tesis tanıtımı", ""], ["code", "Hazır eklenti değil", "sıfırdan geliştirme"]] },
+  ];
+  document.getElementById("all").innerHTML = P.map((p) => `
+  <div class="stage" data-id="proje-${p.slug}">
+    <div class="bg" style="background-image:url(assets/ekran/${p.slug}.webp)"></div><div class="shade"></div>
+    <img class="lk" src="assets/piton-yatay-beyaz.svg" alt="piton">
+    <span class="cap" style="left:${1080 - 98}px; transform:translateX(-100%)">${p.sektor}</span>
+    <span class="cap" style="left:${1080 + 98}px">Mobil</span>
+    <span class="cap" style="left:${2160 + 98}px">Masaüstü</span>
+    <div class="txt"><div class="kind">${p.kind}</div><div class="ttl">${p.ttl}</div><div class="sum">${p.sum}</div>
+      <div class="feat">${p.feat.map(([i, a, b]) => `<div><svg viewBox="0 0 24 24">${I[i]}</svg>${a}<small>${b}</small></div>`).join("")}</div></div>
+    <div class="url"><i></i>pitonstudios.com</div>
+    <div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
+    <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/ekran/${p.slug}.webp" alt=""></div>
+  </div>`).join("");
+</script></body></html>
