@@ -89,12 +89,35 @@ fiyatlar, SSS, iletişim, süreç, sektör/çözüm/şehir, hukuki, 404.
 Ana oturum orkestratör; agent brief'i `agent-brief-motor.md`. Her sayfa kendi mesaj paketinde (`src/messages/v2/inner<Ad>/`),
 motorlu yollar `not-on-v2.tsx` → `STATIC` / `UNDER`. Push ve deploy yok; commit'ler yerelde, dal `site-v2`.
 
-| Dalga | Paket | Model | Durum |
-|---|---|---|---|
-| 1 | Proje detay (`innerWork`) | opus | çalışıyor |
-| 1 | Hizmet detay (`innerService`) | opus | çalışıyor |
-| 1 | Blog liste/etiket/yazı (`innerBlog`) | sonnet | çalışıyor |
-| 2 | Fiyatlar, SSS, iletişim, süreç (`innerPages`) | sonnet | bekliyor |
-| 2 | Sektör/çözüm/şehir (`innerLanding`) | sonnet | bekliyor |
-| 2 | Hukuki sayfalar (`innerLegal`) | sonnet | bekliyor |
-| 3 | Entegrasyon: typecheck, lint, content:check, production build, ekran görüntüsü denetimi | ana oturum | bekliyor |
+| Paket | Model | Commit |
+|---|---|---|
+| Blog liste/etiket/sayfalama/yazı (`innerBlog`) | sonnet | `87fb43c` |
+| Hizmet detay (`innerService`) | opus | `c59503c` |
+| Proje detay, 68 proje × 3 dil (`innerWork`) | opus | `bcb6cac` |
+| Hukuki sayfalar (`innerLegal`) | sonnet | `9e0c153` |
+| Fiyatlar, SSS, iletişim, süreç (`innerPages`) | sonnet | `acb013d` |
+| Kiril font alt kümeleri (Geologica başlık, Inter gövde) | ana oturum | `4650c10` |
+| Sektör/çözüm/şehir hub + detay (`innerLanding`) | sonnet | `6f86760` |
+| Yeni anasayfa dil kökünde (`/tr`, `/en`, `/ru`) | ana oturum | `4825dcb` |
+
+**Doğrulama (production build):** 940 statik sayfa; sitemap'teki 590 adresin hepsi 200, tek `<h1>`, hepsi motorda. `typecheck`,
+`lint` (0 hata), `content:check` (750 kontrol, 0 sorun) temiz. Geri tuşu ve sayfalar arası hızlı geçiş temiz sekmede denendi.
+
+**Ömer'in kararını bekleyenler**
+- Hizmetler ve Hakkımızda hâlâ uzun küre kapağıyla açılıyor; yeni sayfaların hepsi kapaksız. Onlar da kapaksız olsun mu?
+- Rusça başlık fontu Geologica seçildi (Outfit'te Kiril yok). Başka aile istenirse `fonts.ts` tek satır.
+- Hizmet detayındaki istatistikler ("30+ teslim edilen site" gibi) eski sayfadan aynen geldi; uydurma rakam kuralına göre bakılmalı.
+- velair künyesinde "Müşteri: VELAIR" yazıyor, metin "gerçek müşteri yok" diyor (`data.ts` → `client`).
+- 404 eski v2 kabuğunda kaldı ("Karanlıkta ara"); menüsü yeni sayfalardan farklı. Motora taşınsın mı?
+- Motor, sistemdeki "hareketi azalt" tercihini bilerek yok sayıyor (ayar erişilebilirlik panelinde). Böyle kalsın mı?
+- Eski kod temizliği yapılmadı (silme onayı bekliyor): `src/components/v2*`, `scenes/`, `home-client.tsx`, `project-detail.tsx`,
+  `service-detail.tsx`, `landing-view.tsx`, `pricing-content.tsx`, `blog-post-list.tsx`, `blog-pagination.tsx`,
+  `faq|contact/page-client.tsx`, `src/styles/v2/**`, `src/messages/v2/{pages,blog,project,...}` içinde artık okunmayan anahtarlar.
+
+**Bilinen ufak sorunlar**
+- Anasayfada production'da bir kez React #418 (hydration) görüldü, sonraki üç yüklemede tekrarlamadı.
+- Geliştirmede görünüm boyutu değişirken seyrek three.js `isReady` hatası (runtime `compileAsync`); production gezinmesinde çıkmadı.
+- `home-v2-sections.css` → `.hv2 .services__aside { position: relative }` numaralı listelerin yapışkan sayacını her sayfada kapatıyor olabilir.
+- Hizmet detayında "Sıradaki hizmet" bazen ilgili hizmetler listesindekiyle aynı; SSS id'leri sıraya bağlı (`faq-1`…).
+- Erişilebilirlik panelindeki "Açık/Kapalı" metni runtime'da Türkçe sabit.
+- Bakılmadı: gerçek telefon, Lighthouse, `public/v2/sounds` lisansı (canlıdan önce şart).
