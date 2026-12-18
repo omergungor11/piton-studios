@@ -56,6 +56,16 @@ if (existsSync(vout)) {
   }
 }
 
+// Satır 02 · Portfolyo: galeri (onaylı) + proje gönderisi yönleri (mockup bekliyor)
+const g2 = join(ROOT, "satir-02", "out");
+const portfoy = existsSync(join(g2, "galeri-1.png")) ? `<section id="satir-02"><h2>02 · Portfolyo</h2>
+<p class="note">Galeri onaylı ve hazır: yan yana üç kare tek panorama, yalnız gerçek müşteri işleri. Proje gönderileri (B · Üçlü set, C · Yakın plan) seçildi ama cihaz mockup'ını bekliyor.</p>
+<article><h3>Galeri <small>3 kare · 1080×1440 · profilde tek şerit</small></h3><a href="satir-02/out/galeri-tam.png" target="_blank"><img class="wide" loading="lazy" src="satir-02/out/galeri-onizleme.png" alt=""></a></article>
+<article><h3>Kayan galeri <small>feed ve story videosu</small></h3><div class="strip"><video src="satir-02/out/galeri-feed.mp4" controls muted loop playsinline preload="metadata"></video><video class="st" src="satir-02/out/galeri-story.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+${existsSync(join(g2, "yonler.png")) ? `<article><h3>Proje gönderileri <small>B ve C seçildi · cihazlar geçici çizim, mockup gelince değişecek</small></h3><a href="satir-02/out/yonler.png" target="_blank"><img class="wide" style="max-width:900px" loading="lazy" src="satir-02/out/yonler.png" alt=""></a></article>` : ""}
+</section>` : "";
+if (portfoy) grid = grid.replace('<a href="#satir-01-v2">', [1, 2, 3].map((i) => `<a href="#satir-02"><img loading="lazy" src="satir-02/out/galeri-${i}.png" alt=""></a>`).join("") + '<a href="#satir-01-v2">');
+
 const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piton sosyal · gece üretimi</title>
 <style>
@@ -77,7 +87,7 @@ const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta n
   .grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
   .strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
   .strip a, .strip video { flex: none; height: 440px; border-radius: 6px; overflow: hidden; background: #000; }
-  .strip img { height: 100%; display: block; } .strip video { aspect-ratio: 4/5; } .strip video.st { aspect-ratio: 9/16; }
+  .strip img { height: 100%; display: block; } img.wide { width: 100%; display: block; border-radius: 6px; } .strip video { aspect-ratio: 4/5; } .strip video.st { aspect-ratio: 9/16; }
   details { margin-top: 10px; color: rgba(244,242,238,.68); max-width: 80ch; } summary { cursor: pointer; font: 400 14px Outfit; }
   .cap { color: #f4f2ee; } .alt { font-size: 14px; margin: 6px 0; } .alt b { color: #c4202f; font-weight: 500; margin-right: 6px; }
   ul { color: rgba(244,242,238,.68); padding-left: 18px; } li { margin: 6px 0; } li b { color: #f4f2ee; font-weight: 500; }
@@ -85,10 +95,11 @@ const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta n
 </style></head><body><main>
 <h1>Gece üretimi <span>· 18 Aralık</span></h1>
 <p class="lead">Sahne dilinde ${nPost} carousel gönderisi (${nPng} kare) ve hareketli sürümler. Hepsi yerelde; hiçbir şey yayınlanmadı.</p>
-<nav>${ROWS.filter(([d]) => sections.includes(`id="${d}"`)).map(([d, t]) => `<a href="#${d}">${esc(t)}</a>`).join("")}${vids ? `<a href="#video">Videolar</a>` : ""}<a href="#karar">Senden beklenen</a></nav>
+<nav>${portfoy ? `<a href="#satir-02">02 · Portfolyo</a>` : ""}${ROWS.filter(([d]) => sections.includes(`id="${d}"`)).map(([d, t]) => `<a href="#${d}">${esc(t)}</a>`).join("")}${vids ? `<a href="#video">Videolar</a>` : ""}<a href="#karar">Senden beklenen</a></nav>
 <section id="profil"><div class="cols"><div><h2>Profilde</h2><p class="note">Kapakların 3:4 ızgara kırpımı, en yeni satır üstte.</p><div class="grid" style="margin-top:20px">${grid}</div></div>
 <div id="karar"><h2>Senden beklenen</h2><!--KARAR--></div></div></section>
 ${vids ? `<section id="video"><h2>Videolar</h2><p class="note">Reel/story (9:16) ve feed (4:5). Sessiz; kare kare render, sonda logo açılışı.</p>${vids}</section>` : ""}
+${portfoy}
 ${sections}
 </main></body></html>`;
 const KARAR = await readFile(join(ROOT, "sabah-notlar.html"), "utf8").catch(() => "<p class='note'>Notlar henüz yazılmadı.</p>");
