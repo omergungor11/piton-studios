@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>3 · Kontrol</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  .copy { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  .copy p { margin-top: 26px; max-width: 30ch; }
+
+  /* s1 kapak: bütün küre kenardan, sağ üstte büyük bir yay */
+  .cover .scene { inset: 0 auto auto 0; width: 1080px; height: 1350px; object-fit: fill; transform-origin: 0 0; transform: translate(-68px,-910px) scale(1.8); }
+  .cover .veil-bottom { background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,.8) 70%, #000 100%); }
+  .cover .copy { bottom: calc(var(--bottom) + 92px); }
+  .story.cover .scene { transform: translate(-68px,-870px) scale(1.8); }
+  .story.cover .copy { bottom: 750px; }
+
+  /* s2 imza: akış çizimi, beş durak */
+  .s2 .head { position: absolute; left: var(--x); top: 168px; z-index: 3; }
+  .path { position: absolute; inset: 0; width: 1080px; height: 1350px; z-index: 2; overflow: visible; }
+  .path .lead { stroke: var(--hair); stroke-width: 1.5; fill: none; }
+  .path .ring { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+  .path .nd { fill: #000; stroke: var(--ink); stroke-width: 1.6; }
+  .path .red { fill: var(--red); }
+  .stop { position: absolute; left: 400px; right: var(--x); z-index: 3; }
+  .stop p { margin-top: 8px; max-width: 24em; }
+
+  /* s3 iletişim */
+  .s3 .scene { transform-origin: 540px 672px; transform: translateY(-262px) scale(.95); -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 50%,#000 60%,transparent 100%); }
+  .s3 .veil-bottom { background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,.7) 66%, #000 82%); }
+  .s3 .copy { bottom: calc(var(--bottom) + 92px); }
+  .s3 .mail { margin-top: 30px; }
+  .s3 .site { margin-top: 10px; }
+  .s3 .sentence { margin-top: 26px; max-width: 28ch; }
+</style>
+</head>
+<body>
+  <div class="post cover" data-id="3-kontrol-s1">
+    <img class="scene" src="../../satir-01-v2/assets/butun-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Siteniz yapay zekâya <span class="later">hazır mı?</span></h1>
+      <p class="t-body dim">Beş kısa soruyla kendiniz kontrol edin.</p>
+    </div>
+    <div class="foot"><span class="no">04</span><span>Arama</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s2" data-id="3-kontrol-s2">
+    <svg class="path" viewBox="0 0 1080 1350" aria-hidden="true">
+      <defs>
+        <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="1100">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".12" stop-color="#fff" stop-opacity=".6"/>
+          <stop offset=".6" stop-color="#fff" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".7"/>
+        </linearGradient>
+        <filter id="b3" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <path id="p3" d="M250 290 C250 340,190 340,190 380 C190 440,275 490,275 550 C275 610,170 660,170 720 C170 780,275 830,275 890 C275 950,190 1000,190 1060" fill="none" stroke="url(#g3)" stroke-width="10" filter="url(#b3)" opacity=".5"/>
+      <path d="M250 290 C250 340,190 340,190 380 C190 440,275 490,275 550 C275 610,170 660,170 720 C170 780,275 830,275 890 C275 950,190 1000,190 1060" fill="none" stroke="url(#g3)" stroke-width="2.2" stroke-linecap="round"/>
+      <g>
+        <line class="lead" x1="226" y1="380" x2="380" y2="380"/><line class="lead" x1="311" y1="550" x2="380" y2="550"/><line class="lead" x1="206" y1="720" x2="380" y2="720"/><line class="lead" x1="311" y1="890" x2="380" y2="890"/><line class="lead" x1="226" y1="1060" x2="380" y2="1060"/>
+        <circle class="ring" cx="190" cy="380" r="19"/><circle class="ring" cx="275" cy="550" r="19"/><circle class="ring" cx="170" cy="720" r="19"/><circle class="ring" cx="275" cy="890" r="19"/><circle class="ring" cx="190" cy="1060" r="19"/>
+        <circle class="nd" cx="190" cy="380" r="8"/><circle class="nd" cx="275" cy="550" r="8"/><circle class="nd" cx="170" cy="720" r="8"/><circle class="nd" cx="275" cy="890" r="8"/><circle class="red" cx="190" cy="1060" r="9"/>
+      </g>
+    </svg>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+    <h2 class="head t-h2">Beş durakta<br><span class="later">kendiniz bakın.</span></h2>
+    <div class="stop" style="top:352px"><h3 class="t-h3">Okunabilir</h3><p class="t-small dim">Sayfa sunucu tarafında render ediliyor mu?</p></div>
+    <div class="stop" style="top:522px"><h3 class="t-h3">Erişilebilir</h3><p class="t-small dim">robots.txt yapay zekâ tarayıcılarına açık mı?</p></div>
+    <div class="stop" style="top:692px"><h3 class="t-h3">Cevap veren</h3><p class="t-small dim">Her başlığın ilk paragrafı soruyu yanıtlıyor mu?</p></div>
+    <div class="stop" style="top:862px"><h3 class="t-h3">Yapılandırılmış</h3><p class="t-small dim">Schema işaretlemesi eksiksiz mi?</p></div>
+    <div class="stop" style="top:1032px"><h3 class="t-h3">Güncel</h3><p class="t-small dim">Yayın ve güncelleme tarihi görünür mü?</p></div>
+    <div class="foot"><span class="no">04</span><span>Arama</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s3" data-id="3-kontrol-s3">
+    <img class="scene" src="../../satir-01-v2/assets/butun-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+    <div class="copy">
+      <h2 class="t-h2">Hazır olup olmadığını<br><span class="later">birlikte bakalım.</span></h2>
+      <div class="t-h1 mail">hi@pitonstudios.com</div>
+      <div class="t-body dim site">pitonstudios.com</div>
+      <p class="t-body dim sentence">Adresinizi gönderin, mevcut durumu birlikte gözden geçirelim.</p>
+    </div>
+    <div class="foot"><span class="no">04</span><span>Arama</span></div>
+  </div>
+
+  <div class="post story cover" data-id="3-kontrol-story">
+    <img class="scene" src="../../satir-01-v2/assets/butun-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">Siteniz hazır mı?</h1>
+      <p class="t-body dim">Beş durakta öz denetim profildeki gönderide.</p>
+    </div>
+    <div class="foot"><span class="no">04</span><span>Arama</span></div>
+  </div>
+</body>
+</html>

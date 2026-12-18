@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>3-furcrm</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  .scn { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.9; }
+  .cover .copy { position:absolute; left:var(--x); right:var(--x); top:178px; z-index:3; }
+  .cover .copy p { margin-top:26px; }
+  .story.cover .copy { top:360px; }
+  .shot { position:absolute; z-index:3; border:1.5px solid rgba(244,242,238,.2); border-radius:16px; overflow:hidden; background:#0c0c0d;
+    box-shadow:0 40px 90px rgba(0,0,0,.7); }
+  .shot .bar { height:44px; display:flex; align-items:center; gap:9px; padding:0 18px; border-bottom:1.5px solid rgba(244,242,238,.14); background:#0c0c0d; position:relative; z-index:2; }
+  .shot .bar i { width:11px; height:11px; border-radius:50%; background:rgba(244,242,238,.22); }
+  .shot .bar span { margin-left:16px; font:400 20px/1 Inter; color:var(--ink-2); }
+  .shot .win { overflow:hidden; }
+  .shot img { display:block; }
+  .cover .shot { left:var(--x); top:520px; width:1180px; height:660px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%); mask-image:linear-gradient(to bottom,#000 86%,transparent 100%); }
+  .story.cover .shot { left:72px; top:640px; width:1100px; height:520px; }
+
+  /* s2 */
+  .sys .head h2, .feat .head h2 { text-wrap:balance; }
+  .sys .head { position:absolute; left:var(--x); right:var(--x); top:150px; z-index:3; }
+  .sys svg { position:absolute; left:var(--x); top:410px; z-index:3; overflow:visible; }
+  .sys .pair { position:absolute; left:var(--x); right:var(--x); top:950px; display:grid; grid-template-columns:1fr 1fr; column-gap:44px; z-index:3; }
+  .sys .pair .k { font:400 22px/1 Outfit; color:var(--ink-2); padding-top:16px; border-top:1.5px solid var(--hair); margin-bottom:14px; }
+  .sys .pair p { font:400 24px/1.42 Inter; color:var(--ink); }
+  /* s3 */
+  .feat .head { position:absolute; left:var(--x); right:var(--x); top:150px; z-index:3; }
+  .feat .head p { margin-top:14px; }
+  .phone { position:absolute; left:var(--x); top:330px; width:330px; z-index:4; border:1.5px solid rgba(244,242,238,.28); border-radius:34px; overflow:hidden; background:#000; box-shadow:0 40px 80px rgba(0,0,0,.85), 0 0 0 10px #000; }
+  .phone img { display:block; }
+  .facts { position:absolute; left:470px; right:var(--x); top:330px; height:712px; display:flex; flex-direction:column; z-index:3; }
+  .facts .row { flex:1; display:flex; flex-direction:column; justify-content:center; padding:0; border-top:1.5px solid var(--hair); }
+  .facts .row:last-child { border-bottom:1.5px solid var(--hair); }
+  .facts dt { font:400 22px/1.3 Outfit; color:var(--ink-2); }
+  .facts dd { font:400 26px/1.35 Inter; color:var(--ink); margin-top:4px; }
+  .stack { position:absolute; left:var(--x); right:var(--x); z-index:3; }
+  .stack .k { font:400 22px/1 Outfit; color:var(--ink-2); padding-top:16px; border-top:1.5px solid var(--hair); margin-bottom:12px; }
+  .stack p { font:400 24px/1.42 Inter; color:var(--ink); }
+  .facts2 .row2 { display:grid; grid-template-columns:140px 1fr; column-gap:20px; padding:15px 0; border-top:1.5px solid var(--hair); }
+  .facts2 .row2:last-child { border-bottom:1.5px solid var(--hair); }
+  .facts2 dt { font:400 22px/1.4 Outfit; color:var(--ink-2); }
+  .facts2 dd { font:400 24px/1.4 Inter; color:var(--ink); }
+  /* iletisim */
+  .contact .copy { position:absolute; left:var(--x); right:var(--x); top:340px; z-index:3; }
+  .contact .mail { margin-top:48px; }
+  .contact .site { margin-top:14px; }
+  .contact .copy p.t-body { margin-top:36px; max-width:26ch; }
+  .recap { position:absolute; left:var(--x); right:var(--x); bottom:150px; z-index:3; display:flex; border-top:1.5px solid var(--hair); }
+  .recap span { flex:1; padding-top:18px; font:400 24px/1.3 Outfit; color:var(--ink-2); }
+
+  .cover .scn { transform:rotate(180deg); }
+  .story.cover .scn { transform:none; }
+</style></head><body>
+<div class="post cover" data-id="3-furcrm-s1">
+  <img class="scn" src="../assets/serit-temiz.jpg" alt="">
+  <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+  <div class="copy"><h1 class="t-display">FurCRM</h1><p class="t-body dim">Mobilya CRM ve cari sistemi · Kendi ürünümüz</p></div>
+  <div class="shot " style="top:660px;height:520px"><div class="bar"><i></i><i></i><i></i><span>fur-crm.vercel.app</span></div><div class="win"><img src="../assets/fur-crm-desktop.webp" style="width:1180px;margin-top:-190px" alt=""></div></div>
+  <div class="foot"><span class="no">06</span><span>Vaka</span><span class="end">Kaydırın</span></div>
+</div>
+
+<div class="post sys" data-id="3-furcrm-s2">
+  <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+  <div class="head"><h2 class="t-h1">Teklif, sipariş, fatura: tek belge.</h2></div>
+  <svg width="884" height="490" viewBox="0 0 884 490" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="420" height="90" rx="12" fill="rgba(244,242,238,.03)" stroke="rgba(244,242,238,0.68)" stroke-width="1.5"/><text x="22" y="42" font-family="Outfit" font-weight="400" font-size="28" letter-spacing="-.3" fill="currentColor" style="color:#f4f2ee">Ürün ve varyant</text><text x="22" y="69" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">kumaş, ahşap, ayak tipi, ölçü</text><rect x="0" y="170" width="230" height="110" rx="12" fill="rgba(244,242,238,.03)" stroke="rgba(244,242,238,0.68)" stroke-width="1.5"/><text x="22" y="212" font-family="Outfit" font-weight="400" font-size="28" letter-spacing="-.3" fill="currentColor" style="color:#f4f2ee">Teklif</text><text x="22" y="239" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">kabul edilince</text><text x="22" y="264" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">tek adımda</text><rect x="327" y="170" width="230" height="110" rx="12" fill="rgba(244,242,238,.03)" stroke="rgba(244,242,238,0.68)" stroke-width="1.5"/><text x="349" y="212" font-family="Outfit" font-weight="400" font-size="28" letter-spacing="-.3" fill="currentColor" style="color:#f4f2ee">Sipariş</text><text x="349" y="239" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">görevli, tahmini</text><text x="349" y="264" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">teslim tarihi</text><rect x="654" y="170" width="230" height="110" rx="12" fill="rgba(244,242,238,.03)" stroke="rgba(244,242,238,0.68)" stroke-width="1.5"/><text x="676" y="212" font-family="Outfit" font-weight="400" font-size="28" letter-spacing="-.3" fill="currentColor" style="color:#f4f2ee">Fatura</text><text x="676" y="239" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">iskonto, KDV,</text><text x="676" y="264" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">stok otomatik düşer</text><path d="M115 90 V170" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><circle cx="115" cy="90" r="4.5" fill="rgba(244,242,238,.68)"/><polyline points="108,159 115,170 122,159" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><path d="M230 225 H327" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><circle cx="230" cy="225" r="4.5" fill="rgba(244,242,238,.68)"/><polyline points="316,218 327,225 316,232" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><path d="M557 225 H654" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><circle cx="557" cy="225" r="4.5" fill="rgba(244,242,238,.68)"/><polyline points="643,218 654,225 643,232" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><rect x="0" y="380" width="230" height="110" rx="12" fill="rgba(244,242,238,.03)" stroke="rgba(244,242,238,0.68)" stroke-width="1.5"/><text x="22" y="422" font-family="Outfit" font-weight="400" font-size="28" letter-spacing="-.3" fill="currentColor" style="color:#f4f2ee">Bayi, müşteri</text><text x="22" y="449" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">özel iskonto,</text><text x="22" y="474" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">kredi limiti</text><path d="M115 380 V280" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><circle cx="115" cy="380" r="4.5" fill="rgba(244,242,238,.68)"/><polyline points="108,291 115,280 122,291" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><rect x="327" y="380" width="230" height="110" rx="12" fill="rgba(244,242,238,.03)" stroke="rgba(244,242,238,0.68)" stroke-width="1.5"/><text x="349" y="422" font-family="Outfit" font-weight="400" font-size="28" letter-spacing="-.3" fill="currentColor" style="color:#f4f2ee">Üretim, teslim</text><text x="349" y="449" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">depodan teslime</text><text x="349" y="474" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">izlenir</text><path d="M442 280 V380" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><circle cx="442" cy="280" r="4.5" fill="rgba(244,242,238,.68)"/><polyline points="435,369 442,380 449,369" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><rect x="654" y="380" width="230" height="110" rx="12" fill="rgba(244,242,238,.03)" stroke="rgba(244,242,238,0.68)" stroke-width="1.5"/><text x="676" y="422" font-family="Outfit" font-weight="400" font-size="28" letter-spacing="-.3" fill="currentColor" style="color:#f4f2ee">Cari hesap</text><text x="676" y="449" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">borç, alacak,</text><text x="676" y="474" font-family="Inter" font-size="20" fill="currentColor" style="color:rgba(244,242,238,0.68)">tahsilat, vade</text><path d="M769 280 V380" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/><circle cx="769" cy="280" r="4.5" fill="rgba(244,242,238,.68)"/><polyline points="762,369 769,380 776,369" fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5"/></svg>
+  <div class="pair"><div><div class="k">Sorun</div><p>Aynı koltuk farklı kumaş, ahşap, ayak tipi ve ölçüyle satılıyor; bilgiler çoğu işletmede Excel, defter ve ayrı programlara dağılmış.</p></div><div><div class="k">Çözüm</div><p>Teklif, sipariş ve fatura aynı belge modelini paylaşıyor; kabul edilen teklif tek adımda siparişe ya da faturaya dönüşüyor.</p></div></div>
+  <div class="foot"><span class="no">06</span><span>Vaka</span><span class="end">Kaydırın</span></div>
+</div>
+
+<div class="post contact" data-id="3-furcrm-s3">
+  <img class="scn" src="../assets/serit-temiz.jpg" alt="" style="transform:rotate(180deg)">
+  <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+  <div class="copy">
+    <h2 class="t-display">Sıradaki vaka <span class="later">sizin işiniz.</span></h2>
+    <div class="t-h1 mail">hi@pitonstudios.com</div>
+    <div class="t-h3 site dim">pitonstudios.com</div>
+    <p class="t-body dim">Sürecinizi anlatın, sistemi birlikte çizelim.</p>
+  </div>
+  <div class="recap"><span>Nexos Investment</span><span>Gel Gez Gör</span><span>FurCRM</span></div>
+  <div class="foot"><span class="no">06</span><span>Vaka</span></div>
+</div>
+
+<div class="post story cover" data-id="3-furcrm-story">
+  <img class="scn" src="../assets/serit-temiz.jpg" alt="">
+  <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="copy"><h1 class="t-display">FurCRM</h1><p class="t-body dim">Mobilya CRM ve cari sistemi · Kendi ürünümüz</p><p class="t-body dim" style="margin-top:14px">Canlı demosu profildeki gönderilerle birlikte.</p></div>
+  <div class="shot " style=""><div class="bar"><i></i><i></i><i></i><span>fur-crm.vercel.app</span></div><div class="win"><img src="../assets/fur-crm-desktop.webp" style="width:1100px;margin-top:-177px" alt=""></div></div>
+  <div class="foot"><span class="no">06</span><span>Vaka</span></div>
+</div>
+</body></html>

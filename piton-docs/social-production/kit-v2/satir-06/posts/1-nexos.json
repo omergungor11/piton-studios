@@ -1,0 +1,9 @@
+{
+  "caption": "Nexos Investment, Kuzey Kıbrıs'ta çok sayıda proje ve ilan yöneten bir gayrimenkul yatırım firması. Hazır temalar harita üzerinde sunumu, çok dilli içeriği ve ilan verisinden teklif üretmeyi karşılamıyordu.\n\nNext.js ve PostgreSQL ile sıfırdan bir ilan ve yönetim sistemi kurduk: cluster'lı harita, beş dilli içerik, danışmanlar için yönetim paneli ve ilan verisinden otomatik PDF ve PowerPoint teklif.\n\nSıradaki gönderide başka bir vaka var. Kaydırın.",
+  "alt": [
+    "Nexos Investment ana sayfasının masaüstü ekran görüntüsü, koyu tarayıcı çerçevesinde.",
+    "İlan ve proje verisinden harita, beş dilli içerik ve otomatik teklife uzanan akış şeması; yanında elle hazırlanan sunum üstü çizili.",
+    "Nexos Investment mobil ekranı; yanında harita, teklif, dil ve panel özellikleri.",
+    "Nexos Investment kapağı, masaüstü ekran görüntüsüyle."
+  ]
+}

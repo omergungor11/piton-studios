@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>05 · Stüdyo · 1 Tek ekip</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  .cover .scene { width: 1296px; height: 1620px; left: -221px; top: -570px; inset: auto; position: absolute; object-fit: cover; }
+  .cover .scene { left: -221px; top: -570px; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 96%); mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 96%); }
+  .cover .copy { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  .cover .copy h1 { font-size: 80px; line-height: 1.02; }
+  .cover .copy p { margin-top: 26px; max-width: 26ch; }
+  .story.cover .scene { width: 1080px; height: 1350px; left: 0; top: -320px; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 96%); mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 96%); }
+  .story.cover .copy { bottom: calc(var(--bottom) + 110px); }
+  .story.cover .copy h1 { font-size: 88px; }
+
+  /* s2 şema */
+  .s2 .head { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .diag { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .lab, .nm, .note { position: absolute; z-index: 3; }
+  .lab { left: var(--x); color: var(--ink-2); }
+  .note { left: var(--x); }
+
+  /* s3 */
+  .s3 .copy { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .s3 .copy p { margin-top: 44px; max-width: 24ch; }
+  .s3 .fig { position: absolute; left: 0; top: 660px; width: 1080px; height: 600px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 28%, #000 70%, transparent 100%); }
+  .s3 .fig img { position: absolute; width: 2160px; height: 2700px; left: -1080px; top: -1170px; }
+</style>
+</head>
+<body>
+
+  <div class="post cover" data-id="1-tek-ekip-s1">
+    <img class="scene" src="../../sahne-assets/figur-feed.jpg" alt="">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Teklifi veren,<br>tasarlayan ve<br><span class="later">kodu yazan aynı kişi.</span></h1>
+    </div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s2" data-id="1-tek-ekip-s2">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+    <div class="head"><h2 class="t-h1">Her devirde bilgi <span class="later">biraz kaybolur.</span></h2></div>
+    <svg class="diag" viewBox="0 0 1080 1350" aria-hidden="true">
+      <g fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5">
+        <path d="M116 548 H270"/><path d="M290 540 V556 M298 540 V556" stroke="rgba(244,242,238,.4)"/>
+        <path d="M330 548 H531" stroke="rgba(244,242,238,.4)" stroke-dasharray="2 9"/>
+        <path d="M549 548 H703"/><path d="M723 540 V556 M731 540 V556" stroke="rgba(244,242,238,.4)"/>
+        <path d="M763 548 H964" stroke="rgba(244,242,238,.4)" stroke-dasharray="2 9"/>
+        <g fill="#000"><circle cx="107" cy="548" r="9"/><circle cx="540" cy="548" r="9"/><circle cx="973" cy="548" r="9"/></g>
+      </g>
+      <line x1="98" y1="768" x2="982" y2="768" stroke="rgba(244,242,238,.22)" stroke-width="1"/>
+      <path d="M107 948 H973" fill="none" stroke="#f4f2ee" stroke-width="2.2"/>
+      <g fill="#000" stroke="#f4f2ee" stroke-width="1.6"><circle cx="107" cy="948" r="9"/><circle cx="540" cy="948" r="9"/><circle cx="973" cy="948" r="9"/></g>
+    </svg>
+    <span class="t-note lab" style="top:440px">Klasik zincir</span>
+    <span class="t-h3 nm" style="top:584px;left:98px">Satış</span><span class="t-h3 nm" style="top:584px;left:340px;width:400px;text-align:center">Tasarımcı</span><span class="t-h3 nm" style="top:584px;right:98px">Yazılımcı</span>
+    <p class="t-small dim note" style="top:660px">Her halkada bilgi bir kez daha aktarılır.</p>
+    <span class="t-note lab" style="top:840px">Tek ekip</span>
+    <span class="t-h3 nm" style="top:984px;left:98px">Teklif</span><span class="t-h3 nm" style="top:984px;left:340px;width:400px;text-align:center">Tasarım</span><span class="t-h3 nm" style="top:984px;right:98px">Kod</span>
+    <p class="t-small dim note" style="top:1060px">Bilgi yerinde kalır, çizgi kopmaz.</p>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s3" data-id="1-tek-ekip-s3">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+    <div class="copy">
+      <h2 class="t-display">Tasarımı çizen ekip, <span class="later">kodu da yazan ekip.</span></h2>
+      <p class="t-body dim">Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz.</p>
+    </div>
+    <div class="fig"><img src="../../sahne-assets/figur-feed.jpg" alt=""></div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span></div>
+  </div>
+
+  <div class="post story cover" data-id="1-tek-ekip-story">
+    <img class="scene" src="../../sahne-assets/figur-feed.jpg" alt="">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">Teklifi veren,<br>tasarlayan ve<br><span class="later">kodu yazan aynı kişi.</span></h1>
+    </div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span></div>
+  </div>
+</body>
+</html>
