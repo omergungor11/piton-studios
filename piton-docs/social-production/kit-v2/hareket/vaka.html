@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hareket · Vaka: Nexos Investment (satır 06)</title>
+<link rel="stylesheet" href="../satir-01-v2/base.css">
+<style>
+  html, body { background: #000; } body { display: block; padding: 0; }
+  .layer { position: absolute; inset: 0; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; will-change: transform; }
+  .copy { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  #tri { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 9; }
+
+  /* A: kanca */
+  #A .copy { top: 178px; } #A .copy p { margin-top: 26px; }
+  .story #A .copy { top: 420px; }
+  .shot { position: absolute; z-index: 3; left: var(--x); right: var(--x); top: 520px; border: 1.5px solid rgba(244,242,238,.2); border-radius: 16px; overflow: hidden; background: #0c0c0d;
+    box-shadow: 0 40px 90px rgba(0,0,0,.7); will-change: transform; }
+  .story .shot { top: 700px; }
+  .shot .bar { height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 18px; border-bottom: 1.5px solid rgba(244,242,238,.14); background: #0c0c0d; position: relative; z-index: 2; }
+  .shot .bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(244,242,238,.22); }
+  .shot .bar span { margin-left: 16px; font: 400 20px/1 Inter; color: var(--ink-2); }
+  .shot .win { overflow: hidden; height: 440px; }
+  .shot img { display: block; will-change: transform; width: 100%; height: auto; }
+
+  /* B: imza şeması. 1080×1350 kompozisyon, story'de dikeyde kaydırılır */
+  .frame { position: absolute; left: 0; top: var(--oy); width: 1080px; height: 1350px; }
+  .frame .head { position: absolute; left: var(--x); right: var(--x); top: var(--hy); z-index: 3; }
+  .head h2 { text-wrap: balance; }
+  #Bsvg { position: absolute; left: var(--x); top: var(--sy); z-index: 3; overflow: visible; }
+  .pair { position: absolute; left: var(--x); right: var(--x); top: var(--py); display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; z-index: 3; }
+  .pair .k { font: 400 22px/1 Outfit; color: var(--ink-2); padding-top: 16px; border-top: 1.5px solid var(--hair); margin-bottom: 14px; }
+  .pair p { font: 400 24px/1.42 Inter; color: var(--ink); }
+
+  /* C: kapanış */
+  #C .copy { top: 340px; } .story #C .copy { top: 600px; }
+  #C .mail { margin-top: 48px; }
+</style>
+</head>
+<body>
+<div class="post" id="stage">
+  <div class="layer" id="A">
+    <img class="bg" id="Abg" src="../satir-06/assets/serit-temiz.jpg" alt="">
+    <div class="copy"><h1 class="t-display" id="Ah">Nexos Investment</h1><p class="t-body dim" id="Ap">Emlak yönetim sistemi · Web uygulaması</p></div>
+    <div class="shot" id="Ash"><div class="bar"><i></i><i></i><i></i><span>Nexos Investment</span></div><div class="win"><img id="Aimg" src="../satir-06/assets/nexos-investment-desktop.webp" alt=""></div></div>
+  </div>
+
+  <div class="layer" id="B">
+    <div class="frame" id="Bf">
+      <div class="head"><h2 class="t-h1" id="Bh">Elle hazırlanan teklif, tek sistemde.</h2></div>
+      <svg id="Bsvg" width="884" height="520" viewBox="0 0 884 520" xmlns="http://www.w3.org/2000/svg">
+        <defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      </svg>
+      <div class="pair">
+        <div id="Bsor"><div class="k">Sorun</div><p>Danışmanlar her teklif için elle sunum hazırlıyor, ilanları farklı dillerde ayrı ayrı yönetmek zorunda kalıyordu.</p></div>
+        <div id="Bcoz"><div class="k">Çözüm</div><p>Sunum modülü, seçilen ilan ya da proje verisini anında PDF veya PowerPoint teklif dosyasına dönüştürüyor.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="C">
+    <img class="bg" id="Cbg" src="../satir-06/assets/serit-temiz.jpg" alt="">
+    <div class="copy"><h2 class="t-display" id="Ch">Sıradaki vaka sizin işiniz.</h2><div class="t-h1 mail" id="Cm">hi@pitonstudios.com</div></div>
+  </div>
+
+  <canvas id="tri"></canvas>
+  <img class="wordmark" id="wm" src="../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="foot" id="ft"><span class="no">06</span><span>Vaka</span></div>
+  <div id="fade"></div>
+</div>
+
+<script type="module">
+  import { clamp, p, out, inOut, lerp, lines, reveal, fill, rise, pop, triangles } from "./motor.js";
+  const q = new URLSearchParams(location.search);
+  const W = 1080, H = +(q.get("h") || 1920), STORY = H > 1500;
+  const stage = document.getElementById("stage"); if (STORY) stage.classList.add("story");
+  // story: şema 1080×1350 kompozisyonunun içinde sıkıştırılır (wordmark ve foot güvenli alanı)
+  const set = (k, v) => stage.style.setProperty(k, v);
+  if (STORY) { set("--oy", "0px"); set("--hy", "390px"); set("--sy", "620px"); set("--py", "1170px"); set("--bottom", "400px"); }
+  else { set("--oy", "0px"); set("--hy", "150px"); set("--sy", "410px"); set("--py", "950px"); }
+  if (STORY) { document.getElementById("Cbg").style.transform = "none"; }
+  else document.getElementById("Cbg").style.transform = "rotate(180deg)";
+  if (!STORY) document.getElementById("Abg").style.transform = "rotate(180deg)";
+  const tri = document.getElementById("tri"); tri.width = W; tri.height = H;
+  await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).append(e); return e; };
+  const svg = $("#Bsvg");
+  const EDGE = "#a6a5a2";  // rgba(244,242,238,.68) siyah üstünde, örtüşen çizgi parlamasın diye düz renk
+
+  // Düğümler: durağan kareyle birebir koordinat ve metin
+  const NODES = {
+    panel:  { x: 0,   y: 0,   w: 300, h: 110, t: "Yönetim paneli",   s: ["TipTap editörü,", "sürükle-bırak"] },
+    data:   { x: 0,   y: 205, w: 300, h: 110, t: "İlan ve proje verisi", s: ["ilan, proje, alt ilan,", "kat planı"] },
+    map:    { x: 484, y: 0,   w: 400, h: 110, t: "İnteraktif harita", s: ["cluster'lı, Google Maps ve Leaflet"] },
+    lang:   { x: 484, y: 205, w: 400, h: 110, t: "Beş dilli içerik",  s: ["tr · en · ru · de · fa"] },
+    offer:  { x: 484, y: 410, w: 400, h: 110, t: "Otomatik teklif",   s: ["PDF veya PowerPoint, anında"] },
+  };
+  for (const k in NODES) {
+    const n = NODES[k];
+    n.g = mk("g", {});
+    n.glow = mk("rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 12, fill: "none", stroke: "#f4f2ee", "stroke-width": 5, filter: "url(#bl)" }, n.g); n.glow.style.opacity = 0;
+    n.fillR = mk("rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 12, fill: "rgba(244,242,238,.03)" }, n.g);
+    n.r = mk("rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 12, fill: "none", stroke: "rgba(244,242,238,0.68)", "stroke-width": 1.5 }, n.g);
+    const len = n.r.getTotalLength(); n.r.style.strokeDasharray = len; n.len = len;
+    n.txt = mk("g", {}, n.g);
+    const t = mk("text", { x: n.x + 22, y: n.y + 42, "font-family": "Outfit", "font-weight": 400, "font-size": 28, "letter-spacing": "-.3", fill: "#f4f2ee" }, n.txt); t.textContent = n.t;
+    n.s.forEach((line, i) => { const e = mk("text", { x: n.x + 22, y: n.y + 69 + i * 25, "font-family": "Inter", "font-size": 20, fill: "rgba(244,242,238,0.68)" }, n.txt); e.textContent = line; });
+  }
+  // Sorun düğümü (kesikli, üstü çizili)
+  const sg = mk("g", {});
+  mk("rect", { x: 0, y: 410, width: 300, height: 110, rx: 12, fill: "rgba(244,242,238,.03)", stroke: "rgba(244,242,238,0.35)", "stroke-width": 1.5, "stroke-dasharray": "6 7" }, sg);
+  const st = mk("text", { x: 22, y: 452, "font-family": "Outfit", "font-weight": 400, "font-size": 26, "letter-spacing": "-.3", fill: "rgba(244,242,238,.60)" }, sg); st.textContent = "Elle hazırlanan sunum";
+  const st2 = mk("text", { x: 22, y: 479, "font-family": "Inter", "font-size": 20, fill: "rgba(244,242,238,0.6)" }, sg); st2.textContent = "her teklif için ayrı";
+  const strike = mk("line", { x1: 20, y1: 443, x2: 260, y2: 443, stroke: "rgba(244,242,238,.55)", "stroke-width": 1.5 }, sg);
+  const sLen = strike.getTotalLength(); strike.style.strokeDasharray = sLen;
+
+  // Oklar (düğümlerin altında kalmasın diye sonradan eklenir)
+  const EDGES = {
+    e1: { d: "M150 110 V205", head: [[143, 194], [150, 205], [157, 194]], dot: [150, 110] },
+    e2: { d: "M300 260 H392", dot: [300, 260] },
+    e3: { d: "M392 260 V55 H484", head: [[473, 48], [484, 55], [473, 62]] },
+    e4: { d: "M392 260 H484", head: [[473, 253], [484, 260], [473, 267]] },
+    e5: { d: "M392 260 V435 H484", head: [[473, 428], [484, 435], [473, 442]] },
+  };
+  for (const k in EDGES) {
+    const e = EDGES[k];
+    e.p = mk("path", { d: e.d, fill: "none", stroke: EDGE, "stroke-width": 1.5 });
+    e.L = e.p.getTotalLength(); e.p.style.strokeDasharray = e.L;
+    if (e.head) e.h = mk("polyline", { points: e.head.map((a) => a.join(",")).join(" "), fill: "none", stroke: EDGE, "stroke-width": 1.5 });
+    if (e.dot) e.dt = mk("circle", { cx: e.dot[0], cy: e.dot[1], r: 4.5, fill: EDGE });
+    e.light = mk("g", {});
+    mk("circle", { r: 13, fill: "#fff", opacity: .5, filter: "url(#bl)" }, e.light);
+    mk("circle", { r: 4, fill: "#fff" }, e.light);
+    e.light.style.opacity = 0;
+  }
+
+  const AhL = lines($("#Ah")), BhL = lines($("#Bh")), ChL = lines($("#Ch"));
+  const AhW = $$("#Ah .w"), BhW = $$("#Bh .w"), ChW = $$("#Ch .w");
+
+  const T = { AB: 3.4, B: 4.0, BC: 12.9, C: 13.5, END: 16.8 };
+  window.DUR = T.END;
+
+  // B zaman çizelgesi (B'ye göre sn)
+  const TL = {
+    sorun: 1.0, dashed: 1.2, strike: 2.5,
+    panel: 3.4, e1: 4.0, data: 4.4, e2: 5.0,
+    e3: 5.4, map: 5.9, e4: 6.0, lang: 6.5, e5: 6.6, offer: 7.1,
+    glow: 7.9, coz: 8.0,
+  };
+  const drawNode = (n, s0, s) => {
+    const x = inOut(p(s, s0, 0.6));
+    n.r.style.strokeDashoffset = (1 - x) * n.len; n.r.style.opacity = x > 0 ? 1 : 0;
+    n.fillR.style.opacity = out(p(s, s0 + 0.35, 0.4));
+    rise(n.txt, p(s, s0 + 0.35, 0.5), 10);
+  };
+  const drawEdge = (e, s0, s, dur) => {
+    const x = inOut(p(s, s0, dur));
+    e.p.style.strokeDashoffset = (1 - x) * e.L; e.p.style.opacity = x > 0 ? 1 : 0;
+    if (e.dt) pop(e.dt, p(s, s0, 0.35));
+    if (e.h) e.h.style.opacity = clamp((x - 0.9) * 10);
+    // ışık noktası: çizimi geçer, sonra ok boyunca akmaya devam eder
+    let lp, lo;
+    const first = p(s, s0 + 0.1, dur + 0.2);
+    if (first < 1) { lp = out(first); lo = clamp(first * 8) * (1 - clamp((first - 0.85) / 0.15)); }
+    else { const c = ((s - (s0 + dur + 0.3)) / 2.0); lp = c - Math.floor(c); lo = s > s0 + dur + 0.3 ? Math.sin(Math.PI * lp) : 0; }
+    const pt = e.p.getPointAtLength(clamp(lp) * e.L);
+    e.light.setAttribute("transform", `translate(${pt.x} ${pt.y})`); e.light.style.opacity = lo;
+  };
+
+  window.frame = (t) => {
+    $("#A").style.visibility = t < T.B ? "visible" : "hidden";
+    $("#B").style.visibility = t >= T.B && t < T.C ? "visible" : "hidden";
+    $("#C").style.visibility = t >= T.C ? "visible" : "hidden";
+
+    let open = 1, ox = 0.5, oy = 0.42;
+    if (t < 0.9) open = inOut(p(t, 0, 0.9));
+    else if (t >= T.AB && t < T.B) open = 1 - inOut(p(t, T.AB, T.B - T.AB));
+    else if (t >= T.B && t < T.B + 0.8) open = inOut(p(t, T.B, 0.8));
+    else if (t >= T.BC && t < T.C) { open = 1 - inOut(p(t, T.BC, T.C - T.BC)); oy = 0.5; }
+    else if (t >= T.C && t < T.C + 0.8) { open = inOut(p(t, T.C, 0.8)); oy = 0.3; }
+    triangles(tri, open, { size: 108, ox, oy });
+
+    $("#wm").style.opacity = out(p(t, 0.3, 0.8));
+    $("#ft").style.opacity = out(p(t, 0.6, 0.8));
+
+    // A · kanca
+    const a = p(t, 0, T.B);
+    $("#Abg").style.transform = `${STORY ? "" : "rotate(180deg) "}scale(${lerp(1, 1.06, a)})`;
+    reveal(AhL, t, 0.5);
+    fill(AhW, t, 1.0, { step: 0.17 });
+    rise($("#Ap"), p(t, 1.3, 0.8));
+    const sx = out(p(t, 1.0, 1.1)); const sh = $("#Ash");
+    sh.style.opacity = clamp(sx * 4); sh.style.transform = `translateY(${(1 - sx) * 620}px)`;
+    const img = $("#Aimg"), scrollMax = Math.max(0, img.offsetHeight - $(".shot .win").clientHeight);
+    img.style.transform = `translateY(${-scrollMax * p(t, 2.1, 1.8)}px)`;
+
+    // B · imza
+    const s = t - T.B, b = p(t, T.B, T.C - T.B);
+    reveal(BhL, t, T.B + 0.5);
+    fill(BhW, t, T.B + 0.8, { step: 0.12 });
+    rise($("#Bsor"), p(s, TL.sorun, 0.8), 18);
+    const dx = p(s, TL.dashed, 0.7); sg.style.opacity = out(dx); sg.style.transform = `translateY(${(1 - out(dx)) * 16}px)`;
+    strike.style.strokeDashoffset = (1 - inOut(p(s, TL.strike, 0.5))) * sLen; strike.style.opacity = s >= TL.strike ? 1 : 0;
+    // sorun düğümü çözüm gelirken soluklaşır
+    sg.style.opacity = out(dx) * (1 - 0.3 * out(p(s, TL.panel, 0.8)));
+    drawNode(NODES.panel, TL.panel, s);
+    drawEdge(EDGES.e1, TL.e1, s, 0.5);
+    drawNode(NODES.data, TL.data, s);
+    drawEdge(EDGES.e2, TL.e2, s, 0.4);
+    drawEdge(EDGES.e3, TL.e3, s, 0.7); drawNode(NODES.map, TL.map, s);
+    drawEdge(EDGES.e4, TL.e4, s, 0.5); drawNode(NODES.lang, TL.lang, s);
+    drawEdge(EDGES.e5, TL.e5, s, 0.7); drawNode(NODES.offer, TL.offer, s);
+    // son: Otomatik teklif parlar, çözüm cümlesi gelir
+    const gl = inOut(p(s, TL.glow, 0.8));
+    NODES.offer.glow.style.opacity = gl * 0.55;
+    NODES.offer.r.setAttribute("stroke", gl > 0.01 ? `rgba(244,242,238,${lerp(0.68, 1, gl)})` : "rgba(244,242,238,0.68)");
+    rise($("#Bcoz"), p(s, TL.coz, 0.8), 18);
+    $("#Bf").style.transform = `scale(${lerp(1, 1.0, b)})`;
+
+    // C · kapanış
+    const c = t - T.C;
+    $("#Cbg").style.transform = `${STORY ? "" : "rotate(180deg) "}scale(${lerp(1, 1.06, p(t, T.C, T.END - T.C))})`;
+    reveal(ChL, t, T.C + 0.45, { stagger: 0.12 });
+    fill(ChW, t, T.C + 0.9, { step: 0.2 });
+    rise($("#Cm"), p(c, 1.7, 0.8), 18);
+    $("#fade").style.opacity = inOut(p(t, T.END - 0.7, 0.7));
+  };
+  window.frame(+(q.get("t") || 8));
+</script>
+</body>
+</html>

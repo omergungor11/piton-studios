@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hareket · Altı adım (satır 05 Stüdyo)</title>
+<link rel="stylesheet" href="../satir-01-v2/base.css">
+<style>
+  html, body { background: #000; } body { display: block; padding: 0; }
+  .layer { position: absolute; inset: 0; }
+  .copy { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  .later { color: inherit; }
+  #tri { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 9; }
+  .scene { will-change: transform; }
+
+  /* A: kanca (1-tek-ekip kapağıyla aynı kadraj) */
+  #A .scene { position: absolute; inset: auto; width: 1296px; height: 1620px; left: -221px; top: -570px; object-fit: cover;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 96%); transform-origin: 62% 40%; }
+  .story #A .scene { width: 1080px; height: 1350px; left: 0; top: -320px; transform-origin: 60% 42%; }
+  #A .copy { bottom: calc(var(--bottom) + 92px); }
+  #A .copy h1 { font-size: 80px; line-height: 1.02; }
+  .story #A .copy { bottom: calc(var(--bottom) + 110px); }
+  .story #A .copy h1 { font-size: 88px; }
+
+  /* B: zaman çizgisi. 1080×1350 kompozisyon, story'de dikeyde ortalanır; kamera = #cam kayması */
+  #B .frame { position: absolute; left: 0; top: var(--oy); width: 1080px; height: 1350px; }
+  #B .vp { position: absolute; left: 0; top: 130px; width: 1080px; height: 1100px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 80px, #000 calc(100% - 50px), transparent 100%); }
+  #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1900px; will-change: transform; }
+  #cam svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1900px; overflow: visible; }
+  #B .ln { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+  #B .vl { fill: none; stroke: var(--ink); stroke-width: 2; }
+  #B .ring { fill: #000; stroke: var(--ink); stroke-width: 1.6; }
+  #B .tip { fill: var(--ink); }
+  #B .head { position: absolute; left: var(--x); right: var(--x); top: 216px; }
+  .step { position: absolute; left: var(--x); width: 820px; }
+  .step .row { display: flex; align-items: baseline; gap: 22px; }
+  .step .n { font: 400 24px/1 Outfit; letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; width: 34px; }
+  .step p { margin-top: 12px; padding-left: 56px; max-width: 680px; }
+
+  /* C: kapanış */
+  #C .frame { position: absolute; left: 0; top: var(--oy); width: 1080px; height: 1350px; }
+  #C .scene { position: absolute; inset: auto; width: 1728px; height: 2160px; left: -270px; top: -101px; opacity: .8;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%); transform-origin: 50% 70%; }
+  #C .copy { top: 250px; z-index: 3; }
+  #C .copy h2 { font-size: 100px; }
+  #C .mail { margin-top: 56px; }
+</style>
+</head>
+<body>
+<div class="post" id="stage">
+  <div class="layer" id="A">
+    <img class="scene" id="As" src="../sahne-assets/figur-feed.jpg" alt="">
+    <div class="copy"><h1 class="t-display" id="Ah">Teklifi veren,<br>tasarlayan ve<br>kodu yazan aynı kişi.</h1></div>
+  </div>
+
+  <div class="layer" id="B">
+    <div class="frame">
+      <div class="vp"><div id="cam">
+        <svg id="tl" viewBox="0 0 1080 1900" aria-hidden="true"></svg>
+        <div class="copy head"><h2 class="t-h1" id="Bh">Altı adım, her projede aynı.</h2></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="layer" id="C">
+    <div class="frame">
+      <img class="scene" id="Cs" src="../satir-01-v2/assets/sekil-feed.jpg" alt="">
+      <div class="copy">
+        <h2 class="t-display" id="Ch">Önce bir saatlik<br>sohbet,<br>yükümlülük yok.</h2>
+        <p class="t-h2 mail" id="Cm">hi@pitonstudios.com</p>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="tri"></canvas>
+  <img class="wordmark" id="wm" src="../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="foot" id="ft"><span class="no">05</span><span>Stüdyo</span></div>
+  <div id="fade"></div>
+</div>
+
+<script type="module">
+  import { p, out, inOut, lerp, lines, reveal, fill, prep, draw, rise, pop, triangles } from "./motor.js";
+  const q = new URLSearchParams(location.search);
+  const W = 1080, H = +(q.get("h") || 1920), STORY = H > 1500;
+  const stage = document.getElementById("stage"); if (STORY) stage.classList.add("story");
+  stage.style.setProperty("--oy", (STORY ? 250 : 0) + "px");
+  if (STORY) stage.style.setProperty("--bottom", "400px");
+  const tri = document.getElementById("tri"); tri.width = W; tri.height = H;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+
+  // --- zaman çizgisi kurulumu (içerik koordinatları) ---
+  const X0 = STORY ? 72 : 98, XR = W - X0 - 12, Y0 = 470, GAP = 220, Y_START = Y0 - 30;
+  const STEPS = [
+    ["01", "Keşif &amp; Analiz", "İhtiyacınızı, hedeflerinizi ve rakiplerinizi birlikte netleştiriyoruz."],
+    ["02", "Teklif &amp; Kapsam", "Net fiyat bandı ve takvimle yazılı teklif alırsınız."],
+    ["03", "Tasarım", "Onay turlarıyla her ekranı kod yazılmadan görürsünüz."],
+    ["04", "Geliştirme", "Her hafta çalışan bir sürüm görürsünüz."],
+    ["05", "Yayın", "SEO ve performans kontrollerinden geçmeden hiçbir site canlıya çıkmaz."],
+    ["06", "Destek &amp; Büyüme", "Yayın bitiş değil, başlangıç."],
+  ];
+  const Y_END = Y0 + GAP * 5, LEN = Y_END - Y_START;
+  const svg = $("#tl"), cam = $("#cam");
+  const hl = STEPS.map((_, i) => mk("path", { class: "ln", d: `M${XR - 9} ${Y0 + GAP * i} H${X0}` }, svg));
+  const vl = mk("path", { class: "vl", d: `M${XR} ${Y_START} V${Y_END}` }, svg);
+  const tip = mk("circle", { class: "tip", cx: XR, cy: Y_START, r: 5 }, svg);
+  const nodes = STEPS.map((_, i) => {
+    const y = Y0 + GAP * i, last = i === 5;
+    const g = mk("g", {}, svg);
+    mk("circle", { class: "ring", cx: XR, cy: y, r: 9, ...(last ? { style: "fill:#c4202f;stroke:#c4202f" } : {}) }, g);
+    return g;
+  });
+  const stepEls = STEPS.map(([n, h, t], i) => {
+    const d = document.createElement("div"); d.className = "step"; d.style.top = Y0 + GAP * i + 24 + "px";
+    d.innerHTML = `<div class="row"><span class="n">${n}</span><h3 class="t-h2">${h}</h3></div><p class="t-small dim">${t}</p>`;
+    cam.append(d); return { row: d.querySelector(".row"), p: d.querySelector("p") };
+  });
+  [...hl, vl].forEach(prep);
+
+  await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  if (STORY) { /* story: aynı kadraj, --bottom 400 */ }
+
+  const AhL = lines($("#Ah")), AhW = $$("#Ah .w");
+  const BhL = lines($("#Bh")), BhW = $$("#Bh .w");
+  const ChL = lines($("#Ch")), ChW = $$("#Ch .w");
+
+  const T = { AB: 3.3, B: 3.9, BC: 11.7, C: 12.3, END: 15.8 };
+  window.DUR = T.END;
+  const TS = 0.7, TD = 5.0, SLIDE_AT = 3.3, SLIDE_D = 1.7, SY = 650;   // B yerel zamanı
+  const nodeT = (i) => TS + TD * (30 + GAP * i) / LEN;
+
+  window.frame = (t) => {
+    $("#A").style.visibility = t < T.B ? "visible" : "hidden";
+    $("#B").style.visibility = t >= T.B && t < T.C ? "visible" : "hidden";
+    $("#C").style.visibility = t >= T.C ? "visible" : "hidden";
+
+    let open = 1, ox = 0.5, oy = 0.42;
+    if (t < 0.9) open = inOut(p(t, 0, 0.9));
+    else if (t >= T.AB && t < T.B) open = 1 - inOut(p(t, T.AB, T.B - T.AB));
+    else if (t >= T.B && t < T.B + 0.8) open = inOut(p(t, T.B, 0.8));
+    else if (t >= T.BC && t < T.C) { open = 1 - inOut(p(t, T.BC, T.C - T.BC)); oy = 0.5; }
+    else if (t >= T.C && t < T.C + 0.8) { open = inOut(p(t, T.C, 0.8)); oy = 0.3; }
+    triangles(tri, open, { size: 108, ox, oy });
+
+    $("#wm").style.opacity = out(p(t, 0.3, 0.8));
+    $("#ft").style.opacity = out(p(t, 0.6, 0.8));
+
+    // A · kanca: figür çok yavaş yaklaşır
+    const a = p(t, 0, T.B);
+    $("#As").style.transform = `scale(${lerp(1, 1.07, a)})`;
+    reveal(AhL, t, 0.55);
+    fill(AhW, t, 1.25, { step: 0.16 });
+
+    // B · zaman çizgisi
+    const b = t - T.B;
+    cam.style.transform = `translateY(${-SY * inOut(p(b, SLIDE_AT, SLIDE_D))}px)`;
+    reveal(BhL, t, T.B + 0.35);
+    fill(BhW, t, T.B + 0.75, { step: 0.12 });
+    const lin = p(b, TS, TD);
+    draw(vl, lin);
+    const tipY = Y_START + LEN * lin;
+    tip.setAttribute("cy", tipY);
+    tip.style.opacity = lin > 0 && lin < 1 ? Math.min(1, lin * 20) : 0;
+    STEPS.forEach((_, i) => {
+      const tn = nodeT(i);
+      pop(nodes[i], p(b, tn - 0.08, 0.5));
+      draw(hl[i], out(p(b, tn + 0.05, 0.9)));
+      rise(stepEls[i].row, p(b, tn + 0.3, 0.7), 18);
+      rise(stepEls[i].p, p(b, tn + 0.55, 0.7), 14);
+    });
+
+    // C · kapanış
+    const c = p(t, T.C, T.END - T.C);
+    $("#Cs").style.transform = `translateY(${lerp(0, -30, c)}px) scale(${lerp(1, 1.06, c)})`;
+    reveal(ChL, t, T.C + 0.45, { stagger: 0.12 });
+    fill(ChW, t, T.C + 0.9, { step: 0.2 });
+    rise($("#Cm"), p(t, T.C + 1.9, 0.8));
+    $("#fade").style.opacity = inOut(p(t, T.END - 0.7, 0.7));
+  };
+  window.frame(+(q.get("t") || 8));
+</script>
+</body>
+</html>

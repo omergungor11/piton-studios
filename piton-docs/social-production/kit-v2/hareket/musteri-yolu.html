@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hareket · Müşteri yolu (satır 01, Yöntem)</title>
+<link rel="stylesheet" href="../satir-01-v2/base.css">
+<style>
+  html, body { background: #000; } body { display: block; padding: 0; }
+  .layer { position: absolute; inset: 0; }
+  .copy { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  #tri { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 9; }
+
+  /* A: kapak */
+  #A .scene { object-position: 50% 40%; will-change: transform; }
+  #A .copy { bottom: calc(var(--bottom) + 92px); }
+  #A .copy p { margin-top: 26px; max-width: 26ch; }
+  .story #A .scene { transform-origin: 50% 50%; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 98%); }
+  .story #A .copy { bottom: 520px; }
+
+  /* B + C: 1080×1350 kompozisyon, story'de dikeyde ortalanır */
+  .frame { position: absolute; left: 0; top: var(--oy); width: 1080px; height: 1350px; }
+  .frame svg { position: absolute; inset: 0; width: 1080px; height: 1350px; z-index: 2; overflow: visible; }
+  .frame .head { position: absolute; left: var(--x); top: 176px; z-index: 3; }
+
+  .beam { position: absolute; left: 0; top: 0; width: 100%; height: 420px; object-fit: cover; object-position: 50% 0; opacity: .3; z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 100%); will-change: transform; transform-origin: 50% 0; }
+  .story .beam { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 40%, transparent 100%); }
+  .step { position: absolute; left: 388px; right: var(--x); z-index: 3; }
+  .step .n { display: block; font: 400 22px/1 Outfit; letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .step h3 { margin-top: 10px; }
+  .step p { margin-top: 8px; max-width: 24em; }
+
+  /* C: telefon. Çerçeve sabit, ekran görüntüsü içinde kayar */
+  .glow { position: absolute; z-index: 1; width: 900px; height: 900px; right: -230px; top: 190px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(244,242,238,.10), rgba(244,242,238,0)); }
+  .phone { position: absolute; z-index: 3; width: 380px; height: 660px; left: 602px; top: 460px; border-radius: 52px; padding: 9px;
+    background: #0c0c0d; border: 1.5px solid rgba(244,242,238,.26);
+    box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.8), 0 0 120px rgba(244,242,238,.06); }
+  .screen { width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #fff; }
+  .screen img { width: 360px; height: auto; will-change: transform; }
+  .lead { position: absolute; left: var(--x); top: 410px; width: 420px; z-index: 3; }
+</style>
+</head>
+<body>
+<div class="post" id="stage">
+  <div class="layer" id="A">
+    <img class="scene" id="As" src="../satir-01-v2/assets/sekil-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <div class="copy">
+      <h1 class="t-display" id="Ah">Önce yol,<br>sonra tasarım.</h1>
+      <p class="t-body dim" id="Ap">Siteyi çizmeden önce ziyaretçinin yolunu kuruyoruz.</p>
+    </div>
+  </div>
+
+  <div class="layer" id="B">
+    <div class="frame">
+      <img class="beam" id="Bbeam" src="../satir-01-v2/assets/sekil-feed.jpg" alt="">
+      <svg viewBox="0 0 1080 1350" aria-hidden="true" id="Bsvg">
+        <defs>
+          <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="1160" y1="300" x2="240" y2="1190">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".14" stop-color="#fff" stop-opacity=".55"/>
+            <stop offset=".4" stop-color="#fff" stop-opacity=".95"/><stop offset=".75" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="g2c" gradientUnits="userSpaceOnUse" x1="1160" y1="300" x2="240" y2="1190">
+            <stop offset="0" stop-color="#7fb8ff" stop-opacity="0"/><stop offset=".3" stop-color="#7fb8ff" stop-opacity=".55"/>
+            <stop offset=".7" stop-color="#ffb08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb08a" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+          <filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+        <path id="Bglow" d="M1200 270 C1133,278 910,307 800 320 C690,333 622,328 540 350 C458,372 364,401 310 451 C256,501 219,584 215 651 C211,718 283,784 285 851 C287,918 230,995 225 1051 C220,1108 250,1167 255 1190" fill="none" stroke="url(#g2)" stroke-width="12" filter="url(#b2)" opacity=".55"/>
+        <path id="Bc1" d="M1200 270 C1133,278 910,307 800 320 C690,333 622,328 540 350 C458,372 364,401 310 451 C256,501 219,584 215 651 C211,718 283,784 285 851 C287,918 230,995 225 1051 C220,1108 250,1167 255 1190" transform="translate(-3 0)" fill="none" stroke="url(#g2c)" stroke-width="1.5" opacity=".8"/>
+        <path id="Bc2" d="M1200 270 C1133,278 910,307 800 320 C690,333 622,328 540 350 C458,372 364,401 310 451 C256,501 219,584 215 651 C211,718 283,784 285 851 C287,918 230,995 225 1051 C220,1108 250,1167 255 1190" transform="translate(3 0)" fill="none" stroke="url(#g2c)" stroke-width="1.5" opacity=".5"/>
+        <path id="Bp" d="M1200 270 C1133,278 910,307 800 320 C690,333 622,328 540 350 C458,372 364,401 310 451 C256,501 219,584 215 651 C211,718 283,784 285 851 C287,918 230,995 225 1051 C220,1108 250,1167 255 1190" fill="none" stroke="url(#g2)" stroke-width="2.2" stroke-linecap="round"/>
+        <g class="nd" data-x="310" data-y="451"><circle cx="310" cy="451" r="30" fill="#fff" opacity=".12" filter="url(#b3)"/><circle cx="310" cy="451" r="19" fill="none" stroke="rgba(244,242,238,.24)" stroke-width="1"/><circle cx="310" cy="451" r="8" fill="#000" stroke="#f4f2ee" stroke-width="1.6"/></g>
+        <g class="nd" data-x="215" data-y="651"><circle cx="215" cy="651" r="30" fill="#fff" opacity=".12" filter="url(#b3)"/><circle cx="215" cy="651" r="19" fill="none" stroke="rgba(244,242,238,.24)" stroke-width="1"/><circle cx="215" cy="651" r="8" fill="#000" stroke="#f4f2ee" stroke-width="1.6"/></g>
+        <g class="nd" data-x="285" data-y="851"><circle cx="285" cy="851" r="30" fill="#fff" opacity=".12" filter="url(#b3)"/><circle cx="285" cy="851" r="19" fill="none" stroke="rgba(244,242,238,.24)" stroke-width="1"/><circle cx="285" cy="851" r="8" fill="#000" stroke="#f4f2ee" stroke-width="1.6"/></g>
+        <g class="nd" data-x="225" data-y="1051"><circle cx="225" cy="1051" r="30" fill="#fff" opacity=".12" filter="url(#b3)"/><circle cx="225" cy="1051" r="19" fill="none" stroke="rgba(244,242,238,.24)" stroke-width="1"/><circle cx="225" cy="1051" r="8" fill="#000" stroke="#f4f2ee" stroke-width="1.6"/></g>
+        <g id="Btip"><circle r="22" fill="#fff" opacity=".55" filter="url(#b3)"/><circle r="5" fill="#fff"/></g>
+      </svg>
+      <div class="head"><h2 class="t-h1" id="Bh">Dört adımda müşteri yolu.</h2></div>
+      <div class="step" style="top:440px"><span class="n">01</span><h3 class="t-h3">Keşif</h3><p class="t-small dim">İşinizi, müşterinizi ve bugünkü sitenizi birlikte inceliyoruz.</p></div>
+      <div class="step" style="top:640px"><span class="n">02</span><h3 class="t-h3">Yapı</h3><p class="t-small dim">Sayfaları ziyaretçinin sorularına göre sıralıyoruz.</p></div>
+      <div class="step" style="top:840px"><span class="n">03</span><h3 class="t-h3">Tasarım ve geliştirme</h3><p class="t-small dim">Hızlı, mobil öncelikli, aramada bulunan site.</p></div>
+      <div class="step" style="top:1040px"><span class="n">04</span><h3 class="t-h3">Ölçüm</h3><p class="t-small dim">Arama, WhatsApp ve form talepleri kaynağıyla görünür.</p></div>
+    </div>
+  </div>
+
+  <div class="layer" id="C">
+    <div class="frame">
+      <div class="glow"></div>
+      <svg viewBox="0 0 1080 1350" aria-hidden="true">
+        <defs>
+          <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="-40" y1="1040" x2="610" y2="790">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/>
+          </linearGradient>
+          <linearGradient id="g3c" gradientUnits="userSpaceOnUse" x1="-40" y1="1040" x2="610" y2="790">
+            <stop offset="0" stop-color="#7fb8ff" stop-opacity="0"/><stop offset=".6" stop-color="#7fb8ff" stop-opacity=".5"/><stop offset="1" stop-color="#ffb08a" stop-opacity=".5"/>
+          </linearGradient>
+          <filter id="b4" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+          <filter id="b5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+        <path id="Cglow" d="M-40 1040 C8,1037 165,1043 250 1020 C335,997 411,938 470 900 C529,862 580,808 602 790" fill="none" stroke="url(#g3)" stroke-width="12" filter="url(#b4)" opacity=".5"/>
+        <path id="Cc1" d="M-40 1040 C8,1037 165,1043 250 1020 C335,997 411,938 470 900 C529,862 580,808 602 790" transform="translate(0 -3)" fill="none" stroke="url(#g3c)" stroke-width="1.5" opacity=".8"/>
+        <path id="Cc2" d="M-40 1040 C8,1037 165,1043 250 1020 C335,997 411,938 470 900 C529,862 580,808 602 790" transform="translate(0 3)" fill="none" stroke="url(#g3c)" stroke-width="1.5" opacity=".5"/>
+        <path id="Cp" d="M-40 1040 C8,1037 165,1043 250 1020 C335,997 411,938 470 900 C529,862 580,808 602 790" fill="none" stroke="url(#g3)" stroke-width="2.2" stroke-linecap="round"/>
+        <g id="Cnode"><circle cx="594" cy="797" r="26" fill="#fff" opacity=".2" filter="url(#b5)"/><circle cx="594" cy="797" r="7" fill="#000" stroke="#f4f2ee" stroke-width="1.6"/></g>
+        <g id="Ctip"><circle r="22" fill="#fff" opacity=".55" filter="url(#b5)"/><circle r="5" fill="#fff"/></g>
+      </svg>
+      <div class="head"><h2 class="t-h1" id="Ch">Telefonda da aynı yol.</h2></div>
+      <div class="lead"><p class="t-h3" id="Cl">Her adım tek elle, birkaç dokunuşla.</p></div>
+      <div class="phone" id="Cph"><div class="screen"><img id="Cimg" src="../satir-01-v2/assets/ambalaj-cini-mobile.webp" alt=""></div></div>
+    </div>
+  </div>
+
+  <canvas id="tri"></canvas>
+  <img class="wordmark" id="wm" src="../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="foot" id="ft"><span class="no">02</span><span>Müşteri yolu</span></div>
+  <div id="fade"></div>
+</div>
+
+<script type="module">
+  import { clamp, p, out, inOut, lerp, lines, reveal, fill, rise, pop, triangles } from "./motor.js";
+  const q = new URLSearchParams(location.search);
+  const W = 1080, H = +(q.get("h") || 1920), STORY = H > 1500;
+  const stage = document.getElementById("stage"); if (STORY) stage.classList.add("story");
+  stage.style.setProperty("--oy", (STORY ? 250 : 0) + "px");
+  if (STORY) { As.src = "../satir-01-v2/assets/sekil-story.jpg"; stage.style.setProperty("--bottom", "400px"); }
+  const tri = document.getElementById("tri"); tri.width = W; tri.height = H;
+  await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const AhL = lines($("#Ah")), BhL = lines($("#Bh")), ChL = lines($("#Ch"));
+  const AhW = $$("#Ah .w"), BhW = $$("#Bh .w"), ChW = $$("#Ch .w");
+
+  // Yol çizimi: katmanlı yollar aynı ilerlemeyle çizilir. prog: 0..1 (uzunluk oranı)
+  const prepAll = (ids) => ids.map((id) => { const el = document.getElementById(id), n = el.getTotalLength(); el.style.strokeDasharray = n; el.dataset.len = n; return el; });
+  const drawAll = (els, x) => els.forEach((el) => { el.style.strokeDashoffset = (1 - x) * +el.dataset.len; el.style.visibility = x > 0.0005 ? "inherit" : "hidden"; });
+  const Bpaths = prepAll(["Bglow", "Bc1", "Bc2", "Bp"]), Cpaths = prepAll(["Cglow", "Cc1", "Cc2", "Cp"]);
+  const BP = $("#Bp"), CP = $("#Cp"), BL = BP.getTotalLength(), CL = CP.getTotalLength();
+  // Her düğümün yol üzerindeki uzunluk oranı (en yakın örnek)
+  const frac = (path, L, x, y) => { let best = 0, bd = 1e9; for (let s = 0; s <= L; s += 2) { const pt = path.getPointAtLength(s), d = (pt.x - x) ** 2 + (pt.y - y) ** 2; if (d < bd) { bd = d; best = s; } } return best / L; };
+  const nodes = $$("#B .nd").map((g) => ({ g, f: frac(BP, BL, +g.dataset.x, +g.dataset.y) }));
+  const steps = $$("#B .step").map((s) => ({ n: s.querySelector(".n"), h: s.querySelector("h3"), pp: s.querySelector("p") }));
+
+  const T = { AB: 3.4, B: 4.0, BC: 11.6, C: 12.2, END: 16.0 };
+  window.DUR = T.END;
+
+  // B: düğümlere varış anları (B'ye göre sn) ve ilerleme anahtarları
+  const arrive = [1.8, 2.9, 4.0, 5.1];
+  const keys = [[0.8, 0], [arrive[0], nodes[0].f], [arrive[1], nodes[1].f], [arrive[2], nodes[2].f], [arrive[3], nodes[3].f], [5.8, 1]];
+  const sine = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));
+  const progB = (s) => {
+    if (s <= keys[0][0]) return 0; if (s >= keys[5][0]) return 1;
+    for (let i = 1; i < keys.length; i++) if (s <= keys[i][0]) {
+      const x = (s - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]);
+      const e = i === 1 ? out(x) : 0.6 * x + 0.4 * sine(x);          // ilk parça hızlı girer, sonrası adım adım
+      return lerp(keys[i - 1][1], keys[i][1], e);
+    }
+  };
+  const tipOp = (x) => clamp(x * 25) * (1 - clamp((x - 0.97) / 0.03));
+
+  window.frame = (t) => {
+    $("#A").style.visibility = t < T.B ? "visible" : "hidden";
+    $("#B").style.visibility = t >= T.B && t < T.C ? "visible" : "hidden";
+    $("#C").style.visibility = t >= T.C ? "visible" : "hidden";
+
+    // Geçişler: üçgenler kapanır, sahne değişir, açılır
+    let open = 1, ox = 0.5, oy = 0.42;
+    if (t < 0.9) open = inOut(p(t, 0, 0.9));
+    else if (t >= T.AB && t < T.B) open = 1 - inOut(p(t, T.AB, T.B - T.AB));
+    else if (t >= T.B && t < T.B + 0.8) open = inOut(p(t, T.B, 0.8));
+    else if (t >= T.BC && t < T.C) { open = 1 - inOut(p(t, T.BC, T.C - T.BC)); oy = 0.5; }
+    else if (t >= T.C && t < T.C + 0.8) { open = inOut(p(t, T.C, 0.8)); oy = 0.3; }
+    triangles(tri, open, { size: 108, ox, oy });
+
+    $("#wm").style.opacity = out(p(t, 0.3, 0.8));
+    $("#ft").style.opacity = out(p(t, 0.6, 0.8));
+
+    // A · kapak: küre sürekli yaklaşır
+    const a = p(t, 0, T.B);
+    $("#As").style.transform = STORY
+      ? `translateY(-435px) scale(${lerp(0.62, 0.67, a)})`
+      : `translateY(${lerp(-190, -212, a)}px) scale(${lerp(1, 1.07, a)})`;
+    reveal(AhL, t, 0.5);
+    fill(AhW, t, 1.1, { step: 0.17 });
+    rise($("#Ap"), p(t, 1.9, 0.8));
+
+    // B · müşteri yolu
+    const s = t - T.B, b = p(t, T.B, T.C - T.B);
+    $("#Bbeam").style.transform = `scale(${lerp(1, 1.08, b)})`;
+    reveal(BhL, t, T.B + 0.55);
+    fill(BhW, t, T.B + 0.85, { step: 0.12 });
+    const pr = progB(s);
+    drawAll(Bpaths, pr);
+    const pt = BP.getPointAtLength(pr * BL);
+    $("#Btip").setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+    $("#Btip").style.opacity = tipOp(pr);
+    nodes.forEach((n, i) => {
+      const a0 = arrive[i];
+      pop(n.g, p(s, a0 - 0.08, 0.5));
+      rise(steps[i].n, p(s, a0 + 0.05, 0.6), 14);
+      rise(steps[i].h, p(s, a0 + 0.15, 0.7), 18);
+      rise(steps[i].pp, p(s, a0 + 0.4, 0.8), 18);
+    });
+
+    // C · telefonda da aynı yol
+    const c = t - T.C;
+    reveal(ChL, t, T.C + 0.45);
+    fill(ChW, t, T.C + 0.75, { step: 0.12 });
+    rise($("#Cl"), p(c, 1.2, 0.8), 18);
+    const ph = $("#Cph"); const px = out(p(c, 0.8, 0.9)); ph.style.opacity = px; ph.style.transform = `translateY(${(1 - px) * 50}px) scale(${lerp(1, 1.02, p(c, 0, T.END - T.C))})`;
+    const cp = inOut(p(c, 1.1, 1.3)); drawAll(Cpaths, cp);
+    const ct = CP.getPointAtLength(cp * CL); $("#Ctip").setAttribute("transform", `translate(${ct.x} ${ct.y})`); $("#Ctip").style.opacity = tipOp(cp);
+    pop($("#Cnode"), p(c, 2.3, 0.5));
+    // ekran içeriği kayar: çerçeve sabit
+    const imgH = $("#Cimg").offsetHeight, scr = $(".screen").clientHeight;
+    $("#Cimg").style.transform = `translateY(${-(imgH - scr) * inOut(p(c, 1.5, 1.9))}px)`;
+    $("#fade").style.opacity = inOut(p(t, T.END - 0.7, 0.7));
+  };
+  window.frame(+(q.get("t") || 8));
+</script>
+</body>
+</html>
