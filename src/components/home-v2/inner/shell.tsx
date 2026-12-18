@@ -43,8 +43,7 @@ export async function InnerShell({ page, children }: { page: string; children: R
       </div>
       <div className="frame">
         <Header
-          // Yeni anasayfa `/`e taşınana kadar geliştirmede /v2'de durur.
-          homeHref={getPathname({ locale, href: process.env.NODE_ENV === 'development' ? '/v2' : '/' })}
+          homeHref={getPathname({ locale, href: '/' })}
           nav={[
             [getPathname({ locale, href: '/projects' }), nav('projects')],
             [getPathname({ locale, href: '/services' }), nav('services')],

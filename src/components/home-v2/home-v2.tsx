@@ -11,7 +11,7 @@ import './home-v2-site.css';
 import './home-v2-sections.css';
 
 /**
- * /v2 prototipi (yalnızca geliştirmede, bkz. app/[locale]/v2/page.tsx): taslağın ana sayfası, sitenin verisi ve 3 dille.
+ * Anasayfa (app/[locale]/page.tsx; geliştirmede /v2 de aynısını gösterir): taslağın ana sayfası, sitenin verisi ve 3 dille.
  * `.hv2` kökü taslağın <html>/<body> rolünü üstlenir (CSS ve runtime durum sınıfları burada); `data-barba-prevent`
  * runtime'ın bağlantı yakalamasını kapatır, sayfa dışı bağlantıları Next yönetir.
  */
@@ -20,7 +20,7 @@ export default async function HomeV2() {
   const [messages, t] = await Promise.all([getMessages(), getTranslations('homeV2')]);
   const rt = flattenRuntimeStrings(messages);
   rt['cookie.privacyHref'] = getPathname({ locale, href: '/privacy' });
-  const homeHref = getPathname({ locale, href: '/v2' });
+  const homeHref = getPathname({ locale, href: '/' });
 
   return (
     <div className={`hv2 loading ${hv2FontClassName}`} data-barba="wrapper" data-barba-prevent="" suppressHydrationWarning>

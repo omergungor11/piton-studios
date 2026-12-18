@@ -19,7 +19,8 @@ const ENGINE_PREFIXES = locales.flatMap((locale) =>
     return `/${locale}${(typeof template === 'string' ? template : template[locale]).split('[')[0]}`;
   }),
 );
-const V2 = new RegExp(`^/(${locales.join('|')})/v2(/|$)`);
+// Dil kökü (anasayfa) ve geliştirmedeki /v2 örnekleri.
+const V2 = new RegExp(`^/(${locales.join('|')})(/v2(/.*)?)?$`);
 
 /**
  * Sitenin genel katmanlari (layout.tsx) icin: bu yol anasayfa motorunu mu kullaniyor? Layout NextIntlClientProvider
