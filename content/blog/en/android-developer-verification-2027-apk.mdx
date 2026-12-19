@@ -1,0 +1,207 @@
+---
+title: "The end of anonymous Android apps: what 2027 developer verification means for businesses"
+description: "Google rolls out Android developer verification worldwide from January 2027. Timeline, requirements and a checklist for company apps distributed as APKs."
+date: 2026-12-16
+tags: ["mobile apps", "android", "security"]
+author: "Piton"
+draft: false
+translationKey: android-developer-verification-2027
+sources:
+  - title: "Android Developers Blog — Android developer verification: global rollout in 2027 (19 November 2026)"
+    url: "https://developer.android.com/blog/posts/android-developer-verification-2027"
+  - title: "Google — Understanding Android developer verification (Android Developer Console help page)"
+    url: "https://support.google.com/android-developer-console/answer/16561738?hl=en"
+  - title: "Android Developers Blog — Android developer verification rolling out to all developers (30 March 2026)"
+    url: "https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console"
+  - title: "Android Developers Blog — A new layer of security for certified Android devices (25 August 2025)"
+    url: "https://android-developers.googleblog.com/2025/08/elevating-android-security.html"
+  - title: "Help Net Security — Android developer verification will reach every install source (20 November 2026)"
+    url: "https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/"
+  - title: "StatCounter — Mobile Operating System Market Share Turkey"
+    url: "https://gs.statcounter.com/os-market-share/mobile/turkey"
+  - title: "StatCounter — Mobile Operating System Market Share Worldwide"
+    url: "https://gs.statcounter.com/os-market-share/mobile/worldwide"
+  - title: "StatCounter — Mobile Operating System Market Share Europe"
+    url: "https://gs.statcounter.com/os-market-share/mobile/europe"
+faq:
+  - q: "When does Android developer verification start in Türkiye?"
+    a: "According to Google's announcement of 19 November 2026, the global rollout begins in January 2027 with Google Play, Galaxy Store, Honor, Oppo, Xiaomi, Transsion and Vivo. It will then expand to all countries and all installation sources over several months. Google has not named a separate month for Türkiye, so completing registration now is the safest route."
+  - q: "Our app is not on Google Play; we send it to customers as an APK. Are we affected?"
+    a: "Yes, this is the group most affected. Once protections cover all installation sources, an app from an unregistered developer becomes unavailable for new installation on certified Android devices. You need to verify your developer identity and register the app, or distribute it to company-managed devices through a managed store."
+  - q: "How much does verification cost and how long does it take?"
+    a: "According to Google's help page, a full distribution account costs $25. Companies need a free D-U-N-S number, which can take up to 28 days to obtain. Registering an app itself takes under ten minutes, according to Help Net Security."
+  - q: "Is there an exception for internal apps?"
+    a: "Yes. Apps distributed through an organization's own store to managed devices do not need to meet the verification requirements. If the same app may also reach unmanaged devices or be distributed outside the managed store, Google still recommends registering it."
+  - q: "Does verification check the app's content?"
+    a: "No. According to Google, verification confirms who the developer is, not the app's content or source. The goal is to make it harder for bad actors to hide behind anonymity, impersonate other developers or quickly redistribute harmful apps after they are removed."
+---
+
+If you distribute your Android app outside Google Play, for example through a download link for dealers or as an APK
+file for your field team, the rules change in 2027. Google is rolling out developer verification worldwide from January
+2027: once protections are live, an app from a developer who has not verified their identity cannot be newly installed
+on certified Android devices. This post covers the timeline, who is affected, the exceptions and what a business should
+do before January. For the general picture of publishing on app stores, see the
+[related question on our FAQ page](/en/faq#faq-app-store-publishing).
+
+<KeyTakeaways
+  title="Summary"
+  items={[
+    "Google's Android developer verification starts globally in January 2027 with seven app distributors and extends to all installation sources over several months.",
+    "Once protections are live, apps from unregistered developers cannot be newly installed on certified devices; companies distributing APKs outside Play are hit hardest.",
+    "A company account needs a free D-U-N-S number, which can take up to 28 days; a full distribution account costs $25.",
+    "Apps distributed through a company store to managed devices are exempt; students and small groups get a free limited account for up to 50 devices.",
+    "Android accounts for 78% of mobile web traffic in Türkiye, so the rule concerns the vast majority of businesses there.",
+  ]}
+/>
+
+## What is changing?
+
+For a long time Android differed from iOS by allowing apps to be installed from outside the Play Store (sideloading).
+Google is not removing this freedom, but it is adding a condition: it must be known who the app comes from.
+[According to Google's first announcement in August 2025](https://android-developers.googleblog.com/2025/08/elevating-android-security.html),
+the company's analysis found over 50 times more malware from internet-sideloaded sources than in apps on Google Play.
+Verification confirms who the developer is; it does not check the app's content or source.
+
+In its [announcement of 19 November 2026](https://developer.android.com/blog/posts/android-developer-verification-2027),
+Google clarified the timeline. Verification has been open to all developers since March 2026, and millions of apps have
+been registered since then. According to Google, these apps represent over 99% of Android installs worldwide. The
+remaining 1% is largely apps distributed outside the stores and not yet registered.
+
+<BarChart
+  title="Malware risk by source"
+  caption="Relative index, Google Play = 1. Google's wording is 'over 50 times more' from internet-sideloaded sources, so the second bar shows the lower bound. Source: Android Developers Blog, August 2025."
+  unit="×"
+  max={60}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "Apps on Google Play", value: 1 },
+    { label: "Internet-sideloaded sources", value: 50, highlight: true },
+  ]}
+/>
+
+## Timeline: when is Türkiye covered?
+
+| Date | What happened / will happen |
+| --- | --- |
+| August 2025 | Google announced the verification plan |
+| March 2026 | Verification opened to all developers |
+| August 2026 | Limited distribution accounts for students and small groups launched |
+| 30 September 2026 | Protections went live in participating stores in Brazil, Indonesia, Singapore and Thailand |
+| January 2027 | The global rollout starts with Google Play, Galaxy Store, Honor, Oppo, Xiaomi, Transsion and Vivo |
+| Following months | Protections expand to all countries and all installation sources, including directly downloaded APKs |
+
+Google has not named a separate month for Türkiye and gives no dates beyond "several months". For a business the
+practical conclusion is simple: finishing registration before January is cheaper than trying to guess when the date
+will arrive.
+
+## Why does it matter more in Türkiye?
+
+The rule only concerns Android devices, but most mobile users in Türkiye are on Android.
+[According to StatCounter](https://gs.statcounter.com/os-market-share/mobile/turkey), 78.43% of mobile web traffic in
+Türkiye came from Android devices in November 2026. That is above the world and European averages:
+
+<BarChart
+  title="Android's share of mobile operating systems"
+  caption="Share of mobile web traffic, percent. Türkiye November 2026, world and Europe September 2026. Source: StatCounter."
+  unit="%"
+  max={100}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "Türkiye", value: 78.43, highlight: true },
+    { label: "World", value: 69.17 },
+    { label: "Europe", value: 64.68 },
+  ]}
+/>
+
+A company that uses a field sales, dealer ordering, service tracking or warehouse counting app most likely has a team
+on Android phones or handheld terminals. Many of these apps are not published on Play; they are installed from a web
+page or from a file sent in a message. Verification targets exactly this kind of distribution.
+
+<StatGrid
+  items={[
+    { value: "Jan 2027", label: "Start of the global rollout of Android developer verification", note: "GOOGLE" },
+    { value: "99%+", label: "Share of Android installs worldwide that come from registered apps", note: "GOOGLE" },
+    { value: "78.43%", label: "Android's share of mobile web traffic in Türkiye, November 2026", note: "STATCOUNTER" },
+  ]}
+/>
+
+## Who is affected and who is not?
+
+[Google's help page](https://support.google.com/android-developer-console/answer/16561738?hl=en) and its
+[March 2026 announcement](https://developer.android.com/blog/posts/android-developer-verification-rolling-out-to-all-developers-on-play-console-and-android-developer-console)
+distinguish three cases:
+
+| Case | What to do |
+| --- | --- |
+| The app is published on Google Play | Eligible Play apps of developers verified in Play Console are registered automatically; versions distributed outside Play can also be registered from Play Console |
+| The app is distributed as an APK outside the stores | The developer identity must be verified in Android Developer Console and each app registered |
+| The app goes to company-managed devices through a company store | No verification requirement; registration is still recommended if the app may reach unmanaged devices |
+
+For companies, the most time-consuming step is identity verification. An organization account needs a D-U-N-S number;
+Dun & Bradstreet issues it for free, but according to Google it can take up to 28 days. A full distribution account
+costs $25. Registering the app itself takes under ten minutes, [according to Help Net
+Security](https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/), and teams with many
+apps can connect it to their build process through two APIs.
+
+<Callout type="warn" title="Don't put the D-U-N-S number on hold">
+  If you will open an account in the company's name, check the D-U-N-S number first. If you don't have one, the
+  application can take up to 28 days; starting today is just enough to finish registration before the first wave in
+  January 2027.
+</Callout>
+
+<BlogFigure name="android-developer-verification-2027" alt="A diagram flowing from left to right. On the left, an identity document with a check mark represents the developer. A light line runs from the document to a registration panel holding stacked app layers, one highlighted. From the registration panel, paths branch to three distribution channels: two app store panels and a direct download window shown with a download arrow. The three channels connect to a phone on the right with a shield above it. A dashed path leaving the bottom of the registration panel ends at a cross. At the bottom, a company store panel with a shield reaches the phone directly along a separate, moving path." caption="A registered developer's app reaches the phone both from stores and from direct downloads. An unregistered app cannot be installed while protections are live. Apps distributed through a company store to managed devices are exempt from the requirement." />
+
+## Exceptions and small teams
+
+Google allows two kinds of flexibility. The first is the limited distribution account: for students, hobbyists and
+closed groups, it allows distribution to up to 50 devices without a registration fee or ID document; the November
+announcement raised this limit from 20 to 50. It may be enough for a small test team, but it is not the right tool for a
+commercial app distributed to customers or a dealer network.
+
+The second is the "advanced flow": experienced users can install unregistered apps after accepting the risk and
+completing a one-time setup. Developers can also keep testing on their own devices with ADB. But this is not something
+to expect from your customers or field staff; Google deliberately keeps the flow hard to protect everyday users from
+scams.
+
+<Callout type="tip" title="Consider managed distribution for internal apps">
+  If the app only runs on company-issued devices, managing those devices with a mobile device management tool and
+  distributing the app from a company store lets you use the verification exception and manage updates from one place.
+</Callout>
+
+## Checklist before January
+
+| Step | What to do |
+| --- | --- |
+| Take inventory | List every Android app the company distributes, its versions and how it is distributed |
+| Identify the account | Which developer account publishes the apps; if it is an agency's or a freelancer's, move it to the company |
+| Get a D-U-N-S number | Required for a company account; the application can take up to 28 days |
+| Verify identity | If you are on Play, check the status in Play Console; if not, complete verification in Android Developer Console |
+| Register every app | Including versions distributed outside Play |
+| Separate internal devices | Consider distributing to managed devices through a company store |
+| Tell your users | Announce the new installation method and update path to dealers and field teams |
+
+It is common for an app to sit in an agency's or a former employee's account. Because verification permanently ties
+whoever publishes the app to an identity, having the account in the company's name matters even more now.
+
+## Common mistakes
+
+- **Assuming it doesn't concern you because you're not on Play.** The opposite: apps distributed outside Play are affected most.
+- **Leaving the D-U-N-S number to the last week.** The application can take up to 28 days.
+- **Leaving the app in the agency's account.** The verified identity becomes the agency's; when the relationship ends, the app is at risk.
+- **Using a limited distribution account for commercial distribution.** A 50-device limit is not enough for a dealer network.
+- **Walking users through the advanced flow.** It is meant for experienced users and turns bypassing security warnings into a habit.
+
+## Conclusion
+
+Android's open installation model continues, but every app will now have a verified developer behind it. The global
+rollout that starts in January 2027 first covers the major stores and, in the following months, directly downloaded
+APKs as well. Because most mobile users in Türkiye are on Android, companies that distribute field and dealer apps
+outside the stores need to take inventory, move the account to the company and complete registration before January. If
+the app is only a few screens, a web app that needs no installation may also be an option; we covered the differences in
+[PWA vs native app](/en/blog/pwa-vs-native-app), and mobile trends in Türkiye in our
+[mobile app trends post](/en/blog/turkiye-mobile-app-trends-2026-for-businesses).
+
+If you want to sort out your app's distribution and developer account, take a look at our
+[Mobile App](/en/services/mobile-app), [PWA](/en/services/progressive-web-app) and
+[Maintenance & Support](/en/services/maintenance-support) service pages, check package prices on our
+[pricing page](/en/pricing), or simply [get in touch](/en/contact).

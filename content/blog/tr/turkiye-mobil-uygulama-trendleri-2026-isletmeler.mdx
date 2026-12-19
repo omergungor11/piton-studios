@@ -1,0 +1,242 @@
+---
+title: "Türkiye'de mobil uygulama 2026: Adjust verileri e-ticaret ve finans uygulamaları için ne söylüyor?"
+description: "Adjust'ın Türkiye 2026 raporu: e-ticaret oturumları büyüyor, ama kullanıcıların yüzde 86'sı ertesi gün dönmüyor. Uygulama yaptıracak işletmeler için dersler."
+date: 2026-12-04
+tags: ["mobil uygulama", "e-ticaret", "pwa"]
+author: "Piton"
+draft: false
+translationKey: turkiye-mobile-app-trends-2026
+sources:
+  - title: "Adjust — Mobile app trends spotlight edition: Türkiye 2026"
+    url: "https://a.storyblok.com/f/47007/x/0a750e3d47/turkiye-app-trends-spotlight-report-2026.pdf"
+  - title: "Enterprise Next — Türkiye 2026 Mobil Uygulama Trendleri Raporu açıklandı (24 Eylül 2026)"
+    url: "https://epnext.com/turkiye-2026-mobil-uygulama-trendleri-raporu-aciklandi/"
+  - title: "BT Günlüğü — Türkiye mobil uygulama pazarı: Adjust 2026 raporu (15 Ekim 2026)"
+    url: "https://www.btgunlugu.com/turkiye-mobil-uygulama-pazari-adjust-2026/"
+faq:
+  - q: "Türkiye'de e-ticaret uygulamalarının kullanımı artıyor mu?"
+    a: "Evet. Adjust'ın Türkiye 2026 raporuna göre e-ticaret uygulamalarındaki oturumlar 2026'nın ilk yarısında bir yıl öncesine göre yüzde 4 arttı; aynı dönemde küresel artış yüzde 0,3'te kaldı. Alışveriş uygulamalarında artış yüzde 5, pazar yeri ve ilan uygulamalarında yüzde 4."
+  - q: "Bir alışveriş uygulamasını indiren kullanıcıların kaçı geri dönüyor?"
+    a: "Adjust verilerine göre Türkiye'de e-ticaret uygulamasını indiren kullanıcıların yüzde 14'ü ertesi gün, yüzde 6'sı yedinci gün, yüzde 4'ü on dördüncü gün uygulamayı yeniden açıyor. Yani 100 kullanıcının yaklaşık 86'sı ertesi gün dönmüyor. Bu oranlar küresel ortalamayla aynı düzeyde veya biraz üstünde."
+  - q: "Mobil uygulama kullanımı yılın hangi döneminde artıyor?"
+    a: "Adjust'a göre Türkiye'de e-ticaret uygulamalarında oturumlar Kasım 2025'te yıl ortalamasının yüzde 15 üzerine çıktı; aralıkta yüzde 10, ekimde yüzde 6 üzerindeydi. 2026'da ise oturumlar ocak ve martta, yüklemeler mayıs ve temmuzda öne çıktı."
+  - q: "Finans uygulamalarında hangi alanlar büyüyor?"
+    a: "Adjust'a göre 2026'nın ilk yarısında Türkiye'de hisse senedi alım satım uygulamalarında yüklemeler yüzde 41, oturumlar yüzde 43 arttı. Banka uygulamalarında yüklemeler yüzde 31, sigorta uygulamalarında yüzde 24 arttı. Finans uygulamalarının toplam oturum artışı ise yüzde 2'de kaldı."
+  - q: "Her işletmenin bir mobil uygulamaya ihtiyacı var mı?"
+    a: "Hayır. Uygulama, kullanıcının sık geri döndüğü işlerde (tekrar alışveriş, hesap takibi, sipariş durumu) değer üretir. Kullanıcıların büyük kısmı ilk günden sonra dönmediği için seyrek kullanılan bir hizmette hızlı bir mobil site veya PWA çoğu zaman daha doğru başlangıçtır."
+---
+
+Türkiye'de mobil uygulama kullanımı hâlâ büyüyor, ama her işletme için aynı hızda değil. Adjust'ın Eylül 2026'da
+duyurulan Türkiye raporu, oyun, finans ve e-ticaret uygulamalarında Ocak 2024 - Temmuz 2026 arasını inceliyor ve bir
+uygulama yaptırmayı düşünen işletmeye iki şey söylüyor: Türkiye'de alışveriş uygulamaları dünya ortalamasından hızlı
+büyüyor, ama indiren kullanıcıların büyük kısmı ertesi gün geri dönmüyor. Bu yazıda raporun e-ticaret ve finans
+bulgularını, yapay zekâ uygulamalarındaki sıçramayı ve bunların uygulama mı, mobil site mi kararına etkisini
+anlatıyoruz. Konuya kısa bir girişi [SSS sayfamızdaki ilgili soruda](/tr/sss#faq-native-vs-pwa) bulabilirsiniz.
+
+<KeyTakeaways
+  title="Özet"
+  items={[
+    "Türkiye'de e-ticaret uygulamalarında oturumlar 2026'nın ilk yarısında yüzde 4 arttı; küresel artış yüzde 0,3.",
+    "E-ticaret uygulamasını indirenlerin yüzde 14'ü ertesi gün, yüzde 6'sı yedinci gün geri dönüyor.",
+    "Kasım, alışveriş uygulamalarının en yoğun ayı: Kasım 2025'te oturumlar yıl ortalamasının yüzde 15 üzerindeydi.",
+    "Finans tarafında hisse senedi uygulamaları öne çıkıyor: yüklemeler yüzde 41, oturumlar yüzde 43 arttı.",
+    "Uygulama, kullanıcının sık geri döndüğü işlerde değer üretiyor; seyrek kullanılan hizmette mobil site veya PWA çoğu zaman yeterli.",
+  ]}
+/>
+
+## Rapor neyi ölçtü?
+
+[Adjust'ın "Mobile app trends spotlight edition: Türkiye 2026" raporu](https://a.storyblok.com/f/47007/x/0a750e3d47/turkiye-app-trends-spotlight-report-2026.pdf)
+oyun, finans ve alışveriş uygulamalarını üç bölgede karşılaştırıyor: Türkiye, MENAT (Orta Doğu, Kuzey Afrika ve
+Türkiye) ve dünya geneli. Veri Ocak 2024 ile Temmuz 2026 arasını kapsıyor ve Adjust'ın ölçtüğü uygulamalardan
+anonimleştirilmiş, toplulaştırılmış olarak geliyor. Rapor bunun tüm uygulama pazarını yansıtmayabileceğini açıkça
+belirtiyor. [Enterprise Next'in 24 Eylül 2026 tarihli haberi](https://epnext.com/turkiye-2026-mobil-uygulama-trendleri-raporu-aciklandi/)
+raporun o gün duyurulduğunu aktarıyor.
+
+Raporda iki tür ölçü var: büyüme (yükleme ve oturum sayısının bir önceki yılın aynı dönemine göre değişimi) ve
+bağlılık (geri dönüş oranı ve oturum süresi). Mutlak kullanıcı sayıları, reklam maliyetleri veya ücretli-organik
+dağılımı raporda yer almıyor; bu yazıdaki tüm oranlar yüzde değişim veya oran olarak okunmalı.
+
+Bağlam için rapordaki makro tablo da önemli: Türkiye'de 87,7 milyon nüfusa karşılık 81,9 milyon aktif mobil bağlantı
+(yüzde 93,3) ve 77,5 milyon düzenli internet kullanıcısı (yüzde 88,3) var. Medyan yaş 33,5.
+
+## E-ticaret uygulamaları ne kadar büyüdü?
+
+Raporun en net bulgusu e-ticarette. Türkiye'de alışveriş ve e-ticaret uygulamalarındaki oturumlar 2026'nın ilk
+yarısında bir yıl öncesine göre yüzde 4 arttı; aynı dönemde dünya genelindeki artış yalnızca yüzde 0,3. Alt
+kategorilerde alışveriş uygulamaları yüzde 5, pazar yeri ve ilan uygulamaları yüzde 4 büyüdü.
+
+Oturum süresinde ise Türkiye dünya ortalamasının gerisinde. Türkiye'de bir e-ticaret oturumu ortalama 8,63 dakika
+sürüyor (2025'te 8,56); dünya genelinde bu süre 10,32 dakika. Kullanıcı uygulamayı daha sık açıyor, ama her seferinde
+daha kısa kalıyor. Bu, hızlı yüklenen, aradığını kısa yoldan bulduran bir arayüzün Türkiye'de daha da önemli
+olduğuna işaret ediyor.
+
+| Ölçü | Türkiye | Dünya geneli |
+| --- | --- | --- |
+| E-ticaret oturum artışı, 2026 ilk yarı | %4 | %0,3 |
+| E-ticaret oturum süresi | 8,63 dk | 10,32 dk |
+| Finans oturum artışı, 2026 ilk yarı | %2 | %29 |
+| Finans oturum süresi | 6,12 dk | 8,27 dk |
+
+## Kullanıcılar uygulamaya geri dönüyor mu?
+
+Uygulama yaptıracak bir işletme için en kritik rakam geri dönüş oranı. Adjust'a göre Türkiye'de bir e-ticaret
+uygulamasını indiren kullanıcıların yüzde 14'ü ertesi gün uygulamayı yeniden açıyor. Bu oran yedinci günde yüzde 6'ya,
+on dördüncü günde yüzde 4'e iniyor. MENAT'ta ve dünya genelinde ertesi gün dönüş oranı yüzde 13, yedinci günde üç
+bölgede de yüzde 6.
+
+Başka bir deyişle, 100 kişi uygulamanızı indirirse yaklaşık 86'sı ertesi gün geri gelmiyor. Finans uygulamalarında
+tablo biraz daha iyi ve Türkiye her adımda dünya ortalamasının üzerinde:
+
+<TrendChart
+  title="Finans uygulamalarında geri dönüş oranı"
+  caption="Uygulamayı indirdikten sonra belirtilen günde yeniden açan kullanıcıların yüzdesi. Kaynak: Adjust, Mobile app trends: Türkiye 2026."
+  labels={["1. gün", "7. gün", "14. gün", "30. gün"]}
+  unit="%"
+  max={20}
+  dataTableLabel="Veriyi tablo olarak göster"
+  series={[
+    { name: "Türkiye", points: [14, 7, 5, 4] },
+    { name: "Dünya geneli", points: [12, 5, 3, 2], muted: true },
+  ]}
+/>
+
+Oyunlarda ertesi gün dönüş oranı daha yüksek (Türkiye'de yüzde 20, dünya genelinde yüzde 27), ama oyunlar zaten
+günlük kullanım için tasarlanıyor. Bir işletme uygulaması için karşılaştırma noktası e-ticaret ve finans oranları.
+
+<Callout type="warn" title="İndirme sayısı başarı değil">
+  Uygulamanın kaç kez indirildiği, kaç kişinin geri döndüğünü söylemez. Uygulama yaptırmadan önce ölçüm planına ertesi
+  gün, yedinci gün ve otuzuncu gün geri dönüş oranlarını ekleyin; uygulamanın değeri bu oranlarda görünür.
+</Callout>
+
+## Kasım neden uygulamaların en yoğun ayı?
+
+Adjust'ın aylık verileri alışveriş uygulamalarında yıl sonunun belirgin bir zirve olduğunu gösteriyor. Türkiye'de
+e-ticaret oturumları Kasım 2025'te 2025 ortalamasının yüzde 15 üzerine çıktı. Aralıkta yüzde 10, ekimde yüzde 6
+üzerindeydi. Rapor, yıl sonu ivmesinin önceki yıllarda da aynı şekilde görüldüğünü belirtiyor.
+
+<BarChart
+  title="E-ticaret uygulamalarında yıl sonu yoğunluğu, Türkiye"
+  caption="Aylık oturum sayısının 2025 ortalamasından sapması, yüzde. Kaynak: Adjust, Mobile app trends: Türkiye 2026."
+  unit="%"
+  max={20}
+  dataTableLabel="Veriyi tablo olarak göster"
+  data={[
+    { label: "Ekim 2025", value: 6 },
+    { label: "Kasım 2025", value: 15, highlight: true },
+    { label: "Aralık 2025", value: 10 },
+  ]}
+/>
+
+2026'da ise oturumlar ocakta ilk yarı ortalamasının yüzde 4, martta yüzde 6 üzerine çıktı; yeni yüklemeler mayıs ve
+temmuzda yüzde 7 ile en yüksek seviyedeydi. Pratik sonucu şu: uygulamanın kasımdan önce yayında, test edilmiş ve
+kullanıcıların telefonunda olması gerekiyor. Kasım kampanyasından birkaç hafta önce yayınlanan bir uygulama, yoğun ayı
+kullanıcı toplamakla geçirir. Kampanya dönemindeki tüketici davranışını
+[Efsane Cuma 2026 dersleri yazımızda](/tr/blog/efsane-cuma-2026-e-ticaret-dersleri) ayrıca ele aldık.
+
+## Finans uygulamalarında neler değişiyor?
+
+Finans uygulamalarında Türkiye'nin toplam oturum artışı 2026'nın ilk yarısında yüzde 2'de kaldı; MENAT'ta yüzde 12,
+dünya genelinde yüzde 29. Ancak alt kategorilerde tablo farklı. Hisse senedi alım satım uygulamaları en hızlı büyüyen
+grup oldu:
+
+<BarChart
+  title="Finans uygulamalarında yükleme artışı, Türkiye"
+  caption="2026 ilk yarı, bir önceki yılın aynı dönemine göre değişim, yüzde. Kaynak: Adjust, Mobile app trends: Türkiye 2026."
+  unit="%"
+  max={50}
+  dataTableLabel="Veriyi tablo olarak göster"
+  data={[
+    { label: "Hisse senedi", value: 41, highlight: true },
+    { label: "Banka", value: 31 },
+    { label: "Sigorta", value: 24 },
+  ]}
+/>
+
+Oturumlarda da aynı sıra var: hisse senedi uygulamalarında yüzde 43, sigortada yüzde 14, bankacılıkta yüzde 8 artış.
+Finans uygulamalarında oturum süresi Türkiye'de 6,12 dakika; kullanıcılar uygulamayı kısa ve belirli bir iş için
+açıyor. Bu, finans dışındaki işletmeler için de bir ders: kullanıcı bir uygulamayı tekrar tekrar açıyorsa bunun
+sebebi net ve sık yapılan bir iştir (bakiye görmek, sipariş takip etmek, tekrar sipariş vermek).
+
+## Yapay zekâ uygulamaları neden bu kadar hızlı büyüdü?
+
+Raporun Sensor Tower verilerine dayanan yapay zekâ bölümü dikkat çekici. Türkiye'de üretken yapay zekâ
+uygulamalarının indirilme sayısı 2025'te bir yılda 33,3 milyondan 82,9 milyona çıktı (yüzde 149 artış). Bu
+uygulamalarda geçirilen süre yüzde 375 artışla 926 milyon saate ulaştı; dünya genelinde artış yüzde 259. Oturumlar
+Türkiye'de yüzde 341, dünya genelinde yüzde 256 arttı.
+
+<StatGrid
+  items={[
+    { value: "%14", label: "E-ticaret uygulamasına ertesi gün dönen kullanıcılar, Türkiye", note: "ADJUST" },
+    { value: "+%15", label: "Kasım 2025'te e-ticaret oturumlarının yıl ortalamasına göre artışı", note: "ADJUST" },
+    { value: "82,9 milyon", label: "2025'te Türkiye'de üretken yapay zekâ uygulaması indirmesi", note: "SENSOR TOWER, ADJUST RAPORU" },
+  ]}
+/>
+
+İşletmeler için anlamı iki yönlü. Birincisi, Türkiye'de kullanıcılar sohbet tabanlı arayüzlere hızla alıştı; bir
+uygulamanın içindeki asistan veya akıllı arama artık yabancı bir özellik değil. İkincisi, kullanıcının telefonundaki
+dikkat için rekabet arttı: yeni bir uygulamanın ana ekranda kalması daha da zorlaştı.
+
+## Uygulama mı, mobil site mi, PWA mı?
+
+Raporun verileri bir uygulamanın kendi başına kullanıcı tutmadığını gösteriyor. Uygulama, kullanıcının sık geri
+döndüğü bir iş varsa ve bu dönüşü bildirim, kayıtlı sepet, sadakat programı gibi araçlarla desteklemek mümkünse değer
+üretiyor. Seyrek kullanılan bir hizmette (yılda birkaç kez alınan bir ürün, tek seferlik bir rezervasyon) kullanıcıdan
+uygulama indirmesini istemek, onu kapıda kaybetmek anlamına gelebiliyor.
+
+<BlogFigure name="turkiye-mobile-app-trends-2026" alt="Soldan sağa bir uygulama yaşam döngüsü şeması. Bir indirme simgesinden parlayan bir telefona ok gidiyor. Telefondan sonra dört panel sıralanıyor: her panelde on hücreli bir ızgara var ve soldan sağa parlayan hücre sayısı azalıyor; birinci panelde beş, ikincide iki, üçüncü ve dördüncüde birer hücre parlıyor. Son panelden sepete, oradan onay işaretli siparişe bir yol gidiyor. Üstte bir bildirim balonu kesik çizgili hareketli bir yolla telefona geri bağlanıyor. Altta bir tarayıcı penceresi ikinci bir yolla aynı sepete bağlanıyor. Telefondan aşağı inen kesik çizgili bir yol ise bir çarpıda bitiyor." caption="Uygulamayı indiren kullanıcıların her gün daha azı geri dönüyor. Değer, geri dönen kullanıcının siparişinden ve bildirimle geri çağrılan kullanıcıdan geliyor. Mobil site veya PWA aynı sepete indirme gerektirmeyen ikinci bir yol açıyor; hiç geri dönmeyen kullanıcı ise kayboluyor." />
+
+Kararı vermek için şu soruları sorun:
+
+| Soru | Uygulama lehine | Mobil site veya PWA lehine |
+| --- | --- | --- |
+| Kullanıcı ne sıklıkla geri geliyor? | Haftalık veya daha sık | Ayda bir veya daha seyrek |
+| Bildirim gerçek bir değer taşıyor mu? | Sipariş durumu, stok, hesap hareketi | Yalnızca kampanya duyurusu |
+| Cihaz özelliği gerekiyor mu? | Kamera, konum, cüzdan, biyometrik giriş | Temel form ve ödeme yeterli |
+| Kullanıcı nereden geliyor? | Mevcut sadık müşteri tabanı | Arama ve reklamdan gelen yeni ziyaretçi |
+| Bütçe ve bakım | İki mağaza, güncelleme ve sürüm takibi | Tek kod tabanı, anında güncelleme |
+
+Bu iki yolu karşılaştırmayı [PWA mı native uygulama mı yazımızda](/tr/blog/pwa-mi-native-uygulama-mi) ayrıntılı
+anlattık. Bütçe tarafında Piton'un [fiyatlar sayfasındaki](/tr/fiyatlandirma) mobil uygulama bandı
+180.000-500.000 TL; çoğu e-ticaret işletmesi için ilk adım, hızlı ve mobil öncelikli bir site ve gerekiyorsa üstüne
+PWA oluyor.
+
+## Uygulama yaptırmadan önce yapılacaklar
+
+| Adım | Ne yapılır | Neden |
+| --- | --- | --- |
+| Geri dönüş sebebi | Kullanıcının uygulamayı haftada kaç kez açacağını yazılı tanımlayın | Ertesi gün dönüş oranı e-ticarette yüzde 14 |
+| Ölçüm planı | 1., 7. ve 30. gün geri dönüş oranlarını hedef olarak koyun | İndirme sayısı tek başına başarıyı göstermez |
+| Takvim | Yayını kasımdan en az birkaç hafta önceye planlayın | Kasım 2025'te oturumlar yıl ortalamasının yüzde 15 üzerindeydi |
+| Hız | Sık kullanılan işleri iki-üç dokunuşa indirin | Türkiye'de e-ticaret oturumu ortalama 8,63 dakika |
+| Bildirim | Yalnızca değer taşıyan bildirim gönderin (sipariş, stok, hesap) | Dönmeyen kullanıcıyı geri çağırmanın doğrudan yolu |
+| Mobil site | Uygulamadan önce mobil siteyi hızlı ve eksiksiz yapın | Arama ve reklamdan gelen yeni ziyaretçi önce siteyle karşılaşır |
+
+<Callout type="tip" title="Önce mobil site, sonra uygulama">
+  Mobil siteniz hızlı ve dönüşüm sağlıyorsa, uygulama mevcut sadık müşterilerinize ikinci bir kanal olur. Mobil site
+  zayıfsa, uygulama bu sorunu çözmez; yeni ziyaretçi uygulamayı indirmeden önce sitenizle karşılaşır.
+</Callout>
+
+## Yaygın hatalar
+
+- **Uygulamayı indirme sayısıyla değerlendirmek.** İndiren 100 kişinin yaklaşık 86'sı ertesi gün dönmüyor; asıl ölçü
+  geri dönüş oranı.
+- **Kasım kampanyasına uygulamayı son hafta yetiştirmek.** Yoğun ay, yeni uygulamayı test etmek için değil, kullanmak
+  için bir dönem.
+- **Her kampanyada bildirim göndermek.** Değer taşımayan bildirim, kullanıcının uygulamayı silmesinin en kısa yolu.
+- **Mobil siteyi uygulama yüzünden ihmal etmek.** Arama ve reklamdan gelen yeni ziyaretçi önce siteyi görüyor.
+- **Uygulamaya sık kullanım sebebi koymamak.** Finans uygulamalarında olduğu gibi, kullanıcı ancak net ve sık bir iş
+  için geri döner.
+
+## Sonuç
+
+Adjust'ın Türkiye 2026 raporu iki gerçeği yan yana koyuyor: Türkiye'de alışveriş uygulamaları dünya ortalamasından
+hızlı büyüyor ve kasım her yıl belirgin bir zirve yaratıyor; ama indiren kullanıcıların büyük kısmı ertesi gün geri
+dönmüyor. Uygulama yaptırmak isteyen bir işletme için doğru soru "uygulamamız olsun mu" değil, "kullanıcı bu
+uygulamayı neden haftada birkaç kez açsın" sorusu. Bu sorunun net bir cevabı varsa uygulama değer üretir; yoksa hızlı
+bir mobil site veya PWA daha doğru başlangıçtır.
+
+Uygulama veya mobil öncelikli bir site planlıyorsanız [Mobil Uygulama](/tr/hizmetler/mobil-uygulama),
+[PWA](/tr/hizmetler/progressive-web-app) ve [E-ticaret](/tr/hizmetler/e-ticaret) hizmet sayfalarımıza bakabilir,
+paket ücretlerini [fiyatlar sayfamızda](/tr/fiyatlandirma) inceleyebilir ya da doğrudan
+[iletişime geçebilirsiniz](/tr/iletisim).
