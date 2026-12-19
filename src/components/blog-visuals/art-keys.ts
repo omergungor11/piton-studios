@@ -43,6 +43,7 @@ export const BLOG_ART_KEYS = [
   'turkiye-accessibility-circular',
   'turkiye-ai-action-plan',
   'turkiye-e-export-support-2027',
+  'turkiye-ecommerce-fines-2027',
   'turkiye-ecommerce-review-discount-rules',
   'turkiye-mobile-app-trends-2026',
   'website-cost',
