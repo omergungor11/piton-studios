@@ -31,16 +31,17 @@
 <div id="stage">
   <img class="lockup" src="assets/piton-yatay-beyaz.svg" alt="piton">
   <div class="rows" id="rows"></div>
-  <div class="cap"><b>Seçilmiş işler</b> · web siteleri, e-ticaret, uygulamalar · pitonstudios.com</div>
+  <div class="cap"><b>Seçilmiş işler</b> · müşteri işleri ve konsept çalışmalar · pitonstudios.com</div>
 </div>
 <script>
   if (new URLSearchParams(location.search).get("h") === "1350") { const st = document.getElementById("stage"); st.classList.add("k", "stage"); st.dataset.id = "grup-satir-00"; }
-  // Yalnız gerçek müşteri işleri (konsept yeniden yapımlar yok). "m" = telefon görünümü araya girer.
+  // Ağırlık yeni işlerde: son konsept çalışmalar ve güncel müşteri işleri solda ve ortada, eski işler satır sonlarında.
+  // Gerçek kişi yüzü ya da başka marka logosu taşıyan konseptler (Jefferson, Coffi, Blue, Maurice) yok. "m" = telefon görünümü.
   const R = [
-    ["lithos", "nexos-investment", "m:radyo-juke", "sammys-hotel", "fur-crm", "m:alp-sigorta", "velis-ltd", "halas-exchange", "arslan-estates", "m:kibris-lefkosa-taksi"],
-    ["arslan-group", "ambalaj-cini", "mindloop", "m:nexos-investment", "dental-health", "alp-sigorta", "m:homes-in-mediterranean", "kibris-lefkosa-taksi", "veldara", "alert-muhendislik"],
-    ["securify", "m:ambalaj-cini", "velair-experience", "radyo-juke", "bt-elevator", "m:sammys-hotel", "pampas-investment", "beton-store", "m:aydin-transfer", "virginia-ice-cream"],
-    ["ozge-ozler", "homes-in-mediterranean", "m:velair-experience", "pinnacle-yatirim", "gel-gez-gor", "rnv-trading", "m:fur-crm", "aydin-transfer", "ekh-yapi", "jack-portfolio"],
+    ["grail", "nexos-investment", "m:radyo-juke", "horizonte", "futurist", "m:alp-sigorta", "apekon", "halas-exchange", "velis-ltd", "m:grail"],
+    ["evolve", "ambalaj-cini", "karga", "m:horizonte", "naiben", "alp-sigorta", "m:futurist", "favori", "dental-health", "mindloop"],
+    ["velair-experience", "m:ambalaj-cini", "daily-food", "radyo-juke", "cinetic", "m:naiben", "fur-crm", "pampas-investment", "m:evolve", "securify"],
+    ["31-for-31", "gel-gez-gor", "m:velair-experience", "neuneu", "sammys-hotel", "m:favori", "aydin-transfer", "homes-in-mediterranean", "m:karga", "lithos"],
   ];
   const rows = document.getElementById("rows");
   for (const r of R) {
