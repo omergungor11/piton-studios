@@ -24,6 +24,8 @@
   .lockup { position: absolute; left: 98px; top: 60px; height: 50px; }
   .cap { position: absolute; right: 98px; bottom: 50px; font: 400 26px/1.3 Inter, sans-serif; color: rgba(244,242,238,.68); text-align: right; }
   .cap b { font: 500 26px Outfit; color: #f4f2ee; }
+  /* ?h=1350: profil ızgarasındaki 4:5 satır için aynı duvarın 3240×1350 sürümü (kapak/render.mjs "grup-satir-00" olarak çeker) */
+  #stage.k { height: 1350px; } .k .rows { top: 142px; gap: 20px; } .k .row { gap: 20px; height: 252px; } .k .card { height: 252px; } .k .d { width: 448px; } .k .m { width: 118px; } .k .cap { bottom: 44px; }
 </style></head>
 <body>
 <div id="stage">
@@ -32,6 +34,7 @@
   <div class="cap"><b>Seçilmiş işler</b> · web siteleri, e-ticaret, uygulamalar · pitonstudios.com</div>
 </div>
 <script>
+  if (new URLSearchParams(location.search).get("h") === "1350") { const st = document.getElementById("stage"); st.classList.add("k", "stage"); st.dataset.id = "grup-satir-00"; }
   // Yalnız gerçek müşteri işleri (konsept yeniden yapımlar yok). "m" = telefon görünümü araya girer.
   const R = [
     ["lithos", "nexos-investment", "m:radyo-juke", "sammys-hotel", "fur-crm", "m:alp-sigorta", "velis-ltd", "halas-exchange", "arslan-estates", "m:kibris-lefkosa-taksi"],

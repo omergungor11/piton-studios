@@ -20,24 +20,24 @@
 </style>
 </head>
 <body>
-<h1>İç kareler: şu anki durum</h1>
-<p class="not">Her gönderi için solda bugünkü yeni kapak, yanında kaydırınca gelen iki iç kare. İç kareler eski sürümden kaldı: yeni başlıklar, müşteri dili, cam kutu ve yeni zemin henüz yansımadı. Kapakla konusu uyuşmayanlar kırmızı etiketli.</p>
+<h1>Gönderiler: kapak ve iç kareler</h1>
+<p class="not">Her gönderi üç kare: solda kapak, yanında kaydırınca gelen iki iç kare. İç kareler kapaklarla aynı dilde yeniden yazıldı.</p>
 <div id="k"></div>
 <script>
   // [ızgaradaki satır no, satır adı, iç kare klasörü, [dosya adı, yeni kapak başlığı, uyuşmazlık notu]]
   const S = [
-    ["01", "Karar", "satir-07", [["1-altyapi", "Hazır site mi, size özel site mi?", "İçeride hâlâ Next.js ve WordPress adları geçiyor"], ["2-magaza", "Kiralık mağaza mı, kendi mağazanız mı?", "İçeride hâlâ Shopify adı geçiyor"], ["3-uygulama", "Uygulama şart mı, site yeter mi?", "İçeride hâlâ PWA ve native terimleri geçiyor"]]],
-    ["03", "Vaka", "satir-06", [["1-nexos", "Her gün aynı işi tekrar tekrar mı yapıyorsunuz?", "İçerisi Nexos'u anlatıyor, kapak artık genel bir soru"], ["2-gelgezgor", "Gel Gez Gör, ilandan paylaşıma otomatik.", ""], ["3-furcrm", "FurCRM, müşteri ve cari tek ekranda.", ""]]],
-    ["04", "Stüdyo", "satir-05", [["1-tek-ekip", "Teklifi veren de, tasarlayan da aynı kişi.", "İçeride hâlâ \"kodu da yazan ekip\" yazıyor"], ["2-alti-adim", "Altı adımda fikirden yayına.", ""], ["3-ne-yapiyoruz", "Karşınızda tek muhatap.", "Kapak figür oldu, içerisi hizmet listesi"]]],
-    ["06", "Arama", "satir-04", [["1-soru", "Müşteriniz artık yapay zekâya da soruyor.", ""], ["2-geo", "Yapay zekâ sizi öneriyor mu?", "İçeride GEO terimi ve eski şema var"], ["3-kontrol", "Siteniz yapay zekâya hazır mı?", ""]]],
-    ["07", "Fiyat", "satir-03", [["1-bantlar", "Bir site ne kadar tutar?", ""], ["2-belirleyen", "Fiyatı ne belirler?", ""], ["3-aylik", "Yayından sonra: aylık hizmetler.", ""]]],
-    ["09", "Müşteri yolu", "satir-01-v2", [["1-sorun", "Ziyaretçi geliyor, telefon çalmıyor.", ""], ["2-yontem", "Önce müşterinin yolu, sonra tasarım.", ""], ["3-kanit", "Sipariş, ödeme ve kargo tek yolda.", ""]]],
+    ["01", "Karar", "satir-07", [["07-1", "Hazır site mi, size özel site mi?", ""], ["07-2", "Kiralık mağaza mı, kendi mağazanız mı?", ""], ["07-3", "Uygulama şart mı, site yeter mi?", ""]]],
+    ["03", "Vaka", "satir-06", [["06-1", "Her gün aynı işi tekrar tekrar mı yapıyorsunuz?", ""], ["06-2", "Gel Gez Gör, ilandan paylaşıma otomatik.", ""], ["06-3", "FurCRM, müşteri ve cari tek ekranda.", ""]]],
+    ["04", "Stüdyo", "satir-05", [["05-1", "Teklifi veren de, tasarlayan da aynı kişi.", ""], ["05-2", "Altı adımda fikirden yayına.", ""], ["05-4", "Karşınızda tek muhatap.", ""]]],
+    ["06", "Arama", "satir-04", [["04-1", "Müşteriniz artık yapay zekâya da soruyor.", ""], ["04-2", "Yapay zekâ sizi öneriyor mu?", ""], ["04-3", "Siteniz yapay zekâya hazır mı?", ""]]],
+    ["07", "Fiyat", "satir-03", [["03-1", "Bir site ne kadar tutar?", ""], ["03-2", "Fiyatı ne belirler?", ""], ["03-3", "Yayından sonra: aylık hizmetler.", ""]]],
+    ["09", "Müşteri yolu", "satir-01-v2", [["01-1", "Ziyaretçi geliyor, telefon çalmıyor.", ""], ["01-2", "Önce müşterinin yolu, sonra tasarım.", ""], ["01-3", "Sipariş, ödeme ve kargo tek yolda.", ""]]],
   ];
   document.getElementById("k").innerHTML = S.map(([no, ad, dir, posts]) => `<h2>${ad} satırı</h2>` + posts.map(([f, t, uy], j) => `
     <div class="p"><div><b>${t}</b>Gönderi ${j + 1}${uy ? `<br><span class="uy">${uy}</span>` : ""}</div>
-      <figure class="yeni"><i style="background-image:url(out/grup-satir-${no}.png); background-position:${-252 * j}px 0"></i><figcaption>Kapak (yeni)</figcaption></figure>
-      <figure><img src="../${dir}/out/${f}-s2.png" loading="lazy" alt=""><figcaption>İç kare 1 (eski)</figcaption></figure>
-      <figure><img src="../${dir}/out/${f}-s3.png" loading="lazy" alt=""><figcaption>İç kare 2 (eski)</figcaption></figure>
+      <figure class="yeni"><i style="background-image:url(out/grup-satir-${no}.png); background-position:${-252 * j}px 0"></i><figcaption>Kapak</figcaption></figure>
+      <figure><img src="out/ic-${f}-2.png" loading="lazy" alt=""><figcaption>İç kare 1</figcaption></figure>
+      <figure><img src="out/ic-${f}-3.png" loading="lazy" alt=""><figcaption>İç kare 2</figcaption></figure>
     </div>`).join("")).join("");
 </script>
 </body>

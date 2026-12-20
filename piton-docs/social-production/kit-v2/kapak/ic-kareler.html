@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İç kareler · 18 gönderi × 2</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<style>
+  /* Kaydırınca gelen kareler: her gönderi için 2. ve 3. kare. Kapaklarla aynı dil: stüdyo ışığı, cam kutu, müşteri dili.
+     Üç kalıp: "liste" (numaralı maddeler), "iki" (iki seçenek yan yana), "son" (kapanış + iletişim). İçerik aşağıdaki POSTS dizisinde. */
+  body { margin: 0; background: #1a1a1c; display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+  .post { overflow: hidden; background: #070708; }
+  .post .bg { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 1200px at var(--lx) -160px, rgba(244,242,238,.24), transparent 72%), radial-gradient(ellipse 1000px 700px at calc(100% - var(--lx)) 1400px, rgba(244,242,238,.1), transparent 72%); }
+  .post .kure { position: absolute; left: -108px; top: 610px; width: 1296px; height: 1620px; max-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 22%, #000 40%); mask-image: linear-gradient(to bottom, transparent 22%, #000 40%); }
+  .body { position: absolute; left: var(--x); right: var(--x); top: 176px; bottom: var(--bottom); display: flex; flex-direction: column; z-index: 3; }
+  .eye { display: flex; align-items: center; gap: 12px; font: 400 22px/1 Outfit; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .eye::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+  .body h2 { margin: 26px 0 0; font: 300 76px/1.04 Outfit; letter-spacing: -0.04em; }
+  .body .sub { margin: 26px 0 0; font: 400 32px/1.42 Inter; color: var(--ink-2); max-width: 780px; }
+  .glass { border-radius: 26px; background: rgba(16,16,18,.5); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  /* liste */
+  .list { margin-top: 52px; display: flex; flex-direction: column; gap: 18px; }
+  .list .it { display: flex; align-items: baseline; gap: 26px; padding: 30px 36px; }
+  .list .it > i { flex: none; width: 34px; font: 400 24px/1 Outfit; font-style: normal; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .list .it b { display: block; font: 400 40px/1.15 Outfit; letter-spacing: -0.02em; }
+  .list .it small { display: block; margin-top: 10px; font: 400 27px/1.4 Inter; color: var(--ink-2); }
+  .list .it em { margin-left: auto; padding-left: 20px; font: 400 32px/1 Outfit; font-style: normal; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .list.sec .it { display: block; padding: 30px 34px; }
+  .list.sec .it small { margin: 0 0 12px; font-size: 27px; }
+  .list.sec .it b { font: 300 56px/1.05 Outfit; letter-spacing: -0.035em; }
+  /* iki */
+  .two { margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .two .c { padding: 32px 30px 12px; }
+  .two .c h3 { margin: 0 0 18px; display: flex; align-items: center; gap: 14px; font: 400 38px/1.1 Outfit; letter-spacing: -0.02em; }
+  .two .c h3::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; }
+  .two .c.b h3::before { background: var(--ink); }
+  .two .c p { margin: 0; padding: 26px 0; border-top: 1.5px solid rgba(244,242,238,.12); font: 400 28px/1.36 Inter; color: var(--ink-2); }
+  .list, .two { margin-top: auto; margin-bottom: auto; padding-top: 40px; }
+  .list ~ .cta { margin-top: 0; }
+  /* kapanış */
+  .son .body { justify-content: flex-start; }
+  .son .body h2 { font-size: 88px; line-height: 1; margin-top: 30px; }
+  .cta { margin-top: auto; align-self: flex-start; display: flex; align-items: center; gap: 22px; padding: 22px 34px; border-radius: 99px; font: 400 30px/1 Outfit; }
+  .cta span { color: var(--ink-2); } .cta i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-2); }
+  .note { margin-top: 20px; font: 400 23px/1.4 Inter; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<script>
+  const L = (title, items, o = {}) => ({ k: "liste", title, items, ...o });
+  const T = (title, a, b, o = {}) => ({ k: "iki", title, a, b, ...o });
+  const S = (title, sub) => ({ k: "son", title, sub });
+  // [gönderi kimliği, satır adı, 2. kare, 3. kare]  ·  başlıkta "|" sonrası gri yazılır
+  const POSTS = [
+    ["07-1", "Karar",
+      T("İkisi de iş görür,| farklı işlerde.", ["Hazır site", "Birkaç günde yayında olur.", "Başlangıç maliyeti düşüktür.", "Kalıbın izin verdiği kadar değişir."], ["Size özel site", "Markanıza göre sıfırdan tasarlanır.", "İşiniz büyüdükçe genişler.", "Daha uzun sürer, daha çok emek ister."]),
+      L("Hangisi| size uygun?", [["Hazır site.", "Yeni başlıyorsanız ve bütçeniz sınırlıysa,"], ["Size özel site.", "Rakiplerinizden ayrışmak ya da size özel bir işleyiş istiyorsanız,"]], { sec: 1, cta: 1 })],
+    ["07-2", "Karar",
+      T("Fark,| kuralları kimin koyduğunda.", ["Kiralık mağaza", "Aynı gün satışa başlarsınız.", "Her ay kira ödersiniz.", "Kuralları platform koyar."], ["Kendi mağazanız", "Kurulumu daha uzun sürer.", "Platform kirası ödemezsiniz.", "Fiyatı, kampanyayı, bayi kuralını siz koyarsınız."]),
+      L("Hangisi| size uygun?", [["Kiralık mağaza.", "Az ürünle hızlıca denemek istiyorsanız,"], ["Kendi mağazanız.", "Bayi fiyatı, özel kampanya ya da muhasebe bağlantısı gerekiyorsa,"]], { sec: 1, cta: 1 })],
+    ["07-3", "Karar",
+      T("Çoğu iş için| site yeter.", ["Site", "İndirme gerekmez, linkle açılır.", "Telefonun ana ekranına eklenebilir.", "Tek yapım, her cihazda çalışır."], ["Uygulama", "Mağazadan indirilir.", "Bildirim, kamera ve konumu tam kullanır.", "Yapımı ve bakımı daha pahalıdır."]),
+      L("Hangisi| size uygun?", [["Site yeter.", "Müşteriniz size ara sıra uğruyorsa,"], ["Uygulama gerekir.", "Müşteriniz her gün açıp kullanacaksa,"]], { sec: 1, cta: 1 })],
+    ["06-1", "Vaka",
+      L("Sisteme bırakılabilen| dört iş.", [["Teklif hazırlamak", "Bilgiyi bir kez girersiniz, teklif dosyası hazır çıkar."], ["Aynı ilanı her yere girmek", "Bir kez girilir, her yerde yayınlanır."], ["Müşteriye hatırlatma atmak", "Zamanı gelince mesaj kendiliğinden gider."], ["Sipariş ile faturayı eşleştirmek", "Onaylanan sipariş faturaya dönüşür."]]),
+      S("Sizde hangi iş| tekrar ediyor?", "Anlatın, hangisinin sisteme bırakılabileceğine birlikte bakalım.")],
+    ["06-2", "Vaka · Gel Gez Gör",
+      L("İlandan paylaşıma| dört adım.", [["Tarama", "Sitede öne çıkan ilanlar bulunur."], ["Bildirim", "İlan sahibine WhatsApp'tan haber gider."], ["Görsel", "Altı hazır şablondan paylaşım görseli üretilir."], ["Yayın", "Instagram ve Facebook'ta paylaşılır."]]),
+      S("Önce elle,| şimdi kendiliğinden.", "Öne çıkan ilanları takip etmek, sahibine ulaşmak ve her ilana ayrı görsel hazırlamak artık tek bir akış.")],
+    ["06-3", "Vaka · FurCRM",
+      L("Bir mobilyacının işi,| tek ekranda.", [["Teklif", "Kumaş, ahşap, ayak ve ölçü seçilerek hazırlanır."], ["Sipariş", "Kabul edilen teklif tek adımda siparişe döner."], ["Fatura", "Aynı belgeden çıkar, yeniden yazılmaz."], ["Cari", "Kim ne borçlu, tek bakışta görünür."]]),
+      S("Kendi ürünümüz,| canlı demosu var.", "Excel, defter ve ayrı programlara dağılan işi tek sisteme topladık. Sizin sektörünüz için de kurabiliriz.")],
+    ["05-1", "Stüdyo",
+      L("Arada kaybolan| bir şey yok.", [["Bir kez anlatırsınız", "Derdinizi satışçıya, tasarımcıya, yazılımcıya ayrı ayrı anlatmazsınız."], ["Söz veren ile yapan aynı", "Teklifte yazan ile teslim edilen birbirini tutar."], ["Cevap işi bilenden gelir", "Sorunuz elden ele dolaşmaz."]]),
+      S("Ekip büyür,| muhatabınız değişmez.", "Büyük işlerde ortaklarımızla çalışırız. Siz yine tek kişiyle konuşursunuz.")],
+    ["05-2", "Stüdyo",
+      L("İlk üç adım:| ne yapılacağı netleşir.", [["Keşif & Analiz", "İşinizi, hedefinizi ve rakiplerinizi birlikte konuşuruz."], ["Teklif & Kapsam", "Fiyat ve takvim yazılı gelir."], ["Tasarım", "Her ekranı yapılmadan önce görür, onaylarsınız."]]),
+      L("Son üç adım:| yapılır ve yaşar.", [["Geliştirme", "Her hafta çalışan bir sürüm görürsünüz."], ["Yayın", "Hız ve arama kontrollerinden geçmeden yayına çıkmaz."], ["Destek & Büyüme", "Yayın son değil, başlangıç."]], { from: 4, cta: 1 })],
+    ["05-4", "Stüdyo",
+      L("Tek kişiyle konuşursunuz,| dört iş yürür.", [["Site ve uygulama", "Tanıtım sitesi, mağaza, mobil uygulama."], ["Yapay zekâ ve otomasyon", "Tekrar eden işler, WhatsApp ve sohbet asistanı."], ["Müşteri ve stok sistemleri", "Teklif, sipariş, cari tek yerde."], ["Reklam ve arama", "Google'da ve yapay zekâda görünür olmak."]]),
+      S("Önce bir saatlik sohbet,| yükümlülük yok.", "İşinizi anlatın. Ne gerektiğini, ne gerekmediğini açıkça söyleriz.")],
+    ["04-1", "Arama",
+      T("Eskiden liste,| şimdi tek cevap.", ["Arama motoru", "On sonuç sıralar.", "Müşteri tek tek açıp bakar.", "Üst sıralarda olmak yeterdi."], ["Yapay zekâ", "Tek bir cevap verir.", "Birkaç işletmeyi adıyla önerir.", "Kaynak gösterdiği siteler öne çıkar."]),
+      S("Sitenizi artık| iki okuyucu okuyor.", "İnsanlar ve yapay zekâ. Siteniz ikisinin de anlayacağı açıklıkta olmalı.")],
+    ["04-2", "Arama",
+      L("Yapay zekâ| kimi önerir?", [["Soruya açık cevap vereni", "Müşterinin sorusu ve cevabı sitede yazılıysa."], ["Bilgisi güncel olanı", "Fiyat, saat ve hizmetler yenilenmişse."], ["Kim olduğu belli olanı", "Adres, telefon ve yapılan iş net yazıyorsa."], ["Başka yerlerde de adı geçeni", "Harita, rehber ve yorumlarda varsanız."]]),
+      S("Aramadaki yeriniz kaybolmaz,| üstüne eklenir.", "Google için yaptığınız iş burada da işe yarar. Eksik kalan, soruya açık cevap veren sayfalardır.")],
+    ["04-3", "Arama",
+      L("Beş soruyla| kendiniz bakın.", [["Okunabilir", "Yazılar resim değil, gerçek metin mi?"], ["Erişilebilir", "Site hızlı ve engelsiz açılıyor mu?"], ["Cevap veren", "Sorunun cevabı ilk cümlede mi?"], ["Düzenli", "Adres, saat ve fiyat belli bir yerde mi?"], ["Güncel", "Son güncelleme tarihi yazıyor mu?"]], { dar: 1 }),
+      S("Beşte kaç| yaptınız?", "Eksik kalanları birlikte tamamlayalım. Sitenizin adresini göndermeniz yeterli.")],
+    ["03-1", "Fiyat",
+      L("Beş paket,| başlangıç fiyatları.", [["Hazır şablon site", "", "10.000 ₺'den"], ["Kurumsal site", "", "35.000 ₺'den"], ["E-ticaret", "", "40.000 ₺'den"], ["Web uygulaması", "", "150.000 ₺'den"], ["Mobil uygulama", "", "180.000 ₺'den"]], { note: "Başlangıç fiyatlarıdır. Kesin fiyat teklifle belirlenir." }),
+      S("Net fiyat,| sizi dinledikten sonra.", "Teklif yazılı ve kalem kalem gelir. Neye ne ödediğinizi görürsünüz.")],
+    ["03-2", "Fiyat",
+      L("Fiyatı| dört şey belirler.", [["Sayfa sayısı", "Beş sayfalık site ile elli sayfalık site aynı iş değil."], ["Dil sayısı", "Her dil, içeriğin yeniden yazılması demek."], ["Tasarım", "Hazır kalıp mı, markanıza özel çizim mi?"], ["Özel işlevler", "Ödeme, rezervasyon, üye girişi gibi."]]),
+      S("Aynı paket,| iki farklı fiyat.", "Kapsamı birlikte netleştirince rakam da netleşir.")],
+    ["03-3", "Fiyat",
+      L("Yayından sonra| üç aylık hizmet.", [["Aramada görünürlük", "", "7.000 ₺ / ay"], ["Google reklamları", "", "10.000 ₺ / ay"], ["Instagram ve Facebook reklamları", "", "10.000 ₺ / ay"]], { note: "Reklam bütçesi bu bedellere dahil değildir; Google ve Meta'ya doğrudan siz ödersiniz." }),
+      S("Zorunlu değil,| isterseniz.", "Site bittiğinde sizindir. Aylık hizmet ayrı bir karardır, istediğiniz zaman başlar.")],
+    ["01-1", "Müşteri yolu",
+      L("Müşteri| nerede vazgeçiyor?", [["Site geç açılıyor", "Beklemek yerine geri dönüyor."], ["Telefon numarası bulunmuyor", "Aramak istiyor, nereden arayacağını göremiyor."], ["Fiyat ya da bilgi eksik", "Emin olamıyor, başka siteye bakıyor."], ["Form çok uzun", "Yarıda bırakıyor."]]),
+      S("Sorun ziyaretçi azlığı değil,| yolun kopukluğu.", "Önce müşterinin nerede vazgeçtiğini buluruz, sonra orayı düzeltiriz.")],
+    ["01-2", "Müşteri yolu",
+      L("Tasarımdan önce| üç soru.", [["Müşteri siteye nereden geliyor?", "Aramadan mı, Instagram'dan mı, tavsiyeyle mi?"], ["İlk ekranda ne görmeli?", "Ne sattığınız üç saniyede anlaşılmalı."], ["Hangi adımda sizi aramalı?", "Arama, mesaj ya da sipariş düğmesi o adımda durmalı."]]),
+      S("Güzel site değil,| işleyen site.", "Tasarım, bu üç sorunun cevabına göre yapılır.")],
+    ["01-3", "Müşteri yolu · Ambalaj Cini",
+      L("Sepetten kapıya| tek yol.", [["Vitrin", "Katalog, kampanya ve sepet."], ["Ödeme", "Kartla, sitenin içinde."], ["Kargo", "Kargo durumu siparişle eşleşir."], ["Panel", "Stok, sipariş ve fatura tek yerde."]]),
+      S("Sıra| sizin sitenizde.", "Adresinizi gönderin, müşterinizin yoluna birlikte bakalım.")],
+  ];
+  const H = (t) => { const [a, b] = t.split("|"); return `${a}${b ? `<span class="later">${b}</span>` : ""}`; };
+  const CTA = `<div class="cta glass">hi@pitonstudios.com<i></i><span>pitonstudios.com</span></div>`;
+  const body = (ad, s) => {
+    if (s.k === "son") return `<div class="eye">${ad}</div><h2>${H(s.title)}</h2><p class="sub">${s.sub}</p>${CTA}`;
+    if (s.k === "iki") return `<div class="eye">${ad}</div><h2>${H(s.title)}</h2><div class="two">${[s.a, s.b].map((c, j) => `<div class="c glass${j ? " b" : ""}"><h3>${c[0]}</h3>${c.slice(1).map((p) => `<p>${p}</p>`).join("")}</div>`).join("")}</div>`;
+    return `<div class="eye">${ad}</div><h2>${H(s.title)}</h2><div class="list${s.sec ? " sec" : ""}" ${s.dar ? `style="gap:12px"` : ""}>${s.items.map(([b, sm, em], j) =>
+      s.sec ? `<div class="it glass"><small>${sm}</small><b>${b}</b></div>`
+        : `<div class="it glass" ${s.dar ? `style="padding:20px 36px"` : ""}><i>${String((s.from || 1) + j).padStart(2, "0")}</i><div><b>${b}</b>${sm ? `<small>${sm}</small>` : ""}</div>${em ? `<em>${em}</em>` : ""}</div>`).join("")}</div>${s.note ? `<p class="note">${s.note}</p>` : ""}${s.cta ? CTA : ""}`;
+  };
+  for (const [id, ad, s2, s3] of POSTS) [s2, s3].forEach((s, j) => {
+    const el = document.createElement("div"); el.className = "post " + (s.k === "son" ? "son" : ""); el.dataset.id = `ic-${id}-${j + 2}`;
+    el.innerHTML = `<div class="bg" style="--lx:${j ? "28%" : "72%"}"></div>${s.k === "son" ? `<img class="kure" src="/satir-01-v2/assets/butun-feed.jpg" alt="">` : ""}
+      <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><div class="body">${body(ad, s)}</div>`;
+    document.body.append(el);
+  });
+</script>
+</body>
+</html>
