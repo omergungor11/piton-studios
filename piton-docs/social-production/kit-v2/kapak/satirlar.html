@@ -37,13 +37,13 @@
   .zsheet { position: absolute; left: 0; width: 3240px; height: 12150px; }
   /* Blok zemini: sitenin küresi + çevresinde dönen proje şeridi. Tek tema; blokta kürenin hâli ve şeridin eğimi değişir. */
   .bk { position: absolute; left: 0; width: 3240px; height: 4050px; overflow: hidden; background: #0b0b0c; }
-  .bk.up { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 520px); mask-image: linear-gradient(to bottom, transparent 0, #000 520px); }
+  .bk.up { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1400px); mask-image: linear-gradient(to bottom, transparent 0, #000 1400px); }
   .bk .ku { position: absolute; left: -570px; top: -256px; width: 4320px; height: 5400px; }
   .ring { position: absolute; left: 0; top: 0; width: 3240px; height: 12150px; }
   .ring.back { -webkit-mask-image: var(--holes); mask-image: var(--holes); -webkit-mask-composite: source-in; mask-composite: intersect; }
   .ring i { position: absolute; width: 600px; height: 375px; margin: -187px 0 0 -300px; border-radius: 22px; background-size: cover; background-position: top center; box-shadow: 0 40px 90px rgba(0,0,0,.7); outline: 1.5px solid rgba(244,242,238,.14); }
-  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.86) 0%, rgba(0,0,0,.8) 27%, rgba(0,0,0,.3) 37%, rgba(0,0,0,.1) 46%, rgba(0,0,0,.1) 100%), linear-gradient(to bottom, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%); }
-  .zblok .post .tv { background: linear-gradient(to bottom, rgba(0,0,0,0) 64%, rgba(0,0,0,.5) 84%, rgba(0,0,0,.62) 100%); }
+  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.86) 0%, rgba(0,0,0,.8) 27%, rgba(0,0,0,.3) 37%, rgba(0,0,0,.1) 46%, rgba(0,0,0,.1) 100%), linear-gradient(to bottom, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 78%, rgba(0,0,0,.4) 100%); }
+  .zblok .post .tv { background: none; }
   .zblok .pt { position: absolute; top: 0; width: 1012.5px; height: 1350px; background-size: 3037.5px 1350px; background-repeat: no-repeat; }
   /* yazı karesi */
   .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
@@ -123,14 +123,14 @@
     for (let b = 0; b < 3; b++) {
       for (let k = 0; k < 16; k++) { const [x, y, d] = pt(b, k * 22.5 + 11); card(x, y, d, b % 2 ? 11 : -11); }
       if (b < 2) { // geçiş: şerit bu halkanın ön ucundan kopup alttaki bloğun halkasına iner
-        const [x0, y0] = pt(b, b % 2 ? 150 : 30), [x3, y3] = pt(b + 1, b % 2 ? 330 : 210), x1 = x0 + (b % 2 ? -500 : 500), y1 = y0 + 1100, x2 = x3 + (b % 2 ? -700 : 700), y2 = y3 - 1300;
-        for (let k = 1; k <= 7; k++) { const u = k / 8, v = 1 - u, x = v*v*v*x0 + 3*v*v*u*x1 + 3*v*u*u*x2 + u*u*u*x3, y = v*v*v*y0 + 3*v*v*u*y1 + 3*v*u*u*y2 + u*u*u*y3;
-          card(x, y, 0.75 - 0.6 * u, (b % 2 ? 11 : -11) * (1 - 2 * u) + (b % 2 ? 26 : -26) * Math.sin(u * Math.PI)); }
+        const [x0, y0] = pt(b, b % 2 ? 150 : 30), [x3, y3] = pt(b + 1, b % 2 ? 330 : 210), x1 = x0 + (b % 2 ? 300 : -300), y1 = y0 + 1500, x2 = x3 + (b % 2 ? -400 : 400), y2 = y3 - 1700;
+        for (let k = 1; k <= 13; k++) { const u = k / 14, v = 1 - u, x = v*v*v*x0 + 3*v*v*u*x1 + 3*v*u*u*x2 + u*u*u*x3, y = v*v*v*y0 + 3*v*v*u*y1 + 3*v*u*u*y2 + u*u*u*y3;
+          card(x, y, 0.82 - 0.3 * u, (b % 2 ? 11 : -11) * (1 - 2 * u) + (b % 2 ? 26 : -26) * Math.sin(u * Math.PI)); }
       }
     }
     const sort = (a) => a.sort((p, q) => p[0] - q[0]).map((e) => e[1]).join("");
     const holes = [0, 1, 2].map((b) => `radial-gradient(circle 900px at ${CX}px ${b * 4050 + CY}px, transparent 97%, #000 100%)`).join(", ");
-    const SHEET = [2, 1, 0].map((b) => `<div class="bk${b ? " up" : ""}" style="top:${b * 4050 - (b ? 260 : 0)}px; height:${4050 + (b ? 260 : 0)}px"><img class="ku" style="margin-top:${b ? 260 : 0}px" src="/satir-01-v2/assets/${KU[b]}-feed.jpg"></div>`).reverse().join("")
+    const SHEET = [2, 1, 0].map((b) => `<div class="bk${b ? " up" : ""}" style="top:${b * 4050 - (b ? 700 : 0)}px; height:${4050 + (b ? 700 : 0)}px"><img class="ku" style="margin-top:${b ? 700 : 0}px" src="/satir-01-v2/assets/${KU[b]}-feed.jpg"></div>`).reverse().join("")
       + `<div class="ring back" style="--holes:${holes}">${sort(back)}</div><div class="ring">${sort(front)}</div>`;
     const by = Object.fromEntries([...document.querySelectorAll(".stage")].map((e) => [e.dataset.id.slice(6), e]));
     document.querySelectorAll(".stage").forEach((e) => e.remove());
