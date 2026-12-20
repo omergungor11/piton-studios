@@ -50,20 +50,29 @@ Açık kalanlar:
 
 ## Proje videoları (2026-12-20, Ömer'in fikri)
 
-Ömer: "kaydırma site gezme videoları yapalım, mockup'ın içine oturtalım, her yerde motion kullanabiliriz". İlk iki video **onaylandı** ("videolar çok güzel, beğendim"; hız, süre ve mockup hareketi bu hâliyle):
-`hareket/out/proje-horizonte-1080x1350.mp4`, `hareket/out/proje-futurist-1080x1350.mp4` (yaklaşık 17 sn, sessiz).
+İstenen: **ızgaradaki proje gönderisinin aynısı, yalnız telefon ve laptop ekranında video** ("düz fotoğraf olmasın, sadece mockupta video olacak"). Yazı, zemin, cihazın yeri değişmez; cihaza ayrıca hareket verilmez.
+İlk denemede ayrı bir düzen kurup başlık ve yazı eklemiştim (`hareket/proje.html`); kaydın kendisi beğenildi ama düzen istenen değildi. O dosya kullanılmıyor.
 
-Nasıl üretilir (kit-v2 içinden):
+Hazır olanlar (her biri ~17 sn, 1080×1350, sessiz), `hareket/out/`: `gonderi-horizonte-mobil.mp4`, `gonderi-horizonte-masaustu.mp4`, `gonderi-futurist-mobil.mp4`, `gonderi-futurist-masaustu.mp4`. Ömer'in bu sürüme bakışı bekleniyor.
+
+Nasıl üretilir (kit-v2 içinden, `<ad>` = proje slug'ı):
 ```
-node hareket/site-kayit.mjs <ad>                       # canlı siteyi senaryoyla gezer → hareket/out/kayit-<ad>.mp4
-ffmpeg -y -i hareket/out/kayit-<ad>.mp4 -vf fps=30 -q:v 3 hareket/out/kare-<ad>/%04d.jpg   # kare sayısını proje.html içindeki P.<ad>.n'ye yaz
-node sahne-video.mjs "hareket/proje.html?ad=<ad>" --w 1080 --h 1350   # çıktı adı "proje.html?ad=<ad>-1080x1350.mp4" olur, elle yeniden adlandır
+node hareket/site-kayit.mjs <ad>            # masaüstü gezisi → hareket/out/kayit-<ad>.mp4
+node hareket/site-kayit.mjs <ad> --mobil    # mobil gezisi   → hareket/out/kayit-<ad>-m.mp4
+ffmpeg -y -i hareket/out/kayit-<ad>.mp4   -vf fps=30 -q:v 3 hareket/out/kare-<ad>/%04d.jpg      # çıkan kare sayısı = n
+ffmpeg -y -i hareket/out/kayit-<ad>-m.mp4 -vf fps=30 -q:v 2 hareket/out/kare-<ad>-m/%04d.jpg
+node sahne-video.mjs "hareket/proje-kare.html?ad=<ad>&k=m&n=<n>" --w 1080 --h 1350   # telefon karesi
+node sahne-video.mjs "hareket/proje-kare.html?ad=<ad>&k=d&n=<n>" --w 1080 --h 1350   # laptop karesi
 ```
-- Senaryo her site için ayrı: `hareket/senaryo/<ad>.mjs` (fareyi gezdir, tıkla, kaydır). Kaydırma mesafesi sayfa boyuna göre ayarlanır.
+Çıktı adı adresle birlikte gelir (`proje-kare.html?ad=…-1080x1350.mp4`); `gonderi-<ad>-mobil|masaustu.mp4` diye yeniden adlandır.
+
+- `proje-kare.html` zemini `kapak/out/grup-satir-NN.png` içinden keser (satır numarası dosyadaki `SATIR` haritasında); önce ızgara render'ı güncel olmalı. Yeni proje eklerken haritaya satırını yaz.
+- Senaryo her site için ayrı: `hareket/senaryo/<ad>.mjs` (fareyi gezdir, tıkla, kaydır; çerez bildirimini gizle). Kaydırma mesafesi sayfa boyuna göre ayarlanır.
 - Kayıt GPU açık Chrome'la alınır; GPU'suz kayıtta WebGL siteler 20 kat yavaş kalıyor ve efektler bozuluyor.
-- MacBook mockup'ının ekran kutusu 16:10'dan dik (yaklaşık 1,47). Kayıt 1440×980 alınır. **Kapaklardaki durağan ekranlar 1440×810 olduğu için yanlardan kırpılıyor** (Horizonte'deki kesik başlığın sebebi); düzeltmek için ekranların 1440×980 yeniden çekilmesi gerek.
+- MacBook ekran kutusu 16:10'dan dik (≈1,47): masaüstü kayıt 1440×980. **Kapaklardaki durağan ekranlar 1440×810 olduğu için yanlardan kırpılıyor** (Horizonte'deki kesik başlık); düzeltmek için ekranların 1440×980 yeniden çekilmesi gerek.
+- Mobil kayıt 500×1081 pencerede, sayfa 0,9 ölçekle çizilip 450×972'ye kırpılır (ekran yayını başsız pencerede ~994 px'ten yüksek kare vermiyor; telefon öykünmesi kareyi bozuyor).
 
-Sıradaki (hangisinin önce geleceğini Ömer söylemedi, sor): telefon (iPhone mockup, `--mobil` kaydı), 1080×1920 reel sürümü, ses, diğer projeler ve konu kapaklarına hareket.
+Sıradaki: diğer proje satırları (Radyo Juke, Alp Sigorta, Nexos, Ambalaj Cini), sol yazı karesinin durağan kalıp kalmayacağı, ses ve konu kapaklarına hareket (Ömer "her yerde motion kullanabiliriz" dedi).
 
 ## Dosyalar
 
