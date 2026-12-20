@@ -59,8 +59,10 @@ for (let n = 0; n < N; n++) {
 await browser.close(); server.close();
 if (errs.length) { console.error("✗ JS hatası:", errs); process.exit(1); }
 const out = join(OUT, `${name}-${W}x${H}.mp4`), raw = ACILIS ? out.replace(/\.mp4$/, "-ham.mp4") : out;
-const enc = ["-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
-execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(DIR, "%04d.png"), ...enc, raw]);
+// Renk: kareler bt709 matrisiyle çevrilir ve video öyle etiketlenir. Etiketsiz (bt601 çevrilmiş) videoyu tarayıcı bt709 diye çözüyor,
+// renkler bir ton kayıyor ve video karesi yanındaki durağan kareyle ızgarada birleşmiyor (sınırda çizgi).
+const enc = ["-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart"];
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(DIR, "%04d.png"), "-vf", "scale=out_color_matrix=bt709:out_range=tv", ...enc, raw]);
 if (ACILIS) { // sayfa siyaha iner, logo açılışı siyahtan başlar
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", raw, "-i", ACILIS, "-filter_complex",
     `[1]scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:black,fps=${FPS},setsar=1[b];[0][b]concat=n=2:v=1[v]`, "-map", "[v]", ...enc, out]);
