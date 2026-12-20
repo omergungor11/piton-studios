@@ -80,9 +80,9 @@
     { no: "12", ad: "Instagram", t: ["Instagram'ım var,", "site de lazım mı?"], p: "İkisi aynı işi yapmıyor. Kaydırın, sitenin neyi tamamladığını görün.",
       a: ["12-2-baglanti", "Profildeki bağlantı", "nereye gidiyor?"], b: ["12-3-fark", "Instagram tanıtır,", "site işi bağlar."] },
     { no: "13", ad: "Randevu", t: ["Randevu defteri", "hâlâ kâğıtta mı?"], p: "Siz iş üstündeyken telefon çalıyor, açamıyorsunuz. Kaydırın, randevunun kendiliğinden nasıl yazıldığını görün.",
-      a: ["13-2-saat", "Müşteri gece de", "randevu alır."], b: ["13-3-hatirlatma", "Randevuyu", "kim hatırlatıyor?"] },
-    { no: "14", ad: "Eski site", t: ["Siteniz güncel mi,", "yoksa eskidi mi?"], p: "Eski kalan site, kepengi inik dükkân gibi görünür. Kaydırın, sitenizin eskidiğini gösteren işaretlere bakın.",
-      a: ["14-2-isaret", "Eskidiğini", "ne ele verir?"], b: ["14-3-yenile", "Yenilemek mi,", "baştan yapmak mı?"] },
+      a: ["13-2-saat", "Aynı saate", "iki kişi yazılmaz."], b: ["13-3-hatirlatma", "Randevuyu", "kim hatırlatıyor?"] },
+    { no: "14", ad: "Eski site", t: ["Siteniz güncel mi,", "yoksa eskidi mi?"], p: "Güncellenmeyen site, kepengi inik dükkân gibi durur. Kaydırın, sitenizin eskidiğini gösteren işaretlere bakın.",
+      a: ["14-2-isaret", "Eskidiğini", "ne ele verir?"], b: ["14-3-yenile", "Güncellemek mi,", "baştan mı?"] },
   ];
   const doc = new DOMParser().parseFromString(await (await fetch("/kapak/kapaklar.html")).text(), "text/html");
   document.head.append(...doc.querySelectorAll("style"));
