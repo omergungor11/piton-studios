@@ -29,6 +29,12 @@
   .z3 .wall .in { width: 2100px; grid-template-columns: repeat(4, 1fr); transform: translate(-50%, -50%) rotate(-14deg) scale(1.1); filter: blur(46px) brightness(.62) saturate(1.5); }
   .z3 .scrim { background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,.9) 76%, #000 100%); }
 
+  /* Z4, Z5 · Renk, daha az bulanık (Ömer: "bulanıklığı biraz azaltırsak") */
+  .z4 .wall .in, .z5 .wall .in { width: 2100px; grid-template-columns: repeat(4, 1fr); transform: translate(-50%, -50%) rotate(-14deg) scale(1.1); }
+  .z4 .wall .in { filter: blur(26px) brightness(.56) saturate(1.4); }
+  .z5 .wall .in { filter: blur(14px) brightness(.5) saturate(1.3); }
+  .z4 .scrim, .z5 .scrim { background: linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,.05) 22%, rgba(0,0,0,.05) 50%, rgba(0,0,0,.9) 75%, #000 96%); }
+
   /* zemin varken arkadaki fiyat kartları saydam değil, koyu */
   .zx.kd .t1 { opacity: 1; filter: brightness(.5); } .zx.kd .t2 { opacity: 1; filter: brightness(.78); }
   .zx.kc .call { background: rgba(0,0,0,.55); }
@@ -41,12 +47,12 @@
   const doc = new DOMParser().parseFromString(await (await fetch("/kapak/kapaklar.html")).text(), "text/html");
   document.head.append(...doc.querySelectorAll("style"));
   const posts = ["ka", "kc", "kd"].map((c) => doc.querySelector(".post." + c));
-  for (const z of [1, 2, 3]) posts.forEach((src, k) => {
+  for (const z of [1, 2, 3, 4, 5]) posts.forEach((src, k) => {
     const el = src.cloneNode(true);
     el.classList.add("zx", "z" + z); el.dataset.id += "-z" + z;
     const wall = document.createElement("div"); wall.className = "wall";
     const inner = document.createElement("div"); inner.className = "in";
-    for (let i = 0; i < 24; i++) { const im = new Image(); im.src = `/assets/ekran/${P[(i + k * 5 + z * 3) % P.length]}.webp`; inner.append(im); }
+    for (let i = 0; i < 24; i++) { const im = new Image(); im.src = `/assets/ekran/${P[(i + k * 5 + Math.min(z, 3) * 3) % P.length]}.webp`; inner.append(im); }
     const scrim = document.createElement("div"); scrim.className = "scrim";
     wall.append(inner); el.prepend(wall, scrim);
     document.body.append(el);
