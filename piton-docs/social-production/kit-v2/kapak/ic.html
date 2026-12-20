@@ -37,6 +37,8 @@
     ["14", "Harita", "", [["10-1", "Yakınınızda arayan sizi buluyor mu?", ""], ["10-2", "Haritada görünüyor musunuz?", ""], ["10-3", "Haritadaki bilgileriniz eksiksiz mi?", ""]]],
     ["15", "Hız", "", [["11-1", "Siteniz telefonda kaç saniyede açılıyor?", ""], ["11-2", "Site geç açılırsa müşteri bekler mi?", ""], ["11-3", "Kendi sitenizi şimdi deneyin.", ""]]],
     ["17", "Instagram", "", [["12-1", "Instagram'ım var, site de lazım mı?", ""], ["12-2", "Profildeki bağlantı nereye gidiyor?", ""], ["12-3", "Instagram tanıtır, site işi bağlar.", ""]]],
+    ["19", "Randevu", "", [["13-1", "Randevu defteri hâlâ kâğıtta mı?", ""], ["13-2", "Müşteri gece de randevu alır.", ""], ["13-3", "Randevuyu kim hatırlatıyor?", ""]]],
+    ["20", "Eski site", "", [["14-1", "Siteniz güncel mi, yoksa eskidi mi?", ""], ["14-2", "Eskidiğini ne ele verir?", ""], ["14-3", "Yenilemek mi, baştan yapmak mı?", ""]]],
   ];
   document.getElementById("k").innerHTML = S.map(([no, ad, dir, posts]) => `<h2>${ad} satırı</h2>` + posts.map(([f, t, uy], j) => `
     <div class="p"><div><b>${t}</b>Gönderi ${j + 1}${uy ? `<br><span class="uy">${uy}</span>` : ""}</div>
