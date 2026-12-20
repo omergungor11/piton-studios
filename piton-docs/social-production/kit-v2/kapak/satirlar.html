@@ -35,24 +35,14 @@
   /* ── Dokuzluk blok (?z=blok): 9 kare tek zemini paylaşır; alttaki (eski) bloğun zemini üsttekinin son satırına doğru akar ── */
   .zblok { margin-bottom: 0; }
   .zsheet { position: absolute; left: 0; width: 3240px; height: 12150px; }
-  .bk { position: absolute; left: 0; width: 3240px; height: 4050px; }
-  .bk.up { height: 4950px; -webkit-mask-image: linear-gradient(174deg, transparent 0, transparent 180px, #000 900px); mask-image: linear-gradient(174deg, transparent 0, transparent 180px, #000 900px); }
-  .b1 { top: 0; background:
-    radial-gradient(circle 1500px at 70% 40%, transparent 61%, hsl(22 90% 52% / .55) 64%, hsl(22 90% 52% / .12) 72%, transparent 80%),
-    radial-gradient(ellipse 1900px 1600px at 18% 78%, hsl(350 72% 28% / .85), transparent 70%),
-    radial-gradient(ellipse 1600px 1400px at 88% 8%, hsl(36 82% 30% / .75), transparent 70%), #070506; }
-  .b2 { top: 3150px; background:
-    linear-gradient(113deg, transparent 28%, hsl(252 85% 60% / .34) 37%, transparent 45%, transparent 56%, hsl(208 85% 55% / .3) 63%, transparent 73%),
-    radial-gradient(ellipse 1800px 1600px at 28% 34%, hsl(264 72% 30% / .9), transparent 70%),
-    radial-gradient(ellipse 1700px 1500px at 82% 82%, hsl(214 78% 26% / .85), transparent 70%), #05050a; }
-  .b3 { top: 7200px; background:
-    radial-gradient(ellipse 2700px 1000px at 50% 100%, hsl(166 72% 26% / .95), transparent 70%),
-    radial-gradient(ellipse 2300px 900px at 18% 64%, hsl(150 62% 22% / .85), transparent 70%),
-    radial-gradient(ellipse 2100px 800px at 86% 34%, hsl(186 72% 24% / .85), transparent 70%), #040807; }
-  .fx { position: absolute; left: -60px; width: 3360px; height: 1000px; filter: blur(9px); -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.5) 45%, transparent 100%); mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.5) 45%, transparent 100%); }
-  .fx1 { top: 3050px; background: repeating-linear-gradient(90deg, hsl(252 85% 62% / .55) 0 22px, transparent 22px 150px, hsl(208 85% 60% / .4) 150px 160px, transparent 160px 330px, hsl(270 80% 60% / .3) 330px 380px, transparent 380px 520px); }
-  .fx2 { top: 7100px; background: repeating-linear-gradient(90deg, hsl(166 80% 48% / .5) 0 22px, transparent 22px 150px, hsl(186 80% 50% / .4) 150px 160px, transparent 160px 330px, hsl(150 70% 46% / .3) 330px 380px, transparent 380px 520px); }
-  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 24%, rgba(0,0,0,0) 40%), linear-gradient(to bottom, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 62%, rgba(0,0,0,.5) 100%); }
+  /* Blok zemini: sitenin küresi + çevresinde dönen proje şeridi. Tek tema; blokta kürenin hâli ve şeridin eğimi değişir. */
+  .bk { position: absolute; left: 0; width: 3240px; height: 4050px; overflow: hidden; background: #0b0b0c; }
+  .bk.up { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 520px); mask-image: linear-gradient(to bottom, transparent 0, #000 520px); }
+  .bk .ku { position: absolute; left: -570px; top: -256px; width: 4320px; height: 5400px; }
+  .ring { position: absolute; left: 0; top: 0; width: 3240px; height: 12150px; }
+  .ring.back { -webkit-mask-image: var(--holes); mask-image: var(--holes); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .ring i { position: absolute; width: 600px; height: 375px; margin: -187px 0 0 -300px; border-radius: 22px; background-size: cover; background-position: top center; box-shadow: 0 40px 90px rgba(0,0,0,.7); outline: 1.5px solid rgba(244,242,238,.14); }
+  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.86) 0%, rgba(0,0,0,.8) 27%, rgba(0,0,0,.3) 37%, rgba(0,0,0,.1) 46%, rgba(0,0,0,.1) 100%), linear-gradient(to bottom, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%); }
   .zblok .post .tv { background: linear-gradient(to bottom, rgba(0,0,0,0) 64%, rgba(0,0,0,.5) 84%, rgba(0,0,0,.62) 100%); }
   .zblok .pt { position: absolute; top: 0; width: 1012.5px; height: 1350px; background-size: 3037.5px 1350px; background-repeat: no-repeat; }
   /* yazı karesi */
@@ -121,7 +111,27 @@
   if (Z === "blok") {
     // Profilde yukarıdan aşağı: her blok 3 satır (bir proje + iki konu). En üstteki en yeni blok.
     const ORDER = ["07", "p:radyo-juke", "06", "05", "p:alp-sigorta", "04", "03", "p:nexos-investment", "01"];
-    const SHEET = `<div class="bk b1"></div><div class="bk up b2"></div><div class="fx fx1"></div><div class="bk up b3"></div><div class="fx fx2"></div>`;
+    // Zemin: her blokta küre (hâli değişir) ve çevresinde eğik bir halka hâlinde proje ekranları; halkalar bloktan bloğa tek şerit olarak akar.
+    const KU = ["butun", "sekil", "dokulen"], CX = 1620, CY = 1850, RX = 1560, RY = 470, back = [], front = [];
+    let n = 0;
+    const card = (x, y, d, rot) => { // d: 0 arka … 1 ön
+      const sc = 0.5 + 0.55 * d, el = `<i style="left:${x.toFixed(0)}px; top:${y.toFixed(0)}px; transform:rotate(${rot}deg) scale(${sc.toFixed(3)}); background-image:url(/assets/ekran/${P[(n++ * 5) % P.length]}.webp); filter:brightness(${(0.34 + 0.4 * d).toFixed(2)}) saturate(${(0.7 + 0.4 * d).toFixed(2)}) blur(${(7 - 5 * d).toFixed(1)}px)"></i>`;
+      (d < 0.5 ? back : front).push([d, el]);
+    };
+    const pt = (b, deg) => { const tilt = (b % 2 ? 11 : -11) * Math.PI / 180, t = deg * Math.PI / 180, ex = RX * Math.cos(t), ey = RY * Math.sin(t);
+      return [CX + ex * Math.cos(tilt) - ey * Math.sin(tilt), b * 4050 + CY + ex * Math.sin(tilt) + ey * Math.cos(tilt), (Math.sin(t) + 1) / 2]; };
+    for (let b = 0; b < 3; b++) {
+      for (let k = 0; k < 16; k++) { const [x, y, d] = pt(b, k * 22.5 + 11); card(x, y, d, b % 2 ? 11 : -11); }
+      if (b < 2) { // geçiş: şerit bu halkanın ön ucundan kopup alttaki bloğun halkasına iner
+        const [x0, y0] = pt(b, b % 2 ? 150 : 30), [x3, y3] = pt(b + 1, b % 2 ? 330 : 210), x1 = x0 + (b % 2 ? -500 : 500), y1 = y0 + 1100, x2 = x3 + (b % 2 ? -700 : 700), y2 = y3 - 1300;
+        for (let k = 1; k <= 7; k++) { const u = k / 8, v = 1 - u, x = v*v*v*x0 + 3*v*v*u*x1 + 3*v*u*u*x2 + u*u*u*x3, y = v*v*v*y0 + 3*v*v*u*y1 + 3*v*u*u*y2 + u*u*u*y3;
+          card(x, y, 0.75 - 0.6 * u, (b % 2 ? 11 : -11) * (1 - 2 * u) + (b % 2 ? 26 : -26) * Math.sin(u * Math.PI)); }
+      }
+    }
+    const sort = (a) => a.sort((p, q) => p[0] - q[0]).map((e) => e[1]).join("");
+    const holes = [0, 1, 2].map((b) => `radial-gradient(circle 900px at ${CX}px ${b * 4050 + CY}px, transparent 97%, #000 100%)`).join(", ");
+    const SHEET = [2, 1, 0].map((b) => `<div class="bk${b ? " up" : ""}" style="top:${b * 4050 - (b ? 260 : 0)}px; height:${4050 + (b ? 260 : 0)}px"><img class="ku" style="margin-top:${b ? 260 : 0}px" src="/satir-01-v2/assets/${KU[b]}-feed.jpg"></div>`).reverse().join("")
+      + `<div class="ring back" style="--holes:${holes}">${sort(back)}</div><div class="ring">${sort(front)}</div>`;
     const by = Object.fromEntries([...document.querySelectorAll(".stage")].map((e) => [e.dataset.id.slice(6), e]));
     document.querySelectorAll(".stage").forEach((e) => e.remove());
     ORDER.forEach((o, i) => {
