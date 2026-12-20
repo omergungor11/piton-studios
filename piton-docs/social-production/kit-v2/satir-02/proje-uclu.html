@@ -82,4 +82,6 @@
     <div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
     <div class="macbook"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>
   </div>`).join("");
+  // ?seffaf=1: kendi zemini olmadan çizer; dokuzluk blok zemini üstüne bindirmek için (kapak/satirlar.html?z=blok)
+  if (new URLSearchParams(location.search).has("seffaf")) document.head.insertAdjacentHTML("beforeend", "<style>html, body, .stage { background: transparent !important } .stage .bg, .stage .shade { display: none }</style>");
 </script></body></html>

@@ -16,7 +16,7 @@ const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascrip
 const server = createServer(async (req, res) => {
   try {
     const u = decodeURIComponent(new URL(req.url, "http://x").pathname);
-    const e = u.match(/^\/assets\/ekran\/([a-z0-9-]+?)(-m)?\.webp$/);
+    const e = u.match(/^(?:\/satir-02)?\/assets\/ekran\/([a-z0-9-]+?)(-m)?\.webp$/);
     // kit-v2/ekran/ altındaki dosya sitenin önizlemesinin yerine geçer (ör. çerez bildirimi olmadan yeniden çekilen ekran)
     const own = e && join(ROOT, "ekran", e[1] + (e[2] || "") + ".webp");
     const p = e ? (existsSync(own) ? own : join(PREVIEWS, e[2] ? "mobile" : "desktop", e[1] + ".webp")) : resolve(ROOT, "." + u);
@@ -39,7 +39,7 @@ await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.ima
 const broken = await page.$$eval("img", (a) => a.filter((i) => !i.naturalWidth).map((i) => i.getAttribute("src")));
 if (broken.length) { console.error("yüklenmeyen görsel:", broken); process.exitCode = 1; }
 let n = 0;
-for (const el of await page.$$(".post, .stage")) { await el.screenshot({ path: join(OUT, (await el.getAttribute("data-id")) + ".png") }); n++; }
-await page.screenshot({ path: join(OUT, file.replace(".html", "").replace(/[?=&]/g, "-") + "-onizleme.jpg"), quality: 84, fullPage: true });
+for (const el of await page.$$(".post, .stage")) { await el.screenshot({ path: join(OUT, (await el.getAttribute("data-id")) + ".png"), omitBackground: true }); n++; }
+await page.screenshot({ path: join(OUT, file.split("/").pop().replace(".html", "").replace(/[?=&]/g, "-") + "-onizleme.jpg"), quality: 84, fullPage: true });
 await browser.close(); server.close();
 console.log(`✓ ${n} kare`);
