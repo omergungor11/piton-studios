@@ -27,6 +27,8 @@
   .zblok { margin-bottom: 0; }
   .zsheet { position: absolute; left: 0; width: 3240px; height: 12150px; }
   .zblok .zsheet { top: 0; height: 1350px; }
+  /* en üstteki galeri satırının yarım kalan proje sırası bu satırın üstünde devam eder (satir-02/galeri.html?h=ek) */
+  .gek { position: absolute; left: 0; top: 0; width: 3240px; height: 450px; background: url(/kapak/out/galeri-ek.png) 0 0 / 3240px 450px no-repeat; }
   .gb { position: absolute; left: 0; width: 3240px; height: 2250px; overflow: hidden; background: #070708; }
   .gi { background: radial-gradient(ellipse 1150px 760px at var(--x) 1350px, rgba(244,242,238,.2), transparent 72%), radial-gradient(ellipse 900px 1300px at var(--x) -160px, rgba(244,242,238,.26), transparent 72%), #070708; }
   .gp i { position: absolute; inset: -300px; background-size: cover; background-position: center; filter: blur(150px) brightness(.5) saturate(2.4); }
@@ -113,7 +115,7 @@
         st.innerHTML = `<div class="scrim"></div>` + [0, 1, 2].map((j) => `<div class="pt" style="left:${(j ? 34 : 6) + j * 1080}px; background-image:url(/kapak/out/proje-${o.slice(2)}.png); background-position:${-j * 1012.5}px 0"></div>`).join("");
       } else { st = by[o]; st.querySelector(".wall").remove(); st.querySelectorAll(".post").forEach((e) => (e.dataset.id = "blok-" + e.dataset.id)); }
       st.classList.add("zblok"); st.dataset.id = "grup-" + T + "-" + String(i + 1).padStart(2, "0");
-      st.insertAdjacentHTML("afterbegin", `<div class="zsheet">${layer(i, i)}${layer(i - 1, i)}</div>`);
+      st.insertAdjacentHTML("afterbegin", `<div class="zsheet">${layer(i, i)}${layer(i - 1, i)}${i ? "" : `<div class="gek"></div>`}</div>`);
       document.body.append(st);
     });
   }
