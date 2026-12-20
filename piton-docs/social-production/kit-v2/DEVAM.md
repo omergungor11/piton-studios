@@ -74,6 +74,8 @@ node sahne-video.mjs "hareket/proje-kare.html?ad=<ad>&k=d&n=<n>" --w 1080 --h 13
 
 **Yeni satırlar (2026-12-21, onay bekliyor).** Izgaranın sonu: Futurist (16) → Instagram (17, `ROWS` no 12) → Jefferson (18, mor `262 70% 46%`) → Randevu (19, no 13) → Eski site (20, no 14) → Grail (21, lila `285 70% 62%`, markası kurgusal Offpath). Ömer art arda portfolyo satırı istemiyor: iki proje satırının arasına en az bir, tercihen iki konu satırı girer. Yeni satır eklerken dokunulan yerler: `kapaklar.html` (iki görsel) + `satirlar.html` (`ROWS`, `ORDER`, `BG`) + `ic-kareler.html` + `ic.html` + `blok.html` + `hareket/proje-kare.html` içindeki `SATIR` haritası (proje satır numaraları kayar; üst satırın zemini alta taştığı için o projelerin videoları yeniden render edilir). Yeni üç konu satırının iç kareleri render edildi ama gözle kontrol edilmedi. Açık soru: Jefferson ekranlarında gerçek bir sporcunun yüzü ve adı var; Ömer'e soruldu, cevap bekleniyor.
 
+Videolar `kapak/blok.html` önizlemesine yerleştirildi (2026-12-21, Ömer onayladı): Karga, Horizonte, Futurist, Jefferson ve Grail satırlarında telefon ve laptop karesi sayfada oynar. Video dosyaları repoda değil; yoksa o kareler durağan görünür.
+
 Sıradaki: diğer proje satırları (Alp Sigorta, Nexos, Ambalaj Cini), sol yazı karesinin durağan kalıp kalmayacağı, ses ve konu kapaklarına hareket (Ömer "her yerde motion kullanabiliriz" dedi).
 
 ## Dosyalar
