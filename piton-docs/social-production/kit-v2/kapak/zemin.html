@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kapak zeminleri · üç deneme</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<link rel="stylesheet" href="/satir-02/cihaz.css">
+<style>
+  /* A, C, D kapaklarının arkasına gerçek müşteri işleri. Kapaklar kapaklar.html'den alınır, yalnız zemin eklenir. */
+  body { display: grid; grid-template-columns: repeat(3, 1080px); }
+  .wall { position: absolute; inset: 0; overflow: hidden; }
+  .wall .in { position: absolute; left: 50%; top: 40%; display: grid; gap: 24px; }
+  .wall img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 16px; }
+  .scrim { position: absolute; inset: 0; }
+  .zx .kdim { opacity: 1 !important; }
+
+  /* Z1 · Proje duvarı: eğik ızgara, net ama karanlık */
+  .z1 .wall .in { width: 2100px; grid-template-columns: repeat(4, 1fr); transform: translate(-50%, -50%) rotate(-14deg); filter: brightness(.36) saturate(.85); }
+  .z1 .wall .in img:nth-child(4n+2), .z1 .wall .in img:nth-child(4n) { transform: translateY(-150px); }
+  .z1 .scrim { background: linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,.12) 20%, rgba(0,0,0,.12) 48%, rgba(0,0,0,.93) 72%, #000 86%); }
+
+  /* Z2 · Şerit: iki sıra kart, sahnenin ortasından geçer */
+  .z2 .wall .in { width: 3200px; top: 39%; grid-template-columns: repeat(6, 1fr); transform: translate(-50%, -50%) rotate(-9deg); filter: brightness(.5) saturate(.9); }
+  .z2 .wall .in img:nth-child(n+7) { transform: translateX(-270px); }
+  .z2 .wall .in img:nth-child(n+13) { display: none; }
+  .z2 .scrim { background: linear-gradient(to right, rgba(0,0,0,.75) 0%, rgba(0,0,0,.1) 30%, rgba(0,0,0,.1) 70%, rgba(0,0,0,.75) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 55%, #000 80%); }
+
+  /* Z3 · Renk: aynı duvar bulanık, B kapağındaki gibi ışık olarak */
+  .z3 .wall .in { width: 2100px; grid-template-columns: repeat(4, 1fr); transform: translate(-50%, -50%) rotate(-14deg) scale(1.1); filter: blur(46px) brightness(.62) saturate(1.5); }
+  .z3 .scrim { background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,.9) 76%, #000 100%); }
+
+  /* zemin varken arkadaki fiyat kartları saydam değil, koyu */
+  .zx.kd .t1 { opacity: 1; filter: brightness(.5); } .zx.kd .t2 { opacity: 1; filter: brightness(.78); }
+  .zx.kc .call { background: rgba(0,0,0,.55); }
+</style>
+</head>
+<body>
+<script type="module">
+  // Yalnız gerçek müşteri işleri (konsept işler ve ekranı tutarsız olan Virginia yok).
+  const P = ["nexos-investment","ambalaj-cini","sammys-hotel","kibris-lefkosa-taksi","pampas-investment","beton-store","radyo-juke","alp-sigorta","pinnacle-yatirim","aydin-transfer","dental-health","rnv-trading","bt-elevator","ekh-yapi","alert-muhendislik","velis-ltd"];
+  const doc = new DOMParser().parseFromString(await (await fetch("/kapak/kapaklar.html")).text(), "text/html");
+  document.head.append(...doc.querySelectorAll("style"));
+  const posts = ["ka", "kc", "kd"].map((c) => doc.querySelector(".post." + c));
+  for (const z of [1, 2, 3]) posts.forEach((src, k) => {
+    const el = src.cloneNode(true);
+    el.classList.add("zx", "z" + z); el.dataset.id += "-z" + z;
+    const wall = document.createElement("div"); wall.className = "wall";
+    const inner = document.createElement("div"); inner.className = "in";
+    for (let i = 0; i < 24; i++) { const im = new Image(); im.src = `/assets/ekran/${P[(i + k * 5 + z * 3) % P.length]}.webp`; inner.append(im); }
+    const scrim = document.createElement("div"); scrim.className = "scrim";
+    wall.append(inner); el.prepend(wall, scrim);
+    document.body.append(el);
+  });
+  document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

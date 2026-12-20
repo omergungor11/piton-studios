@@ -30,7 +30,9 @@ await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const page = await browser.newPage({ viewport: { width: 4600, height: 2100 } });
 await page.goto(`http://127.0.0.1:${server.address().port}/kapak/${file}`, { waitUntil: "networkidle" });
-await page.evaluate(() => document.fonts.ready);
+await page.waitForFunction(() => !document.querySelector("script[type=module]") || document.body.dataset.ready);
+await page.waitForLoadState("networkidle");
+await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]));
 const broken = await page.$$eval("img", (a) => a.filter((i) => !i.naturalWidth).map((i) => i.getAttribute("src")));
 if (broken.length) { console.error("yüklenmeyen görsel:", broken); process.exitCode = 1; }
 let n = 0;
