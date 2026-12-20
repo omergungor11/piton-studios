@@ -40,6 +40,6 @@ const broken = await page.$$eval("img", (a) => a.filter((i) => !i.naturalWidth).
 if (broken.length) { console.error("yüklenmeyen görsel:", broken); process.exitCode = 1; }
 let n = 0;
 for (const el of await page.$$(".post, .stage")) { await el.screenshot({ path: join(OUT, (await el.getAttribute("data-id")) + ".png") }); n++; }
-await page.screenshot({ path: join(OUT, file.replace(".html", "") + "-onizleme.jpg"), quality: 84, fullPage: true });
+await page.screenshot({ path: join(OUT, file.replace(".html", "").replace(/[?=&]/g, "-") + "-onizleme.jpg"), quality: 84, fullPage: true });
 await browser.close(); server.close();
 console.log(`✓ ${n} kare`);

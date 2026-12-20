@@ -23,6 +23,15 @@
   .stage .post .copy { bottom: calc(var(--bottom) + 84px); }
   .stage .post .tv { position: absolute; inset: 0; z-index: 5; background: linear-gradient(to bottom, rgba(0,0,0,0) 62%, rgba(0,0,0,.88) 76%, #000 92%); }
   .stage .post .wordmark, .stage .post .count, .stage .post .foot { z-index: 6; }
+  /* ── Zemin denemeleri (?z=a|b|c|d): arka plan tekrarını kırmak için ── */
+  .zg { position: absolute; inset: 0; }
+  .za .zg { background: radial-gradient(42% 78% at 68% 26%, hsl(var(--h) 72% 30% / .95), transparent 72%), radial-gradient(34% 70% at 30% 84%, hsl(calc(var(--h) + 38) 64% 22% / .9), transparent 72%), radial-gradient(30% 60% at 96% 90%, hsl(calc(var(--h) - 30) 60% 20% / .8), transparent 70%), #050506; filter: blur(30px); inset: -80px; }
+  .zb .zg { background: radial-gradient(40% 70% at 66% 34%, hsl(var(--h) 60% 22% / .75), transparent 72%), #050506; }
+  .zb .zg::after { content: ""; position: absolute; inset: 0; opacity: .5; background: var(--pat); -webkit-mask-image: radial-gradient(60% 90% at 62% 40%, #000 20%, transparent 78%); mask-image: radial-gradient(60% 90% at 62% 40%, #000 20%, transparent 78%); }
+  .zc > .wall .in { transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--sc)); grid-template-columns: repeat(var(--cols), 1fr); width: var(--ww); }
+  .zc .zg { background: hsl(var(--h) 70% 40%); mix-blend-mode: color; opacity: .75; }
+  .zd .zg { background: radial-gradient(38% 90% at var(--lx) -10%, rgba(244,242,238,.30), transparent 70%), radial-gradient(30% 60% at calc(100% - var(--lx)) 110%, hsl(var(--h) 70% 30% / .6), transparent 70%), #040405; }
+  .zd .zg::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from var(--ang) at var(--lx) -20%, transparent 0deg, rgba(244,242,238,.10) 14deg, transparent 30deg, rgba(244,242,238,.06) 44deg, transparent 60deg); }
   /* yazı karesi */
   .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
   .lead .copy { top: 250px; bottom: auto; }
@@ -54,6 +63,16 @@
   const doc = new DOMParser().parseFromString(await (await fetch("/kapak/kapaklar.html")).text(), "text/html");
   document.head.append(...doc.querySelectorAll("style"));
   const mark = `<img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">`;
+  const Z = new URLSearchParams(location.search).get("z");
+  // satır başına ton ve geometri: aynı fikir, her satırda başka görünüm
+  const TONE = { "01": [188, "-14deg", 1.1, 11, "5600px", "30%", "150deg"], "03": [36, "9deg", 1.25, 9, "5200px", "62%", "170deg"], "04": [248, "-5deg", .95, 13, "5600px", "84%", "190deg"],
+    "05": [150, "16deg", 1.15, 10, "5400px", "46%", "160deg"], "06": [322, "-20deg", 1.2, 9, "5200px", "72%", "180deg"], "07": [14, "4deg", 1, 12, "5600px", "20%", "200deg"] };
+  const PAT = { "01": "repeating-linear-gradient(118deg, transparent 0 46px, rgba(244,242,238,.5) 46px 48px, transparent 48px 120px)",
+    "03": "repeating-linear-gradient(90deg, rgba(244,242,238,.55) 0 2px, transparent 2px 54px), linear-gradient(to bottom, transparent 0 46%, #000 46% 100%)",
+    "04": "radial-gradient(circle at 20px 20px, rgba(244,242,238,.7) 3px, transparent 4px) 0 0 / 58px 58px",
+    "05": "repeating-linear-gradient(0deg, rgba(244,242,238,.4) 0 2px, transparent 2px 96px), repeating-linear-gradient(90deg, rgba(244,242,238,.4) 0 2px, transparent 2px 96px)",
+    "06": "repeating-radial-gradient(circle at 64% 40%, transparent 0 58px, rgba(244,242,238,.45) 58px 60px)",
+    "07": "repeating-linear-gradient(90deg, transparent 0 538px, rgba(244,242,238,.6) 538px 540px)" };
   ROWS.forEach((r, k) => {
     const st = document.createElement("div"); st.className = "stage"; st.dataset.id = "satir-" + r.no;
     const list = P.filter((p) => !(r.skip || []).includes(p));
@@ -67,6 +86,13 @@
         ${doc.querySelector(`[data-id="${t[0]}"] .vis`).outerHTML}<div class="tv"></div>
         <div class="copy"><h2 class="t-h1" style="font-size:64px">${t[1]} <span class="later">${t[2]}</span></h2></div>
         <div class="foot"><span class="no">${r.no}</span><span>${r.ad}</span><span class="end">Kaydırın</span></div></div>`).join("");
+    if (Z) {
+      const [h, rot, sc, cols, ww, lx, ang] = TONE[r.no];
+      st.classList.add("z" + Z); st.dataset.id += "-" + Z; st.querySelectorAll(".post").forEach((e) => (e.dataset.id += "-" + Z));
+      for (const [n, v] of Object.entries({ h, rot, sc, cols, ww, lx, ang, pat: PAT[r.no] })) st.style.setProperty("--" + n, v);
+      const g = document.createElement("div"); g.className = "zg";
+      if (Z === "c") st.querySelector(".wall").after(g); else st.querySelector(".wall").replaceWith(g);
+    }
     document.body.append(st);
   });
   document.body.dataset.ready = "1";
