@@ -23,36 +23,9 @@
   .stage .post .copy { bottom: var(--bottom); }
   .stage .post .tv { position: absolute; inset: 0; z-index: 5; background: linear-gradient(to bottom, rgba(0,0,0,0) 62%, rgba(0,0,0,.88) 76%, #000 92%); }
   .stage .post .wordmark, .stage .post .count, .stage .post .foot { z-index: 6; }
-  /* ── Zemin denemeleri (?z=a|b|c|d): arka plan tekrarını kırmak için ── */
-  .zg { position: absolute; inset: 0; }
-  .za .zg { background: radial-gradient(42% 78% at 68% 26%, hsl(var(--h) 72% 30% / .95), transparent 72%), radial-gradient(34% 70% at 30% 84%, hsl(calc(var(--h) + 38) 64% 22% / .9), transparent 72%), radial-gradient(30% 60% at 96% 90%, hsl(calc(var(--h) - 30) 60% 20% / .8), transparent 70%), #050506; filter: blur(30px); inset: -80px; }
-  .zb .zg { background: radial-gradient(40% 70% at 66% 34%, hsl(var(--h) 60% 22% / .75), transparent 72%), #050506; }
-  .zb .zg::after { content: ""; position: absolute; inset: 0; opacity: .5; background: var(--pat); -webkit-mask-image: radial-gradient(60% 90% at 62% 40%, #000 20%, transparent 78%); mask-image: radial-gradient(60% 90% at 62% 40%, #000 20%, transparent 78%); }
-  .zc > .wall .in { transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--sc)); grid-template-columns: repeat(var(--cols), 1fr); width: var(--ww); }
-  .zc .zg { background: hsl(var(--h) 70% 40%); mix-blend-mode: color; opacity: .75; }
-  .zd .zg { background: radial-gradient(38% 90% at var(--lx) -10%, rgba(244,242,238,.30), transparent 70%), radial-gradient(30% 60% at calc(100% - var(--lx)) 110%, hsl(var(--h) 70% 30% / .6), transparent 70%), #040405; }
-  .zd .zg::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from var(--ang) at var(--lx) -20%, transparent 0deg, rgba(244,242,238,.10) 14deg, transparent 30deg, rgba(244,242,238,.06) 44deg, transparent 60deg); }
-  /* ── Dokuzluk blok (?z=blok): 9 kare tek zemini paylaşır; alttaki (eski) bloğun zemini üsttekinin son satırına doğru akar ── */
+  /* ── Profil ızgarası (?z=blok): her satırın zemini türüne göre; zemin ve küre alttaki satıra taşar ── */
   .zblok { margin-bottom: 0; }
   .zsheet { position: absolute; left: 0; width: 3240px; height: 12150px; }
-  .bk { position: absolute; left: 0; width: 3240px; height: 4050px; }
-  .bk.up { height: 4950px; -webkit-mask-image: linear-gradient(174deg, transparent 0, transparent 180px, #000 900px); mask-image: linear-gradient(174deg, transparent 0, transparent 180px, #000 900px); }
-  .b1 { top: 0; background:
-    radial-gradient(circle 1500px at 70% 40%, transparent 61%, hsl(22 90% 52% / .55) 64%, hsl(22 90% 52% / .12) 72%, transparent 80%),
-    radial-gradient(ellipse 1900px 1600px at 18% 78%, hsl(350 72% 28% / .85), transparent 70%),
-    radial-gradient(ellipse 1600px 1400px at 88% 8%, hsl(36 82% 30% / .75), transparent 70%), #070506; }
-  .b2 { top: 3150px; background:
-    linear-gradient(113deg, transparent 28%, hsl(252 85% 60% / .34) 37%, transparent 45%, transparent 56%, hsl(208 85% 55% / .3) 63%, transparent 73%),
-    radial-gradient(ellipse 1800px 1600px at 28% 34%, hsl(264 72% 30% / .9), transparent 70%),
-    radial-gradient(ellipse 1700px 1500px at 82% 82%, hsl(214 78% 26% / .85), transparent 70%), #05050a; }
-  .b3 { top: 7200px; background:
-    radial-gradient(ellipse 2700px 1000px at 50% 100%, hsl(166 72% 26% / .95), transparent 70%),
-    radial-gradient(ellipse 2300px 900px at 18% 64%, hsl(150 62% 22% / .85), transparent 70%),
-    radial-gradient(ellipse 2100px 800px at 86% 34%, hsl(186 72% 24% / .85), transparent 70%), #040807; }
-  .fx { position: absolute; left: -60px; width: 3360px; height: 1000px; filter: blur(9px); -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.5) 45%, transparent 100%); mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.5) 45%, transparent 100%); }
-  .fx1 { top: 3050px; background: repeating-linear-gradient(90deg, hsl(252 85% 62% / .55) 0 22px, transparent 22px 150px, hsl(208 85% 60% / .4) 150px 160px, transparent 160px 330px, hsl(270 80% 60% / .3) 330px 380px, transparent 380px 520px); }
-  .fx2 { top: 7100px; background: repeating-linear-gradient(90deg, hsl(166 80% 48% / .5) 0 22px, transparent 22px 150px, hsl(186 80% 50% / .4) 150px 160px, transparent 160px 330px, hsl(150 70% 46% / .3) 330px 380px, transparent 380px 520px); }
-  /* satır başına dikey karartma yok: zemin kareler arasında kesintisiz devam eder */
   .zblok .zsheet { top: 0; height: 1350px; }
   .gb { position: absolute; left: 0; width: 3240px; height: 2250px; overflow: hidden; background: #070708; }
   .gi { background: radial-gradient(ellipse 1150px 760px at var(--x) 1350px, rgba(244,242,238,.2), transparent 72%), radial-gradient(ellipse 900px 1300px at var(--x) -160px, rgba(244,242,238,.26), transparent 72%), #070708; }
@@ -60,7 +33,7 @@
   .gp b { position: absolute; inset: 0; background: radial-gradient(ellipse 1500px 900px at 62% 620px, hsl(var(--c) / .8), transparent 72%), radial-gradient(ellipse 1500px 900px at 30% 1350px, hsl(var(--c) / .5), transparent 72%); }
   .gw .in { position: absolute; left: 50%; top: 40%; width: 5600px; display: grid; grid-template-columns: repeat(11, 1fr); gap: 24px; transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--sc)); filter: blur(14px) brightness(.5) saturate(1.3); }
   .gw img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 16px; }
-  .gk { background: #0b0b0c; } .gk img { position: absolute; top: -1011px; width: 3800px; height: 4750px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 420px, #000 3300px, transparent 3800px); mask-image: linear-gradient(to right, transparent 0, #000 420px, #000 3300px, transparent 3800px); }
+  .gk { background: #0b0b0c; } .gk img { position: absolute; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 11%, #000 87%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 11%, #000 87%, transparent 100%); }
   .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 26%, rgba(0,0,0,.16) 42%, rgba(0,0,0,.16) 100%); }
   .zblok .post .tv { background: none; }
   /* görsel karelerde alt yazı yarı saydam cam kutuda: zemin ne olursa olsun okunur */
@@ -99,15 +72,6 @@
   document.head.append(...doc.querySelectorAll("style"));
   const mark = `<img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">`;
   const Z = new URLSearchParams(location.search).get("z");
-  // satır başına ton ve geometri: aynı fikir, her satırda başka görünüm
-  const TONE = { "01": [188, "-14deg", 1.1, 11, "5600px", "30%", "150deg"], "03": [36, "9deg", 1.25, 9, "5200px", "62%", "170deg"], "04": [248, "-5deg", .95, 13, "5600px", "84%", "190deg"],
-    "05": [150, "16deg", 1.15, 10, "5400px", "46%", "160deg"], "06": [322, "-20deg", 1.2, 9, "5200px", "72%", "180deg"], "07": [14, "4deg", 1, 12, "5600px", "20%", "200deg"] };
-  const PAT = { "01": "repeating-linear-gradient(118deg, transparent 0 46px, rgba(244,242,238,.5) 46px 48px, transparent 48px 120px)",
-    "03": "repeating-linear-gradient(90deg, rgba(244,242,238,.55) 0 2px, transparent 2px 54px), linear-gradient(to bottom, transparent 0 46%, #000 46% 100%)",
-    "04": "radial-gradient(circle at 20px 20px, rgba(244,242,238,.7) 3px, transparent 4px) 0 0 / 58px 58px",
-    "05": "repeating-linear-gradient(0deg, rgba(244,242,238,.4) 0 2px, transparent 2px 96px), repeating-linear-gradient(90deg, rgba(244,242,238,.4) 0 2px, transparent 2px 96px)",
-    "06": "repeating-radial-gradient(circle at 64% 40%, transparent 0 58px, rgba(244,242,238,.45) 58px 60px)",
-    "07": "repeating-linear-gradient(90deg, transparent 0 538px, rgba(244,242,238,.6) 538px 540px)" };
   ROWS.forEach((r, k) => {
     const st = document.createElement("div"); st.className = "stage"; st.dataset.id = "satir-" + r.no;
     const list = P.filter((p) => !(r.skip || []).includes(p));
@@ -119,21 +83,8 @@
       [r.a, r.b].map((t, i) => `<div class="post t${i + 2} ${doc.querySelector(`[data-id="${t[0]}"]`).className.replace("post", "")}" data-id="${r.no}-${i + 2}">
         ${doc.querySelector(`[data-id="${t[0]}"] .vis`).outerHTML}<div class="tv"></div>
         <div class="copy"><h2 class="t-h1" style="font-size:64px">${t[1]} <span class="later">${t[2]}</span></h2></div></div>`).join("");
-    if (Z && Z !== "blok") {
-      const [h, rot, sc, cols, ww, lx, ang] = TONE[r.no];
-      st.classList.add("z" + Z); st.dataset.id += "-" + Z; st.querySelectorAll(".post").forEach((e) => (e.dataset.id += "-" + Z));
-      for (const [n, v] of Object.entries({ h, rot, sc, cols, ww, lx, ang, pat: PAT[r.no] })) st.style.setProperty("--" + n, v);
-      const g = document.createElement("div"); g.className = "zg";
-      if (Z === "c") st.querySelector(".wall").after(g); else st.querySelector(".wall").replaceWith(g);
-    }
     document.body.append(st);
   });
-  if (Z === "duvar") { // tek parça zemin: 3240×12150, satır düzenindeki "Hafif" duvarın aynısı, kesintisiz
-    document.querySelectorAll(".stage").forEach((e) => e.remove());
-    const st = document.createElement("div"); st.className = "stage"; st.dataset.id = "duvar-zemin"; st.style.cssText = "height:12150px; margin:0";
-    st.innerHTML = `<div class="wall"><div class="in" style="top:50%">${Array.from({ length: 11 * 54 }, (_, i) => `<img src="/assets/ekran/${P[(i * 7 + Math.floor(i / 11) * 3) % P.length]}.webp">`).join("")}</div></div>`;
-    document.body.append(st);
-  }
   if (Z === "blok") {
     // Profilde yukarıdan aşağı: her blok 3 satır (bir proje + iki konu). En üstteki en yeni blok.
     const ORDER = ["07", "p:radyo-juke", "06", "05", "p:alp-sigorta", "04", "03", "p:nexos-investment", "01"];
@@ -141,17 +92,17 @@
     // proje satırlarında o projenin renginde bulanık zemin (proje seçilmez). Satırlar birbirine taşan öğeyle bağlanır:
     // her zemin alttaki satıra 500 px uzanıp erir; küre ve ışık havuzu tam sınırın üstünde durur, yarısı alttaki satırdadır.
     const T = "satir";
-    const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 2300, 860, 0.5], ["proje", "alp-sigorta", "214 92% 46%"], ["duvar", 10, 1.15], ["kure", "sekil", 1500, 1120, 0.52], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"]];
+    const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 2300, 860, 0.5, 1], ["proje", "alp-sigorta", "214 92% 46%"], ["duvar", 10, 1.15], ["kure", "sekil", 1560, 900, 0.52, 0.8], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"]];
     // erime tam satır sınırında başlar (1350): sınırın üstünde zemin tam, altında 900 px boyunca yumuşakça kaybolur → birleşim yerinde basamak olmaz
     const FADE = "linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.72) 1560px, rgba(0,0,0,.4) 1800px, rgba(0,0,0,.14) 2040px, transparent 2250px)";
     const layer = (r, i) => {
-      if (r < 0) return ""; const [t, a, b2, kr, kx] = BG[r], st = (m) => `top:${(r - i) * 1350}px; -webkit-mask-image:${m}; mask-image:${m};`;
+      if (r < 0) return ""; const [t, a, b2, kr, kx, ks] = BG[r], st = (m) => `top:${(r - i) * 1350}px; -webkit-mask-image:${m}; mask-image:${m};`;
       if (t === "isik") return `<div class="gb gi" style="${st(FADE)} --x:${a}"></div>`;
       // proje satırı: ekranı açık renkli sitelerde bulanıklık griye döner; o zaman projenin vurgu rengi elle verilir (b2)
       if (t === "proje") return `<div class="gb gp" style="${st(FADE)}">${b2 ? `<b style="--c:${b2}"></b>` : `<i style="background-image:url(/assets/ekran/${a}.webp)"></i>`}</div>`;
       if (t === "duvar") return `<div class="gb gw" style="${st(FADE)}"><div class="in" style="--rot:${a}deg; --sc:${b2}">${Array.from({ length: 11 * 16 }, (_, k) => `<img src="/assets/ekran/${P[(k * 7 + Math.floor(k / 11) * 3 + r * 5) % P.length]}.webp">`).join("")}</div></div>`;
       const m = `linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.5) 1650px, transparent 1950px), radial-gradient(circle ${kr}px at ${b2}px 1350px, #000 94%, transparent 100%)`; // kürenin merkezi tam satır sınırında
-      return `<div class="gb gk" style="height:2520px; ${st(m)}"><img src="/satir-01-v2/assets/${a}-feed.jpg" style="left:${b2 - kx * 3800}px" alt=""></div>`;
+      return `<div class="gb gk" style="height:2520px; ${st(m)}"><img src="/satir-01-v2/assets/${a}-feed.jpg" style="left:${b2 - kx * 3800 * ks}px; top:${1350 - 0.497 * 4750 * ks}px; width:${3800 * ks}px; height:${4750 * ks}px" alt=""></div>`;
     };
     const by = Object.fromEntries([...document.querySelectorAll(".stage")].map((e) => [e.dataset.id.slice(6), e]));
     document.querySelectorAll(".stage").forEach((e) => e.remove());
@@ -159,7 +110,7 @@
       let st;
       if (o.startsWith("p:")) {
         st = document.createElement("div"); st.className = "stage";
-        st.innerHTML = `<div class="scrim"></div>` + [0, 1, 2].map((j) => `<div class="pt" style="left:${34 + j * 1080}px; background-image:url(/kapak/out/proje-${o.slice(2)}.png); background-position:${-j * 1012.5}px 0"></div>`).join("");
+        st.innerHTML = `<div class="scrim"></div>` + [0, 1, 2].map((j) => `<div class="pt" style="left:${(j ? 34 : 6) + j * 1080}px; background-image:url(/kapak/out/proje-${o.slice(2)}.png); background-position:${-j * 1012.5}px 0"></div>`).join("");
       } else { st = by[o]; st.querySelector(".wall").remove(); st.querySelectorAll(".post").forEach((e) => (e.dataset.id = "blok-" + e.dataset.id)); }
       st.classList.add("zblok"); st.dataset.id = "grup-" + T + "-" + String(i + 1).padStart(2, "0");
       st.insertAdjacentHTML("afterbegin", `<div class="zsheet">${layer(i, i)}${layer(i - 1, i)}</div>`);
