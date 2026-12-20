@@ -64,7 +64,7 @@
         <div class="next">Kaydırın<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg></div>
         <div class="foot"><span class="no">${r.no}</span><span>${r.ad}</span></div></div>` +
       [r.a, r.b].map((t, i) => `<div class="post t${i + 2} ${doc.querySelector(`[data-id="${t[0]}"]`).className.replace("post", "")}" data-id="${r.no}-${i + 2}">
-        ${doc.querySelector(`[data-id="${t[0]}"] .vis`).outerHTML}<div class="tv"></div>${mark}
+        ${doc.querySelector(`[data-id="${t[0]}"] .vis`).outerHTML}<div class="tv"></div>
         <div class="copy"><h2 class="t-h1" style="font-size:64px">${t[1]} <span class="later">${t[2]}</span></h2></div>
         <div class="foot"><span class="no">${r.no}</span><span>${r.ad}</span><span class="end">Kaydırın</span></div></div>`).join("");
     document.body.append(st);
