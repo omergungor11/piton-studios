@@ -10,7 +10,7 @@ Profil ızgarası 17 satır (her satır 3 kare, 1080×1350). Önizleme: `kapak/b
 |---|---|---|---|
 | 00 | Proje duvarı (galeri) | net ekranlar, logosuz, yazısız | onaylı |
 | 01 | Karar | konu | onaylı |
-| 02 | Radyo Juke | proje | onaylı |
+| 02 | Karga (2026-12-20: Radyo Juke'un yerine, Ömer kırmızı satır istedi; zemin `12 92% 50%`) | proje | onay bekliyor |
 | 03 | Vaka | konu | onaylı |
 | 04 | Stüdyo (şapkalı figür) | konu | onaylı |
 | 05 | Alp Sigorta | proje | onaylı |
@@ -53,7 +53,7 @@ Açık kalanlar:
 İstenen: **ızgaradaki proje gönderisinin aynısı, yalnız telefon ve laptop ekranında video** ("düz fotoğraf olmasın, sadece mockupta video olacak"). Yazı, zemin, cihazın yeri değişmez; cihaza ayrıca hareket verilmez.
 İlk denemede ayrı bir düzen kurup başlık ve yazı eklemiştim (`hareket/proje.html`); kaydın kendisi beğenildi ama düzen istenen değildi. O dosya kullanılmıyor.
 
-Hazır olanlar (her biri ~17 sn, 1080×1350, sessiz), `hareket/out/`: `gonderi-horizonte-mobil.mp4`, `gonderi-horizonte-masaustu.mp4`, `gonderi-futurist-mobil.mp4`, `gonderi-futurist-masaustu.mp4`. Ömer'in bu sürüme bakışı bekleniyor.
+Hazır olanlar (her biri ~17 sn, 1080×1350, sessiz), `hareket/out/`: `gonderi-karga-mobil.mp4`, `gonderi-karga-masaustu.mp4`, `gonderi-horizonte-mobil.mp4`, `gonderi-horizonte-masaustu.mp4`, `gonderi-futurist-mobil.mp4`, `gonderi-futurist-masaustu.mp4`. Ömer'in bu sürüme bakışı bekleniyor.
 
 Nasıl üretilir (kit-v2 içinden, `<ad>` = proje slug'ı):
 ```
@@ -72,7 +72,7 @@ node sahne-video.mjs "hareket/proje-kare.html?ad=<ad>&k=d&n=<n>" --w 1080 --h 13
 - MacBook ekran kutusu 16:10'dan dik (≈1,47): masaüstü kayıt 1440×980. **Kapaklardaki durağan ekranlar 1440×810 olduğu için yanlardan kırpılıyor** (Horizonte'deki kesik başlık); düzeltmek için ekranların 1440×980 yeniden çekilmesi gerek.
 - Mobil kayıt 500×1081 pencerede, sayfa 0,9 ölçekle çizilip 450×972'ye kırpılır (ekran yayını başsız pencerede ~994 px'ten yüksek kare vermiyor; telefon öykünmesi kareyi bozuyor).
 
-Sıradaki: diğer proje satırları (Radyo Juke, Alp Sigorta, Nexos, Ambalaj Cini), sol yazı karesinin durağan kalıp kalmayacağı, ses ve konu kapaklarına hareket (Ömer "her yerde motion kullanabiliriz" dedi).
+Sıradaki: diğer proje satırları (Alp Sigorta, Nexos, Ambalaj Cini), sol yazı karesinin durağan kalıp kalmayacağı, ses ve konu kapaklarına hareket (Ömer "her yerde motion kullanabiliriz" dedi).
 
 ## Dosyalar
 
