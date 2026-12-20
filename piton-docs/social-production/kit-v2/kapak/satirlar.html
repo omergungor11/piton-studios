@@ -112,7 +112,7 @@
     // Profilde yukarıdan aşağı: her blok 3 satır (bir proje + iki konu). En üstteki en yeni blok.
     const ORDER = ["07", "p:radyo-juke", "06", "05", "p:alp-sigorta", "04", "03", "p:nexos-investment", "01"];
     // Zemin: her blokta küre (hâli değişir) ve çevresinde eğik bir halka hâlinde proje ekranları; halkalar bloktan bloğa tek şerit olarak akar.
-    const KU = ["butun", "sekil", "eksik"], CX = 1620, CY = 1850, RX = 1560, RY = 470, back = [], front = [];
+    const KU = ["butun", "sekil", "dokulen"], CX = 1620, CY = 1850, RX = 1560, RY = 470, back = [], front = [];
     let n = 0;
     const card = (x, y, d, rot) => { // d: 0 arka … 1 ön
       const sc = 0.5 + 0.55 * d, el = `<i style="left:${x.toFixed(0)}px; top:${y.toFixed(0)}px; transform:rotate(${rot}deg) scale(${sc.toFixed(3)}); background-image:url(/assets/ekran/${P[(n++ * 5) % P.length]}.webp); filter:brightness(${(0.34 + 0.4 * d).toFixed(2)}) saturate(${(0.7 + 0.4 * d).toFixed(2)}) blur(${(7 - 5 * d).toFixed(1)}px)"></i>`;
