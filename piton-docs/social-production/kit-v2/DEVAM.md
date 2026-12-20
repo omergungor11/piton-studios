@@ -48,6 +48,23 @@ Açık kalanlar:
 - Kapanış kareleri hâlâ tek kalıp (başlık + cümle + küre + iletişim); metinler ayrıştı, düzen aynı.
 - Story sürümleri (`*-story.png`) yeni görsellerle kontrol edilmedi.
 
+## Proje videoları (2026-12-20, Ömer'in fikri)
+
+Ömer: "kaydırma site gezme videoları yapalım, mockup'ın içine oturtalım, her yerde motion kullanabiliriz". İlk iki deneme hazır, onay bekliyor:
+`hareket/out/proje-horizonte-1080x1350.mp4`, `hareket/out/proje-futurist-1080x1350.mp4` (yaklaşık 17 sn, sessiz).
+
+Nasıl üretilir (kit-v2 içinden):
+```
+node hareket/site-kayit.mjs <ad>                       # canlı siteyi senaryoyla gezer → hareket/out/kayit-<ad>.mp4
+ffmpeg -y -i hareket/out/kayit-<ad>.mp4 -vf fps=30 -q:v 3 hareket/out/kare-<ad>/%04d.jpg   # kare sayısını proje.html içindeki P.<ad>.n'ye yaz
+node sahne-video.mjs "hareket/proje.html?ad=<ad>" --w 1080 --h 1350   # çıktı adı "proje.html?ad=<ad>-1080x1350.mp4" olur, elle yeniden adlandır
+```
+- Senaryo her site için ayrı: `hareket/senaryo/<ad>.mjs` (fareyi gezdir, tıkla, kaydır). Kaydırma mesafesi sayfa boyuna göre ayarlanır.
+- Kayıt GPU açık Chrome'la alınır; GPU'suz kayıtta WebGL siteler 20 kat yavaş kalıyor ve efektler bozuluyor.
+- MacBook mockup'ının ekran kutusu 16:10'dan dik (yaklaşık 1,47). Kayıt 1440×980 alınır. **Kapaklardaki durağan ekranlar 1440×810 olduğu için yanlardan kırpılıyor** (Horizonte'deki kesik başlığın sebebi); düzeltmek için ekranların 1440×980 yeniden çekilmesi gerek.
+
+Sıradaki: Ömer'in iki videoya bakışı; sonra telefon (iPhone mockup, `--mobil` kaydı), 1080×1920 reel sürümü, ses, diğer projeler ve konu kapaklarına hareket.
+
 ## Dosyalar
 
 - `kapak/satirlar.html` · ızgara. `ROWS` (konu satırı metinleri), blok modunda `ORDER` + `BG` (satır sırası ve zemin türü), `layer()` zemin taşması.

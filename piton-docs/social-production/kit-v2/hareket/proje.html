@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Proje videosu · site gezme kaydı MacBook içinde</title>
+<link rel="stylesheet" href="/satir-02/cihaz.css">
+<style>
+  /* Kullanım: node sahne-video.mjs "hareket/proje.html" --w 1080 --h 1350   (proje: "hareket/proje.html?ad=futurist"; varsayılan horizonte; kare sayısı P içinde)
+     Ekrandaki görüntü hareket/out/kare-<ad>/NNNN.jpg kareleridir (site-kayit.mjs kaydından, bkz. DEVAM.md). */
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(/satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(/satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #000; }
+  .stage { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #000; color: #f4f2ee; -webkit-font-smoothing: antialiased; --x: 78px; }
+  .bg { position: absolute; inset: -120px; background-size: cover; background-position: center; filter: blur(70px) brightness(.5) saturate(1.3); }
+  .tint { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: .7; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.55) 0, rgba(0,0,0,.1) 30%, rgba(0,0,0,.2) 60%, rgba(0,0,0,.86) 100%); }
+  .lk { position: absolute; left: var(--x); top: 64px; height: 46px; }
+  .cap { position: absolute; right: var(--x); top: 72px; font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .macbook { position: absolute; font-size: 9.7px; left: 55px; top: 270px; transform-origin: 50% 60%; will-change: transform; }
+  .txt { position: absolute; left: var(--x); right: var(--x); bottom: 84px; }
+  .kind { font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .ttl { font: 300 104px/1 Outfit; letter-spacing: -.04em; margin-top: 14px; }
+  .sum { font: 300 40px/1.18 Outfit; letter-spacing: -.02em; margin-top: 20px; } .sum span { color: rgba(244,242,238,.45); }
+</style></head>
+<body>
+<div class="stage">
+  <div class="bg"></div><div class="tint"></div><div class="shade"></div>
+  <img class="lk" src="/satir-02/assets/piton-yatay-beyaz.svg" alt="piton">
+  <span class="cap"></span>
+  <div class="macbook"><div class="lid"><img id="scr" alt=""><div class="gloss"></div></div></div>
+  <div class="txt"><div class="kind"></div><div class="ttl"></div><div class="sum"></div></div>
+</div>
+<script>
+  // N: kare sayısı (kare-<ad>/ içindeki jpg adedi, 30 fps)
+  const P = {
+    horizonte: { n: 535, renk: "196 60% 40%", sektor: "Gayrimenkul", kind: "Konsept çalışma · Konut projesi", ttl: "Horizonte", sum: "Villa projesi için konsept site. <span>Gezer gibi kaydırılıyor.</span>" },
+    futurist: { n: 504, renk: "168 80% 38%", sektor: "Danışmanlık", kind: "Konsept çalışma · Yapay zekâ danışmanlığı", ttl: "Futurist", sum: "Danışmanlık firması için konsept site. <span>Hareketli ve sade.</span>" },
+  };
+  const q = new URLSearchParams(location.search.replace(/\?/g, "&")), // sahne-video adrese ikinci bir "?" ekler
+    ad = q.get("ad") || "horizonte", p = P[ad];
+  if (q.get("n")) p.n = +q.get("n");
+  const $ = (s) => document.querySelector(s), scr = $("#scr"), mac = $(".macbook");
+  $(".bg").style.backgroundImage = `url(/ekran/${ad}.webp)`;
+  $(".tint").style.background = `hsl(${p.renk})`;
+  $(".cap").textContent = p.sektor; $(".kind").textContent = p.kind; $(".ttl").textContent = p.ttl; $(".sum").innerHTML = p.sum;
+  const kare = (i) => `/hareket/out/kare-${ad}/${String(i + 1).padStart(4, "0")}.jpg`;
+  scr.src = kare(0);
+
+  const FPS = 30, cl = (x) => Math.min(1, Math.max(0, x)), out = (x) => 1 - Math.pow(1 - cl(x), 3);
+  window.DUR = p.n / FPS;
+  const yazi = [[".lk", 0.1], [".cap", 0.1], [".kind", 0.5], [".ttl", 0.62], [".sum", 0.78]];
+  window.frame = async (t) => {
+    const src = kare(Math.min(p.n - 1, Math.floor(t * FPS)));
+    if (scr.getAttribute("src") !== src) { scr.src = src; await scr.decode(); }
+    // MacBook: aşağıdan gelir, sonra video boyunca yavaşça yaklaşır
+    const g = out(t / 1.3), yak = 1 + 0.045 * cl(t / window.DUR);
+    mac.style.opacity = cl(t / 0.5);
+    mac.style.transform = `translateY(${(1 - g) * 90}px) scale(${(0.93 + 0.07 * g) * yak})`;
+    for (const [s, d] of yazi) { const k = out((t - d) / 0.8), e = $(s); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 26}px)`; }
+  };
+  window.frame(0);
+</script>
+</body></html>
