@@ -1,6 +1,6 @@
 # Sosyal kit v2 · devam notu (2026-12-20)
 
-Yeni oturum buradan devam eder. Branch `site-v2`, son commit `0a888bb`, **push yok** (onaysız yapılmaz).
+Yeni oturum buradan devam eder. Branch `site-v2`, son commit için `git log`, **push yok** (onaysız yapılmaz).
 
 ## Şu anki durum
 
@@ -18,34 +18,35 @@ Profil ızgarası 17 satır (her satır 3 kare, 1080×1350). Önizleme: `kapak/b
 | 07 | Fiyat | konu | onaylı |
 | 08 | Nexos | proje | onaylı |
 | 09 | Müşteri yolu | konu | onaylı |
-| 10 | Horizonte (konsept) | proje | **yeni, gözden geçirilecek** |
-| 11 | WhatsApp | konu | **yeni, gözden geçirilecek** |
-| 12 | Reklam | konu | **yeni, gözden geçirilecek** |
-| 13 | Ambalaj Cini | proje | **yeni, gözden geçirilecek** |
-| 14 | Harita | konu | **yeni, gözden geçirilecek** |
-| 15 | Hız | konu | **yeni, gözden geçirilecek** |
-| 16 | Futurist (konsept) | proje | **yeni, gözden geçirilecek** |
+| 10 | Horizonte (konsept) | proje | gözden geçirildi, onay bekliyor |
+| 11 | WhatsApp | konu | gözden geçirildi, onay bekliyor |
+| 12 | Reklam | konu | gözden geçirildi, onay bekliyor |
+| 13 | Ambalaj Cini | proje | gözden geçirildi, onay bekliyor |
+| 14 | Harita | konu | gözden geçirildi, onay bekliyor |
+| 15 | Hız | konu | gözden geçirildi, onay bekliyor |
+| 16 | Futurist (konsept) | proje | gözden geçirildi, onay bekliyor |
 
 İç kareler: 30 konu gönderisi × 2 kare = 60 kare, tek dosyadan (`kapak/ic-kareler.html`). İlk 18 gönderinin dili ikinci yazımda kabul gördü ("bunlar güzel oldu"); yeni 12 gönderi aynı kalıpta ama henüz bakılmadı.
 
-## Sıradaki iş (Ömer'in isteği)
+## Gözden geçirme (2026-12-20, ikinci oturum)
 
-> "yeni postlar içerik ve tasarım olarak geride kaldı, alanla ilgili ajanları çalıştır bir üstünden geçsinler, bana html olarak fikrimi sorabilirsin"
+İki sonnet ajanı (içerik, tasarım) satır 10–16'yı inceledi; bulgular ana oturumda uygulandı. Ömer'in kararları (AskUserQuestion): Reklam satırının yeni yönü tutuyor, devam; Reklam görselinde Alp Sigorta adı ve ekranı kalsın; Hız satırının sağ karesi dil yerine hız olsun.
 
-Kapsam: satır 10–16 ve onların iç kareleri (08-x, 09-x, 10-x, 11-x). Onaylı satırlara (00–09) dokunma.
+Yapılanlar:
+- **Reklam (09-2, 09-3):** baştan çizildi. Gerçek ekranla üç adım (reklam kartı, Alp Sigorta sitesi, "Telefon çaldı") ve açık renkli fiş (bütçe + yönetim ücreti).
+- **Harita (10-2, 10-3):** açık renkli harita + işletme kartı; `.k043` kopyası yerine kendi profil kartı (`.k103 .prof`).
+- **Hız (11-2, 11-3):** gerçek iPhone mockup'ları; 11-3 artık `11-3-dene` ("Kendi sitenizi şimdi deneyin"). Dil konusu satırdan çıktı, ileride ayrı satır olabilir.
+- **WhatsApp (08-2):** balon yazısı büyüdü.
+- **Zemin:** Ambalaj Cini `205 80% 42%` (site mavisi), Horizonte `196 60% 40%`.
+- **Metin:** 12 gönderinin iç kareleri ve kapak alt yazıları; kaynaksız "çoğu zaman" ifadeleri, kapağı tekrar eden listeler ve soyut kapanış başlıkları değişti. Proje satırlarında konsept olduğu cümlede yazıyor.
 
-Önerilen akış:
-1. İki bağımsız inceleme ajanı (model: **sonnet**; fable yok), yalnız okuma + rapor, dosya yazmaz, git çalıştırmaz:
-   - **İçerik:** yeni 4 konu satırının kapak ve iç kare metinleri. Ölçüt aşağıdaki dil kuralları; onaylı satırlar (özellikle Karar, Fiyat, Müşteri yolu) seviye çıtası. Uydurma iddia avı.
-   - **Tasarım:** yeni 8 kapak görseli (`kapaklar.html` içinde `.k082 .k083 .k092 .k093 .k102 .k103 .k112 .k113`) ve 3 proje satırı. Onaylı görsellerle (01-2, 03-x, 04-2 sohbet, 07-x) kıyas: doluluk, ölçek, gerçekçilik, boşluk. Render çıktıları `kapak/out/grup-satir-10..16.png`.
-2. Bulguları ana oturumda uygula, render et, kendi gözünle kontrol et.
-3. Karar gereken yerlerde (ör. bir görselin iki alternatifi) statik HTML karşılaştırma sayfası üret, `open` ile aç, AskUserQuestion ile seçtir.
+Bu sürüm Ömer'e gösterildi ama satır satır onayı henüz gelmedi (yalnız Reklam yönü onaylı).
 
-Bilinen eksikler (ajan bulmadan önce de belli):
-- Yeni konu görselleri karenin üst yarısında toplanıyor; alt yazıyla arada boşluk var (WhatsApp sohbeti, hazır cevaplar, reklam kartı).
-- Görseller onaylı olanlara göre küçük ve "iskelet" ağırlıklı; gerçek ekran/cihaz yok.
-- Ambalaj Cini zemin rengi kraft tonu (`28 85% 44%`) benim seçimim, onay yok.
-- Kapanış kareleri hepsi aynı kalıp (başlık + cümle + küre + iletişim); 30 kez tekrar ediyor.
+Açık kalanlar:
+- Horizonte telefon ekranı (hero yok, yalnız "Villas / Residences") ve laptopta kırpık başlık: yeni ekran çekimi gerek (`ekran/horizonte[-m].webp`).
+- `.k083` hazır cevaplar hâlâ `.k043` kutu listesi kalıbında.
+- Kapanış kareleri hâlâ tek kalıp (başlık + cümle + küre + iletişim); metinler ayrıştı, düzen aynı.
+- Story sürümleri (`*-story.png`) yeni görsellerle kontrol edilmedi.
 
 ## Dosyalar
 
@@ -85,8 +86,9 @@ node kapak/render.mjs ic-kareler.html          # → kapak/out/ic-<id>-2|3.png
 - "Her hafta gelinen yeri görürsünüz." / "Siz beğenmeden yapımına başlamayız."
 - "FurCRM … deneyip görebilirsiniz."
 - "Büyük işlerde ortaklarımızla çalışıyoruz."
-- "Bizde yönetim ücreti aylık 10.000 ₺."
-- "Bizim sitemiz üç dilde."
+- "Piton'da yönetim ücreti aylık 10.000 ₺."
+- "Yeni site şart olmayabilir. Bazen fotoğrafları küçültmek, gereksizleri atmak yetiyor."
+- Reklam kartındaki örnek metin: "Alp Sigorta · Bilecik / Kasko, trafik ve konut sigortası."
 
 ## Açık kalan diğer işler
 
