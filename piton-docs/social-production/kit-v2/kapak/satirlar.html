@@ -54,10 +54,10 @@
   .fx2 { top: 7100px; background: repeating-linear-gradient(90deg, hsl(166 80% 48% / .5) 0 22px, transparent 22px 150px, hsl(186 80% 50% / .4) 150px 160px, transparent 160px 330px, hsl(150 70% 46% / .3) 330px 380px, transparent 380px 520px); }
   /* satır başına dikey karartma yok: zemin kareler arasında kesintisiz devam eder */
   .zblok .zsheet { top: 0; height: 1350px; }
-  .gb { position: absolute; left: 0; width: 3240px; height: 1850px; overflow: hidden; background: #070708; }
+  .gb { position: absolute; left: 0; width: 3240px; height: 2250px; overflow: hidden; background: #070708; }
   .gi { background: radial-gradient(ellipse 1150px 760px at var(--x) 1350px, rgba(244,242,238,.2), transparent 72%), radial-gradient(ellipse 900px 1300px at var(--x) -160px, rgba(244,242,238,.26), transparent 72%), #070708; }
   .gp i { position: absolute; inset: -300px; background-size: cover; background-position: center; filter: blur(150px) brightness(.5) saturate(2.4); }
-  .gp b { position: absolute; inset: 0; background: radial-gradient(ellipse 1500px 900px at 62% 620px, hsl(var(--c) / .8), transparent 72%), radial-gradient(ellipse 1300px 800px at 22% 1100px, hsl(var(--c) / .4), transparent 72%); }
+  .gp b { position: absolute; inset: 0; background: radial-gradient(ellipse 1500px 900px at 62% 620px, hsl(var(--c) / .8), transparent 72%), radial-gradient(ellipse 1500px 900px at 30% 1350px, hsl(var(--c) / .5), transparent 72%); }
   .gw .in { position: absolute; left: 50%; top: 40%; width: 5600px; display: grid; grid-template-columns: repeat(11, 1fr); gap: 24px; transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--sc)); filter: blur(14px) brightness(.5) saturate(1.3); }
   .gw img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 16px; }
   .gk { background: #0b0b0c; } .gk img { position: absolute; top: -1011px; width: 3800px; height: 4750px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 420px, #000 3300px, transparent 3800px); mask-image: linear-gradient(to right, transparent 0, #000 420px, #000 3300px, transparent 3800px); }
@@ -142,14 +142,15 @@
     // her zemin alttaki satıra 500 px uzanıp erir; küre ve ışık havuzu tam sınırın üstünde durur, yarısı alttaki satırdadır.
     const T = "satir";
     const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 2300, 860, 0.5], ["proje", "alp-sigorta", "214 92% 46%"], ["duvar", 10, 1.15], ["kure", "sekil", 1500, 1120, 0.52], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"]];
-    const FADE = "linear-gradient(to bottom, #000 0, #000 1250px, transparent 1850px)";
+    // erime tam satır sınırında başlar (1350): sınırın üstünde zemin tam, altında 900 px boyunca yumuşakça kaybolur → birleşim yerinde basamak olmaz
+    const FADE = "linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.72) 1560px, rgba(0,0,0,.4) 1800px, rgba(0,0,0,.14) 2040px, transparent 2250px)";
     const layer = (r, i) => {
       if (r < 0) return ""; const [t, a, b2, kr, kx] = BG[r], st = (m) => `top:${(r - i) * 1350}px; -webkit-mask-image:${m}; mask-image:${m};`;
       if (t === "isik") return `<div class="gb gi" style="${st(FADE)} --x:${a}"></div>`;
       // proje satırı: ekranı açık renkli sitelerde bulanıklık griye döner; o zaman projenin vurgu rengi elle verilir (b2)
       if (t === "proje") return `<div class="gb gp" style="${st(FADE)}">${b2 ? `<b style="--c:${b2}"></b>` : `<i style="background-image:url(/assets/ekran/${a}.webp)"></i>`}</div>`;
       if (t === "duvar") return `<div class="gb gw" style="${st(FADE)}"><div class="in" style="--rot:${a}deg; --sc:${b2}">${Array.from({ length: 11 * 16 }, (_, k) => `<img src="/assets/ekran/${P[(k * 7 + Math.floor(k / 11) * 3 + r * 5) % P.length]}.webp">`).join("")}</div></div>`;
-      const m = `linear-gradient(to bottom, #000 0, #000 1300px, transparent 1560px), radial-gradient(circle ${kr}px at ${b2}px 1350px, #000 94%, transparent 100%)`; // kürenin merkezi tam satır sınırında
+      const m = `linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.5) 1650px, transparent 1950px), radial-gradient(circle ${kr}px at ${b2}px 1350px, #000 94%, transparent 100%)`; // kürenin merkezi tam satır sınırında
       return `<div class="gb gk" style="height:2520px; ${st(m)}"><img src="/satir-01-v2/assets/${a}-feed.jpg" style="left:${b2 - kx * 3800}px" alt=""></div>`;
     };
     const by = Object.fromEntries([...document.querySelectorAll(".stage")].map((e) => [e.dataset.id.slice(6), e]));
