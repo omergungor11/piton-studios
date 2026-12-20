@@ -69,6 +69,14 @@
       a: ["06-2-gelgezgor", "Gel Gez Gör,", "ilandan paylaşıma otomatik."], b: ["06-3-furcrm", "FurCRM,", "müşteri ve cari tek ekranda."] },
     { no: "07", ad: "Karar", t: ["Hazır site mi,<br>", "size özel site mi?"], p: "En sık sorulan üç soru. Hangisinin size uyduğunu kaydırarak görün.",
       a: ["07-2-magaza", "Kiralık mağaza mı,", "kendi mağazanız mı?"], b: ["07-3-uygulama", "Uygulama şart mı,", "site yeter mi?"] },
+    { no: "08", ad: "WhatsApp", t: ["Müşteri gece yazdı,", "cevap sabaha kaldı."], p: "O sırada başka birine de yazdı. Kaydırın, nasıl kaçırmayacağınızı görün.",
+      a: ["08-2-cevap", "Siz uyurken", "cevap veren biri var."], b: ["08-3-sorular", "Aynı soruya", "yüz kere cevap yazmayın."] },
+    { no: "09", ad: "Reklam", t: ["Reklam veriyorum", "ama arayan yok."], p: "Sorun çoğu zaman reklamda değil. Nerede olduğunu kaydırarak görün.",
+      a: ["09-2-huni", "Reklam getirir,", "site ikna eder."], b: ["09-3-tik", "Paranız", "nereye gidiyor?"] },
+    { no: "10", ad: "Harita", t: ["Yakınında arayan", "sizi buluyor mu?"], p: "Müşteri telefonunu açıp “yakınımda” diye arıyor. Kaydırın, çıkıyor musunuz bakın.",
+      a: ["10-2-harita", "Haritada", "görünüyor musunuz?"], b: ["10-3-kayit", "Harita kaydınız", "eksiksiz mi?"] },
+    { no: "11", ad: "Hız", t: ["Siteniz telefonda", "kaç saniyede açılıyor?"], p: "Müşteri sitenize çoğu zaman telefondan giriyor. Kaydırın, nelere bakılır görün.",
+      a: ["11-2-hiz", "Geç açılan siteyi", "kimse beklemez."], b: ["11-3-dil", "Yabancı müşteri", "sitenizi anlıyor mu?"] },
   ];
   const doc = new DOMParser().parseFromString(await (await fetch("/kapak/kapaklar.html")).text(), "text/html");
   document.head.append(...doc.querySelectorAll("style"));
@@ -89,12 +97,13 @@
   });
   if (Z === "blok") {
     // Profilde yukarıdan aşağı: her blok 3 satır (bir proje + iki konu). En üstteki en yeni blok.
-    const ORDER = ["07", "p:radyo-juke", "06", "05", "p:alp-sigorta", "04", "03", "p:nexos-investment", "01"];
+    const ORDER = ["07", "p:radyo-juke", "06", "05", "p:alp-sigorta", "04", "03", "p:nexos-investment", "01", "p:horizonte", "08", "09", "p:ambalaj-cini", "10", "11", "p:futurist"];
     // Her satırın kendi zemini var, türü satıra göre değişir: stüdyo ışığı, bulanık proje duvarı, sitenin küresi,
     // proje satırlarında o projenin renginde bulanık zemin (proje seçilmez). Satırlar birbirine taşan öğeyle bağlanır:
     // her zemin alttaki satıra 500 px uzanıp erir; küre ve ışık havuzu tam sınırın üstünde durur, yarısı alttaki satırdadır.
     const T = "satir";
-    const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 1340, 860, 0.5, 1], ["proje", "alp-sigorta", "214 92% 46%"], ["duvar", 10, 1.15], ["kure", "sekil", 1560, 900, 0.52, 0.8], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"]];
+    const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 1340, 860, 0.5, 1], ["proje", "alp-sigorta", "214 92% 46%"], ["duvar", 10, 1.15], ["kure", "sekil", 1560, 900, 0.52, 0.8], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"],
+      ["proje", "horizonte"], ["isik", "36%"], ["duvar", -12, 1.1], ["proje", "ambalaj-cini", "28 85% 44%"], ["kure", "butun", 1700, 860, 0.5, 1], ["isik", "62%"], ["proje", "futurist", "168 80% 38%"]];
     // erime tam satır sınırında başlar (1350): sınırın üstünde zemin tam, altında 900 px boyunca yumuşakça kaybolur → birleşim yerinde basamak olmaz
     const FADE = "linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.72) 1560px, rgba(0,0,0,.4) 1800px, rgba(0,0,0,.14) 2040px, transparent 2250px)";
     const layer = (r, i) => {

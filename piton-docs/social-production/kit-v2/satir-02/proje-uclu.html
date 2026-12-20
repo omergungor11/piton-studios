@@ -58,7 +58,7 @@
       feat: [["map", "İnteraktif harita", "ilan ve proje konumları"], ["lang", "Beş dilli içerik", "tr · en · ru · de · fa"], ["doc", "Otomatik teklif", "PDF ve PowerPoint"]] },
     { slug: "ambalaj-cini", sektor: "E-ticaret", kind: "E-ticaret · Web", ttl: "Ambalaj Cini",
       sum: "Mağaza, ödeme ve kargo. <span>Reklam yönetimiyle birlikte.</span>",
-      feat: [["card", "Kart ödeme", "PayTR"], ["box", "Kargo takibi", "DHL entegrasyonu"], ["chart", "Reklam yönetimi", "Google Ads ve Meta"]] },
+      feat: [["card", "Kartla ödeme", ""], ["box", "Kargo takibi", ""], ["chart", "Reklam yönetimi", "Google ve Instagram"]] },
     { slug: "sammys-hotel", sektor: "Otelcilik", kind: "Web tasarım · Otelcilik", ttl: "Sammys Hotel",
       sum: "Butik otel sitesi. <span>Rezervasyonu kendi sisteminde.</span>",
       feat: [["cal", "Rezervasyon sistemi", "özel kodlandı"], ["bed", "Oda ve tesis tanıtımı", ""], ["code", "Hazır eklenti değil", "sıfırdan geliştirme"]] },
@@ -68,6 +68,12 @@
     { slug: "alp-sigorta", sektor: "Sigorta", kind: "Kurumsal site · Sigorta", ttl: "Alp Sigorta",
       sum: "Güven veren kurumsal site. <span>Hizmet kataloğu ve teklif formuyla.</span>",
       feat: [["doc", "Hizmet kataloğu", ""], ["chat", "Teklif formu", ""], ["search", "SEO ve hız", "mobil öncelikli"]] },
+    { slug: "horizonte", sektor: "Gayrimenkul", kind: "Konsept çalışma · Konut projesi", ttl: "Horizonte",
+      sum: "Villa projesi tanıtım sitesi. <span>Gezer gibi kaydırılıyor.</span>",
+      feat: [["map", "Etkileşimli genel plan", "konutlar haritada"], ["bed", "Her konuta ayrı sayfa", ""], ["play", "Kaydırdıkça ilerleyen görüntü", ""]] },
+    { slug: "futurist", sektor: "Danışmanlık", kind: "Konsept çalışma · Yapay zekâ danışmanlığı", ttl: "Futurist",
+      sum: "Danışmanlık firması sitesi. <span>Hareketli, akılda kalan.</span>",
+      feat: [["doc", "Hizmet ve örnek iş sayfaları", ""], ["play", "Hareketli açılış", ""], ["phone", "Telefonda da aynı akıcılık", ""]] },
   ];
   document.getElementById("all").innerHTML = P.map((p) => `
   <div class="stage" data-id="proje-${p.slug}">
