@@ -231,7 +231,7 @@
 <body>
 
 <!-- ═══ 01 · Müşteri yolu ═══ -->
-<div class="post kc" data-id="01-1-sorun" data-skip="kibris-lefkosa-taksi,aydin-transfer" data-story="Dört kayıp noktası profildeki gönderide.">
+<div class="post kc" data-id="01-1-sorun" data-skip="kibris-lefkosa-taksi" data-story="Dört kayıp noktası profildeki gönderide.">
   <div class="light"></div>
   <div class="vis">
     <svg class="wire" viewBox="0 0 1080 1350">
@@ -501,7 +501,7 @@
 
 <script>
   // Zemin: müşteri işleri ve kendi konsept çalışmalarımız (ekranı tutarsız olan Virginia yok).
-  const P = ["nexos-investment","ambalaj-cini","sammys-hotel","kibris-lefkosa-taksi","pampas-investment","beton-store","radyo-juke","alp-sigorta","pinnacle-yatirim","aydin-transfer","dental-health","rnv-trading","bt-elevator","ekh-yapi","alert-muhendislik","velis-ltd","horizonte","karga","futurist","favori","31-for-31","grail","naiben","evolve"];
+  const P = ["nexos-investment","ambalaj-cini","sammys-hotel","kibris-lefkosa-taksi","pampas-investment","beton-store","radyo-juke","alp-sigorta","pinnacle-yatirim","dental-health","rnv-trading","bt-elevator","ekh-yapi","alert-muhendislik","velis-ltd","horizonte","karga","futurist","favori","31-for-31","grail","naiben","evolve"];
   [...document.querySelectorAll(".post")].forEach((el, k) => {
     if (!("nowall" in el.dataset)) {
       const skip = (el.dataset.skip || "").split(","), list = P.filter((p) => !skip.includes(p));
