@@ -19,6 +19,8 @@ const server = createServer(async (req, res) => {
     const e = u.match(/^(?:\/satir-02)?\/assets\/ekran\/([a-z0-9-]+?)(-m)?\.webp$/);
     // kit-v2/ekran/ altındaki dosya sitenin önizlemesinin yerine geçer (ör. çerez bildirimi olmadan yeniden çekilen ekran)
     const own = e && join(ROOT, "ekran", e[1] + (e[2] || "") + ".webp");
+    const v = u.match(/^\/vendor\/three\/(three\.[a-z.]+\.js)$/); // three.js sitenin node_modules'ünden gelir (zemin-gl.js)
+    if (v) { res.writeHead(200, { "content-type": "text/javascript" }); return res.end(await readFile(resolve(ROOT, "../../../node_modules/three/build", v[1]))); }
     const p = e ? (existsSync(own) ? own : join(PREVIEWS, e[2] ? "mobile" : "desktop", e[1] + ".webp")) : resolve(ROOT, "." + u);
     if (!e && !p.startsWith(ROOT)) throw 0;
     const body = await readFile(p);
