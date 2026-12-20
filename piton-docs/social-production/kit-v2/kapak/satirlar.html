@@ -20,7 +20,7 @@
   .stage .post { position: absolute; top: 0; background: none; }
   .stage .post.t1 { left: 0; } .stage .post.t2 { left: 1080px; } .stage .post.t3 { left: 2160px; }
   .stage .post .vis { transform: translateY(64px); }
-  .stage .post .copy { bottom: calc(var(--bottom) + 84px); }
+  .stage .post .copy { bottom: var(--bottom); }
   .stage .post .tv { position: absolute; inset: 0; z-index: 5; background: linear-gradient(to bottom, rgba(0,0,0,0) 62%, rgba(0,0,0,.88) 76%, #000 92%); }
   .stage .post .wordmark, .stage .post .count, .stage .post .foot { z-index: 6; }
   /* ── Zemin denemeleri (?z=a|b|c|d): arka plan tekrarını kırmak için ── */
@@ -63,6 +63,9 @@
   .gk { background: #0b0b0c; } .gk img { position: absolute; top: -1011px; width: 3800px; height: 4750px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 420px, #000 3300px, transparent 3800px); mask-image: linear-gradient(to right, transparent 0, #000 420px, #000 3300px, transparent 3800px); }
   .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 26%, rgba(0,0,0,.16) 42%, rgba(0,0,0,.16) 100%); }
   .zblok .post .tv { background: none; }
+  /* görsel karelerde alt yazı yarı saydam cam kutuda: zemin ne olursa olsun okunur */
+  .zblok .post:not(.lead) .copy { left: calc(var(--x) - 36px); right: auto; max-width: calc(100% - 2 * var(--x) + 72px); padding: 30px 38px 34px; border-radius: 30px; background: rgba(16,16,18,.5);
+    -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
   .zblok .pt { position: absolute; top: 0; width: 1012.5px; height: 1350px; background-size: 3037.5px 1350px; background-repeat: no-repeat; }
   /* yazı karesi */
   .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
@@ -70,7 +73,7 @@
   .lead .copy p { margin-top: 44px; max-width: 24ch; font: 400 36px/1.38 Inter; color: var(--ink-2); }
   .lead .rule { position: absolute; left: var(--x); top: 196px; display: flex; align-items: center; gap: 14px; font: 400 24px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
   .lead .rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
-  .lead .next { position: absolute; left: var(--x); bottom: calc(var(--bottom) + 84px); display: flex; align-items: center; gap: 22px; font: 400 30px/1 Outfit; letter-spacing: -0.01em; }
+  .lead .next { position: absolute; left: var(--x); bottom: var(--bottom); display: flex; align-items: center; gap: 22px; font: 400 30px/1 Outfit; letter-spacing: -0.01em; }
   .lead .next svg { width: 150px; height: 24px; }
 </style>
 </head>
@@ -112,12 +115,10 @@
       <div class="post lead t1" data-id="${r.no}-1">${mark}
         <span class="rule">${r.ad}</span>
         <div class="copy"><h1 class="big">${r.t[0]} <span class="later">${r.t[1]}</span></h1><p>${r.p}</p></div>
-        <div class="next">Kaydırın<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg></div>
-        <div class="foot"><span class="no">${r.no}</span><span>${r.ad}</span></div></div>` +
+        <div class="next">Kaydırın<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg></div></div>` +
       [r.a, r.b].map((t, i) => `<div class="post t${i + 2} ${doc.querySelector(`[data-id="${t[0]}"]`).className.replace("post", "")}" data-id="${r.no}-${i + 2}">
         ${doc.querySelector(`[data-id="${t[0]}"] .vis`).outerHTML}<div class="tv"></div>
-        <div class="copy"><h2 class="t-h1" style="font-size:64px">${t[1]} <span class="later">${t[2]}</span></h2></div>
-        <div class="foot"><span class="no">${r.no}</span><span>${r.ad}</span><span class="end">Kaydırın</span></div></div>`).join("");
+        <div class="copy"><h2 class="t-h1" style="font-size:64px">${t[1]} <span class="later">${t[2]}</span></h2></div></div>`).join("");
     if (Z && Z !== "blok") {
       const [h, rot, sc, cols, ww, lx, ang] = TONE[r.no];
       st.classList.add("z" + Z); st.dataset.id += "-" + Z; st.querySelectorAll(".post").forEach((e) => (e.dataset.id += "-" + Z));
@@ -140,7 +141,7 @@
     // proje satırlarında o projenin renginde bulanık zemin (proje seçilmez). Satırlar birbirine taşan öğeyle bağlanır:
     // her zemin alttaki satıra 500 px uzanıp erir; küre ve ışık havuzu tam sınırın üstünde durur, yarısı alttaki satırdadır.
     const T = "satir";
-    const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 2300, 860, 0.5], ["proje", "alp-sigorta", "212 78% 34%"], ["duvar", 10, 1.15], ["kure", "sekil", 1500, 1120, 0.52], ["proje", "nexos-investment", "200 70% 28%"], ["isik", "30%"]];
+    const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 2300, 860, 0.5], ["proje", "alp-sigorta", "214 92% 46%"], ["duvar", 10, 1.15], ["kure", "sekil", 1500, 1120, 0.52], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"]];
     const FADE = "linear-gradient(to bottom, #000 0, #000 1250px, transparent 1850px)";
     const layer = (r, i) => {
       if (r < 0) return ""; const [t, a, b2, kr, kx] = BG[r], st = (m) => `top:${(r - i) * 1350}px; -webkit-mask-image:${m}; mask-image:${m};`;
