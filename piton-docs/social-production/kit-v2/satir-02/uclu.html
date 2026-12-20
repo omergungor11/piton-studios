@@ -52,7 +52,7 @@
   ];
   document.getElementById("sets").innerHTML = SETS.map(([key, label, items]) => `<div class="set">${items.map(([slug, ttl, sum], i) => `
     <div class="post" data-id="uclu-${key}-${i + 1}"><div class="bg" style="background-image:url(assets/ekran/${slug}.webp)"></div>
-      <img class="lk" src="assets/piton-yatay-beyaz.svg" alt=""><span class="ct">${label} ${i + 1}/3</span>
+      <img class="lk" src="assets/piton-yatay-beyaz.svg" alt=""><span class="ct">${label}</span>
       <div class="iphone"><img src="assets/ekran/${slug}-m.webp" alt=""><div class="gloss"></div></div>
       <div class="txt"><div class="ttl">${ttl}</div><div class="sum">${sum}</div></div></div>`).join("")}</div>`).join("");
 </script></body></html>

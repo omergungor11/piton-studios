@@ -46,6 +46,10 @@
     cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
     bed: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7h12v3"/>',
     code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/>',
+    play: '<circle cx="12" cy="12" r="8.500"/><path d="M10 8.500v7l6-3.500z"/>',
+    phone: '<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
   };
   // Metinler sitedeki proje özetlerinden; özellikler vaka metni ve özetlerden. Rakam yok.
   const P = [
@@ -58,6 +62,15 @@
     { slug: "sammys-hotel", sektor: "Otelcilik", kind: "Web tasarım · Otelcilik", ttl: "Sammys Hotel",
       sum: "Butik otel sitesi. <span>Rezervasyonu kendi sisteminde.</span>",
       feat: [["cal", "Rezervasyon sistemi", "özel kodlandı"], ["bed", "Oda ve tesis tanıtımı", ""], ["code", "Hazır eklenti değil", "sıfırdan geliştirme"]] },
+    { slug: "radyo-juke", sektor: "Medya", kind: "Web uygulaması · Yayın", ttl: "Radyo Juke",
+      sum: "Online radyo platformu. <span>Canlı yayın entegrasyonu özel kodlandı.</span>",
+      feat: [["play", "Canlı yayın", "özel entegrasyon"], ["cal", "Program rehberi", ""], ["chat", "Dinleyici etkileşimi", "sosyal paylaşım"]] },
+    { slug: "kibris-lefkosa-taksi", sektor: "Ulaşım", kind: "Web tasarım · Ulaşım", ttl: "Kıbrıs Lefkoşa Taksi",
+      sum: "Online taksi çağırma. <span>WhatsApp ve telefon tek dokunuşta.</span>",
+      feat: [["phone", "WhatsApp ve telefon", "tek dokunuşla"], ["map", "Rota ve fiyat bilgisi", ""], ["search", "Yerel SEO", "mobil öncelikli"]] },
+    { slug: "alp-sigorta", sektor: "Sigorta", kind: "Kurumsal site · Sigorta", ttl: "Alp Sigorta",
+      sum: "Güven veren kurumsal site. <span>Hizmet kataloğu ve teklif formuyla.</span>",
+      feat: [["doc", "Hizmet kataloğu", ""], ["chat", "Teklif formu", ""], ["search", "SEO ve hız", "mobil öncelikli"]] },
   ];
   document.getElementById("all").innerHTML = P.map((p) => `
   <div class="stage" data-id="proje-${p.slug}">
