@@ -52,8 +52,9 @@
   .fx { position: absolute; left: -60px; width: 3360px; height: 1000px; filter: blur(9px); -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.5) 45%, transparent 100%); mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.5) 45%, transparent 100%); }
   .fx1 { top: 3050px; background: repeating-linear-gradient(90deg, hsl(252 85% 62% / .55) 0 22px, transparent 22px 150px, hsl(208 85% 60% / .4) 150px 160px, transparent 160px 330px, hsl(270 80% 60% / .3) 330px 380px, transparent 380px 520px); }
   .fx2 { top: 7100px; background: repeating-linear-gradient(90deg, hsl(166 80% 48% / .5) 0 22px, transparent 22px 150px, hsl(186 80% 50% / .4) 150px 160px, transparent 160px 330px, hsl(150 70% 46% / .3) 330px 380px, transparent 380px 520px); }
-  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 24%, rgba(0,0,0,0) 40%), linear-gradient(to bottom, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 62%, rgba(0,0,0,.5) 100%); }
-  .zblok .post .tv { background: linear-gradient(to bottom, rgba(0,0,0,0) 64%, rgba(0,0,0,.5) 84%, rgba(0,0,0,.62) 100%); }
+  /* satır başına dikey karartma yok: zemin kareler arasında kesintisiz devam eder */
+  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 24%, rgba(0,0,0,.12) 40%, rgba(0,0,0,.12) 100%); }
+  .zblok .post .tv { background: none; }
   .zblok .pt { position: absolute; top: 0; width: 1012.5px; height: 1350px; background-size: 3037.5px 1350px; background-repeat: no-repeat; }
   /* yazı karesi */
   .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
