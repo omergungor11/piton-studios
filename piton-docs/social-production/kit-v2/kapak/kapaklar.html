@@ -199,6 +199,9 @@
   .kb .chip { z-index: 4; left: 98px; width: 368px; }
   .kb svg.wire { z-index: 4; }
 
+  /* ── 05/4 · Figür: sitedeki şapkalı figür; koyu zemini çevresinde eriyip satırın zeminine karışır ── */
+  .k054 .fig { position: absolute; left: -967px; top: -912px; width: 1950px; height: 2437px; max-width: none;
+    -webkit-mask-image: radial-gradient(ellipse 620px 800px at 1507px 1650px, #000 46%, transparent 100%); mask-image: radial-gradient(ellipse 620px 800px at 1507px 1650px, #000 46%, transparent 100%); }
   /* ── 07/3 · A · PWA mı, native uygulama mı ── */
   .k073 .ph { top: 176px; width: 420px; height: 700px; border-radius: 62px; overflow: hidden; padding: 34px 30px; }
   .k073 .p1 { left: 98px; } .k073 .p2 { left: 562px; top: 216px; }
@@ -458,7 +461,7 @@
     <div class="lbl kons" style="left:98px; top:650px; z-index:4">Konsept çalışma</div>
     <svg class="wire" viewBox="0 0 1080 1350"><g fill="none" stroke="rgba(244,242,238,.45)" stroke-width="2"><path d="M466 388 H512"/><path d="M466 548 H498"/></g><g fill="#f4f2ee"><circle cx="516" cy="388" r="6"/><circle cx="502" cy="548" r="6"/></g></svg>
     <div class="panel chip" style="top:330px"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg><div><b>Özel tasarım</b><small>Markanıza göre</small></div></div>
-    <div class="panel chip" style="top:490px"><svg class="ic" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><div><b>Size ait altyapı</b><small>Kod sizde kalır</small></div></div>
+    <div class="panel chip" style="top:490px"><svg class="ic" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><div><b>Mağaza size ait</b><small>Kod ve veriler sizde</small></div></div>
   </div>
   <div class="veil" style="z-index:1"></div>
   <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
@@ -466,19 +469,26 @@
   <div class="foot"><span class="no">07</span><span>Karar</span><span class="end">Kaydırın</span></div>
 </div>
 
+<div class="post k054" data-id="05-4-figur" data-nowall data-story="Stüdyoyu profildeki gönderide tanıyın.">
+  <div class="vis"><img class="fig" src="/sahne-assets/figur-feed.jpg" alt=""></div>
+  <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="copy"><h1 class="t-h1">Karşınızda <span class="later">tek muhatap.</span></h1></div>
+  <div class="foot"><span class="no">05</span><span>Stüdyo</span><span class="end">Kaydırın</span></div>
+</div>
+
 <div class="post k073" data-id="07-3-uygulama" data-story="Karşılaştırma profildeki gönderide.">
   <div class="vis">
-    <div class="panel ph p1"><div class="tag">PWA · tarayıcıdan</div>
+    <div class="panel ph p1"><div class="tag">Site · indirmeden</div>
       <div class="url"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span class="sk"></span></div>
       <div class="hero"></div><span class="sk" style="width:300px"></span><span class="sk" style="width:240px"></span>
       <div class="sheet"><div class="app"><span class="icn"><img src="/sahne-assets/isaret-beyaz.svg" alt=""></span><div><span class="sk"></span><span class="sk"></span></div></div><div class="btn">Ana ekrana ekle</div></div></div>
-    <div class="panel ph p2"><div class="tag">Native · mağazadan</div>
+    <div class="panel ph p2"><div class="tag">Uygulama · mağazadan</div>
       <div class="app"><span class="icn"><img src="/sahne-assets/isaret-beyaz.svg" alt=""></span><div><span class="sk"></span><span class="sk"></span></div></div>
       <div class="btn">Yükle</div>
       <div class="shots"><span></span><span></span><span></span></div></div>
   </div>
   <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
-  <div class="copy"><h1 class="t-h1">PWA mı, <span class="later">native uygulama mı?</span></h1></div>
+  <div class="copy"><h1 class="t-h1">Uygulama şart mı, <span class="later">site yeter mi?</span></h1></div>
   <div class="foot"><span class="no">07</span><span>Karar</span><span class="end">Kaydırın</span></div>
 </div>
 

@@ -56,17 +56,17 @@
   // no, ad, yazı karesi (başlık beyaz + gri devam, alt cümle), orta ve sağ kare (kapak id'si, kısa başlık)
   const ROWS = [
     { no: "01", ad: "Müşteri yolu", skip: ["kibris-lefkosa-taksi", "aydin-transfer"], t: ["Ziyaretçi geliyor,", "telefon çalmıyor."], p: "Müşteri sitede bir yerden düşüyor. Nereden düştüğünü kaydırarak görün.",
-      a: ["01-2-yontem", "Önce yol,", "sonra tasarım."], b: ["01-3-kanit", "Sipariş, ödeme ve", "kargo tek yolda."] },
-    { no: "03", ad: "Fiyat", t: ["Bir site ne kadar", "tutar?"], p: "Rakamı saklamıyoruz. Beş paketin başlangıç bantları, tek eksende.",
-      a: ["03-2-belirleyen", "Aynı bant,", "farklı fiyat."], b: ["03-3-aylik", "Yayından sonrası", "ayrı bir iş."] },
+      a: ["01-2-yontem", "Önce müşterinin yolu,", "sonra tasarım."], b: ["01-3-kanit", "Sipariş, ödeme ve", "kargo tek yolda."] },
+    { no: "03", ad: "Fiyat", t: ["Bir site ne kadar", "tutar?"], p: "Rakamı saklamıyoruz. Beş paketin başlangıç fiyatları tek karede.",
+      a: ["03-2-belirleyen", "Fiyatı", "ne belirler?"], b: ["03-3-aylik", "Yayından sonra:", "aylık hizmetler."] },
     { no: "04", ad: "Arama", t: ["Müşteriniz artık yapay zekâya da", "soruyor."], p: "Soru aynı, cevabın geldiği yer değişti.",
-      a: ["04-2-geo", "GEO", "nedir?"], b: ["04-3-kontrol", "Siteniz yapay zekâya", "hazır mı?"] },
+      a: ["04-2-geo", "Yapay zekâ", "sizi öneriyor mu?"], b: ["04-3-kontrol", "Siteniz yapay zekâya", "hazır mı?"] },
     { no: "05", ad: "Stüdyo", t: ["Teklifi veren, tasarlayan ve kodu yazan", "aynı kişi."], p: "Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz.",
-      a: ["05-2-alti-adim", "Altı adımda", "fikirden yayına."], b: ["05-3-ne-yapiyoruz", "Fikirden yayına,", "tek ekip."] },
-    { no: "06", ad: "Vaka", t: ["Nexos Investment,", "elle tekliften tek sisteme."], p: "Emlak yönetim sistemi. Harita, çok dil ve otomatik teklif tek yerde.",
-      a: ["06-2-gelgezgor", "Gel Gez Gör,", "otomasyon katmanı."], b: ["06-3-furcrm", "FurCRM,", "kendi ürünümüz."] },
-    { no: "07", ad: "Karar", t: ["Next.js mi,", "WordPress mi?"], p: "Üç “hangisi?” sorusu. Hangisinin size uyduğunu kaydırarak görün.",
-      a: ["07-2-magaza", "Shopify mı,", "özel altyapı mı?"], b: ["07-3-uygulama", "PWA mı,", "native uygulama mı?"] },
+      a: ["05-2-alti-adim", "Altı adımda", "fikirden yayına."], b: ["05-4-figur", "Karşınızda", "tek muhatap."] },
+    { no: "06", ad: "Vaka", t: ["Elle yapılan iş,", "artık kendiliğinden."], p: "Biri müşterimiz, biri kendi ürünümüz. Ne değişti, kaydırarak görün.",
+      a: ["06-2-gelgezgor", "Gel Gez Gör,", "ilandan paylaşıma otomatik."], b: ["06-3-furcrm", "FurCRM,", "müşteri ve cari tek ekranda."] },
+    { no: "07", ad: "Karar", t: ["Hazır site mi,", "size özel site mi?"], p: "En sık sorulan üç soru. Hangisinin size uyduğunu kaydırarak görün.",
+      a: ["07-2-magaza", "Kiralık mağaza mı,", "kendi mağazanız mı?"], b: ["07-3-uygulama", "Uygulama şart mı,", "site yeter mi?"] },
   ];
   const doc = new DOMParser().parseFromString(await (await fetch("/kapak/kapaklar.html")).text(), "text/html");
   document.head.append(...doc.querySelectorAll("style"));
@@ -92,7 +92,7 @@
     // proje satırlarında o projenin renginde bulanık zemin (proje seçilmez). Satırlar birbirine taşan öğeyle bağlanır:
     // her zemin alttaki satıra 500 px uzanıp erir; küre ve ışık havuzu tam sınırın üstünde durur, yarısı alttaki satırdadır.
     const T = "satir";
-    const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 2300, 860, 0.5, 1], ["proje", "alp-sigorta", "214 92% 46%"], ["duvar", 10, 1.15], ["kure", "sekil", 1560, 900, 0.52, 0.8], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"]];
+    const BG = [["isik", "68%"], ["proje", "radyo-juke"], ["duvar", -14, 1.1], ["kure", "butun", 1340, 860, 0.5, 1], ["proje", "alp-sigorta", "214 92% 46%"], ["duvar", 10, 1.15], ["kure", "sekil", 1560, 900, 0.52, 0.8], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"]];
     // erime tam satır sınırında başlar (1350): sınırın üstünde zemin tam, altında 900 px boyunca yumuşakça kaybolur → birleşim yerinde basamak olmaz
     const FADE = "linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.72) 1560px, rgba(0,0,0,.4) 1800px, rgba(0,0,0,.14) 2040px, transparent 2250px)";
     const layer = (r, i) => {
