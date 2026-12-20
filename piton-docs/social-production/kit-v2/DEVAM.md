@@ -4,7 +4,7 @@ Yeni oturum buradan devam eder. Branch `site-v2`, son commit için `git log`, **
 
 ## Şu anki durum
 
-Profil ızgarası 17 satır (her satır 3 kare, 1080×1350). Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
+Profil ızgarası 19 satır (her satır 3 kare, 1080×1350). Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
 
 | # | Satır | Tür | Durum |
 |---|---|---|---|
@@ -92,7 +92,7 @@ node kapak/render.mjs "../satir-02/galeri.html?h=1350"
 node kapak/render.mjs "../satir-02/galeri.html?h=ek"   # sonra: ffmpeg -i kapak/out/galeri-uzun.png -vf crop=3240:450:0:1350 kapak/out/galeri-ek.png
 node kapak/render.mjs                    # kapaklar
 node kapak/render.mjs satirlar.html
-node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-01..16.png
+node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-00..18.png
 node kapak/render.mjs ic-kareler.html          # → kapak/out/ic-<id>-2|3.png
 ```
 `kapak/out/` gitignore'da; çıktılar yalnız bu makinede.
