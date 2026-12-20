@@ -50,7 +50,7 @@ Açık kalanlar:
 
 ## Proje videoları (2026-12-20, Ömer'in fikri)
 
-Ömer: "kaydırma site gezme videoları yapalım, mockup'ın içine oturtalım, her yerde motion kullanabiliriz". İlk iki deneme hazır, onay bekliyor:
+Ömer: "kaydırma site gezme videoları yapalım, mockup'ın içine oturtalım, her yerde motion kullanabiliriz". İlk iki video **onaylandı** ("videolar çok güzel, beğendim"; hız, süre ve mockup hareketi bu hâliyle):
 `hareket/out/proje-horizonte-1080x1350.mp4`, `hareket/out/proje-futurist-1080x1350.mp4` (yaklaşık 17 sn, sessiz).
 
 Nasıl üretilir (kit-v2 içinden):
@@ -63,7 +63,7 @@ node sahne-video.mjs "hareket/proje.html?ad=<ad>" --w 1080 --h 1350   # çıktı
 - Kayıt GPU açık Chrome'la alınır; GPU'suz kayıtta WebGL siteler 20 kat yavaş kalıyor ve efektler bozuluyor.
 - MacBook mockup'ının ekran kutusu 16:10'dan dik (yaklaşık 1,47). Kayıt 1440×980 alınır. **Kapaklardaki durağan ekranlar 1440×810 olduğu için yanlardan kırpılıyor** (Horizonte'deki kesik başlığın sebebi); düzeltmek için ekranların 1440×980 yeniden çekilmesi gerek.
 
-Sıradaki: Ömer'in iki videoya bakışı; sonra telefon (iPhone mockup, `--mobil` kaydı), 1080×1920 reel sürümü, ses, diğer projeler ve konu kapaklarına hareket.
+Sıradaki (hangisinin önce geleceğini Ömer söylemedi, sor): telefon (iPhone mockup, `--mobil` kaydı), 1080×1920 reel sürümü, ses, diğer projeler ve konu kapaklarına hareket.
 
 ## Dosyalar
 
