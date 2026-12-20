@@ -142,6 +142,15 @@
     ["11-3", "Hız",
       L("Açılınca| nelere bakmalısınız?", [["Yazılar okunuyor mu?", "Büyütmeden okunabilmeli."], ["Düğmelere rahat basılıyor mu?", "Parmakla, ıskalamadan."], ["Numaraya basınca arıyor mu?", "Kopyalayıp yapıştırmak zorunda kalmamalı."], ["Sayfa sağa sola kayıyor mu?", "Kaymamalı."]]),
       S("Takıldığınız yerde| müşteri de takılır.", "Telefonu alın, sitenizden kendi numaranızı arayın. Nerede takıldığınızı bize yazın.")],
+    ["12-1", "Instagram",
+      L("Instagram tek başına| nerede yetmiyor?", [["Paylaşım aşağıda kalıyor", "Fiyat listeniz birkaç gün sonra görünmüyor."], ["Müşteri aynı şeyi soruyor", "Fiyat, adres, saat; hepsi tek tek mesajla."], ["Hesap sizin elinizde değil", "Kapanırsa ya da çalınırsa takipçiniz de gider."]]),
+      S("Instagram'ı bırakmayın.| Yanına site koyun.", "Instagram sizi tanıtır. Site fiyatı, adresi, randevuyu tek yerde tutar. İkisi birlikte çalışır.")],
+    ["12-2", "Instagram",
+      L("Profildeki bağlantıya| ne koymalısınız?", [["Fiyat listenizi", "Müşteri sormadan görsün."], ["Randevu ya da sipariş sayfasını", "Mesaj beklemeden işini halletsin."], ["Adres ve yol tarifini", "Tek dokunuşla haritada açılsın."], ["Arama düğmesini", "Numarayı ezberlemesin, dokunsun."]]),
+      S("Sizin bağlantınız| şu an nereye gidiyor?", "Profilinizi açıp bakın. Boşsa, merak eden müşteri orada kalıyor.")],
+    ["12-3", "Instagram",
+      L("Hangisi| ne işe yarar?", [["Instagram", "Yeni insanlar sizi orada görür, tanır."], ["Site", "Merak eden gelir; fiyatı, adresi, randevuyu orada bulur."], ["İkisi birlikte", "Instagram'dan gelen, sitede müşteri olur."]]),
+      S("Takipçiniz var,| müşteriniz var mı?", "Profilden siteye, siteden telefona giden yolu birlikte kuralım. Adresinizi ya da profilinizi yazın.")],
   ];
   const H = (t) => { const [a, b] = t.split("|"); return `${a}${b ? `<span class="later">${b}</span>` : ""}`; };
   const CTA = `<div class="cta glass">hi@pitonstudios.com<i></i><span>pitonstudios.com</span></div>`;

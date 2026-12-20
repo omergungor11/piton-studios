@@ -4,7 +4,7 @@ Yeni oturum buradan devam eder. Branch `site-v2`, son commit için `git log`, **
 
 ## Şu anki durum
 
-Profil ızgarası 19 satır (her satır 3 kare, 1080×1350). Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
+Profil ızgarası 20 satır (her satır 3 kare, 1080×1350). Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
 
 | # | Satır | Tür | Durum |
 |---|---|---|---|
@@ -72,7 +72,7 @@ node sahne-video.mjs "hareket/proje-kare.html?ad=<ad>&k=d&n=<n>" --w 1080 --h 13
 - MacBook ekran kutusu 16:10'dan dik (≈1,47): masaüstü kayıt 1440×980. **Kapaklardaki durağan ekranlar 1440×810 olduğu için yanlardan kırpılıyor** (Horizonte'deki kesik başlık); düzeltmek için ekranların 1440×980 yeniden çekilmesi gerek.
 - Mobil kayıt 500×1081 pencerede, sayfa 0,9 ölçekle çizilip 450×972'ye kırpılır (ekran yayını başsız pencerede ~994 px'ten yüksek kare vermiyor; telefon öykünmesi kareyi bozuyor).
 
-**Yeni blok (2026-12-20 akşamı, yapım aşamasında):** Jefferson (proje, satır 17, mor zemin `262 70% 46%`, videoları hazır) + iki konu satırı: "Instagram'ım var, site de lazım mı?" ve "Randevuyu hâlâ telefonla mı alıyorsunuz?" (ikisi henüz yapılmadı; ROWS'a 12 ve 13 diye eklenecek, ORDER sonu `"12", "p:jefferson", "13"` olacak, o zaman `proje-kare.html` SATIR haritasında jefferson 18 olur). Grail de eklendi (proje, şimdilik satır 18, lila zemin `285 70% 62%`, videoları hazır; markası kurgusal Offpath, özgün). Grail'in hangi blokta duracağı ve yanına hangi konuların geleceği açık; "Eski site" konusu sırada. Açık soru: Jefferson ekranlarında gerçek bir sporcunun yüzü ve adı var; yayından önce Ömer'e soruldu.
+**Yeni satırlar (2026-12-21, yapım aşamasında).** Izgaranın sonu şu an: Futurist (16) → Instagram konusu (17, `ROWS` no 12, onay bekliyor) → Jefferson (18, mor `262 70% 46%`) → Grail (19, lila `285 70% 62%`, markası kurgusal Offpath). Ömer "arka arkaya üç portfolyo olmuş, aralarına post atmalıyız" dedi: Jefferson ile Grail'in arasına da konu satırı girecek. Sıradaki konular (Ömer seçti): "Randevuyu hâlâ telefonla mı alıyorsunuz?" ve "Siteniz en son ne zaman güncellendi?" (Eski site). Yeni satır eklerken: `kapaklar.html` (iki görsel) + `satirlar.html` (`ROWS`, `ORDER`, `BG`) + `ic-kareler.html` + `ic.html` + `blok.html` + `hareket/proje-kare.html` içindeki `SATIR` haritası (proje satır numaraları kayar). **Sıra kesinleşince Jefferson ve Grail videoları yeniden render edilmeli** (üst satırın zemini alttakine taştığı için video zemini eski sıraya göre kaldı). Açık soru: Jefferson ekranlarında gerçek bir sporcunun yüzü ve adı var; Ömer'e soruldu, cevap bekleniyor.
 
 Sıradaki: diğer proje satırları (Alp Sigorta, Nexos, Ambalaj Cini), sol yazı karesinin durağan kalıp kalmayacağı, ses ve konu kapaklarına hareket (Ömer "her yerde motion kullanabiliriz" dedi).
 
@@ -92,7 +92,7 @@ node kapak/render.mjs "../satir-02/galeri.html?h=1350"
 node kapak/render.mjs "../satir-02/galeri.html?h=ek"   # sonra: ffmpeg -i kapak/out/galeri-uzun.png -vf crop=3240:450:0:1350 kapak/out/galeri-ek.png
 node kapak/render.mjs                    # kapaklar
 node kapak/render.mjs satirlar.html
-node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-00..18.png
+node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-00..19.png
 node kapak/render.mjs ic-kareler.html          # → kapak/out/ic-<id>-2|3.png
 ```
 `kapak/out/` gitignore'da; çıktılar yalnız bu makinede.
