@@ -53,7 +53,7 @@
   .fx1 { top: 3050px; background: repeating-linear-gradient(90deg, hsl(252 85% 62% / .55) 0 22px, transparent 22px 150px, hsl(208 85% 60% / .4) 150px 160px, transparent 160px 330px, hsl(270 80% 60% / .3) 330px 380px, transparent 380px 520px); }
   .fx2 { top: 7100px; background: repeating-linear-gradient(90deg, hsl(166 80% 48% / .5) 0 22px, transparent 22px 150px, hsl(186 80% 50% / .4) 150px 160px, transparent 160px 330px, hsl(150 70% 46% / .3) 330px 380px, transparent 380px 520px); }
   /* satır başına dikey karartma yok: zemin kareler arasında kesintisiz devam eder */
-  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 24%, rgba(0,0,0,.12) 40%, rgba(0,0,0,.12) 100%); }
+  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 26%, rgba(0,0,0,.16) 42%, rgba(0,0,0,.16) 100%); }
   .zblok .post .tv { background: none; }
   .zblok .pt { position: absolute; top: 0; width: 1012.5px; height: 1350px; background-size: 3037.5px 1350px; background-repeat: no-repeat; }
   /* yazı karesi */
@@ -119,10 +119,17 @@
     }
     document.body.append(st);
   });
+  if (Z === "duvar") { // tek parça zemin: 3240×12150, satır düzenindeki "Hafif" duvarın aynısı, kesintisiz
+    document.querySelectorAll(".stage").forEach((e) => e.remove());
+    const st = document.createElement("div"); st.className = "stage"; st.dataset.id = "duvar-zemin"; st.style.cssText = "height:12150px; margin:0";
+    st.innerHTML = `<div class="wall"><div class="in" style="top:50%">${Array.from({ length: 11 * 54 }, (_, i) => `<img src="/assets/ekran/${P[(i * 7 + Math.floor(i / 11) * 3) % P.length]}.webp">`).join("")}</div></div>`;
+    document.body.append(st);
+  }
   if (Z === "blok") {
     // Profilde yukarıdan aşağı: her blok 3 satır (bir proje + iki konu). En üstteki en yeni blok.
     const ORDER = ["07", "p:radyo-juke", "06", "05", "p:alp-sigorta", "04", "03", "p:nexos-investment", "01"];
-    const SHEET = `<div class="bk b1"></div><div class="bk up b2"></div><div class="fx fx1"></div><div class="bk up b3"></div><div class="fx fx2"></div>`;
+    // Zemin: 27 karenin hepsinin arkasında tek, kesintisiz bulanık proje duvarı ("Hafif"). Önce ?z=duvar ile out/duvar-zemin.png üretilir.
+    const SHEET = `<img src="/kapak/out/duvar-zemin.png" alt="" style="display:block; width:3240px; height:12150px">`;
     const by = Object.fromEntries([...document.querySelectorAll(".stage")].map((e) => [e.dataset.id.slice(6), e]));
     document.querySelectorAll(".stage").forEach((e) => e.remove());
     ORDER.forEach((o, i) => {
