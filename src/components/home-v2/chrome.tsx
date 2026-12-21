@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { Link, getPathname } from '@/i18n/navigation';
 import { MARK_LARGE } from '@/lib/brand-mark';
 import { SITE } from '@/lib/site';
 import { WHATSAPP_URL } from '@/components/v2/contact';
@@ -47,15 +47,15 @@ export async function LoadingScreen() {
   );
 }
 
-/** `nav`: iç sayfalar kendi bağlantılarını verir; verilmezse anasayfanın bölüm bağlantıları. */
+/** `nav`: iç sayfalar kendi bağlantılarını verir; verilmezse anasayfanın menüsü (bölüm anchor'ı değil, iç sayfalar). */
 export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav?: ReadonlyArray<readonly [string, string]> }) {
-  const t = await getTranslations('homeV2.header');
+  const [t, locale] = await Promise.all([getTranslations('homeV2.header'), getLocale()]);
   const nav: ReadonlyArray<readonly [string, string]> = pageNav ?? [
-    ['#about', t('about')],
-    ['#services', t('services')],
-    ['#products', t('projects')],
-    ['#industries', t('process')],
-    ['#footer', t('contact')],
+    [getPathname({ locale, href: '/about' }), t('about')],
+    [getPathname({ locale, href: '/services' }), t('services')],
+    [getPathname({ locale, href: '/projects' }), t('projects')],
+    [getPathname({ locale, href: '/process' }), t('process')],
+    [getPathname({ locale, href: '/contact' }), t('contact')],
   ];
   return (
     <header className="header">

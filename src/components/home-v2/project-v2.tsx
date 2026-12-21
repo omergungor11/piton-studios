@@ -69,7 +69,7 @@ export default async function ProjectV2({ slug }: { slug: string }) {
             [getPathname({ locale, href: '/services' }), nav('services')],
             [getPathname({ locale, href: '/about' }), nav('about')],
             [getPathname({ locale, href: '/blog' }), 'Blog'],
-            ['#footer', nav('contact')],
+            [getPathname({ locale, href: '/contact' }), nav('contact')],
           ]}
         />
         <FrameBottom />

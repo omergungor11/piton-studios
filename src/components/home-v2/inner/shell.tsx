@@ -49,7 +49,7 @@ export async function InnerShell({ page, children }: { page: string; children: R
             [getPathname({ locale, href: '/services' }), nav('services')],
             [getPathname({ locale, href: '/about' }), nav('about')],
             [getPathname({ locale, href: '/blog' }), t('nav.blog')],
-            ['#footer', nav('contact')],
+            [getPathname({ locale, href: '/contact' }), nav('contact')],
           ]}
         />
         <FrameBottom />
