@@ -159,8 +159,8 @@ Sıradaki: bu iki kategoriye tarayıcıyla (Chrome) bakıp lisansı kaynağında
 
 ### FurCRM satırının iç kareleri (2026-12-21, Ömer'in kararı)
 Ajanların kurduğu Fatura ve İşinize göre satırları ayrı satır OLMADI (Ömer: "ikisi de FurCRM ile alakalı; içerikleri FurCRM'in iç sayfalarına ekleyelim, tasarım ve içerik güzeldi"). Artık satır 20'nin iç kareleri:
-- Üç gönderinin her biri kaydırınca iki kare daha: kare 2 = Fatura (`aday/fatura-c`), kare 3 = İşinize göre (`aday/yazilim-c`). Sol gönderi yazı, orta telefon, sağ laptop. Zemin satırın kahvesi.
-- Üretim: `sh kapak/ic-fur-crm.sh` → `kapak/out/ic-fc-{1,2,3}-{2,3}.png`; önizleme `kapak/ic.html` ("Tek program satırı"). Kaynak satırlar ve ekranlar `aday/fatura-c`, `aday/yazilim-c` (repoda; ekranları `cek.mjs` yeniden çeker).
+- **Yalnız ilk gönderi (yazı) kaydırmalı, tüm içerik orada** (Ömer, 2026-12-21: "3 gönderi de kaydırmalı olmasın; ilk postta konuyla ilgili her şey olsun, 10 sayfaya kadar yer var"). Sıra: kapak → Fatura (yazı, telefon, laptop) → İşinize göre (yazı, telefon, laptop) = 7 kare. İki mockup gönderisi tek kare (video). Bu kural diğer satırlar için de geçerli sayılmalı: içerik ilk gönderide toplanır.
+- Üretim: `sh kapak/ic-fur-crm.sh` → `kapak/out/ic-fc-1-{2..7}.png`; önizleme `kapak/ic.html` ("Tek program satırı"). Kaynak satırlar ve ekranlar `aday/fatura-c`, `aday/yazilim-c` (repoda; ekranları `cek.mjs` yeniden çeker).
 - Bilinenler: Fatura telefonunda üst düğme sırası sağdan kesik (ürünün mobil düzeni). "Siparişe Dönüştür" düğmesine basılmadı. "Hazır programlar koltuğu bilmez" genel iddia.
 - **Yeni konu satırları için FurCRM kullanılmayacak, başka bir şey tasarlanacak** (Ömer). Kalıp (proje düzeni + gerçek ekran) beğenildi; malzeme başka ürün ya da başka fikir olmalı. Bulut satırı da açık (fotoğraf gerekirse Pexels indirmesi için sor).
 

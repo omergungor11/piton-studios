@@ -38,15 +38,14 @@
     ["15", "Hız", "", [["11-1", "Siteniz telefonda kaç saniyede açılıyor?", ""], ["11-2", "Site geç açılırsa müşteri bekler mi?", ""], ["11-3", "Kendi sitenizi şimdi deneyin.", ""]]],
     ["17", "Instagram", "", [["12-1", "Instagram'ım var, site de lazım mı?", ""], ["12-2", "Profildeki bağlantı nereye gidiyor?", ""], ["12-3", "Instagram tanıtır, site işi bağlar.", ""]]],
     ["19", "Randevu", "", [["13-1", "Randevu defteri hâlâ kâğıtta mı?", ""], ["13-2", "Aynı saate iki kişi yazılmaz.", ""], ["13-3", "Randevuyu kim hatırlatıyor?", ""]]],
-    // Tek program (FurCRM) satırının iç kareleri: aday/fatura-c ve aday/yazilim-c satırlarının kareleri (kapak/ic-fur-crm.sh)
-    ["20", "Tek program", "", [["fc-1", "Ahmet Bey ne aldı, ne ödedi?", ""], ["fc-2", "Taksit planı cebinizde.", ""], ["fc-3", "Ne aldı, ne ödedi, ne kaldı.", ""]]],
+    // Tek program (FurCRM): yalnız ilk gönderi kaydırmalı, tüm içerik orada (kapak/ic-fur-crm.sh); mockup gönderileri tek kare. Dördüncü alan = iç kare sayısı (yoksa 2)
+    ["20", "Tek program", "", [["fc-1", "Ahmet Bey ne aldı, ne ödedi?", "Tüm içerik bu gönderide: kapak + 6 kare", 6], ["fc-2", "Taksit planı cebinizde.", "Tek kare (video), kaydırma yok", 0], ["fc-3", "Ne aldı, ne ödedi, ne kaldı.", "Tek kare (video), kaydırma yok", 0]]],
     ["21", "Eski site", "", [["14-1", "Siteniz güncel mi, yoksa eskidi mi?", ""], ["14-2", "Eskidiğini ne ele verir?", ""], ["14-3", "Güncellemek mi, baştan mı?", ""]]],
   ];
-  document.getElementById("k").innerHTML = S.map(([no, ad, dir, posts]) => `<h2>${ad} satırı</h2>` + posts.map(([f, t, uy], j) => `
+  document.getElementById("k").innerHTML = S.map(([no, ad, dir, posts]) => `<h2>${ad} satırı</h2>` + posts.map(([f, t, uy, n = 2], j) => `
     <div class="p"><div><b>${t}</b>Gönderi ${j + 1}${uy ? `<br><span class="uy">${uy}</span>` : ""}</div>
       <figure class="yeni"><i style="background-image:url(out/grup-satir-${no}.png); background-position:${-252 * j}px 0"></i><figcaption>Kapak</figcaption></figure>
-      <figure><img src="out/ic-${f}-2.png" loading="lazy" alt=""><figcaption>İç kare 1</figcaption></figure>
-      <figure><img src="out/ic-${f}-3.png" loading="lazy" alt=""><figcaption>İç kare 2</figcaption></figure>
+      ${Array.from({ length: n }, (_, k) => `<figure><img src="out/ic-${f}-${k + 2}.png" loading="lazy" alt=""><figcaption>İç kare ${k + 1}</figcaption></figure>`).join("")}
     </div>`).join("")).join("");
 </script>
 </body>
