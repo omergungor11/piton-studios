@@ -22,12 +22,17 @@
   .ttl { font: 300 104px/1 Outfit; letter-spacing: -.04em; margin-top: 18px; }
   .sum { font: 300 46px/1.18 Outfit; letter-spacing: -.02em; margin-top: 34px; max-width: 17em; }
   .sum span { display: block; color: rgba(244,242,238,.42); }
+  .ttl span { display: block; color: rgba(244,242,238,.42); }
   .feat { margin-top: 56px; border-top: 1px solid rgba(244,242,238,.22); }
   .feat div { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 400 30px Inter; }
   .feat svg { width: 40px; height: 40px; flex: none; fill: none; stroke: #f4f2ee; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .feat small { margin-left: auto; font: 400 24px Inter; color: rgba(244,242,238,.5); }
   .url { position: absolute; left: var(--x); bottom: 72px; font: 400 24px Inter; color: rgba(244,242,238,.5); }
   .url i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; margin-right: 14px; }
+
+  /* Görsel karelerde isteğe bağlı alt yazı (p.alt): düz yazı, kutu yok */
+  .alt { position: absolute; bottom: 84px; width: 1080px; text-align: center; font: 300 43px/1.2 Outfit; letter-spacing: -.02em; }
+  .alt span { color: rgba(244,242,238,.5); }
 
   /* Orta: telefon, ekran 430 px (kaynak boyutu, büyütme yok) */
   .stage .iphone { position: absolute; font-size: 4.6px; left: 1390px; top: 250px; }
@@ -50,6 +55,7 @@
     phone: '<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
     search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    kisi: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.4-6 7-6s6.400 2 7 6"/>',
   };
   // Metinler sitedeki proje özetlerinden; özellikler vaka metni ve özetlerden. Rakam yok.
   const P = [
@@ -83,17 +89,23 @@
     { slug: "futurist", sektor: "Danışmanlık", kind: "Konsept çalışma · Yapay zekâ danışmanlığı", ttl: "Futurist",
       sum: "Danışmanlık firması için konsept site. <span>Ne yaptığınız ilk bakışta belli.</span>",
       feat: [["chart", "Dört hizmet tek bakışta", "süreç, strateji, içerik"], ["card", "Örnek işler sayfası", "grafikli"], ["chat", "Proje görüşmesi formu", "iletişim sayfasında"]] },
+    // Konu satırı, proje düzeninde: ekranlar FurCRM canlı demosundan (ekran/fur-crm-cek.mjs). ts = başlık boyutu, alt = iki görsel karenin alt yazısı.
+    { slug: "fur-crm", sektor: "Tek program", kind: "Müşteri ve ödeme takibi", ttl: "Ahmet Bey ne aldı,<br>ne ödedi? <span>Defteri aramayın.</span>", ts: 92,
+      sum: "Müşteriyi açarsınız; aldığı, ödediği ve kalanı karşınızda. <span>Taksitle sattıysanız planı da orada.</span>",
+      feat: [["kisi", "Toplam alışveriş ve ödenen tutar", ""], ["cal", "Taksit planı, ödenenler işaretli", ""], ["doc", "Teklif, sipariş ve fatura tek listede", ""]],
+      alt: ["Taksit planı cebinizde. <span>Ödenen işaretli.</span>", "Ne aldı, ne ödedi, ne kaldı. <span>Tek ekranda.</span>"] },
   ];
   document.getElementById("all").innerHTML = P.map((p) => `
   <div class="stage" data-id="proje-${p.slug}">
     <div class="bg" style="background-image:url(assets/ekran/${p.slug}.webp)"></div><div class="shade"></div>
     <img class="lk" src="assets/piton-yatay-beyaz.svg" alt="piton">
     <span class="cap" style="left:${1080 - 98}px; transform:translateX(-100%)">${p.sektor}</span>
-    <div class="txt"><div class="kind">${p.kind}</div><div class="ttl">${p.ttl}</div><div class="sum">${p.sum}</div>
+    <div class="txt"><div class="kind">${p.kind}</div><div class="ttl"${p.ts ? ` style="font-size:${p.ts}px"` : ""}>${p.ttl}</div><div class="sum">${p.sum}</div>
       <div class="feat">${p.feat.map(([i, a, b]) => `<div><svg viewBox="0 0 24 24">${I[i]}</svg>${a}<small>${b}</small></div>`).join("")}</div></div>
     <div class="url"><i></i>pitonstudios.com</div>
     <div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
     <div class="macbook"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>
+    ${(p.alt || []).map((t, i) => `<div class="alt" style="left:${(i + 1) * 1080}px">${t}</div>`).join("")}
   </div>`).join("");
   // ?seffaf=1: kendi zemini olmadan çizer; dokuzluk blok zemini üstüne bindirmek için (kapak/satirlar.html?z=blok)
   if (new URLSearchParams(location.search).has("seffaf")) document.head.insertAdjacentHTML("beforeend", "<style>html, body, .stage { background: transparent !important } .stage .bg, .stage .shade { display: none }</style>");

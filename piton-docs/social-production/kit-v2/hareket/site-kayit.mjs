@@ -16,11 +16,12 @@ const sen = await import(`./senaryo/${ad}.mjs`);
 // Masaüstü 1440×980: MacBook mockup'ının ekran kutusu 16:10'dan dik (≈1,47); 900 ile çekilince yanlardan kırpılıyor.
 // Mobil 500×1081: iPhone mockup'ının ekran oranı (0,4626). Telefon öykünmesi (isMobile) açılmaz: ekran yayını o kipte
 // pencereyi 500 px'in altına indiremiyor ve kareyi yanlış boyutta veriyor; dar pencere sitelerin mobil düzenini zaten açıyor.
-const W = MOBIL ? 500 : 1440, H = MOBIL ? 1081 : 980, DSF = MOBIL ? 2 : 1;
+// Senaryo `export const masaustu = [g, y]` verirse masaüstü penceresi o olur (ör. FurCRM 1100×748: yazı gönderide okunsun).
+const W = MOBIL ? 500 : (sen.masaustu?.[0] ?? 1440), H = MOBIL ? 1081 : (sen.masaustu?.[1] ?? 980), DSF = MOBIL ? 2 : 1;
 const TMP = join(HERE, "out", `kayit-${ad}${MOBIL ? "-m" : ""}-kare`);
 await rm(TMP, { recursive: true, force: true }); await mkdir(TMP, { recursive: true });
 
-const browser = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] }); // GPU açık: WebGL siteler yazılım çiziminde çok yavaş kalıyor
+const browser = await chromium.launch({ channel: "chrome", args: sen.gpu === false ? [] : ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] }); // senaryo `export const gpu = false` derse GPU kapalı: düz arayüzlerde GPU açıkken ekran yayını yırtık kare veriyor (FurCRM) // GPU açık: WebGL siteler yazılım çiziminde çok yavaş kalıyor
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: DSF });
 await page.goto(sen.url, { waitUntil: "networkidle", timeout: 90000 });
 await page.waitForTimeout(2500);

@@ -4,7 +4,7 @@ Yeni oturum buradan devam eder. Branch `site-v2`, son commit için `git log`, **
 
 ## Şu anki durum
 
-Profil ızgarası 22 satır (her satır 3 kare, 1080×1350). Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
+Profil ızgarası 23 satır (her satır 3 kare, 1080×1350; son eklenen satır 20 FurCRM, bkz. dosyanın sonu). Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
 
 | # | Satır | Tür | Durum |
 |---|---|---|---|
@@ -94,7 +94,7 @@ node kapak/render.mjs "../satir-02/galeri.html?h=1350"
 node kapak/render.mjs "../satir-02/galeri.html?h=ek"   # sonra: ffmpeg -i kapak/out/galeri-uzun.png -vf crop=3240:450:0:1350 kapak/out/galeri-ek.png
 node kapak/render.mjs                    # kapaklar
 node kapak/render.mjs satirlar.html
-node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-00..21.png
+node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-00..22.png
 node kapak/render.mjs ic-kareler.html          # → kapak/out/ic-<id>-2|3.png
 ```
 `kapak/out/` gitignore'da; çıktılar yalnız bu makinede.
@@ -126,3 +126,42 @@ node kapak/render.mjs ic-kareler.html          # → kapak/out/ic-<id>-2|3.png
 - Sitedeki "Teklifi veren, tasarlayan ve kodu yazan aynı kişi." cümlesi (kit dışı, dokunulmadı).
 - `satir-02/uclu.html` içinde Aydın Transfer duruyor (kullanılmayan eski deneme).
 - Eski iç kare dosyaları (`satir-0X/posts/*.html`) artık kullanılmıyor; silinmedi.
+
+## Yeni konu satırı adayları (2026-12-21, onay bekliyor, ızgaraya EKLENMEDİ)
+Dört konu için ajanlarla üç tur çalışıldı (8 aday → Ömer 4'ünü seçti → geliştirme → metin + görsel inceleme → düzeltme). Hepsi `aday/` altında, commit'siz.
+- Seçilen ve son hâli hazır: `aday/crm-a` (Tek program; MacBook + iPhone ürün ekranı), `aday/yazilim-b` (Özel yazılım; sağ kare video `out/satir-1080x1350.mp4`),
+  `aday/bulut-a` (Bulut; iki cihaz + yedek ekranı), `aday/otomasyon-a` (Fatura; orta kare video `out/kare-1080x1350.mp4`).
+  Her klasörde `satir.html` (kaynak), `satir.png` (3240×1350), `satir-v1/-v2.png` (önceki turlar), `NOT.md` (metinler, kaynaklar, doğrulanmayanlar).
+- Bakılacak sayfa: `aday/son.html` (dört satırın son hâli, videolar oynar). İlk tur adaylarının tamamı: `aday/karsilastir.html`. Ortak kurallar: `aday/BRIEF.md`.
+- Seçilmeyen ama beğenilen: tipografi adayları `aday/yazilim-a`, `aday/otomasyon-b` (Ömer: "başka bir yerde tekrar kullanabiliriz"). Fotoğraflı adaylar `aday/crm-b`, `aday/bulut-b` (Unsplash/Pexels, kaynaklar NOT.md'de).
+- Bulut satırında logo yok: Google ve Vercel marka kuralları pazarlama görselinde izinsiz logo kullandırmıyor; AWS sitedeki hizmet metinlerinde kullanılan sağlayıcı olarak geçmiyor. Düz yazı: "Kayıtlar Google Cloud gibi büyük altyapılarda durur." Karar Ömer'de.
+- Açık: dört satırın dördü mü girecek üçü mü; ızgaradaki yerleri; satırlar `kapak/satirlar.html` şablonunda değil kendi HTML'lerinde, ızgaraya alırken `grup-satir-NN.png` üretimi ve iç kareler (ic-kareler.html) ayrıca kurulacak; videolu karelere blok.html'deki kenar maskesi. Otomasyon faturasında KDV %20 (KKTC oranı değil, örnek).
+- Render: ajanlar `kapak/render.mjs "../aday/<ad>/satir.html"` kullandı; `kapak/out/`ta `crm-a*`, `bulut-a*`, `bulut-b*`, `satir-yazilim-b.png` gibi aday çıktıları var (ızgaranın parçası değil).
+
+### 2026-12-21 güncelleme: dört aday satır REDDEDİLDİ
+Ömer üç turdan sonra: "tasarımlar hâlâ yetersiz, çok yapay duruyor". Sorun olarak dördünü de işaretledi: uydurma (HTML ile çizilmiş) ekranlar, cam kartlar/ışıklar, düzen ve tipografi, fikir de zayıf.
+Seçtiği yön: **profesyonel hazır malzeme** (ticari lisanslı 3B görsel, fotoğraf, sahne mockup'ı; ücretli ise önce sor). `aday/` altındaki satırlar ızgaraya girmeyecek, arşiv olarak duruyor.
+Sıradaki: malzeme araştırması (`aday/malzeme-arastirma.md`), Ömer'e seçtir, TEK satırı ana oturumda yayına hazır kur, onaydan sonra çoğalt. Ajanlara tasarım ürettirip parlatma yolu denendi, işe yaramadı.
+Malzeme araştırması (sonnet ajan, 2026-12-21) zayıf kaldı: `aday/malzeme-arastirma.md`, önizlemeler `aday/malzeme/`. Doğrulanan ücretsizler: mockups-design.com (koyu iPhone/MacBook sahneleri), Pexels/Unsplash fotoğraf, 3dicons (CC0, oyuncak görünümlü, uygun değil), Poly Haven (doku/HDRI).
+Asıl gereken iki kategori okunamadı (siteler otomatik okumayı 403 ile engelledi): koyu/ciddi 3B nesne setleri (IconScout, Envato Elements) ve profesyonel arayüz kitleri (Figma Community). Fiyat ve lisansları doğrulanmadı.
+Sıradaki: bu iki kategoriye tarayıcıyla (Chrome) bakıp lisansı kaynağından okumak; ücretli abonelik (~bir ay) için Ömer'in bütçe onayı gerekiyor. Sonra tek satır ana oturumda kurulacak.
+**Tarayıcı doğrulaması yapıldı (2026-12-21, ikinci oturum):** ayrıntı `aday/malzeme-arastirma.md` sonunda. Envato Elements lisansı sosyal medyada ticari kullanıma izin veriyor (öğe başına tek proje kaydı, iş abonelik sürerken bitmeli); koyu sahne mockup'ları ve arayüz kitleri güçlü, 3B render zayıf. IconScout oyuncak görünümlü, Figma Community ücretsiz lisansı türev işi yasaklıyor: ikisi de önerilmiyor.
+Ömer'in kararı (2026-12-21): **ücretsiz yol** (mockups-design + Pexels + ekranda kendi gerçek ürünlerimiz), ilk satır **Tek program (CRM)**. Kuruldu: `aday/crm-c/` (gerçek FurCRM ekranları, onaylı proje satırı düzeni; ayrıntı `aday/crm-c/NOT.md`). Onay bekliyor; onaydan sonra ızgaraya alınır ve diğer üç konu aynı kalıpla kurulur.
+
+## FurCRM satırı ızgarada (2026-12-21, Ömer onayladı)
+- **Satır 20 = "Tek program"** (Randevu 19 ile Eski site 21 arasında; Grail 22'ye kaydı). Izgara artık 23 satır (00–22).
+- Proje satırı kalıbında bir konu satırı: `satir-02/proje-uclu.html` `P` dizisinde `fur-crm` girdisi (`ts` başlık boyutu, `alt` iki görsel karenin alt yazısı: yeni isteğe bağlı alanlar). `satirlar.html` `ORDER`'da `p:fur-crm`, zemin `30 72% 42%`.
+- Ekranlar çizim değil: FurCRM canlı demosu (fur-crm.vercel.app), Veresiye Defteri'nde açık taksit planı. `ekran/fur-crm.webp`, `ekran/fur-crm-m.webp`; yeniden çekim `node ekran/fur-crm-cek.mjs` (webp için `cwebp`; bu makinedeki ffmpeg webp yazamıyor).
+- Metin (Ömer A seçeneğini seçti; odak borç değil toplam ödeme): "Ahmet Bey ne aldı, ne ödedi? / Defteri aramayın."
+- Video: `hareket/senaryo/fur-crm.mjs` (menüden veresiye defterine girer, kaydı açar, planı gezer; kayıt ekleyen/silen düğmeye basmaz). `site-kayit.mjs` iki yeni senaryo seçeneği okur: `masaustu = [g, y]` (pencere; ekran yayını alttan 88 px kırptığı için 1100×836 → 1100×748) ve `gpu = false`. Mobil kayıtta sayfa 0,9 ölçekli olduğundan fare koordinatı da 0,9 ile çarpılır.
+- `gonderi-fur-crm-mobil|masaustu.mp4` üretildi, `blok.html`'e eklendi. Grail satırı kaydığı için videoları yeniden render edildi.
+- **Kalıp kararı:** yeni konu satırları = proje satırı düzeni + kendi canlı ürünümüzden gerçek ekran + (isteğe bağlı) gezinme videosu. Envato/IconScout alınmadı (ücretsiz yol).
+
+### Sıradaki iki satır hazır, onay bekliyor (sonnet ajanları, ızgaraya EKLENMEDİ)
+- `aday/fatura-c/` · "Fatura": telefon teklif belgesi (Siparişe Dönüştür / Doğrudan Fatura Kes düğmeleri), laptop satış faturası. Zemin koyu yeşil. Başlık "Teklif mi verdiniz, fatura mı kestiniz? / Aynı yerde." Kusur: telefonda üst düğme sırası sağdan kesik (ürünün kendi mobil düzeni). Düğmelere basılmadı; dönüşümün veriyi taşıdığı doğrulanmadı.
+- `aday/yazilim-c/` · "İşinize göre": telefon Üretim Takip Paneli, laptop Ürünler & Varyantlar. Zemin çivit. Başlık "Kumaşı, ayağı, ölçüsü nereye yazılacak? / Sizin işinize göre." Doğrulanmayan: "Hazır programlar koltuğu bilmez" genel iddia; madde simgeleri anlamla örtüşmüyor.
+- Ayrıntı her klasörün `NOT.md`'sinde. Onaylanırsa `P` dizisine girer (fur-crm girdisi gibi; slug ayrı olmalı, ör. `fur-crm-fatura`, ekranlar `ekran/<slug>[-m].webp`).
+- Bulut satırı açık: gerçek ürün ekranıyla anlatılamıyor, fotoğraf (Pexels) gerekir; indirme için Ömer'e sorulacak.
+
+### Kit dışı not
+Ömer (2026-12-21): "hizmetler sayfası da elden geçirilmeli, anasayfayla benzer olma durumu var." site-v2 işi; sosyal kit bitince ele alınacak, henüz bakılmadı.
