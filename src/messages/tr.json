@@ -5890,7 +5890,15 @@
       },
       "prompt": "Önce bir saatlik sohbet, yükümlülük yok.",
       "cta1": "Projenizi",
-      "cta2": "konuşalım."
+      "cta2": "konuşalım.",
+      "durations": {
+        "1": "1–3 gün",
+        "2": "1–2 gün",
+        "3": "3–7 gün",
+        "4": "1–3 hafta",
+        "5": "1 gün",
+        "6": "Aylık · sürekli"
+      }
     },
     "numbers": {
       "label": "Projeler",

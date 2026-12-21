@@ -281,6 +281,7 @@ export async function Industries() {
               <li key={i} className="about-step" data-focus-stop="" data-reveal="row" data-insight="" data-autoscroll-stop={step.stop} data-autoscroll-hold="0.6">
                 <div className="about-step__body">
                   <ProcessIcon step={i} />
+                  <p className="about-step__time">{t(`durations.${i + 1}`)}</p>
                   <h3 className="about-step__title">{steps(`${i + 1}.title`)}</h3>
                   <p className="about-step__clients">
                     {step.chips.map((chip, j) => (

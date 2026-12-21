@@ -4163,6 +4163,17 @@ html.hv2-active:has([data-scroll-loop]) {
   opacity: 0.55;
   transition: opacity var(--dur-med) var(--ease-out);
 }
+.hv2 .about-step__time {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.hv2 .about-step.is-active .about-step__time {
+  color: var(--white);
+}
 .hv2 .about-step__clients {
   display: flex;
   flex-wrap: wrap;
