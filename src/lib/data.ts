@@ -66,7 +66,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
 }
 
 export function getAllProjectSlugs(): string[] {
-  // aydin-transfer hem WORKS hem STORIES'te; tekrar sitemap'e cift girdi yaziyordu.
+  // Bir slug hem WORKS hem STORIES'te olursa sitemap'e cift girdi yazilmasin.
   return [...new Set([...WORKS.map((w) => w.slug), ...STORIES.map((s) => s.slug)])];
 }
 
@@ -1126,27 +1126,6 @@ export const WORKS: Work[] = [
   },
   {
     n: "50",
-    slug: "aydin-transfer",
-    title: "Aydın Transfer",
-    client: "Aydın Transfer",
-    kind: "Web Design · Transportation",
-    year: "2024",
-    role: "Design / Development / SEO",
-    tags: ["Transportation", "Transfer", "Booking", "KKTC"],
-    image: "story-02.jpg",
-    summary: "Airport transfer and VIP transportation service website.",
-    body: [
-      "Aydın Transfer için havalimanı transfer ve şehirlerarası ulaşım hizmetlerini sunan profesyonel bir web sitesi geliştirdik. Online rezervasyon, rota bilgileri ve fiyat hesaplama ile kullanıcı deneyimini ön plana çıkardık.",
-      "Yerel SEO optimizasyonu, WhatsApp entegrasyonu ve mobil öncelikli tasarım ile müşteri edinimini artırdık.",
-    ],
-    scope: "Web design, transportation, booking",
-    previews: {
-      desktop: '/assets/previews/desktop/aydin-transfer.webp',
-      mobile: '/assets/previews/mobile/aydin-transfer.webp',
-    },
-  },
-  {
-    n: "51",
     slug: "kardesler-taxi",
     title: "Kardeşler Taxi",
     client: "Kardeşler Taxi",
@@ -1166,7 +1145,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "52",
+    n: "51",
     slug: "sammys-hotel",
     title: "Sammys Hotel",
     client: "Sammys Hotel",
@@ -1188,7 +1167,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "53",
+    n: "52",
     slug: "all-pro-cyprus",
     title: "All Pro Cyprus",
     client: "All Pro Cyprus",
@@ -1210,7 +1189,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "54",
+    n: "53",
     slug: "alert-muhendislik",
     title: "Alert Mühendislik",
     client: "Alert Mühendislik",
@@ -1232,7 +1211,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "55",
+    n: "54",
     slug: "beton-store",
     title: "Beton Store",
     client: "Beton Store",
@@ -1253,7 +1232,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "56",
+    n: "55",
     slug: "virginia-ice-cream",
     title: "Virginia Ice Cream",
     client: "Virginia Ice Cream",
@@ -1275,7 +1254,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "57",
+    n: "56",
     slug: "welcome-pickups",
     title: "Welcome Pickups",
     client: "Welcome Pickups",
@@ -1295,7 +1274,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "58",
+    n: "57",
     slug: "odeme-takip-botu",
     title: "Ödeme Takip Botu",
     client: "Piton",
@@ -1312,7 +1291,7 @@ export const WORKS: Work[] = [
     scope: "Automation, backend, Telegram integration",
   },
   {
-    n: "59",
+    n: "58",
     slug: "deprem-erken-uyari",
     title: "Deprem Erken Uyarı",
     client: "Piton",
@@ -1329,7 +1308,7 @@ export const WORKS: Work[] = [
     scope: "Deep learning, time series, research",
   },
   {
-    n: "60",
+    n: "59",
     slug: "trafik-levha-okuma",
     title: "Trafik Levha Okuma",
     client: "Piton",
@@ -1346,7 +1325,7 @@ export const WORKS: Work[] = [
     scope: "Computer vision, classification pipeline, research",
   },
   {
-    n: "61",
+    n: "60",
     slug: "yuz-duygu-analizi",
     title: "Yüz Duygu Analizi",
     client: "Piton",
@@ -1363,7 +1342,7 @@ export const WORKS: Work[] = [
     scope: "Computer vision, real-time analysis, research",
   },
   {
-    n: "62",
+    n: "61",
     slug: "hava-goruntu-segmentasyonu",
     title: "Hava Görüntüsü Segmentasyonu",
     client: "Piton",
@@ -1380,7 +1359,7 @@ export const WORKS: Work[] = [
     scope: "Semantic segmentation, satellite imagery, research",
   },
   {
-    n: "63",
+    n: "62",
     slug: "contentflow-ai",
     title: "ContentFlow AI",
     client: "ContentFlow AI",
@@ -1397,7 +1376,7 @@ export const WORKS: Work[] = [
     scope: "SaaS product, AI content, prototype",
   },
   {
-    n: "64",
+    n: "63",
     slug: "social-pro",
     title: "Social Pro",
     client: "Social Pro",
@@ -1414,7 +1393,7 @@ export const WORKS: Work[] = [
     scope: "SaaS product, social media management, prototype",
   },
   {
-    n: "65",
+    n: "64",
     slug: "holly-trader",
     title: "Holly Trader",
     client: "Holly Trader",
@@ -1431,7 +1410,7 @@ export const WORKS: Work[] = [
     scope: "Fintech tool, analytics, prototype",
   },
   {
-    n: "66",
+    n: "65",
     slug: "emlak-sync",
     title: "Emlak Sync",
     client: "Emlak Sync",
@@ -1448,7 +1427,7 @@ export const WORKS: Work[] = [
     scope: "Listing sync, portal integrations, automation",
   },
   {
-    n: "67",
+    n: "66",
     slug: "dolmus-kontrol",
     title: "Dolmuş Güzergah Kontrol",
     client: "Piton",
@@ -1465,7 +1444,7 @@ export const WORKS: Work[] = [
     scope: "Automation, data processing, reporting",
   },
   {
-    n: "68",
+    n: "67",
     slug: "ekh-yapi",
     title: "EKH Yapı",
     client: "EKH Yapı",

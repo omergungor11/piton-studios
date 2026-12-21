@@ -45,7 +45,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "transportation",
     icon: "➔",
-    workSlugs: ["welcome-pickups", "kibris-lefkosa-taksi", "aydin-transfer", "kardesler-taxi", "jet-transfer-cyprus"],
+    workSlugs: ["welcome-pickups", "kibris-lefkosa-taksi", "kardesler-taxi", "jet-transfer-cyprus"],
     serviceSlugs: ["web-design", "web-app", "whatsapp-chatbot", "automation", "google-ads", "seo-geo"],
     faqIds: ["website-cost", "google-ads-vs-seo", "mobile-responsive", "automation-tools", "project-timeline"],
     blogSlugs: ["fast-website", "website-cost", "ai-automation-roi"],
@@ -77,7 +77,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "tourism",
     icon: "✈",
-    workSlugs: ["sammys-hotel", "welcome-pickups", "jet-transfer-cyprus", "aydin-transfer"],
+    workSlugs: ["sammys-hotel", "welcome-pickups", "jet-transfer-cyprus"],
     serviceSlugs: ["web-design", "web-app", "whatsapp-chatbot", "seo-geo", "google-ads", "maintenance-support"],
     faqIds: ["multilingual", "website-cost", "chatbot-on-site", "google-ads-vs-seo", "seo-included"],
     blogSlugs: ["multilingual-site", "website-cost", "seo-to-geo"],
