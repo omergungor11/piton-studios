@@ -60,9 +60,8 @@ export default async function ContactPage() {
             </ul>
             <nav aria-label={tp('socials')} className="inner-pages-socials">
               {SOCIALS.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d={SOCIAL_ICONS[s.label]} /></svg>
-                  {s.label}
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-tooltip-title={s.label}>
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d={SOCIAL_ICONS[s.label]} /></svg>
                 </a>
               ))}
             </nav>

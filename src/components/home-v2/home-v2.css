@@ -1961,6 +1961,14 @@ html.hv2-active:has([data-scroll-loop]) {
 .hv2 .footer__quick-links {
   justify-content: flex-end;
 }
+/* Sosyal: yalnız marka işareti (ad aria-label ve ipucunda). */
+.hv2 .footer__social-links {
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+.hv2 .footer__social-links a {
+  display: inline-flex;
+}
 .hv2 .footer__social-links a,
 .hv2 .footer__link {
   color: var(--white);

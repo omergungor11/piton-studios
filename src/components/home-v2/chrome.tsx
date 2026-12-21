@@ -4,6 +4,7 @@ import { Link, getPathname } from '@/i18n/navigation';
 import { MARK_LARGE } from '@/lib/brand-mark';
 import { SITE } from '@/lib/site';
 import { WHATSAPP_URL } from '@/components/v2/contact';
+import { SOCIAL_ICONS } from '@/components/home-v2/inner/social-icons';
 
 // /v2 prototipi: taslağın (piton-v2/solv) kabuk işaretlemesi. Sınıf adları, öznitelikler ve sıra taslakla aynı kalmalı:
 // runtime (./runtime) her şeyi seçiciyle bulur. Davranış runtime'dadır, burada değil.
@@ -175,13 +176,13 @@ export async function Footer() {
         <div className="footer__meta">
           <ul className="footer__social-links" data-reveal="fade">
             <li>
-              <a href={LINKEDIN} lang="en" target="_blank" rel="noopener">LinkedIn</a>
+              <a href={LINKEDIN} lang="en" target="_blank" rel="noopener" aria-label="LinkedIn" data-tooltip-title="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d={SOCIAL_ICONS.LinkedIn} /></svg></a>
             </li>
             <li>
-              <a href={INSTAGRAM} lang="en" target="_blank" rel="noopener">Instagram</a>
+              <a href={INSTAGRAM} lang="en" target="_blank" rel="noopener" aria-label="Instagram" data-tooltip-title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d={SOCIAL_ICONS.Instagram} /></svg></a>
             </li>
             <li>
-              <a href={BEHANCE} lang="en" target="_blank" rel="noopener">Behance</a>
+              <a href={BEHANCE} lang="en" target="_blank" rel="noopener" aria-label="Behance" data-tooltip-title="Behance"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d={SOCIAL_ICONS.Behance} /></svg></a>
             </li>
           </ul>
           <ul className="footer__quick-links" data-reveal="fade">
