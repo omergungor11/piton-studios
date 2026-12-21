@@ -1,0 +1,19 @@
+{
+  "paket": "hizmetler",
+  "ozet": "Hizmet detayındaki 'Bunlara da ihtiyacınız olabilir' ve 'İlgili çözümler' bölümleri anasayfadaki hizmet satırlarının diliyle (numara, başlık, metin, ok, hover çizgisi) tek bölüm olarak yeniden kuruldu; metin taşmıyor, dar ekranda alt alta iniyor. Web Tasarım, Mobil Uygulama, SEO & GEO detayları ile liste sayfası ve bütçe cetveli anasayfa diliyle uyumlu bulundu, başka kopma görülmedi. Küreli kapak ve istatistikler karar bekliyor.",
+  "bulgular": [
+    {
+      "sayfa": "/tr/hizmetler/web-tasarim",
+      "baslik": "Bunlara da ihtiyacınız olabilir + İlgili çözümler",
+      "sorun": "İlk liste çıplak satırlardı (numara/hover yok), açıklama sağ kenardan taşıp kesilebiliyordu; 'İlgili çözümler' başlığı farklı boyut ve hizadaydı, iki liste birbirine bağlanmıyordu.",
+      "cozum": "Tek bölüm, tek satır dili: numara + başlık + metin + ok, hover'da üst çizgi çiziliyor ve başlık kayıyor; çözümler küçük bir grup etiketi altında aynı satırlarla devam ediyor. Metin sarılıyor, dar ekranda başlığın altına iniyor. Anasayfa ölçüleriyle (başlık boyutu, metin 18px/0,75 opaklık, çizgi) hizalandı; pasif başlık opaklığı 0,5.",
+      "once": "01-ilgili-once.jpeg",
+      "sonra": "01-ilgili-sonra.jpeg"
+    }
+  ],
+  "karar_bekleyen": [
+    "/tr/hizmetler liste sayfası hâlâ uzun küreli kapakla açılıyor; diğer iç sayfalar kapaksız. Değiştirilmedi.",
+    "Hizmet detayındaki istatistikler ('8–16 hafta', '30+ teslim edilen site' gibi) dokunulmadı; gerçekliği Ömer'in onayına bağlı."
+  ],
+  "ana_oturuma": []
+}

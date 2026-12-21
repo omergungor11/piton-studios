@@ -1,0 +1,63 @@
+{
+  "paket": "hareket",
+  "ozet": "Hakkımızda ve İletişim sayfalarına anasayfanın giriş hareketleri bağlandı. Önceden çoğu öğe ekrana aniden geliyordu, ilk ekrandakiler de yükleme perdesinin arkasında oynayıp görünmeden bitiyordu. Şimdi öğeler sayfa açıldıktan sonra sırayla geliyor, rakamlar sayıyor, yıllar kaydırdıkça ilerleyen bir çizgiyle okunuyor, formda odak ve gönderim durumu yumuşak geri bildirim veriyor. Süreler ve eğriler anasayfayla aynı; kaydırmayı kilitleyen ya da uzatan bir şey yok.",
+  "bulgular": [
+    {
+      "sayfa": "/tr/hakkinda",
+      "baslik": "Açılış: cümle, metin ve rakamlar",
+      "sorun": "Açılıştaki cümle, metin ve dört rakam yükleme perdesinin arkasında beliriyordu; perde açıldığında her şey hareketsiz duruyordu. Rakamlar düz yazıydı.",
+      "cozum": "Perde açılınca başlığın hemen ardından cümle, metin ve rakamlar sırayla yukarı kayarak geliyor; rakamlar 0'dan gerçek değerlerine sayıyor (68 proje, 7 disiplin, 6 yıl, 42 müşteri; değerler sitenin verisinden geliyor).",
+      "once": "01-acilis-once.mp4",
+      "sonra": "01-acilis-sonra.mp4"
+    },
+    {
+      "sayfa": "/tr/hakkinda",
+      "baslik": "Yıllar: ilerleyen zaman çizgisi",
+      "sorun": "Yıllar sırayla geliyordu ama ekran görüntüleri aniden beliriyordu; listenin bir zaman akışı olduğu hissedilmiyordu.",
+      "cozum": "Her yılın üst çizgisi kaydırdıkça soldan sağa doluyor (anasayfadaki Süreç bölümünün ilerleme çizgisiyle aynı). Ekran görüntüleri aşağıdan yukarı açılan bir maskeyle geliyor.",
+      "once": "02-yillar-once.mp4",
+      "sonra": "02-yillar-sonra.mp4"
+    },
+    {
+      "sayfa": "/tr/hakkinda",
+      "baslik": "Altı alan: sırayla gelen kutular ve sayılar",
+      "sorun": "Altı çalışma alanı hiçbir giriş hareketi olmadan bir anda görünüyordu.",
+      "cozum": "Alanlar anasayfadaki satırlar gibi kısa aralıklarla sırayla geliyor; her alanın proje sayısı 0'dan sayıyor. Sayarken yanındaki \"proje\" yazısı kaymıyor.",
+      "once": "03-alanlar-once.mp4",
+      "sonra": "03-alanlar-sonra.mp4"
+    },
+    {
+      "sayfa": "/tr/hakkinda",
+      "baslik": "Dört söz ve müşteri adları",
+      "sorun": "Dört söz aniden beliriyordu; müşteri adları tek blok hâlinde geliyordu.",
+      "cozum": "Sözler sırayla geliyor. Müşteri adları okuma sırasıyla tek tek geliyor; liste sayılıyormuş gibi okunuyor.",
+      "once": "04-sozler-markalar-once.mp4",
+      "sonra": "04-sozler-markalar-sonra.mp4"
+    },
+    {
+      "sayfa": "/tr/iletisim",
+      "baslik": "İletişim açılışı",
+      "sorun": "Başlık dışında her şey (giriş cümlesi, kanallar, form) perde açıldığında hareketsiz duruyordu.",
+      "cozum": "Perde açılınca giriş cümlesi, iletişim kanalları ve form alanları ekrandaki yerlerine göre yukarıdan aşağı sırayla geliyor (yaklaşık 1 saniye). Telefonda ekranın altında kalan form, kaydırınca geliyor.",
+      "once": "05-iletisim-acilis-once.mp4",
+      "sonra": "05-iletisim-acilis-sonra.mp4"
+    },
+    {
+      "sayfa": "/tr/iletisim",
+      "baslik": "Form: odak ve gönderim durumu",
+      "sorun": "Alana tıklayınca alt çizgi aniden kalınlaşıyordu; hata mesajı ve \"Gönderildi\" bloğu aniden beliriyordu.",
+      "cozum": "Yazılan alanın alt çizgisi soldan sağa koyulaşıyor (son hâli eskisiyle aynı). Hata satırı ve teşekkür bloğu yumuşakça yukarı kayarak geliyor. Yazarken başka hiçbir şey kıpırdamıyor. Kayıt sahte gönderimle alındı, e-posta gitmedi.",
+      "once": "06-form-once.mp4",
+      "sonra": "06-form-sonra.mp4"
+    }
+  ],
+  "karar_bekleyen": [
+    "Müşteri adlarını akan bir şerit yapmadım: mevcut yerleşim alt alta sarılan bir liste, şerit hâli yerleşimi değiştirirdi. İstenirse ayrıca yapılabilir.",
+    "Rakamlar ve yıl çizgileri, bölüm ekrandan tamamen çıkıp geri gelince yeniden oynuyor (anasayfadaki tüm girişler de böyle). Tek sefer oynasın istenirse kolay."
+  ],
+  "ana_oturuma": [
+    "Motor, kapaksız açılan iç sayfalarda (Hakkımızda, İletişim, Fiyatlar, SSS, Süreç, Projeler) ilk ekranın data-reveal girişlerini yükleme perdesinin altında oynatıyor; perde açılınca öğeler hareketsiz. Bu iki sayfada inner/arrival.ts ile çözüldü; diğer açılışlar da aynı yardımcıyı kullanabilir.",
+    "Motorun data-reveal sözlüğünde 'rise' yok (yalnız eski site CSS'inde var), bu yüzden data-reveal=\"rise\" taşıyan öğeler v2'de hareketsiz beliriyordu. Hakkımızda'dakiler 'row'a çevrildi; şu an home-v2 içinde başka 'rise' kalmadı, yeni sayfalarda kullanılmamalı.",
+    "Sayfalar arası tıklama geliştirmede tam sayfa yenilemesi yapıyor (RuntimeHost yeniden mount'ta reload); istemci içi geçiş yolu bu iki sayfada denenemedi."
+  ]
+}

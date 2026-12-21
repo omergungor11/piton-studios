@@ -1,0 +1,11 @@
+{
+  "paket": "blog",
+  "ozet": "Blog listesi sıradan bir blog şablonu gibiydi: hap şeklinde konu düğmeleri, ufak küçük resimli yazı satırları. Şimdi başlık, ince çizgili konu sekmeleri, büyük öne çıkan yazı ve anasayfadaki hizmet satırlarının ritmindeki yazı satırlarıyla anasayfanın diliyle konuşuyor. Aynı satır düzeni yazı sonundaki ilgili yazılarda ve sıradaki yazı bloğunda da kullanıldı.",
+  "bulgular": [
+    { "sayfa": "/tr/blog", "baslik": "Açılış: konu süzgeci ve öne çıkan yazı", "sorun": "Konular hap şeklinde düğmelerdi, altında ayrı bir 'Diğer konular' bağlantısı vardı; öne çıkan yazının görseli ve metni sıkışıktı. Anasayfada olmayan bir çip dili vardı.", "cozum": "Konular başlığın altında ince çizgi üzerinde düz metin sekmeleri oldu (seçili olan altı çizili), 'Diğer konular' aynı satıra alındı. Yazı sayısı sağa hizalandı. Öne çıkan yazı eşit iki sütunda, görsel sınırlandı.", "once": "01-liste-acilis-once.jpeg", "sonra": "01-liste-acilis-sonra.jpeg" },
+    { "sayfa": "/tr/blog", "baslik": "Yazı satırları", "sorun": "Küçük görsel solda, başlık orta boyda; satır oranı anasayfadaki hizmet satırlarına benzemiyordu.", "cozum": "Tarih ve okuma süresi sol sütuna, büyük başlık ve açıklama ortaya, görsel sağa alındı; satırlar daha geniş aralıklı, üzerine gelince görsel hafifçe büyüyor, diğer satırlar sönüyor.", "once": "02-liste-satirlar-once.jpeg", "sonra": "02-liste-satirlar-sonra.jpeg" },
+    { "sayfa": "/tr/blog/ajans-mi-freelancer-mi", "baslik": "Yazı sonu: sıradaki ve ilgili yazılar", "sorun": "Sıradaki yazı sadece metindi, ilgili yazı satırları küçük ve sıradandı.", "cozum": "Sıradaki yazı büyük başlık ve sağda görselle verildi; ilgili yazılar yeni satır düzenini kullanıyor. Yazı sayfasındaki etiketler de yeni düz sekme diline geçti.", "once": "04-yazi-ilgili-once.jpeg", "sonra": "04-yazi-ilgili-sonra.jpeg" }
+  ],
+  "karar_bekleyen": ["Yazı başlığı (3,75 rem'e kadar) anasayfadaki dev başlıklardan küçük; uzun başlıklar taşmasın diye bilerek böyle bırakıldı. Büyütmek ister misiniz?", "Yazı sayfasının açılışı (başlık + görsel) bu turda değişmedi."],
+  "ana_oturuma": []
+}

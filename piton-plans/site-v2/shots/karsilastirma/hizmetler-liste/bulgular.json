@@ -1,0 +1,67 @@
+{
+  "paket": "hizmetler-liste",
+  "ozet": "Hizmetler sayfası C · Şema yönüyle yeniden kuruldu, ardından Ömer'in geri bildirimiyle sadeleştirildi: evre kavramı (Kur/Bağla/Büyüt/Sürdür) ve ısı haritası tamamen kaldırıldı. Sayfa artık şöyle: kısa açılış, 18 hizmetin SERVICES sırasıyla tek kesintisiz çizgi üzerinde dizildiği ve kaydırdıkça yana akan şema, yandan açılan hizmet çekmecesi, 18 satırlık sade dizin ve kapanış. Telefonda şema dikey zaman çizgisine, çekmece alttan açılan bir panele dönüşüyor.",
+  "bulgular": [
+    {
+      "sayfa": "/tr/hizmetler",
+      "baslik": "Açılış anasayfanın kopyasıydı",
+      "sorun": "Sayfa uzun bir küre kapağıyla açılıyordu ve ilk ekran anasayfadan ayırt edilemiyordu.",
+      "cozum": "Kapaksız kısa açılış: büyük başlık, '18 hizmet, tek ekip. Web sitesinden yapay zekâya, hepsi tek çizgide.' cümlesi, kaydırma ipucu ve 'Düz dizine geçin' bağlantısı. Evre satırı yok. Arka plan tasarımı ana oturumda yapılacak.",
+      "once": "once-1440-ilk-ekran.jpeg",
+      "sonra": "sonra-1440-ilk-ekran.jpeg"
+    },
+    {
+      "sayfa": "/tr/hizmetler",
+      "baslik": "Hizmet listesi anasayfa bölümünün aynısıydı",
+      "sorun": "Liste anasayfadaki hizmetler bölümünün birebir kopyasıydı; hizmetler arasındaki bağ görünmüyordu.",
+      "cozum": "Yatay şema: 18 hizmet 01'den 18'e tek çizgi üzerinde, yukarı ve aşağı dönüşümlü düğümlerle diziliyor. Kaydırdıkça sahne yana akıyor, çizgi ve dallar çiziliyor. Altta ince bir ilerleme çizgisi ve öndeki hizmet gösteriliyor ('09 / 18 · Otomasyon'). Kaydırma bitince çizgi tamamlanıyor ve 18 düğümün hepsi yanıyor.",
+      "once": "once-1440-liste-orta.jpeg",
+      "sonra": "sonra-1440-sema-orta.jpeg"
+    },
+    {
+      "sayfa": "/tr/hizmetler",
+      "baslik": "Ayrıntı için sayfa değiştirmek gerekiyordu",
+      "sorun": "Kapsamı, kullanılan teknolojiyi ve fiyatı görmek için detay sayfasına gitmek gerekiyordu.",
+      "cozum": "Düğüme tıklayınca yandan bir çekmece açılıyor: '13 / 18' etiketi, açıklama, kapsam, katmanlı teknoloji yığını, varsa fiyat ve detay sayfası düğmesi. Esc, kapat düğmesi ya da arka plana tıklama çekmeceyi kapatıyor ve odak düğüme dönüyor; Tab çekmecenin içinde dönüyor. Telefonda çekmece alttan açılıyor.",
+      "once": "once-1440-liste-orta.jpeg",
+      "sonra": "sonra-1440-cekmece.jpeg"
+    },
+    {
+      "sayfa": "/tr/hizmetler",
+      "baslik": "Hızlı tarama için düz liste",
+      "sorun": "Tüm hizmetleri tek bakışta görmenin bir yolu yoktu.",
+      "cozum": "18 satırlık sade dizin: numara, ad, kısa açıklama, fiyat bandı ya da 'Kapsama göre teklif', detay bağlantısı. Süzgeç ve evre etiketi yok.",
+      "once": "once-1440-liste-orta.jpeg",
+      "sonra": "sonra-1440-liste-orta.jpeg"
+    },
+    {
+      "sayfa": "/tr/hizmetler",
+      "baslik": "Telefon görünümü",
+      "sorun": "Yatay şema 390 px genişlikte okunamaz.",
+      "cozum": "899 px ve altında şema, başında kırmızı bir halka olan dikey zaman çizgisine dönüşüyor. Yatay taşma yok (scrollWidth 390).",
+      "once": "once-1440-ilk-ekran.jpeg",
+      "sonra": "sonra-390-sema.jpeg"
+    },
+    {
+      "sayfa": "/tr/hizmetler",
+      "baslik": "Azaltılmış hareket",
+      "sorun": "Hareket kapatıldığında içerik eksik kalmamalı.",
+      "cozum": "prefers-reduced-motion ya da .hv2.reduce-motion açıkken şema dikey düzende, çizgiler çizilmiş ve 18 düğüm görünür halde açılıyor; ilerleme çizgisi gizleniyor.",
+      "once": "once-1440-ilk-ekran.jpeg",
+      "sonra": "sonra-1440-reduced-motion.jpeg"
+    }
+  ],
+  "karar_bekleyen": [
+    "Açılış cümlesi yeni yazıldı ve onay bekliyor: tr '18 hizmet, tek ekip. Web sitesinden yapay zekâya, hepsi tek çizgide.', en '18 services, one team. From websites to AI, all on one line.', ru '18 услуг, одна команда. От сайта до ИИ — всё на одной линии.'",
+    "Kapanış metni değişti: tr 'Nereden başlayalım? Birlikte konuşalım.' (eski metin evreye atıf yapıyordu).",
+    "Açılışın arka planı ana oturumda yapılacak. Açılış bölümü .home-about.home-about--direct (shell.tsx Opening direct, id=\"about\"), içerik kabı .inner-services-open."
+  ],
+  "ana_oturuma": [
+    "Değişen dosyalar: inner/services-page.tsx, inner/services-schema.tsx, inner/services-motion.tsx, inner/services-list.css, messages/v2/inner/{tr,en,ru}.json (yalnızca services bölümü).",
+    "Silinen dosyalar: src/lib/service-phases.ts, inner/services-catalog.tsx. Dizin artık sunucuda services-page.tsx içinde render ediliyor.",
+    "Silinen mesaj anahtarları (3 dil): phasesLabel, phaseCount, phases, rail, stack, stackTitle, stackText, stackCaption, tech, techCount, all, filter, clearTool, shown, shownTool, phase.",
+    "budget-ruler.tsx yerinde kaldı (pricing-page kullanıyor). PRICE_KEY değişmedi.",
+    "Çekmece açıkken detay sayfasına gidip tarayıcının geri tuşuyla dönülünce çekmece açık kalıyordu; pagehide anında kapatılarak düzeltildi.",
+    "gecis.mp4: üstten şemanın sonuna kadar 9 saniyelik kaydırma kaydı (yeni sürüm)."
+  ]
+}

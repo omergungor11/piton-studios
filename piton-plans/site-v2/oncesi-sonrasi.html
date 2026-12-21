@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piton site-v2 · iç sayfalar öncesi / sonrası</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../src/components/home-v2/fonts/Outfit-latin.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Outfit;src:url(../../src/components/home-v2/fonts/Outfit-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02AF,U+1E00-1EFF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0b0b0b;color:#f4f2ee;font:16px/1.55 Outfit,system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;padding:14px 32px;background:rgba(11,11,11,.86);backdrop-filter:blur(14px);border-bottom:1px solid #222}
+nav a{color:#f4f2ee;text-decoration:none;padding:8px 14px;border:1px solid #333;border-radius:999px;font-size:14px}
+nav a:hover{background:#f4f2ee;color:#0b0b0b}
+.top{padding:72px 32px 40px;max-width:1100px}
+.top h1{font-size:clamp(40px,6vw,88px);line-height:1;font-weight:400;letter-spacing:-.03em;margin:0 0 20px}
+.top p{color:#a9a6a0;font-size:19px;max-width:760px;margin:0}
+section{padding:64px 32px;border-top:1px solid #222}
+section>header{max-width:980px;margin-bottom:40px}
+.n{color:#B71727;font-size:14px;letter-spacing:.12em;margin:0}
+h2{font-size:clamp(32px,4vw,60px);font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:6px 0 16px}
+.ozet{color:#c9c6c0;font-size:19px;margin:0}
+article{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:32px;padding:32px 0;border-top:1px solid #1d1d1d}
+.k{color:#8a8782;font-size:13px;margin:0}.k a{color:inherit}
+h3{font-size:26px;font-weight:500;line-height:1.15;margin:8px 0 14px}
+.txt p{margin:0 0 12px;color:#c9c6c0}.txt b{display:block;color:#8a8782;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0}figcaption{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a8782;margin-bottom:8px}
+figure:last-child figcaption{color:#f4f2ee}
+figure video{display:block;width:100%;border-radius:10px;border:1px solid #2a2a2a;background:#000}
+figure img{display:block;width:100%;border-radius:10px;border:1px solid #2a2a2a}
+figure.none div{aspect-ratio:16/10;display:grid;place-items:center;border:1px dashed #333;border-radius:10px;color:#666}
+.karar{margin-top:24px;padding:24px 28px;border:1px solid #B71727;border-radius:14px;max-width:980px}
+.karar h4{margin:0 0 10px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#ef4b58}
+.karar ul{margin:0;padding-left:20px;color:#e6e3dd}.karar li{margin:6px 0}
+@media(max-width:1000px){article{grid-template-columns:1fr}.pair{grid-template-columns:1fr}}
+</style></head><body>
+<nav><a href="#blog">Blog <span style="opacity:.5">3</span></a><a href="#hakkimizda">Hakkımızda <span style="opacity:.5">4</span></a><a href="#hizmetler">Hizmetler <span style="opacity:.5">1</span></a><a href="#hizmetler-liste">hizmetler-liste <span style="opacity:.5">7</span></a><a href="#projeler">Projeler <span style="opacity:.5">3</span></a><a href="#sayfalar">Fiyatlar · SSS · İletişim · Süreç <span style="opacity:.5">5</span></a><a href="#landing">Sektör · Çözüm · Şehir <span style="opacity:.5">8</span></a><a href="#hukuki">Hukuki · 404 <span style="opacity:.5">4</span></a><a href="#hareket">Hareket ve kaydırma <span style="opacity:.5">6</span></a></nav>
+<div class="top"><h1>İç sayfalar<br>öncesi / sonrası</h1>
+<p>Her sayfa grubunu ayrı bir agent anasayfayla yan yana inceledi, koptuğu yerleri düzeltti. Soldaki görüntü düzeltmeden önce, sağdaki sonra; ikisi de gerçek sayfadan alındı. Görüntüye tıklayınca tam boyut açılır, adres satırı canlı sayfaya gider (dev server açıkken).</p></div>
+
+<section id="blog">
+  <header><p class="n">01</p><h2>Blog</h2><p class="ozet">Blog listesi sıradan bir blog şablonu gibiydi: hap şeklinde konu düğmeleri, ufak küçük resimli yazı satırları. Şimdi başlık, ince çizgili konu sekmeleri, büyük öne çıkan yazı ve anasayfadaki hizmet satırlarının ritmindeki yazı satırlarıyla anasayfanın diliyle konuşuyor. Aynı satır düzeni yazı sonundaki ilgili yazılarda ve sıradaki yazı bloğunda da kullanıldı.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/blog" target="_blank">/tr/blog</a></p>
+      <h3>Açılış: konu süzgeci ve öne çıkan yazı</h3>
+      <p><b>Sorun</b> Konular hap şeklinde düğmelerdi, altında ayrı bir 'Diğer konular' bağlantısı vardı; öne çıkan yazının görseli ve metni sıkışıktı. Anasayfada olmayan bir çip dili vardı.</p>
+      <p><b>Çözüm</b> Konular başlığın altında ince çizgi üzerinde düz metin sekmeleri oldu (seçili olan altı çizili), 'Diğer konular' aynı satıra alındı. Yazı sayısı sağa hizalandı. Öne çıkan yazı eşit iki sütunda, görsel sınırlandı.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/blog/01-liste-acilis-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/blog/01-liste-acilis-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/blog/01-liste-acilis-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/blog/01-liste-acilis-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">02 · <a href="http://localhost:3000/tr/blog" target="_blank">/tr/blog</a></p>
+      <h3>Yazı satırları</h3>
+      <p><b>Sorun</b> Küçük görsel solda, başlık orta boyda; satır oranı anasayfadaki hizmet satırlarına benzemiyordu.</p>
+      <p><b>Çözüm</b> Tarih ve okuma süresi sol sütuna, büyük başlık ve açıklama ortaya, görsel sağa alındı; satırlar daha geniş aralıklı, üzerine gelince görsel hafifçe büyüyor, diğer satırlar sönüyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/blog/02-liste-satirlar-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/blog/02-liste-satirlar-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/blog/02-liste-satirlar-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/blog/02-liste-satirlar-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">03 · <a href="http://localhost:3000/tr/blog/ajans-mi-freelancer-mi" target="_blank">/tr/blog/ajans-mi-freelancer-mi</a></p>
+      <h3>Yazı sonu: sıradaki ve ilgili yazılar</h3>
+      <p><b>Sorun</b> Sıradaki yazı sadece metindi, ilgili yazı satırları küçük ve sıradandı.</p>
+      <p><b>Çözüm</b> Sıradaki yazı büyük başlık ve sağda görselle verildi; ilgili yazılar yeni satır düzenini kullanıyor. Yazı sayfasındaki etiketler de yeni düz sekme diline geçti.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/blog/04-yazi-ilgili-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/blog/04-yazi-ilgili-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/blog/04-yazi-ilgili-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/blog/04-yazi-ilgili-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>Yazı başlığı (3,75 rem'e kadar) anasayfadaki dev başlıklardan küçük; uzun başlıklar taşmasın diye bilerek böyle bırakıldı. Büyütmek ister misiniz?</li><li>Yazı sayfasının açılışı (başlık + görsel) bu turda değişmedi.</li></ul></div>
+</section>
+<section id="hakkimizda">
+  <header><p class="n">02</p><h2>Hakkımızda</h2><p class="ozet">Hakkımızda sayfası artık anasayfanın bölümlerini sırayla tekrar etmiyor: küreli kapak, muhatap figürü, proje carousel'i ve hizmet listesi çıkarıldı. Sayfa stüdyonun kendi verisiyle kuruldu: rakamlar, yıl yıl gerçek ekran görüntüleri, altı alan, dört söz, nerede çalışıyoruz ve birlikte çalıştığımız markalar.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/hakkinda" target="_blank">/tr/hakkinda</a></p>
+      <h3>Açılış</h3>
+      <p><b>Sorun</b> Uzun küreli kapak, küredeki cümle ve beyaza açılma anasayfanın birebir kopyasıydı; sayfanın asıl içeriği çok aşağıdaydı.</p>
+      <p><b>Çözüm</b> Küresiz, doğrudan açık yüzeyle açılış (projeler sayfasındaki gibi): büyük başlık, 2021'den beri cümlesi, kısa tanıtım metni ve dört rakam ilk ekranda.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hakkimizda/01-kapak-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hakkimizda/01-kapak-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hakkimizda/01-kapak-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hakkimizda/01-kapak-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">02 · <a href="http://localhost:3000/tr/hakkinda" target="_blank">/tr/hakkinda</a></p>
+      <h3>Yıllar</h3>
+      <p><b>Sorun</b> Yıllar yatay adım olarak ve yalnızca proje adı metniyle geçiyordu; stüdyonun gerçek işi görünmüyordu.</p>
+      <p><b>Çözüm</b> Her yıl bir satır: yıl, o yılın notu, proje sayısı ve o yılın işlerinden üç gerçek ekran görüntüsü (tıklanınca proje sayfası).</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hakkimizda/02-degerler-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hakkimizda/02-degerler-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hakkimizda/02-yillar-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hakkimizda/02-yillar-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">03 · <a href="http://localhost:3000/tr/hakkinda" target="_blank">/tr/hakkinda</a></p>
+      <h3>Çalışma alanları</h3>
+      <p><b>Sorun</b> Altı alan düz metin ve rakamlar çıplak bir liste olarak sayfanın sonunda sıkışıktı, rakamlar başlıkla çakışıyordu.</p>
+      <p><b>Çözüm</b> Altı alan 3x2 ızgarada, her birinde o alandaki proje sayısı büyük rakamla; başlık ve metin anasayfa ölçülerinde.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hakkimizda/03-alanlar-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hakkimizda/03-alanlar-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hakkimizda/03-alanlar-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hakkimizda/03-alanlar-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">04 · <a href="http://localhost:3000/tr/hakkinda" target="_blank">/tr/hakkinda</a></p>
+      <h3>Nerede ve kimlerle</h3>
+      <p><b>Sorun</b> Müşteri adları tek satırlık virgüllü metindi; yeri belirten bir bölüm yoktu. Sayfa muhatap figürüyle bitiyordu (anasayfanın aynısı).</p>
+      <p><b>Çözüm</b> KKTC ve Türkiye bölümü ve müşteri adları büyük yazıyla, kalan marka sayısı veriden hesaplanarak. Figür ve carousel kaldırıldı, sayfa tek eylemle (WhatsApp) kapanıyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hakkimizda/03-alanlar-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hakkimizda/03-alanlar-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hakkimizda/04-nerede-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hakkimizda/04-nerede-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>Yön: kapak ve küre kaldırıldı, anasayfadan hiçbir bölüm birebir tekrar edilmiyor (figür, carousel, hizmet listesi yok). İstersen sayfanın sonuna muhatap figürü geri konabilir.</li><li>Nerede bölümündeki cümle (yerel işletmelerle KKTC ve Türkiye'de, uluslararası müşterilerle uzaktan) mevcut hikâye metnine dayanıyor; ofis adresi yazılmadı. Doğru mu?</li></ul></div>
+</section>
+<section id="hizmetler">
+  <header><p class="n">03</p><h2>Hizmetler</h2><p class="ozet">Hizmet detayındaki 'Bunlara da ihtiyacınız olabilir' ve 'İlgili çözümler' bölümleri anasayfadaki hizmet satırlarının diliyle (numara, başlık, metin, ok, hover çizgisi) tek bölüm olarak yeniden kuruldu; metin taşmıyor, dar ekranda alt alta iniyor. Web Tasarım, Mobil Uygulama, SEO &amp; GEO detayları ile liste sayfası ve bütçe cetveli anasayfa diliyle uyumlu bulundu, başka kopma görülmedi. Küreli kapak ve istatistikler karar bekliyor.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/hizmetler/web-tasarim" target="_blank">/tr/hizmetler/web-tasarim</a></p>
+      <h3>Bunlara da ihtiyacınız olabilir + İlgili çözümler</h3>
+      <p><b>Sorun</b> İlk liste çıplak satırlardı (numara/hover yok), açıklama sağ kenardan taşıp kesilebiliyordu; 'İlgili çözümler' başlığı farklı boyut ve hizadaydı, iki liste birbirine bağlanmıyordu.</p>
+      <p><b>Çözüm</b> Tek bölüm, tek satır dili: numara + başlık + metin + ok, hover'da üst çizgi çiziliyor ve başlık kayıyor; çözümler küçük bir grup etiketi altında aynı satırlarla devam ediyor. Metin sarılıyor, dar ekranda başlığın altına iniyor. Anasayfa ölçüleriyle (başlık boyutu, metin 18px/0,75 opaklık, çizgi) hizalandı; pasif başlık opaklığı 0,5.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hizmetler/01-ilgili-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler/01-ilgili-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hizmetler/01-ilgili-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler/01-ilgili-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>/tr/hizmetler liste sayfası hâlâ uzun küreli kapakla açılıyor; diğer iç sayfalar kapaksız. Değiştirilmedi.</li><li>Hizmet detayındaki istatistikler ('8–16 hafta', '30+ teslim edilen site' gibi) dokunulmadı; gerçekliği Ömer'in onayına bağlı.</li></ul></div>
+</section>
+<section id="hizmetler-liste">
+  <header><p class="n">04</p><h2>hizmetler-liste</h2><p class="ozet">Hizmetler sayfası C · Şema yönüyle yeniden kuruldu. Küre kapak, anasayfa hizmetler kopyası, bütçe cetveli ve Adımlar kaldırıldı. Yerine kısa açılış ve dört evre, kaydırdıkça yana akan ve çizgisi kendi kendine çizilen şema, yandan açılan hizmet çekmecesi, teknoloji × evre ısı haritası ve süzülebilir 18 hizmetlik dizin geldi. Telefonda şema dikey zaman çizgisine, çekmece alttan açılan bir panele dönüşüyor.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/hizmetler" target="_blank">/tr/hizmetler</a></p>
+      <h3>Açılış anasayfanın kopyasıydı</h3>
+      <p><b>Sorun</b> Sayfa uzun bir küre kapağıyla açılıyordu ve ilk ekran anasayfadan ayırt edilemiyordu.</p>
+      <p><b>Çözüm</b> Kapaksız kısa açılış: büyük başlık, 'Bir işin yolculuğu. Dört evre, 18 hizmet.' ve evre başına hizmet sayısını gösteren dört satır (Kur 7, Bağla 6, Büyüt 3, Sürdür 2). Satırlar şemadaki ilgili evreye götürüyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hizmetler-liste/once-1440-ilk-ekran.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/once-1440-ilk-ekran.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hizmetler-liste/sonra-1440-ilk-ekran.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/sonra-1440-ilk-ekran.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">02 · <a href="http://localhost:3000/tr/hizmetler" target="_blank">/tr/hizmetler</a></p>
+      <h3>Hizmet listesi anasayfa bölümünün aynısıydı</h3>
+      <p><b>Sorun</b> Liste anasayfadaki hizmetler bölümünün birebir kopyasıydı; hizmetler arasındaki ilişki görünmüyordu.</p>
+      <p><b>Çözüm</b> Yatay şema: kaydırdıkça sahne yana akıyor, orta çizgi ve dallar kaydırmayla çiziliyor, altta evre rayı ilerlemeyi gösteriyor. Her düğümde hizmetin sahne görseli, numarası ve adı var.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hizmetler-liste/once-1440-liste-orta.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/once-1440-liste-orta.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hizmetler-liste/sonra-1440-sema-orta.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/sonra-1440-sema-orta.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">03 · <a href="http://localhost:3000/tr/hizmetler" target="_blank">/tr/hizmetler</a></p>
+      <h3>Ayrıntı için sayfa değiştirmek gerekiyordu</h3>
+      <p><b>Sorun</b> Kapsamı, kullanılan teknolojiyi ve fiyatı görmek için detay sayfasına gitmek gerekiyordu.</p>
+      <p><b>Çözüm</b> Düğüme tıklayınca yandan bir çekmece açılıyor: açıklama, kapsam, katmanlı teknoloji yığını, varsa fiyat ve detay sayfası düğmesi. Esc, kapat düğmesi ya da arka plana tıklama çekmeceyi kapatıyor ve odak düğüme geri dönüyor; Tab çekmecenin içinde dönüyor. Telefonda çekmece alttan açılıyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hizmetler-liste/once-1440-liste-orta.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/once-1440-liste-orta.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hizmetler-liste/sonra-1440-cekmece.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/sonra-1440-cekmece.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">04 · <a href="http://localhost:3000/tr/hizmetler" target="_blank">/tr/hizmetler</a></p>
+      <h3>Teknoloji ve hizmet ilişkisi görünmüyordu</h3>
+      <p><b>Sorun</b> Hangi teknolojinin hangi hizmetlerde kullanıldığı sayfada yer almıyordu.</p>
+      <p><b>Çözüm</b> Isı haritası (en az 3 hizmette geçen teknolojiler × 4 evre) doğrudan veriden hesaplanıyor. Bir satıra tıklayınca dizin o teknolojiyi kullanan hizmetlere süzülüyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hizmetler-liste/once-1440-liste-orta.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/once-1440-liste-orta.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hizmetler-liste/sonra-1440-yigin.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/sonra-1440-yigin.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">05 · <a href="http://localhost:3000/tr/hizmetler" target="_blank">/tr/hizmetler</a></p>
+      <h3>Hızlı tarama için düz liste</h3>
+      <p><b>Sorun</b> Tüm hizmetleri tek bakışta görüp karşılaştırmanın bir yolu yoktu.</p>
+      <p><b>Çözüm</b> Evreye ve teknolojiye göre süzülebilen 18 hizmetlik dizin: numara, ad, evre, kısa açıklama, fiyat ya da 'Kapsama göre teklif', detay bağlantısı. Süzme sonucu ekran okuyucuya bildiriliyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hizmetler-liste/once-1440-liste-orta.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/once-1440-liste-orta.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hizmetler-liste/sonra-1440-dizin-suzgec.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/sonra-1440-dizin-suzgec.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">06 · <a href="http://localhost:3000/tr/hizmetler" target="_blank">/tr/hizmetler</a></p>
+      <h3>Telefon görünümü</h3>
+      <p><b>Sorun</b> Yatay şema 390 px genişlikte okunamaz.</p>
+      <p><b>Çözüm</b> 899 px ve altında şema dikey zaman çizgisine dönüşüyor. Yatay taşma yok (scrollWidth 390).</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hizmetler-liste/once-1440-ilk-ekran.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/once-1440-ilk-ekran.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hizmetler-liste/sonra-390-sema.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/sonra-390-sema.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">07 · <a href="http://localhost:3000/tr/hizmetler" target="_blank">/tr/hizmetler</a></p>
+      <h3>Azaltılmış hareket</h3>
+      <p><b>Sorun</b> Hareket kapatıldığında içerik eksik kalmamalı.</p>
+      <p><b>Çözüm</b> prefers-reduced-motion ya da .hv2.reduce-motion açıkken şema dikey düzende, tüm çizgiler çizilmiş ve tüm düğümler görünür halde açılıyor. Ayar sayfa açıkken değişirse düzen canlı olarak geçiş yapıyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hizmetler-liste/once-1440-ilk-ekran.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/once-1440-ilk-ekran.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hizmetler-liste/sonra-1440-reduced-motion.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hizmetler-liste/sonra-1440-reduced-motion.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>Isı haritasında Büyüt sütunu tamamen boş: eşik 3 hizmet ve büyüme araçlarının (GA4, Search Console, Looker Studio) her biri yalnızca 2 hizmette geçiyor. Prototiple aynı durum. Seçenekler: eşiği 2'ye indirmek ya da olduğu gibi bırakmak.</li><li>Rusça evre adları (Создать / Связать / Развить / Поддержать) benim seçimim, ana dili Rusça olan biri kontrol etmeli.</li><li>Kapanış metni kısaltıldı (tr 'Hangi evredesiniz? Birlikte başlayalım.'); uzun hali 3 satıra taşıyordu.</li><li>Evre eşlemesi (hangi hizmet hangi evrede) src/lib/service-phases.ts içinde. AI Danışmanlık 'Bağla', Eğitim &amp; Danışmanlık 'Sürdür' evresinde; bu yerleşimlerin onaylanması gerekiyor.</li></ul></div>
+</section>
+<section id="projeler">
+  <header><p class="n">05</p><h2>Projeler</h2><p class="ozet">Proje detayında kapaktan sonraki künye bölümü çıplak, hizasız bir blok olarak duruyordu; hizmetler listesindeki çizgili satır diline çevrildi, ilgili çözümler de okla biten satırlar oldu. Projeler sayfasındaki dizine numara ve hover okları eklendi. Görüntüsü olmayan projede künye artık büyük başlıklı, tam genişlikte tasarlanmış bir bölüm.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/projeler" target="_blank">/tr/projeler</a></p>
+      <h3>Proje dizini satırları</h3>
+      <p><b>Sorun</b> Dizin satırları çıplak metindi: anasayfadaki hizmet listesindeki gibi numara, ok ve hover durumu yoktu.</p>
+      <p><b>Çözüm</b> Her satıra sıra numarası ve sonda hover'da kayarak beliren ok eklendi; satır aralığı ve alt çizgi anasayfa listesine yaklaştırıldı. Galeriye dokunulmadı.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/projeler/01-dizin-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/projeler/01-dizin-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/projeler/01-dizin-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/projeler/01-dizin-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">02 · <a href="http://localhost:3000/tr/projeler/nexos-investment" target="_blank">/tr/projeler/nexos-investment</a></p>
+      <h3>Künye ve ilgili çözümler</h3>
+      <p><b>Sorun</b> Müşteri, yıl, tür üç sütunda duruyordu ve sütunlar sayfanın 4/8 ızgarasına hizalı değildi; ilgili çözümler altta düzensiz uzunlukta, boşlukla ayrılmış çıplak bağlantılardı.</p>
+      <p><b>Çözüm</b> Künye, hizmet listesi gibi çizgili satırlara çevrildi (anahtar solda, değer anasayfanın liste sütunuyla aynı hizada). İlgili çözümler okla biten tam genişlik satırlar oldu.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/projeler/03-nexos-kunye-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/projeler/03-nexos-kunye-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/projeler/03-nexos-kunye-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/projeler/03-nexos-kunye-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">03 · <a href="http://localhost:3000/tr/projeler/boon-fresh" target="_blank">/tr/projeler/boon-fresh</a></p>
+      <h3>Ekran görüntüsü olmayan proje: künye</h3>
+      <p><b>Sorun</b> Görüntüsü olmayan projede künye başlıksız, tek satırlık bir şerit olarak koyu zeminde duruyor, altında büyük boş alan kalıyordu; etiketler küçük başlıksız bir satırdı.</p>
+      <p><b>Çözüm</b> Görünür büyük 'Künye' başlığı eklendi; müşteri, yıl, tür, iş birliği, etiketler ve ilgili çözümler tam genişlikte, aynı çizgili satır düzenine alındı.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/projeler/05-boon-kunye-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/projeler/05-boon-kunye-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/projeler/05-boon-kunye-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/projeler/05-boon-kunye-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>VELAIR projesinde künyede 'Müşteri: VELAIR' yazıyor ama metin gerçek müşteri olmadığını söylüyor. Veri (src/lib/data.ts'te client alanı) değiştirilmedi; satırı kaldırmak mı, 'Kendi konseptimiz' mi yazmak mı karar verilmeli.</li><li>İlgili çözüm sayısı 6'ya çıkınca künye uzuyor (Nexos). İstenirse ilk 4 çözümle sınırlanabilir.</li></ul></div>
+</section>
+<section id="sayfalar">
+  <header><p class="n">06</p><h2>Fiyatlar · SSS · İletişim · Süreç</h2><p class="ozet">Fiyatlar, SSS, İletişim ve Süreç sayfalarının açılışı birbirinden farklıydı (başlık bir sayfada ekranın ortasında, ötekilerde en üstte). Şimdi dördü aynı yerden başlıyor. SSS'deki çipler ve yuvarlak arama kutusu anasayfada olmayan öğelerdi; yerine numaralı çizgili satırlar ve çizgi altı arama alanı geldi. Süreç sayfası adımlardan sonra doğrudan kapanışa geçiyordu; araya &quot;İlk adım&quot; cümlesi eklendi.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/fiyatlandirma" target="_blank">/tr/fiyatlandirma</a></p>
+      <h3>Açılış hizası ve bölüm dizini</h3>
+      <p><b>Sorun</b> Başlık ekranın ortasında duruyordu, altı ve üstü boştu; SSS ve İletişim'de ise başlık en üstteydi. Sayfada aşağı inecek yer de gösterilmiyordu.</p>
+      <p><b>Çözüm</b> Başlık dört sayfada da aynı yerde başlıyor. Altına anasayfa satır diliyle numaralı bölüm dizini (Paketler, Bütçe, Aylık, Kalemler) eklendi.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/sayfalar/01-fiyat-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/01-fiyat-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/sayfalar/01-fiyat-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/01-fiyat-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">02 · <a href="http://localhost:3000/tr/sss" target="_blank">/tr/sss</a></p>
+      <h3>Arama ve kategori gezinmesi</h3>
+      <p><b>Sorun</b> 12 kategori yuvarlak çipler olarak diziliyordu, arama kutusu da yuvarlak kenarlıydı; ikisi de anasayfada olmayan öğeler.</p>
+      <p><b>Çözüm</b> Kategoriler numaralı, ince çizgili satırlara dönüştü (üzerine gelince kayar, ok belirir). Arama, iletişim formundaki gibi çizgi altı ve büyük yazı. Sorulara üzerine gelince kayma eklendi. Cevaplar, arama ve #faq bağlantıları aynen duruyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/sayfalar/03-sss-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/03-sss-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/sayfalar/03-sss-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/03-sss-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">03 · <a href="http://localhost:3000/tr/iletisim" target="_blank">/tr/iletisim</a></p>
+      <h3>Açılış ve form hizası</h3>
+      <p><b>Sorun</b> Başlık diğer sayfalardan farklı yükseklikteydi; &quot;Bize yazın&quot; başlığı soldaki ilk kanalla aynı hizada değildi; kanal satırları hover'da tepkisizdi.</p>
+      <p><b>Çözüm</b> Açılış ortak ölçüye alındı, form başlığı ilk kanal satırıyla hizalandı, kanal satırlarına hover kayması eklendi. Form alanları ve Gönder butonu zaten sitenin diliyle uyumluydu, alanlara dokunulmadı.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/sayfalar/05-iletisim-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/05-iletisim-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/sayfalar/05-iletisim-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/05-iletisim-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">04 · <a href="http://localhost:3000/tr/nasil-calisiyoruz" target="_blank">/tr/nasil-calisiyoruz</a></p>
+      <h3>Süreç sayfası ince kalıyordu</h3>
+      <p><b>Sorun</b> Sayfa yalnız açılış + tek adımlar bölümünden oluşuyordu; &quot;çoğu proje 1-2 haftada tasarıma geçer, ilk adım ücretsiz sohbet&quot; cümlesi kapanışta küçük gri yazıydı. Açılış başlığı da ekran ortasındaydı.</p>
+      <p><b>Çözüm</b> Açılış ortak ölçüye alındı. Adımlardan sonra, o cümle anasayfa ölçeğinde büyük yazıyla &quot;İlk adım&quot; bölümü olarak eklendi (mevcut metin, yeni metin yok); kapanışta tekrarlanmasın diye oradan çıkarıldı.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/sayfalar/06-surec-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/06-surec-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/sayfalar/06-surec-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/06-surec-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">05 · <a href="http://localhost:3000/tr/nasil-calisiyoruz" target="_blank">/tr/nasil-calisiyoruz</a></p>
+      <h3>İlk adım bölümü</h3>
+      <p><b>Sorun</b> Adımlar bölümünden sonra doğrudan kapanış geliyordu (soldaki görüntü: adımlar bölümü, sayfanın ağırlık merkezi).</p>
+      <p><b>Çözüm</b> Adımlar ile kapanış arasına büyük cümleli İlk adım bölümü kondu.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/sayfalar/07-surec-adimlar-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/07-surec-adimlar-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/sayfalar/07-surec-ilk-adim-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/sayfalar/07-surec-ilk-adim-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>Süreç sayfasındaki yatay adım şeridi anasayfadaki Süreç bölümünün aynısı ve her sütunda metin üstte, altı boş kalıyor. Ortak bileşen (shell.tsx) olduğu için dokunmadım; sütunlara numara/ikon eklemek istenirse onay gerekir.</li><li>Fiyat sayfasındaki satır listesi anasayfa Hizmetler diliyle zaten uyumlu olduğundan değiştirmedim. Başka fiyat sayfası görünümü isterseniz söyleyin.</li></ul></div>
+</section>
+<section id="landing">
+  <header><p class="n">07</p><h2>Sektör · Çözüm · Şehir</h2><p class="ozet">Sektör, çözüm ve şehir sayfalarındaki listeler anasayfanın satır diline getirildi: numaralı, okuyan göze ayrılmış, üzerine gelince komşuları soluklaşan satırlar. Çıplak bağlantı listeleri, taşan açıklama metinleri, dev ölçüdeki grup başlıkları ve boş kalan proje alanı düzeltildi. İçerik, adresler ve SEO yapısı değişmedi.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/sektorler" target="_blank">/tr/sektorler</a></p>
+      <h3>Sektör listesi</h3>
+      <p><b>Sorun</b> Satırlarda numara yoktu, açıklama metinleri iki satırda kesilip üç nokta ile bitiyordu, uzun başlıklar satıra sığmıyordu.</p>
+      <p><b>Çözüm</b> Satırlara numara eklendi, başlık ölçüsü küçültüldü, açıklama üç satıra kadar tam gösteriliyor, üzerine gelince diğer satırlar soluklaşıp ok kayıyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/landing/01-sektorler-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/01-sektorler-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/landing/01-sektorler-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/01-sektorler-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">02 · <a href="http://localhost:3000/tr/cozumler" target="_blank">/tr/cozumler</a></p>
+      <h3>Çözüm listesi ve grup başlıkları</h3>
+      <p><b>Sorun</b> Sektör grup başlığı satır başlıklarıyla aynı dev ölçüdeydi; hangisinin grup, hangisinin çözüm olduğu karışıyordu.</p>
+      <p><b>Çözüm</b> Grup başlığı küçük büyük harfli etikete ve sağında adet bilgisine çevrildi; satırlar numaralandı.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/landing/03-cozumler-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/03-cozumler-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/landing/03-cozumler-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/03-cozumler-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">03 · <a href="http://localhost:3000/tr/bolgeler" target="_blank">/tr/bolgeler</a></p>
+      <h3>Şehir listesi</h3>
+      <p><b>Sorun</b> Kuzey Kıbrıs ve Türkiye başlıkları satır başlıklarıyla yarışıyordu, satırlar numarasızdı.</p>
+      <p><b>Çözüm</b> Grup etiketi + şehir adedi, numaralı satırlar, taranabilir düzen.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/landing/04-bolgeler-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/04-bolgeler-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/landing/04-bolgeler-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/04-bolgeler-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">04 · <a href="http://localhost:3000/tr/sektorler/emlak" target="_blank">/tr/sektorler/emlak</a></p>
+      <h3>Sorun maddeleri</h3>
+      <p><b>Sorun</b> Sorun maddeleri çıplak metin satırlarıydı.</p>
+      <p><b>Çözüm</b> Maddeler numaralandı (anasayfadaki sayı diliyle).</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/landing/06-emlak-sorun-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/06-emlak-sorun-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/landing/06-emlak-sorun-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/06-emlak-sorun-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">05 · <a href="http://localhost:3000/tr/sektorler/emlak" target="_blank">/tr/sektorler/emlak</a></p>
+      <h3>Bu sektörde neler yapıyoruz</h3>
+      <p><b>Sorun</b> Numarasız satırlar, metin sütunu sağ kenara varmadan bitiyor, sağda boş alan kalıyordu.</p>
+      <p><b>Çözüm</b> Numara sütunu eklendi, metin sütunu genişletildi, üzerine gelince satır kayıyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/landing/07-emlak-neler-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/07-emlak-neler-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/landing/07-emlak-neler-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/07-emlak-neler-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">06 · <a href="http://localhost:3000/tr/sektorler/emlak" target="_blank">/tr/sektorler/emlak</a></p>
+      <h3>İlgili hizmetler ve çözümler</h3>
+      <p><b>Sorun</b> Alt başlık (İlgili çözümler) satır başlıkları kadar büyüktü, satırlarda numara yoktu.</p>
+      <p><b>Çözüm</b> Satırlar numaralı, alt başlık küçük etiket oldu.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/landing/08-emlak-hizmetler-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/08-emlak-hizmetler-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/landing/08-emlak-hizmetler-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/08-emlak-hizmetler-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">07 · <a href="http://localhost:3000/tr/web-tasarim/izmir" target="_blank">/tr/web-tasarim/izmir</a></p>
+      <h3>Bağlantılı şehirler ve kapanış</h3>
+      <p><b>Sorun</b> Diğer şehirler akan çıplak metin bağlantılarıydı; kapanış başlığı dört satıra uzayıp ekranı kaplıyordu.</p>
+      <p><b>Çözüm</b> Bağlantılar üç sütunlu, çizgili, oklu satırlara dönüştü; kapanış başlığı ölçüsü sınırlandı.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/landing/10-izmir-bagli-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/10-izmir-bagli-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/landing/10-izmir-bagli-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/10-izmir-bagli-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">08 · <a href="http://localhost:3000/tr/web-tasarim/bursa" target="_blank">/tr/web-tasarim/bursa</a></p>
+      <h3>Projesi olmayan şehir</h3>
+      <p><b>Sorun</b> Açıklama notu başlıksız, sayfanın üstüne yapışık tek başına duruyordu; tasarlanmamış görünüyordu.</p>
+      <p><b>Çözüm</b> Diğer bölümlerdeki gibi solda başlık, sağda not düzeni kuruldu. Metin aynı kaldı, yerel ofis/müşteri iddiası eklenmedi.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/landing/11-bursa-bos-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/11-bursa-bos-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/landing/11-bursa-bos-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/landing/11-bursa-bos-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>Numaralar tüm hub listesi boyunca devam ediyor (ör. çözümlerde 01-12). Her grupta 01'den başlamasını istersen tek satırlık değişiklik.</li></ul></div>
+</section>
+<section id="hukuki">
+  <header><p class="n">08</p><h2>Hukuki · 404</h2><p class="ozet">Hukuki sayfalarda metin ve tablolar zaten okunaklıydı, taşma yoktu; kopuk olan çerçeveydi. Açılış başlığı anasayfaya göre çok küçüktü, güncelleme tarihi çıplak bir satırdı ve sayfanın sonundaki diğer metinlere geçiş sıradan bağlantılardı. Bunlar anasayfa diline (büyük başlık, çizgili etiket satırı, numaralı satır listesi) çekildi. 404 sayfasına dokunulmadı.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/gizlilik-politikasi" target="_blank">/tr/gizlilik-politikasi</a></p>
+      <h3>Açılış başlığı ve güncelleme tarihi</h3>
+      <p><b>Sorun</b> Başlık anasayfadaki bölüm başlıklarının yaklaşık yarısı kadardı (60 px, anasayfada 92 px), ince çizgi ve etiket yoktu; tarih soluk, tek satır düz metindi. Başlık ile metin arasında gereksiz boşluk vardı.</p>
+      <p><b>Çözüm</b> Başlık anasayfa ölçeğine yaklaştırıldı (en çok 100 px, sıkı satır aralığı). Tarih, anasayfadaki etiket diliyle küçük harfli etiket + koyu çizgi satırına dönüştü. Başlık altındaki fazla boşluk alındı, metin daha erken başlıyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hukuki/01-gizlilik-ilk-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hukuki/01-gizlilik-ilk-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hukuki/01-gizlilik-ilk-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hukuki/01-gizlilik-ilk-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">02 · <a href="http://localhost:3000/tr/gizlilik-politikasi" target="_blank">/tr/gizlilik-politikasi</a></p>
+      <h3>Aktarım tablosu</h3>
+      <p><b>Sorun</b> İnceleme: tablo 1440 px ve dar ekranda taşmıyor, kendi içinde kayıyor; satır uzunluğu rahat. Kopukluk yok, değişiklik gerekmedi.</p>
+      <p><b>Çözüm</b> Değiştirilmedi. Kaydırma konumu karşılaştırma için aynı bölümden alındı.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hukuki/02-gizlilik-tablo-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hukuki/02-gizlilik-tablo-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hukuki/02-gizlilik-tablo-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hukuki/02-gizlilik-tablo-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">03 · <a href="http://localhost:3000/tr/gizlilik-politikasi" target="_blank">/tr/gizlilik-politikasi</a></p>
+      <h3>Diğer hukuki metinler (sayfa sonu)</h3>
+      <p><b>Sorun</b> Sayfanın sonundaki iki bağlantı, küçük puntolu çıplak satırlardı; anasayfadaki numaralı, oklu satırlarla benzemiyordu.</p>
+      <p><b>Çözüm</b> Üstüne etiket başlığı eklendi, satırlar numaralandı, yazı büyüdü, fare üzerine gelince satır hafifçe kayıyor (hareket azaltma ayarında kapalı). Sonrası görüntüsünde sayfa sonu bölümü görülüyor; öncesi görüntüsü alınmadan düzeltildi, bu yüzden bu çiftin 'öncesi' karşılığı 03-gizlilik-son-once.jpeg (sayfa sonu, footer).</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hukuki/03-gizlilik-son-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hukuki/03-gizlilik-son-once.jpeg" alt="Öncesi"></a></figure><figure><figcaption>Sonrası</figcaption><a href="shots/karsilastirma/hukuki/04-gizlilik-diger-metinler-sonra.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hukuki/04-gizlilik-diger-metinler-sonra.jpeg" alt="Sonrası"></a></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">04 · <a href="http://localhost:3000/tr/olmayan-sayfa" target="_blank">/tr/olmayan-sayfa</a></p>
+      <h3>404 sayfası (yalnız inceleme)</h3>
+      <p><b>Sorun</b> Eski kabukta kalmış: menü anasayfadan ayrı bir bileşen, tamamen koyu 'Karanlıkta ara' sahnesi.</p>
+      <p><b>Çözüm</b> Kod değiştirilmedi.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><a href="shots/karsilastirma/hukuki/05-404-once.jpeg" target="_blank"><img loading="lazy" src="shots/karsilastirma/hukuki/05-404-once.jpeg" alt="Öncesi"></a></figure><figure class="none"><figcaption>Sonrası</figcaption><div>görüntü yok</div></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>404 sayfası: Şu an PageShell (eski kabuk, 7 öğeli ayrı menü + dil seçici) ve src/components/v2-not-found/dark-search.tsx içindeki koyu 'Karanlıkta ara' sahnesiyle çalışıyor; menüde Fiyatlar ve SSS var, anasayfa/iç sayfa menüsünde yok. Motora taşımak için: src/app/[locale]/not-found.tsx içinde PageShell yerine InnerShell (inner/shell.tsx) kullanılmalı; dark-search sahnesi ya anasayfanın koyu yüzeyi + büyük başlık + numaralı bağlantı satırlarıyla yeniden kurulmalı ya da sahne korunup yalnız menü/footer ortaklaştırılmalı; [...rest]/page.tsx yalnız notFound() çağırıyor, değişmez. NextIntlClientProvider sarması kalmalı. Hangisini istersin: sahneyi koru (küçük iş) ya da tamamen sade bir 404 (büyük başlık + 6 bağlantı satırı + arama)?</li><li>Gövde metni sütunu 42 rem ile sınırlı; 1440 px'de sağda boşluk kalıyor. Uzun okuma metni için bilinçli bıraktım, geniş istersen sağ sütuna sticky 'belge bilgisi' kartı eklenebilir.</li></ul></div>
+</section>
+<section id="hareket">
+  <header><p class="n">09</p><h2>Hareket ve kaydırma</h2><p class="ozet">Hakkımızda ve İletişim sayfalarına anasayfanın giriş hareketleri bağlandı. Önceden çoğu öğe ekrana aniden geliyordu, ilk ekrandakiler de yükleme perdesinin arkasında oynayıp görünmeden bitiyordu. Şimdi öğeler sayfa açıldıktan sonra sırayla geliyor, rakamlar sayıyor, yıllar kaydırdıkça ilerleyen bir çizgiyle okunuyor, formda odak ve gönderim durumu yumuşak geri bildirim veriyor. Süreler ve eğriler anasayfayla aynı; kaydırmayı kilitleyen ya da uzatan bir şey yok.</p></header>
+  
+  <article>
+    <div class="txt">
+      <p class="k">01 · <a href="http://localhost:3000/tr/hakkinda" target="_blank">/tr/hakkinda</a></p>
+      <h3>Açılış: cümle, metin ve rakamlar</h3>
+      <p><b>Sorun</b> Açılıştaki cümle, metin ve dört rakam yükleme perdesinin arkasında beliriyordu; perde açıldığında her şey hareketsiz duruyordu. Rakamlar düz yazıydı.</p>
+      <p><b>Çözüm</b> Perde açılınca başlığın hemen ardından cümle, metin ve rakamlar sırayla yukarı kayarak geliyor; rakamlar 0'dan gerçek değerlerine sayıyor (68 proje, 7 disiplin, 6 yıl, 42 müşteri; değerler sitenin verisinden geliyor).</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><video src="shots/karsilastirma/hareket/01-acilis-once.mp4" controls muted loop playsinline preload="metadata"></video></figure><figure><figcaption>Sonrası</figcaption><video src="shots/karsilastirma/hareket/01-acilis-sonra.mp4" controls muted loop playsinline preload="metadata"></video></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">02 · <a href="http://localhost:3000/tr/hakkinda" target="_blank">/tr/hakkinda</a></p>
+      <h3>Yıllar: ilerleyen zaman çizgisi</h3>
+      <p><b>Sorun</b> Yıllar sırayla geliyordu ama ekran görüntüleri aniden beliriyordu; listenin bir zaman akışı olduğu hissedilmiyordu.</p>
+      <p><b>Çözüm</b> Her yılın üst çizgisi kaydırdıkça soldan sağa doluyor (anasayfadaki Süreç bölümünün ilerleme çizgisiyle aynı). Ekran görüntüleri aşağıdan yukarı açılan bir maskeyle geliyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><video src="shots/karsilastirma/hareket/02-yillar-once.mp4" controls muted loop playsinline preload="metadata"></video></figure><figure><figcaption>Sonrası</figcaption><video src="shots/karsilastirma/hareket/02-yillar-sonra.mp4" controls muted loop playsinline preload="metadata"></video></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">03 · <a href="http://localhost:3000/tr/hakkinda" target="_blank">/tr/hakkinda</a></p>
+      <h3>Altı alan: sırayla gelen kutular ve sayılar</h3>
+      <p><b>Sorun</b> Altı çalışma alanı hiçbir giriş hareketi olmadan bir anda görünüyordu.</p>
+      <p><b>Çözüm</b> Alanlar anasayfadaki satırlar gibi kısa aralıklarla sırayla geliyor; her alanın proje sayısı 0'dan sayıyor. Sayarken yanındaki &quot;proje&quot; yazısı kaymıyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><video src="shots/karsilastirma/hareket/03-alanlar-once.mp4" controls muted loop playsinline preload="metadata"></video></figure><figure><figcaption>Sonrası</figcaption><video src="shots/karsilastirma/hareket/03-alanlar-sonra.mp4" controls muted loop playsinline preload="metadata"></video></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">04 · <a href="http://localhost:3000/tr/hakkinda" target="_blank">/tr/hakkinda</a></p>
+      <h3>Dört söz ve müşteri adları</h3>
+      <p><b>Sorun</b> Dört söz aniden beliriyordu; müşteri adları tek blok hâlinde geliyordu.</p>
+      <p><b>Çözüm</b> Sözler sırayla geliyor. Müşteri adları okuma sırasıyla tek tek geliyor; liste sayılıyormuş gibi okunuyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><video src="shots/karsilastirma/hareket/04-sozler-markalar-once.mp4" controls muted loop playsinline preload="metadata"></video></figure><figure><figcaption>Sonrası</figcaption><video src="shots/karsilastirma/hareket/04-sozler-markalar-sonra.mp4" controls muted loop playsinline preload="metadata"></video></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">05 · <a href="http://localhost:3000/tr/iletisim" target="_blank">/tr/iletisim</a></p>
+      <h3>İletişim açılışı</h3>
+      <p><b>Sorun</b> Başlık dışında her şey (giriş cümlesi, kanallar, form) perde açıldığında hareketsiz duruyordu.</p>
+      <p><b>Çözüm</b> Perde açılınca giriş cümlesi, iletişim kanalları ve form alanları ekrandaki yerlerine göre yukarıdan aşağı sırayla geliyor (yaklaşık 1 saniye). Telefonda ekranın altında kalan form, kaydırınca geliyor.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><video src="shots/karsilastirma/hareket/05-iletisim-acilis-once.mp4" controls muted loop playsinline preload="metadata"></video></figure><figure><figcaption>Sonrası</figcaption><video src="shots/karsilastirma/hareket/05-iletisim-acilis-sonra.mp4" controls muted loop playsinline preload="metadata"></video></figure></div>
+  </article>
+  <article>
+    <div class="txt">
+      <p class="k">06 · <a href="http://localhost:3000/tr/iletisim" target="_blank">/tr/iletisim</a></p>
+      <h3>Form: odak ve gönderim durumu</h3>
+      <p><b>Sorun</b> Alana tıklayınca alt çizgi aniden kalınlaşıyordu; hata mesajı ve &quot;Gönderildi&quot; bloğu aniden beliriyordu.</p>
+      <p><b>Çözüm</b> Yazılan alanın alt çizgisi soldan sağa koyulaşıyor (son hâli eskisiyle aynı). Hata satırı ve teşekkür bloğu yumuşakça yukarı kayarak geliyor. Yazarken başka hiçbir şey kıpırdamıyor. Kayıt sahte gönderimle alındı, e-posta gitmedi.</p>
+    </div>
+    <div class="pair"><figure><figcaption>Öncesi</figcaption><video src="shots/karsilastirma/hareket/06-form-once.mp4" controls muted loop playsinline preload="metadata"></video></figure><figure><figcaption>Sonrası</figcaption><video src="shots/karsilastirma/hareket/06-form-sonra.mp4" controls muted loop playsinline preload="metadata"></video></figure></div>
+  </article>
+  <div class="karar"><h4>Senin kararını bekleyenler</h4><ul><li>Müşteri adlarını akan bir şerit yapmadım: mevcut yerleşim alt alta sarılan bir liste, şerit hâli yerleşimi değiştirirdi. İstenirse ayrıca yapılabilir.</li><li>Rakamlar ve yıl çizgileri, bölüm ekrandan tamamen çıkıp geri gelince yeniden oynuyor (anasayfadaki tüm girişler de böyle). Tek sefer oynasın istenirse kolay.</li></ul></div>
+</section>
+</body></html>

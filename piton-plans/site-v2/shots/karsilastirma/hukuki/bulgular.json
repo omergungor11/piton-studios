@@ -1,0 +1,47 @@
+{
+  "paket": "hukuki",
+  "ozet": "Hukuki sayfalarda metin ve tablolar zaten okunaklıydı, taşma yoktu; kopuk olan çerçeveydi. Açılış başlığı anasayfaya göre çok küçüktü, güncelleme tarihi çıplak bir satırdı ve sayfanın sonundaki diğer metinlere geçiş sıradan bağlantılardı. Bunlar anasayfa diline (büyük başlık, çizgili etiket satırı, numaralı satır listesi) çekildi. 404 sayfasına dokunulmadı.",
+  "bulgular": [
+    {
+      "sayfa": "/tr/gizlilik-politikasi",
+      "baslik": "Açılış başlığı ve güncelleme tarihi",
+      "sorun": "Başlık anasayfadaki bölüm başlıklarının yaklaşık yarısı kadardı (60 px, anasayfada 92 px), ince çizgi ve etiket yoktu; tarih soluk, tek satır düz metindi. Başlık ile metin arasında gereksiz boşluk vardı.",
+      "cozum": "Başlık anasayfa ölçeğine yaklaştırıldı (en çok 100 px, sıkı satır aralığı). Tarih, anasayfadaki etiket diliyle küçük harfli etiket + koyu çizgi satırına dönüştü. Başlık altındaki fazla boşluk alındı, metin daha erken başlıyor.",
+      "once": "01-gizlilik-ilk-once.jpeg",
+      "sonra": "01-gizlilik-ilk-sonra.jpeg"
+    },
+    {
+      "sayfa": "/tr/gizlilik-politikasi",
+      "baslik": "Aktarım tablosu",
+      "sorun": "İnceleme: tablo 1440 px ve dar ekranda taşmıyor, kendi içinde kayıyor; satır uzunluğu rahat. Kopukluk yok, değişiklik gerekmedi.",
+      "cozum": "Değiştirilmedi. Kaydırma konumu karşılaştırma için aynı bölümden alındı.",
+      "once": "02-gizlilik-tablo-once.jpeg",
+      "sonra": "02-gizlilik-tablo-sonra.jpeg"
+    },
+    {
+      "sayfa": "/tr/gizlilik-politikasi",
+      "baslik": "Diğer hukuki metinler (sayfa sonu)",
+      "sorun": "Sayfanın sonundaki iki bağlantı, küçük puntolu çıplak satırlardı; anasayfadaki numaralı, oklu satırlarla benzemiyordu.",
+      "cozum": "Üstüne etiket başlığı eklendi, satırlar numaralandı, yazı büyüdü, fare üzerine gelince satır hafifçe kayıyor (hareket azaltma ayarında kapalı). Sonrası görüntüsünde sayfa sonu bölümü görülüyor; öncesi görüntüsü alınmadan düzeltildi, bu yüzden bu çiftin 'öncesi' karşılığı 03-gizlilik-son-once.jpeg (sayfa sonu, footer).",
+      "once": "03-gizlilik-son-once.jpeg",
+      "sonra": "04-gizlilik-diger-metinler-sonra.jpeg"
+    },
+    {
+      "sayfa": "/tr/olmayan-sayfa",
+      "baslik": "404 sayfası (yalnız inceleme)",
+      "sorun": "Eski kabukta kalmış: menü anasayfadan ayrı bir bileşen, tamamen koyu 'Karanlıkta ara' sahnesi.",
+      "cozum": "Kod değiştirilmedi.",
+      "once": "05-404-once.jpeg",
+      "sonra": ""
+    }
+  ],
+  "karar_bekleyen": [
+    "404 sayfası: Şu an PageShell (eski kabuk, 7 öğeli ayrı menü + dil seçici) ve src/components/v2-not-found/dark-search.tsx içindeki koyu 'Karanlıkta ara' sahnesiyle çalışıyor; menüde Fiyatlar ve SSS var, anasayfa/iç sayfa menüsünde yok. Motora taşımak için: src/app/[locale]/not-found.tsx içinde PageShell yerine InnerShell (inner/shell.tsx) kullanılmalı; dark-search sahnesi ya anasayfanın koyu yüzeyi + büyük başlık + numaralı bağlantı satırlarıyla yeniden kurulmalı ya da sahne korunup yalnız menü/footer ortaklaştırılmalı; [...rest]/page.tsx yalnız notFound() çağırıyor, değişmez. NextIntlClientProvider sarması kalmalı. Hangisini istersin: sahneyi koru (küçük iş) ya da tamamen sade bir 404 (büyük başlık + 6 bağlantı satırı + arama)?",
+    "Gövde metni sütunu 42 rem ile sınırlı; 1440 px'de sağda boşluk kalıyor. Uzun okuma metni için bilinçli bıraktım, geniş istersen sağ sütuna sticky 'belge bilgisi' kartı eklenebilir."
+  ],
+  "ana_oturuma": [
+    "Sol altta sabit duran 'HUKUKİ METİNLER' bölüm etiketi ilk ekranda içindekiler listesinin son satırlarının üstüne biniyor (1440x900). Sabit chrome'a ait, legal.css'ten çözülmedi.",
+    "Çerez ve Kullanım Koşulları sayfaları aynı görünümü paylaşıyor; ekran görüntüsü yalnız Gizlilik'ten alındı (fetch ile 200 ve tek h1 doğrulandı).",
+    "Ekran görüntülerinde yatay taşma kontrolü tarayıcının en dar pencere sınırı olan 500 px'te yapıldı (390 değil)."
+  ]
+}

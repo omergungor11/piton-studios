@@ -1,0 +1,18 @@
+{
+  "paket": "landing",
+  "ozet": "Sektör, çözüm ve şehir sayfalarındaki listeler anasayfanın satır diline getirildi: numaralı, okuyan göze ayrılmış, üzerine gelince komşuları soluklaşan satırlar. Çıplak bağlantı listeleri, taşan açıklama metinleri, dev ölçüdeki grup başlıkları ve boş kalan proje alanı düzeltildi. İçerik, adresler ve SEO yapısı değişmedi.",
+  "bulgular": [
+    { "sayfa": "/tr/sektorler", "baslik": "Sektör listesi", "sorun": "Satırlarda numara yoktu, açıklama metinleri iki satırda kesilip üç nokta ile bitiyordu, uzun başlıklar satıra sığmıyordu.", "cozum": "Satırlara numara eklendi, başlık ölçüsü küçültüldü, açıklama üç satıra kadar tam gösteriliyor, üzerine gelince diğer satırlar soluklaşıp ok kayıyor.", "once": "01-sektorler-once.jpeg", "sonra": "01-sektorler-sonra.jpeg" },
+    { "sayfa": "/tr/cozumler", "baslik": "Çözüm listesi ve grup başlıkları", "sorun": "Sektör grup başlığı satır başlıklarıyla aynı dev ölçüdeydi; hangisinin grup, hangisinin çözüm olduğu karışıyordu.", "cozum": "Grup başlığı küçük büyük harfli etikete ve sağında adet bilgisine çevrildi; satırlar numaralandı.", "once": "03-cozumler-once.jpeg", "sonra": "03-cozumler-sonra.jpeg" },
+    { "sayfa": "/tr/bolgeler", "baslik": "Şehir listesi", "sorun": "Kuzey Kıbrıs ve Türkiye başlıkları satır başlıklarıyla yarışıyordu, satırlar numarasızdı.", "cozum": "Grup etiketi + şehir adedi, numaralı satırlar, taranabilir düzen.", "once": "04-bolgeler-once.jpeg", "sonra": "04-bolgeler-sonra.jpeg" },
+    { "sayfa": "/tr/sektorler/emlak", "baslik": "Sorun maddeleri", "sorun": "Sorun maddeleri çıplak metin satırlarıydı.", "cozum": "Maddeler numaralandı (anasayfadaki sayı diliyle).", "once": "06-emlak-sorun-once.jpeg", "sonra": "06-emlak-sorun-sonra.jpeg" },
+    { "sayfa": "/tr/sektorler/emlak", "baslik": "Bu sektörde neler yapıyoruz", "sorun": "Numarasız satırlar, metin sütunu sağ kenara varmadan bitiyor, sağda boş alan kalıyordu.", "cozum": "Numara sütunu eklendi, metin sütunu genişletildi, üzerine gelince satır kayıyor.", "once": "07-emlak-neler-once.jpeg", "sonra": "07-emlak-neler-sonra.jpeg" },
+    { "sayfa": "/tr/sektorler/emlak", "baslik": "İlgili hizmetler ve çözümler", "sorun": "Alt başlık (İlgili çözümler) satır başlıkları kadar büyüktü, satırlarda numara yoktu.", "cozum": "Satırlar numaralı, alt başlık küçük etiket oldu.", "once": "08-emlak-hizmetler-once.jpeg", "sonra": "08-emlak-hizmetler-sonra.jpeg" },
+    { "sayfa": "/tr/web-tasarim/izmir", "baslik": "Bağlantılı şehirler ve kapanış", "sorun": "Diğer şehirler akan çıplak metin bağlantılarıydı; kapanış başlığı dört satıra uzayıp ekranı kaplıyordu.", "cozum": "Bağlantılar üç sütunlu, çizgili, oklu satırlara dönüştü; kapanış başlığı ölçüsü sınırlandı.", "once": "10-izmir-bagli-once.jpeg", "sonra": "10-izmir-bagli-sonra.jpeg" },
+    { "sayfa": "/tr/web-tasarim/bursa", "baslik": "Projesi olmayan şehir", "sorun": "Açıklama notu başlıksız, sayfanın üstüne yapışık tek başına duruyordu; tasarlanmamış görünüyordu.", "cozum": "Diğer bölümlerdeki gibi solda başlık, sağda not düzeni kuruldu. Metin aynı kaldı, yerel ofis/müşteri iddiası eklenmedi.", "once": "11-bursa-bos-once.jpeg", "sonra": "11-bursa-bos-sonra.jpeg" }
+  ],
+  "karar_bekleyen": [
+    "Numaralar tüm hub listesi boyunca devam ediyor (ör. çözümlerde 01-12). Her grupta 01'den başlamasını istersen tek satırlık değişiklik."
+  ],
+  "ana_oturuma": []
+}

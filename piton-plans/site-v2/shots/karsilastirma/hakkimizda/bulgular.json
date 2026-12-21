@@ -1,0 +1,18 @@
+{
+  "paket": "hakkimizda",
+  "ozet": "Hakkımızda sayfası artık anasayfanın bölümlerini sırayla tekrar etmiyor: küreli kapak, muhatap figürü, proje carousel'i ve hizmet listesi çıkarıldı. Sayfa stüdyonun kendi verisiyle kuruldu: rakamlar, yıl yıl gerçek ekran görüntüleri, altı alan, dört söz, nerede çalışıyoruz ve birlikte çalıştığımız markalar.",
+  "bulgular": [
+    { "sayfa": "/tr/hakkinda", "baslik": "Açılış", "sorun": "Uzun küreli kapak, küredeki cümle ve beyaza açılma anasayfanın birebir kopyasıydı; sayfanın asıl içeriği çok aşağıdaydı.", "cozum": "Küresiz, doğrudan açık yüzeyle açılış (projeler sayfasındaki gibi): büyük başlık, 2021'den beri cümlesi, kısa tanıtım metni ve dört rakam ilk ekranda.", "once": "01-kapak-once.jpeg", "sonra": "01-kapak-sonra.jpeg" },
+    { "sayfa": "/tr/hakkinda", "baslik": "Yıllar", "sorun": "Yıllar yatay adım olarak ve yalnızca proje adı metniyle geçiyordu; stüdyonun gerçek işi görünmüyordu.", "cozum": "Her yıl bir satır: yıl, o yılın notu, proje sayısı ve o yılın işlerinden üç gerçek ekran görüntüsü (tıklanınca proje sayfası).", "once": "02-degerler-once.jpeg", "sonra": "02-yillar-sonra.jpeg" },
+    { "sayfa": "/tr/hakkinda", "baslik": "Çalışma alanları", "sorun": "Altı alan düz metin ve rakamlar çıplak bir liste olarak sayfanın sonunda sıkışıktı, rakamlar başlıkla çakışıyordu.", "cozum": "Altı alan 3x2 ızgarada, her birinde o alandaki proje sayısı büyük rakamla; başlık ve metin anasayfa ölçülerinde.", "once": "03-alanlar-once.jpeg", "sonra": "03-alanlar-sonra.jpeg" },
+    { "sayfa": "/tr/hakkinda", "baslik": "Nerede ve kimlerle", "sorun": "Müşteri adları tek satırlık virgüllü metindi; yeri belirten bir bölüm yoktu. Sayfa muhatap figürüyle bitiyordu (anasayfanın aynısı).", "cozum": "KKTC ve Türkiye bölümü ve müşteri adları büyük yazıyla, kalan marka sayısı veriden hesaplanarak. Figür ve carousel kaldırıldı, sayfa tek eylemle (WhatsApp) kapanıyor.", "once": "03-alanlar-once.jpeg", "sonra": "04-nerede-sonra.jpeg" }
+  ],
+  "karar_bekleyen": [
+    "Yön: kapak ve küre kaldırıldı, anasayfadan hiçbir bölüm birebir tekrar edilmiyor (figür, carousel, hizmet listesi yok). İstersen sayfanın sonuna muhatap figürü geri konabilir.",
+    "Nerede bölümündeki cümle (yerel işletmelerle KKTC ve Türkiye'de, uluslararası müşterilerle uzaktan) mevcut hikâye metnine dayanıyor; ofis adresi yazılmadı. Doğru mu?"
+  ],
+  "ana_oturuma": [
+    "Direct açılışta h1 etiketle aynı metin (Hakkımızda); metadata rota dosyasında kaldı, dokunulmadı.",
+    "390 px genişlikte doğrulanamadı: tarayıcı penceresi en az 500 px'e iniyor. 500 px'te (ru) yatay taşma yok."
+  ]
+}
