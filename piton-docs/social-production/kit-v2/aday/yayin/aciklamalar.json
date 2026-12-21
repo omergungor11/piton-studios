@@ -1,0 +1,1263 @@
+{
+ "00-1": {
+  "metin": "Seçili işlerimizden bir duvar. Bir kısmı müşteri işi, bir kısmı kendi konsept çalışmamız. Her ekranın arkasında ayrı bir iş, ayrı bir dert var. Sizinki hangisine benzer? Mesaj atın, konuşalım.",
+  "etiket": [
+   "#KKTC",
+   "#Kıbrıs",
+   "#webtasarım",
+   "#dijitalajans"
+  ],
+  "kaynak": "satir-02/galeri.html"
+ },
+ "00-2": {
+  "metin": "Bilgisayarda da telefonda da bakın. Müşterinizin çoğu sitenize telefondan giriyor, o yüzden her işi küçük ekranda da düzgün açılacak şekilde hazırlıyoruz. Tüm işlere profildeki bağlantıdan bakabilirsiniz.",
+  "etiket": [
+   "#webtasarım",
+   "#mobiluyumlu",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "satir-02/galeri.html (m: telefon kareleri); kapak/satirlar.html ROWS 11 Hız"
+ },
+ "00-3": {
+  "metin": "Bu duvarda henüz sizin işiniz yok. Ne iş yaptığınızı bir cümleyle yazın. Size site mi, program mı, başka bir şey mi gerektiğini birlikte konuşalım.",
+  "etiket": [
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme",
+   "#webtasarım"
+  ],
+  "kaynak": "satir-02/galeri.html"
+ },
+ "01-1": {
+  "metin": "Hazır site mi, size özel site mi? İkisi de olur, işinize göre değişir. Hazır site ucuza çıkar ama başka sitelere benzer. Size özel site daha uzun sürer, daha pahalıdır; istediğiniz her şey eklenir. Hangisi size uyar, kaydırarak görün.",
+  "etiket": [
+   "#KKTC",
+   "#webtasarım",
+   "#küçükişletme",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 07-1"
+ },
+ "01-2": {
+  "metin": "Kiralık mağaza mı, kendi mağazanız mı? Kiralıkta her ay kira ödersiniz, kuralları ev sahibi koyar. Kendi mağazanız biraz zaman alır ama kira yok, her şeye siz karar verirsiniz. Önce az ürünle denemek istiyorsanız kiralıkla başlayın. Kaydırın.",
+  "etiket": [
+   "#eticaret",
+   "#internettensatış",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 07-2"
+ },
+ "01-3": {
+  "metin": "Uygulama şart mı? Çoğu işletmeye site yeter: indirmeye gerek yok, linke tıklanır, telefonda da bilgisayarda da açılır. Müşteriniz her gün açıp kullanacaksa uygulama düşünün. Karşılaştırma kaydırınca.",
+  "etiket": [
+   "#mobiluygulama",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 07-3"
+ },
+ "02-1": {
+  "metin": "Konsept çalışma. Karga, fotoğrafçı için hazırladığımız örnek portfolyo sitesi. İşin ilk bakışta anlaşılması için tasarlandı. Portfolyonuz ilk bakışta anlatıyor mu? Kendi sitenizi konuşmak isterseniz mesaj atın.",
+  "etiket": [
+   "#fotoğrafçı",
+   "#portfolyo",
+   "#webtasarım",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P karga"
+ },
+ "02-2": {
+  "metin": "Konsept çalışma. Videoda konsept sitemizi geziyoruz: çekimler moda, spor, film gibi türe göre süzülüyor. Fotoğrafçıysanız işlerinizi siz de böyle düzenleyebilirsiniz. Ayrıntı profildeki bağlantıda.",
+  "etiket": [
+   "#fotoğrafçı",
+   "#portfolyo",
+   "#webtasarım",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P karga feat[0]"
+ },
+ "02-3": {
+  "metin": "Konsept çalışma. Her çekimin kendi sayfası var, toplam 12 çalışma. En sonda çekim talebi sayfası: e-posta ve telefonla ulaşılıyor. Ekran, konsept sitemizin kaydı.",
+  "etiket": [
+   "#fotoğrafçı",
+   "#portfolyo",
+   "#KKTC",
+   "#webtasarım"
+  ],
+  "kaynak": "proje-uclu.html P karga feat[1-2]"
+ },
+ "03-1": {
+  "metin": "Her gün aynı işi tekrar tekrar mı yapıyorsunuz? Teklif hazırlamak, aynı ilanı beş ayrı yere girmek, müşteriye hatırlatma yazmak, fatura kesmek. Bunları artık bilgisayar yapabiliyor. Sizin işinizde hangisi var? Kaydırın.",
+  "etiket": [
+   "#otomasyon",
+   "#KKTC",
+   "#küçükişletme",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 06-1"
+ },
+ "03-2": {
+  "metin": "Gel Gez Gör'de iş böyle yürüyor: öne çıkan ilanlar bulunur, sahibine WhatsApp'tan haber gider, görsel hazır şablonlardan biriyle çıkar, Instagram'da ve Facebook'ta paylaşılır. Eskiden hepsi elle yapılıyordu. Kaydırın.",
+  "etiket": [
+   "#otomasyon",
+   "#emlak",
+   "#Kıbrıs",
+   "#KKTC"
+  ],
+  "kaynak": "ic-kareler.html 06-2"
+ },
+ "03-3": {
+  "metin": "FurCRM, mobilyacılar için yazdığımız program. Kumaşı, ahşabı, ölçüyü seçer, teklifi verirsiniz. Kabul edilince sipariş olur, aynı bilgilerle fatura kesilir. Kimin borcu var hemen görürsünüz. Sizin işinize göre olanını da yaparız.",
+  "etiket": [
+   "#mobilya",
+   "#yazılım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 06-3"
+ },
+ "04-1": {
+  "metin": "Markamızın işareti: Kangal p. Bir piton p harfini çiziyor. Kuyruk sapın dibinde incelir, gövde göbeği çizer, baş ortada dinlenir. Yedek işaretimiz ise Kangal. Kendi markanız için bir işaret düşünüyorsanız yazın.",
+  "etiket": [
+   "#piton",
+   "#logo",
+   "#markakimliği",
+   "#KKTC"
+  ],
+  "kaynak": "aday/marka-c/satir.html I1"
+ },
+ "04-2": {
+  "metin": "Aynı çizgi, üç boyutta. Düz hâliyle de krom 3B hâliyle de logomuz tek bir çizgiden çıkıyor. Logonuzun farklı hâllerini nasıl kullanacağınızı birlikte düşünelim. Mesaj atın.",
+  "etiket": [
+   "#logo",
+   "#markakimliği",
+   "#tasarım",
+   "#Kıbrıs"
+  ],
+  "kaynak": "aday/marka-c/satir.html I2"
+ },
+ "04-3": {
+  "metin": "Küçülünce sadeleşir. Kapakta, profilde, telefon ekranında aynı işaret. En küçük boyda, tarayıcı sekmesinde göz kalkar, gövde kalınlaşır. Logonuz küçük ekranda da okunuyor mu?",
+  "etiket": [
+   "#logo",
+   "#markakimliği",
+   "#KKTC",
+   "#tasarım"
+  ],
+  "kaynak": "aday/marka-c/satir.html I3"
+ },
+ "05-1": {
+  "metin": "Dükkânı kapattınız, sipariş durdu mu? Durmasın. Müşteri akşam evinden ürüne bakar, fiyatı görür, sepete atar; dükkânın açılmasını beklemez. Ürünü nasıl bulduğu ile kargo ve iade bilgisi de bu gönderide. Kaydırın.",
+  "etiket": [
+   "#eticaret",
+   "#internettensatış",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P satis; kapak/ic-satis.sh, aday/satis-c/satir-2,3"
+ },
+ "05-2": {
+  "metin": "Ürün sayfasında fiyat, stok ve Sepete Ekle düğmesi hep karşınızda. Ekranlar Ambalaj Cini mağazasından. İnternetten satış için sitenize bakmamızı isterseniz mesaj atın.",
+  "etiket": [
+   "#eticaret",
+   "#internettensatış",
+   "#Kıbrıs",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P satis alt/feat"
+ },
+ "05-3": {
+  "metin": "Sepette adet ve toplam tek ekranda. Müşteri ne kadar ödeyeceğini sepette hemen görür. Ekranlar Ambalaj Cini mağazasından. Ayrıntı profildeki bağlantıda.",
+  "etiket": [
+   "#eticaret",
+   "#onlinemağaza",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P satis alt[1]"
+ },
+ "06-1": {
+  "metin": "Teklifi veren de, tasarlayan da aynı kişi. Derdinizi bir kere anlatırsınız; söz veren de yapan da aynı kişi olunca “ben öyle dememiştim” olmaz. Tek kişiyle çalışınca ne değişir, kaydırarak görün.",
+  "etiket": [
+   "#piton",
+   "#dijitalajans",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 05-1"
+ },
+ "06-2": {
+  "metin": "Sizinle nasıl çalışıyoruz? Önce konuşur, işinizi ve ne istediğinizi dinleriz. Fiyatı yazılı veririz. Sonra tasarımı gösteririz, yapımına başlarız, yayına alırız. Site açıldıktan sonra da bize ulaşabilirsiniz. Kaydırın.",
+  "etiket": [
+   "#webtasarım",
+   "#dijitalajans",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 05-2 (yasaklı cümleler çıkarıldı)"
+ },
+ "06-3": {
+  "metin": "Bize neler yaptırabilirsiniz? Tanıtım sitesi, internet mağazası, telefon uygulaması. Elle yaptığınız işi bilgisayara yaptıran sistemler. Müşteri ve stok takibi. Google'da, Instagram'da, Facebook'ta reklam. Önce bir konuşalım, mesaj atın.",
+  "etiket": [
+   "#webtasarım",
+   "#yazılım",
+   "#reklam",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 05-4 (yasaklı kapanış çıkarıldı)"
+ },
+ "07-1": {
+  "metin": "Alp Sigorta için hazırladığımız site. Sigorta hizmetleri tek sitede toplandı, müşteri size kolayca ulaşıyor. Hizmetlerinizi tek yerde göstermek isterseniz yazın.",
+  "etiket": [
+   "#sigorta",
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P alp-sigorta; data.ts"
+ },
+ "07-2": {
+  "metin": "Sigorta türleri tek listede. Müşteri aradığı sigortayı bulmak için sayfa sayfa gezmez. Ekranda Alp Sigorta sitesi. Sitenize bakmamızı isterseniz mesaj atın.",
+  "etiket": [
+   "#sigorta",
+   "#webtasarım",
+   "#Kıbrıs",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P alp-sigorta feat[0]"
+ },
+ "07-3": {
+  "metin": "Teklif siteden istenir, müşteri için bilgi sayfaları da var. Telefon açmadan önce bakacağı yer hazır olsun. Ayrıntı profildeki bağlantıda.",
+  "etiket": [
+   "#sigorta",
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P alp-sigorta feat[1-2]"
+ },
+ "08-1": {
+  "metin": "Web tasarım: işinizi ilk bakışta anlatan bir siteniz olur, müşteriniz her cihazda rahat gezer. Fotoğraf, metin ve iletişim tek yerde; Türkçe, İngilizce, Rusça. Ekranda BT Elevator. Sitenize bakmamızı isterseniz mesaj atın.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R site[0]"
+ },
+ "08-2": {
+  "metin": "Programınıza şifreyle, bir şey kurmadan girersiniz. Ekibiniz aynı kayda her yerden bakar, kim neyi görecek siz belirlersiniz. Ekranda FurCRM'in sipariş ve fatura listesi. İşinize göre program mı lazım? Yazın.",
+  "etiket": [
+   "#yazılım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R site[1]"
+ },
+ "08-3": {
+  "metin": "Siteniz telefonda uygulama gibi açılır. Müşteriniz mağazaya gitmeden ana ekranına ekler; kendi simgesi olur, bağlantı zayıfken de açılır. Ekranda Nexos Investment. Mesaj atın, konuşalım.",
+  "etiket": [
+   "#mobiluyumlu",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "hizmet-c/satir.html R site[2] (PWA yazılmadı)"
+ },
+ "09-1": {
+  "metin": "Yapay zekâ işinize yarar mı? Önce bakalım. Her işe yapay zekâ gerekmez. Nerede zaman kazandırır, nerede para israfı olur, önce onu çıkarırız. İşinizi anlatın, birlikte bakalım.",
+  "etiket": [
+   "#yapayzeka",
+   "#KKTC",
+   "#küçükişletme",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P danisma"
+ },
+ "09-2": {
+  "metin": "Önce işinizi dinleriz: gün nasıl geçiyor, iş nerede tıkanıyor. Sonra adım adım bir yol haritası yazarız. Nereden başlayacağınızı bilmiyorsanız tam olarak bu gönderi sizin için. Mesaj atın.",
+  "etiket": [
+   "#yapayzeka",
+   "#danışmanlık",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js danisma[0] (maliyet cümlesi çıkarıldı)"
+ },
+ "09-3": {
+  "metin": "Gerekmiyorsa gerekmiyor deriz. Bir işe yapay zekâ koymadan önce tek soru: zaman kazandırıyor mu? Sık sorulan sorular ve teklif taslağı için evet. Müşteriyle pazarlık ve ürün seçimi için hayır. Sizin işinizi konuşalım.",
+  "etiket": [
+   "#yapayzeka",
+   "#KKTC",
+   "#danışmanlık",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js danisma[1] ('kurmayız' çıkarıldı)"
+ },
+ "10-1": {
+  "metin": "Müşteriniz artık yapay zekâya da soruyor. Eskiden Google bir sürü site sıralardı; şimdi yapay zekâ doğrudan cevap veriyor ve birkaç işletmenin adını söylüyor. Adı geçen kazanıyor. Sizin adınız geçiyor mu? Kaydırın.",
+  "etiket": [
+   "#yapayzeka",
+   "#Google",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 04-1"
+ },
+ "10-2": {
+  "metin": "Yapay zekâ kimi öneriyor? Soruya cevap veren siteyi, bilgisi güncel olanı, kim olduğu belli olanı, adı başka yerlerde de geçeni. Sitenizde bunların kaçı var? Kaydırın.",
+  "etiket": [
+   "#yapayzeka",
+   "#Google",
+   "#Kıbrıs",
+   "#webtasarım"
+  ],
+  "kaynak": "ic-kareler.html 04-2"
+ },
+ "10-3": {
+  "metin": "Siteniz yapay zekâya hazır mı? Beş soru: yazılar gerçekten yazı mı, site hızlı açılıyor mu, cevap hemen geliyor mu, adres-saat-fiyat kolay bulunuyor mu, en son ne zaman güncellendi? Adresinizi yazın, birlikte bakalım.",
+  "etiket": [
+   "#yapayzeka",
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 04-3"
+ },
+ "11-1": {
+  "metin": "Konsept çalışmalar. Uygulama mı lazım, telefonda iyi açılan site mi? Müşteri bir şey indirmez, linke basar, telefonunda açılır; odayı ayırtır, siparişi verir. İşinize hangisi uyar, birlikte bakalım.",
+  "etiket": [
+   "#mobiluyumlu",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P mobil"
+ },
+ "11-2": {
+  "metin": "Konsept çalışmalar. Üçü de site, indirmeden açılır. Her biri telefon ekranı için ayrıca tasarlandı: menü ve düğmeler parmağa göre. Ekranlar konsept sitelerimizin telefon görünümü.",
+  "etiket": [
+   "#mobiluyumlu",
+   "#webtasarım",
+   "#KKTC",
+   "#tasarım"
+  ],
+  "kaynak": "proje-uclu.html P mobil alt[0], feat[1-2]"
+ },
+ "11-3": {
+  "metin": "Konsept çalışmalar. Aynı site, telefon ekranında. Linke basınca açılır, indirme yok. Sitenizi telefonda açıp bakın: yazılar okunuyor mu, düğmelere rahat basılıyor mu? Takıldığınız yeri bize yazın.",
+  "etiket": [
+   "#mobiluyumlu",
+   "#webtasarım",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P mobil alt[1]; ic-kareler 11-3"
+ },
+ "12-1": {
+  "metin": "Bir site ne kadar tutar? Rakamı saklamıyoruz. Hazır şablonla site 10.000 ₺'den, size özel kurumsal site 35.000 ₺'den, internet mağazası 40.000 ₺'den, web uygulaması 150.000 ₺'den, telefon uygulaması 180.000 ₺'den. Net fiyatı işinizi dinleyince söyleriz.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 03-1"
+ },
+ "12-2": {
+  "metin": "Fiyatı ne belirler? Kaç sayfa olacak, kaç dilde olacak, tasarım hazır mı özel mi, ödeme ya da randevu gibi şeyler olacak mı. Beş sayfa ile elli sayfa aynı iş değil. Önce soruyoruz, sonra net rakamı söyleriz.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 03-2"
+ },
+ "12-3": {
+  "metin": "Site açıldıktan sonra ne ödersiniz? Google'da görünürlük çalışması 7.000 ₺ / ay, Google reklamı 10.000 ₺ / ay, Instagram ve Facebook reklamı 10.000 ₺ / ay. Reklama harcayacağınız para bunun dışında. İsteğe bağlı, siteyle almak zorunda değilsiniz.",
+  "etiket": [
+   "#reklam",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 03-3"
+ },
+ "13-1": {
+  "metin": "Nexos Investment için sıfırdan yazdığımız emlak sistemi. Kuzey Kıbrıs'ta çok sayıda ilanı olan firmada ilanlar tek panelden yönetilir, teklif dosyası anında hazırlanır. Sizin işinize göre bir sistem mi lazım? Yazın.",
+  "etiket": [
+   "#emlak",
+   "#KKTC",
+   "#Kıbrıs",
+   "#yazılım"
+  ],
+  "kaynak": "proje-uclu.html P nexos; tr.json works.nexos-investment"
+ },
+ "13-2": {
+  "metin": "İlanlar harita üzerinde görünür. Yatırımcıların çoğu yabancı olduğu için site beş dilde: Türkçe, İngilizce, Rusça, Almanca, Farsça. Ayrıntı profildeki bağlantıda.",
+  "etiket": [
+   "#emlak",
+   "#Kıbrıs",
+   "#KKTC",
+   "#çokdilli"
+  ],
+  "kaynak": "proje-uclu.html P nexos feat[0-1]"
+ },
+ "13-3": {
+  "metin": "Teklif dosyası anında hazır: ilan bilgisinden PDF ya da PowerPoint çıkar. Danışman her teklif için sunumu elle hazırlamak zorunda kalmaz. Sizin işinizde elle hazırlanan bir şey varsa yazın.",
+  "etiket": [
+   "#emlak",
+   "#yazılım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P nexos feat[2]; tr.json caseStudy"
+ },
+ "14-1": {
+  "metin": "E-ticaret: kendi markanızla internetten satarsınız. Ödemeyi ve kargoyu tek panelden izlersiniz. Ekranda Ambalaj Cini, bilgisayarda ve telefonda. İnternetten satış için yazın.",
+  "etiket": [
+   "#eticaret",
+   "#KKTC",
+   "#Kıbrıs",
+   "#internettensatış"
+  ],
+  "kaynak": "hizmet-c/satir.html R satis[0]"
+ },
+ "14-2": {
+  "metin": "Mobil uygulama: müşterileriniz uygulamanızı mağazadan indirir. Tek uygulama, iki mağazada yayınlanır: App Store ve Google Play. Ekrandakiler örnek uygulama ikonları. Mesaj atın, konuşalım.",
+  "etiket": [
+   "#mobiluygulama",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R satis[1]"
+ },
+ "14-3": {
+  "metin": "WhatsApp asistanı: sık gelen sorular sizin bilgilerinizle cevaplanır, bilmediği soruyu size aktarır. Örnekte gece yarısından sonra gelen “yarın kaçta açıksınız?” sorusuna cevap gidiyor. Ayrıntı profildeki bağlantıda.",
+  "etiket": [
+   "#WhatsApp",
+   "#yapayzeka",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "hizmet-c/satir.html R satis[2]"
+ },
+ "15-1": {
+  "metin": "Siteyi yapan kayboldu, şifreler kimde? Bugün sorun. Alan adı, sunucu, kod, e-posta. Hepsinin kimin adına kayıtlı olduğunu yazılı bilin. Kaydırın.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P sahip"
+ },
+ "15-2": {
+  "metin": "Dört şey sizin adınıza olmalı: alan adı (yenileme kimin hesabında), sunucu hesabı (site nerede duruyor), kodun bir kopyası, info@ gibi e-posta adresiniz. Her birinin yanına bir ad yazın.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme",
+   "#Kıbrıs"
+  ],
+  "kaynak": "foto-sema.js sahip[0]"
+ },
+ "15-3": {
+  "metin": "Alan adı kimin hesabındaysa yenileme günü de onun elindedir. Hesaplar yapan kişinin adınaysa yenileme onda, sizin adınızaysa sizde. Hangisi sizin durumunuz? Şimdi bakın, takıldığınızı bize yazın.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js sahip[1] ('site kapanır', 'başka biri devralır' çıkarıldı)"
+ },
+ "16-1": {
+  "metin": "Ziyaretçi geliyor, telefon çalmıyor. Müşteri neden aramadan çıkıyor? Site geç açılıyor, telefon numarasını bulamıyor, fiyat yazmıyor, form çok uzun. Sorun ziyaretçide değil, yolda. Kaydırın.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 01-1"
+ },
+ "16-2": {
+  "metin": "Siteyi yapmadan önce üç şey soruyoruz: müşteri sizi nereden buluyor, siteye girince ilk ne görmeli, sizi ne zaman aramalı? Site güzel ama telefon çalmıyorsa işini yapmıyor demektir. Kaydırın.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 01-2"
+ },
+ "16-3": {
+  "metin": "Ambalaj Cini'nde sipariş böyle ilerliyor: müşteri ürünü seçer, kartla öder, kargosunu takip eder. Siz panelden stok, sipariş ve faturayı izlersiniz. Sizin sitenizde nasıl ilerliyor? Adresi gönderin, müşteri gibi gezip bakalım.",
+  "etiket": [
+   "#eticaret",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 01-3"
+ },
+ "17-1": {
+  "metin": "Konsept çalışma. Horizonte, villa projesi için hazırladığımız örnek site. Alıcı evi gezer gibi seçer: genel plandan konutu seçip kat planına bakar. Konut projeniz varsa yazın.",
+  "etiket": [
+   "#emlak",
+   "#konut",
+   "#webtasarım",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P horizonte"
+ },
+ "17-2": {
+  "metin": "Konsept çalışma. Videoda konsept sitemizi geziyoruz: konutlar genel planda tıklanarak seçiliyor, her konutun kat planı ayrı sayfada, toplam 54 sayfa.",
+  "etiket": [
+   "#emlak",
+   "#konut",
+   "#webtasarım",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P horizonte feat[0-1]"
+ },
+ "17-3": {
+  "metin": "Konsept çalışma. Konutları oda sayısına ve kata göre süzebiliyorsunuz. Satılık konut projeniz için böyle bir site düşünüyorsanız mesaj atın.",
+  "etiket": [
+   "#emlak",
+   "#konut",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P horizonte feat[2]"
+ },
+ "18-1": {
+  "metin": "Bilgisayar bozulursa kayıtlar gider mi? Gitmesin. Müşteri listesi, fatura, sipariş tek bilgisayarda durmasın. Dükkândan, evden, telefondan aynı kayıtlara bakabilirsiniz. Yazın, durumunuza bakalım.",
+  "etiket": [
+   "#yedek",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P bulut (yasaklı cümleler çıkarıldı)"
+ },
+ "18-2": {
+  "metin": "Bilgisayar bozulunca ne olur? Kayıtlar tek bilgisayardaysa onunla birlikte gider. Ortak bir yerde duruyorsa yeni bilgisayardan açılır. Sizin kayıtlarınız nerede?",
+  "etiket": [
+   "#yedek",
+   "#KKTC",
+   "#küçükişletme",
+   "#Kıbrıs"
+  ],
+  "kaynak": "foto-sema.js bulut[0]"
+ },
+ "18-3": {
+  "metin": "Dükkân kapansa da kayıtlar açık. Gün içinde dükkânda satış, sipariş, fatura. Akşam evde aynı kayıtlar. Yolda telefondan bakılır. Üç yerde de aynı kayıt. Ayrıntı için mesaj atın.",
+  "etiket": [
+   "#yedek",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js bulut[1]"
+ },
+ "19-1": {
+  "metin": "Müşteri gece yazdı, cevap sabaha kaldı. İşten çıkınca, yatmadan önce yazıyor; birkaç yere birden yazıyor, ilk cevap veren öne geçiyor. Sabaha kadar unutuyor ya da başkasıyla anlaşmış oluyor. Kaydırın.",
+  "etiket": [
+   "#WhatsApp",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 08-1"
+ },
+ "19-2": {
+  "metin": "Siz uyurken müşteriye cevap gidiyor: karşılar, fiyat, adres, saat gibi sık sorulanı cevaplar, randevu yazar, gerekince sizi çağırır. Ne yazılacağına siz karar verirsiniz. Kaydırın.",
+  "etiket": [
+   "#WhatsApp",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 08-2"
+ },
+ "19-3": {
+  "metin": "Aynı soruya yüz kere cevap yazmayın. “Fiyat ne kadar?” deyince fiyat listeniz, “Neredesiniz?” deyince adresiniz gider. Bir kere yazılır, her seferinde kendi gider. Pazarlık, özel istek, şikâyet size kalır.",
+  "etiket": [
+   "#WhatsApp",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 08-3"
+ },
+ "20-1": {
+  "metin": "Yapay zekâ site yapıyor, size ne gerek var? Dürüst cevap: yapay zekâ işi hızlandırır ama müşterinizi, ne sattığınızı ve sonrasını bilmez. Yasal metin ve bakımı da yine biri istiyor. Kaydırın.",
+  "etiket": [
+   "#yapayzeka",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P yzsite ('biz de kullanırız' çıkarıldı)"
+ },
+ "20-2": {
+  "metin": "Yapay zekâ neyi hızlandırır? İlk taslağı, metin önerisini, tekrar eden işleri. Neyi bilemez? Müşterinizin ne aradığını, yasal metinlerinizi, site açıldıktan sonrasını.",
+  "etiket": [
+   "#yapayzeka",
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js yzsite[0]"
+ },
+ "20-3": {
+  "metin": "İkisi birlikte daha hızlı: yapay zekâ taslağı çıkarır, biz işinize göre düzeltiriz. Müşterinin yolu, dil, yasal metin. Sonra siz bakarsınız. Sitenizi konuşmak isterseniz mesaj atın.",
+  "etiket": [
+   "#yapayzeka",
+   "#webtasarım",
+   "#Kıbrıs",
+   "#KKTC"
+  ],
+  "kaynak": "foto-sema.js yzsite[1] ('yayına sizin onayınızla' çıkarıldı)"
+ },
+ "21-1": {
+  "metin": "Müşteri ve stok: ürünü, stoğu ve müşteriyi tek programda tutarsınız. Stok azalınca program sizi uyarır. Ekranda FurCRM, ürün ve stok. Mesaj atın, işinizi konuşalım.",
+  "etiket": [
+   "#stoktakibi",
+   "#yazılım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R yonetim[0]"
+ },
+ "21-2": {
+  "metin": "Hazır programa sığmayan işiniz için program yazarız, program sizin çalışma şeklinize uyar. Örnek, mobilya atölyesi: ölçü, kumaş, üretim, teslim sırasıyla. Sizin işinizin adımları neler?",
+  "etiket": [
+   "#yazılım",
+   "#mobilya",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "hizmet-c/satir.html R yonetim[1]"
+ },
+ "21-3": {
+  "metin": "Her gün elle yaptığınız işi bir kez kurarız, sonra kendi kendine döner. Örnek: sipariş geldi, kayıt açılır, fatura hazırlanır, müşteriye mesaj gider. Siz uğraşmazsınız. Yazın, hangi işiniz olduğunu söyleyin.",
+  "etiket": [
+   "#otomasyon",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R yonetim[2]"
+ },
+ "22-1": {
+  "metin": "Menünüz telefonda okunuyor mu? Okunsun. 3 Monkey Burger House'un sitesinde müşteri gelmeden menüye bakar, burgerin içinde ne var yazıyla okur, fotoğrafı büyütmekle uğraşmaz. Menünüzü birlikte düşünelim.",
+  "etiket": [
+   "#restoran",
+   "#menü",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P menu"
+ },
+ "22-2": {
+  "metin": "Burger, tavuk, yan ürün ayrı bölümde. Her ürünün içindekiler altında yazıyor. Ekran 3 Monkey Burger House'un canlı sitesi. Menünüz için yazın.",
+  "etiket": [
+   "#restoran",
+   "#menü",
+   "#webtasarım",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P menu feat[0-1]"
+ },
+ "22-3": {
+  "metin": "Telefon numarası ilk ekranda, burger ve menü de. Menüye bakan müşteri aramak istediğinde numarayı aramak zorunda kalmaz. Ekran 3 Monkey Burger House'un sitesinden.",
+  "etiket": [
+   "#restoran",
+   "#menü",
+   "#Kıbrıs",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P menu alt[1]"
+ },
+ "23-1": {
+  "metin": "Reklam veriyorum ama arayan yok. Neden? Reklam yanlış kişiye gidiyor olabilir. Tıklayıp site geç açılınca çıkmış olabilir. Sitede ne yapacağını bulamamış, fiyat ya da bilgi eksik olabilir. Reklamı kapatmadan önce siteye bakın.",
+  "etiket": [
+   "#reklam",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 09-1"
+ },
+ "23-2": {
+  "metin": "Reklam getirir, site ikna eder. Reklamın işi doğru kişiye görünmek ve siteye getirmek. Sitenin işi hemen açılmak, ne sattığınızı anlatmak, aratmak ya da sipariş aldırmak. Geç açılan siteye verilen reklam parası boşa gider.",
+  "etiket": [
+   "#reklam",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 09-2"
+ },
+ "23-3": {
+  "metin": "Reklama verdiğiniz para kime gidiyor? Reklamda iki ayrı ödeme var: reklam bütçesini doğrudan Google'a ya da Instagram'a ödersiniz, reklamı kuran ve takip eden kişiye ayrıca. Hangi kalemin ne olduğunu baştan sorun.",
+  "etiket": [
+   "#reklam",
+   "#Google",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 09-3 ('yönetim ücreti 10.000 ₺' çıkarıldı)"
+ },
+ "24-1": {
+  "metin": "Ambalaj Cini için yazdığımız e-ticaret sitesi. Ambalaj ve temizlik ürünleri online satılıyor, tüm iş tek ekrandan yönetiliyor. İnternetten satış için yazın.",
+  "etiket": [
+   "#eticaret",
+   "#KKTC",
+   "#Kıbrıs",
+   "#internettensatış"
+  ],
+  "kaynak": "proje-uclu.html P ambalaj-cini"
+ },
+ "24-2": {
+  "metin": "Müşteri kartla ödeme yapar. Sipariş ve kargo takibi, stok ve fatura da aynı yerde. Siz neyi nerede tutuyorsunuz? Sitenize bakmamızı isterseniz mesaj atın.",
+  "etiket": [
+   "#eticaret",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P ambalaj-cini feat[0-1]"
+ },
+ "24-3": {
+  "metin": "Ambalaj Cini, Google ve Facebook reklamlarıyla %30 büyüdü. Site ve reklam birlikte çalışınca sonuç bu şekilde. Ayrıntı profildeki bağlantıda.",
+  "etiket": [
+   "#eticaret",
+   "#reklam",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P ambalaj-cini feat[2]; tr.json"
+ },
+ "25-1": {
+  "metin": "Yakınınızda arayan sizi buluyor mu? “Yakınımda” diye arayan önce haritayı görüyor, sonra yıldızlara, sonra açık mı diye bakıyor. Önce kendinizi aratın: telefonunuza “yakınımda” ve yaptığınız işi yazın. Kaydırın.",
+  "etiket": [
+   "#Google",
+   "#haritadagörünmek",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 10-1"
+ },
+ "25-2": {
+  "metin": "Haritada kolay bulunmak için: bilgileriniz eksiksiz olsun (adres, telefon, saat, fotoğraf), memnun müşteriden yorum isteyin, yorumlara cevap verin, bilgileri güncel tutun. Nereden başlayacağınızı bilmiyorsanız yazın.",
+  "etiket": [
+   "#Google",
+   "#haritadagörünmek",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 10-2"
+ },
+ "25-3": {
+  "metin": "Haritadaki sayfanıza şimdi bakın: telefon doğru mu, çalışma saatleri güncel mi, son fotoğraf ne zaman eklendi, yorumlara cevap verilmiş mi, site adresiniz yazıyor mu? Eksik çıkanı bize yazın.",
+  "etiket": [
+   "#Google",
+   "#haritadagörünmek",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 10-3"
+ },
+ "26-1": {
+  "metin": "Konsept çalışma. Kabizzu, mimarlık ve iç mekân stüdyosu için hazırladığımız örnek site. Mekân, kaydırdıkça geziliyor. Mimarlık işiniz varsa yazın.",
+  "etiket": [
+   "#mimarlık",
+   "#içmekan",
+   "#webtasarım",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P kabizzu; data.ts client Piton"
+ },
+ "26-2": {
+  "metin": "Konsept çalışma. Açılışta fotoğraflar kapağa dönüşüyor. Dört mekân yan yana, kaydırarak geziliyor. Ekran konsept sitemizden.",
+  "etiket": [
+   "#mimarlık",
+   "#içmekan",
+   "#webtasarım",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P kabizzu feat[0-1]"
+ },
+ "26-3": {
+  "metin": "Konsept çalışma. Telefonda da aynı akış, mekânlar parmakla kaydırılıyor. Çalışmalarınız için böyle bir site düşünüyorsanız mesaj atın.",
+  "etiket": [
+   "#mimarlık",
+   "#içmekan",
+   "#KKTC",
+   "#webtasarım"
+  ],
+  "kaynak": "proje-uclu.html P kabizzu feat[2]"
+ },
+ "27-1": {
+  "metin": "Google reklamları: sizi arayan kişiye tam o anda görünürsünüz, bütçeyi siz belirlersiniz. Örnek: biri “Lefkoşa'da çiçekçi” arıyor, karşısında sizin dükkânınız çıkıyor; arama, yol tarifi ve site düğmesiyle.",
+  "etiket": [
+   "#Google",
+   "#reklam",
+   "#Lefkoşa",
+   "#KKTC"
+  ],
+  "kaynak": "hizmet-c/satir.html R buyume[0]; buyume-yon.js A-g"
+ },
+ "27-2": {
+  "metin": "Sosyal medya reklamı: Instagram'da doğru kişiye görünürsünüz, bölgeye, yaşa ve ilgiye göre. Örnek: Girne'de oturan, 25–45 yaş, kahve seven biri, akşam telefona baktığı saatte kampanyanızı görür.",
+  "etiket": [
+   "#Instagram",
+   "#reklam",
+   "#Girne",
+   "#Kıbrıs"
+  ],
+  "kaynak": "hizmet-c/satir.html R buyume[1]; buyume-yon.js A-s"
+ },
+ "27-3": {
+  "metin": "Aramada görünmek: sizi arayanlar Google'da bulsun, siteniz yapay zekâ cevaplarına da hazırlanır. Örnek soru: “Bilecik'te kasko nereden yapılır?” Hedef, hem aramada hem yapay zekâ cevabında sizin adınız.",
+  "etiket": [
+   "#Google",
+   "#yapayzeka",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R buyume[2]; buyume-yon.js A-a"
+ },
+ "28-1": {
+  "metin": "Yapay zekâ sizin dosyalarınızı bilmiyor. Öğretelim. Fiyat listesi, sözleşme, ürün kataloğu: soruyu sizin belgelerinizden cevaplayan bir yapay zekâ. Çalışanınız dosya aramakla uğraşmaz.",
+  "etiket": [
+   "#yapayzeka",
+   "#KKTC",
+   "#küçükişletme",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P rag"
+ },
+ "28-2": {
+  "metin": "Belgeleriniz yapay zekâya bağlanır: fiyat listesi, sözleşmeler, ürün kataloğu. Yalnız sizin belgelerinizle çalışır. Hangi dosyalarınızı bağlamak isterdiniz? Yazın.",
+  "etiket": [
+   "#yapayzeka",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js rag[0]"
+ },
+ "28-3": {
+  "metin": "Çalışanınız sorar, belgelerden cevap gelir. Örnek soru: “Bu üründe iade var mı?” Cevap sizin yazdığınız kurala göre gelir. Dosya aramak yerine soru sormak isteyen ekipler için. Mesaj atın.",
+  "etiket": [
+   "#yapayzeka",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js rag[1] ('kaynağıyla cevaplar' çıkarıldı)"
+ },
+ "29-1": {
+  "metin": "Siteniz telefonda kaç saniyede açılıyor? Telefonda site neden yavaş açılır: fotoğraflar çok büyük, sayfada gereksiz şeyler var, site telefona göre yapılmamış. Adresini yazın, bakıp söyleyelim. Kaydırın.",
+  "etiket": [
+   "#sitehızı",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 11-1 ('yeni site şart olmayabilir' çıkarıldı)"
+ },
+ "29-2": {
+  "metin": "Sitenizin hızına nasıl bakarsınız? Wi-Fi'yi kapatın, müşteri gibi mobil internetle deneyin. Açın ve sayın. Fiyat ve iletişim sayfasına da bakın. Siz beklediyseniz müşteri de bekliyor. Kaydırın.",
+  "etiket": [
+   "#sitehızı",
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 11-2"
+ },
+ "29-3": {
+  "metin": "Açılınca nelere bakmalısınız? Yazılar büyütmeden okunuyor mu, düğmelere ıskalamadan basılıyor mu, numaraya basınca arıyor mu, sayfa sağa sola kayıyor mu? Takıldığınız yeri bize yazın.",
+  "etiket": [
+   "#sitehızı",
+   "#webtasarım",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 11-3"
+ },
+ "30-1": {
+  "metin": "Konsept çalışma. Futurist, yapay zekâ danışmanlığı yapan bir firma için hazırladığımız örnek site. Ne yaptığınız ilk bakışta belli oluyor. Danışmanlık işiniz varsa yazın.",
+  "etiket": [
+   "#yapayzeka",
+   "#danışmanlık",
+   "#webtasarım",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P futurist"
+ },
+ "30-2": {
+  "metin": "Konsept çalışma. Videoda konsept sitemizi geziyoruz: dört hizmet tek bakışta, ayrıca grafikli bir örnek işler sayfası.",
+  "etiket": [
+   "#yapayzeka",
+   "#danışmanlık",
+   "#webtasarım",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P futurist feat[0-1]"
+ },
+ "30-3": {
+  "metin": "Konsept çalışma. Proje görüşmesi formu iletişim sayfasında. Hizmetinizi anlatan bir site için mesaj atın.",
+  "etiket": [
+   "#danışmanlık",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P futurist feat[2]"
+ },
+ "31-1": {
+  "metin": "Instagram'ım var, site de lazım mı? Paylaşım aşağıda kalıyor, müşteri aynı şeyi tek tek soruyor, hesap sizin elinizde değil. Instagram'ı bırakmayın, yanına site koyun. Kaydırın.",
+  "etiket": [
+   "#Instagram",
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 12-1"
+ },
+ "31-2": {
+  "metin": "Profildeki bağlantıya ne koymalısınız? Fiyat listenizi, randevu ya da sipariş sayfanızı, adres ve yol tarifini, arama düğmesini. Bağlantınız şu an nereye gidiyor? Profilinizi açıp bakın. Kaydırın.",
+  "etiket": [
+   "#Instagram",
+   "#webtasarım",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 12-2"
+ },
+ "31-3": {
+  "metin": "Instagram yeni insanların sizi gördüğü yer. Site, merak edenin fiyatı, adresi, randevuyu bulduğu yer. İkisi birlikte çalışır. Takipçiniz var, müşteriniz var mı? Profilinizi yazın, yolu birlikte kuralım.",
+  "etiket": [
+   "#Instagram",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 12-3"
+ },
+ "32-1": {
+  "metin": "Konsept çalışma. Jefferson, sporcu için hazırladığımız örnek site. Kariyeri kaydırdıkça anlatıyor. Sporcuysanız ya da sporcu yönetiyorsanız yazın.",
+  "etiket": [
+   "#spor",
+   "#sporcu",
+   "#webtasarım",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P jefferson"
+ },
+ "32-2": {
+  "metin": "Konsept çalışma. Videoda konsept sitemizi geziyoruz: kariyer rakamları tek yerde, maç anları galerisi sürükleyerek gezilir.",
+  "etiket": [
+   "#spor",
+   "#sporcu",
+   "#webtasarım",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P jefferson feat[0-1]"
+ },
+ "32-3": {
+  "metin": "Konsept çalışma. Saha dışı işlere de ayrı sayfa var. Sporcular için böyle bir site düşünüyorsanız mesaj atın.",
+  "etiket": [
+   "#spor",
+   "#sporcu",
+   "#KKTC",
+   "#webtasarım"
+  ],
+  "kaynak": "proje-uclu.html P jefferson feat[2]"
+ },
+ "33-1": {
+  "metin": "Yapay zekâ danışmanlığı: yapay zekâ işinize yarar mı, önce bakarız. Yaramayacaksa bunu da söyleriz. Örnek dükkânda işler iki soruyla ayrılıyor: ne kadar zaman alıyor, ne sıklıkla tekrar ediyor?",
+  "etiket": [
+   "#yapayzeka",
+   "#danışmanlık",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R yz[0]; yz-yon.js Y-d"
+ },
+ "33-2": {
+  "metin": "Programınıza yapay zekâ: kullandığınız programa yapay zekâ ekleriz, kendi bilgilerinizle cevap verir. Programınızdaki kayıtlardan beslenen bir yardımcı düşünün. Mesaj atın.",
+  "etiket": [
+   "#yapayzeka",
+   "#yazılım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "hizmet-c/satir.html R yz[1]; yz-yon.js Y-p"
+ },
+ "33-3": {
+  "metin": "Ekibinize eğitim: kurduğumuz sistemi ekibinize uygulamalı öğretiriz. Sonrasında işi kendiniz yürütürsünüz. İşin bizden size geçişi dört basamakta. Ayrıntı için yazın.",
+  "etiket": [
+   "#yapayzeka",
+   "#eğitim",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "hizmet-c/satir.html R yz[2]; yz-yon.js Y-e"
+ },
+ "34-1": {
+  "metin": "Rus müşteri sitenizi okuyabiliyor mu? Okusun. Nexos'un sitesi beş dilde açılır: menü, arama, düğmeler, sayfa adresi o dilde. Türkçe, İngilizce, Rusça, Almanca, Farsça.",
+  "etiket": [
+   "#çokdilli",
+   "#emlak",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P dil"
+ },
+ "34-2": {
+  "metin": "Aynı site, beş dilde. Google her dili ayrı bulur, çünkü sayfa adresi de çevrilir. Rusçada emlak sayfasının adresi nedvizhimost. Yabancı müşteriniz varsa yazın.",
+  "etiket": [
+   "#çokdilli",
+   "#webtasarım",
+   "#Kıbrıs",
+   "#KKTC"
+  ],
+  "kaynak": "proje-uclu.html P dil feat[1-2]"
+ },
+ "34-3": {
+  "metin": "Farsçada sayfa sağdan sola döner. Ekranlar Nexos'un canlı sitesinden. Yabancı müşterinize kendi dilinde bir site mi lazım? Mesaj atın.",
+  "etiket": [
+   "#çokdilli",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P dil alt[1]"
+ },
+ "35-1": {
+  "metin": "Randevu defteri hâlâ kâğıtta mı? İş üstündeyken telefon çalıyor, açamıyorsunuz, müşteri başkasını arıyor. Defterde aynı saate iki kişi yazılıyor. Dün kaç aramayı açamadınız? Kaydırın.",
+  "etiket": [
+   "#randevu",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 13-1"
+ },
+ "35-2": {
+  "metin": "Siteden randevu nasıl alınır? Müşteri günü seçer, saati seçer, adını ve telefonunu yazar, size haber gelir. Dolu saatler kapalıdır, aynı saate iki kişi yazılmaz. Hangi saatin açık olacağına siz karar verirsiniz.",
+  "etiket": [
+   "#randevu",
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 13-2"
+ },
+ "35-3": {
+  "metin": "Randevuyu kim hatırlatıyor? Bir gün önce mesaj gider: “Yarın 14:30’da randevunuz var.” Gelemeyecekse mesaja cevap yazması yeter, boşalan saati başkasına verebilirsiniz. Geçen hafta kaç kişi gelmedi?",
+  "etiket": [
+   "#randevu",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 13-3"
+ },
+ "36-1": {
+  "metin": "Ahmet Bey ne aldı, ne ödedi? Defteri aramayın. FurCRM'de müşteriyi açarsınız, aldığı, ödediği ve kalan karşınızdadır. Fatura ve işinize göre ekranlar bu gönderide, kaydırın.",
+  "etiket": [
+   "#mobilya",
+   "#yazılım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P fur-crm; ic-fur-crm.sh; fatura-c, yazilim-c"
+ },
+ "36-2": {
+  "metin": "Taksitle sattıysanız planı cebinizde: ödenenler işaretli. Videoda programın telefon görünümü. Mobilyacılar için yazdığımız program, sizin işinize göre olanını da yaparız.",
+  "etiket": [
+   "#mobilya",
+   "#yazılım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P fur-crm alt[0]"
+ },
+ "36-3": {
+  "metin": "Ne aldı, ne ödedi, ne kaldı: tek ekranda. Teklif, sipariş ve fatura tek listede. Videoda programın bilgisayar görünümü. Ayrıntı için mesaj atın.",
+  "etiket": [
+   "#mobilya",
+   "#yazılım",
+   "#KKTC",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P fur-crm alt[1], feat"
+ },
+ "37-1": {
+  "metin": "Müşteri bilgisi, teklif, sözleşme: bunları yapay zekâya yazmadan önce bir soru, yazdığınız şey nereye gidiyor? Firmanıza özel çalışan bir model seçeneği var. Ekibiniz her zamanki gibi sorar. Mesaj atın.",
+  "etiket": [
+   "#yapayzeka",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "proje-uclu.html P model (yasaklı cümleler çıkarıldı)"
+ },
+ "37-2": {
+  "metin": "Genel bir yapay zekâ servisinde soru, firma dışındaki sunucuya gider. Size özel modelde ise ekibiniz yine soru sorar, cevabı firmanıza özel model verir. Fark nerede, konuşalım.",
+  "etiket": [
+   "#yapayzeka",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js model[1] (şema)"
+ },
+ "37-3": {
+  "metin": "Yapay zekâya hangi bilgiyi yazıyorsunuz? Müşteri listesi, teklif, sözleşme. Bunların kimin sunucusundan geçtiğini bilmek istiyorsanız bize yazın, durumunuza göre konuşalım.",
+  "etiket": [
+   "#yapayzeka",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "foto-sema.js model (yasaklılar nedeniyle yorumlu)"
+ },
+ "38-1": {
+  "metin": "Markamızın kiti: siyah, kemik beyazı, bir nokta kırmızı. Kırmızı işaretin içine girmez, yanında küçük bir nokta olarak durur. Başlıkta bir yazı tipi, metinde başka bir tane. Sade, ama her yerde aynı.",
+  "etiket": [
+   "#markakimliği",
+   "#logo",
+   "#tasarım",
+   "#KKTC"
+  ],
+  "kaynak": "aday/marka-c/satir.html K1"
+ },
+ "38-2": {
+  "metin": "Ara sıra yedek işaretimiz Kangal çıkıyor: rozet, desen ve özel tasarımlarda. Ana işaret her yerde, yedek yalnız gerektiğinde. Markanız için bir kit mi lazım? Yazın.",
+  "etiket": [
+   "#markakimliği",
+   "#logo",
+   "#tasarım",
+   "#Kıbrıs"
+  ],
+  "kaynak": "aday/marka-c/satir.html K2"
+ },
+ "38-3": {
+  "metin": "Her yerde aynı işaret: profil fotoğrafında, telefon ekranında, tarayıcı sekmesinde, açık zeminde. Markanızın bu yerlerdeki hâline bakın, tutarlı mı? Birlikte bakalım.",
+  "etiket": [
+   "#markakimliği",
+   "#logo",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "aday/marka-c/satir.html K3"
+ },
+ "39-1": {
+  "metin": "Siteniz güncel mi, yoksa eskidi mi? Eski site müşteriye “Burası hâlâ açık mı? Fiyatlar güncel mi? Bu numara doğru mu?” diye düşündürür. Sitenize en son ne zaman baktınız? Bugün bir müşteri gibi okuyun. Kaydırın.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 14-1"
+ },
+ "39-2": {
+  "metin": "Sitenizin eskidiğini ne ele verir? Alttaki eski yıl, bitmiş kampanya, değişen bilgiler, telefonda bozuk görünüm. Bir ikisi varsa küçük bir bakım yeter, hepsi varsa baştan düşünmenin vakti gelmiştir. Kaydırın.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#küçükişletme",
+   "#Kıbrıs"
+  ],
+  "kaynak": "ic-kareler.html 14-2"
+ },
+ "39-3": {
+  "metin": "Güncellemek mi, baştan yapmak mı? Bilgiler eskiyse yazı, fotoğraf, fiyat güncellenir. Görünüm eskiyse tasarım yenilenir. Telefonda çalışmıyorsa baştan gerekebilir. Adresini yazın, bakıp söyleyelim.",
+  "etiket": [
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "ic-kareler.html 14-3 ('gereksiz yere yaptırmayız' çıkarıldı)"
+ },
+ "40-1": {
+  "metin": "Konsept çalışma. Grail, bir uygulama için hazırladığımız örnek tanıtım sitesi. Kaydırdıkça uygulamayı anlatıyor. Uygulamanız için tanıtım sitesi düşünüyorsanız yazın.",
+  "etiket": [
+   "#mobiluygulama",
+   "#webtasarım",
+   "#KKTC",
+   "#tasarım"
+  ],
+  "kaynak": "proje-uclu.html P grail; data.ts client Piton"
+ },
+ "40-2": {
+  "metin": "Konsept çalışma. Videoda konsept sitemizi geziyoruz: uygulama telefonda gösteriliyor, özellikler sekiz bölümde, bölüm bölüm.",
+  "etiket": [
+   "#mobiluygulama",
+   "#webtasarım",
+   "#Kıbrıs",
+   "#tasarım"
+  ],
+  "kaynak": "proje-uclu.html P grail feat[0-1]"
+ },
+ "40-3": {
+  "metin": "Konsept çalışma. Kayıt düğmesi sayfada hep ekranda. Ayrıntı profildeki bağlantıda.",
+  "etiket": [
+   "#mobiluygulama",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "proje-uclu.html P grail feat[2]"
+ },
+ "41-1": {
+  "metin": "Bulut ve yedek: kayıtlarınız düzenli olarak yedeklenir, bilgisayar bozulsa da kayıtlarınıza ulaşırsınız. Bilgisayar, telefon, siteniz tek yedekte. Durumunuzu yazın, bakalım.",
+  "etiket": [
+   "#yedek",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R altyapi[0] ('kendiliğinden' çıkarıldı)"
+ },
+ "41-2": {
+  "metin": "Rakamlarınız tek raporda: satış, stok ve reklamı tek yerde görürsünüz. Hangi işin ne getirdiğine birlikte bakarız. Ayrıntı için mesaj atın.",
+  "etiket": [
+   "#rapor",
+   "#KKTC",
+   "#Kıbrıs",
+   "#küçükişletme"
+  ],
+  "kaynak": "hizmet-c/satir.html R altyapi[1]"
+ },
+ "41-3": {
+  "metin": "Sitenize bakıyoruz: güncellemeyi, yedeği ve onarımı biz yaparız. Sorun olunca bir mesaj atmanız yeter.",
+  "etiket": [
+   "#sitebakımı",
+   "#webtasarım",
+   "#KKTC",
+   "#Kıbrıs"
+  ],
+  "kaynak": "hizmet-c/satir.html R altyapi[2]"
+ }
+}
