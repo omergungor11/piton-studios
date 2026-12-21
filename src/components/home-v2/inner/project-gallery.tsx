@@ -1,5 +1,6 @@
 'use client';
 
+import { gsap } from 'gsap';
 import { useEffect, useRef } from 'react';
 
 export interface GalleryProject {
@@ -26,7 +27,12 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 interface Tile {
   el: HTMLAnchorElement;
   canvas: HTMLCanvasElement;
-  image: HTMLImageElement;
+  /** Renkli görsel; yalnız kare ilk açıldığında yüklenir (duvardaki <img> önceden griye çevrilmiş sürümdür). */
+  image: HTMLImageElement | null;
+  slug: string;
+  shown: boolean;
+  /** Sıranın kaçıncı turunda durduğu: kare yalnız sararken (n değişince) yeniden konumlanır. */
+  lap: number;
   row: number;
   slot: number;
   x: number;
@@ -55,7 +61,10 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
       [...list.querySelectorAll<HTMLAnchorElement>('a')].map((el, slot) => ({
         el,
         canvas: el.querySelector('canvas')!,
-        image: el.querySelector('img')!,
+        image: null,
+        slug: el.dataset.slug ?? '',
+        shown: true,
+        lap: Number.NaN,
         row,
         slot,
         x: 0,
@@ -70,8 +79,7 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
     let tw = 0;
     let th = 0;
     let gap = 0;
-    let raf = 0;
-    let last = 0;
+    let running = false;
     let pan = 0;
     let speed = 0;
     let scroll = window.scrollY;
@@ -86,6 +94,7 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
       tw = tiles[0].el.offsetWidth;
       th = tiles[0].el.offsetHeight;
       gap = parseFloat(getComputedStyle(root).rowGap) || 0;
+      for (const tile of tiles) tile.lap = Number.NaN; // kare genişliği değişti: hepsi yeniden konur
     };
 
     const activate = (tile: Tile | null, x = tw / 2, y = th / 2) => {
@@ -98,6 +107,11 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
       root.classList.toggle('has-active', !!tile);
       if (!tile) return;
       if (tile.age <= 0) tile.from = { x, y };
+      if (!tile.image) {
+        tile.image = new Image();
+        tile.image.decoding = 'async';
+        tile.image.src = `/v2/images/river/${tile.slug}.webp`;
+      }
       tile.on = true;
       tile.el.classList.add('is-on');
     };
@@ -113,7 +127,7 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
         canvas.height = ch;
       }
       const ctx = canvas.getContext('2d');
-      if (!ctx || !image.naturalWidth) return;
+      if (!ctx || !image?.naturalWidth) return;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, tw, th);
       if (tile.on && !mouse.inside && tile.age >= longest()) {
@@ -165,10 +179,13 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
 
     const longest = () => Math.hypot(tw, th) / SPREAD + 0.16 + GROW;
 
-    const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
+    /**
+     * Motorun GSAP ticker'ında çalışır, kendi requestAnimationFrame'inde değil: motor her karede window.scrollY okuyor;
+     * galeri ondan önce 40 karenin transform'unu yazınca tarayıcı her karede zorunlu stil/layout hesabı yapıyordu
+     * (2026-12-21 trace: 4,7 sn'nin 4,2 sn'si). Ticker'a sonradan eklendiği için okumalardan sonra yazar.
+     */
+    const frame = (_time: number, deltaMs: number) => {
+      const dt = Math.min(0.05, deltaMs / 1000);
       const calm = still();
       const rect = root.getBoundingClientRect();
       const moved = window.scrollY - scroll;
@@ -185,15 +202,30 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
         if (!calm && !active) drift[row] += way * DRIFT * dt;
         if (!calm) drift[row] += way * Math.abs(moved) * 0.18;
       });
+      // Kaydırma sıra düzeyinde: her karede yalnız 3 sıra taşınır, kare ancak sıranın başına sararken yeniden konur.
+      // Önceden 40 karenin her birine her karede transform yazılıyordu; her yazma stil hesabını tetikliyordu.
       const step = tw + gap;
+      const shift = lists.map((list, row) => {
+        const value = drift[row] + pan * (1 + (row - 1) * 0.12) + (row % 2 ? 1 : -1) * apart + (row % 2 ? -step / 2 : 0);
+        list.style.transform = `translate3d(${value.toFixed(2)}px, 0, 0)`;
+        return value;
+      });
       for (const tile of tiles) {
-        const way = tile.row % 2 ? 1 : -1;
         const span = counts[tile.row] * step;
-        const raw = tile.slot * step + (tile.row % 2 ? -step / 2 : 0) + drift[tile.row] + pan * (1 + (tile.row - 1) * 0.12) + way * apart;
+        const base = tile.slot * step;
+        const raw = base + shift[tile.row];
         tile.x = ((((raw + step) % span) + span) % span) - step;
+        const lap = Math.round((tile.x - raw) / span);
+        if (lap !== tile.lap) {
+          tile.lap = lap;
+          tile.el.style.transform = `translate3d(${base + lap * span}px, 0, 0)`;
+        }
         const visible = tile.x < w && tile.x > -step;
-        tile.el.style.transform = `translate3d(${tile.x.toFixed(2)}px, 0, 0)`;
-        tile.el.style.visibility = visible || focused ? '' : 'hidden';
+        const shown = visible || focused;
+        if (shown !== tile.shown) {
+          tile.shown = shown;
+          tile.el.style.visibility = shown ? '' : 'hidden';
+        }
       }
 
       if (touch.matches && !focused) {
@@ -212,6 +244,8 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
 
       for (const tile of tiles) {
         if (!tile.on && tile.age <= 0) continue;
+        // Renkli görsel inene kadar açılma başlamaz; yoksa üçgenler boş tuvalde ilerlemiş olur.
+        if (tile.on && !tile.image?.complete) continue;
         const end = longest();
         tile.age = calm ? (tile.on ? end : 0) : clamp(tile.age + (tile.on ? dt : -dt * 1.5), 0, end);
         if (tile.age > 0) paint(tile);
@@ -220,14 +254,14 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
     };
 
     const start = () => {
-      if (raf) return;
-      last = performance.now();
+      if (running) return;
+      running = true;
       scroll = window.scrollY;
-      raf = requestAnimationFrame(frame);
+      gsap.ticker.add(frame);
     };
     const stop = () => {
-      cancelAnimationFrame(raf);
-      raf = 0;
+      running = false;
+      gsap.ticker.remove(frame);
     };
 
     const place = (event: PointerEvent) => {
@@ -333,9 +367,10 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
             .filter((_, i) => i % ROWS === row)
             .map((item) => (
               <li key={item.slug}>
-                <a href={item.href} className="gallery__tile">
+                <a href={item.href} className="gallery__tile" data-slug={item.slug}>
+                  {/* Önceden gri ve karartılmış (scripts/make-river-gray.mjs): CSS filtresi akan karelerde pahalı. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/v2/images/river/${item.slug}.webp`} alt="" loading="lazy" decoding="async" width={960} height={540} />
+                  <img src={`/v2/images/river-gray/${item.slug}.webp`} alt="" loading="lazy" decoding="async" width={960} height={540} />
                   <canvas aria-hidden="true" width={0} height={0}></canvas>
                   <span className="gallery__name">
                     <span>{item.title}</span>

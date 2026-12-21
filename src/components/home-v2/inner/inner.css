@@ -233,8 +233,7 @@
 }
 .hv2 .gallery__tile img {
   object-fit: cover;
-  filter: grayscale(1) brightness(0.5);
-  opacity: 0.9;
+  /* Gri, karartma ve %90 opaklık görselin kendisinde (river-gray): filtre ve kısmi opaklık akan karelerde pahalıydı. */
   transition: opacity 0.5s var(--ease-out);
 }
 .hv2 .gallery__wall.has-active .gallery__tile:not(.is-on) img {
