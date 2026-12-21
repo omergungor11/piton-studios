@@ -160,8 +160,8 @@ export async function Services() {
                 <p className="service__price">
                   <span>{t('price')}</span> {pricing(`${row.price}.price`)}
                 </p>
-                <a href={getPathname({ locale, href: { pathname: '/services/[slug]', params: { slug: row.slug } } })} className="text-link service__more">
-                  {t('detail')} {ARROW}
+                <a href={getPathname({ locale, href: { pathname: '/services/[slug]', params: { slug: row.slug } } })} className="btn-white btn-glass btn-glass--quiet service__more">
+                  {t('detail')}
                 </a>
               </div>
             </li>
@@ -169,8 +169,8 @@ export async function Services() {
         </ol>
       </div>
       <div className="services__foot">
-        <a href={getPathname({ locale, href: '/services' })} className="text-link" data-reveal="triangles" data-triangle-button="">
-          {t('all')} {ARROW}
+        <a href={getPathname({ locale, href: '/services' })} className="btn-white btn-glass">
+          {t('all')} <span>{SERVICES.length}</span>
         </a>
       </div>
     </section>

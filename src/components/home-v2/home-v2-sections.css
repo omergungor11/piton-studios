@@ -278,10 +278,14 @@
 }
 .hv2 .services__foot {
   display: flex;
-  justify-content: flex-end;
-  margin-top: 2.5rem;
+  justify-content: center;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
 }
-.hv2 .services__foot .text-link,
+.hv2 .services__foot span {
+  margin-left: 0.6em;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
 .hv2 .river__foot .text-link {
   white-space: nowrap;
 }
