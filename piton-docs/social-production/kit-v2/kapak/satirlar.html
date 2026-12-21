@@ -49,6 +49,7 @@
   /* görsel karelerde alt yazı yarı saydam cam kutuda: zemin ne olursa olsun okunur */
   .zblok .post:not(.lead) .copy { left: calc(var(--x) - 36px); right: auto; max-width: calc(100% - 2 * var(--x) + 72px); padding: 30px 38px 34px; border-radius: 30px; background: rgba(16,16,18,.5);
     -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .zblok .fdim { position: absolute; left: 0; top: 0; width: 3240px; height: 1350px; background: linear-gradient(90deg, transparent 760px, rgba(0,0,0,.5) 1040px, rgba(0,0,0,.5) 3240px); }
   .zblok .pt { position: absolute; top: 0; width: 1012.5px; height: 1350px; background-size: 3037.5px 1350px; background-repeat: no-repeat; }
   /* yazı karesi */
   .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
@@ -159,7 +160,8 @@
       let st;
       if (o.startsWith("p:")) {
         st = document.createElement("div"); st.className = "stage";
-        st.innerHTML = `<div class="scrim"></div>` + [0, 1, 2].map((j) => `<div class="pt" style="left:${(j ? 34 : 6) + j * 1080}px; background-image:url(/kapak/out/proje-${o.slice(2)}.png); background-position:${-j * 1012.5}px 0"></div>`).join("");
+        // Fotoğraflı konu satırı: 2. ve 3. karede şema var (satir-02/foto-sema.js); fotoğraf satır boyu tek katmanla koyulaşır, kare aralarında dikiş kalmaz
+        st.innerHTML = `<div class="scrim"></div>` + (BG[i][0] === "foto" ? `<div class="fdim"></div>` : "") + [0, 1, 2].map((j) => `<div class="pt" style="left:${(j ? 34 : 6) + j * 1080}px; background-image:url(/kapak/out/proje-${o.slice(2)}.png); background-position:${-j * 1012.5}px 0"></div>`).join("");
       } else if (o.startsWith("h:")) {
         // Hizmetlerimiz satırı: aday/hizmet-c/satir.html?seffaf=1 render'ı (3240×1350, zeminsiz); zemin BG'deki "proje" renginden gelir.
         // scrim diğer satırlardaki gibi şart: yoksa zemin satır sınırında birden açılıp kararır (taşan zemin komşu satırda scrim'le kararıyor)

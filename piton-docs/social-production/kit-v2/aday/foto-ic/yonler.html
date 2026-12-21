@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Fotoğraflı satırlar · 2. ve 3. gönderi için üç yön (Danışmanlık üzerinde)</title>
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(/satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(/satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(/satir-02/assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(/satir-02/assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #111; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #000; color: #f4f2ee; -webkit-font-smoothing: antialiased; margin-bottom: 20px; --x: 98px; --h: 40 85% 50%; }
+  /* zemin: ızgaradaki "foto" türünün aynısı (danisma: çevrik, dikey %50, parlaklık .6) */
+  .ph { position: absolute; left: 0; top: -406px; width: 3240px; height: 2160px; background: url(/aday/danisma-c/foto/pexels-5721013.jpg) 0 0 / 3240px auto no-repeat; transform: scaleX(-1); filter: brightness(.6) saturate(.9); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72) 0, rgba(0,0,0,.35) 1080px, rgba(0,0,0,0) 1700px), linear-gradient(to bottom, transparent 55%, rgba(0,0,0,.75)); }
+  /* gönderi 2 ve 3 için karartma (kutu değil, fotoğrafı koyulaştırır) */
+  .dim { position: absolute; top: 0; width: 1080px; height: 1350px; background: radial-gradient(120% 90% at 50% 55%, rgba(0,0,0,.62), rgba(0,0,0,.28)); }
+  .lk { position: absolute; left: var(--x); top: 64px; height: 46px; }
+  .cap { position: absolute; top: 72px; font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .yon { position: absolute; right: 40px; top: 30px; font: 600 30px Inter; color: #000; background: #f4f2ee; padding: 8px 18px; border-radius: 8px; }
+  .cut { position: absolute; top: 0; width: 2px; height: 1350px; background: rgba(255,255,255,.25); }
+
+  /* 1. gönderi: bugünkü hâli */
+  .txt { position: absolute; left: var(--x); width: 884px; bottom: 150px; }
+  .kind { font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .ttl { font: 300 92px/1 Outfit; letter-spacing: -.04em; margin-top: 18px; }
+  .ttl span, .sum span { display: block; color: rgba(244,242,238,.42); }
+  .sum { font: 300 46px/1.18 Outfit; letter-spacing: -.02em; margin-top: 34px; max-width: 17em; }
+  .feat { margin-top: 56px; border-top: 1px solid rgba(244,242,238,.22); }
+  .feat div { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 400 30px Inter; }
+  .feat svg { width: 40px; height: 40px; flex: none; fill: none; stroke: #f4f2ee; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .url { position: absolute; left: var(--x); bottom: 72px; font: 400 24px Inter; color: rgba(244,242,238,.5); }
+  .url i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; margin-right: 14px; }
+
+  /* gönderi içi ortak */
+  .k { position: absolute; top: 0; width: 1080px; height: 1350px; }
+  .h { position: absolute; left: var(--x); right: var(--x); font: 300 88px/1.02 Outfit; letter-spacing: -.04em; }
+  .h span { color: rgba(244,242,238,.45); }
+  .p { position: absolute; left: var(--x); right: var(--x); font: 300 42px/1.22 Outfit; letter-spacing: -.02em; color: rgba(244,242,238,.82); }
+  .p span { color: rgba(244,242,238,.45); }
+  .lbl { font: 400 28px Inter; color: rgba(244,242,238,.55); }
+  .acc { color: hsl(from hsl(var(--h)) h s calc(l + 18)); }
+  img.ik { display: block; }
+</style></head>
+<body><div id="all"></div>
+<script>
+  const IK = (k, px, st = "") => `<img class="ik" src="/aday/hizmet-c/ik3/ik3-karo-${k}.png" style="width:${px}px;height:${px}px;${st}" alt="">`;
+  const I = {
+    search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',
+    chart: '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  };
+  const ilk = `
+    <img class="lk" src="/satir-02/assets/piton-yatay-beyaz.svg" alt="piton">
+    <span class="cap" style="left:${1080 - 98}px; transform:translateX(-100%)">Danışmanlık</span>
+    <div class="txt"><div class="kind">Yapay zekâ danışmanlığı</div><div class="ttl">Yapay zekâ işinize<br>yarar mı? <span>Önce bakalım.</span></div>
+      <div class="sum">Her işe yapay zekâ gerekmez. <span>Nerede zaman kazandırır, nerede para israfı; önce onu çıkarırız.</span></div>
+      <div class="feat">${[["search", "İşinizde nereye uyar, birlikte bakılır"], ["chart", "Maliyeti ve getirisi hesaplanır"], ["doc", "Adım adım yol haritası yazılır"]].map(([i, a]) => `<div><svg viewBox="0 0 24 24">${I[i]}</svg>${a}</div>`).join("")}</div></div>
+    <div class="url"><i></i>pitonstudios.com</div>`;
+  const G = (a) => `rgba(244,242,238,${a})`;
+  const ACC = "hsl(from hsl(40 85% 50%) h s calc(l + 18))";
+
+  // ── A · Şema: hizmet satırlarının B · Şema dili (çizgi + seramik karo, az kelime)
+  const A2 = () => {
+    const S = [["x-users-three", "Dinleriz", "Gününüz nasıl geçiyor, iş nerede tıkanıyor"], ["x-chart-bar", "Hesaplarız", "Kazandıracağı zaman, tutacağı para"], ["x-file-plus", "Yazarız", "Adım adım yol haritası"]];
+    const y0 = 520, st = 230;
+    return `<div class="h" style="top:170px">Önce işinizi<br><span>dinleriz.</span></div>
+      <svg style="position:absolute;inset:0" width="1080" height="1350" fill="none"><path d="M178 ${y0 + 80} L178 ${y0 + 80 + st * 2}" stroke="${G(.3)}" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round"/></svg>
+      ${S.map(([k, t, d], i) => `<div style="position:absolute;left:98px;top:${y0 + i * st}px;display:flex;align-items:center;gap:34px">
+        ${IK(k, 160, "margin:-10px")}<div><div style="font:300 54px Outfit;letter-spacing:-.03em${i === 2 ? `;color:${ACC}` : ""}">${t}</div><div class="lbl" style="margin-top:8px;font-size:30px">${d}</div></div></div>`).join("")}`;
+  };
+  const A3 = () => {
+    const cx = 540, top = 520;
+    return `<div class="h" style="top:170px">Gerekmiyorsa<br><span>gerekmiyor deriz.</span></div>
+      <svg style="position:absolute;inset:0" width="1080" height="1350" fill="none">
+        <path d="M${cx} ${top + 120} L${cx} ${top + 200} M${cx} ${top + 200} C${cx} ${top + 260} 300 ${top + 250} 300 ${top + 330} M${cx} ${top + 200} C${cx} ${top + 260} 780 ${top + 250} 780 ${top + 330}" stroke="${G(.35)}" stroke-width="2.5"/>
+      </svg>
+      <div style="position:absolute;left:${cx - 200}px;width:400px;top:${top}px;text-align:center;font:300 46px Outfit;letter-spacing:-.02em">Bir iş, bir soru:<div class="lbl" style="margin-top:6px;font-size:30px">zaman kazandırır mı?</div></div>
+      <div style="position:absolute;left:120px;width:360px;top:${top + 350}px;text-align:center">
+        ${IK("x-check-circle", 150, "margin:0 auto -6px")}<div style="font:300 46px Outfit;color:${ACC}">Evet</div>
+        <div class="lbl" style="margin-top:14px;font-size:30px;line-height:1.35">Sık sorulan sorular,<br>teklif taslağı</div></div>
+      <div style="position:absolute;left:600px;width:360px;top:${top + 350}px;text-align:center">
+        <div style="width:150px;height:150px;margin:0 auto -6px;display:grid;place-items:center"><div style="width:92px;height:92px;border-radius:50%;border:2.5px solid ${G(.45)};display:grid;place-items:center;font:300 54px Outfit;color:${G(.6)}">–</div></div>
+        <div style="font:300 46px Outfit;color:${G(.75)}">Hayır</div>
+        <div class="lbl" style="margin-top:14px;font-size:30px;line-height:1.35">Müşteriyle pazarlık,<br>ürün seçimi</div></div>
+      <div class="lbl" style="position:absolute;left:98px;right:98px;bottom:110px;text-align:center">Hayır çıkarsa söyleriz, kurmayız.</div>`;
+  };
+
+  // ── B · Söz: büyük başlık + kısa paragraf + üç madde; fotoğraf atmosfer
+  const B = (h, p, L) => `<div class="h" style="top:330px;font-size:104px">${h}</div>
+      <div class="p" style="top:610px">${p}</div>
+      <div style="position:absolute;left:98px;right:98px;top:900px;border-top:1px solid ${G(.22)}">${L.map((t) => `<div style="padding:24px 0;border-bottom:1px solid ${G(.22)};font:400 32px Inter">${t}</div>`).join("")}</div>`;
+  const B2 = () => B("Önce işinizi<br><span>dinleriz.</span>", "Gün nasıl geçiyor, hangi iş her gün tekrar ediyor? <span>Siz anlatırsınız, biz yazarız.</span>", ["Hangi iş ne kadar zaman alıyor", "Hangi soruya her gün cevap veriliyor", "Hangi kayıt elle tutuluyor"]);
+  const B3 = () => B("Gerekmiyorsa<br><span>gerekmiyor deriz.</span>", "Bazen düzenli bir tablo ya da hazır bir program yeter. <span>Yapay zekâ ancak gerçekten zaman kazandırıyorsa önerilir.</span>", ["Uyar: sık sorulan sorular, teklif taslağı", "Uymaz: müşteriyle pazarlık, ürün seçimi", "Karar sizin, hesabı önünüzde"]);
+
+  // ── C · Nesne: büyük seramik karo tek nesne, altında iki satırlık söz
+  const C = (k, h, p) => `<div style="position:absolute;left:${540 - 230}px;top:260px">${IK(k, 460)}</div>
+      <div class="h" style="top:800px;text-align:center">${h}</div>
+      <div class="p" style="top:1010px;text-align:center;font-size:36px">${p}</div>`;
+  const C2 = () => C("x-users-three", "Önce işinizi <span>dinleriz.</span>", "Hangi iş her gün tekrar ediyor, <span>siz anlatırsınız.</span>");
+  const C3 = () => C("x-check-circle", "Gerekmiyorsa <span>gerekmiyor deriz.</span>", "Yapay zekâ ancak zaman kazandırıyorsa <span>önerilir.</span>");
+
+  const Y = [["A · Şema", A2, A3], ["B · Söz", B2, B3], ["C · Nesne", C2, C3]];
+  document.getElementById("all").innerHTML = Y.map(([ad, f2, f3], i) => `
+    <div class="stage" data-id="foto-ic-${"abc"[i]}">
+      <div class="ph"></div><div class="shade"></div>
+      <div class="dim" style="left:1080px"></div><div class="dim" style="left:2160px"></div>
+      ${ilk}
+      <div class="k" style="left:1080px">${f2()}</div>
+      <div class="k" style="left:2160px">${f3()}</div>
+      <div class="cut" style="left:1079px"></div><div class="cut" style="left:2159px"></div>
+      <div class="yon">${ad}</div>
+    </div>`).join("");
+</script></body></html>

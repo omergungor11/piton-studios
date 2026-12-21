@@ -33,6 +33,8 @@
   /* Görsel karelerde isteğe bağlı alt yazı (p.alt): düz yazı, kutu yok */
   .alt { position: absolute; bottom: 84px; width: 1080px; text-align: center; font: 300 43px/1.2 Outfit; letter-spacing: -.02em; }
   .alt span { color: rgba(244,242,238,.5); }
+  /* Fotoğraflı satırların 2. ve 3. karesi (foto-sema.js): şema. Fotoğrafı koyulaştıran katman ızgarada (satirlar.html .fdim), kare aralarında dikiş olmasın diye satır boyu tek parça. */
+  .fk { position: absolute; top: 0; width: 1080px; height: 1440px; }
 
   /* Orta: telefon, ekran 430 px (kaynak boyutu, büyütme yok) */
   .stage .iphone { position: absolute; font-size: 4.6px; left: 1390px; top: 250px; }
@@ -43,6 +45,7 @@
   .stage .iphone.t2 { font-size: 3.5px; left: 1790px; top: 410px; } .stage .iphone.t3 { left: 2470px; }
 </style></head>
 <body><div id="all"></div>
+<script src="foto-sema.js"></script>
 <script>
   const I = { // 24×24 çizgi ikonlar
     map: '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.4 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>',
@@ -147,7 +150,8 @@
     <div class="url"><i></i>pitonstudios.com</div>
     ${p.tel ? p.tel.map((s, i) => `<div class="iphone t${i}"><img src="assets/ekran/${s}-m.webp" alt=""><div class="gloss"></div></div>`).join("") : `<div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
     <div class="macbook m2"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>`}
-    ${(p.alt || []).map((t, i) => `<div class="alt" style="left:${(i + 1) * 1080}px">${t}</div>`).join("")}
+    ${FOTO_SEMA[p.slug] ? FOTO_SEMA[p.slug].map((f, i) => `<div class="fk" style="left:${(i + 1) * 1080}px">${f()}</div>`).join("")
+      : (p.alt || []).map((t, i) => `<div class="alt" style="left:${(i + 1) * 1080}px">${t}</div>`).join("")}
   </div>`).join("");
   // ?seffaf=1: kendi zemini olmadan çizer; dokuzluk blok zemini üstüne bindirmek için (kapak/satirlar.html?z=blok)
   if (new URLSearchParams(location.search).has("seffaf")) document.head.insertAdjacentHTML("beforeend", "<style>html, body, .stage { background: transparent !important } .stage .bg, .stage .shade { display: none }</style>");
