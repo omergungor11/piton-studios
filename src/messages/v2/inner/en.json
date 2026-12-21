@@ -57,6 +57,14 @@
     "areas": "What we do",
     "areasTitle": "Six fields, one team.",
     "clients": "Who we have worked with",
-    "selection": "Selection"
+    "selection": "Selection",
+    "title": "About",
+    "where": "Where",
+    "whereTitle": "We work online.",
+    "whereText": "The team works fully online: first call, design sign-off and delivery run in one flow, wherever you are. Most repeating work, such as testing, release checks and reporting, is handled by autonomous processes we built ourselves, so the team's time goes to design and code. Sites go live in Turkish, English and Russian.",
+    "clientsMore": "+{count} more brands",
+    "all": "All projects",
+    "areaUnit": "projects",
+    "chart": "Projects by year"
   }
 }
