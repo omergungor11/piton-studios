@@ -8,6 +8,7 @@ import { projectHref } from '../sections';
 import { Closing, InnerShell, Label, Opening, pad } from './shell';
 import AboutMotion from './about-motion';
 import { AboutChart, AboutWall } from './about-hero';
+import { AboutIcon, AREA_ICONS, VALUE_ICONS } from './about-icons';
 import './about.css';
 
 /** Müşteri adları özel isim: çevrilmez. */
@@ -101,10 +102,13 @@ export default async function AboutPage() {
             const count = worksInArea(key).length;
             return (
             <li key={key} data-reveal="row">
-              <span className="inner-about-areas__count">
-                <span data-count={count} style={{ '--digits': String(count).length } as CSSProperties}>{count}</span>
-                <small>{t('areaUnit')}</small>
-              </span>
+              <div className="inner-about-areas__top">
+                <span className="inner-about-areas__count">
+                  <span data-count={count} style={{ '--digits': String(count).length } as CSSProperties}>{count}</span>
+                  <small>{t('areaUnit')}</small>
+                </span>
+                <AboutIcon icon={AREA_ICONS[key]} />
+              </div>
               <h3>{areas(`${key}.label`)}</h3>
               <p>{areas(`${key}.desc`)}</p>
             </li>
@@ -122,6 +126,7 @@ export default async function AboutPage() {
           {values.map((value, i) => (
             <li key={value.title} data-reveal="row">
               <span className="inner-about-promises__num">{pad(i + 1)}</span>
+              {VALUE_ICONS[i] ? <AboutIcon icon={VALUE_ICONS[i]} /> : null}
               <h3>{value.title}</h3>
               <p>{value.desc}</p>
             </li>
