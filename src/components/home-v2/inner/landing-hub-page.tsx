@@ -104,7 +104,12 @@ export default async function LandingHubPage({ kind }: { kind: LandingKind }) {
         </div>
         {groups.map((group) => (
           <div key={group.key} className="inner-landing-hub__group">
-            {group.title ? <h2 className="inner-landing-sub">{group.title}</h2> : null}
+            {group.title ? (
+              <div className="inner-landing-hub__grouphead">
+                <h2 className="inner-landing-sub">{group.title}</h2>
+                <span>{t(`hubCount.${kind}`, { count: group.rows.length })}</span>
+              </div>
+            ) : null}
             <ul className="index__list inner-landing-hub__list">
               {group.rows.map((row) => (
                 <li key={row.key}>

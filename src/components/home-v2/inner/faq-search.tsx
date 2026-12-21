@@ -119,11 +119,15 @@ export default function FaqSearch({ groups, labels, featured, arrow }: { groups:
               )}
             </p>
           </div>
-          <nav className="inner-faq-jump" aria-label={labels.jump}>
+          <nav className="inner-faq-jump inner-pages-index" aria-label={labels.jump}>
             <ul>
               {groups.map((g) => (
                 <li key={g.id}>
-                  <a href={`#faq-cat-${g.id}`} className="inner-pages-chip">{g.title}</a>
+                  <a href={`#faq-cat-${g.id}`}>
+                    <span className="inner-pages-index__n" aria-hidden="true">{g.n}</span>
+                    <span className="inner-pages-index__t">{g.title}</span>
+                    <span className="inner-pages-index__go" aria-hidden="true">{arrow}</span>
+                  </a>
                 </li>
               ))}
             </ul>

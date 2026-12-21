@@ -232,7 +232,7 @@ export default async function LandingPage({ kind, slug }: { kind: LandingKind; s
             <div className="home-section__split inner-landing-glance__block">
               <h2 className="home-section__heading inner-landing-glance__heading">{text.painTitle ?? eyebrow}</h2>
               <ul className="inner-landing-glance__list">
-                {text.painPoints.map((point) => <li key={point} data-reveal="fade">{point}</li>)}
+                {text.painPoints.map((point) => <li key={point} data-reveal="fade"><span>{point}</span></li>)}
               </ul>
             </div>
           ) : null}
@@ -287,7 +287,10 @@ export default async function LandingPage({ kind, slug }: { kind: LandingKind; s
       <section className="home-section project-more inner-landing-works" id="works" data-nav-compact="" {...wa('projects')}>
         <Label n={no()}>{works.length > 0 ? page('relatedProjects') : t('moreWorks')}</Label>
         {works.length === 0 ? (
-          <p className="inner-landing-note" data-reveal="fade">{kind === 'location' ? t('refsCity') : t('refsNone')}</p>
+          <div className="home-section__split inner-landing-works__empty">
+            <h2 className="home-section__heading" data-reveal="fade">{t('moreWorks')}</h2>
+            <p className="inner-landing-note" data-reveal="fade">{kind === 'location' ? t('refsCity') : t('refsNone')}</p>
+          </div>
         ) : (
           rows(works.map((w) => ({ href: projectHref(locale, w.slug), title: workTitle(w.slug, w.title), kind: workKind(w.slug, w.kind) })))
         )}
@@ -338,7 +341,7 @@ export default async function LandingPage({ kind, slug }: { kind: LandingKind; s
               <h2 className="inner-landing-sub">{group.title}</h2>
               <ul className={`inner-landing-cross__links${kind === 'location' ? ' is-large' : ''}`}>
                 {group.links.map((l) => (
-                  <li key={l.href}><a href={l.href}>{l.label}</a></li>
+                  <li key={l.href}><a href={l.href}><span>{l.label}</span>{ARROW}</a></li>
                 ))}
               </ul>
             </div>

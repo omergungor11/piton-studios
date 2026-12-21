@@ -146,7 +146,7 @@
   margin-top: clamp(2rem, 6vh, 4rem);
 }
 .hv2 .inner-landing-rows .index__row {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+  grid-template-columns: 1.5rem minmax(0, 5fr) minmax(0, 6fr) auto;
   align-items: center;
   min-height: 2.75rem;
 }
@@ -345,13 +345,13 @@
   margin-top: clamp(2rem, 6vh, 3rem);
 }
 .hv2 .inner-landing-hub__list .index__row {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto auto;
+  grid-template-columns: 1.5rem minmax(0, 5fr) minmax(0, 6fr) auto auto;
   align-items: center;
   min-height: 3.5rem;
 }
 .hv2 .inner-landing-hub__list .index__kind {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -384,17 +384,32 @@
     gap: 0.6rem;
   }
   .hv2 .inner-landing-rows .index__row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+  }
+  .hv2 .inner-landing-rows .index__kind,
+  .hv2 .inner-landing-hub__list .index__kind,
+  .hv2 .inner-landing-hub__list .index__year {
+    grid-column: 2;
   }
   .hv2 .inner-landing-rows .index__kind:empty {
     display: none;
   }
   .hv2 .inner-landing-hub__list .index__row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
   }
   .hv2 .inner-landing-hub__list .index__year {
-    grid-row: 3;
-    grid-column: 1;
+    grid-row: 4;
+  }
+  .hv2 .inner-landing-hub__list .index__row::before,
+  .hv2 .inner-landing-rows .index__row::before {
+    grid-row: 1;
+  }
+  .hv2 .inner-landing-cross__links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hv2 .inner-landing-works__empty {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }
 
@@ -413,4 +428,217 @@
   .hv2 .inner-landing-hub__side {
     padding-right: 10rem;
   }
+}
+
+/* ---- Anasayfa satır dili: numara, hover ile komşuları soluklaştırma, ok kayması ---- */
+.hv2 .inner-landing-hub {
+  counter-reset: lrow;
+}
+.hv2 .inner-landing-rows {
+  counter-reset: lrow;
+}
+.hv2 .inner-landing-hub__list .index__row::before,
+.hv2 .inner-landing-rows .index__row::before {
+  counter-increment: lrow;
+  content: counter(lrow, decimal-leading-zero);
+  font-size: var(--type-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .inner-landing-hub__list .index__title,
+.hv2 .inner-landing-rows .index__title {
+  font-size: clamp(1.35rem, 2.1vw, 2.25rem);
+  text-wrap: balance;
+}
+.hv2 .inner-landing-hub__list .index__kind {
+  line-height: 1.45;
+}
+.hv2 .inner-landing-hub__list .text-link__arrow,
+.hv2 .inner-landing-rows .text-link__arrow {
+  transition: transform 0.4s var(--ease-out);
+}
+@media (hover: hover) {
+  .hv2 .inner-landing-hub__list:has(.index__row:hover) .index__row:not(:hover),
+  .hv2 .inner-landing-rows:has(.index__row:hover) .index__row:not(:hover) {
+    opacity: 0.4;
+  }
+  .hv2 .inner-landing-hub__list .index__row:hover,
+  .hv2 .inner-landing-rows .index__row:hover {
+    padding-left: 0.75rem;
+  }
+  .hv2 .inner-landing-hub__list .index__row:hover .text-link__arrow,
+  .hv2 .inner-landing-rows .index__row:hover .text-link__arrow {
+    transform: translateX(6px);
+  }
+}
+
+/* Grup başlığı: ilk satır başlığıyla yarışmayan küçük künye (ad + adet) */
+.hv2 .inner-landing-hub__grouphead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+}
+.hv2 .inner-landing-hub__grouphead .inner-landing-sub {
+  margin: 0;
+  font-size: var(--type-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hv2 .inner-landing-hub__grouphead span {
+  font-size: var(--type-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .inner-landing-hub__grouphead + .inner-landing-hub__list {
+  margin-top: 1rem;
+}
+.hv2 .inner-landing-hub__group:first-of-type .inner-landing-hub__grouphead {
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+}
+
+/* Çıplak liste yerine numaralı satır: sorun maddeleri */
+.hv2 .inner-landing-glance__list {
+  counter-reset: pain;
+}
+.hv2 .inner-landing-glance__list li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+.hv2 .inner-landing-glance__list li::before {
+  counter-increment: pain;
+  content: counter(pain, decimal-leading-zero);
+  font-size: var(--type-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neler yapıyoruz: numara + başlık | metin, metin sütunu sağ kenara kadar */
+.hv2 .inner-landing-do__list {
+  counter-reset: doing;
+}
+.hv2 .inner-landing-do__list li {
+  grid-template-columns: 1.5rem minmax(0, 4fr) minmax(0, 7fr);
+  gap: 1rem 1.5rem;
+  transition: padding-left 0.5s var(--ease-out);
+}
+.hv2 .inner-landing-do__list li::before {
+  counter-increment: doing;
+  content: counter(doing, decimal-leading-zero);
+  padding-top: 0.45rem;
+  font-size: var(--type-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .inner-landing-do__list h3 {
+  padding-right: 2rem;
+}
+.hv2 .inner-landing-do__list p {
+  max-width: 46rem;
+}
+@media (hover: hover) {
+  .hv2 .inner-landing-do__list li:hover {
+    padding-left: 0.75rem;
+  }
+}
+
+/* İlgili yazılar ve bağlantılı sayfalar: ok + hover'lı satırlar */
+.hv2 .inner-landing-faq__posts a svg,
+.hv2 .inner-landing-cross__links a svg {
+  flex: none;
+  transition: transform 0.4s var(--ease-out);
+}
+@media (hover: hover) {
+  .hv2 .inner-landing-faq__posts a:hover svg,
+  .hv2 .inner-landing-cross__links a:hover svg {
+    transform: translateX(6px);
+  }
+  .hv2 .inner-landing-faq__posts a {
+    transition: padding-left 0.5s var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .hv2 .inner-landing-faq__posts a:hover {
+    padding-left: 0.75rem;
+  }
+}
+.hv2 .inner-landing-cross__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+}
+.hv2 .inner-landing-cross__links li {
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-landing-cross__links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  min-height: 3.25rem;
+}
+.hv2 .inner-landing-cross__links.is-large a {
+  font-size: var(--type-body);
+}
+.hv2 .inner-landing-cross__links li:nth-last-child(-n + 3) {
+  border-bottom: var(--line) solid var(--rule);
+}
+@media screen and (max-width: 899px) {
+  .hv2 .inner-landing-cross__links li:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+  .hv2 .inner-landing-cross__links li:last-child {
+    border-bottom: var(--line) solid var(--rule);
+  }
+}
+@media screen and (min-width: 900px) and (max-width: 1199px) {
+  .hv2 .inner-landing-cross__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hv2 .inner-landing-cross__links li:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+  .hv2 .inner-landing-cross__links li:nth-last-child(-n + 2) {
+    border-bottom: var(--line) solid var(--rule);
+  }
+}
+
+/* Projesi olmayan şehir / başlık: bölüm başlığı + açıklama, diğer bölümlerle aynı bölünmüş düzen */
+.hv2 .inner-landing-works__empty {
+  align-items: start;
+}
+.hv2 .inner-landing-works__empty .home-section__heading {
+  font-size: clamp(2rem, 3.6vw, 4rem);
+  max-width: 14ch;
+}
+.hv2 .inner-landing-works__empty .inner-landing-note {
+  margin: 0;
+  padding-top: 0.5rem;
+  color: var(--muted);
+}
+.hv2 .inner-landing-works .project-more__carousel,
+.hv2 .inner-landing-works .inner-landing-works__empty + * {
+  margin-top: clamp(3rem, 8vh, 5rem);
+}
+
+/* Kapanış başlığı: uzun cümlelerde dev ölçüye çıkmasın */
+.hv2 .inner-landing-closing .home-section__heading {
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 4.6vw, 5rem);
+  text-wrap: balance;
+}
+
+/* Alt başlıklar (ilgili çözümler, diğer şehirler): satır başlıklarıyla yarışmayan küçük künye */
+.hv2 .inner-landing-services .inner-landing-sub,
+.hv2 .inner-landing-cross .inner-landing-sub {
+  font-size: var(--type-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hv2 .inner-landing-services .inner-landing-sub + .inner-landing-rows {
+  margin-top: 1rem;
+}
+.hv2 .inner-landing-cross__links {
+  margin-top: 1rem;
 }

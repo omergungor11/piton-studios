@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/config';
-import { InnerShell, Steps } from './shell';
+import { InnerShell, Label, Steps } from './shell';
 import { PageClosing, PageHead } from './pages-head';
 
 const STEPS = ['1', '2', '3', '4', '5', '6'] as const;
@@ -19,7 +19,11 @@ export default async function ProcessPage() {
         heading={p('stepsTitle')}
         items={STEPS.map((k) => ({ key: k, title: t(`steps.${k}.title`), text: t(`steps.${k}.desc`) }))}
       />
-      <PageClosing title={t('cta')} text={t('footNote')} action={{ href: getPathname({ locale, href: '/contact' }), label: nav('contact') }} />
+      <section className="home-section inner-process-first" id="first" data-nav-compact="">
+        <Label n={3}>{p('noteLabel')}</Label>
+        <p className="inner-process-first__text" data-reveal="fade">{t('footNote')}</p>
+      </section>
+      <PageClosing title={t('cta')} action={{ href: getPathname({ locale, href: '/contact' }), label: nav('contact') }} />
     </InnerShell>
   );
 }

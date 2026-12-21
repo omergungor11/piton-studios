@@ -39,7 +39,7 @@ export default async function LegalPageView({ page, doc }: { page: LegalPage; do
           <Label n={1}>{l('navLabel')}</Label>
           <h1 className="inner-legal-title">{doc.title}</h1>
           <p className="inner-legal-updated">
-            {t('updated')}: <time dateTime={LEGAL.updated}>{updated}</time>
+            <span>{t('updated')}</span> <time dateTime={LEGAL.updated}>{updated}</time>
           </p>
         </div>
       </section>
@@ -52,8 +52,10 @@ export default async function LegalPageView({ page, doc }: { page: LegalPage; do
               <MDXRemote source={doc.content} options={mdxOptions} components={{ ...mdxComponents, ...legalMdxComponents(locale) }} />
             </div>
             <nav className="inner-legal-nav" aria-label={t('others')}>
-              {LEGAL_PAGES.filter((p) => p !== page).map((p) => (
+              <p className="inner-legal-nav__title">{t('others')}</p>
+              {LEGAL_PAGES.filter((p) => p !== page).map((p, i) => (
                 <a key={p} href={getPathname({ locale, href: LEGAL_HREF[p] })} className="inner-legal-nav__link">
+                  <i aria-hidden="true">{String(i + 1).padStart(2, '0')}</i>
                   <span>{l(p)}</span> {ARROW}
                 </a>
               ))}

@@ -139,7 +139,26 @@ export default async function PricingPage({ roiPost }: { roiPost: PricingPostLin
 
   return (
     <InnerShell page="pricing">
-      <PageHead label={t('title')} title={t('subtitle')} lead={t('lead')} leadClassName="pricing-lead" />
+      <PageHead label={t('title')} title={t('subtitle')} lead={t('lead')} leadClassName="pricing-lead">
+        <nav className="inner-pages-index" aria-label={t('title')}>
+          <ul>
+            {[
+              ['packages', p('packagesLabel')],
+              ['budget', s('ruler.label')],
+              ['growth', p('growthLabel')],
+              ['factors', p('factorsLabel')],
+            ].map(([id, name], i) => (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  <span className="inner-pages-index__n" aria-hidden="true">{pad(i + 1)}</span>
+                  <span className="inner-pages-index__t">{name}</span>
+                  <span className="inner-pages-index__go" aria-hidden="true">{ARROW}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHead>
 
       <section className="home-section home-services inner-pages-priced" data-scroll-buffer="0.7" id="packages" data-nav-compact="" {...wa('services')}>
         <Label n={2}>{p('packagesLabel')}</Label>

@@ -15,9 +15,86 @@
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
-.hv2 [data-rhythm] .home-about--direct.inner-faq-head,
-.hv2 [data-rhythm] .home-about--direct.inner-faq-head .about__pin {
+.hv2 [data-rhythm] .home-about--direct.inner-pages-head,
+.hv2 [data-rhythm] .home-about--direct.inner-pages-head .about__pin {
   min-height: 0;
+}
+/* Dört sayfanın açılışı aynı yerden başlar: başlık üstte, altında giriş ve (varsa) dizin. */
+.hv2 .inner-pages-head .about__pin--stage {
+  justify-content: flex-start;
+  padding-top: clamp(5.5rem, 10vh, 7rem);
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+}
+
+/* Dizin: numaralı, ince çizgili satırlar (anasayfadaki hizmet satırı dili); pill/çip yok. */
+.hv2 .inner-pages-index {
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+.hv2 .inner-pages-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-pages-index li {
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-pages-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 0;
+  color: inherit;
+  font-size: var(--type-body);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: padding-left 0.3s var(--ease-out);
+}
+.hv2 .inner-pages-index__n {
+  flex: none;
+  min-width: 1.6rem;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.hv2 .inner-pages-index__t {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.hv2 .inner-pages-index__go {
+  flex: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+.hv2 .inner-pages-index a:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 2px;
+}
+.hv2 .inner-pages-index a:focus-visible .inner-pages-index__go {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .hv2 .inner-pages-index a:hover {
+    padding-left: 0.6rem;
+  }
+  .hv2 .inner-pages-index a:hover .inner-pages-index__go {
+    opacity: 1;
+  }
+}
+
+/* Süreç: ilk adım cümlesi */
+.hv2 .inner-process-first__text {
+  max-width: 28ch;
+  margin: 1.5rem 0 0;
+  font-size: var(--type-display);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 /* ---------- Ortak: kapanış ---------- */
@@ -115,30 +192,35 @@
 
 /* ---------- SSS ---------- */
 .hv2 .inner-faq-search {
-  max-width: 34rem;
+  max-width: 40rem;
   margin-top: clamp(1.5rem, 4vh, 2.5rem);
 }
 .hv2 .inner-faq-search input {
   display: block;
   width: 100%;
-  min-height: 3.25rem;
-  padding: 0 1.4rem;
-  border: 1px solid var(--rule);
-  border-radius: 2rem;
+  min-height: 3.5rem;
+  padding: 0.85rem 0;
+  border: 0;
+  border-bottom: 1px solid rgb(18 18 18 / 0.35);
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: var(--type-body);
+  font-size: var(--type-lead);
+  letter-spacing: -0.01em;
+}
+.hv2 .inner-faq-search input:focus {
+  border-bottom-color: #121212;
+  box-shadow: 0 1px 0 #121212;
 }
 .hv2 .inner-faq-search input::placeholder {
   color: var(--muted);
 }
 .hv2 .inner-faq-search input:focus-visible {
-  outline: 2px solid #121212;
-  outline-offset: 3px;
+  outline: none;
 }
 .hv2 .inner-faq-search__status {
-  margin: 0.75rem 0 0 1.4rem;
+  margin: 0.75rem 0 0;
   font-size: var(--type-small);
   color: var(--muted);
 }
@@ -156,37 +238,6 @@
 .hv2 .inner-faq-search__reset:focus-visible {
   outline: 2px solid #121212;
   outline-offset: 2px;
-}
-.hv2 .inner-faq-jump {
-  margin-top: clamp(1rem, 3vh, 2rem);
-}
-.hv2 .inner-faq-jump ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hv2 .inner-pages-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 1.1rem;
-  border: 1px solid var(--rule);
-  border-radius: 2rem;
-  color: inherit;
-  font-size: var(--type-small);
-  line-height: 1;
-  text-decoration: none;
-  transition: background-color 0.3s var(--ease-out);
-}
-.hv2 .inner-pages-chip:hover {
-  background: rgb(18 18 18 / 0.06);
-}
-.hv2 .inner-pages-chip:focus-visible {
-  outline: 2px solid #121212;
-  outline-offset: 3px;
 }
 
 .hv2 .inner-faq-body {
@@ -285,6 +336,14 @@
   border-top: 1px solid var(--rule);
   list-style: none;
   cursor: pointer;
+}
+.hv2 .inner-faq-item summary .faq-q {
+  transition: transform 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  .hv2 .inner-faq-item summary:hover .faq-q {
+    transform: translateX(0.5rem);
+  }
 }
 .hv2 .inner-faq-item summary::-webkit-details-marker {
   display: none;
@@ -398,6 +457,8 @@
   padding: 1.1rem 0;
   color: inherit;
   text-decoration: none;
+  /* Hover kayması transform ile: padding animasyonu her karede yerleşimi yeniden hesaplatır. */
+  transition: transform 0.3s var(--ease-out);
 }
 .hv2 .inner-pages-channels__label {
   font-size: var(--type-small);
@@ -418,10 +479,8 @@
   outline-offset: 2px;
 }
 @media (hover: hover) {
-  .hv2 .inner-pages-channels a:hover .inner-pages-channels__value {
-    text-decoration: underline;
-    text-underline-offset: 6px;
-    text-decoration-thickness: 1px;
+  .hv2 .inner-pages-channels li > a:hover {
+    transform: translateX(0.6rem);
   }
 }
 .hv2 .inner-pages-socials {
@@ -448,7 +507,7 @@
   position: relative;
 }
 .hv2 .inner-pages-form__title {
-  margin: 0 0 1.5rem;
+  margin: 1.1rem 0 1.5rem;
   font-size: var(--type-title);
   font-weight: 400;
   line-height: 1.1;
@@ -560,6 +619,73 @@
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ---------- İletişim: hareket (contact-motion.tsx açılışı getirir) ---------- */
+/* Odak çizgisi: alanın alt çizgisi soldan sağa koyulaşır (anasayfa rayıyla aynı dil). Son hâli önceki odak görünümüyle aynı:
+   1px koyu kenar + altında 1px. */
+.hv2 .inner-pages-form .inner-pages-field {
+  position: relative;
+}
+.hv2 .inner-pages-form .inner-pages-field::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 0;
+  border-top: 2px solid #121212;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+  pointer-events: none;
+}
+.hv2 .inner-pages-form .inner-pages-field:focus-within::after {
+  transform: scaleX(1);
+}
+.hv2 .inner-pages-form .inner-pages-field input:focus,
+.hv2 .inner-pages-form .inner-pages-field textarea:focus {
+  border-bottom-color: rgb(18 18 18 / 0.35);
+  box-shadow: none;
+}
+/* Gönderim sonucu: hata satırı ve teşekkür bloğu motorun satır girişiyle gelir (opacity + 18px, 0,8 sn). */
+@keyframes inner-contact-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hv2 .inner-pages-form__status [data-error],
+.hv2 .inner-pages-sent > * {
+  animation: inner-contact-in 0.8s var(--ease-out) both;
+}
+.hv2 .inner-pages-sent > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.hv2 .inner-pages-sent > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.hv2.reduce-motion .inner-pages-form .inner-pages-field::after,
+.hv2.reduce-motion .inner-pages-channels li > a {
+  transition: none;
+}
+.hv2.reduce-motion .inner-pages-form__status [data-error],
+.hv2.reduce-motion .inner-pages-sent > * {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2 .inner-pages-form .inner-pages-field::after,
+  .hv2 .inner-pages-channels li > a {
+    transition: none;
+  }
+  .hv2 .inner-pages-form__status [data-error],
+  .hv2 .inner-pages-sent > * {
+    animation: none;
+  }
 }
 
 @media (max-width: 899px) {
