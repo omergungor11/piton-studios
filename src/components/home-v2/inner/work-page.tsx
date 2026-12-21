@@ -272,7 +272,7 @@ export default async function WorkPage({ project, relatedSolutions = [] }: { pro
           ) : null}
         </div>
         <div className="inner-work-facts">
-          {!result.length ? <h2 className="visually-hidden">{t('label.facts')}</h2> : null}
+          {!result.length ? <h2 className="home-section__heading inner-work-facts__heading">{t('label.facts')}</h2> : null}
           <dl className="inner-work-facts__list">
             {facts.map((f) => (
               <div key={f.k}>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
+import './work.css';
 
 export interface IndexRow {
   slug: string;
@@ -61,12 +62,14 @@ export default function ProjectIndex({ rows, areas, copy }: { rows: IndexRow[]; 
       </div>
       <p className="visually-hidden" aria-live="polite">{copy.shown.replace('{count}', String(visible))}</p>
       <ul className={`index__list${hover ? ' has-hover' : ''}`}>
-        {rows.map((row) => (
+        {rows.map((row, i) => (
           <li key={row.slug} hidden={!!area && !row.areas.includes(area)}>
             <a href={row.href} data-slug={row.slug} className="index__row">
+              <span className="index__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span className="index__title">{row.title}</span>
               <span className="index__kind">{row.kind}</span>
               <span className="index__year">{row.year}</span>
+              <span className="index__arrow" aria-hidden="true"><svg className="text-link__arrow" viewBox="0 0 16 16" width="14" height="14"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></span>
             </a>
           </li>
         ))}
