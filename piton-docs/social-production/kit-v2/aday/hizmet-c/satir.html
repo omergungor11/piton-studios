@@ -3,6 +3,8 @@
 <title>Hizmetlerimiz satırları (A · Vitrin)</title>
 <link rel="stylesheet" href="../../satir-02/cihaz.css">
 <script src="ikonlar-ph.js"></script>
+<script src="buyume-yon.js"></script>
+<script src="yz-yon.js"></script>
 <style>
   @font-face { font-family: Outfit; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
   @font-face { font-family: Outfit; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
@@ -145,23 +147,23 @@
       { name: "Otomasyon", desc: "Her gün elle yaptığınız işi bir kez kurarız. <span>Sonra kendi kendine döner, siz uğraşmazsınız.</span>",
         on: "Örnek akış", kind: "graf", g: "oto", ik: "automation" },
     ] },
-    { id: "yz", h: "40 85% 50%", S: [ // altın (öneri)
+    { id: "yz", h: "40 85% 50%", S: [ // altın. 2026-12-21: fotoğraflar yerine B · Şema grafikleri (yz-yon.js, Ömer istedi); foto alanı eski hâl için duruyor
       { name: "Yapay zekâ danışmanlığı", desc: "Yapay zekâ işinize yarar mı, önce bakarız. <span>Yaramayacaksa bunu da söyleriz.</span>",
-        on: "", kind: "foto", foto: "12351698", pos: "center 60%", ik: "ai-consulting" },
+        on: "Örnek: bir dükkânın işleri", kind: "graf", g: "Y-d", foto: "12351698", ik: "ai-consulting" },
       { name: "Programınıza yapay zekâ", desc: "Kullandığınız programa yapay zekâ ekleriz. <span>Kendi bilgilerinizle cevap verir.</span>",
-        on: "", kind: "foto", foto: "5926370", pos: "center 55%", ik: "ai-integration" },
+        on: "Örnek akış", kind: "graf", g: "Y-p", foto: "5926370", ik: "ai-integration" },
       { name: "Ekibinize eğitim", desc: "Kurduğumuz sistemi ekibinize uygulamalı öğretiriz. <span>Sonrasında işi kendiniz yürütürsünüz.</span>",
-        on: "", kind: "foto", foto: "8102680", pos: "35% center", ik: "how-to-do" },
+        on: "Eğitim adımları", kind: "graf", g: "Y-e", foto: "8102680", ik: "how-to-do" },
     ] },
-    { id: "buyume", h: "328 72% 52%", S: [ // pembe (öneri)
+    { id: "buyume", h: "328 72% 52%", S: [ // pembe. Ömer B · Şema yönünü seçti (2026-12-21, buyume-yon.js); L eski yazı kare hâli
       { name: "Google reklamları", desc: "Sizi arayan kişiye tam o anda görünürsünüz. <span>Bütçeyi siz belirlersiniz.</span>",
-        on: "Örnek arama", kind: "metin", ik: "google-ads",
+        on: "Örnek arama", kind: "graf", g: "B-g", ik: "google-ads",
         L: [["", "Aranan", "Lefkoşa'da çiçekçi", "c"], ["", "Görünen", "Sizin dükkânınız, haritası ve telefonuyla.", "a"]] },
       { name: "Sosyal medya reklamı", desc: "Instagram'da doğru kişiye görünürsünüz. <span>Bölgeye, yaşa ve ilgiye göre.</span>",
-        on: "Örnek reklam", kind: "metin", ik: "meta-ads",
+        on: "Örnek reklam", kind: "graf", g: "B-s", ik: "meta-ads",
         L: [["", "Kime", "Girne'de oturan, 25–45 yaş, kahve seven.", "c"], ["", "Ne zaman", "Akşam, telefona en çok bakılan saatte.", "c"], ["", "Ne görür", "Sizin kampanyanızı.", "a"]] },
       { name: "Aramada görünmek", desc: "Sizi arayanlar Google'da bulsun. <span>Siteniz yapay zekâ cevaplarına da hazırlanır.</span>",
-        on: "Örnek soru", kind: "metin", ik: "seo-geo",
+        on: "Örnek soru", kind: "graf", g: "B-a", ik: "seo-geo",
         L: [["", "Soru", "Bilecik'te kasko nereden yapılır?", "c"], ["", "Hedef", "Sizin adınız.", "a"]] },
     ] },
     { id: "altyapi", h: "186 70% 40%", S: [ // camgöbeği (öneri)
@@ -252,6 +254,10 @@
         <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0 20px"><span style="font-size:44px">Bu ayın bakımı</span><span class="k" style="margin:0">Siteniz</span></div>
         ${[["x-arrows-clockwise", "Güncellemeler yapıldı"], ["x-cloud-arrow-up", "Yedek alındı"], ["x-shield-check", "Güvenlik kontrol edildi"], ["x-heartbeat", "Site izleniyor"]].map(([k, t]) => `<div class="r">${IKK(k)}<b>${t}</b>${OK}</div>`).join("")}</div>`,
   };
+  // ?by=A|B|C: Büyüme satırının anlatım yönü denemesi (buyume-yon.js); yalnız o satır çizilir, data-id hizmet-buyume-<yön>
+  Object.assign(GRAF, window.BY_GRAF({ IKK, CIZ }), window.YZ_GRAF({ IKK, CIZ }));
+  const BY = new URLSearchParams(location.search).get("by");
+  if (BY) { const b = R.find((r) => r.id === "buyume"); R.splice(0, R.length, { ...b, id: "buyume-" + BY, S: b.S.map((s, i) => ({ ...s, kind: "graf", g: BY + "-" + "gsa"[i] })) }); }
   const dev = (s) => s.kind === "graf" ? `<div class="gr">${GRAF[s.g]()}</div>` : s.kind === "foto" ? `<img class="ph" src="foto/pexels-${s.foto}.jpg" style="object-position:${s.pos || "center"}" alt="">` : s.kind === "metin" ? metinL(s) : s.kind === "wa" ? tel(5.2, wa(), "wa") : s.kind === "yelpaze" ? yelpaze() : s.kind === "sema" ? `<div class="sema">${SEMA === "metin" ? metin() : saat()}</div>` : s.kind === "bos" ? `<div class="bos">Pexels fotoğrafı seçilecek</div>` : s.kind === "ikisi" ? `<div class="ikisi">${dev({ ...s, kind: "mac" })}${dev({ ...s, kind: "tel" })}</div>` : s.kind === "tel"
     ? `<div class="iphone"><img src="${E(s.slug, 1)}" alt=""><div class="gloss"></div></div>`
     : `<div class="macbook${M2 ? " m2" : ""}"><div class="lid"><img src="${E(s.slug)}" alt=""><div class="gloss"></div></div></div>`;

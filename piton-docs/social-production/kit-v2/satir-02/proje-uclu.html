@@ -37,7 +37,7 @@
   /* Orta: telefon, ekran 430 px (kaynak boyutu, büyütme yok) */
   .stage .iphone { position: absolute; font-size: 4.6px; left: 1390px; top: 250px; }
   /* Sağ: MacBook, ekran 805 px (1440 px kaynak küçülür) */
-  .stage .macbook { position: absolute; font-size: 9.8px; left: 2210px; top: 400px; }
+  .stage .macbook { position: absolute; font-size: 10.535px; left: 2173.8px; top: 394.6px; }
   /* Dört telefonlu satır (p.tel): orta karede üçlü, ortadaki önde; sağ karede tek */
   .stage .iphone.t0 { font-size: 3.5px; left: 1100px; top: 410px; } .stage .iphone.t1 { font-size: 4.3px; left: 1405px; top: 280px; z-index: 2; }
   .stage .iphone.t2 { font-size: 3.5px; left: 1790px; top: 410px; } .stage .iphone.t3 { left: 2470px; }
@@ -146,7 +146,7 @@
       <div class="feat">${p.feat.map(([i, a, b]) => `<div><svg viewBox="0 0 24 24">${I[i]}</svg>${a}<small>${b}</small></div>`).join("")}</div></div>
     <div class="url"><i></i>pitonstudios.com</div>
     ${p.tel ? p.tel.map((s, i) => `<div class="iphone t${i}"><img src="assets/ekran/${s}-m.webp" alt=""><div class="gloss"></div></div>`).join("") : `<div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
-    <div class="macbook"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>`}
+    <div class="macbook m2"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>`}
     ${(p.alt || []).map((t, i) => `<div class="alt" style="left:${(i + 1) * 1080}px">${t}</div>`).join("")}
   </div>`).join("");
   // ?seffaf=1: kendi zemini olmadan çizer; dokuzluk blok zemini üstüne bindirmek için (kapak/satirlar.html?z=blok)

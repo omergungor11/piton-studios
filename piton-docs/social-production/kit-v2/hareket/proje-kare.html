@@ -12,7 +12,7 @@
   /* konumlar satir-02/proje-uclu.html'deki cihaz yerleşiminin ızgara ölçeğine (0,9375) çevrilmiş hâli */
   .iphone, .macbook { position: absolute; transform-origin: 0 0; transform: scale(.9375); filter: none; }
   .iphone { font-size: 4.6px; left: 324.625px; top: 234.375px; }
-  .macbook { font-size: 9.8px; left: 80.875px; top: 375px; }
+  .macbook { font-size: 10.535px; left: 46.97px; top: 369.9px; }
 </style></head>
 <body>
 <div class="stage"></div>
@@ -22,7 +22,7 @@
   const st = document.querySelector(".stage");
   st.style.backgroundImage = `url(/kapak/out/grup-satir-${String(SATIR[ad]).padStart(2, "0")}.png)`;
   st.style.backgroundPosition = `${mob ? -1080 : -2160}px 0`;
-  st.innerHTML = mob ? `<div class="iphone"><img id="scr" alt=""><div class="gloss"></div></div>` : `<div class="macbook"><div class="lid"><img id="scr" alt=""><div class="gloss"></div></div></div>`;
+  st.innerHTML = mob ? `<div class="iphone"><img id="scr" alt=""><div class="gloss"></div></div>` : `<div class="macbook m2"><div class="lid"><img id="scr" alt=""><div class="gloss"></div></div></div>`;
   const scr = document.getElementById("scr"), kare = (i) => `/hareket/out/kare-${ad}${mob ? "-m" : ""}/${String(i + 1).padStart(4, "0")}.jpg`;
   scr.src = kare(0);
   window.DUR = n / 30;

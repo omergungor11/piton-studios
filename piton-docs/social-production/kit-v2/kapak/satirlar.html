@@ -119,6 +119,14 @@
     const MW = ["karga", "nexos-investment", "apekon", "horizonte", "ambalaj-cini", "futurist", "velair-experience", "alp-sigorta", "grail", "kabizzu", "sammys-hotel", "fur-crm", "daily-food", "cinetic", "evolve", "naiben", "neuneu", "31-for-31", "mindloop", "veldara", "lithos", "securify", "vanguard", "virginia-ice-cream", "3monkeys-bozuyuk"];
     const BG = [["isik", "68%"], ["proje", "karga", "12 92% 50%"], ["duvar", -14, 1.1], ["proje", "satis", "197 80% 48%"], ["kure", "butun", 1340, 860, 0.5, 1], ["proje", "h-site", "2 82% 50%"], ["proje", "alp-sigorta", "214 92% 46%"], ["foto", "/aday/danisma-c/foto/pexels-5721013.jpg", -1, "50%", 0.6], ["isik", "58%"], ["mduvar"], ["kure", "sekil", 1560, 900, 0.52, 0.8], ["proje", "h-satis", "272 55% 52%"], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"], ["proje", "horizonte", "196 60% 40%"], ["foto", "/aday/bulut-c/foto/pexels-4508751.jpg", -1, "58%"], ["isik", "36%"], ["proje", "h-yonetim", "158 62% 40%"], ["proje", "menu", "342 70% 36%"], ["duvar", -12, 1.1], ["proje", "ambalaj-cini", "205 80% 42%"], ["kure", "butun", 1700, 860, 0.5, 1], ["proje", "kabizzu", "62 34% 38%"], ["proje", "h-buyume", "328 72% 52%"], ["foto", "/aday/rag-c/foto/pexels-37605911.jpg", 1, "45%", 0.7], ["isik", "62%"], ["proje", "futurist", "168 80% 38%"], ["duvar", 12, 1.1], ["proje", "jefferson", "262 70% 46%"], ["proje", "h-yz", "40 85% 50%"], ["isik", "40%"], ["proje", "fur-crm", "30 72% 42%"], ["foto", "/aday/model-c/foto/pexels-17489150.jpg", 1, "50%", 0.7], ["duvar", -10, 1.1], ["proje", "grail", "285 70% 62%"], ["proje", "h-altyapi", "186 70% 40%"]];
     // erime tam satır sınırında başlar (1350): sınırın üstünde zemin tam, altında 900 px boyunca yumuşakça kaybolur → birleşim yerinde basamak olmaz
+    // Hizmet satırı zemini denemesi: ?hz=1 (ızgaranın mevcut zemin aileleri) · ?hz=2 (hizmete özgü doku). Render adı grup-satir-NN-hzX.
+    const HZ = new URLSearchParams(location.search).get("hz");
+    const HZBG = {
+      1: { site: ["duvar", 10, 1.1], satis: ["mduvar", 300], yonetim: ["isik", "62%"], buyume: ["kure", "butun", 1700, 860, 0.5, 1], yz: ["kure", "sekil", 2760, 720, 0.52, 0.64], altyapi: ["duvar", -10, 1.1] },
+      2: { site: ["duvar", 10, 1.1], satis: ["mduvar"], yonetim: ["doku", "izgara"], buyume: ["doku", "halka"], yz: ["doku", "nokta"], altyapi: ["doku", "ag"] },
+    };
+    // Ömer 1'i seçti (2026-12-21): hizmet satırları varsayılan olarak ızgaranın zemin ailelerini kullanır; BG'deki "proje" tonu yalnız ?hz=2 dokusu için durur
+    ORDER.forEach((o, i) => { if (o.startsWith("h:")) { const b = HZBG[HZ || 1][o.slice(2)]; BG[i] = b[0] === "doku" ? [...b, BG[i][2]] : b; } });
     const FADE = "linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.72) 1560px, rgba(0,0,0,.4) 1800px, rgba(0,0,0,.14) 2040px, transparent 2250px)";
     const layer = (r, i) => {
       if (r < 0) return ""; const [t, a, b2, kr, kx, ks] = BG[r], st = (m) => `top:${(r - i) * 1350}px; -webkit-mask-image:${m}; mask-image:${m};`;
@@ -126,7 +134,19 @@
       // proje satırı: ekranı açık renkli sitelerde bulanıklık griye döner; o zaman projenin vurgu rengi elle verilir (b2)
       if (t === "proje") return `<div class="gb gp" style="${st(FADE)}">${b2 ? `<b style="--c:${b2}"></b>` : `<i style="background-image:url(/assets/ekran/${a}.webp)"></i>`}</div>`;
       // Mobil satırı: dikey telefon ekranı şeritleri, biri yukarı biri aşağı kaymış, hafif eğik
-      if (t === "mduvar") return `<div class="gb gm" style="${st("linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 170px, #000 400px, #000 1350px, rgba(0,0,0,.45) 1500px, transparent 1700px)")}"><div class="in">${Array.from({ length: 17 }, (_, c) => `<div>${[0, 1, 2, 3, 4, 5].map((q) => `<img src="/assets/ekran/${MW[(c * 7 + q * 3) % MW.length]}-m.webp">`).join("")}</div>`).join("")}</div></div>`;
+      if (t === "mduvar") return `<div class="gb gm" style="${st(`linear-gradient(to bottom, transparent ${a || 0}px, rgba(0,0,0,.5) ${(a || 0) + 170}px, #000 ${(a || 0) + 400}px, #000 1350px, rgba(0,0,0,.45) 1500px, transparent 1700px)`)}"><div class="in">${Array.from({ length: 17 }, (_, c) => `<div>${[0, 1, 2, 3, 4, 5].map((q) => `<img src="/assets/ekran/${MW[(c * 7 + q * 3) % MW.length]}-m.webp">`).join("")}</div>`).join("")}</div></div>`;
+      // hizmete özgü doku: satır tonunda hafif ışık + ince desen (ızgara, halka, nokta, ağ); desen merkezden kenara erir
+      if (t === "doku") {
+        const c = b2, rnd = (k) => { const x = Math.sin(k * 12.9898 + r) * 43758.5453; return x - Math.floor(x); };
+        const desen = {
+          izgara: `<defs><pattern id="iz${r}" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="hsl(${c} / .32)" stroke-width="1.5"/></pattern><pattern id="izb${r}" width="450" height="450" patternUnits="userSpaceOnUse"><path d="M450 0H0V450" fill="none" stroke="hsl(${c} / .5)" stroke-width="2"/></pattern></defs><rect width="3240" height="2250" fill="url(#iz${r})"/><rect width="3240" height="2250" fill="url(#izb${r})"/>`,
+          halka: Array.from({ length: 26 }, (_, k) => `<circle cx="2000" cy="1250" r="${140 + k * 120}" fill="none" stroke="hsl(${c} / ${(.5 - k * .016).toFixed(3)})" stroke-width="2"/>`).join(""),
+          nokta: `<defs><pattern id="nk${r}" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="23" cy="23" r="3.2" fill="hsl(${c} / .55)"/></pattern></defs><rect width="3240" height="2250" fill="url(#nk${r})"/>`,
+          ag: (() => { const N = Array.from({ length: 70 }, (_, k) => [rnd(k) * 3240, rnd(k + 300) * 2000]); return N.flatMap((p, k) => N.slice(k + 1).filter((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 420).map((q) => `<path d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}" stroke="hsl(${c} / .3)" stroke-width="1.6"/>`)).join("") + N.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="hsl(${c} / .7)"/>`).join(""); })(),
+        }[a];
+        const m = "radial-gradient(ellipse 1900px 1150px at 60% 760px, #000 30%, transparent 100%)";
+        return `<div class="gb gp" style="${st(FADE)}"><b style="--c:${c}; opacity:.75"></b><svg width="3240" height="2250" style="position:absolute;inset:0;-webkit-mask-image:${m};mask-image:${m}">${desen}</svg></div>`;
+      }
       if (t === "foto") return `<div class="gb gf" style="${st(FADE)}"><i style="background-image:url(${a}); background-position:center ${-812 * parseFloat(kr) / 100}px; transform:scaleX(${b2}); filter:brightness(${kx || .74}) saturate(.9)"></i></div>`;
       if (t === "duvar") return `<div class="gb gw" style="${st(FADE)}"><div class="in" style="--rot:${a}deg; --sc:${b2}">${Array.from({ length: 11 * 16 }, (_, k) => `<img src="/assets/ekran/${P[(k * 7 + Math.floor(k / 11) * 3 + r * 5) % P.length]}.webp">`).join("")}</div></div>`;
       const m = `linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.5) 1650px, transparent 1950px), radial-gradient(circle ${kr}px at ${b2}px 1350px, #000 94%, transparent 100%)`; // kürenin merkezi tam satır sınırında
@@ -145,7 +165,7 @@
         st = document.createElement("div"); st.className = "stage";
         st.innerHTML = `<div class="scrim"></div><div style="position:absolute; inset:0; background:url(/kapak/out/hizmet-${o.slice(2)}.png) 0 0 / 3240px 1350px no-repeat"></div>`;
       } else { st = by[o]; st.querySelector(".wall").remove(); st.querySelectorAll(".post").forEach((e) => (e.dataset.id = "blok-" + e.dataset.id)); }
-      st.classList.add("zblok"); st.dataset.id = "grup-" + T + "-" + String(i + 1).padStart(2, "0");
+      st.classList.add("zblok"); st.dataset.id = "grup-" + T + "-" + String(i + 1).padStart(2, "0") + (HZ ? "-hz" + HZ : "");
       st.insertAdjacentHTML("afterbegin", `<div class="zsheet">${BG[i][0] === "mduvar" ? layer(i - 1, i) + layer(i, i) : layer(i, i) + layer(i - 1, i)}${i ? "" : `<div class="gek"></div>`}</div>`);
       document.body.append(st);
     });
