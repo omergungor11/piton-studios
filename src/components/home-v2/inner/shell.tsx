@@ -144,7 +144,7 @@ export function Steps({ n, id, label, heading, note, items }: {
   label: string;
   heading: string;
   note?: string;
-  items: { key: string; title: string; text?: string; chips?: string[] }[];
+  items: { key: string; title: string; time?: string; text?: string; chips?: string[] }[];
 }) {
   return (
     <section className="home-section home-industries inner-steps" data-scroll-buffer="0.7" id={id} aria-labelledby={`${id}-heading`}>
@@ -161,6 +161,7 @@ export function Steps({ n, id, label, heading, note, items }: {
             {items.map((item) => (
               <li key={item.key} className="about-step" data-focus-stop="" data-reveal="row">
                 <div className="about-step__body">
+                  {item.time ? <p className="about-step__time">{item.time}</p> : null}
                   <h3 className="about-step__title">{item.title}</h3>
                   {item.text ? <p className="inner-step__text">{item.text}</p> : null}
                   {item.chips ? (

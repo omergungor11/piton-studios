@@ -8,7 +8,7 @@ const STEPS = ['1', '2', '3', '4', '5', '6'] as const;
 
 export default async function ProcessPage() {
   const locale = (await getLocale()) as Locale;
-  const [t, p, nav] = await Promise.all([getTranslations('processScene'), getTranslations('v2InnerPages.process'), getTranslations('homeV2.header')]);
+  const [t, p, nav, home] = await Promise.all([getTranslations('processScene'), getTranslations('v2InnerPages.process'), getTranslations('homeV2.header'), getTranslations('homeV2.process')]);
   return (
     <InnerShell page="process">
       <PageHead label={t('eyebrow')} title={t.raw('title').replace(/<\/?accent>/g, '')} lead={t('sub')} />
@@ -17,7 +17,7 @@ export default async function ProcessPage() {
         id="steps"
         label={p('stepsLabel')}
         heading={p('stepsTitle')}
-        items={STEPS.map((k) => ({ key: k, title: t(`steps.${k}.title`), text: t(`steps.${k}.desc`) }))}
+        items={STEPS.map((k) => ({ key: k, title: t(`steps.${k}.title`), time: home(`durations.${k}`), text: t(`steps.${k}.desc`) }))}
       />
       <section className="home-section inner-process-first" id="first" data-nav-compact="">
         <Label n={3}>{p('noteLabel')}</Label>
