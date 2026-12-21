@@ -5,6 +5,7 @@ import { PHONE_HREF, WHATSAPP_URL } from '@/components/v2/contact';
 import { InnerShell } from './shell';
 import { PageClosing, PageHead } from './pages-head';
 import ContactForm from './contact-form';
+import ContactMotion from './contact-motion';
 
 const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/piton-studios' },
@@ -66,6 +67,7 @@ export default async function ContactPage() {
         </div>
       </PageHead>
       <PageClosing whatsapp={false} title={tp('projectsTitle')} action={{ href: getPathname({ locale, href: '/projects' }), label: tp('projectsCta') }} />
+      <ContactMotion />
     </InnerShell>
   );
 }
