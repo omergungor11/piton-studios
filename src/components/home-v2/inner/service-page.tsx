@@ -10,6 +10,7 @@ import { worksForService } from '@/components/v2-services/works-for-service';
 import { ARROW, projectHref, waLink, waProps } from '../sections';
 import ProjectCarousel, { type CarouselProject } from '../project-carousel';
 import { InnerShell, Label, Steps, carouselItems, pad } from './shell';
+import RelatedServiceArt from './related-service-art';
 import './service.css';
 
 /** Hizmet → pricingPage içindeki bant (hizmetler sayfasıyla aynı eşleme); bandı olmayan hizmette fiyat satırı çıkmaz. */
@@ -211,36 +212,36 @@ export default async function ServicePage({ service, relatedSolutions }: { servi
 
       <section className="home-section inner-service-related" id="related" data-nav-compact="" {...wa('service', title)}>
         <Label n={no()}>{t('related')}</Label>
+        <h2 className="home-section__heading inner-service-related__heading">{related.length > 0 ? detail('youMightNeed') : common('relatedSolutions')}</h2>
         {related.length > 0 ? (
-          <>
-            <h2 className="home-section__heading">{detail('youMightNeed')}</h2>
-            <ul className="index__list inner-service-related__list">
-              {related.map((id) => (
-                <li key={id}>
-                  <a href={serviceHref(id)} className="index__row">
-                    <span className="index__title">{list(`${id}.title`)}</span>
-                    <span className="index__kind">{list(`${id}.desc`)}</span>
-                    {ARROW}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
+          <ol className="inner-service-related__list">
+            {related.map((id, i) => (
+              <li key={id} data-reveal="row">
+                <a href={serviceHref(id)} className="inner-service-related__row">
+                  <span className="inner-service-related__num" aria-hidden="true">{pad(i + 1)}</span>
+                  <RelatedServiceArt slug={id} />
+                  <span className="inner-service-related__title">{list(`${id}.title`)}</span>
+                  <span className="inner-service-related__text">{list(`${id}.desc`)}</span>
+                  {ARROW}
+                </a>
+              </li>
+            ))}
+          </ol>
         ) : null}
         {relatedSolutions.length > 0 ? (
           <>
-            <h3 className="inner-service-related__sub">{common('relatedSolutions')}</h3>
-            <ul className="index__list inner-service-related__list">
-              {relatedSolutions.map((s) => (
-                <li key={s.slug}>
-                  <a href={getPathname({ locale, href: { pathname: '/solutions/[slug]', params: { slug: s.slug } } })} className="index__row">
-                    <span className="index__title">{s.title}</span>
-                    <span className="index__kind"></span>
+            {related.length > 0 ? <p className="inner-service-related__group" data-reveal="fade">{common('relatedSolutions')}</p> : null}
+            <ol className="inner-service-related__list">
+              {relatedSolutions.map((s, i) => (
+                <li key={s.slug} data-reveal="row">
+                  <a href={getPathname({ locale, href: { pathname: '/solutions/[slug]', params: { slug: s.slug } } })} className="inner-service-related__row is-solution">
+                    <span className="inner-service-related__num" aria-hidden="true">{pad(i + 1)}</span>
+                    <span className="inner-service-related__title">{s.title}</span>
                     {ARROW}
                   </a>
                 </li>
               ))}
-            </ul>
+            </ol>
           </>
         ) : null}
         <a href={serviceHref(next.slug)} className="inner-service-next">
