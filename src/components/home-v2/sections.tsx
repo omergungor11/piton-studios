@@ -168,6 +168,11 @@ export async function Services() {
           ))}
         </ol>
       </div>
+      <div className="services__foot">
+        <a href={getPathname({ locale, href: '/services' })} className="text-link" data-reveal="triangles" data-triangle-button="">
+          {t('all')} {ARROW}
+        </a>
+      </div>
     </section>
   );
 }

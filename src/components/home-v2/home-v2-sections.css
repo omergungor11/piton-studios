@@ -187,7 +187,6 @@
   height: auto;
   aspect-ratio: 4 / 3;
   border-radius: var(--media-radius);
-  filter: grayscale(1) brightness(1.7) contrast(1.1);
   mix-blend-mode: screen;
   mask: radial-gradient(farthest-side, #000 62%, transparent);
 }
@@ -277,6 +276,12 @@
   color: var(--muted);
   line-height: 1.5;
 }
+.hv2 .services__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2.5rem;
+}
+.hv2 .services__foot .text-link,
 .hv2 .river__foot .text-link {
   white-space: nowrap;
 }

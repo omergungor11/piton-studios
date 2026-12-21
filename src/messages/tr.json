@@ -5840,7 +5840,8 @@
       "h3": "tek ekip.",
       "intro": "Piton’un {count} hizmetinden öne çıkan beşi. Web sitesi, uygulama, e-ticaret ya da yapay zekâ: ihtiyacınızı birlikte netleştirelim.",
       "price": "Fiyat bandı",
-      "detail": "Hizmeti inceleyin"
+      "detail": "Hizmeti inceleyin",
+      "all": "Tüm hizmetler"
     },
     "products": {
       "label": "Projeler",

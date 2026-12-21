@@ -5865,7 +5865,8 @@
       "h3": "one team.",
       "intro": "Five highlights from Piton’s {count} services. A website, an app, e-commerce or AI: let’s define what you need together.",
       "price": "Price range",
-      "detail": "View the service"
+      "detail": "View the service",
+      "all": "All services"
     },
     "products": {
       "label": "Projects",
