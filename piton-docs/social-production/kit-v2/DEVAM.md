@@ -220,6 +220,6 @@ Kurulum Bulut ile aynı: `P` girdisi `tel: []`, `BG` türü `foto`, fotoğraf `a
 Ömer ilk adaylardan yalnız laptoplu fotoğrafı beğendi; diğer ikisi için "sunucu içindeki bilgisayar" ve "küçük ölçekli sunucu kasası" istedi (Google Drive arayüzü önerisi başka marka arayüzü olduğu için kullanılmadı). Satırlar Bulut kalıbında, ızgaranın sonunda:
 - **28 Danışmanlık** `danisma` · pexels 5721013 (yatay çevrili) · "Yapay zekâ işinize yarar mı? Önce bakalım."
 - **29 Firma bilgisi (RAG)** `rag` · pexels 37605911 · "Yapay zekâ sizin dosyalarınızı bilmiyor. Öğretelim."
-- **30 Özel model** `model` · pexels 17489152 · "Bilgileriniz dışarı çıkmasın mı? Model sizde çalışsın."
+- **30 Özel model** `model` · pexels 17489150 (Ömer seçti; disk yuvaları yakın plan) · "Bilgileriniz dışarı çıkmasın mı? Model sizde çalışsın."
 `BG` "foto" girdisi artık `[tür, adres, çevirme (1/-1), dikey konum, parlaklık]`. Fotoğraflar `aday/<ad>-c/foto/` (repoda, Pexels lisansı).
 Açık: dört fotoğraflı satır art arda (27–30); araya konu/proje satırı girecek şekilde yeniden sıralamak gerekebilir. Doğrulanacak cümleler: "Model sizin sunucunuza kurulur", "Veri dışarıya gönderilmez", "Sunucu sizin ofisinizde", "Sorarsınız, kaynağıyla cevaplar", "Maliyeti ve getirisi hesaplanır". Sunucu kasalarında üretici logosu küçük ama görünüyor olabilir. İç kareler yok.
