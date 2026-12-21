@@ -55,7 +55,7 @@ export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav
     [getPathname({ locale, href: '/about' }), t('about')],
     [getPathname({ locale, href: '/services' }), t('services')],
     [getPathname({ locale, href: '/projects' }), t('projects')],
-    [getPathname({ locale, href: '/process' }), t('process')],
+    [getPathname({ locale, href: '/blog' }), t('blog')],
     [getPathname({ locale, href: '/contact' }), t('contact')],
   ];
   return (
