@@ -22,7 +22,34 @@ window.FOTO_SEMA = (() => {
       N.map(([k, t, on], j) => at(xs[j], y + 60, `${IK(k, 160, `margin:0 0 6px -10px;${on ? "" : "opacity:.55"}`)}<div style="font:300 36px/1.15 Outfit;letter-spacing:-.02em;width:250px;color:${on ? "#f4f2ee" : G(.55)}">${t}</div>`)).join("");
   }).join("");
 
+  // İki kolon karşılaştırma: [[ikon, başlık, [maddeler], vurgu], ...]
+  const kolon = (K, y0 = 560) => svg(line(`M540 ${y0 + 20} L540 ${y0 + 640}`, .18)) + K.map(([k, t, L, on], i) => at(98 + i * 482, y0,
+    `${IK(k, 160, `margin:0 0 10px -10px;${on ? "" : "opacity:.6"}`)}${ttl(t, on, "font-size:46px")}<div style="margin-top:26px;border-top:1px solid ${G(.2)}">${L.map((m) => `<div style="padding:20px 0;border-bottom:1px solid ${G(.2)};font:400 30px/1.25 Inter;color:${on ? G(.85) : G(.6)}">${m}</div>`).join("")}</div>`, "width:400px")).join("");
+  // 2×2 düğüm: [ikon, ad, alt satır]
+  const dortlu = (D, y0 = 560) => D.map(([k, t, d], i) => at(98 + (i % 2) * 482, y0 + Math.floor(i / 2) * 330,
+    `${IK(k, 160, "margin:0 0 6px -10px")}${ttl(t, 1, "font-size:46px")}${lbl(d, "margin-top:10px")}<div style="margin-top:22px;width:330px;border-bottom:2px dashed ${G(.3)};height:2px"></div>`, "width:400px")).join("");
+
   return {
+    // Sahiplik (2026-12-21): Piton'un teslim politikasına dayanmaz, müşterinin kendi kontrol listesi.
+    sahip: [
+      () => H(`Dört şey<br><span style="color:${G(.45)}">sizin adınıza olmalı.</span>`) + dortlu([
+        ["web-design", "Alan adı", "Yenileme kimin hesabında"],
+        ["cloud-ecosystem", "Sunucu hesabı", "Site nerede duruyor"],
+        ["custom-software", "Kod", "Bir kopyası sizde mi"],
+        ["x-paper-plane-tilt", "E-posta", "info@ adresiniz kimde"]]) +
+        lbl("Her birinin yanına bir ad yazın.", "position:absolute;left:98px;top:1250px"),
+      () => H(`Yapan kaybolursa<br><span style="color:${G(.45)}">ne olur?</span>`) + serit([
+        ["Hesaplar onun adına", [["web-design", "Alan adı onun hesabında", 1], ["x-clock", "Yenileme günü geçer", 0], ["x-x-circle", "Site kapanır", 0]]],
+        ["Hesaplar sizin adınıza", [["web-design", "Alan adı sizin hesabınızda", 1], ["x-users-three", "Başka biri devralır", 1], ["x-check-circle", "Site açık kalır", 1]]]])],
+    // Yapay zekâ ve site (2026-12-21): başka markanın adı/arayüzü yok.
+    yzsite: [
+      () => H(`Neyi hızlandırır,<br><span style="color:${G(.45)}">neyi bilemez?</span>`) + kolon([
+        ["x-sparkle", "Hızlandırır", ["İlk taslak", "Metin önerisi", "Tekrar eden kod"], 1],
+        ["x-users-three", "Bilemez", ["Müşterinizin ne aradığı", "Yasal metinleriniz", "Site açıldıktan sonrası"], 0]]),
+      () => H(`İkisi birlikte<br><span style="color:${G(.45)}">daha hızlı.</span>`) + adim([
+        ["x-sparkle", "Yapay zekâ taslağı çıkarır", "Hızlı, ilk hâli"],
+        ["x-users-three", "İşinize göre düzeltiriz", "Müşterinin yolu, dil, yasal metin"],
+        ["x-check-circle", "Siz bakar, onaylarsınız", "Yayına sizin onayınızla çıkar"]])],
     danisma: [
       () => H(`Önce işinizi<br><span style="color:${G(.45)}">dinleriz.</span>`) + adim([
         ["x-users-three", "Dinleriz", "Gün nasıl geçiyor, iş nerede tıkanıyor"],

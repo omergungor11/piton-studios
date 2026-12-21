@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Piton işareti · sosyal kit için 3B render</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/loaders/SVGLoader.js": "../vendor/SVGLoader.js", "three/addons/environments/RoomEnvironment.js": "../vendor/RoomEnvironment.js", "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js" } }</script>
+</head><body style="margin:0;background:#000">
+<script type="module">
+// Sosyal kit marka satırı (kit-v2/aday/marka-c) için saydam zeminli 3B işaret görselleri. viewer.js ile aynı malzeme ve ışık.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { ANA, YEDEK } from "./kangal.js";
+import { buildMark } from "../viewer.js";
+const N = 1800, canvas = document.createElement("canvas");
+const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(N, N, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.setClearColor(0x000000, 0);
+const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+const out = {};
+for (const [ad, tube, rot, pos] of [
+  ["krom", ANA.tube, [-0.12, -0.42, 0], [0.5, 0.35, 4.6]],
+  ["krom-on", ANA.tube, [0, 0, 0], [0, 0, 4.4]],
+  ["pullu", { ...ANA.tube, mesh: true }, [-0.12, -0.42, 0], [0.5, 0.35, 4.6]],
+  ["yedek-krom", YEDEK.tube, [-0.5, -0.2, 0], [0.4, 0.5, 4.6]],
+]) {
+  const o = buildMark({ tube }); o.rotation.set(...rot); scene.add(o);
+  cam.position.set(...pos); cam.lookAt(0, 0, 0); r.render(scene, cam); out[ad] = canvas.toDataURL("image/png"); scene.remove(o);
+}
+window.OUT = out; document.body.dataset.ready = "1";
+</script></body></html>

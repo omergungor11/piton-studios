@@ -139,6 +139,20 @@
       sum: "Yapay zekâ sizin makinenizde çalışır. <span>Müşteri bilgisi, teklif, sözleşme içeride kalır.</span>",
       feat: [["box", "Model sizin sunucunuza kurulur", ""], ["doc", "Veri dışarıya gönderilmez", ""], ["chat", "Ekibiniz her zamanki gibi sorar", ""]],
       tel: [], alt: ["Sunucu <span>sizin ofisinizde.</span>", "Veri <span>içeride kalır.</span>"] },
+    // 2026-12-21 yeni konu satırları (beyin fırtınasından Ömer seçti). sahip/yzsite: cihazsız, 2. ve 3. kare foto-sema.js; dil: Nexos'un canlı beş dil ekranı (aday/dil-c).
+    { slug: "dil", sektor: "Çok dil", kind: "Yabancı müşteri", ttl: "Rus müşteri sitenizi<br>okuyabiliyor mu? <span>Okusun.</span>", ts: 92,
+      sum: "Nexos'un sitesi beş dilde açılır. <span>Menü, arama, düğmeler, sayfa adresi o dilde.</span>",
+      feat: [["lang", "Türkçe, İngilizce, Rusça, Almanca, Farsça", ""], ["search", "Google her dili ayrı bulur", ""], ["doc", "Adres de çevrilir", "/nedvizhimost"]],
+      tel: ["nexos-dil-en", "nexos-dil-ru", "nexos-dil-de", "nexos-dil-fa"],
+      alt: ["Aynı site, <span>beş dilde.</span>", "Farsçada sayfa <span>sağdan sola döner.</span>"] },
+    { slug: "sahip", sektor: "Sahiplik", kind: "Siteniz kimin adına?", ttl: "Siteyi yapan kayboldu.<br>Şifreler kimde? <span>Bugün sorun.</span>", ts: 92,
+      sum: "Alan adı, sunucu, kod, e-posta. <span>Hepsinin kimin adına kayıtlı olduğunu yazılı bilin.</span>",
+      feat: [["doc", "Alan adı kimin adına kayıtlı", ""], ["box", "Sunucu hesabı kimde", ""], ["code", "Kodun bir kopyası sizde mi", ""]],
+      tel: [] },
+    { slug: "yzsite", sektor: "Yapay zekâ ve site", kind: "Yapay zekâ site yapıyor mu?", ttl: "Yapay zekâ site yapıyor.<br>Size ne gerek var? <span>Dürüst cevap.</span>", ts: 92,
+      sum: "Yapay zekâ işi hızlandırır, biz de kullanırız. <span>Ama müşterinizi, ne sattığınızı ve sonrasını o bilmez.</span>",
+      feat: [["code", "Taslağı hızlı çıkarır", ""], ["kisi", "Müşterinizi tanımaz", ""], ["doc", "Yasal metin ve bakım yine biri ister", ""]],
+      tel: [] },
   ];
   document.getElementById("all").innerHTML = P.map((p) => `
   <div class="stage" data-id="proje-${p.slug}">
