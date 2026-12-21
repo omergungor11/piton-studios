@@ -290,7 +290,7 @@ Zemin geçişi: fotoğraf 3240 px genişlikte çizilir, satırın altında kendi
 Ömer: Danışmanlık satırında "diğer 2 post boş duruyor" (yalnız fotoğraf parçası + alt yazı). Dört fotoğraflı satırın dördünde aynıydı. Üç yön denendi (`aday/foto-ic/karsilastir.html`: A Şema, B Söz, C Nesne); **Ömer A · Şema'yı seçti**.
 - Kaynak `satir-02/foto-sema.js` (`window.FOTO_SEMA[slug] = [kare2, kare3]`, 1080×1440 tuval). `proje-uclu.html` slug burada varsa `alt` yerine şemayı çizer. Renk yok (fotoğraf zemin), vurgu beyaz, seramik karo ikonlar.
 - Danışmanlık: Dinleriz/Hesaplarız/Yazarız · Evet/Hayır çatalı ("Hayır çıkarsa söyleriz, kurmayız"). Bulut: tek bilgisayar ↔ merkez şeridi · Dükkânda/Evde/Yolda. RAG: üç belge → firmanızın yapay zekâsı · soru → cevap → kaynak (örnekler "Örnek:" etiketli). Özel model: "Ofisiniz" kesik çerçevesi · genel servis ↔ size özel model şeridi.
-- Fotoğrafı koyulaştıran katman ızgarada: `satirlar.html` `.zblok .fdim` (foto satırlarında, x 760'tan sonra satır boyu). Kare başına koyulaştırma kare aralarında açık şerit bırakıyordu.
+- Fotoğrafı koyulaştıran katman ızgarada, fotoğraf katmanının içinde: `satirlar.html` `.gf b` (x 760'tan sonra, fotoğrafla aynı maske). Kare başına koyulaştırma kare aralarında açık şerit bırakıyordu; satırın içinde kalan katman (`.fdim`, ilk deneme) alttaki satıra taşan fotoğraf devamını koyulaştırmadığı için sınırda sert çizgi bırakıyordu (Ömer fark etti). Ölçüm sonrası: dört satırın alt sınırında fark ≤ 1,6 gri seviye.
 - Yeni karo ikon `x-x-circle` (Phosphor x-circle bold, `ikonlar-ph.js` sonuna eklendi, `ik3/ik3-karo-x-x-circle.png`).
 - Doğrulanacak cümleler (eskilere ek): "Hayır çıkarsa söyleriz, kurmayız", "Genel yapay zekâ servisi: firma dışındaki sunucuya gider", "Sizin yazdığınız kurala göre".
 
