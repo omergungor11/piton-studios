@@ -1,0 +1,12 @@
+import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { extname, resolve, dirname, join } from "node:path"; import { fileURLToPath } from "node:url";
+import { chromium } from "../../node_modules/playwright-core/index.mjs";
+const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, "../..");
+const T = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png" };
+const srv = createServer(async (q, r) => { try { const p = resolve(ROOT, "." + decodeURIComponent(new URL(q.url, "http://x").pathname)); if (!p.startsWith(ROOT)) throw 0; const b = await readFile(p); r.writeHead(200, { "content-type": T[extname(p)] || "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } });
+await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+const b = await chromium.launch({ channel: "chrome" }), pg = await b.newPage({ viewport: { width: 3240, height: 1350 } }); const errs = []; pg.on("pageerror", (e) => errs.push(e.message));
+await pg.goto(`http://127.0.0.1:${srv.address().port}/aday/otomasyon-a/satir.html`, { waitUntil: "networkidle" });
+await pg.waitForFunction(() => document.body.dataset.ready); await pg.evaluate(() => document.fonts.ready);
+const t = process.argv[2]; if (t) await pg.evaluate((t) => window.frame(+t), t);
+await (await pg.$(".stage")).screenshot({ path: join(HERE, t ? `deneme-t${t}.png` : "satir.png") });
+await b.close(); srv.close(); console.log("ok", errs);

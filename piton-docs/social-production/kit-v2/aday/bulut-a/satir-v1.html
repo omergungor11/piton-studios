@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Bulut · aday A</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<link rel="stylesheet" href="/satir-02/cihaz.css">
+<style>
+  body { display: block; padding: 40px; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #060607; margin-bottom: 40px; }
+  .stage .bg { position: absolute; inset: 0; background:
+    radial-gradient(ellipse 1300px 900px at 560px 120px, rgba(70,120,190,.20), transparent 70%),
+    radial-gradient(ellipse 1500px 1000px at 1620px 1150px, rgba(60,130,200,.30), transparent 72%),
+    radial-gradient(ellipse 1300px 950px at 2700px 260px, rgba(80,160,190,.22), transparent 72%),
+    #060607; }
+  .stage .grain { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,0) 20%, rgba(0,0,0,0) 78%, rgba(0,0,0,.55)); }
+  .stage .post { position: absolute; top: 0; background: none; }
+  .t1 { left: 0; } .t2 { left: 1080px; } .t3 { left: 2160px; }
+  .post .copy { position: absolute; z-index: 6; }
+  .lead .copy { left: var(--x); right: var(--x); top: 250px; }
+  .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
+  .lead .copy p { margin-top: 44px; max-width: 24ch; font: 400 36px/1.38 Inter; color: var(--ink-2); }
+  .lead .rule { position: absolute; left: var(--x); top: 196px; display: flex; align-items: center; gap: 14px; font: 400 24px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .lead .rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .lead .next { position: absolute; left: var(--x); bottom: var(--bottom); display: flex; align-items: center; gap: 22px; font: 400 30px/1 Outfit; letter-spacing: -0.01em; }
+  .lead .next svg { width: 150px; height: 24px; }
+  .post:not(.lead) .copy { left: calc(var(--x) - 36px); bottom: var(--bottom); padding: 30px 38px 34px; border-radius: 30px; background: rgba(16,16,18,.55);
+    -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .post:not(.lead) .copy h2 { font-size: 64px; }
+  .post .iphone, .post .macbook { position: absolute; z-index: 2; }
+
+  /* cihaz ekranına HTML: cihaz.css'teki ekran kutusunun aynısı, img yerine .scr */
+  .iphone > .scr { position: absolute; left: 3.537%; top: 1.158%; width: 93.403%; height: 97.823%; overflow: hidden; background: #f5f4f0;
+    -webkit-mask: url(/satir-02/mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat; mask: url(/satir-02/mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat; }
+  .macbook .lid > .scr { position: absolute; left: 8.960%; top: 3.712%; width: 82.178%; height: 74.891%; overflow: hidden; background: #f5f4f0;
+    clip-path: polygon(.542% 0, 99.398% 0, 100% 100%, 0 100%); }
+  .scr .in { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--s)); font-family: Inter, sans-serif; color: #1c1d21; letter-spacing: -0.005em; }
+  .scr * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── ortak uygulama dili: açık, sakin, bir mobilya dükkânının defteri ── */
+  .app { --line: #e4e1da; --mut: #7a7870; --ok: #1f8a5b; --okbg: #e3f3ea; --blue: #2f5fb3; --bluebg: #e6edf9; --amb: #a8670f; --ambbg: #f8ecd6; }
+  .mac .in { width: 840px; height: 521px; display: grid; grid-template-columns: 180px 1fr; background: #f5f4f0; }
+  .side { background: #ecebe5; border-right: 1.5px solid var(--line); padding: 22px 12px; }
+  .side .shop { display: flex; align-items: center; gap: 12px; font: 600 15px/1.15 Outfit; letter-spacing: -0.01em; margin-bottom: 24px; }
+  .side .shop i { width: 30px; height: 30px; border-radius: 10px; background: #1c1d21; color: #f5f4f0; display: grid; place-items: center; font: 600 18px/1 Outfit; font-style: normal; }
+  .side a { display: flex; align-items: center; gap: 9px; padding: 10px 10px; border-radius: 10px; font: 500 15px/1 Inter; color: #55534d; margin-bottom: 4px; }
+  .side a svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .side a.on { background: #fff; color: #1c1d21; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1.5px var(--line); }
+  .main { padding: 22px 24px; position: relative; }
+  .main h3 { font: 500 31px/1 Outfit; letter-spacing: -0.025em; }
+  .main .sub { font: 400 16px/1.3 Inter; color: var(--mut); margin-top: 7px; }
+  .head { display: flex; align-items: flex-start; justify-content: space-between; }
+  .btn { padding: 12px 18px; border-radius: 11px; background: #1c1d21; color: #f5f4f0; font: 500 16px/1 Inter; }
+  .pill { display: inline-block; padding: 6px 12px; border-radius: 99px; font: 500 14px/1 Inter; }
+  .pill.new { background: var(--bluebg); color: var(--blue); } .pill.hz { background: var(--ambbg); color: var(--amb); } .pill.ok { background: var(--okbg); color: var(--ok); }
+  .rows { margin-top: 24px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); overflow: hidden; }
+  .row { display: grid; grid-template-columns: 54px 1fr 92px 116px; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1.5px solid #efede7; font: 400 16px/1.25 Inter; }
+  .row:last-child { border: 0; }
+  .row b { font: 600 17px/1.2 Inter; display: block; } .row small { font: 400 14px/1.2 Inter; color: var(--mut); }
+  .row .no { color: var(--mut); font-variant-numeric: tabular-nums; } .row .tl { font: 600 17px/1 Inter; text-align: right; font-variant-numeric: tabular-nums; }
+  .row.fresh { background: #eef4ff; box-shadow: inset 4px 0 0 var(--blue); }
+
+  /* telefon */
+  .ph .in { width: 390px; height: 843px; background: #f5f4f0; padding: 74px 20px 0; }
+  .ph .top { display: flex; align-items: center; justify-content: space-between; }
+  .ph h3 { font: 500 33px/1 Outfit; letter-spacing: -0.025em; }
+  .ph .av { width: 40px; height: 40px; border-radius: 50%; background: #1c1d21; color: #f5f4f0; display: grid; place-items: center; font: 600 17px/1 Outfit; }
+  .ph .sum { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ph .sum div { background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 0 0 1.5px var(--line); }
+  .ph .sum small { display: block; font: 400 14px/1 Inter; color: var(--mut); } .ph .sum b { display: block; margin-top: 9px; font: 500 26px/1 Outfit; letter-spacing: -0.02em; }
+  .ph .lbl2 { margin: 22px 2px 10px; font: 600 14px/1 Inter; color: var(--mut); letter-spacing: .06em; text-transform: uppercase; }
+  .card { background: #fff; border-radius: 18px; padding: 15px 16px; margin-bottom: 10px; box-shadow: 0 0 0 1.5px var(--line); }
+  .card .r1 { display: flex; justify-content: space-between; align-items: center; font: 400 14px/1 Inter; color: var(--mut); }
+  .card b { display: block; margin-top: 11px; font: 600 18px/1.2 Inter; } .card .r2 { margin-top: 6px; display: flex; justify-content: space-between; font: 400 15px/1 Inter; color: var(--mut); } .card .r2 u { text-decoration: none; color: #1c1d21; font-weight: 600; }
+  .card.fresh { background: #eef4ff; box-shadow: 0 0 0 2px #9db9ea, 0 10px 24px rgba(47,95,179,.18); }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 86px; background: rgba(255,255,255,.92); border-top: 1.5px solid var(--line); display: flex; justify-content: space-around; padding-top: 14px; font: 500 12px/1 Inter; color: var(--mut); }
+  .tabbar span { display: flex; flex-direction: column; align-items: center; gap: 6px; } .tabbar svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .tabbar .on { color: #1c1d21; }
+
+  /* ── kare 2 ── */
+  .k2 .light { position: absolute; inset: 0; background: radial-gradient(ellipse 560px 420px at 640px 700px, rgba(80,140,220,.28), transparent 72%); }
+  .k2 .macbook { font-size: 8.4px; left: 230px; top: 384px; --s: .8218; }
+  .k2 .iphone { font-size: 4.3px; left: 40px; top: 176px; z-index: 3; --s: .9825; transform: rotate(-3deg); }
+  .pillbar { position: absolute; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 18px 26px; border-radius: 40px; background: rgba(16,16,18,.6); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); border: 1.5px solid rgba(244,242,238,.14); font: 400 28px/1 Outfit; letter-spacing: -0.01em; }
+  .pillbar i { width: 14px; height: 14px; border-radius: 50%; background: #5fd39a; box-shadow: 0 0 0 6px rgba(95,211,154,.18); }
+  .pillbar .ic { width: 34px; height: 34px; stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .k2 .p1 { left: 560px; top: 168px; } .k2 .p2 { left: 540px; top: 996px; }
+
+  /* ── kare 3 ── */
+  .k3 .light { position: absolute; inset: 0; background: radial-gradient(ellipse 700px 460px at 540px 500px, rgba(70,130,210,.3), transparent 72%); }
+  .k3 .macbook { font-size: 10.4px; left: 20px; top: 196px; --s: 1.0175; }
+  .k3 .p1 { left: 98px; top: 996px; } .k3 .p2 { left: 500px; top: 996px; }
+  .bk { margin-top: 20px; display: flex; gap: 18px; align-items: center; background: #fff; border-radius: 18px; padding: 26px 24px; box-shadow: 0 0 0 1.5px var(--line); }
+  .bk .ck { width: 66px; height: 66px; border-radius: 50%; background: var(--okbg); display: grid; place-items: center; flex: none; }
+  .bk .ck svg { width: 34px; height: 34px; stroke: var(--ok); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .bk b { font: 500 29px/1.1 Outfit; letter-spacing: -0.02em; display: block; } .bk small { display: block; margin-top: 8px; font: 400 16px/1.3 Inter; color: var(--mut); }
+  .days { margin-top: 18px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .day { background: #fff; border-radius: 14px; padding: 16px 0 15px; text-align: center; box-shadow: 0 0 0 1.5px var(--line); font: 500 14px/1 Inter; color: var(--mut); }
+  .day b { display: block; margin: 7px 0 9px; font: 500 26px/1 Outfit; color: #1c1d21; }
+  .day svg { width: 20px; height: 20px; stroke: var(--ok); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .day.now { background: #1c1d21; box-shadow: none; color: #bdbab1; } .day.now b { color: #f5f4f0; } .day.now svg { stroke: #6fe0a8; }
+  .cnt { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cnt div { background: #ecebe5; border-radius: 14px; padding: 13px 16px; font: 400 14px/1 Inter; color: var(--mut); } .cnt b { display: block; margin-top: 7px; font: 500 24px/1 Outfit; color: #1c1d21; }
+  .act { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font: 400 15px/1.3 Inter; color: var(--mut); }
+  .act .btn { background: #fff; color: #1c1d21; box-shadow: 0 0 0 1.5px #cfccc3; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0113.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+</defs></svg>
+<script type="module">
+  const ico = (n, c = "") => `<svg class="${c}" viewBox="0 0 24 24"><use href="#i-${n}"/></svg>`;
+  const side = (on) => `<div class="side"><div class="shop"><i>Ö</i>Örnek Mobilya</div>
+    ${[["list", "Siparişler"], ["user", "Müşteriler"], ["box", "Stok"], ["cash", "Kasa"], ["save", "Yedekler"]].map(([i, t]) => `<a class="${t === on ? "on" : ""}">${ico(i)}${t}</a>`).join("")}</div>`;
+  const mark = `<img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">`;
+  const arrow = `<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg>`;
+
+  const macOrders = `<div class="in"><div class="app" style="display:contents">${side("Siparişler")}
+    <div class="main"><div class="head"><div><h3>Siparişler</h3><div class="sub">21 Aralık · bugün 3 sipariş</div></div><div class="btn">+ Yeni sipariş</div></div>
+      <div class="rows">
+        <div class="row fresh"><span class="no">#1043</span><span><b>Köşe koltuk takımı</b><small>Ayşe H. · şimdi eklendi</small></span><span class="tl">₺24.800</span><span><span class="pill new">Yeni</span></span></div>
+        <div class="row"><span class="no">#1042</span><span><b>Yemek masası, 6 kişilik</b><small>Mehmet K. · 14 Aralık</small></span><span class="tl">₺18.500</span><span><span class="pill hz">Hazırlanıyor</span></span></div>
+        <div class="row"><span class="no">#1041</span><span><b>TV ünitesi</b><small>Elif S. · 12 Aralık</small></span><span class="tl">₺7.200</span><span><span class="pill ok">Teslim edildi</span></span></div>
+        <div class="row"><span class="no">#1040</span><span><b>Sandalye, 4'lü takım</b><small>Can Y. · 9 Aralık</small></span><span class="tl">₺6.400</span><span><span class="pill ok">Teslim edildi</span></span></div>
+        <div class="row"><span class="no">#1039</span><span><b>Gardırop, 3 kapaklı</b><small>Selin A. · 7 Aralık</small></span><span class="tl">₺13.900</span><span><span class="pill ok">Teslim edildi</span></span></div>
+      </div></div></div></div>`;
+
+  const phone = `<div class="in app"><div class="top"><h3>Siparişler</h3><div class="av">Ö</div></div>
+    <div class="sum"><div><small>Bugün</small><b>3 sipariş</b></div><div><small>Bekleyen</small><b>2 iş</b></div></div>
+    <div class="lbl2">Son siparişler</div>
+    <div class="card fresh"><div class="r1"><span>#1043 · şimdi</span><span class="pill new">Yeni</span></div><b>Köşe koltuk takımı</b><div class="r2"><span>Ayşe H.</span><u>₺24.800</u></div></div>
+    <div class="card"><div class="r1"><span>#1042</span><span class="pill hz">Hazırlanıyor</span></div><b>Yemek masası, 6 kişilik</b><div class="r2"><span>Mehmet K.</span><u>₺18.500</u></div></div>
+    <div class="card"><div class="r1"><span>#1041</span><span class="pill ok">Teslim edildi</span></div><b>TV ünitesi</b><div class="r2"><span>Elif S.</span><u>₺7.200</u></div></div>
+    <div class="card"><div class="r1"><span>#1040</span><span class="pill ok">Teslim edildi</span></div><b>Sandalye, 4'lü takım</b><div class="r2"><span>Can Y.</span><u>₺6.400</u></div></div>
+    <div class="tabbar"><span class="on">${ico("list")}Siparişler</span><span>${ico("user")}Müşteri</span><span>${ico("box")}Stok</span><span>${ico("save")}Yedek</span></div></div>`;
+
+  const days = [["Pzt", 15], ["Sal", 16], ["Çar", 17], ["Per", 18], ["Cum", 19], ["Cmt", 20], ["Pzt", 21]];
+  const macBackup = `<div class="in"><div class="app" style="display:contents">${side("Yedekler")}
+    <div class="main"><div class="head"><div><h3>Yedekler</h3><div class="sub">Kayıtlarınızın dükkân bilgisayarından ayrı kopyası</div></div></div>
+      <div class="bk"><div class="ck">${ico("check")}</div><div><b>Son yedek: bugün 03:00</b><small>Yedek alındı, kayıtlar eksiksiz kopyalandı.</small></div></div>
+      <div class="days">${days.map(([g, n], i) => `<div class="day ${i === 6 ? "now" : ""}">${g}<b>${n}</b>${ico("check")}</div>`).join("")}</div>
+      <div class="cnt"><div>Siparişler<b>1.043</b></div><div>Müşteriler<b>286</b></div><div>Stok kalemi<b>412</b></div></div>
+      <div class="act"><span>Yedekten geri dönmek için bir gün seçin.</span><span class="btn">Geri yükle</span></div>
+    </div></div></div>`;
+
+  const st = document.createElement("div"); st.className = "stage"; st.dataset.id = "bulut-a";
+  st.innerHTML = `<div class="bg"></div><div class="grain"></div>
+    <div class="post lead t1" data-id="bulut-a-1">${mark}<span class="rule">Bulut</span>
+      <div class="copy"><h1 class="big">Bütün kaydınız tek bilgisayarda, <span class="later">o bozulursa?</span></h1><p>Dükkândan çıkınca da hiçbir şeye bakamıyorsunuz. Kaydırın, nasıl çözüldüğünü görün.</p></div>
+      <div class="next">Kaydırın${arrow}</div></div>
+    <div class="post t2 k2" data-id="bulut-a-2"><div class="light"></div>
+      <div class="pillbar p1"><i></i>Aynı sipariş, iki ekranda</div>
+      <div class="macbook mac"><div class="lid"><div class="scr app">${macOrders}</div><div class="gloss"></div></div></div>
+      <div class="iphone ph"><div class="scr app">${phone}</div><div class="gloss"></div></div>
+      <div class="pillbar p2">${ico("phone", "ic")}Bilgisayar kapalıyken de açılır</div>
+      <div class="copy"><h2 class="t-h1">Dükkânda yazın, <span class="later">evden bakın.</span></h2></div></div>
+    <div class="post t3 k3" data-id="bulut-a-3"><div class="light"></div>
+      <div class="macbook mac"><div class="lid"><div class="scr app">${macBackup}</div><div class="gloss"></div></div></div>
+      <div class="pillbar p1">${ico("sync", "ic")}Her gün otomatik</div>
+      <div class="pillbar p2">${ico("lock", "ic")}Dükkândan ayrı bir yerde</div>
+      <div class="copy"><h2 class="t-h1">Her gün yedek, <span class="later">kayıt yerinde.</span></h2></div></div>`;
+  document.body.append(st);
+  document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

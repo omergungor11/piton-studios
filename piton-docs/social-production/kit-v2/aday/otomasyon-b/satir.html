@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Otomasyon B · tekrar eden iş</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<style>
+  body { display: block; padding: 40px; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #060607; }
+  /* zemin: defter çizgisi (her 90 px) + soluk sıcak ışık; üç kareyi tek sayfa gibi bağlar */
+  .stage .bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 1300px 900px at 2160px 560px, rgba(196,32,47,.17), transparent 70%),
+      radial-gradient(ellipse 1000px 1000px at 300px 1350px, rgba(244,242,238,.07), transparent 70%),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 88px, rgba(244,242,238,.065) 88px, rgba(244,242,238,.065) 90px),
+      #060607;
+    background-position: 0 0, 0 0, 0 44px, 0 0; }
+  .stage .post { position: absolute; top: 0; background: none; }
+  .t1 { left: 0; } .t2 { left: 1080px; } .t3 { left: 2160px; }
+  .post .wordmark, .post .count { z-index: 6; }
+  .post .copy { position: absolute; left: var(--x); right: var(--x); bottom: var(--bottom); z-index: 6; }
+  .post:not(.lead) .copy { left: calc(var(--x) - 36px); right: auto; max-width: calc(100% - 2 * var(--x) + 72px); padding: 30px 38px 34px; border-radius: 30px; background: rgba(16,16,18,.55);
+    -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
+  .lead .copy { top: 250px; bottom: auto; }
+  .lead .copy p { margin-top: 44px; max-width: 24ch; font: 400 36px/1.38 Inter; color: var(--ink-2); }
+  .lead .rule { position: absolute; left: var(--x); top: 196px; display: flex; align-items: center; gap: 14px; font: 400 24px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .lead .rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .lead .next { position: absolute; left: var(--x); bottom: var(--bottom); display: flex; align-items: center; gap: 22px; font: 400 30px/1 Outfit; letter-spacing: -0.01em; }
+  .lead .next svg { width: 150px; height: 24px; }
+
+  /* kare 1: kapağın altında, sayfanın kenarına taşan tek satır tekrarı (solgun) */
+  .ghost { position: absolute; left: var(--x); right: 0; top: 940px; z-index: 1; }
+  .ghost div { font: 300 70px/90px Outfit; letter-spacing: -0.045em; white-space: nowrap; color: var(--ink); }
+
+  /* kare 2: aynı cümle, gün gün */
+  .rep { position: absolute; left: 0; right: 0; top: 118px; z-index: 2; }
+  .rep .r { position: relative; height: 90px; display: flex; align-items: center; padding-left: var(--x); font: 300 86px/90px Outfit; letter-spacing: -0.045em; white-space: nowrap; }
+  .rep .r i { position: absolute; right: var(--x); top: 0; line-height: 90px; font: 400 26px/90px Outfit; letter-spacing: 0; color: var(--ink-2); font-style: normal; font-variant-numeric: tabular-nums; }
+  .rep .r em { font-style: normal; margin-left: .22em; }
+  .rep .fade { position: absolute; left: 0; right: 0; top: 0; height: 1000px; background: linear-gradient(to bottom, rgba(6,6,7,0) 0%, rgba(6,6,7,0) 34%, rgba(6,6,7,.9) 100%); pointer-events: none; }
+
+  /* kare 3: elle yapılan adımların üstü çizili, geriye kontrol kalır */
+  .cut { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 2; }
+  .cut small { display: flex; align-items: center; gap: 14px; font: 400 26px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .cut .s { position: relative; display: inline-block; font: 300 104px/1.22 Outfit; letter-spacing: -0.045em; color: var(--ink-3); }
+  .cut .s::after { content: ""; position: absolute; left: -10px; right: -10px; top: 56%; height: 6px; border-radius: 3px; background: var(--red); transform: rotate(-1.2deg); }
+  .cut .l { display: block; }
+  .cut .l:nth-child(2) .s::after { transform: rotate(.9deg); } .cut .l:nth-child(4) .s::after { transform: rotate(.7deg); }
+  .cut .you { margin-top: 96px; }
+  .cut .you small::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .cut .you b { display: block; margin-top: 18px; font: 500 206px/.94 Outfit; letter-spacing: -0.055em; color: var(--ink); }
+  .cut .you b u { text-decoration: none; color: var(--red); }
+</style>
+</head>
+<body>
+<div class="stage" data-id="otomasyon-b">
+  <div class="bg"></div>
+
+  <div class="post lead t1" data-id="otomasyon-b-1">
+    <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <span class="rule">Tekrar eden iş</span>
+    <div class="copy"><h1 class="big">Faturayı hâlâ<br><span class="later">elle&nbsp;mi<br>geçiriyorsunuz?</span></h1>
+      <p>Aynı işi her gün elle yapıyorsanız, onu bir program yapabilir. Kaydırın, farkı görün.</p></div>
+    <div class="ghost"><div style="opacity:.2">Faturayı deftere geçir.</div><div style="opacity:.12">Faturayı deftere geçir.</div><div style="opacity:.06">Faturayı deftere geçir.</div></div>
+    <div class="next">Kaydırın<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg></div>
+  </div>
+
+  <div class="post t2" data-id="otomasyon-b-2">
+    <div class="rep" id="rep"></div><div class="rep fade" style="top:118px"></div>
+    <div class="copy"><h2 class="t-h1" style="font-size:64px">Yarın yine aynı iş <span class="later">sizi bekliyor.</span></h2></div>
+  </div>
+
+  <div class="post t3" data-id="otomasyon-b-3">
+    <div class="cut">
+      <small>Elle yaptığınız</small>
+      <span class="l"><span class="s">Faturayı oku.</span></span>
+      <span class="l"><span class="s">Deftere yaz.</span></span>
+      <span class="l"><span class="s">Toplamı hesapla.</span></span>
+      <span class="l"><span class="s">Rapora geçir.</span></span>
+      <div class="you"><small>Size kalan</small><b>Kontrol et<u>.</u></b></div>
+    </div>
+    <div class="copy"><h2 class="t-h1" style="font-size:64px">Program yapsın, <span class="later">siz kontrol edin.</span></h2></div>
+  </div>
+</div>
+<script>
+  const rep = document.getElementById("rep");
+  const N = 11;
+  for (let i = 0; i < N; i++) {
+    const r = document.createElement("div"); r.className = "r";
+    const o = i === 0 ? 1 : Math.max(.16, 1 - i * .085);
+    r.style.opacity = o;
+    r.innerHTML = `Faturayı deftere geçir.<i>${i + 1}. gün</i>`;
+    rep.append(r);
+  }
+  document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

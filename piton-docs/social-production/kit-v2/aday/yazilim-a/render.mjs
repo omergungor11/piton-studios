@@ -1,0 +1,16 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "/Users/arlec/Work-Restored/piton-studios/piton-docs/social-production/kit-v2/node_modules/playwright-core/index.mjs";
+const ROOT = "/Users/arlec/Work-Restored/piton-studios/piton-docs/social-production/kit-v2";
+const HERE = dirname(fileURLToPath(import.meta.url));
+const T = { ".html": "text/html", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".js": "text/javascript" };
+const s = createServer(async (q, r) => { try { const u = decodeURIComponent(new URL(q.url, "http://x").pathname); const p = resolve(ROOT, "." + u); if (!p.startsWith(ROOT)) throw 0; const b = await readFile(p); r.writeHead(200, { "content-type": T[extname(p)] || "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } });
+await new Promise((r) => s.listen(0, "127.0.0.1", r));
+const br = await chromium.launch({ channel: "chrome" });
+const pg = await br.newPage({ viewport: { width: 3240, height: 1350 } });
+await pg.goto(`http://127.0.0.1:${s.address().port}/aday/yazilim-a/satir.html`, { waitUntil: "networkidle" });
+await pg.waitForFunction(() => document.body.dataset.ready);
+await (await pg.$(".stage")).screenshot({ path: join(HERE, "satir.png") });
+await br.close(); s.close(); console.log("ok");

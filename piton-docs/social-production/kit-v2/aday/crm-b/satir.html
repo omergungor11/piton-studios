@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Aday crm-b · CRM / ERP · fotoğraf + arayüz</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<style>
+  body { display: block; padding: 40px; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #060607; }
+  .stage .post { position: absolute; top: 0; background: none; }
+  .t1 { left: 0; } .t2 { left: 1080px; } .t3 { left: 2160px; }
+
+  /* ── ortak zemin: koyu, kırmızıya yakın sıcak ışık sola, soğuk mavi sağa ── */
+  .bg { position: absolute; inset: 0; background:
+    radial-gradient(ellipse 1100px 900px at 520px 1380px, rgba(196,32,47,.16), transparent 70%),
+    radial-gradient(ellipse 1300px 900px at 2760px 520px, rgba(60,120,170,.2), transparent 72%), #060607; }
+  /* kapağa sızan hafif depo ışığı: karelerin arasını bağlar */
+  .ghost { position: absolute; left: 520px; top: 0; width: 1200px; height: 1350px; background: url(foto/raf-mavi.jpg) center 40% / cover;
+    filter: brightness(.34) saturate(.7) blur(3px); opacity: .55;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 25%, #000 60%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 55%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 25%, #000 60%, transparent 100%); mask-composite: intersect; }
+
+  /* ── kapak ── */
+  .lead .big { font: 300 98px/1.0 Outfit; letter-spacing: -0.05em; }
+  .lead .copy { position: absolute; left: var(--x); right: 40px; top: 250px; z-index: 6; }
+  .lead .copy p { margin-top: 44px; max-width: 24ch; font: 400 36px/1.38 Inter; color: var(--ink-2); }
+  .lead .rule { position: absolute; left: var(--x); top: 196px; display: flex; align-items: center; gap: 14px; font: 400 24px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); z-index: 6; }
+  .lead .rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .lead .next { position: absolute; left: var(--x); bottom: var(--bottom); display: flex; align-items: center; gap: 22px; font: 400 30px/1 Outfit; letter-spacing: -0.01em; z-index: 6; }
+  .lead .next svg { width: 150px; height: 24px; }
+
+  /* ── fotoğraf karesi ── */
+  .ph { position: absolute; left: 0; top: 0; width: 1080px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 15%, #000 85%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 74%, transparent 96%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 15%, #000 85%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 74%, transparent 96%); mask-composite: intersect; }
+  .ph img { position: absolute; display: block; }
+  .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.2), rgba(0,0,0,0) 25%, rgba(0,0,0,0) 70%, rgba(0,0,0,.4)); }
+
+  /* defter karesi: yeşil çuha + eski kâğıt → soğuk koyu, kâğıt sıcak kalsın */
+  .a .ph { height: 1180px; }
+  .a .ph img { left: -330px; top: 30px; height: 1060px; width: auto; filter: brightness(.9) saturate(.85) contrast(1.08); }
+  /* depo karesi: mavi raflar, soğuk ton */
+  .b .ph { height: 1180px; }
+  .b .ph img { left: -90px; top: -120px; width: 1260px; height: auto; filter: brightness(.82) saturate(.85) contrast(1.1); }
+
+  /* ── arayüz parçaları ── */
+  .panel { position: absolute; z-index: 3; border-radius: 30px; border: 1.5px solid rgba(244,242,238,.15);
+    background: linear-gradient(180deg, rgba(30,30,34,.94) 0%, rgba(17,17,20,.96) 100%);
+    box-shadow: 0 1.5px 0 rgba(255,255,255,.07) inset, 0 60px 120px rgba(0,0,0,.72), 0 14px 34px rgba(0,0,0,.5); }
+  .tag { position: absolute; z-index: 4; display: flex; align-items: center; gap: 14px; padding: 18px 28px 18px 22px; border-radius: 40px; font: 400 28px/1 Outfit; letter-spacing: -0.01em;
+    background: rgba(12,12,14,.66); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); border: 1.5px solid rgba(244,242,238,.16); }
+  .tag i { width: 12px; height: 12px; border-radius: 50%; background: rgba(244,242,238,.5); flex: none; }
+  .tag.red i { background: var(--red); box-shadow: 0 0 18px rgba(196,32,47,.8); }
+  .tag.ok i { background: #6fcf97; box-shadow: 0 0 16px rgba(111,207,151,.6); }
+  .lab { font: 400 24px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+
+  /* cari kartı */
+  .cari { left: 230px; top: 470px; width: 700px; padding: 40px 44px 36px; transform: rotate(-1.6deg); }
+  .cari .head { display: flex; align-items: center; gap: 22px; }
+  .cari .av { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: rgba(244,242,238,.12); font: 400 28px/1 Outfit; }
+  .cari .head b { display: block; font: 400 34px/1.1 Outfit; letter-spacing: -0.02em; }
+  .cari .head small { display: block; font: 400 26px/1.2 Inter; color: var(--ink-2); margin-top: 6px; }
+  .cari .sum { margin-top: 30px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .cari .sum .n { font: 300 88px/0.95 Outfit; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .cari .sum .n span { font-size: 56px; color: var(--ink-2); margin-left: 6px; }
+  .cari .pill { padding: 12px 20px; border-radius: 30px; background: rgba(196,32,47,.2); border: 1.5px solid rgba(196,32,47,.55); font: 400 26px/1 Outfit; color: #ffb4bb; margin-bottom: 8px; }
+  .cari ul { list-style: none; margin-top: 30px; border-top: 1.5px solid rgba(244,242,238,.1); }
+  .cari li { display: flex; align-items: center; gap: 18px; padding: 20px 0; border-bottom: 1.5px solid rgba(244,242,238,.08); font: 400 28px/1.2 Inter; }
+  .cari li em { font-style: normal; color: var(--ink-2); width: 92px; flex: none; font-variant-numeric: tabular-nums; }
+  .cari li span { flex: 1; }
+  .cari li b { font: 400 28px/1 Outfit; font-variant-numeric: tabular-nums; }
+  .cari li b.neg { color: #9ee0b8; }
+  .cari .due { margin-top: 24px; display: flex; justify-content: space-between; font: 400 26px/1.2 Inter; color: var(--ink-2); }
+  .cari .due b { font: 400 26px/1.2 Outfit; color: var(--ink); }
+
+  /* stok kartı */
+  .stok { left: 98px; top: 250px; width: 640px; padding: 38px 42px 40px; transform: rotate(1.2deg); }
+  .stok .head { display: flex; align-items: center; gap: 22px; }
+  .stok .box { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; background: rgba(244,242,238,.12); }
+  .stok .box svg { width: 38px; height: 38px; stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .stok .head b { display: block; font: 400 34px/1.1 Outfit; letter-spacing: -0.02em; }
+  .stok .head small { display: block; font: 400 26px/1.2 Inter; color: var(--ink-2); margin-top: 6px; }
+  .stok .n { margin-top: 30px; font: 300 112px/0.95 Outfit; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .stok .n span { font-size: 42px; color: var(--ink-2); letter-spacing: -0.01em; margin-left: 10px; }
+  .stok .meter { position: relative; margin-top: 26px; height: 16px; border-radius: 8px; background: rgba(244,242,238,.12); }
+  .stok .meter b { position: absolute; left: 0; top: 0; bottom: 0; width: 64%; border-radius: 8px; background: linear-gradient(90deg, rgba(244,242,238,.5), #f4f2ee); }
+  .stok .meter u { position: absolute; left: 26%; top: -10px; width: 3px; height: 36px; background: var(--red); border-radius: 2px; }
+  .stok .scale { margin-top: 20px; display: flex; justify-content: space-between; font: 400 26px/1 Inter; color: var(--ink-2); }
+  .stok .scale i { font-style: normal; color: #ff9aa3; }
+  .son { left: 300px; top: 770px; width: 690px; padding: 14px 40px 8px; transform: rotate(-.8deg); }
+  .son li { list-style: none; display: flex; align-items: center; gap: 18px; padding: 22px 0; border-bottom: 1.5px solid rgba(244,242,238,.08); font: 400 28px/1.2 Inter; }
+  .son li:last-child { border-bottom: 0; }
+  .son li i { width: 14px; height: 14px; border-radius: 50%; background: #6fcf97; flex: none; }
+  .son li.low i { background: var(--red); box-shadow: 0 0 16px rgba(196,32,47,.8); }
+  .son li span { flex: 1; }
+  .son li b { font: 400 30px/1 Outfit; font-variant-numeric: tabular-nums; }
+  .son li.low b { color: #ff9aa3; }
+
+  /* başlık kutusu */
+  .post .copy2 { position: absolute; left: calc(var(--x) - 36px); bottom: var(--bottom); z-index: 7; padding: 30px 38px 34px; border-radius: 30px; background: rgba(16,16,18,.5);
+    -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .post .copy2 h2 { font: 300 64px/1.02 Outfit; letter-spacing: -0.04em; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="stage" data-id="crm-b-satir">
+  <div class="bg"></div>
+
+  <!-- 1 · kapak -->
+  <div class="post lead t1" data-id="crm-b-1">
+    <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <span class="rule">Tek program</span>
+    <div class="copy"><h1 class="big">Müşteri, stok, cari<br><span class="later">ayrı defterlerde mi?</span></h1>
+      <p>Aynı bilgi hâlâ üç yerde duruyor. Kaydırın, hepsinin tek programda nasıl toplandığını görün.</p></div>
+    <div class="next">Kaydırın<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg></div>
+  </div>
+
+  <!-- 2 · defter dünyası → program -->
+  <div class="post a t2" data-id="crm-b-2">
+    <div class="ph"><img src="foto/defter.jpg" alt=""></div>
+    <span class="tag red" style="left:98px; top:160px"><i></i>Defterde: sayfa sayfa aranır</span>
+    <span class="tag ok" style="left:260px; top:392px"><i></i>Programda: tek bakışta</span>
+    <div class="panel cari">
+      <div class="head"><div class="av">AY</div><div><b>A. Yılmaz</b><small>Cari hesap</small></div></div>
+      <div class="sum"><div class="n">12.450<span>₺</span></div><div class="pill">Borcu var</div></div>
+      <ul>
+        <li><em>04 Ara</em><span>Fatura 1042</span><b>+8.200 ₺</b></li>
+        <li><em>11 Ara</em><span>Ödeme alındı</span><b class="neg">−3.000 ₺</b></li>
+        <li><em>18 Ara</em><span>Fatura 1057</span><b>+7.250 ₺</b></li>
+      </ul>
+      <div class="due"><span>Ödeme günü</span><b>25 Aralık</b></div>
+    </div>
+    <div class="copy2"><h2>Kimin borcu var, <span class="later">ekranda görün.</span></h2></div>
+  </div>
+
+  <!-- 3 · depo rafı → stok kartı -->
+  <div class="post b t3" data-id="crm-b-3">
+    <div class="ph"><img src="foto/raf-mavi.jpg" alt=""></div>
+    <div class="panel stok">
+      <div class="head"><div class="box"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div><b>Beyaz boya 15 L</b><small>Raf B-12 · Ana depo</small></div></div>
+      <div class="n">48<span>adet</span></div>
+      <div class="meter"><b></b><u></u></div>
+      <div class="scale"><span>0</span><i>Az kaldı: 20</i><span>75</span></div>
+    </div>
+    <ul class="panel son">
+      <li><i></i><span>Duvar boyası 2,5 L</span><b>96</b></li>
+      <li class="low"><i></i><span>Fayans yapıştırıcı</span><b>12</b></li>
+      <li><i></i><span>Silikon, şeffaf</span><b>130</b></li>
+    </ul>
+    <span class="tag red" style="left:360px; top:690px"><i></i>Fayans yapıştırıcı azaldı</span>
+    <div class="copy2"><h2>Stok biterken <span class="later">program uyarır.</span></h2></div>
+  </div>
+</div>
+</body>
+</html>

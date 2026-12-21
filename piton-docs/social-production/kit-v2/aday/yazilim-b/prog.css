@@ -1,0 +1,48 @@
+/* Program penceresi (v2): koyu cam pencere, içinde tek kayıt boyunca akan belge. Koordinatlar pencere/kart px. */
+.prog { position: absolute; left: 90px; top: 70px; width: 900px; height: 1040px; border-radius: 38px; overflow: hidden; color: #f1efe9; font-family: Outfit, sans-serif;
+  background: linear-gradient(180deg, rgba(34,36,44,.94), rgba(18,19,24,.96) 40%);
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.16), inset 0 1.5px 0 rgba(255,255,255,.18), 0 90px 160px rgba(0,0,0,.7), 0 30px 60px rgba(0,0,0,.5), 0 0 140px rgba(80,120,220,.18); }
+.prog * { box-sizing: border-box; margin: 0; padding: 0; }
+.pw-top { position: absolute; left: 0; right: 0; top: 0; height: 72px; display: flex; align-items: center; gap: 12px; padding: 0 32px; border-bottom: 1.5px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); font: 500 26px/1 Outfit; }
+.pw-top .dot { width: 15px; height: 15px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.pw-top .nm { position: absolute; left: 0; right: 0; text-align: center; color: #e9e6df; letter-spacing: -.01em; }
+.pw-top .one { margin-left: auto; position: relative; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px; border-radius: 20px; background: rgba(255,255,255,.07); color: #cfcbc0; font: 400 26px/1 Outfit; }
+.pw-top .one::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; }
+
+/* adım göstergesi */
+.pw-steps { position: absolute; left: 0; right: 0; top: 72px; height: 124px; }
+.pw-rail { position: absolute; left: 110px; right: 110px; top: 49px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); }
+.pw-rail s { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #34b27b, #8be0b6); box-shadow: 0 0 18px rgba(80,210,150,.55); }
+.pw-st { position: absolute; top: 22px; width: 140px; margin-left: -70px; display: flex; flex-direction: column; align-items: center; gap: 14px; font: 400 26px/1 Outfit; color: rgba(241,239,233,.5); }
+.pw-st b { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #1b1c22; border: 2.5px solid rgba(255,255,255,.2); }
+.pw-st b svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pw-st.done b { background: #34b27b; border-color: #34b27b; color: #0d1f16; } .pw-st.done { color: #bfe9d2; }
+.pw-st.on b { background: #f1efe9; border-color: #f1efe9; color: #17171a; box-shadow: 0 0 0 9px rgba(241,239,233,.13), 0 0 40px rgba(241,239,233,.25); } .pw-st.on { color: #f1efe9; }
+
+/* belge kartı */
+.pw-card { position: absolute; left: 36px; top: 206px; width: 828px; height: 770px; border-radius: 30px; overflow: hidden; border: 1.5px solid rgba(255,255,255,.1); }
+.pw-card .ch { position: absolute; white-space: nowrap; }
+.lb { font: 500 26px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+.hr { height: 1.5px; left: 44px; width: 740px; background: currentColor; opacity: .14; }
+.t-ttl { font: 300 72px/72px Outfit; letter-spacing: -.045em; left: 44px; top: 26px; }
+.t-no { font: 400 26px/1 Outfit; left: 44px; top: 112px; opacity: .55; }
+.badge { right: 44px; top: 36px; height: 54px; padding: 0 24px 0 18px; border-radius: 27px; display: flex; align-items: center; gap: 12px; font: 500 28px/1 Outfit; }
+.badge::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+.f { position: absolute; white-space: nowrap; font-family: Outfit; letter-spacing: -.02em; line-height: 1; padding: 6px 14px; margin: -6px -14px; border-radius: 14px; }
+.f.mut { opacity: .62; }
+.f u { display: inline-block; width: 3px; margin-left: 3px; background: #e7b25a; text-decoration: none; vertical-align: -.1em; height: .95em; opacity: 0; }
+.sw { position: absolute; border-radius: 20%; overflow: hidden; background: linear-gradient(160deg, #8db7ae, #4d7f78);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25), 0 8px 18px rgba(0,0,0,.25); }
+.sw::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 5%, rgba(0,0,0,.1) 5% 12%, transparent 12% 20%); }
+.sw::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9%; background: rgba(255,255,255,.55); }
+.av { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font: 500 32px/1 Outfit; background: linear-gradient(150deg, #f3d8a0, #d98f57); color: #3b230f; }
+.strip { height: 64px; border-radius: 32px; display: flex; align-items: center; gap: 14px; padding: 0 30px 0 14px; font: 500 30px/1 Outfit; letter-spacing: -.01em; }
+.strip.btn { background: #f1efe9; color: #17171a; padding: 0 36px; }
+.strip svg, .cl svg { width: 36px; height: 36px; padding: 7px; border-radius: 50%; background: #34b27b; stroke: #0d1f16; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.strip.ok { background: rgba(52,178,123,.16); color: #8be0b6; }
+.cl { display: flex; align-items: center; gap: 16px; font: 400 30px/1 Outfit; letter-spacing: -.01em; }
+.tile { left: 44px; top: 150px; width: 740px; height: 190px; border-radius: 24px; background: linear-gradient(140deg, rgba(240,185,90,.16), rgba(240,185,90,.04)); border: 1.5px solid rgba(240,185,90,.28); }
+.tot { left: 300px; top: 524px; width: 484px; height: 136px; border-radius: 22px; background: #ebe3d2; }
+.thead { left: 44px; top: 336px; width: 740px; height: 56px; border-radius: 14px; background: rgba(0,0,0,.06); }
+.pw-hint { position: absolute; left: 0; right: 0; top: 994px; height: 30px; text-align: center; font: 400 26px/30px Outfit; color: rgba(241,239,233,.72); }
+.pw-hint span { position: absolute; left: 0; right: 0; top: 0; }
