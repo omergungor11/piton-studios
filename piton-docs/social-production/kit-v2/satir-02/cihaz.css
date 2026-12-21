@@ -28,3 +28,11 @@
   background: url(mockup/macbook-isik.png) center / 100% 100% no-repeat;
   -webkit-mask: url(mockup/macbook-govde.png) center / 100% 100% no-repeat; mask: url(mockup/macbook-govde.png) center / 100% 100% no-repeat; }
 .macbook .base { display: none; }
+
+/* ── MacBook Pro, uzay grisi (MockupHive M8763; gövde 2071×1492, ekran 11,77/3,97 → 88,22/69,94 %) ──
+   Kullanım: <div class="macbook m2">…aynı iç yapı…</div>. Lisans notu: MOCKUP.md */
+.macbook.m2 { aspect-ratio: 2071 / 1492; background-image: url(mockup/macbook2-govde.png); }
+.macbook.m2 .lid > img { left: 11.769%; top: 3.966%; width: 76.451%; height: 65.974%;
+  clip-path: polygon(0 0, 100% 0, 99.673% 100%, .26% 100%); }
+.macbook.m2 .gloss { opacity: .7; background-image: url(mockup/macbook2-isik.png);
+  -webkit-mask-image: url(mockup/macbook2-govde.png); mask-image: url(mockup/macbook2-govde.png); }

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Hizmet ikonları · 3B deneme (Phosphor şekli, three.js render)</title>
+<script src="ikonlar-ph.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<style>
+  html, body { margin: 0; background: transparent; }
+  /* Her .post bir ikon: 480×480 şeffaf PNG. Satır: malzeme, sütun: ikon. */
+  .row { display: flex; gap: 0; }
+  .post { width: 480px; height: 480px; }
+  canvas { display: block; width: 480px; height: 480px; }
+</style></head>
+<body>
+<script type="module">
+  import * as THREE from "three";
+  import { SVGLoader } from "./vendor/SVGLoader.js";
+  import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
+
+  const q = new URLSearchParams(location.search);
+  const IK = q.get("ik") ? q.get("ik").split(",") : Object.keys(PH); // varsayılan 18 hizmet
+  const HUE = +(q.get("h") || 30); // arka ışığın tonu (satır rengi)
+  // Malzemeler. Çıplak ikon: krom, renk, seramik (eski denemeler), pirinc. Karo üstünde ikon: karo (beyaz seramik + grafit ikon), siyahkaro (parlak siyah + beyaz seramik ikon).
+  const MAT = {
+    krom: () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.16, envMapIntensity: 1.25 }),
+    renk: () => new THREE.MeshPhysicalMaterial({ color: new THREE.Color().setHSL(HUE / 360, 0.75, 0.55), metalness: 0.75, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.1 }),
+    seramik: () => new THREE.MeshPhysicalMaterial({ color: 0xf2f0ec, metalness: 0, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, sheen: 0.3, envMapIntensity: 0.9 }),
+    pirinc: () => new THREE.MeshPhysicalMaterial({ color: 0xe2b877, metalness: 1, roughness: 0.3, envMapIntensity: 1.6 }),
+    gumus: () => new THREE.MeshPhysicalMaterial({ color: 0xe9e9ea, metalness: 1, roughness: 0.22, envMapIntensity: 1.8 }),
+    grafit: () => new THREE.MeshPhysicalMaterial({ color: 0x2b2c30, metalness: 0.2, roughness: 0.38, clearcoat: 0.5, envMapIntensity: 1 }),
+    siyah: () => new THREE.MeshPhysicalMaterial({ color: 0x111214, metalness: 0.1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.4 }),
+  };
+  const STIL = { // stil → [ikon malzemesi, karo malzemesi | null]
+    krom: ["krom", null], renk: ["renk", null], seramik: ["seramik", null], pirinc: ["pirinc", null],
+    karo: ["grafit", "seramik"], siyahkaro: ["seramik", "siyah"],
+  };
+  const mats = (q.get("m") || "karo,pirinc,siyahkaro").split(","); const W = q.get("w") || "bold";
+
+  const S = 960; // 2x çizim, 480 px gösterim
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setSize(S, S, false); renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  // Koyu stüdyo ortamı: RoomEnvironment'ın ışık kutuları kalır, duvarlar koyulaşır → metalde sert parlama + koyu yansıma (zıtlık)
+  const room = new RoomEnvironment(); room.traverse((o) => { if (o.isMesh && o.material && !o.material.emissive?.getHex?.()) o.material.color?.multiplyScalar?.(0.08); });
+  const env = new THREE.PMREMGenerator(renderer).fromScene(room, 0.02).texture;
+
+  const ikonGeo = (k, karo) => {
+    const data = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">${PH[k][W]}</svg>`);
+    const shapes = data.paths.flatMap((p) => SVGLoader.createShapes(p));
+    const g = new THREE.ExtrudeGeometry(shapes, karo ? { depth: 7, bevelEnabled: true, bevelThickness: 3, bevelSize: 2, bevelSegments: 8, curveSegments: 40 }
+      : { depth: 18, bevelEnabled: true, bevelThickness: 5, bevelSize: 3.2, bevelSegments: 10, curveSegments: 40 });
+    g.scale(1, -1, 1); g.computeBoundingBox(); const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
+    if (karo) { g.translate(-c.x, -c.y, -g.boundingBox.min.z + 1.5); g.scale(0.62, 0.62, 1); } else g.translate(-c.x, -c.y, -c.z);
+    g.computeVertexNormals(); return g;
+  };
+  // Karo: yuvarlak köşeli kare, ön yüzü z=0'da
+  const karoGeo = () => {
+    const r = 54, h = 104, sh = new THREE.Shape();
+    sh.moveTo(-h + r, -h); sh.lineTo(h - r, -h); sh.quadraticCurveTo(h, -h, h, -h + r); sh.lineTo(h, h - r); sh.quadraticCurveTo(h, h, h - r, h);
+    sh.lineTo(-h + r, h); sh.quadraticCurveTo(-h, h, -h, h - r); sh.lineTo(-h, -h + r); sh.quadraticCurveTo(-h, -h, -h + r, -h);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 30, bevelEnabled: true, bevelThickness: 12, bevelSize: 12, bevelSegments: 12, curveSegments: 48 });
+    g.translate(0, 0, -42); g.computeVertexNormals(); return g;
+  };
+
+  for (const m of mats) {
+    const [im, km] = STIL[m];
+    const row = document.createElement("div"); row.className = "row"; document.body.append(row);
+    for (const k of IK) {
+      const scene = new THREE.Scene(); scene.environment = env;
+      const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-260, 360, 420); scene.add(key); const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(300, 120, 500); scene.add(fill);
+      const rim = new THREE.DirectionalLight(new THREE.Color().setHSL(HUE / 360, 0.6, 0.72), 2.2); rim.position.set(380, -160, -120); scene.add(rim);
+      const grp = new THREE.Group(); grp.rotation.set(-0.28, 0.42, 0.05); scene.add(grp);
+      grp.add(new THREE.Mesh(ikonGeo(k, !!km), MAT[im]()));
+      if (km) grp.add(new THREE.Mesh(karoGeo(), MAT[km]()));
+      const cam = new THREE.PerspectiveCamera(26, 1, 10, 4000); cam.position.set(0, 0, 640); cam.lookAt(0, 0, 0);
+      renderer.render(scene, cam);
+      const post = document.createElement("div"); post.className = "post"; post.dataset.id = `ik3-${m}-${k}`;
+      const img = new Image(); img.src = renderer.domElement.toDataURL("image/png"); img.width = 480; img.height = 480;
+      post.append(img); row.append(post);
+      grp.traverse((o) => o.geometry?.dispose());
+    }
+  }
+  await Promise.all([...document.images].map((i) => i.decode()));
+  document.body.dataset.ready = "1";
+</script>
+</body></html>
