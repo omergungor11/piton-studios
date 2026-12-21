@@ -166,3 +166,8 @@ Ajanların kurduğu Fatura ve İşinize göre satırları ayrı satır OLMADI (�
 
 ### Kit dışı not
 Ömer (2026-12-21): "hizmetler sayfası da elden geçirilmeli, anasayfayla benzer olma durumu var." site-v2 işi; sosyal kit bitince ele alınacak, henüz bakılmadı.
+
+### Online satış satırı DURDU (2026-12-21)
+Ömer sıradaki konu olarak "Online satış"ı seçti (kaynak: Ambalaj Cini canlı mağazası). Ajan ve ana oturum doğruladı: https://www.ambalajcini.com/ şu an yalnız "Yakında açılıyoruz" sayfası gösteriyor (`/urunler`, `/sepet` de aynı sayfa). Çekilecek mağaza ekranı yok; bir şey üretilmedi (`aday/satis-c/` yalnız keşif).
+Karar Ömer'de: mağaza açılınca devam / yerel `ambalajcini/websitesi` sürümünden çekmek (canlıda olmayanı göstermiş oluruz) / başka konu (Restoran menüsü: 3 Monkeys; Birkaç dilde site: Nexos, Horizonte).
+Yan etki: Piton sitesinde Ambalaj Cini'nin canlı linki (`src/lib/data.ts` → `url`) bu bekleme sayfasına gidiyor; ızgaradaki proje satırı 13 de mağazayı anlatıyor.
