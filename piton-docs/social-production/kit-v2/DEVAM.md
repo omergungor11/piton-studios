@@ -167,7 +167,12 @@ Ajanların kurduğu Fatura ve İşinize göre satırları ayrı satır OLMADI (�
 ### Kit dışı not
 Ömer (2026-12-21): "hizmetler sayfası da elden geçirilmeli, anasayfayla benzer olma durumu var." site-v2 işi; sosyal kit bitince ele alınacak, henüz bakılmadı.
 
-### Online satış satırı DURDU (2026-12-21)
-Ömer sıradaki konu olarak "Online satış"ı seçti (kaynak: Ambalaj Cini canlı mağazası). Ajan ve ana oturum doğruladı: https://www.ambalajcini.com/ şu an yalnız "Yakında açılıyoruz" sayfası gösteriyor (`/urunler`, `/sepet` de aynı sayfa). Çekilecek mağaza ekranı yok; bir şey üretilmedi (`aday/satis-c/` yalnız keşif).
-Karar Ömer'de: mağaza açılınca devam / yerel `ambalajcini/websitesi` sürümünden çekmek (canlıda olmayanı göstermiş oluruz) / başka konu (Restoran menüsü: 3 Monkeys; Birkaç dilde site: Nexos, Horizonte).
-Yan etki: Piton sitesinde Ambalaj Cini'nin canlı linki (`src/lib/data.ts` → `url`) bu bekleme sayfasına gidiyor; ızgaradaki proje satırı 13 de mağazayı anlatıyor.
+### Online satış satırı hazır, onay bekliyor (2026-12-21, ızgaraya EKLENMEDİ)
+- ambalajcini.com şu an bakım modunda ("Yakında açılıyoruz"; Vercel'de `MAINTENANCE_MODE=1`). Ömer'in kararı: ekranlar **yerel sürümden** çekilsin. Yerel mağaza: `cd Work-Restored/ambalajcini/websitesi && MAINTENANCE_MODE= pnpm exec next dev -p 3210` (canlı veritabanını OKUR; yalnız sayfa aç, /odeme, form, giriş, /admin yok; misafir sepeti tarayıcıda durur). İş bitince sunucu kapatıldı.
+- `aday/satis-c/`: üç tuval (sonnet ajanı), zemin koyu deniz yeşili, etiket "Online satış". Bakılacak: `aday/satis-c/uc-tuval.png`.
+  1. `satir.html` kapak: "Dükkânı kapattınız, sipariş durdu mu? / Durmasın." Telefon ürün sayfası, laptop sepet.
+  2. `satir-2.html`: "Müşteri aradığını nasıl bulacak? / Kendi bulsun." Telefon arama sonucu, laptop kategori + sıralama.
+  3. `satir-3.html`: "Kargo ne zaman gelir, ne kadar tutar? / Sayfada yazıyor." Telefon ürün sayfasındaki kargo/iade kutusu, laptop Kargo ve Teslimat sayfası.
+- Plan: FurCRM satırındaki kural. Kapak tuvali ızgara satırı olur (`P` dizisine girdi + `ORDER`/`BG`), tuval 2 ve 3 ilk gönderinin iç kareleri (kapak + 6 kare), mockup gönderileri tek kare.
+- Dikkat: mağaza yayında değil; metinlerde "canlı/yayında" yok. Ekranlardaki kargo/iade rakamları sitenin mevcut metni, açılışta değişebilir: yayından önce `node aday/satis-c/cek.mjs` ile yeniden çek. Sepetin ötesi (ödeme) denenmedi. Ambalaj Cini'nin ızgarada ayrıca proje satırı (13, mavi) var.
+- Yan bilgi: Piton sitesinde Ambalaj Cini'nin canlı linki (`src/lib/data.ts` → `url`) şu an bakım sayfasına gidiyor.
