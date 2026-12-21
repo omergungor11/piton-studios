@@ -50,7 +50,7 @@ export default async function ServicesPage() {
 
   return (
     <InnerShell page="services">
-      <Opening location="" title="" statement="" label={t('open')} direct>
+      <Opening location="" title="" statement="" label={t('open')} direct dark>
         <ServicesTech />
         <div className="inner-services-open">
           <p className="inner-services-open__lede" data-arrive="">

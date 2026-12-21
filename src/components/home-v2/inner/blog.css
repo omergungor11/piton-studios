@@ -164,6 +164,21 @@
 }
 
 /* ---------- Satırlar (anasayfa hizmet satırlarının ritmi: ince çizgi, bol dikey boşluk, büyük başlık) ---------- */
+/* Koyu açılış (blog listesi): sabit koyu metin ve çizgi renkleri açığa döner. */
+.hv2 .home-about--direct:not(.surface-white) .inner-blog-chip:hover,
+.hv2 .home-about--direct:not(.surface-white) .inner-blog-chip[aria-current="page"],
+.hv2 .home-about--direct:not(.surface-white) .inner-blog-topics__more summary {
+  color: #fafafa;
+}
+.hv2 .home-about--direct:not(.surface-white) .inner-blog-topics {
+  border-top-color: rgb(250 250 250 / 0.18);
+}
+.hv2 .home-about--direct:not(.surface-white) .inner-blog-featured:focus-visible,
+.hv2 .home-about--direct:not(.surface-white) .inner-blog-chip:focus-visible,
+.hv2 .home-about--direct:not(.surface-white) .inner-blog-topics__more summary:focus-visible {
+  outline-color: #fafafa;
+}
+
 .hv2 .inner-blog-rows {
   margin: clamp(1.5rem, 5vh, 3rem) 0 0;
   padding: 0;

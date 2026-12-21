@@ -81,11 +81,13 @@ export async function Opening(props: {
   children?: ReactNode;
   /** Kapak ve küre olmadan doğrudan açık yüzeyle başlar (projeler). */
   direct?: boolean;
+  /** `direct` ile: açık yüzey yerine sayfanın diğer bölümleri gibi koyu zemin (hizmetler). */
+  dark?: boolean;
 }) {
   const wa = await waProps();
   if (props.direct)
     return (
-      <section className="home-section home-about home-about--direct surface-white" data-surface-layer="silk" data-bend="0" id="about" data-section-label={props.label} {...wa('about')}>
+      <section className={`home-section home-about home-about--direct${props.dark ? '' : ' surface-white'}`} data-surface-layer={props.dark ? undefined : 'silk'} data-bend="0" id="about" data-section-label={props.label} {...wa('about')}>
         <div className="about__pin about__pin--stage">
           <Label n={1}>{props.label}</Label>
           <h1 className="home-section__heading">{props.label}</h1>

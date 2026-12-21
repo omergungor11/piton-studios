@@ -5,16 +5,18 @@ import { Label } from './shell';
 import './pages.css';
 
 /** Fiyat, SSS, iletişim ve süreç sayfalarının ilk bölümü: kapaksız, başlık ve giriş ilk ekranda. */
-export async function PageHead({ label, title, lead, leadClassName, children }: {
+export async function PageHead({ label, title, lead, leadClassName, dark, children }: {
   label: string;
   title: string;
   lead?: string;
   leadClassName?: string;
+  /** Açık yüzey yerine sayfanın diğer bölümleri gibi koyu zemin (iletişim). */
+  dark?: boolean;
   children?: ReactNode;
 }) {
   const wa = await waProps();
   return (
-    <section className="home-section home-about home-about--direct surface-white inner-pages-head" data-surface-layer="silk" data-bend="0" id="about" data-section-label={label} {...wa('about')}>
+    <section className={`home-section home-about home-about--direct${dark ? '' : ' surface-white'} inner-pages-head`} data-surface-layer={dark ? undefined : 'silk'} data-bend="0" id="about" data-section-label={label} {...wa('about')}>
       <div className="about__pin about__pin--stage">
         <Label n={1}>{label}</Label>
         <h1 className="home-section__heading inner-pages-head__title">{title}</h1>

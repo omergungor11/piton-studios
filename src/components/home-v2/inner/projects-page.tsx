@@ -34,6 +34,7 @@ export default async function ProjectsPage() {
         statement={t('statement')}
         label={t('open')}
         direct
+        dark
       >
         <ProjectGallery items={rows.filter((row) => row.image).map(({ slug, title, kind, href }) => ({ slug, title, kind, href }))} />
       </Opening>

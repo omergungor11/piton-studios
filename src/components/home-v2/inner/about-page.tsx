@@ -39,7 +39,7 @@ export default async function AboutPage() {
 
   return (
     <InnerShell page="about">
-      <Opening location="" title="" statement="" label={t('title')} direct>
+      <Opening location="" title="" statement="" label={t('title')} direct dark>
         <AboutWall />
         <div className="inner-about-open">
           <p className="inner-about-open__lede" data-arrive="">

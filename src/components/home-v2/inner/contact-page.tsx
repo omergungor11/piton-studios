@@ -23,7 +23,7 @@ export default async function ContactPage() {
   const [t, tp, tc] = await Promise.all([getTranslations('contact'), getTranslations('v2InnerPages.contact'), getTranslations('common')]);
   return (
     <InnerShell page="contact">
-      <PageHead label={tc('contact')} title={tp('title')} lead={tp('lead')}>
+      <PageHead label={tc('contact')} title={tp('title')} lead={tp('lead')} dark>
         <div className="inner-pages-contact">
           <div className="inner-pages-contact__channels">
             <h2 className="visually-hidden">{tp('channels')}</h2>

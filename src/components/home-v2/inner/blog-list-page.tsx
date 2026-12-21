@@ -134,7 +134,7 @@ export default async function BlogListPage({ page, totalPages, posts, total, tag
 
   return (
     <InnerShell page="blog">
-      <Opening direct location="" title="" statement="" label={heading}>
+      <Opening direct dark location="" title="" statement="" label={heading}>
         <div className={`inner-blog-open${featured ? '' : ' inner-blog-open--short'}`}>
           <div className="inner-blog-open__head">
             <p className="inner-blog-open__lead">{lead}</p>

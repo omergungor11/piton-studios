@@ -138,6 +138,17 @@
   fill: #b71727;
   fill-opacity: 1;
 }
+/* Koyu açılış: nokta içi zemin rengini alır, duvar koyu zeminde biraz daha geri çekilir. */
+.hv2 .home-about--direct:not(.surface-white) .inner-about-chart__point circle {
+  fill: #0f0f10;
+}
+.hv2 .home-about--direct:not(.surface-white) .inner-about-chart__point.is-last circle {
+  fill: #b71727;
+}
+.hv2 .home-about--direct:not(.surface-white) .inner-about-wall {
+  opacity: 0.16;
+  filter: grayscale(1) brightness(0.75) contrast(0.9);
+}
 /* Açılınca: eğri soldan sağa çizilir, alan ve noktalar sırayla gelir; rakamların saymasıyla aynı sürede biter.
    Kurallar yalnız `.loaded` altında: JS hiç çalışmazsa grafik baştan tam görünür. */
 .hv2.loaded:not(.reduce-motion) .inner-about-chart__line {
