@@ -157,11 +157,12 @@ Sıradaki: bu iki kategoriye tarayıcıyla (Chrome) bakıp lisansı kaynağında
 - `gonderi-fur-crm-mobil|masaustu.mp4` üretildi, `blok.html`'e eklendi. Grail satırı kaydığı için videoları yeniden render edildi.
 - **Kalıp kararı:** yeni konu satırları = proje satırı düzeni + kendi canlı ürünümüzden gerçek ekran + (isteğe bağlı) gezinme videosu. Envato/IconScout alınmadı (ücretsiz yol).
 
-### Sıradaki iki satır hazır, onay bekliyor (sonnet ajanları, ızgaraya EKLENMEDİ)
-- `aday/fatura-c/` · "Fatura": telefon teklif belgesi (Siparişe Dönüştür / Doğrudan Fatura Kes düğmeleri), laptop satış faturası. Zemin koyu yeşil. Başlık "Teklif mi verdiniz, fatura mı kestiniz? / Aynı yerde." Kusur: telefonda üst düğme sırası sağdan kesik (ürünün kendi mobil düzeni). Düğmelere basılmadı; dönüşümün veriyi taşıdığı doğrulanmadı.
-- `aday/yazilim-c/` · "İşinize göre": telefon Üretim Takip Paneli, laptop Ürünler & Varyantlar. Zemin çivit. Başlık "Kumaşı, ayağı, ölçüsü nereye yazılacak? / Sizin işinize göre." Doğrulanmayan: "Hazır programlar koltuğu bilmez" genel iddia; madde simgeleri anlamla örtüşmüyor.
-- Ayrıntı her klasörün `NOT.md`'sinde. Onaylanırsa `P` dizisine girer (fur-crm girdisi gibi; slug ayrı olmalı, ör. `fur-crm-fatura`, ekranlar `ekran/<slug>[-m].webp`).
-- Bulut satırı açık: gerçek ürün ekranıyla anlatılamıyor, fotoğraf (Pexels) gerekir; indirme için Ömer'e sorulacak.
+### FurCRM satırının iç kareleri (2026-12-21, Ömer'in kararı)
+Ajanların kurduğu Fatura ve İşinize göre satırları ayrı satır OLMADI (Ömer: "ikisi de FurCRM ile alakalı; içerikleri FurCRM'in iç sayfalarına ekleyelim, tasarım ve içerik güzeldi"). Artık satır 20'nin iç kareleri:
+- Üç gönderinin her biri kaydırınca iki kare daha: kare 2 = Fatura (`aday/fatura-c`), kare 3 = İşinize göre (`aday/yazilim-c`). Sol gönderi yazı, orta telefon, sağ laptop. Zemin satırın kahvesi.
+- Üretim: `sh kapak/ic-fur-crm.sh` → `kapak/out/ic-fc-{1,2,3}-{2,3}.png`; önizleme `kapak/ic.html` ("Tek program satırı"). Kaynak satırlar ve ekranlar `aday/fatura-c`, `aday/yazilim-c` (repoda; ekranları `cek.mjs` yeniden çeker).
+- Bilinenler: Fatura telefonunda üst düğme sırası sağdan kesik (ürünün mobil düzeni). "Siparişe Dönüştür" düğmesine basılmadı. "Hazır programlar koltuğu bilmez" genel iddia.
+- **Yeni konu satırları için FurCRM kullanılmayacak, başka bir şey tasarlanacak** (Ömer). Kalıp (proje düzeni + gerçek ekran) beğenildi; malzeme başka ürün ya da başka fikir olmalı. Bulut satırı da açık (fotoğraf gerekirse Pexels indirmesi için sor).
 
 ### Kit dışı not
 Ömer (2026-12-21): "hizmetler sayfası da elden geçirilmeli, anasayfayla benzer olma durumu var." site-v2 işi; sosyal kit bitince ele alınacak, henüz bakılmadı.

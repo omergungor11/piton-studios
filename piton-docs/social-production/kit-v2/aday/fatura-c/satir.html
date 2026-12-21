@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Aday · Fatura (gerçek FurCRM ekranları)</title>
+<link rel="stylesheet" href="../../satir-02/cihaz.css">
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #2a2a2c; }
+  /* Düzen satir-02/proje-uclu.html ile aynı (onaylı proje satırı); fark: 1350 yükseklik, konu başlığı, görsel karelerde tek satır alt yazı.
+     Ekranlar çizim değil: FurCRM canlı demosundan çekildi (cek.mjs). Cam kart, ışık, ek öğe yok. */
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #000; color: #f4f2ee; -webkit-font-smoothing: antialiased; --x: 98px; }
+  /* Zemin: koyu yeşil (fatura rozetinin yeşil ailesi); crm-c'nin kahvesinden ayrışsın diye */
+  .bg { position: absolute; inset: 0; background: radial-gradient(1500px 1100px at 2150px 560px, hsl(30 46% 36%), hsl(28 42% 20%) 55%, hsl(26 38% 9%)); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72) 0, rgba(0,0,0,.35) 1080px, rgba(0,0,0,0) 1700px); }
+  .lk { position: absolute; left: var(--x); top: 64px; height: 46px; }
+  .txt { position: absolute; left: var(--x); width: 884px; bottom: 150px; }
+  .kind { font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .ttl { font: 300 84px/1.04 Outfit; letter-spacing: -.04em; margin-top: 18px; }
+  .ttl span { display: block; color: rgba(244,242,238,.42); }
+  .sum { font: 300 40px/1.22 Outfit; letter-spacing: -.02em; margin-top: 34px; max-width: 21.5em; }
+  .feat { margin-top: 50px; border-top: 1px solid rgba(244,242,238,.22); }
+  .feat div { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 400 30px Inter; }
+  .feat svg { width: 40px; height: 40px; flex: none; fill: none; stroke: #f4f2ee; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .url { position: absolute; left: var(--x); bottom: 72px; font: 400 24px Inter; color: rgba(244,242,238,.5); }
+  .url i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; margin-right: 14px; }
+  .stage .iphone { position: absolute; font-size: 4.6px; left: 1390px; top: 130px; }
+  .stage .macbook { position: absolute; font-size: 9.8px; left: 2210px; top: 300px; }
+  /* Görsel karelerde alt yazı: düz yazı, kutu yok */
+  .alt { position: absolute; bottom: 78px; width: 1080px; text-align: center; font: 300 40px/1.2 Outfit; letter-spacing: -.02em; }
+  .alt span { color: rgba(244,242,238,.5); }
+  .not { position: absolute; top: 72px; font: 400 26px Outfit; color: rgba(244,242,238,.68); left: 982px; transform: translateX(-100%); white-space: nowrap; }
+</style></head>
+<body>
+<div class="stage" data-id="satir-fatura-c">
+  <div class="bg"></div><div class="shade"></div>
+  <img class="lk" src="../../satir-02/assets/piton-yatay-beyaz.svg" alt="piton">
+  <span class="not">Fatura</span>
+  <div class="txt" id="txt"></div>
+  <div class="url"><i></i>pitonstudios.com</div>
+  <div class="iphone"><img src="ekran/m-teklif-telefon.png" alt=""><div class="gloss"></div></div>
+  <div class="macbook"><div class="lid"><img src="ekran/d-fatura.png" alt=""><div class="gloss"></div></div></div>
+  <div class="alt" style="left:1080px" id="a1"></div>
+  <div class="alt" style="left:2160px" id="a2"></div>
+</div>
+<script>
+  // Metin: esnaf dili; maddeler yalnız ekranda görünen şeyler (NOT.md). Rakam, süre, sonuç iddiası yok.
+  const IK = { bel: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>', yaz: '<path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="6"/>', ok: '<path d="M4 12h14M13 6l6 6-6 6"/>' };
+  const V = {
+    a: { kind: "Teklif, sipariş, fatura", ttl: "Teklif mi verdiniz,<br>fatura mı kestiniz? <span>Aynı yerde.</span>",
+      sum: "Teklifi hazırlarsınız. Müşteri onaylarsa siparişe çevirir, isterseniz doğrudan fatura kesersiniz.",
+      feat: [["bel", "Teklif, sipariş ve fatura tek listede"], ["ok", "Teklifte siparişe çevir, faturayı kes"], ["yaz", "Yazdır ya da PDF olarak kaydet"]],
+      a1: "Müşteri onayladı mı? <span>Siparişe çevirin.</span>", a2: "KDV ve genel toplam <span>belgenin altında.</span>" },
+  };
+  const v = V[new URLSearchParams(location.search).get("v")] || V.a;
+  document.getElementById("txt").innerHTML = `<div class="kind">${v.kind}</div><div class="ttl">${v.ttl}</div><div class="sum">${v.sum}</div><div class="feat">${v.feat.map(([i, t]) => `<div><svg viewBox="0 0 24 24">${IK[i]}</svg>${t}</div>`).join("")}</div>`;
+  document.getElementById("a1").innerHTML = v.a1; document.getElementById("a2").innerHTML = v.a2;
+</script>
+</body></html>
