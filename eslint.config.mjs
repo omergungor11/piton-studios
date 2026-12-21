@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "Portgolio/**",
+    // Doküman, sosyal kit taslakları ve vendored kütüphaneler: sitenin kodu değil.
+    "piton-docs/**",
   ]),
   // .cjs zaten CommonJS — require() orada dogru kullanim, TS kurali gecerli degil.
   {

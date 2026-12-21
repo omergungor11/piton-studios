@@ -78,3 +78,11 @@ tmp/
 
 # Qurova DEMO: yalnizca yerel karsilastirma, public repoda dagitilmaz.
 /src/lib/fonts/qurova-demo-*.otf
+
+# Sosyal kit taslak çıktıları ve dış malzeme (yerelde kalır; repoda olan dosyalar izlenmeye devam eder)
+piton-docs/social-production/kit-v2/aday/**/*.png
+piton-docs/social-production/kit-v2/aday/**/*.jpg
+piton-docs/social-production/kit-v2/aday/**/vendor/
+piton-docs/social-production/kit-v2/aday/malzeme/
+piton-docs/social-production/kit-v2/aday/hizmet-c/pexels-onizleme/
+piton-docs/social-production/kit-v2/ekran/fur-crm-kaynak/
