@@ -6,13 +6,7 @@
   "write": "Message on WhatsApp",
   "all": "All projects",
   "services": {
-    "location": "{count} services · 3 languages",
-    "statement": "First we talk about the need. Then we pick the right service.",
     "open": "Services",
-    "line1": "{count} services,",
-    "line2": "one table.",
-    "listTitle1": "Whatever you need,",
-    "listTitle2": "it starts here.",
     "more": "View the service",
     "price": "Price range",
     "ruler": {
@@ -26,9 +20,25 @@
       "message": "Hello, my budget is around {budget}. I would like to talk through suitable options.",
       "note": "These are starting ranges; the final price is set together with the scope."
     },
-    "impact": "What changes",
-    "end": "Let’s find out which one fits you.",
-    "impactTitle": "What changes after launch?"
+    "end": "Where should we start? Let’s talk it through.",
+    "lede1": "{count} services, one team.",
+    "lede2": "From websites to AI, all on one line.",
+    "hintWide": "Scroll and the map moves sideways.",
+    "hintTall": "Scroll down and the line follows you.",
+    "skip": "Go to the plain index",
+    "map": "Map",
+    "mapTitle": "Service map",
+    "mapHint": "Click a node and its details open at the side.",
+    "drawer": {
+      "scope": "Scope",
+      "stack": "Tech stack",
+      "detail": "Service details",
+      "close": "Close"
+    },
+    "index": "Plain index",
+    "indexTitle": "All of them in one list.",
+    "indexText": "To browse without the map: all {count} services, with a short description and the price range where there is one.",
+    "quote": "Quoted by scope"
   },
   "projects": {
     "location": "Since 2021",

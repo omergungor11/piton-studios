@@ -6,13 +6,7 @@
   "write": "WhatsApp’tan yazın",
   "all": "Tüm projeler",
   "services": {
-    "location": "{count} hizmet · 3 dilde",
-    "statement": "Önce ihtiyacı konuşuruz. Sonra doğru hizmeti seçeriz.",
     "open": "Hizmetler",
-    "line1": "{count} hizmet,",
-    "line2": "tek masa.",
-    "listTitle1": "Ne lazımsa,",
-    "listTitle2": "buradan başlar.",
     "more": "Hizmeti inceleyin",
     "price": "Fiyat bandı",
     "ruler": {
@@ -26,9 +20,25 @@
       "message": "Merhaba, yaklaşık {budget} bütçem var. Uygun seçenekleri konuşmak istiyorum.",
       "note": "Bantlar başlangıç aralığıdır; kesin fiyat kapsamla birlikte netleşir."
     },
-    "impact": "Ne değişir",
-    "end": "Hangisi size uyar, birlikte bakalım.",
-    "impactTitle": "Teslimden sonra ne değişir?"
+    "end": "Nereden başlayalım? Birlikte konuşalım.",
+    "lede1": "{count} hizmet, tek ekip.",
+    "lede2": "Web sitesinden yapay zekâya, hepsi tek çizgide.",
+    "hintWide": "Kaydırın, şema yatay ilerler.",
+    "hintTall": "Aşağı kaydırın, çizgi sizinle ilerler.",
+    "skip": "Düz dizine geçin",
+    "map": "Şema",
+    "mapTitle": "Hizmet şeması",
+    "mapHint": "Bir düğüme tıklayın, ayrıntısı yandan açılır.",
+    "drawer": {
+      "scope": "Kapsam",
+      "stack": "Teknoloji yığını",
+      "detail": "Hizmet ayrıntısı",
+      "close": "Kapat"
+    },
+    "index": "Düz dizin",
+    "indexTitle": "Hepsi tek listede.",
+    "indexText": "Şemayı kullanmadan taramak için: {count} hizmetin tamamı, kısa açıklaması ve varsa fiyat bandıyla.",
+    "quote": "Kapsama göre teklif"
   },
   "projects": {
     "location": "2021’den beri",
