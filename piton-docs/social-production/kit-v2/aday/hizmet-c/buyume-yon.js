@@ -57,13 +57,13 @@ window.BY_GRAF = ({ IKK, CIZ }) => {
         ${lbl("Halka daraldıkça reklam isabetli olur", 98, 620)}`;
     },
     "B-a": () => {
-      const y0 = 650, step = 128, w = [0, 620, 520, 580, 450];
+      const y0 = 670, step = 128, w = [0, 620, 520, 580, 450];
       return CIZ(`<path d="M960 ${y0 + 3 * step + 52} C1030 ${y0 + 3 * step + 52} 1030 ${y0 + 52} 960 ${y0 + 52}" stroke="${HUE}" stroke-opacity=".9" stroke-dasharray="3 12"/><path d="M976 ${y0 + 38} L960 ${y0 + 52} L976 ${y0 + 66}" stroke="${HUE}"/>`)
         + `<div class="bx" style="left:98px;top:${y0}px;width:850px;height:108px;gap:12px;border-color:${HUE};background:hsl(var(--h) / .16)"><span style="width:64px;text-align:center;font:300 44px Outfit;color:${HUE}">1</span>${IKK("x-crown")}<span style="flex:1;font-size:44px">Sizin adınız</span></div>`
         + [1, 2, 3, 4].map((i) => `<div style="position:absolute;left:98px;top:${y0 + i * step}px;width:850px;height:108px;display:flex;align-items:center;gap:30px;border-radius:30px;border:1.5px solid rgba(244,242,238,.08)">
             <span style="width:64px;margin-left:10px;text-align:center;font:300 40px Outfit;color:rgba(244,242,238,.35)">${i + 1}</span>
             <div style="display:flex;flex-direction:column;gap:14px"><i style="display:block;width:${w[i]}px;height:16px;border-radius:9px;background:rgba(244,242,238,.16)"></i><i style="display:block;width:${w[i] * .6}px;height:12px;border-radius:7px;background:rgba(244,242,238,.08)"></i></div></div>`).join("")
-        + lbl("Aramada da, yapay zekâ cevabında da", 98, 590);
+        + lbl("Aramada da, yapay zekâ cevabında da", 98, 614);
     },
 
     // ───────── C · Zaman ─────────

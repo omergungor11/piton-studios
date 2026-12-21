@@ -39,6 +39,13 @@
 
   /* A · Vitrin */
   .A .txt { position: absolute; left: 98px; top: 180px; width: 884px; }
+  /* platform logoları (lg: seramik karo, Phosphor / Simple Icons; markalar sahiplerine ait) + adları; program türleri (ch); başlık yanı etiket (pill) */
+  .plg { position: absolute; left: 92px; top: 500px; width: 890px; display: flex; align-items: center; gap: 4px; }
+  .plg img { width: 92px; height: 92px; flex: none; margin: -4px; }
+  .plg span { margin-left: 22px; font: 400 26px/1.3 Inter; color: rgba(244,242,238,.62); }
+  .prg { position: absolute; left: 98px; top: 505px; width: 884px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .prg span { font: 300 30px/1 Outfit; letter-spacing: -.01em; padding: 12px 22px; border-radius: 99px; border: 1.5px solid rgba(244,242,238,.2); background: rgba(244,242,238,.04); }
+  .pill { font: 500 30px/1 Inter; letter-spacing: .02em; padding: 10px 18px; border-radius: 14px; border: 2px solid currentColor; color: hsl(from hsl(var(--h)) h s calc(l + 22)); flex: none; }
   .A .macbook { position: absolute; font-size: 9.4px; left: 70px; top: 640px; }
   .A .iphone { position: absolute; font-size: 5.2px; left: 268px; top: 620px; }
   /* masaüstü + mobil birlikte (kind "ikisi"): laptop sola, telefon sağ önde */
@@ -128,14 +135,14 @@
         on: "Ekranda: FurCRM, sipariş ve fatura listesi", kind: "mac", slug: "fur-crm-teklif", ik: "web-app",
         feat: [["doc", "Kayıtlar tek yerde, herkes aynısını görür"], ["key", "Kim neyi görecek, siz belirlersiniz"], ["kisi", "Ekranlar sizin işinize göre"]] },
       { name: "Telefona kurulan site", desc: "Siteniz telefonda uygulama gibi açılır. <span>Müşteriniz mağazaya gitmeden ana ekranına ekler.</span>",
-        on: "Ekranda: Nexos Investment", kind: "tel", slug: "nexos-pwa", ik: "progressive-web-app",
+        on: "Ekranda: Nexos Investment", pill: "PWA", kind: "tel", slug: "nexos-pwa", ik: "progressive-web-app",
         feat: [["grid", "Ana ekranda kendi simgesi"], ["wifi", "Bağlantı zayıfken de açılır"], ["phone", "Tek site, her telefonda"]] },
     ] },
     { id: "satis", h: "272 55% 52%", S: [ // mor (öneri; mavi/kırmızı/turuncu değil)
       { name: "E-ticaret", desc: "Kendi markanızla internetten satarsınız. <span>Ödemeyi ve kargoyu tek panelden izlersiniz.</span>",
         on: "Ekranda: Ambalaj Cini", kind: "ikisi", slug: "ambalaj-cini", ik: "ecommerce" },
       { name: "Mobil uygulama", desc: "Müşterileriniz uygulamanızı mağazadan indirir. <span>Tek uygulama, iki mağazada yayınlanır.</span>",
-        on: "Ekranlarda: örnek uygulama ikonları", kind: "yelpaze", ik: "mobile-app" },
+        on: "Ekranlarda: örnek uygulama ikonları", lg: [["x-app-store-logo", "x-google-play-logo"], "App Store ve Google Play"], kind: "yelpaze", ik: "mobile-app" },
       { name: "WhatsApp asistanı", desc: "Sık gelen sorular sizin bilgilerinizle cevaplanır. <span>Asistan bilmediği soruyu size aktarır.</span>",
         on: "Örnek konuşma", kind: "wa", ik: "whatsapp-chatbot" },
     ] },
@@ -143,7 +150,7 @@
       { name: "Müşteri ve stok", desc: "Ürünü, stoğu ve müşteriyi tek programda tutarsınız. <span>Stok azalınca program sizi uyarır.</span>",
         on: "Ekranda: FurCRM, ürün ve stok", kind: "mac", slug: "fur-crm-stok", ik: "erp-crm" },
       { name: "Size özel program", desc: "Hazır programa sığmayan işiniz için yazarız. <span>Program sizin çalışma şeklinize uyar.</span>",
-        on: "Örnek: mobilya atölyesi", kind: "graf", g: "ozel", ik: "custom-software" },
+        on: "Örnek: mobilya atölyesi", ch: ["CRM", "ERP", "SaaS", "PaaS", "B2B portal", "Yönetim paneli", "Rezervasyon", "Stok ve üretim"], kind: "graf", g: "ozel", ik: "custom-software" },
       { name: "Otomasyon", desc: "Her gün elle yaptığınız işi bir kez kurarız. <span>Sonra kendi kendine döner, siz uğraşmazsınız.</span>",
         on: "Örnek akış", kind: "graf", g: "oto", ik: "automation" },
     ] },
@@ -157,13 +164,13 @@
     ] },
     { id: "buyume", h: "328 72% 52%", S: [ // pembe. Ömer B · Şema yönünü seçti (2026-12-21, buyume-yon.js); L eski yazı kare hâli
       { name: "Google reklamları", desc: "Sizi arayan kişiye tam o anda görünürsünüz. <span>Bütçeyi siz belirlersiniz.</span>",
-        on: "Örnek arama", kind: "graf", g: "B-g", ik: "google-ads",
+        on: "Örnek arama", lg: [["x-si-googleads"], "Google Ads"], kind: "graf", g: "B-g", ik: "google-ads",
         L: [["", "Aranan", "Lefkoşa'da çiçekçi", "c"], ["", "Görünen", "Sizin dükkânınız, haritası ve telefonuyla.", "a"]] },
       { name: "Sosyal medya reklamı", desc: "Instagram'da doğru kişiye görünürsünüz. <span>Bölgeye, yaşa ve ilgiye göre.</span>",
-        on: "Örnek reklam", kind: "graf", g: "B-s", ik: "meta-ads",
+        on: "Örnek reklam", lg: [["x-meta-logo", "x-facebook-logo", "x-instagram-logo", "x-tiktok-logo", "x-youtube-logo"], "Meta (Facebook, Instagram),<br>TikTok ve YouTube"], kind: "graf", g: "B-s", ik: "meta-ads",
         L: [["", "Kime", "Girne'de oturan, 25–45 yaş, kahve seven.", "c"], ["", "Ne zaman", "Akşam, telefona en çok bakılan saatte.", "c"], ["", "Ne görür", "Sizin kampanyanızı.", "a"]] },
       { name: "Aramada görünmek", desc: "Sizi arayanlar Google'da bulsun. <span>Siteniz yapay zekâ cevaplarına da hazırlanır.</span>",
-        on: "Örnek soru", kind: "graf", g: "B-a", ik: "seo-geo",
+        on: "Örnek soru", lg: [["x-si-googlesearchconsole", "x-si-googletagmanager", "x-si-googleanalytics"], "Search Console, Tag Manager<br>ve Analytics"], kind: "graf", g: "B-a", ik: "seo-geo",
         L: [["", "Soru", "Bilecik'te kasko nereden yapılır?", "c"], ["", "Hedef", "Sizin adınız.", "a"]] },
     ] },
     { id: "altyapi", h: "186 70% 40%", S: [ // camgöbeği (öneri)
@@ -272,7 +279,7 @@
   document.getElementById("all").innerHTML = (q === "hepsi" ? ["A", "B", "C"] : q === "3b" ? M3.slice(0, 3) : q === "yeni" ? M3.slice(3) : [q]).flatMap((y) => (zq === "hepsi" ? Object.keys(Z) : [zq]).map((z) => [y, z])).map(([y, z]) => R.map((r, ri) => `
   <div class="stage A i${M3.includes(y) ? "3" : y}" data-id="hizmet-${r.id}${["hepsi", "3b", "yeni"].includes(q) ? "-" + y : ""}${zq === "hepsi" ? "-" + z : ""}" style="--h: ${Z[z] || r.h}; --x1: ${ri % 2 ? 38 : 62}%; --x2: ${ri % 2 ? 70 : 30}%">
     <div class="bg"></div>
-    ${r.S.map((s, i) => `<div class="sq" style="left:${i * 1080}px">${head(i)}<div class="txt"><div class="hd">${ik(s, y)}<div class="name">${s.name}</div></div><div class="desc">${s.desc}</div><div class="on">${s.kind === "sema" && SEMA === "metin" ? "Örnek konuşma" : s.on}</div></div>${dev(s)}</div>`).join("")}
+    ${r.S.map((s, i) => `<div class="sq" style="left:${i * 1080}px">${head(i)}<div class="txt"><div class="hd">${ik(s, y)}<div class="name">${s.name}</div>${s.pill ? `<span class="pill">${s.pill}</span>` : ""}</div><div class="desc">${s.desc}</div><div class="on">${s.kind === "sema" && SEMA === "metin" ? "Örnek konuşma" : s.on}</div></div>${s.lg ? `<div class="plg">${s.lg[0].map((k) => `<img src="ik3/ik3-karo-${k}.png" alt="">`).join("")}<span>${s.lg[1]}</span></div>` : ""}${s.ch ? `<div class="prg">${s.ch.map((t) => `<span>${t}</span>`).join("")}</div>` : ""}${dev(s)}</div>`).join("")}
   </div>`).join("")).join("");
   // Uzun hizmet adı kareye sığmazsa yazıyı küçült (ikon dahil 884 px)
   document.fonts.ready.then(() => { document.querySelectorAll(".name").forEach((n) => { let f = 88; while (n.parentElement.scrollWidth > 884 && f > 60) n.style.fontSize = --f + "px"; }); });
