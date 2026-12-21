@@ -118,6 +118,11 @@
       feat: [["chat", "İndirme yok, linke basınca açılır", ""], ["phone", "Telefon ekranı için ayrıca tasarlanır", ""], ["search", "Menü ve düğmeler parmağa göre", ""]],
       tel: ["apekon", "karga", "31-for-31", "velair-experience"],
       alt: ["Üçü de site. <span>İndirmeden açılır.</span>", "Aynı site, <span>telefon ekranında.</span>"] },
+    // Konu satırı, cihazsız (tel boş): zemini ızgarada fotoğraf (satirlar.html "foto"; Brett Sayles, pexels.com/photo/4508751, Pexels lisansı).
+    { slug: "bulut", sektor: "Yedek", kind: "Kayıtlarınız nerede duruyor?", ttl: "Bilgisayar bozulursa<br>kayıtlar gider mi? <span>Gitmesin.</span>", ts: 92,
+      sum: "Müşteri listesi, fatura, sipariş tek bilgisayarda durmasın. <span>Kayıtlar korunan bir merkezde durur, siz her yerden açarsınız.</span>",
+      feat: [["doc", "Bilgisayar bozulsa da kayıt yerinde", ""], ["phone", "Dükkândan, evden, telefondan açılır", ""], ["cal", "Yedeği kendiliğinden alınır", ""]],
+      tel: [], alt: ["Kayıtlar <span>böyle bir yerde durur.</span>", "Dükkân kapansa da <span>kayıtlar açık.</span>"] },
   ];
   document.getElementById("all").innerHTML = P.map((p) => `
   <div class="stage" data-id="proje-${p.slug}">
