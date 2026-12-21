@@ -208,3 +208,10 @@ Ayrıca bekleyenler: eski konu satırlarını "içerik ilk gönderide" kuralına
 - `satir-02/galeri.html`: ilk sırada Halas Exchange yerine Kabizzu (Ömer istedi). Duvarda Favori (TIGRIS) hâlâ iki yerde; soruldu, cevap bekleniyor. `galeri-video.html` (kullanılmıyor) eski hâlde.
 - **Yapay zekâ satırları (başlanmadı):** Ömer asistan için "bir örnek yaratabiliriz" dedi → gerçek ekran için çalışan bir asistan örneği kurulacak (ayrı küçük iş: nerede barınacak, hangi işletme verisiyle, API maliyeti; başlamadan Ömer'e plan sor). "Yapay zekâ nerede işe yaramaz" satırı yazı ağırlıklı olabilir. Vaka ve Arama satırlarıyla çakışma notu yukarıda.
 - Sıradaki: iki yapay zekâ satırı; Mobil, Menü, Bulut satırlarının iç kareleri (içerik ilk gönderide); yeni satırların videoları; Kabizzu laptop ekranının 1440×980 yeniden çekimi.
+
+### Üç yapay zekâ satırı (2026-12-21, fotoğraf onayı bekliyor)
+Ömer: Bulut satırı gibi Pexels fotoğrafı + senaryo ile **üç satır daha**; konu yapay zekâ danışmanlığı, RAG, firmaya özel model. (Önceki "iki satır + asistan örneği" planının yerine geçti.) Senaryolar onaylı, fotoğraflar Ömer'e gösterildi, **indirme onayı bekleniyor**:
+1. Danışmanlık: "Yapay zekâ işinize yarar mı? Önce bakalım." · pexels.com/photo/5721013 (ahşap masada laptop ve defter, yüz yok).
+2. Firmanızı bilen yapay zekâ: "Yapay zekâ sizin dosyalarınızı bilmiyor. Öğretelim." · pexels.com/photo/11176866 (askılı dosya sıraları).
+3. Size özel çalışan model: "Bilgileriniz dışarı çıkmasın mı? Model sizde çalışsın." · pexels.com/photo/33475244 (arşiv çekmeceleri önünde bilgisayar kasası).
+Kurulum Bulut ile aynı: `P` girdisi `tel: []`, `BG` türü `foto`, fotoğraf `aday/<ad>-c/foto/`; ızgara sonuna eklenir (fotoğraflı satırlar art arda gelmesin diye aralarına yer açmak gerekebilir). Pexels arama sayfaları curl ile 403 veriyor; Chrome ile açılıyor. İndirme adresi kalıbı: `images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=3840`. Metinler sitedeki AI Danışmanlık ve AI Entegrasyonu hizmet metinlerine dayanmalı; "model sizde çalışır" iddiasını Ömer'le doğrula (sitede yerel model hizmeti yazmıyor).
