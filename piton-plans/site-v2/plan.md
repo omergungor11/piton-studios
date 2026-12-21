@@ -121,3 +121,27 @@ motorlu yollar `not-on-v2.tsx` → `STATIC` / `UNDER`. Push ve deploy yok; commi
 - Hizmet detayında "Sıradaki hizmet" bazen ilgili hizmetler listesindekiyle aynı; SSS id'leri sıraya bağlı (`faq-1`…).
 - Erişilebilirlik panelindeki "Açık/Kapalı" metni runtime'da Türkçe sabit.
 - Bakılmadı: gerçek telefon, Lighthouse, `public/v2/sounds` lisansı (canlıdan önce şart).
+
+## İnceleme turu (2026-12-21)
+
+Ömer: "iç sayfalarda anasayfadan tasarım olarak kopmalar görüyorum". Yedi sonnet agent sayfa grubu başına inceleyip düzeltti
+(brief `agent-brief-inceleme.md`), öncesi/sonrası paneli `oncesi-sonrasi.html` (kaynak `shots/karsilastirma/<paket>/bulgular.json`).
+Hareket/kaydırma için ayrı opus agent: Hakkımızda + İletişim.
+
+**Kararlar**
+- Hukuki sayfalar yeterli, tamam. 404 ("Karanlıkta ara", eski kabuk) olduğu gibi kalır.
+- Hakkımızda anasayfa kopyası olmaktan çıkarıldı (küre kapak, figür, carousel yok; yıllar, rakamlar, alanlar, markalar).
+  "Nerede" metni: online çalışıyoruz + otonom süreçler (KKTC/Türkiye vurgusu yok).
+- Hakkımızda hero arka planı: A + B birleşimi = sağ üstte soluk akan ekran duvarı + başlık ile metin arasında yıllara göre proje
+  grafiği (eğri, son yıl kırmızı). Taslak `hero-yonleri/ab.jpeg`; koda hareket agent'ı bitince geçilecek.
+- Hizmet detayı "Bunlara da ihtiyacınız olabilir" satırlarında hizmet sahnesi var (gri, hover'da renk; `inner/related-service-art.tsx`).
+
+### 2026-12-21 (devam)
+- Hakkımızda hero A+B kodda: `inner/about-hero.tsx` (ekran duvarı + yıllara göre proje grafiği, veri `TIMELINE`'dan), stiller `about.css`. Hareket CSS'te (`.hv2.loaded`), hareketi azalt'ta durur.
+- Aydın Transfer siteden tamamen kaldırıldı (Ömer): veri, 3 dil çeviri, sektör/şehir/çözüm metinleri ("beş proje" → "dört"), müşteri listeleri, 3 görsel. Proje sayısı 67. Eski adres 404 (önceki kaldırılan projeler gibi yönlendirme yok).
+- Hareket paketi bitti (`arrival.ts`, `about-motion.tsx`, `contact-motion.tsx`). Not: motor `data-reveal="rise"` tanımıyor, kullanma.
+- Hizmetler liste sayfası yeniden tasarlanıyor: 3 yön (A Yığın, B Katalog, C Şema) `hizmetler-yonleri/`, brief `hizmetler-yonleri/BRIEF.md`. Seçimden sonra motora taşınacak; bütçe cetvelinin 390px taşması bu işle birlikte çözülecek.
+- Hizmetler yönü seçildi: **C · Şema** (karşılaştırma `hizmetler-yonleri/index.html`). Motora taşıma opus agent'ında; çıktı `shots/karsilastirma/hizmetler-liste/`.
+- 2026-12-21: evreler (Kur/Bağla/Büyüt/Sürdür) ve ısı haritası Ömer kararıyla kaldırılıyor; şema 18 hizmet sırayla, gruplamasız.
+- Hizmetler hero arka planı: B · Teknoloji şeritleri seçildi (Ömer: daha geniş alan, hep farklı teknoloji). Kod: inner/services-hero.tsx + services-list.css; taslaklar hizmetler-hero/.
+- Projeler açılışı da koyu zemine alındı (Opening dark), 2026-12-21.
