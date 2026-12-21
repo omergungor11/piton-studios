@@ -6,6 +6,7 @@ import { InnerShell } from './shell';
 import { PageClosing, PageHead } from './pages-head';
 import ContactForm from './contact-form';
 import ContactMotion from './contact-motion';
+import { SOCIAL_ICONS } from './social-icons';
 
 const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/piton-studios' },
@@ -59,7 +60,10 @@ export default async function ContactPage() {
             </ul>
             <nav aria-label={tp('socials')} className="inner-pages-socials">
               {SOCIALS.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d={SOCIAL_ICONS[s.label]} /></svg>
+                  {s.label}
+                </a>
               ))}
             </nav>
           </div>
