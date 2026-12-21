@@ -169,7 +169,7 @@ Ajanların kurduğu Fatura ve İşinize göre satırları ayrı satır OLMADI (�
 
 ### Online satış satırı hazır, onay bekliyor (2026-12-21, ızgaraya EKLENMEDİ)
 - ambalajcini.com şu an bakım modunda ("Yakında açılıyoruz"; Vercel'de `MAINTENANCE_MODE=1`). Ömer'in kararı: ekranlar **yerel sürümden** çekilsin. Yerel mağaza: `cd Work-Restored/ambalajcini/websitesi && MAINTENANCE_MODE= pnpm exec next dev -p 3210` (canlı veritabanını OKUR; yalnız sayfa aç, /odeme, form, giriş, /admin yok; misafir sepeti tarayıcıda durur). İş bitince sunucu kapatıldı.
-- `aday/satis-c/`: üç tuval (sonnet ajanı), zemin koyu deniz yeşili, etiket "Online satış". Bakılacak: `aday/satis-c/uc-tuval.png`.
+- `aday/satis-c/`: üç tuval (sonnet ajanı), zemin mağazanın açık mavisi (hsl 197 80% 48%; Ömer düzeltti: "mağaza rengi açık mavi"), etiket "Online satış". Bakılacak: `aday/satis-c/uc-tuval.png`.
   1. `satir.html` kapak: "Dükkânı kapattınız, sipariş durdu mu? / Durmasın." Telefon ürün sayfası, laptop sepet.
   2. `satir-2.html`: "Müşteri aradığını nasıl bulacak? / Kendi bulsun." Telefon arama sonucu, laptop kategori + sıralama.
   3. `satir-3.html`: "Kargo ne zaman gelir, ne kadar tutar? / Sayfada yazıyor." Telefon ürün sayfasındaki kargo/iade kutusu, laptop Kargo ve Teslimat sayfası.
