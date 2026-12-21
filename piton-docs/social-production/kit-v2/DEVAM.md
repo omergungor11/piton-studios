@@ -4,7 +4,7 @@ Yeni oturum buradan devam eder. Branch `site-v2`, son commit için `git log`, **
 
 ## Şu anki durum
 
-Profil ızgarası 23 satır (her satır 3 kare, 1080×1350; son eklenen satır 20 FurCRM, bkz. dosyanın sonu). Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
+Profil ızgarası 24 satır (her satır 3 kare, 1080×1350). Aşağıdaki tablo ESKİ numaralarla; satır 04'e Online satış, 21'e FurCRM girdi, güncel sıra dosyanın sonunda ve `satirlar.html` `ORDER`'da. Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
 
 | # | Satır | Tür | Durum |
 |---|---|---|---|
@@ -94,7 +94,7 @@ node kapak/render.mjs "../satir-02/galeri.html?h=1350"
 node kapak/render.mjs "../satir-02/galeri.html?h=ek"   # sonra: ffmpeg -i kapak/out/galeri-uzun.png -vf crop=3240:450:0:1350 kapak/out/galeri-ek.png
 node kapak/render.mjs                    # kapaklar
 node kapak/render.mjs satirlar.html
-node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-00..22.png
+node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-00..23.png
 node kapak/render.mjs ic-kareler.html          # → kapak/out/ic-<id>-2|3.png
 ```
 `kapak/out/` gitignore'da; çıktılar yalnız bu makinede.
@@ -149,7 +149,7 @@ Sıradaki: bu iki kategoriye tarayıcıyla (Chrome) bakıp lisansı kaynağında
 Ömer'in kararı (2026-12-21): **ücretsiz yol** (mockups-design + Pexels + ekranda kendi gerçek ürünlerimiz), ilk satır **Tek program (CRM)**. Kuruldu: `aday/crm-c/` (gerçek FurCRM ekranları, onaylı proje satırı düzeni; ayrıntı `aday/crm-c/NOT.md`). Onay bekliyor; onaydan sonra ızgaraya alınır ve diğer üç konu aynı kalıpla kurulur.
 
 ## FurCRM satırı ızgarada (2026-12-21, Ömer onayladı)
-- **Satır 20 = "Tek program"** (Randevu 19 ile Eski site 21 arasında; Grail 22'ye kaydı). Izgara artık 23 satır (00–22).
+- **"Tek program" satırı** eklendiğinde 20. satırdı (Randevu ile Eski site arasında); Online satış girince 21 oldu.
 - Proje satırı kalıbında bir konu satırı: `satir-02/proje-uclu.html` `P` dizisinde `fur-crm` girdisi (`ts` başlık boyutu, `alt` iki görsel karenin alt yazısı: yeni isteğe bağlı alanlar). `satirlar.html` `ORDER`'da `p:fur-crm`, zemin `30 72% 42%`.
 - Ekranlar çizim değil: FurCRM canlı demosu (fur-crm.vercel.app), Veresiye Defteri'nde açık taksit planı. `ekran/fur-crm.webp`, `ekran/fur-crm-m.webp`; yeniden çekim `node ekran/fur-crm-cek.mjs` (webp için `cwebp`; bu makinedeki ffmpeg webp yazamıyor).
 - Metin (Ömer A seçeneğini seçti; odak borç değil toplam ödeme): "Ahmet Bey ne aldı, ne ödedi? / Defteri aramayın."
@@ -167,12 +167,12 @@ Ajanların kurduğu Fatura ve İşinize göre satırları ayrı satır OLMADI (�
 ### Kit dışı not
 Ömer (2026-12-21): "hizmetler sayfası da elden geçirilmeli, anasayfayla benzer olma durumu var." site-v2 işi; sosyal kit bitince ele alınacak, henüz bakılmadı.
 
-### Online satış satırı hazır, onay bekliyor (2026-12-21, ızgaraya EKLENMEDİ)
-- ambalajcini.com şu an bakım modunda ("Yakında açılıyoruz"; Vercel'de `MAINTENANCE_MODE=1`). Ömer'in kararı: ekranlar **yerel sürümden** çekilsin. Yerel mağaza: `cd Work-Restored/ambalajcini/websitesi && MAINTENANCE_MODE= pnpm exec next dev -p 3210` (canlı veritabanını OKUR; yalnız sayfa aç, /odeme, form, giriş, /admin yok; misafir sepeti tarayıcıda durur). İş bitince sunucu kapatıldı.
-- `aday/satis-c/`: üç tuval (sonnet ajanı), zemin mağazanın açık mavisi (hsl 197 80% 48%; Ömer düzeltti: "mağaza rengi açık mavi"), etiket "Online satış". Bakılacak: `aday/satis-c/uc-tuval.png`.
-  1. `satir.html` kapak: "Dükkânı kapattınız, sipariş durdu mu? / Durmasın." Telefon ürün sayfası, laptop sepet.
-  2. `satir-2.html`: "Müşteri aradığını nasıl bulacak? / Kendi bulsun." Telefon arama sonucu, laptop kategori + sıralama.
-  3. `satir-3.html`: "Kargo ne zaman gelir, ne kadar tutar? / Sayfada yazıyor." Telefon ürün sayfasındaki kargo/iade kutusu, laptop Kargo ve Teslimat sayfası.
-- Plan: FurCRM satırındaki kural. Kapak tuvali ızgara satırı olur (`P` dizisine girdi + `ORDER`/`BG`), tuval 2 ve 3 ilk gönderinin iç kareleri (kapak + 6 kare), mockup gönderileri tek kare.
-- Dikkat: mağaza yayında değil; metinlerde "canlı/yayında" yok. Ekranlardaki kargo/iade rakamları sitenin mevcut metni, açılışta değişebilir: yayından önce `node aday/satis-c/cek.mjs` ile yeniden çek. Sepetin ötesi (ödeme) denenmedi. Ambalaj Cini'nin ızgarada ayrıca proje satırı (13, mavi) var.
+### Online satış satırı ızgarada (2026-12-21, Ömer onayladı)
+- **Satır 04 = "Online satış"** (Vaka 03 ile Stüdyo 05 arasında; sonraki bütün satırlar bir kaydı). Izgara 24 satır (00–23). Güncel proje/video satırları: Karga 02, Online satış 04, Horizonte 11, Ambalaj Cini 14, Futurist 17, Jefferson 19, FurCRM 21, Grail 23 (`hareket/proje-kare.html` `SATIR`).
+- Araya satır eklemek videoları bozmaz: video dosya adında satır numarası yok ve zemin yalnız hemen alttaki satırda değişir (o da konu satırıysa yeniden render gerekmez). Dokunulan yerler: `proje-uclu.html` `P`, `satirlar.html` `ORDER`+`BG`, `proje-kare.html` `SATIR`, `ic.html` satır numaraları, `blok.html` (iki liste; numaralar elle değil betikle yeniden üretildi).
+- `P` girdisi `satis`, zemin mağazanın açık mavisi `197 80% 48%` (Ömer: "mağaza rengi açık mavi"). Ekranlar `ekran/satis.webp`, `ekran/satis-m.webp`.
+- **Ekranlar yerel sürümden**: ambalajcini.com bakım modunda ("Yakında açılıyoruz"; Vercel'de `MAINTENANCE_MODE=1`). Yerel mağaza: `cd Work-Restored/ambalajcini/websitesi && MAINTENANCE_MODE= pnpm exec next dev -p 3210` (canlı veritabanını OKUR; yalnız sayfa aç, /odeme, form, giriş, /admin yok; misafir sepeti tarayıcıda durur), sonra `node aday/satis-c/cek.mjs`. Mağaza açılınca, yayından önce ekranları yeniden çek (kargo/iade rakamları değişebilir).
+- İç kareler: yalnız ilk gönderi kaydırmalı (kapak + 6 kare): `sh kapak/ic-satis.sh` → `kapak/out/ic-st-1-{2..7}.png`. Tuval 2 "Müşteri aradığını nasıl bulacak? / Kendi bulsun.", tuval 3 "Kargo ne zaman gelir, ne kadar tutar? / Sayfada yazıyor." (`aday/satis-c/satir-2.html`, `satir-3.html`).
+- Bu satırda **video yok** (durağan ekran). İstenirse: yerel mağazayı aç, `hareket/senaryo/satis.mjs` yaz (url localhost:3210, `masaustu = [1100, 836]`), FurCRM'deki adımlar.
+- Metinlerde "canlı/yayında" yok; ödeme adımı denenmedi. Vaka satırındaki FurCRM laptop ekranı artık `ekran/fur-crm.webp`'ten (veresiye planı) geliyor.
 - Yan bilgi: Piton sitesinde Ambalaj Cini'nin canlı linki (`src/lib/data.ts` → `url`) şu an bakım sayfasına gidiyor.

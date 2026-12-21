@@ -17,7 +17,7 @@
 <body>
 <div class="stage"></div>
 <script>
-  const SATIR = { karga: 2, horizonte: 10, "ambalaj-cini": 13, futurist: 16, jefferson: 18, "fur-crm": 20, grail: 22 }; // kapak/out/grup-satir-NN.png
+  const SATIR = { karga: 2, satis: 4, horizonte: 11, "ambalaj-cini": 14, futurist: 17, jefferson: 19, "fur-crm": 21, grail: 23 }; // kapak/out/grup-satir-NN.png
   const q = new URLSearchParams(location.search.replace(/\?/g, "&")), ad = q.get("ad") || "horizonte", mob = q.get("k") !== "d", n = parseInt(q.get("n"), 10);
   const st = document.querySelector(".stage");
   st.style.backgroundImage = `url(/kapak/out/grup-satir-${String(SATIR[ad]).padStart(2, "0")}.png)`;
