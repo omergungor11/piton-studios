@@ -181,7 +181,7 @@ export async function Services() {
 const HOME_PRODUCTS: ReadonlyArray<{ slug: string; scene: string; id: string; status: string; link: string; stop: string; first?: boolean }> = [
   { slug: 'nexos-investment', scene: 'nexos', id: 'nexos', status: 'nexos', link: 'contact', stop: '0.8', first: true },
   { slug: 'ambalaj-cini', scene: 'ambalaj', id: 'ambalaj', status: 'ambalaj', link: 'site', stop: '3' },
-  { slug: 'velair-experience', scene: 'velair', id: 'velair', status: 'velair', link: 'experience', stop: '3' },
+  { slug: 'horizonte', scene: 'horizonte', id: 'horizonte', status: 'horizonte', link: 'site', stop: '3' },
 ];
 
 export async function Products() {

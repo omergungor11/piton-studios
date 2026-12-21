@@ -5875,12 +5875,11 @@
       "status": {
         "nexos": "Web App · {year}",
         "ambalaj": "E-commerce · {year}",
-        "velair": "3D · Concept · {year}"
+        "horizonte": "Real Estate · Concept · {year}"
       },
       "link": {
         "contact": "Let’s talk about a similar project",
-        "site": "Visit the site",
-        "experience": "Explore the experience"
+        "site": "Visit the site"
       }
     },
     "process": {

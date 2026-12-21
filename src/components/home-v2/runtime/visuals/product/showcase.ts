@@ -6,7 +6,7 @@
  * pointer. Drawn into a 2D canvas each frame and shown through the same triangle "screen" (product/screen.ts) as the
  * visuals it replaces, so the reveal and the scroll choreography stay as they were.
  *
- * Scenes (data-scene): nexos, ambalaj, velair — each a browser window (desktop screenshot) + a phone (mobile screenshot).
+ * Scenes (data-scene): nexos, ambalaj, horizonte (anasayfa) + velair (proje sayfalarının açık zemini) — each a browser window (desktop screenshot) + a phone (mobile screenshot).
  */
 import { VISUAL_DPR_CAP } from "./lighting";
 import { getDeviceTilt } from "@/components/home-v2/runtime/gl/scene";
@@ -42,6 +42,16 @@ const SCENES = {
     phones: [
       { src: `${K}/velair-experience-desktop.webp`, desk: true, wide: true },
       { src: `${K}/velair-experience-mobile.webp` },
+    ],
+    ink: "rgba(250,250,250,0.72)",
+  },
+  horizonte: {
+    bg: ["#0d0c0a", "#1c1a15"],
+    grid: "rgba(255,255,255,0.07)",
+    accent: "#e9e1cf",
+    phones: [
+      { src: `${K}/horizonte-desktop.webp`, desk: true, wide: true },
+      { src: `${K}/horizonte-mobile.webp` },
     ],
     ink: "rgba(250,250,250,0.72)",
   },

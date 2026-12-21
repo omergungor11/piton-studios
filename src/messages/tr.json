@@ -5850,12 +5850,11 @@
       "status": {
         "nexos": "Web App · {year}",
         "ambalaj": "E-ticaret · {year}",
-        "velair": "3D · Konsept · {year}"
+        "horizonte": "Gayrimenkul · Konsept · {year}"
       },
       "link": {
         "contact": "Benzer bir proje konuşalım",
-        "site": "Siteyi inceleyin",
-        "experience": "Deneyimi inceleyin"
+        "site": "Siteyi inceleyin"
       }
     },
     "process": {
