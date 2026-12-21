@@ -215,3 +215,11 @@ Ayrıca bekleyenler: eski konu satırlarını "içerik ilk gönderide" kuralına
 2. Firmanızı bilen yapay zekâ: "Yapay zekâ sizin dosyalarınızı bilmiyor. Öğretelim." · pexels.com/photo/11176866 (askılı dosya sıraları).
 3. Size özel çalışan model: "Bilgileriniz dışarı çıkmasın mı? Model sizde çalışsın." · pexels.com/photo/33475244 (arşiv çekmeceleri önünde bilgisayar kasası).
 Kurulum Bulut ile aynı: `P` girdisi `tel: []`, `BG` türü `foto`, fotoğraf `aday/<ad>-c/foto/`; ızgara sonuna eklenir (fotoğraflı satırlar art arda gelmesin diye aralarına yer açmak gerekebilir). Pexels arama sayfaları curl ile 403 veriyor; Chrome ile açılıyor. İndirme adresi kalıbı: `images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=3840`. Metinler sitedeki AI Danışmanlık ve AI Entegrasyonu hizmet metinlerine dayanmalı; "model sizde çalışır" iddiasını Ömer'le doğrula (sitede yerel model hizmeti yazmıyor).
+
+### Üç yapay zekâ satırı ızgarada (2026-12-21; 31 satır, 00–30)
+Ömer ilk adaylardan yalnız laptoplu fotoğrafı beğendi; diğer ikisi için "sunucu içindeki bilgisayar" ve "küçük ölçekli sunucu kasası" istedi (Google Drive arayüzü önerisi başka marka arayüzü olduğu için kullanılmadı). Satırlar Bulut kalıbında, ızgaranın sonunda:
+- **28 Danışmanlık** `danisma` · pexels 5721013 (yatay çevrili) · "Yapay zekâ işinize yarar mı? Önce bakalım."
+- **29 Firma bilgisi (RAG)** `rag` · pexels 37605911 · "Yapay zekâ sizin dosyalarınızı bilmiyor. Öğretelim."
+- **30 Özel model** `model` · pexels 17489152 · "Bilgileriniz dışarı çıkmasın mı? Model sizde çalışsın."
+`BG` "foto" girdisi artık `[tür, adres, çevirme (1/-1), dikey konum, parlaklık]`. Fotoğraflar `aday/<ad>-c/foto/` (repoda, Pexels lisansı).
+Açık: dört fotoğraflı satır art arda (27–30); araya konu/proje satırı girecek şekilde yeniden sıralamak gerekebilir. Doğrulanacak cümleler: "Model sizin sunucunuza kurulur", "Veri dışarıya gönderilmez", "Sunucu sizin ofisinizde", "Sorarsınız, kaynağıyla cevaplar", "Maliyeti ve getirisi hesaplanır". Sunucu kasalarında üretici logosu küçük ama görünüyor olabilir. İç kareler yok.

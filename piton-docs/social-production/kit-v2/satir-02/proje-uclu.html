@@ -123,6 +123,19 @@
       sum: "Müşteri listesi, fatura, sipariş tek bilgisayarda durmasın. <span>Kayıtlar korunan bir merkezde durur, siz her yerden açarsınız.</span>",
       feat: [["doc", "Bilgisayar bozulsa da kayıt yerinde", ""], ["phone", "Dükkândan, evden, telefondan açılır", ""], ["cal", "Yedeği kendiliğinden alınır", ""]],
       tel: [], alt: ["Kayıtlar <span>böyle bir yerde durur.</span>", "Dükkân kapansa da <span>kayıtlar açık.</span>"] },
+    // Yapay zekâ satırları, cihazsız, zemin fotoğraf (Pexels lisansı): danisma 5721013, rag 37605911, model 17489152 (aday/<ad>-c/foto/).
+    { slug: "danisma", sektor: "Danışmanlık", kind: "Yapay zekâ danışmanlığı", ttl: "Yapay zekâ işinize<br>yarar mı? <span>Önce bakalım.</span>", ts: 92,
+      sum: "Her işe yapay zekâ gerekmez. <span>Nerede zaman kazandırır, nerede para israfı; önce onu çıkarırız.</span>",
+      feat: [["search", "İşinizde nereye uyar, birlikte bakılır", ""], ["chart", "Maliyeti ve getirisi hesaplanır", ""], ["doc", "Adım adım yol haritası yazılır", ""]],
+      tel: [], alt: ["Önce işinizi <span>dinleriz.</span>", "Gerekmiyorsa <span>gerekmiyor deriz.</span>"] },
+    { slug: "rag", sektor: "Firma bilgisi", kind: "Firmanızı bilen yapay zekâ", ttl: "Yapay zekâ sizin<br>dosyalarınızı bilmiyor. <span>Öğretelim.</span>", ts: 92,
+      sum: "Fiyat listesi, sözleşme, ürün kataloğu. <span>Soruyu sizin belgelerinizden cevaplar.</span>",
+      feat: [["doc", "Belgeleriniz yapay zekâya bağlanır", ""], ["search", "Cevap sizin kayıtlarınızdan gelir", ""], ["chat", "Çalışan sorar, dosya aramakla uğraşmaz", ""]],
+      tel: [], alt: ["Belgeler <span>sizin sisteminizde.</span>", "Sorarsınız, <span>kaynağıyla cevaplar.</span>"] },
+    { slug: "model", sektor: "Özel model", kind: "Firmanıza özel çalışan model", ttl: "Bilgileriniz dışarı<br>çıkmasın mı? <span>Model sizde çalışsın.</span>", ts: 92,
+      sum: "Yapay zekâ sizin makinenizde çalışır. <span>Müşteri bilgisi, teklif, sözleşme içeride kalır.</span>",
+      feat: [["box", "Model sizin sunucunuza kurulur", ""], ["doc", "Veri dışarıya gönderilmez", ""], ["chat", "Ekibiniz her zamanki gibi sorar", ""]],
+      tel: [], alt: ["Sunucu <span>sizin ofisinizde.</span>", "Veri <span>içeride kalır.</span>"] },
   ];
   document.getElementById("all").innerHTML = P.map((p) => `
   <div class="stage" data-id="proje-${p.slug}">
