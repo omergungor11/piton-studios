@@ -140,9 +140,10 @@
         st = document.createElement("div"); st.className = "stage";
         st.innerHTML = `<div class="scrim"></div>` + [0, 1, 2].map((j) => `<div class="pt" style="left:${(j ? 34 : 6) + j * 1080}px; background-image:url(/kapak/out/proje-${o.slice(2)}.png); background-position:${-j * 1012.5}px 0"></div>`).join("");
       } else if (o.startsWith("h:")) {
-        // Hizmetlerimiz satırı: aday/hizmet-c/satir.html?seffaf=1 render'ı (3240×1350, zeminsiz); zemin BG'deki "proje" renginden gelir
+        // Hizmetlerimiz satırı: aday/hizmet-c/satir.html?seffaf=1 render'ı (3240×1350, zeminsiz); zemin BG'deki "proje" renginden gelir.
+        // scrim diğer satırlardaki gibi şart: yoksa zemin satır sınırında birden açılıp kararır (taşan zemin komşu satırda scrim'le kararıyor)
         st = document.createElement("div"); st.className = "stage";
-        st.innerHTML = `<div style="position:absolute; inset:0; background:url(/kapak/out/hizmet-${o.slice(2)}.png) 0 0 / 3240px 1350px no-repeat"></div>`;
+        st.innerHTML = `<div class="scrim"></div><div style="position:absolute; inset:0; background:url(/kapak/out/hizmet-${o.slice(2)}.png) 0 0 / 3240px 1350px no-repeat"></div>`;
       } else { st = by[o]; st.querySelector(".wall").remove(); st.querySelectorAll(".post").forEach((e) => (e.dataset.id = "blok-" + e.dataset.id)); }
       st.classList.add("zblok"); st.dataset.id = "grup-" + T + "-" + String(i + 1).padStart(2, "0");
       st.insertAdjacentHTML("afterbegin", `<div class="zsheet">${BG[i][0] === "mduvar" ? layer(i - 1, i) + layer(i, i) : layer(i, i) + layer(i - 1, i)}${i ? "" : `<div class="gek"></div>`}</div>`);
