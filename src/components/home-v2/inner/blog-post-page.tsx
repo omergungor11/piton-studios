@@ -6,6 +6,8 @@ import rehypeSlug from 'rehype-slug';
 import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/config';
 import BlogToc from '@/components/blog-toc';
+import BlogCardArt from '@/components/blog-visuals/blog-card-art';
+import { hasBlogArt } from '@/components/blog-visuals/art-keys';
 import BlogHeroArt from '@/components/blog-visuals/blog-hero-art';
 import { mdxComponents } from '@/components/mdx/mdx-components';
 import { formatPostDate, type Heading, type Post, type PostMeta } from '@/lib/blog';
@@ -120,9 +122,14 @@ export default async function BlogPostPage({ post, headings, next, related }: {
           <Label n={2}>{v('related')}</Label>
           {next ? (
             <a href={postHref(locale, next.slug)} className="inner-blog-next">
-              <span className="inner-blog-next__label">{t('readNext')}</span>
-              <span className="inner-blog-next__title">{next.title}</span>
-              <span className="text-link">{v('readPost')} {ARROW}</span>
+              <span className="inner-blog-next__text">
+                <span className="inner-blog-next__label">{t('readNext')}</span>
+                <span className="inner-blog-next__title">{next.title}</span>
+                <span className="text-link">{v('readPost')} {ARROW}</span>
+              </span>
+              {hasBlogArt(next.translationKey) ? (
+                <span className="inner-blog-next__art"><BlogCardArt artKey={next.translationKey} label={next.title} /></span>
+              ) : null}
             </a>
           ) : null}
           {related.length > 0 ? <PostRows locale={locale} posts={related} /> : null}

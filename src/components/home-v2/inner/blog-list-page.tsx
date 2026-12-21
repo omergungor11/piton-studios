@@ -15,7 +15,7 @@ export const postHref = (locale: Locale, slug: string) => getPathname({ locale, 
 export const tagHref = (locale: Locale, tag: string) => getPathname({ locale, href: { pathname: '/blog/tag/[tag]', params: { tag: slugifyTag(tag) } } });
 
 /** Sayfa başına gösterilen konu sayısı; kalanı açılır listede (kapalıyken de DOM'da). */
-const TOPICS_SHOWN = 8;
+const TOPICS_SHOWN = 9;
 
 type Tag = { tag: string; count: number };
 
@@ -60,16 +60,16 @@ export async function PostRows({ locale, posts, headingAs: Heading = 'h2' }: { l
       {posts.map((post) => (
         <li key={post.slug} data-reveal="row" {...wa('default')}>
           <a href={postHref(locale, post.slug)} className="inner-blog-row">
-            <span className="inner-blog-row__art">{hasBlogArt(post.translationKey) ? <BlogCardArt artKey={post.translationKey} label={post.title} /> : <span className="inner-blog-row__empty" aria-hidden="true">{post.title.charAt(0)}</span>}</span>
+            <span className="inner-blog-row__meta">
+              <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>
+              <span>{v('readingTime', { minutes: post.readingMinutes })}</span>
+            </span>
             <span className="inner-blog-row__main">
-              <span className="inner-blog-row__meta">
-                <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>
-                <span>{v('readingTime', { minutes: post.readingMinutes })}</span>
-              </span>
               <Heading className="inner-blog-row__title">{post.title}</Heading>
               <span className="inner-blog-row__desc">{post.description}</span>
+              <span className="inner-blog-row__go">{v('readPost')} <span aria-hidden="true">{ARROW}</span></span>
             </span>
-            <span className="inner-blog-row__go" aria-hidden="true">{ARROW}</span>
+            <span className="inner-blog-row__art">{hasBlogArt(post.translationKey) ? <BlogCardArt artKey={post.translationKey} label={post.title} /> : <span className="inner-blog-row__empty" aria-hidden="true">{post.title.charAt(0)}</span>}</span>
           </a>
         </li>
       ))}
@@ -136,9 +136,10 @@ export default async function BlogListPage({ page, totalPages, posts, total, tag
     <InnerShell page="blog">
       <Opening direct location="" title="" statement="" label={heading}>
         <div className={`inner-blog-open${featured ? '' : ' inner-blog-open--short'}`}>
-          <p className="inner-blog-open__lead">
-            {lead} <span>{v('postCount', { count: total })}{page > 1 ? ` · ${v('pagination.status', { page, total: totalPages })}` : ''}</span>
-          </p>
+          <div className="inner-blog-open__head">
+            <p className="inner-blog-open__lead">{lead}</p>
+            <p className="inner-blog-open__count">{v('postCount', { count: total })}{page > 1 ? ` · ${v('pagination.status', { page, total: totalPages })}` : ''}</p>
+          </div>
           <Topics locale={locale} tags={tags} current={current?.slug} />
           {featured ? (
             <a href={postHref(locale, featured.slug)} className="inner-blog-featured" {...wa('default')}>
