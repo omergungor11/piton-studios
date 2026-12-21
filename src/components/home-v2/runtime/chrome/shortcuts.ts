@@ -24,7 +24,7 @@
  */
 /* eslint-disable */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
-import { AwkAudioPlayer } from "@/components/home-v2/runtime/chrome/player";
+import { AwkAudioPlayer, HAS_MUSIC } from "@/components/home-v2/runtime/chrome/player";
 import { AwkAccessibilityWidget } from "@/components/home-v2/runtime/chrome/a11y";
 
 /** bundle `hI` (L55986) */
@@ -89,7 +89,7 @@ function jumpNumber(n: number) {
 }
 
 /** bundle `Ib` — the shortcut table */
-const SHORTCUTS: any[] = [
+const ALL_SHORTCUTS: any[] = [
   { group: "Müzik", keys: ["M"], codes: ["KeyM"], label: "Müziği çal ya da duraklat", run: () => AwkAudioPlayer.getInstance().toggleAudio() },
   { group: "Müzik", keys: ["."], codes: ["Period"], label: "Sonraki parça", run: () => press(".player .nextButton") },
   { group: "Müzik", keys: [","], codes: ["Comma"], label: "Önceki parça", run: () => press(".player .prevButton") },
@@ -111,6 +111,8 @@ const SHORTCUTS: any[] = [
   { group: "Diğer", keys: ["?"], codes: [], label: "Bu liste", run: () => AwkShortcuts.getInstance().toggleList() },
   { group: "Diğer", keys: ["Esc"], codes: [], label: "Paneli ya da menüyü kapat" },
 ];
+// Müzik yokken (lisanslı parça eklenmeden) müzik kısayolları ne çalışır ne yardımda görünür.
+const SHORTCUTS = HAS_MUSIC ? ALL_SHORTCUTS : ALL_SHORTCUTS.filter(({ group }) => group !== "Müzik");
 
 /** bundle `e7` — is the target a text field */
 const isTyping = (target) =>

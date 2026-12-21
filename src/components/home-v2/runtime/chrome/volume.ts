@@ -12,7 +12,7 @@
 /* eslint-disable */
 import { t as rt } from "@/components/home-v2/runtime/core/strings";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
-import { AwkAudioPlayer } from "@/components/home-v2/runtime/chrome/player";
+import { AwkAudioPlayer, HAS_MUSIC } from "@/components/home-v2/runtime/chrome/player";
 import { updateFrame } from "@/components/home-v2/runtime/core/page";
 
 /** bundle `LA` — speaker icon */
@@ -56,6 +56,7 @@ export class AwkVolume {
   }
 
   init() {
+    if (!HAS_MUSIC) return this; // müzik yokken ses düğmesi gösterilmez
     this.#injectStyles();
     this.#createButton();
     this.#button.addEventListener("click", () => this.#onPress());

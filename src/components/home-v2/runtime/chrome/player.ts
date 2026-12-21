@@ -28,6 +28,14 @@ const LEAVE_SECONDS = 0.5; // Wk
 const ARRIVE_SECONDS = 1.4; // qk
 const TICKER_SPEED = 40; // Xk
 
+/**
+ * Müzik listesi. Lisansı doğrulanmış parça yokken boş kalır: o zaman müzik hiçbir yoldan açılmaz (küre, ses düğmesi,
+ * M tuşu, çerez düğmeleri, otomatik kaydırma) ve ses düğmesi ile müzik kısayolları gösterilmez. Parça eklerken dosyayı
+ * public/v2/sounds altına koyun ve lisans kaynağını yanına yazın. Örnek: { title: "Ad - Sanatçı", src: "/v2/sounds/ad.ogg" }.
+ */
+const PLAYLIST: { title: string; src: string; notFirst?: boolean }[] = [];
+export const HAS_MUSIC = PLAYLIST.length > 0;
+
 /** bundle `Xr` (exported as `Yn`, L7968) */
 export class AwkAudioPlayer {
   static #instance: AwkAudioPlayer | null = null; // Uo
@@ -35,12 +43,7 @@ export class AwkAudioPlayer {
   #debounceMs = 500; // nc
   #originalVolume = 0.5; // Hf
   #defaultVolume = 0.1; // Bo
-  #songs = [
-    { title: "Dark Cinematic Documentary - PenguinMusic", src: "/v2/sounds/Dark_Cinematic_Documentary_PenguinMusic.ogg" },
-    { title: "Deep Timelapse - Arctsound", src: "/v2/sounds/Deep_Timelapse_Arctsound.ogg" },
-    { title: "Investigative Ambient Pulse - Nxtlvl Snds", src: "/v2/sounds/Investigative_Ambient_Pulse_Nxtlvl_Snds.ogg", notFirst: true },
-    { title: "Conservatory at Midnight - Turning Pages", src: "/v2/sounds/Conservatory_At_Midnight_Turning_Pages.ogg" },
-  ]; // hi
+  #songs = PLAYLIST.map((song) => ({ ...song })); // hi
   #isAudioPlaying = false; // Ar
   #nextLock = false; // Wu
   #prevLock = false; // qu
@@ -154,6 +157,7 @@ export class AwkAudioPlayer {
   }
 
   toggleAudio() {
+    if (!HAS_MUSIC) return;
     const cursor = AwkCursor.getInstance();
     cursor.setTooltipText(null);
     const playing = () => {
@@ -454,7 +458,7 @@ export class AwkAudioPlayer {
 
   /** bundle `lC` */
   #playNextSong() {
-    if (this.#nextLock) return;
+    if (!HAS_MUSIC || this.#nextLock) return;
     this.#nextLock = true;
     this.#currentSongIndex = (this.#currentSongIndex + 1) % this.#songs.length;
     this.#playSong(this.#currentSongIndex);
@@ -470,7 +474,7 @@ export class AwkAudioPlayer {
 
   /** bundle `cC` */
   #playPreviousSong() {
-    if (this.#prevLock) return;
+    if (!HAS_MUSIC || this.#prevLock) return;
     this.#prevLock = true;
     this.#currentSongIndex = (this.#currentSongIndex - 1 + this.#songs.length) % this.#songs.length;
     this.#playSong(this.#currentSongIndex);
@@ -577,6 +581,7 @@ export class AwkAudioPlayer {
 
   /** bundle `Rs` — set the ticker text (default: "N. title"), re-show after 500ms unless reduce-motion */
   #setTicker(e?) {
+    if (e === void 0 && !HAS_MUSIC) return;
     this.#tickerText = e !== void 0 ? e : `${this.#currentSongIndex + 1}. ${this.#songs[this.#currentSongIndex].title}`;
     clearTimeout(this.#tickerTimer);
     this.#tickerTimer = null;

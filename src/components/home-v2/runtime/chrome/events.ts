@@ -12,7 +12,7 @@ import { EASE_OUT } from "@/components/home-v2/runtime/core/ease";
 import { onWindowLoad } from "@/components/home-v2/runtime/core/dom";
 import { deferUntilRevealed } from "@/components/home-v2/runtime/core/tasks";
 import { isMobileUA } from "@/components/home-v2/runtime/core/config";
-import { AwkAudioPlayer } from "@/components/home-v2/runtime/chrome/player";
+import { AwkAudioPlayer, HAS_MUSIC } from "@/components/home-v2/runtime/chrome/player";
 import { AwkCursor } from "@/components/home-v2/runtime/chrome/cursor";
 import { AwkVolume } from "@/components/home-v2/runtime/chrome/volume";
 import { shortcutsEnabled } from "@/components/home-v2/runtime/chrome/shortcuts";
@@ -46,7 +46,7 @@ export function initEventListeners() {
     const updateCursorStyle = (el) => {
       const orb = document.querySelector("[data-orb]");
       const cursor = AwkCursor.getInstance();
-      const over = !document.getElementById("loading-screen") && ((!!orb && orb.contains(el)) || isFooterEmpty(el));
+      const over = HAS_MUSIC && !document.getElementById("loading-screen") && ((!!orb && orb.contains(el)) || isFooterEmpty(el));
       const style = cursor.cursorState.currentStyle;
       if (over) {
         const next = audio.audio && !audio.audio.paused ? "pause" : "play";

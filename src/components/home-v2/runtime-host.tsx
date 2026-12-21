@@ -16,8 +16,8 @@ import { installRuntimeTracker } from './runtime-tracker';
  * - Sitenin SmoothScroll/Preloader/SnakeScroll/RevealObserver bileşenleri bu rotada kendilerini kapatır
  *   (components/home-v2/not-on-v2.tsx), runtime kendi Lenis ve yükleme ekranını kurar.
  *
- * Ses: public/v2/sounds altındaki 4 parçanın ve click.ogg'nin lisansı DOĞRULANMADI (taslak EKSIKLER.md). Ses anahtarı çalışır,
- * ama lisans netleşmeden bu rota canlıya çıkmaz.
+ * Ses: lisansı doğrulanamayan 4 parça ve click.ogg 2026-12-21'de kaldırıldı; site müziksiz ve tık sessiz yayında.
+ * Lisanslı parça bulununca runtime/chrome/player.ts → PLAYLIST ve clicker.ts → SOUND_PATH doldurulur.
  */
 let used = false;
 

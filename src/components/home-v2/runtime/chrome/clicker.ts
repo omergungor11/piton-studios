@@ -77,7 +77,7 @@ export class AwkClicker {
   preparing: any;
   constructor() {
     if (AwkClicker.instance) throw new Error("AwkClicker is a singleton. Use AwkClicker.getInstance() instead.");
-    ((this.AUDIO_CONFIG = { VOLUME: 0.05, SOUND_PATH: "/v2/sounds/click.ogg", SELECTORS: ["a", "button"] }),
+    ((this.AUDIO_CONFIG = { VOLUME: 0.05, SOUND_PATH: "", SELECTORS: ["a", "button"] }),
       (this.clickSoundContext = null),
       (this.clickSoundBuffer = null),
       (this.boundEventHandler = null),
@@ -221,6 +221,8 @@ export class AwkClicker {
       window.clickSound && delete window.clickSound);
   }
   init() {
+    // Tık sesi kapalı: click.ogg lisansı doğrulanamadı. Lisanslı ses bulununca SOUND_PATH'e yolunu yazın.
+    if (!this.AUDIO_CONFIG.SOUND_PATH) return this;
     return (this.addEventListeners(), this.prepareOnActivation(), this);
   }
   cleanup() {
