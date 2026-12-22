@@ -105,3 +105,6 @@ Telefonda (`isTouchLayout`) kural: kaydırmaya karşı transform yazılmaz, kayd
 
 Kaydırma mesafeleri `steadyHeight()` (100svh) ile hesaplanır: adres çubuğu kapanınca bölümler yer değiştirmesin.
 Hâlâ sabit canvas'ta çizilenler: şapkalı figür ve footer amblemi.
+
+Telefonda yükseklik `dvh` ile verilmez: kapak `100dvh` iken adres çubuğu her açılıp kapandığında bütün sayfa 80 px oynuyordu, `100svh` oldu.
+Telefonda hızla bükülme (`data-bend`) kapalı: yazı canvas'ta çizilip DOM zemininin altında kalıyordu.

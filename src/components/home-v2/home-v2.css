@@ -4865,6 +4865,11 @@ html.hv2-active:has([data-scroll-loop]) {
  * geç kalır ve titrer. Burada sabitleme `sticky`, zeminler DOM'da, satırlar sabit boyda. Koşul config `isTouchLayout`.
  */
 @media (pointer: coarse), (max-width: 768px) {
+  /* 100dvh adres çubuğuyla uzayıp kısalır: alta yaslı kapak yazısı kaydırırken aşağı yukarı oynuyordu. */
+  .hv2 .hero,
+  .hv2 .studio-hero {
+    height: 100svh;
+  }
   .hv2 .studio-description {
     display: block;
     overflow: clip;
