@@ -9,6 +9,10 @@ import { locales, defaultLocale } from './config';
 export const routing = defineRouting({
   locales,
   defaultLocale,
+  // hreflang yalniz HTML'de (buildAlternates). Middleware'in Link basligi [slug]'i cevirmeden
+  // baska dilin slug'iyla (/en/sectors/e-ticaret) ve oneksiz (/sektorler/...) adres uretiyor,
+  // x-default'u da "/" yaziyordu; HTML ile celisiyor ve Google 404 adresler kesfediyordu.
+  alternateLinks: false,
   pathnames: {
     '/': '/',
     '/projects': {

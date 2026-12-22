@@ -85,21 +85,25 @@ const LEGACY_404_REDIRECTS: [string, string][] = [
 const redirect = (source: string, destination: string): Redirect => ({ source, destination, permanent: true });
 
 /**
- * Bir dilin segmenti altinda baska dilin slug'i (ornegin /en/sectors/e-ticaret) -> o dilin dogru slug'i.
- * Kaynak, ayni turde o dilin gecerli bir slug'iyla cakisirsa atlanir.
+ * Hizmet, sektor, cozum ve bolge sayfalarinda baska dilin slug'i (ornegin /en/sectors/e-ticaret)
+ * -> o dilin dogru adresi, tek adimda ve kalici. Esleme yalniz src/lib/slugs.ts'ten gelir.
+ * Kaynak o dilin gecerli bir slug'iysa kural yazilmaz (gecerli adrese dokunulmaz); haritada
+ * olmayan slug icin kural yoktur, 404 kalir. Eski (2026-09-15 oncesi) ru segmenti altindaki
+ * yanlis dil slug'i da ara adim olmadan dogrudan hedefe gider.
  */
 function crossLocaleSlugRedirects(): Redirect[] {
   const out: Redirect[] = [];
   for (const kind of Object.keys(SEGMENTS) as SlugKind[]) {
-    const segment = SEGMENTS[kind].now;
+    const { old, now } = SEGMENTS[kind];
     for (const locale of LOCALES) {
       const valid = new Set(Object.values(SLUGS[kind]).map((bySlug) => bySlug[locale]));
+      const segments = new Set([now[locale], old[locale]]);
       for (const byLocale of Object.values(SLUGS[kind])) {
-        const destination = `/${locale}/${segment[locale]}/${byLocale[locale]}`;
+        const destination = `/${locale}/${now[locale]}/${byLocale[locale]}`;
         for (const other of LOCALES) {
           const foreign = byLocale[other];
           if (other === locale || valid.has(foreign)) continue;
-          out.push(redirect(`/${locale}/${segment[locale]}/${foreign}`, destination));
+          for (const segment of segments) out.push(redirect(`/${locale}/${segment}/${foreign}`, destination));
         }
       }
     }
@@ -189,6 +193,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Sira onemli: ilk eslesen kural uygulanir — ozelden genele.
     return uniqueBySource([
+      // Kok adres Turkce anasayfaya kalici gider. Gecici (307) yonlendirmede Google "/" adresini
+      // standart seciyordu; HTML'de canonical ve x-default zaten /tr.
+      redirect("/", "/tr"),
       ...removedServiceRedirects(),
       ...removedSolutionRedirects(),
       ...slugRedirects(),

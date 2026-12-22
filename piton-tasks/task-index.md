@@ -257,3 +257,4 @@
 | TASK-128 | FurCRM vaka çalışması (repodan doğrulanmış, rakamsız, 3 dil) | S | COMPLETED |
 | TASK-129 | Mobil performans: site-v2 motorunda telefon kalite kademesi, zorunlu layout temizliği, tuval/görsel yükü (plan ve ölçüm: `piton-plans/site-v2/mobil-performans.md`) | L | COMPLETED |
 | TASK-130 | Footer'a WhatsApp ve telefon butonları; alt çerçevedeki WhatsApp düğmesi ve logo işareti büyütüldü (3 dil) | S | COMPLETED |
+| TASK-131 | SEO: Search Console 404 adresleri için yanlış dil slug kuralı (slugs.ts) ve açık eşleme; "/" → /tr kalıcı, middleware Link başlığındaki hatalı hreflang kapatıldı | S | IN_REVIEW (PR #7) |
