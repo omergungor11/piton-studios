@@ -60,7 +60,66 @@ const REMOVED_SOLUTIONS: Record<string, string> = {
   "clinic-seo": "health",
 };
 
+/**
+ * Search Console'da 404 olarak gorunen, baska dilin slug'iyla ya da dil oneki olmadan
+ * bulunmus adresler -> o icerigin dogru yerel adresi (2026-12-22 dizin raporu).
+ * Hizmet/sektor/cozum/bolge slug'lari crossLocaleSlugRedirects() ile genel olarak yakalanir;
+ * burada yalniz blog ve onek eksik adresler var. Karsiligi olmayanlar (kaldirilan projeler,
+ * ru'da olmayan etiketler) bilerek 404 kalir.
+ */
+const LEGACY_404_REDIRECTS: [string, string][] = [
+  ["/en/blog/b2b-lending-sbor-zayavok", "/en/blog/b2b-landing-page-lead-generation"],
+  ["/en/blog/redizayn-sayta-seo-migratsiya", "/en/blog/website-redesign-seo-migration"],
+  ["/blog/vliyanie-ii-na-veb-dizayn-i-razrabotku", "/ru/blog/vliyanie-ii-na-veb-dizayn-i-razrabotku"],
+  ["/blog/erp-ili-excel-dlya-malogo-biznesa", "/ru/blog/erp-ili-excel-dlya-malogo-biznesa"],
+  ["/blog/shopify-ili-sobstvennyy-internet-magazin", "/ru/blog/shopify-ili-sobstvennyy-internet-magazin"],
+  ["/cozumler/sayt-otelya-s-bronirovaniem", "/ru/resheniya/sayt-otelya-s-bronirovaniem"],
+  ["/sektorler/nedvizhimost", "/ru/otrasli/nedvizhimost"],
+  ["/ru/blog/tag/automation", "/ru/blog/teg/avtomatizatsiya"],
+  ["/ru/blog/teg/automation", "/ru/blog/teg/avtomatizatsiya"],
+  ["/en/blog/tag/kontent", "/en/blog/tag/content"],
+  ["/blog/etiket/digital-marketing", "/en/blog/tag/digital-marketing"],
+  ["/blog/etiket/podderzhka", "/ru/blog/teg/podderzhka"],
+];
+
 const redirect = (source: string, destination: string): Redirect => ({ source, destination, permanent: true });
+
+/**
+ * Hizmet, sektor, cozum ve bolge sayfalarinda baska dilin slug'i (ornegin /en/sectors/e-ticaret)
+ * -> o dilin dogru adresi, tek adimda ve kalici. Esleme yalniz src/lib/slugs.ts'ten gelir.
+ * Kaynak o dilin gecerli bir slug'iysa kural yazilmaz (gecerli adrese dokunulmaz); haritada
+ * olmayan slug icin kural yoktur, 404 kalir. Eski (2026-09-15 oncesi) ru segmenti altindaki
+ * yanlis dil slug'i da ara adim olmadan dogrudan hedefe gider.
+ */
+function crossLocaleSlugRedirects(): Redirect[] {
+  const out: Redirect[] = [];
+  for (const kind of Object.keys(SEGMENTS) as SlugKind[]) {
+    const { old, now } = SEGMENTS[kind];
+    for (const locale of LOCALES) {
+      const valid = new Set(Object.values(SLUGS[kind]).map((bySlug) => bySlug[locale]));
+      const segments = new Set([now[locale], old[locale]]);
+      for (const byLocale of Object.values(SLUGS[kind])) {
+        const destination = `/${locale}/${now[locale]}/${byLocale[locale]}`;
+        for (const other of LOCALES) {
+          const foreign = byLocale[other];
+          if (other === locale || valid.has(foreign)) continue;
+          for (const segment of segments) out.push(redirect(`/${locale}/${segment}/${foreign}`, destination));
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Ayni kaynak icin yalniz ilk kural kalir (Next de ilk eslesmeyi uygular). */
+function uniqueBySource(list: Redirect[]): Redirect[] {
+  const seen = new Set<string>();
+  return list.filter((r) => {
+    if (seen.has(r.source)) return false;
+    seen.add(r.source);
+    return true;
+  });
+}
 
 /** Kaldirilan cozumler: eski ve yeni cozum segmenti altindaki kimlik -> sektor hub'inin yerel adresi. */
 function removedSolutionRedirects(): Redirect[] {
@@ -133,12 +192,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Sira onemli: ilk eslesen kural uygulanir — ozelden genele.
-    return [
+    return uniqueBySource([
+      // Kok adres Turkce anasayfaya kalici gider. Gecici (307) yonlendirmede Google "/" adresini
+      // standart seciyordu; HTML'de canonical ve x-default zaten /tr.
+      redirect("/", "/tr"),
       ...removedServiceRedirects(),
       ...removedSolutionRedirects(),
       ...slugRedirects(),
+      ...LEGACY_404_REDIRECTS.map(([source, destination]) => redirect(source, destination)),
+      ...crossLocaleSlugRedirects(),
       ...ruSegmentRedirects(),
-    ];
+    ]);
   },
 };
 
