@@ -120,34 +120,34 @@
   "kaynak": "ic-kareler.html 06-3"
  },
  "04-1": {
-  "metin": "Markamızın işareti: Kangal p. Bir piton p harfini çiziyor. Kuyruk sapın dibinde incelir, gövde göbeği çizer, baş ortada dinlenir. Yedek işaretimiz ise Kangal. Kendi markanız için bir işaret düşünüyorsanız yazın.",
+  "metin": "En sade hâli bu: p harfi şeklinde kıvrılmış bir piton. Metal, köşeli, sade: siz hangisini seçerdiniz?",
   "etiket": [
    "#piton",
    "#logo",
    "#markakimliği",
    "#KKTC"
   ],
-  "kaynak": "aday/marka-c/satir.html I1"
+  "kaynak": "aday/marka-e/satir.html sade"
  },
  "04-2": {
-  "metin": "Aynı çizgi, üç boyutta. Düz hâliyle de krom 3B hâliyle de logomuz tek bir çizgiden çıkıyor. Logonuzun farklı hâllerini nasıl kullanacağınızı birlikte düşünelim. Mesaj atın.",
+  "metin": "Aynı logo, bu sefer metal. Sizinki nasıl görünürdü, merak ediyorsanız yazın.",
   "etiket": [
    "#logo",
    "#markakimliği",
    "#tasarım",
    "#Kıbrıs"
   ],
-  "kaynak": "aday/marka-c/satir.html I2"
+  "kaynak": "aday/marka-e/satir.html krom"
  },
  "04-3": {
-  "metin": "Küçülünce sadeleşir. Kapakta, profilde, telefon ekranında aynı işaret. En küçük boyda, tarayıcı sekmesinde göz kalkar, gövde kalınlaşır. Logonuz küçük ekranda da okunuyor mu?",
+  "metin": "Logomuz bu kez köşeli. Adımız piton, logomuz da bir piton.",
   "etiket": [
    "#logo",
    "#markakimliği",
    "#KKTC",
    "#tasarım"
   ],
-  "kaynak": "aday/marka-c/satir.html I3"
+  "kaynak": "aday/marka-e/satir.html köşeli"
  },
  "05-1": {
   "metin": "Dükkânı kapattınız, sipariş durdu mu? Durmasın. Müşteri akşam evinden ürüne bakar, fiyatı görür, sepete atar; dükkânın açılmasını beklemez. Ürünü nasıl bulduğu ile kargo ve iade bilgisi de bu gönderide. Kaydırın.",
@@ -1141,34 +1141,34 @@
   "kaynak": "foto-sema.js model (yasaklılar nedeniyle yorumlu)"
  },
  "38-1": {
-  "metin": "Markamızın kiti: siyah, kemik beyazı, bir nokta kırmızı. Kırmızı işaretin içine girmez, yanında küçük bir nokta olarak durur. Başlıkta bir yazı tipi, metinde başka bir tane. Sade, ama her yerde aynı.",
+  "metin": "Renklerimiz siyah, kemik beyazı ve küçük bir kırmızı nokta. Sizin işletmenizin renkleri belli mi?",
   "etiket": [
    "#markakimliği",
    "#logo",
    "#tasarım",
    "#KKTC"
   ],
-  "kaynak": "aday/marka-c/satir.html K1"
+  "kaynak": "aday/marka-d/satir.html A1"
  },
  "38-2": {
-  "metin": "Ara sıra yedek işaretimiz Kangal çıkıyor: rozet, desen ve özel tasarımlarda. Ana işaret her yerde, yedek yalnız gerektiğinde. Markanız için bir kit mi lazım? Yazın.",
+  "metin": "Bu da yedek logomuz. Arada bir karşınıza çıkarsa şaşırmayın, yine biziz.",
   "etiket": [
    "#markakimliği",
    "#logo",
    "#tasarım",
    "#Kıbrıs"
   ],
-  "kaynak": "aday/marka-c/satir.html K2"
+  "kaynak": "aday/marka-d/satir.html A2"
  },
  "38-3": {
-  "metin": "Her yerde aynı işaret: profil fotoğrafında, telefon ekranında, tarayıcı sekmesinde, açık zeminde. Markanızın bu yerlerdeki hâline bakın, tutarlı mı? Birlikte bakalım.",
+  "metin": "Profilde de telefonda da aynı logo. Sizinki için yardım lazımsa yazın.",
   "etiket": [
    "#markakimliği",
    "#logo",
    "#KKTC",
    "#Kıbrıs"
   ],
-  "kaynak": "aday/marka-c/satir.html K3"
+  "kaynak": "aday/marka-d/satir.html A3"
  },
  "39-1": {
   "metin": "Siteniz güncel mi, yoksa eskidi mi? Eski site müşteriye “Burası hâlâ açık mı? Fiyatlar güncel mi? Bu numara doğru mu?” diye düşündürür. Sitenize en son ne zaman baktınız? Bugün bir müşteri gibi okuyun. Kaydırın.",
