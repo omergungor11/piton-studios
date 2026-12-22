@@ -12,7 +12,7 @@
  */
 
 /** Sayfanin gorunur "son guncelleme" tarihi; JSON-LD `dateModified` ile ayni. */
-export const FAQ_UPDATED = '2026-08-14';
+export const FAQ_UPDATED = '2026-12-22';
 
 export interface FaqCategory {
   /** messages.faqPage.categories.<id> anahtari */
@@ -53,6 +53,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   // ── 01 studio ────────────────────────────────────────────
   { id: 'what-is-piton-studios', cat: 'studio', featured: true },
   { id: 'where-are-you-located', cat: 'studio' },
+  { id: 'north-cyprus', cat: 'studio', services: ['web-design', 'web-app'], posts: ['multilingual-site'] },
   { id: 'team-size', cat: 'studio' },
   { id: 'why-choose-you', cat: 'studio' },
   { id: 'saiber-partnership', cat: 'studio' },

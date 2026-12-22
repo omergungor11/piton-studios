@@ -261,3 +261,4 @@
 | TASK-132 | SEO: İnşaat ERP çözüm sayfası "inşaat ERP programı" aramasına göre başlık, meta, H1 ve giriş (3 dil); menü ve iç link metni; ilgili yazı ERP mi Excel mi | S | COMPLETED |
 | TASK-133 | Fiyatlar sayfası yenilendi: kapsam seçici, karşılaştırma tablosu, açılır kapsam listeleri; bütçe cetvelinde top ve çizgi hizası; menü, footer ve hizmet sayfalarından link (3 dil) | M | COMPLETED |
 | TASK-134 | SEO: Proje sayfalarından ilgili bölge (web tasarım şehir) sayfasına iç link (3 dil); KKTC meta başlığına "Kıbrıs" | S | COMPLETED |
+| TASK-135 | GEO: kimlik bilgisi tutarlılığı (SSS proje sayıları portfolyodan hesaplanır), konum/KKTC cevabı ve yeni KKTC SSS'i (3 dil), Organization JSON-LD (adres, hizmet bölgesi, kuruluş yılı), llms.txt bölgeler ve İngilizce özet | S | COMPLETED |

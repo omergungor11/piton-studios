@@ -8,6 +8,7 @@ import { LOCATIONS, getLocationBySlug } from '@/lib/locations';
 import { SOLUTIONS, getSolutionBySlug, getSolutionsBySector } from '@/lib/solutions';
 import { getSectorBySlug, messageString, sectorFallbackTitle, sectorText } from '@/lib/sectors';
 import { absoluteUrl, breadcrumbJsonLd, organizationJsonLd, webPageJsonLd } from '@/lib/seo';
+import { fillFaqTokens } from '@/lib/faq-content';
 import { ARROW, projectHref, waLink, waProps } from '../sections';
 import ProjectCarousel, { type CarouselProject } from '../project-carousel';
 import { InnerShell, Label, carouselItems } from './shell';
@@ -309,7 +310,7 @@ export default async function LandingPage({ kind, slug }: { kind: LandingKind; s
                     <span>{f.q}</span>
                     <span className="inner-landing-faq__mark" aria-hidden="true"></span>
                   </summary>
-                  <p>{messageString(messages, ['faqItems', f.id, 'a'])}</p>
+                  <p>{fillFaqTokens(messageString(messages, ['faqItems', f.id, 'a']) ?? '')}</p>
                   <a className="text-link inner-landing-faq__more" href={`${faqPath}#faq-${f.id}`}>{t('readInFaq')} {ARROW}</a>
                 </details>
               ))}
