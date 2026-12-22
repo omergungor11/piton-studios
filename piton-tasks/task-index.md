@@ -262,3 +262,4 @@
 | TASK-133 | Fiyatlar sayfası yenilendi: kapsam seçici, karşılaştırma tablosu, açılır kapsam listeleri; bütçe cetvelinde top ve çizgi hizası; menü, footer ve hizmet sayfalarından link (3 dil) | M | COMPLETED |
 | TASK-134 | SEO: Proje sayfalarından ilgili bölge (web tasarım şehir) sayfasına iç link (3 dil); KKTC meta başlığına "Kıbrıs" | S | COMPLETED |
 | TASK-135 | GEO: kimlik bilgisi tutarlılığı (SSS proje sayıları portfolyodan hesaplanır), konum/KKTC cevabı ve yeni KKTC SSS'i (3 dil), Organization JSON-LD (adres, hizmet bölgesi, kuruluş yılı), llms.txt bölgeler ve İngilizce özet | S | COMPLETED |
+| TASK-136 | SSS sayfası menüye ve footer'a eklendi (3 dil); telefon menüsü kısa ekrana sığıyor, son satır kesilmiyor | S | COMPLETED |

@@ -57,6 +57,7 @@ export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav
     [getPathname({ locale, href: '/pricing' }), common('pricing')],
     [getPathname({ locale, href: '/projects' }), t('projects')],
     [getPathname({ locale, href: '/blog' }), t('blog')],
+    [getPathname({ locale, href: '/faq' }), common('faq')],
     [getPathname({ locale, href: '/contact' }), t('contact')],
   ];
   return (
@@ -208,6 +209,9 @@ export async function Footer() {
           <ul className="footer__quick-links" data-reveal="fade">
             <li>
               <Link href="/pricing" className="footer__link">{common('pricing')}</Link>
+            </li>
+            <li>
+              <Link href="/faq" className="footer__link">{common('faq')}</Link>
             </li>
             <li>
               <Link href="/terms" className="footer__link">{common('terms')}</Link>
