@@ -28,6 +28,11 @@ export function getLocationBySlug(slug: string): Location | undefined {
   return LOCATIONS.find((l) => l.slug === slug);
 }
 
+/** Projeye atif yapan bolge sayfalari — proje sayfasindan bolgeye ic link icin. */
+export function getLocationsByWork(workSlug: string): Location[] {
+  return LOCATIONS.filter((l) => l.workSlugs.includes(workSlug));
+}
+
 export function getAllLocationSlugs(): string[] {
   return LOCATIONS.map((l) => l.slug);
 }

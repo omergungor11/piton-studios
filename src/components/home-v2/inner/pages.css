@@ -112,14 +112,6 @@
 }
 
 /* ---------- Fiyatlar ---------- */
-.hv2 .inner-pages-aside {
-  margin: 0 0 0.5rem;
-  font-size: var(--type-small);
-  color: var(--muted);
-}
-.hv2 .inner-pages-roi {
-  margin-top: 1rem;
-}
 .hv2 .inner-pages-inline {
   color: inherit;
   text-decoration: underline;
@@ -135,12 +127,6 @@
   font-size: var(--type-small);
   line-height: 1.6;
   color: var(--muted);
-}
-.hv2 .inner-pages-priced .service__tags {
-  align-self: start;
-}
-.hv2 .inner-pages-priced .service__price {
-  font-size: var(--type-body);
 }
 
 .hv2 .inner-pages-links__lead {
