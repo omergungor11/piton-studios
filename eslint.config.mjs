@@ -20,6 +20,20 @@ const eslintConfig = defineConfig([
     files: ["**/*.cjs"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
+  // "_" onekli ad bilerek kullanilmayan anlamina gelir (imza uyumu, rest ile alan ayiklama).
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+          destructuredArrayIgnorePattern: "^_",
+        },
+      ],
+    },
+  },
   // /v2 prototipi: piton-v2/solv taslaginin dekompile edilmis runtime'i (~16K satir, tekil sistemler). Tipli yeniden yazim kapsam disi;
   // bu klasorde dosya basi `@ts-nocheck` ve eski stil kaliplari kabul edilir. Yeni kod (home-v2/*.ts(x)) kurallara tabidir.
   {

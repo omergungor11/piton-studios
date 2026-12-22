@@ -628,7 +628,7 @@
         "finance-customer-portal": "Secure Customer Portal for Finance Companies",
         "hotel-maintenance-care": "Season-Proof Maintenance for Hotel Sites",
         "real-estate-crm": "CRM for Real Estate Agencies",
-        "construction-erp": "ERP for Construction Companies",
+        "construction-erp": "Construction ERP Software",
         "manufacturing-erp": "ERP for Manufacturing Companies",
         "b2b-dealer-portal": "B2B Ordering Portal for Dealers",
         "restaurant-qr-ordering": "QR Menu & Ordering for Restaurants",
@@ -5380,10 +5380,10 @@
       "ctaText": "Don't let leads disappear into spreadsheets — let's talk about your real estate CRM."
     },
     "construction-erp": {
-      "title": "ERP for Construction Companies",
-      "metaTitle": "ERP for Construction Companies | Piton",
-      "metaDescription": "We build custom ERP systems unifying project, subcontractor, progress-payment, and material tracking for construction firms, scoped to your company's workflow.",
-      "intro": "A construction ERP shows which subcontractor is working on which project, what's owed based on completed progress, and how much material has gone to which site — all from one system. We don't have a construction-sector project at this scale yet; we adapt the production/dealer tracking from FurCRM and the stock/accounting back-office from Ambalaj Cini to a construction workflow.",
+      "title": "Construction ERP Software: Progress Payments, Subcontractors and Site Materials",
+      "metaTitle": "Construction ERP Software for Contractors | Piton",
+      "metaDescription": "Custom construction ERP software: project, subcontractor, progress-payment and site material tracking in one panel, scoped to your company's workflow.",
+      "intro": "Construction ERP software shows which subcontractor is working on which project, what's owed based on completed progress, and how much material has gone to which site — all from one system. We don't have a construction-sector project at this scale yet; we adapt the production/dealer tracking from FurCRM and the stock/accounting back-office from Ambalaj Cini to a construction workflow.",
       "bullets": {
         "1": "Project-level view — each site is tracked as its own record, with its own budget, progress, and assigned subcontractors.",
         "2": "Subcontractor management — which subcontractor took on which scope, at what price, and how much has been paid, on one screen.",
