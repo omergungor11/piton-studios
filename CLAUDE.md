@@ -82,7 +82,7 @@ Auto-memory index'i her session'da kendiliğinden gelir, aşağıdakiler gelmez:
 ## Fiyatlar
 
 - TR metinler TL, en/ru euro; kur 1 € = 45 ₺. Bantlar `messages/*.json` → `pricingPage`.
-- Bant değişirse `PRICING_UPDATED` (`pricing/page.tsx`) ve şu 5 yazı × 3 dil birlikte güncellenir: maliyet,
+- Bant değişirse `PRICING_UPDATED` (`src/lib/pricing.ts`) ve şu 5 yazı × 3 dil birlikte güncellenir: maliyet,
   ai-otomasyon-roi, nextjs-vs-wordpress, çok-dilli-site, e-ticaret-cro. Mobil uygulama ve aylık büyüme bantları blogda geçmez.
 - Bantlar kesin fiyat değildir; bilinçli olarak `Offer` / `AggregateOffer` şeması yok.
 
