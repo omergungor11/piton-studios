@@ -3403,7 +3403,7 @@
     },
     "where-are-you-located": {
       "q": "Where are you based, and which regions do you serve?",
-      "a": "Piton is an independent, fully remote studio based in Bozüyük, Bilecik, Turkey. It mainly builds websites, e-commerce stores, and custom software for businesses in North Cyprus (TRNC) and Turkey, and works with businesses abroad in the same way. No office visit is required: calls run over video and written communication.",
+      "a": "Piton is an independent studio based in Bozüyük, Bilecik, Turkey. It mainly builds websites, e-commerce stores, and custom software for businesses in North Cyprus (TRNC) and Turkey, and works with businesses abroad in the same way. Work runs remotely over video calls and written communication; clients in Turkey and North Cyprus can also meet in person when needed.",
       "detail": [
         "The team works in the Turkey time zone, but the project flow is not bound to it — discovery, design, and development steps are scheduled around the time difference, with calls set early or late when needed.",
         "For international clients, invoicing and payment are set up for international transfer and card payments; details are settled at the quote stage."
@@ -4032,7 +4032,7 @@
     },
     "remote-work": {
       "q": "Do you work remotely, or is an in-person meeting possible?",
-      "a": "We work fully remote — the studio is based in Turkey, and the whole process runs on video calls, written communication, and weekly previews. An in-person meeting can be considered on request when location allows, but that's not our standard, default way of working.",
+      "a": "We work remotely: the studio is based in Bozüyük, Turkey, and projects run on video calls, written communication, and weekly previews. Clients in Turkey and North Cyprus can meet us in person when needed; for clients in other countries the whole process runs online. Which meetings happen in person is agreed together during discovery.",
       "detail": [
         "During development, a working version is published live to a preview URL every week; what we ask of you is a short weekly look, not a long meeting chain or constantly asking for status — the process itself is already visible right there in the preview.",
         "That same rhythm continues after launch: a short monthly review call goes over the metrics together, and working remotely never reduces the frequency or quality of communication — it just changes the format and the channel used at that moment."

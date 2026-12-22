@@ -3378,7 +3378,7 @@
     },
     "where-are-you-located": {
       "q": "Nerede bulunuyorsunuz, hangi bölgelere hizmet veriyorsunuz?",
-      "a": "Piton, Bilecik Bozüyük merkezli, tamamen uzaktan çalışan bağımsız bir stüdyodur. Ağırlıklı olarak KKTC ve Türkiye'deki işletmelere web sitesi, e-ticaret ve özel yazılım hizmeti verir; yurt dışındaki işletmelerle de aynı düzende çalışır. Fiziksel ofis ziyareti şart değildir, görüşmeler görüntülü toplantı ve yazılı iletişimle yürütülür.",
+      "a": "Piton, Bilecik Bozüyük merkezli bağımsız bir stüdyodur. Ağırlıklı olarak KKTC ve Türkiye'deki işletmelere web sitesi, e-ticaret ve özel yazılım hizmeti verir; yurt dışındaki işletmelerle de aynı düzende çalışır. Süreç uzaktan yürür, görüntülü toplantı ve yazılı iletişimle ilerler; Türkiye ve KKTC'deki müşterilerle gerektiğinde yüz yüze de görüşülür.",
       "detail": [
         "Ekip Türkiye saat diliminde çalışır ama proje akışı buna bağlı değildir — keşif, tasarım ve geliştirme adımları zaman farkına göre planlanır, gerektiğinde erken ya da geç saatte görüşme ayarlanır.",
         "Yurt dışı müşteriler için fatura ve ödeme süreçleri uluslararası transfer ve kart ödemelerine uygun şekilde kurulur; detaylar teklif aşamasında netleştirilir."
@@ -4007,7 +4007,7 @@
     },
     "remote-work": {
       "q": "Uzaktan mı çalışıyorsunuz, yüz yüze görüşme mümkün mü?",
-      "a": "Tamamen uzaktan çalışıyoruz — stüdyo Türkiye merkezli ve tüm süreç video görüşme, yazılı iletişim ve haftalık önizleme üzerinden düzenli biçimde yürütülüyor. Yüz yüze görüşme talep üzerine ve konum uygun olduğunda ayrıca değerlendirilebilir, ancak bu bizim standart, varsayılan çalışma modelimiz değil.",
+      "a": "Süreç uzaktan yürüyor: stüdyo Bilecik Bozüyük merkezli ve iş video görüşme, yazılı iletişim ve haftalık önizleme üzerinden ilerliyor. Türkiye ve KKTC'deki müşterilerle gerektiğinde yüz yüze görüşme yapılıyor; diğer ülkelerdeki müşterilerle tüm süreç online yürüyor. Hangi görüşmenin yüz yüze olacağı keşif aşamasında birlikte kararlaştırılır.",
       "detail": [
         "Geliştirme aşamasında her hafta çalışan bir sürüm önizleme adresinde canlı olarak yayınlanır; sizden istenen şey haftada bir kısa bir bakış atmak, uzun bir toplantı zincirine katılmak ya da sürekli statü sormak değil, sürecin kendisi zaten önizleme adresinde açıkça görünür.",
         "Lansman sonrasında da bu ritim aynen devam ediyor: ayda bir kısa bir değerlendirme görüşmesiyle metrikleri birlikte gözden geçiriyoruz, uzaktan çalışma modeli iletişim sıklığını ya da kalitesini hiçbir şekilde azaltmıyor, sadece biçimini ve o an tercih edilen kanalını değiştiriyor."
