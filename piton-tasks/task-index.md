@@ -25,9 +25,10 @@
 | 18 | Anasayfa Vurguları & Proje Etkileşimi (TASK-089..093, 096..102, 107..112, 116, 119) | 20 | 20 | 0 | 0 | 0 |
 | 19 | Proje Sırası & Görünürlük (TASK-094..095, 103, 117..118, 120..122) | 8 | 8 | 0 | 0 | 0 |
 | 20 | Performans (TASK-104..106, 113..115, 123, 129) | 8 | 8 | 0 | 0 | 0 |
-| **Total** | | **123** | **122** | **0** | **0** | **0** |
+| 21 | site-v2 sonrası: Fiyatlar, Menü/Footer, SEO/GEO (TASK-130..136) | 7 | 7 | 0 | 0 | 0 |
+| **Total** | | **130** | **129** | **0** | **0** | **0** |
 
-**Progress**: 124/125 (TASK-075 teklif sihirbazı kullanıcı kararıyla REVERTED)
+**Progress**: 131/132 (TASK-075 teklif sihirbazı kullanıcı kararıyla REVERTED)
 
 > ⚠️ **Phase 0-1'de yanlis COMPLETED isaretli tasklar var.** 2026-07-29'da kod tabani
 > tarandiginda su tasklarin hicbir zaman uygulanmadigi tespit edildi. Duzeltilmis

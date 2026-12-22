@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-23 — SSS menüde (TASK-136)
+
+- SSS linki üst menüye (Blog ile İletişim arası) ve footer'a eklendi, 3 dil.
+- Telefon menüsü 7 satır oldu: satırlar kısa ekranda küçülür, alttaki e-posta ve sosyal linklere binmez. Listenin yuvarlak köşesi son satırı kesiyordu, düzeldi.
+
+## 2026-12-22 — Fiyatlar sayfası (TASK-133)
+
+- Sayfa yeniden kuruldu: kapsam seçici ("İşiniz ne tutar?"), beş paketlik karşılaştırma tablosu, açılır kapsam listeleri, bütçe seçici, aylık hizmetler ve otomasyon. Fiyat bantları değişmedi. Yönler: `piton-plans/site-v2/fiyatlar-yonleri/`.
+- Bütçe seçicide top çizgiden 48 piksele kadar kayıyordu, düzeldi. Yalnız bütçenin aralığına düştüğü işler yanar.
+- Fiyatlar menüye ve footer'a, "Fiyatınızı hesaplayın" dört hizmet sayfasına eklendi. Commit'lerde numara TASK-131 geçer.
+
+## 2026-12-22 — Footer iletişim butonları (TASK-130)
+
+- Footer'da e-postanın altına WhatsApp ve telefon butonları; alt çerçevedeki WhatsApp düğmesi ve logo büyütüldü.
+
 ## 2026-12-15 — Üç yeni konsept proje (TASK-127)
 
 - WORKS başına eklendi: Grail (#01, grail-app.com hareket çalışması; kurgusal Offpath uygulaması, marka ve içerik özgün), Apekon (#02, apekon.com), Futurist (#03, Futurist-IQ). Diğer projeler 04–68 olarak yeniden numaralandı.

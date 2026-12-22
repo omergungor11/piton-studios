@@ -1,5 +1,25 @@
 # Session Notes
 
+## 2026-12-22 / 23 — Footer, fiyatlar sayfası, SSS menüde (TASK-130, 133, 136)
+
+**Yapılanlar (üçü de canlıda, kullanıcı onayladı)**
+- Footer'a WhatsApp ve telefon butonları; alt çerçevede daha büyük WhatsApp ve logo.
+- Fiyatlar sayfası: üç yön HTML olarak sunuldu, B + C seçildi (kapsam seçici + tablo). Bütçe seçicideki top/çizgi kayması düzeldi.
+- SSS menüye ve footer'a girdi; telefon menüsü 7 satırda kısa ekrana sığıyor.
+- Son yayın `4516b31`: build 979 sayfa, lint 0 hata, content:check 0 sorun, Vercel success.
+
+**Yarım kalan:** yok.
+
+**Sıradaki (kullanıcıya söylendi, karar bekliyor)**
+- Telefon menüsündeki "Close", "Say hi", "Follow" üç dilde de İngilizce; `home-v2.css`'te CSS `content` olarak duruyor.
+- Production build'de ara sıra React #418 (hydration) uyarısı. Zamanlamaya bağlı: yerel 32 açılışta fiyatlar sayfası 7/16, diğer sayfalar 2/16. Neden bulunmadı; uyarı çıkınca sayfa çalışıyor.
+- Fiyat seçicideki ağırlıklar taslak: kapsam iki kat, diğerleri eşit. Gerçek tekliflerle uyuşmazsa `src/lib/pricing.ts`.
+
+**Dikkat**
+- `main`'e birden fazla oturum yazıyor: push'tan hemen önce fetch et, görev numarasını `origin/main`'deki listeden al (131 ve 135 çakıştı).
+- Telefon menüsü gerçek iPhone'da denenmedi, yalnız tarayıcıda telefon boyutlarında.
+- `next dev`, `next-env.d.ts`'i değiştirir; commit'e alma.
+
 ## 2026-10-10 — Mobil ilk ekran yükünü tamamlama (TASK-115)
 
 - Önceki oturumdan commit'lenmemiş TASK-115 değişiklikleri (mobil ilk boyama CSS'i, page-scoped stiller, hero q60) devralındı. Kullanıcı önce bu işin bitirilmesini seçti.

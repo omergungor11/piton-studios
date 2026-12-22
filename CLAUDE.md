@@ -28,6 +28,9 @@ pnpm build
 - Runtime DOM'u sınıf ve `data-*` ile bulur, kaydırmayı kendisi yönetir. Motorlu sayfada Lenis yok; site içi linkler düz
   `<a href>`. `id`, `data-reveal`, `data-surface-*` kullanımını mevcut sayfalardan aynen al.
 - Metinler: anasayfa `messages/*.json` → `homeV2`; iç sayfalar `src/messages/v2/<paket>/<dil>.json` → `v2<Paket>`.
+- Üst menü iki yerde ayrı yazılı: anasayfa `chrome.tsx`, iç sayfalar `inner/shell.tsx`; link eklerken ikisini de değiştir.
+  Telefon menüsünün satır yüksekliği `home-v2-site.css`'te 7 satıra göre hesaplanır, satır sayısı değişirse güncelle.
+- `home-v2.css`'te "Verbatim: do not edit" bölümleri var; düzeltmeler `home-v2-site.css`'e yazılır.
 - `/v2`, `/v2-kit`, `/projects-v2`, `/font-lab` yalnız geliştirme içindir.
 - Tasarım kararları ve iç sayfa kuralları: `piton-plans/site-v2/plan.md` ve `agent-brief-motor.md`. Tasarım işinden önce oku.
 - Müzik ve tık sesi lisans nedeniyle kapalı. Önceki canlı sürüm `canli-v1-son` etiketinde.
@@ -84,6 +87,8 @@ Auto-memory index'i her session'da kendiliğinden gelir, aşağıdakiler gelmez:
 - TR metinler TL, en/ru euro; kur 1 € = 45 ₺. Bantlar `messages/*.json` → `pricingPage`.
 - Bant değişirse `PRICING_UPDATED` (`src/lib/pricing.ts`) ve şu 5 yazı × 3 dil birlikte güncellenir: maliyet,
   ai-otomasyon-roi, nextjs-vs-wordpress, çok-dilli-site, e-ticaret-cro. Mobil uygulama ve aylık büyüme bantları blogda geçmez.
+- Fiyat sayfasındaki kapsam seçici bandı seçimlere göre daraltır; soru listesi ve ağırlıklar `src/lib/pricing.ts`'te.
+  `?is=<paket>` ile o iş seçili açılır (hizmet sayfalarındaki "Fiyatınızı hesaplayın").
 - Bantlar kesin fiyat değildir; bilinçli olarak `Offer` / `AggregateOffer` şeması yok.
 
 ## SEO ve GEO
