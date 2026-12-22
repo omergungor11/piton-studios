@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "blog": "Blog",
+    "pricing": "Fiyatlar"
+  },
+  "write": "WhatsApp’tan yazın",
+  "all": "Tüm projeler",
+  "services": {
+    "open": "Hizmetler",
+    "more": "Hizmeti inceleyin",
+    "price": "Fiyat bandı",
+    "ruler": {
+      "label": "Bütçe",
+      "title": "Bütçenizi çekin, neye yettiğini görün.",
+      "input": "Bütçeniz",
+      "fits": "Bu bütçeyle başlanabilir",
+      "start": "Bu bütçenin altında",
+      "none": "Bu bütçe için küçük bir kapsam konuşalım.",
+      "cta": "Bu bütçeyle teklif alın",
+      "message": "Merhaba, yaklaşık {budget} bütçem var. Uygun seçenekleri konuşmak istiyorum.",
+      "note": "Bantlar başlangıç aralığıdır; kesin fiyat kapsamla birlikte netleşir."
+    },
+    "end": "Nereden başlayalım? Birlikte konuşalım.",
+    "lede1": "{count} hizmet, tek ekip.",
+    "lede2": "Web sitesinden yapay zekâya, hepsi tek çizgide.",
+    "hintWide": "Kaydırın, şema yatay ilerler.",
+    "hintTall": "Aşağı kaydırın, çizgi sizinle ilerler.",
+    "skip": "Düz dizine geçin",
+    "map": "Şema",
+    "mapTitle": "Hizmet şeması",
+    "mapHint": "Bir düğüme tıklayın, ayrıntısı yandan açılır.",
+    "drawer": {
+      "scope": "Kapsam",
+      "stack": "Teknoloji yığını",
+      "detail": "Hizmet ayrıntısı",
+      "close": "Kapat"
+    },
+    "index": "Düz dizin",
+    "indexTitle": "Hepsi tek listede.",
+    "indexText": "Şemayı kullanmadan taramak için: {count} hizmetin tamamı, kısa açıklaması ve varsa fiyat bandıyla.",
+    "quote": "Kapsama göre teklif"
+  },
+  "projects": {
+    "location": "2021’den beri",
+    "statement": "Kimi müşteri işi, kimi konsept çalışma. Hangisi olduğunu hep yazarız.",
+    "open": "Projeler",
+    "index": "Dizin",
+    "indexTitle": "{count} iş, tek listede.",
+    "filter": "Alana göre filtrele",
+    "allAreas": "Hepsi",
+    "shown": "{count} proje gösteriliyor",
+    "end": "Sıradaki sizin projeniz olsun."
+  },
+  "about": {
+    "location": "KKTC ve Türkiye",
+    "statement": "Aklınızda bir fikir var. Biz onu yayına alıyoruz.",
+    "open": "Stüdyo",
+    "line1": "2021’den beri",
+    "line2": "aynı masada.",
+    "values": "Nasıl çalışırız",
+    "valuesTitle1": "Dört söz,",
+    "valuesTitle2": "her projede.",
+    "years": "Yıllar",
+    "yearsTitle": "İlk günden bugüne, yıl yıl",
+    "yearsNote": "Her yıldan birkaç iş. Tamamı projeler sayfasında.",
+    "more": "+{count} proje daha",
+    "areas": "Neler yaparız",
+    "areasTitle": "Altı alan, tek ekip.",
+    "clients": "Birlikte çalıştıklarımız",
+    "selection": "Seçki",
+    "title": "Hakkımızda",
+    "where": "Nerede",
+    "whereTitle": "Online çalışıyoruz.",
+    "whereText": "Ekip tamamen online çalışır: tanışma, tasarım onayı ve teslim aynı akışta, nerede olursanız olun. Test, yayın kontrolü ve raporlama gibi tekrar eden işlerin çoğunu kendi kurduğumuz otonom süreçler yürütür; ekibin zamanı tasarıma ve koda kalır. Siteler Türkçe, İngilizce ve Rusça yayınlanır.",
+    "clientsMore": "+{count} marka daha",
+    "all": "Tüm projeler",
+    "areaUnit": "proje",
+    "chart": "Yıllara göre proje"
+  }
+}

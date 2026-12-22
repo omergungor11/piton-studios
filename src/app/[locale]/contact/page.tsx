@@ -5,9 +5,9 @@ import { pickMessages } from "@/lib/pick-messages";
 import { buildPageMetadata, absoluteUrl, listingPageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/json-ld";
 import type { Locale } from "@/lib/site";
-import ContactPageClient from "./page-client";
+import ContactPage from "@/components/home-v2/inner/contact-page";
 
-const NAMESPACES = ["contact", "common"] as const;
+const NAMESPACES = ["contact", "common", "homeV2", "v2Inner", "v2InnerPages"] as const;
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -49,7 +49,7 @@ export default async function Page({ params }: Props) {
           ],
         })}
       />
-      <ContactPageClient />
+      <ContactPage />
     </NextIntlClientProvider>
   );
 }

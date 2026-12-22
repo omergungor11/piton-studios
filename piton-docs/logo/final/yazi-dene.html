@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton · p yerine kangal p (deneme)</title>
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../assets/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../assets/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../assets/Inter-latin.woff2) format("woff2"); }
+  body { margin: 0; background: #000; color: #f4f2ee; font: 15px/1.55 Inter, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 28px 120px; }
+  h1 { font: 300 52px/1 Outfit; letter-spacing: -.04em; margin: 0; }
+  .lede { color: rgba(244,242,238,.66); max-width: 72ch; }
+  section { display: grid; grid-template-columns: 300px 1fr; gap: 28px; padding: 40px 0; border-top: 1px solid rgba(244,242,238,.12); margin-top: 32px; }
+  h2 { font: 400 26px/1.1 Outfit; margin: 0; letter-spacing: -.02em; }
+  h2 small { font: 500 14px Inter; color: rgba(244,242,238,.6); margin-left: 6px; }
+  section p { color: rgba(244,242,238,.66); margin: 8px 0 0; }
+  .big { background: #0b0b0c; border-radius: 14px; padding: 56px 40px; display: grid; place-items: center; }
+  .big svg { width: min(620px, 100%); height: auto; }
+  .ctx { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .ctx > div { background: #0b0b0c; border-radius: 12px; padding: 16px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; }
+  .ctx .k { font-size: 12px; color: rgba(244,242,238,.6); }
+  .ctx .light { background: #f3f2ef; color: #111; } .ctx .light .k { color: rgba(0,0,0,.55); }
+  .bar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(244,242,238,.12); padding-bottom: 12px; }
+  .bar nav { font-size: 13px; color: rgba(244,242,238,.66); display: flex; gap: 16px; }
+  .sent { font: 300 30px/1.3 Outfit; letter-spacing: -.02em; }
+  .sent svg { height: .98em; width: auto; vertical-align: -0.22em; }
+</style></head>
+<body><div class="wrap">
+  <h1>p yerine kangal p</h1>
+  <p class="lede"><strong>Sonuç (2026-12-17):</strong> denendi, tercih edilmedi. Yazı logosu eskisi gibi kalır: kangal p işaret olarak ayrı, yanında Outfit 700 "piton" (sayfanın sonundaki karşılaştırma).</p>
+  <p class="lede">Yazı logosunda "p" harfi kangal p olur: [kangal p]iton. Düz metinde her zaman "piton" yazılır. Kangal p'nin gövde kalınlığı, x-yüksekliğine ölçeklenince Outfit 300'ün harf kalınlığına denk geliyor (sitenin başlıkları da Outfit 300). Kalınlaştıkça göbek daralıyor; sitedeki yazının ağırlığında (700) baş göbeğe hiç sığmıyor, o yüzden denemeler 300–500 arasında.</p>
+  <main id="m"></main>
+</div>
+<script type="module">
+import { makeSnake } from "../marks3.js";
+import { bezier, resample } from "../marks.js";
+const M = await (await fetch("./iton.json")).json();
+const K = 0.5523;
+
+// Yazı p'si: merkez çizgisi doğrudan yazı koordinatlarında (Outfit 170 birim, taban çizgisi y=154)
+function textP(w, { mode = "coil", tScale = 1, headK = 1.3, gapK = 0.62, descK = 1, wide = 0 }) {
+  const m = M[w], t = m.stem * tScale, [bx0, by0, bx1, by1] = m.pBox;
+  const x0 = bx0, right = bx1 + 1 + wide, top = 154 - by1 - 1.5, bot = 154 + 2, desc = 154 - by0 * descK + 3;
+  const sX = x0 + t / 2, yT = top + t / 2, yB = bot - t / 2, xR = right - t / 2, cx = (sX + xR) / 2, cy = (yT + yB) / 2, rx = xR - cx, ry = cy - yT;
+  const chain = [[sX, desc], [[sX, desc - 20], [sX, cy + 12], [sX, cy]], [[sX, cy - ry * K], [cx - rx * K, yT], [cx, yT]],
+    [[cx + rx * K, yT], [xR, cy - ry * K], [xR, cy]], [[xR, cy + ry * K], [cx + rx * K, yB], [cx, yB]]];
+  let head = t * headK;
+  if (mode === "coil") {
+    // İç kıvrım dış halkayla eş merkezli: alttan sola doğru içe sarılır, baş neredeyse düz bir yolla göbeğe uzanır
+    const rin = rx - t * (1 + gapK);
+    chain.push([[cx - rx * 0.55, yB], [cx - rin, cy + (yB - cy) * 0.62], [cx - rin, cy]]);
+    chain.push([[cx - rin, cy - rin * 0.55], [cx - rin * 0.45, cy - rin * 0.74], [cx + rin * 0.42, cy - rin * 0.58]]);
+  } else {
+    head = t * 1.12;
+    chain.push([[cx - rx * 0.45, yB], [sX + t * 1.9, yB], [sX + t * 1.32, yB]]);
+  }
+  const line = resample(bezier(chain, 900), 520);
+  return makeSnake(`TP${w}${mode}`, line, { body: t, swell: 0.03, tail: t * 3.4, tip: t * 0.22, head, neck: mode === "coil" ? 0.82 : 0.9, eyeSide: mode === "coil" ? 1 : 1 });
+}
+const iton = (w, x) => `<path transform="translate(${x} 0)" d="${M[w].iton}"/>`;
+// p'nin yerine kangal p; "iton" p'nin ilerlemesinden sonra başlar (700'de sitenin harf aralığı: i=112)
+const word = (w, sn, gapI) => {
+  const vbW = gapI + M[w].itonW + 4;
+  return `<svg viewBox="0 30 ${vbW.toFixed(1)} 166" fill="currentColor">${sn.withEye()}${iton(w, gapI)}</svg>`;
+};
+const V = [
+  { id: "Y1", name: "Outfit 300", note: "Kangal p doğal hâliyle: gövde kalınlığı harflerle aynı, baş göbekte. Sitenin başlıklarıyla aynı ağırlık; sakin ve zarif.", w: 300, o: { headK: 1.35 }, gap: 1.0 },
+  { id: "Y3", name: "Outfit 400", note: "Arada: harfler biraz daha dolgun; göbek bir tık geniş. Hem başlıkta hem küçük boyda dengeli.", w: 400, o: { headK: 1.18, gapK: 0.5, wide: 9 }, gap: 1.0 },
+  { id: "Y2", name: "Outfit 500", note: "Daha dolgun. Başın sığması için göbek harflerden biraz geniş; büyük boyda güçlü, küçükte göbek sıkışabilir.", w: 500, o: { headK: 1.1, gapK: 0.45, wide: 18 }, gap: 1.0 },
+];
+const html = V.map((v) => {
+  const sn = textP(v.w, v.o), gapI = M[v.w].pAdv * v.gap + (v.o.wide || 0), svg = word(v.w, sn, gapI);
+  return `<section><div><h2>${v.name}<small>${v.id}</small></h2><p>${v.note}</p></div><div>
+    <div class="big">${svg}</div>
+    <div class="ctx">
+      <div><span class="k">Site başlığı</span><div class="bar"><span style="height:30px;display:block">${svg.replace("<svg ", '<svg style="height:30px;width:auto" ')}</span><nav><span>Projeler</span><span>Hizmetler</span><span>İletişim</span></nav></div></div>
+      <div class="light"><span class="k">Açık zemin</span><div style="height:44px">${svg.replace("<svg ", '<svg style="height:44px;width:auto;color:#111" ')}</div></div>
+      <div><span class="k">Küçük: 18 px</span><div style="height:18px">${svg.replace("<svg ", '<svg style="height:18px;width:auto" ')}</div></div>
+    </div></div></section>`;
+}).join("");
+const ref = `<section><div><h2>Karşılaştırma<small>bugünkü</small></h2><p>İşaret ayrı, yanında "piton" yazısı (Outfit 700). Sitede şu an kullanılan düzen.</p></div><div><div class="big"><img src="svg/piton-yatay-beyaz.svg" style="width:min(620px,100%)" alt=""></div></div></section>`;
+document.getElementById("m").innerHTML = html + ref;
+window.__ready = true;
+</script></body></html>

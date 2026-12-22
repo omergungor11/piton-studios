@@ -1,22 +1,15 @@
-import '@/styles/blog.css';
-import '@/styles/page-scoped/blog-motion.css';
 import type { Metadata } from 'next';
-import type { CSSProperties } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { pickMessages } from '@/lib/pick-messages';
-import { Link } from '@/components/navigation/intent-link';
-import PageShell from '@/components/page-shell';
 import JsonLd from '@/components/json-ld';
-import SplitWords from '@/components/motion/split-words';
-import BlogPostList from '@/components/blog-post-list';
-import BlogPagination from '@/components/blog-pagination';
-import { getAllPosts, getAllTags, getPageCount, paginatePosts, slugifyTag } from '@/lib/blog';
+import BlogListPage from '@/components/home-v2/inner/blog-list-page';
+import { getAllPosts, getAllTags, getPageCount, paginatePosts } from '@/lib/blog';
 import { blogPageHref } from '@/lib/blog-links';
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, organizationJsonLd } from '@/lib/seo';
 import { SITE_URL, type Locale } from '@/lib/site';
 
-export const BLOG_NAMESPACES = ['blog', 'common'] as const;
+export const BLOG_NAMESPACES = ['common', 'homeV2', 'v2Inner'] as const;
 
 /** Blog listesinin tum sayfalarinda ortak govde — /blog ve /blog/sayfa/[page] ayni gorunur. */
 export default async function BlogIndexView({ locale, page }: { locale: Locale; page: number }) {
@@ -62,34 +55,7 @@ export default async function BlogIndexView({ locale, page }: { locale: Locale; 
         ]}
       />
 
-      <PageShell>
-        <section className="sp-hero">
-          <div className="sp-hero-eyebrow" data-reveal="fade-hero">{t('title')}</div>
-          <SplitWords as="h1" hero className="sp-hero-title" text={t('subtitle')} />
-          <p className="sp-hero-sub" data-reveal="fade-hero" style={{ '--reveal-delay': '180ms' } as CSSProperties}>
-            {t('postCount', { count: allPosts.length })}
-          </p>
-        </section>
-
-        {tags.length > 0 && (
-          <nav className="blog-tagbar" aria-label={t('tags')}>
-            {tags.map(({ tag, count }) => (
-              <Link
-                key={tag}
-                href={{ pathname: '/blog/tag/[tag]', params: { tag: slugifyTag(tag) } }}
-                className="blog-tag"
-                data-cursor="hover"
-              >
-                {tag} <span className="blog-tag-count">{count}</span>
-              </Link>
-            ))}
-          </nav>
-        )}
-
-        <BlogPostList posts={posts} locale={locale} showTags />
-
-        <BlogPagination page={page} totalPages={totalPages} hrefFor={blogPageHref} />
-      </PageShell>
+      <BlogListPage page={page} totalPages={totalPages} posts={posts} total={allPosts.length} tags={tags} hrefFor={blogPageHref} />
     </NextIntlClientProvider>
   );
 }

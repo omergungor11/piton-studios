@@ -1,0 +1,373 @@
+/* Anasayfaya taslağın üstüne eklenen parçalar: hero eylemleri, bölümü bilen WhatsApp, hizmet sahneleri,
+   proje nehri, muhatap. */
+
+/* Alt çerçevedeki WhatsApp düğmesi */
+.hv2 .frame__wa {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 40px;
+  color: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hv2 .frame__wa-topic {
+  display: block;
+  overflow: hidden;
+}
+.hv2 .frame__wa-topic > span {
+  display: block;
+}
+.hv2 .frame__wa svg {
+  flex: none;
+}
+.hv2 .frame__wa:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Sıvı cam düğmeler; ışığı runtime/chrome/glass-button.ts gezdirir */
+.hv2 .btn-white.btn-glass,
+.hv2 .btn-white.btn-glass:hover,
+.hv2 .btn-white.btn-glass:active {
+  --lit: 1;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0 1.875rem;
+  border: 0;
+  border-radius: 2rem;
+  overflow: hidden;
+  background:
+    radial-gradient(5.5rem 3.25rem at var(--lx, 20%) var(--ly, 0%), rgb(255 255 255 / calc(0.34 * var(--lit))), transparent 72%),
+    radial-gradient(70% 90% at 72% 118%, rgb(206 220 255 / calc(0.2 * var(--lit))), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / calc(0.17 * var(--lit))), rgb(255 255 255 / calc(0.05 * var(--lit))) 46%, rgb(255 255 255 / calc(0.11 * var(--lit))));
+  -webkit-backdrop-filter: blur(10px) saturate(1.7) brightness(1.25);
+  backdrop-filter: blur(10px) saturate(1.7) brightness(1.25);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.3),
+    inset 0 -6px 12px -6px rgb(255 255 255 / calc(0.28 * var(--lit))),
+    inset 0 0 14px rgb(255 255 255 / calc(0.07 * var(--lit))),
+    0 14px 34px -14px rgb(0 0 0 / 0.75);
+  color: #fafafa;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translate(var(--px, 0px), var(--py, 0px));
+  transition: scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hv2 .btn-white.btn-glass.btn-glass--quiet {
+  --lit: 0.4;
+}
+.hv2 .btn-white.btn-glass:active {
+  scale: 0.97;
+}
+/* Kenar: ışığın geldiği yerde parlak, karşısında ince bir yansıma. */
+.hv2 .btn-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.25px;
+  border-radius: inherit;
+  background: linear-gradient(
+    calc(155deg + var(--la, -33deg)),
+    rgb(255 255 255 / 0.95),
+    rgb(255 255 255 / 0.2) 32%,
+    rgb(255 255 255 / 0.08) 62%,
+    rgb(255 255 255 / 0.65)
+  );
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.hv2 .btn-glass:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Kürenin içindeki cümle */
+.hv2 .studio-description__text {
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.4vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.hv2 .studio-description__text span {
+  display: block;
+}
+
+.hv2 .service-slot {
+  display: block;
+  height: 100%;
+}
+
+/* Süreç ikonları */
+.hv2 .step-icon {
+  display: block;
+  width: clamp(5.5rem, 8vw, 8rem);
+  height: auto;
+  margin: 0 0 1.5rem -0.25rem;
+  overflow: visible;
+}
+.hv2 .step-icon__line {
+  fill: none;
+  stroke: #fafafa;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.6;
+  transition:
+    stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--k) * 0.09s),
+    opacity 0.4s;
+}
+.hv2 .step-icon__facet {
+  fill: #fafafa;
+  opacity: 0;
+  transition: opacity 0.5s calc(var(--k) * 0.08s);
+}
+.hv2 .about-step.is-seen .step-icon__line,
+.hv2 .about-step.is-active .step-icon__line,
+.hv2.reduce-motion .step-icon__line {
+  stroke-dashoffset: 0;
+}
+.hv2 .about-step.is-active .step-icon__line {
+  opacity: 1;
+}
+.hv2 .about-step.is-active .step-icon__facet {
+  opacity: calc(0.34 - var(--k) * 0.075);
+}
+
+/* Hero eylemleri */
+.hv2 .hero__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+.hv2 .hero--statement .hero__title {
+  max-width: 21ch;
+}
+@media screen and (min-width: 768px) {
+  /* Başlık kürenin soluna sığsın */
+  .hv2 [data-orb-lift] .hero__title {
+    max-width: 17ch;
+  }
+}
+.hv2 .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  pointer-events: auto;
+}
+
+/* Hizmetler: sayacın yerinde hizmetin kendi çizimi, aynı rulo hareketiyle */
+.hv2 .services__aside {
+  position: relative;
+  top: auto;
+}
+/* Açık satırın hizası; runtime/sections/service-follow.ts yazar. */
+.hv2 .services__scenes {
+  translate: 0 var(--follow, 0);
+}
+.hv2 .services__scenes {
+  display: block;
+  font-size: inherit;
+  letter-spacing: 0;
+}
+.hv2 .services__scenes .services__digits {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--media-radius);
+  mix-blend-mode: screen;
+  mask: radial-gradient(farthest-side, #000 62%, transparent);
+}
+.hv2 .services__scenes .services__digits > span {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+.hv2 .services__scenes .services__digits svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hv2 .service__price {
+  margin: 0.75rem 0 0;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .service__price span {
+  margin-right: 0.5rem;
+  color: var(--muted);
+}
+.hv2 .service__more {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+/* Proje nehri */
+.hv2 .river {
+  overflow: clip;
+}
+.hv2 .river__title {
+  margin: 0;
+  font-size: clamp(4rem, 13vw, 14rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.hv2 .river__box {
+  position: relative;
+  height: min(64vh, 46rem);
+  margin: -1rem calc(var(--frame-inset) * -1) 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hv2 .river__box.is-over {
+  cursor: pointer;
+}
+.hv2 .river__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hv2 .river__label {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.hv2 .river__label span + span {
+  color: var(--muted);
+}
+.hv2 .river__box.is-over .river__label {
+  opacity: 1;
+}
+.hv2 .river__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: 2.5rem;
+}
+.hv2 .river__statement {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.hv2 .services__foot {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+}
+.hv2 .services__foot span {
+  margin-left: 0.6em;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .river__foot .text-link {
+  white-space: nowrap;
+}
+
+/* Muhatap */
+.hv2 .persona {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 2rem;
+  min-height: 100svh;
+}
+.hv2 .persona__copy {
+  padding-bottom: clamp(5rem, 14vh, 9rem);
+}
+.hv2 .persona__statement {
+  max-width: 15ch;
+}
+.hv2 .persona__sign {
+  margin-top: 2rem;
+  color: var(--muted);
+}
+.hv2 .persona__sign p {
+  margin: 0.25rem 0 0;
+}
+.hv2 .persona__sign .persona__name {
+  color: var(--white);
+  font-size: 1.25rem;
+}
+.hv2 .persona__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+}
+.hv2 .persona__figure {
+  align-self: stretch;
+  min-height: min(84svh, 52rem);
+}
+
+@media screen and (max-width: 899px) {
+  .hv2 .frame__wa-topic {
+    display: none;
+  }
+  .hv2 .frame__wa {
+    justify-content: center;
+    width: 40px;
+  }
+  .hv2 .service__more {
+    justify-self: start;
+  }
+  .hv2 .river__box {
+    height: 46vh;
+    margin-top: 0;
+  }
+  .hv2 .persona {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .hv2 .persona__copy {
+    padding-bottom: 0;
+  }
+  .hv2 .persona__figure {
+    min-height: 62svh;
+  }
+}
+
+/* Projeler bölümünün sonu: tüm projelere geçiş */
+.hv2 .products__all {
+  display: flex;
+  justify-content: center;
+  margin: calc(var(--section-pad, clamp(6rem, 16vh, 11rem)) * -0.45) 0 0;
+  padding: 0 var(--frame-inset-end) clamp(4rem, 10vh, 7rem);
+}
+.hv2 .products__all span {
+  margin-left: 0.6em;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (max-width: 767px) {
+  .hv2 .about__pin--stage {
+    padding-top: 7.5rem;
+  }
+}

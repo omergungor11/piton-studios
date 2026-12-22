@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Satır 02 · Proje üçlüsü (metin · mobil · masaüstü)</title>
+<link rel="stylesheet" href="cihaz.css">
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #2a2a2c; }
+  /* Bir satır = bir proje. Tek tuval 3 × 1080×1440; sonra üçe kesilir: sol metin, orta mobil, sağ masaüstü. */
+  .stage { position: relative; width: 3240px; height: 1440px; overflow: hidden; background: #000; color: #f4f2ee;
+    -webkit-font-smoothing: antialiased; margin-bottom: 8px; --x: 98px; }
+  .bg { position: absolute; inset: -80px; background-size: cover; background-position: center top; filter: blur(60px) brightness(.34) saturate(1.2); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72) 0, rgba(0,0,0,.35) 1080px, rgba(0,0,0,0) 1700px); }
+  .lk { position: absolute; left: var(--x); top: 64px; height: 46px; }
+  .cap { position: absolute; top: 72px; font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+
+  /* Sol: metin */
+  .txt { position: absolute; left: var(--x); width: 884px; bottom: 150px; }
+  .kind { font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .ttl { font: 300 104px/1 Outfit; letter-spacing: -.04em; margin-top: 18px; }
+  .sum { font: 300 46px/1.18 Outfit; letter-spacing: -.02em; margin-top: 34px; max-width: 17em; }
+  .sum span { display: block; color: rgba(244,242,238,.42); }
+  .ttl span { display: block; color: rgba(244,242,238,.42); }
+  .feat { margin-top: 56px; border-top: 1px solid rgba(244,242,238,.22); }
+  .feat div { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 400 30px Inter; }
+  .feat svg { width: 40px; height: 40px; flex: none; fill: none; stroke: #f4f2ee; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .feat small { margin-left: auto; font: 400 24px Inter; color: rgba(244,242,238,.5); }
+  .url { position: absolute; left: var(--x); bottom: 72px; font: 400 24px Inter; color: rgba(244,242,238,.5); }
+  .url i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; margin-right: 14px; }
+
+  /* Görsel karelerde isteğe bağlı alt yazı (p.alt): düz yazı, kutu yok */
+  .alt { position: absolute; bottom: 84px; width: 1080px; text-align: center; font: 300 43px/1.2 Outfit; letter-spacing: -.02em; }
+  .alt span { color: rgba(244,242,238,.5); }
+
+  /* Orta: telefon, ekran 430 px (kaynak boyutu, büyütme yok) */
+  .stage .iphone { position: absolute; font-size: 4.6px; left: 1390px; top: 250px; }
+  /* Sağ: MacBook, ekran 805 px (1440 px kaynak küçülür) */
+  .stage .macbook { position: absolute; font-size: 9.8px; left: 2210px; top: 400px; }
+  /* Dört telefonlu satır (p.tel): orta karede üçlü, ortadaki önde; sağ karede tek */
+  .stage .iphone.t0 { font-size: 3.5px; left: 1100px; top: 410px; } .stage .iphone.t1 { font-size: 4.3px; left: 1405px; top: 280px; z-index: 2; }
+  .stage .iphone.t2 { font-size: 3.5px; left: 1790px; top: 410px; } .stage .iphone.t3 { left: 2470px; }
+</style></head>
+<body><div id="all"></div>
+<script>
+  const I = { // 24×24 çizgi ikonlar
+    map: '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.4 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>',
+    lang: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"/>',
+    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
+    box: '<path d="M3.500 7.500 12 3l8.500 4.500v9L12 21l-8.500-4.500z"/><path d="M3.500 7.500 12 12l8.500-4.500M12 12v9"/>',
+    chart: '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    bed: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7h12v3"/>',
+    code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/>',
+    play: '<circle cx="12" cy="12" r="8.500"/><path d="M10 8.500v7l6-3.500z"/>',
+    phone: '<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    sepet: '<path d="M3 4h3l2.5 11h9.5l2-8H7"/><circle cx="10" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',
+    fiyat: '<path d="M12 3v18M16 7.5c-.8-1.2-2.200-1.800-4-1.800-2.400 0-4 1.100-4 2.800 0 4 8 2 8 6 0 1.700-1.600 2.800-4 2.800-1.900 0-3.400-.7-4.200-2"/>',
+    kisi: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.4-6 7-6s6.400 2 7 6"/>',
+  };
+  // Metinler sitedeki proje özetlerinden; özellikler vaka metni ve özetlerden. Rakam yok.
+  const P = [
+    { slug: "nexos-investment", sektor: "Gayrimenkul", kind: "Web uygulaması · Emlak", ttl: "Nexos Investment",
+      sum: "Emlak ilanları tek panelden yönetilir. <span>Teklif dosyası anında hazırlanır.</span>",
+      feat: [["map", "İlanlar harita üzerinde", ""], ["lang", "Yabancı yatırımcıya beş dil", "tr · en · ru · de · fa"], ["doc", "Teklif dosyası anında hazır", "PDF veya PowerPoint"]] },
+    { slug: "ambalaj-cini", sektor: "E-ticaret", kind: "E-ticaret · Ambalaj", ttl: "Ambalaj Cini",
+      sum: "Ambalaj ve temizlik ürünleri online. <span>Tüm iş tek ekrandan yönetilir.</span>",
+      feat: [["card", "Müşteri kartla ödeme yapar", ""], ["box", "Sipariş ve kargo takibi", "stok ve fatura da burada"], ["chart", "Reklamlarla %30 büyüme", "Google ve Facebook"]] },
+    { slug: "sammys-hotel", sektor: "Otelcilik", kind: "Web tasarım · Otel", ttl: "Sammys Hotel",
+      sum: "Butik otel için rezervasyon sitesi. <span>Misafir odasını siteden ayırtır.</span>",
+      feat: [["cal", "Rezervasyon talebi alınır", "tarih ve oda seçimiyle"], ["bed", "Odalar fotoğrafla tanıtılır", ""], ["lang", "Turist kendi dilinde okur", ""]] },
+    { slug: "radyo-juke", sektor: "Medya", kind: "Web uygulaması · Yayın", ttl: "Radyo Juke",
+      sum: "Online radyo platformu. <span>Canlı yayın entegrasyonu özel kodlandı.</span>",
+      feat: [["play", "Canlı yayın", "özel entegrasyon"], ["cal", "Program rehberi", ""], ["chat", "Dinleyici etkileşimi", "sosyal paylaşım"]] },
+    { slug: "alp-sigorta", sektor: "Sigorta", kind: "Kurumsal site · Sigorta", ttl: "Alp Sigorta",
+      sum: "Sigorta hizmetleri tek sitede. <span>Müşteri size kolayca ulaşır.</span>",
+      feat: [["doc", "Sigorta türleri tek listede", ""], ["chat", "Teklif siteden istenir", ""], ["search", "Müşteriye bilgi sayfaları", ""]] },
+    { slug: "horizonte", sektor: "Gayrimenkul", kind: "Konsept çalışma · Konut projesi", ttl: "Horizonte",
+      sum: "Villa projesi için konsept site. <span>Alıcı evi gezer gibi seçer.</span>",
+      feat: [["map", "Konutlar genel planda", "tıklayıp seçilir"], ["bed", "Her konutta kat planı", "54 ayrı sayfa"], ["search", "Oda ve kata göre süzme", ""]] },
+    { slug: "karga", sektor: "Fotoğraf", kind: "Konsept çalışma · Fotoğrafçı portfolyosu", ttl: "Karga",
+      sum: "Fotoğrafçı için konsept portfolyo. <span>İş ilk bakışta anlatılıyor.</span>",
+      feat: [["search", "Çekimler türe göre süzülür", "moda, spor, film"], ["doc", "Her çekimin kendi sayfası", "12 çalışma"], ["chat", "Çekim talebi sayfası", "e-posta ve telefon"]] },
+    { slug: "jefferson", sektor: "Spor", kind: "Konsept çalışma · Sporcu sitesi", ttl: "Jefferson",
+      sum: "Sporcu için konsept site. <span>Kariyeri kaydırdıkça anlatıyor.</span>",
+      feat: [["chart", "Kariyer rakamları tek yerde", ""], ["play", "Maç anları galerisi", "sürükleyerek gezilir"], ["doc", "Saha dışı işlere ayrı sayfa", ""]] },
+    { slug: "grail", sektor: "Mobil uygulama", kind: "Konsept çalışma · Uygulama tanıtım sitesi", ttl: "Grail",
+      sum: "Uygulama için konsept tanıtım sitesi. <span>Kaydırdıkça uygulamayı anlatıyor.</span>",
+      feat: [["phone", "Uygulama telefonda gösterilir", ""], ["doc", "Özellikler bölüm bölüm", "sekiz bölüm"], ["chat", "Kayıt düğmesi hep görünür", ""]] },
+    { slug: "futurist", sektor: "Danışmanlık", kind: "Konsept çalışma · Yapay zekâ danışmanlığı", ttl: "Futurist",
+      sum: "Danışmanlık firması için konsept site. <span>Ne yaptığınız ilk bakışta belli.</span>",
+      feat: [["chart", "Dört hizmet tek bakışta", "süreç, strateji, içerik"], ["card", "Örnek işler sayfası", "grafikli"], ["chat", "Proje görüşmesi formu", "iletişim sayfasında"]] },
+    { slug: "kabizzu", sektor: "Mimarlık", kind: "Konsept çalışma · Mimarlık ve iç mekân", ttl: "Kabizzu",
+      sum: "Mimarlık stüdyosu için konsept site. <span>Mekân, kaydırdıkça geziliyor.</span>",
+      feat: [["play", "Açılışta fotoğraflar kapağa dönüşür", ""], ["bed", "Dört mekân yan yana gezilir", "kaydırarak"], ["phone", "Telefonda da aynı akış", ""]] },
+    // Konu satırı, proje düzeninde: ekranlar FurCRM canlı demosundan (ekran/fur-crm-cek.mjs). ts = başlık boyutu, alt = iki görsel karenin alt yazısı.
+    { slug: "fur-crm", sektor: "Tek program", kind: "Müşteri ve ödeme takibi", ttl: "Ahmet Bey ne aldı,<br>ne ödedi? <span>Defteri aramayın.</span>", ts: 92,
+      sum: "Müşteriyi açarsınız; aldığı, ödediği ve kalanı karşınızda. <span>Taksitle sattıysanız planı da orada.</span>",
+      feat: [["kisi", "Toplam alışveriş ve ödenen tutar", ""], ["cal", "Taksit planı, ödenenler işaretli", ""], ["doc", "Teklif, sipariş ve fatura tek listede", ""]],
+      alt: ["Taksit planı cebinizde. <span>Ödenen işaretli.</span>", "Ne aldı, ne ödedi, ne kaldı. <span>Tek ekranda.</span>"] },
+    // Konu satırı, proje düzeninde: ekranlar Ambalaj Cini mağazasının YEREL sürümünden (aday/satis-c/cek.mjs; mağaza açılınca yeniden çek).
+    { slug: "satis", sektor: "Online satış", kind: "Online satış, Ambalaj Cini mağazası", ttl: "Dükkânı kapattınız,<br>sipariş durdu mu? <span>Durmasın.</span>", ts: 92,
+      sum: "Müşteri akşam evinden ürüne bakar, fiyatı görür, sepete atar. <span>Dükkânın açılmasını beklemez.</span>",
+      feat: [["box", "Fiyat ve stok durumu ürün sayfasında", ""], ["sepet", "Adedi seçin, sepete ekleyin", ""], ["fiyat", "Sepette toplam tutar hemen görünür", ""]],
+      alt: ["Ürün sayfasında fiyat, stok <span>ve Sepete Ekle.</span>", "Sepette adet ve <span>toplam tek ekranda.</span>"] },
+    // Konu satırı, proje düzeninde: ekranlar 3 Monkey Burger House canlı sitesinden (aday/menu-c/cek.mjs).
+    { slug: "menu", sektor: "Menü", kind: "Restoran menüsü, 3 Monkey Burger House", ttl: "Menünüz telefonda<br>okunuyor mu? <span>Okunsun.</span>", ts: 92,
+      sum: "Müşteri gelmeden menüye bakar. Burgerin içinde ne var, yazıyla okur; <span>fotoğrafı büyütmekle uğraşmaz.</span>",
+      feat: [["doc", "Her ürünün içindekiler altında yazar", ""], ["search", "Burger, tavuk, yan ürün ayrı bölümde", ""], ["phone", "Telefon numarası ilk ekranda", ""]],
+      alt: ["Menü telefonda. <span>Büyütmeden okunur.</span>", "İlk ekranda burger, <span>menü ve telefon.</span>"] },
+    // Konu satırı: tel = dört telefon (orta karede üçlü: sol, orta, sağ; sağ karede tek). Zemini ızgarada telefon ekranı duvarı (satirlar.html "mduvar").
+    { slug: "mobil", sektor: "Mobil", kind: "Konsept çalışmalar, telefon görünümü", ttl: "Uygulama mı lazım, <span>telefonda iyi<br>açılan site mi?</span>", ts: 92,
+      sum: "Müşteri bir şey indirmez. Linke basar, telefonunda açılır; <span>odayı ayırtır, siparişi verir.</span>",
+      feat: [["chat", "İndirme yok, linke basınca açılır", ""], ["phone", "Telefon ekranı için ayrıca tasarlanır", ""], ["search", "Menü ve düğmeler parmağa göre", ""]],
+      tel: ["apekon", "karga", "31-for-31", "velair-experience"],
+      alt: ["Üçü de site. <span>İndirmeden açılır.</span>", "Aynı site, <span>telefon ekranında.</span>"] },
+    // Konu satırı, cihazsız (tel boş): zemini ızgarada fotoğraf (satirlar.html "foto"; Brett Sayles, pexels.com/photo/4508751, Pexels lisansı).
+    { slug: "bulut", sektor: "Yedek", kind: "Kayıtlarınız nerede duruyor?", ttl: "Bilgisayar bozulursa<br>kayıtlar gider mi? <span>Gitmesin.</span>", ts: 92,
+      sum: "Müşteri listesi, fatura, sipariş tek bilgisayarda durmasın. <span>Kayıtlar korunan bir merkezde durur, siz her yerden açarsınız.</span>",
+      feat: [["doc", "Bilgisayar bozulsa da kayıt yerinde", ""], ["phone", "Dükkândan, evden, telefondan açılır", ""], ["cal", "Yedeği kendiliğinden alınır", ""]],
+      tel: [], alt: ["Kayıtlar <span>böyle bir yerde durur.</span>", "Dükkân kapansa da <span>kayıtlar açık.</span>"] },
+    // Yapay zekâ satırları, cihazsız, zemin fotoğraf (Pexels lisansı): danisma 5721013, rag 37605911, model 17489150 (aday/<ad>-c/foto/).
+    { slug: "danisma", sektor: "Danışmanlık", kind: "Yapay zekâ danışmanlığı", ttl: "Yapay zekâ işinize<br>yarar mı? <span>Önce bakalım.</span>", ts: 92,
+      sum: "Her işe yapay zekâ gerekmez. <span>Nerede zaman kazandırır, nerede para israfı; önce onu çıkarırız.</span>",
+      feat: [["search", "İşinizde nereye uyar, birlikte bakılır", ""], ["chart", "Maliyeti ve getirisi hesaplanır", ""], ["doc", "Adım adım yol haritası yazılır", ""]],
+      tel: [], alt: ["Önce işinizi <span>dinleriz.</span>", "Gerekmiyorsa <span>gerekmiyor deriz.</span>"] },
+    { slug: "rag", sektor: "Firma bilgisi", kind: "Firmanızı bilen yapay zekâ", ttl: "Yapay zekâ sizin<br>dosyalarınızı bilmiyor. <span>Öğretelim.</span>", ts: 92,
+      sum: "Fiyat listesi, sözleşme, ürün kataloğu. <span>Soruyu sizin belgelerinizden cevaplar.</span>",
+      feat: [["doc", "Belgeleriniz yapay zekâya bağlanır", ""], ["search", "Cevap sizin kayıtlarınızdan gelir", ""], ["chat", "Çalışan sorar, dosya aramakla uğraşmaz", ""]],
+      tel: [], alt: ["Belgeler <span>sizin sisteminizde.</span>", "Sorarsınız, <span>kaynağıyla cevaplar.</span>"] },
+    { slug: "model", sektor: "Özel model", kind: "Firmanıza özel çalışan model", ttl: "Bilgileriniz dışarı<br>çıkmasın mı? <span>Model sizde çalışsın.</span>", ts: 92,
+      sum: "Yapay zekâ sizin makinenizde çalışır. <span>Müşteri bilgisi, teklif, sözleşme içeride kalır.</span>",
+      feat: [["box", "Model sizin sunucunuza kurulur", ""], ["doc", "Veri dışarıya gönderilmez", ""], ["chat", "Ekibiniz her zamanki gibi sorar", ""]],
+      tel: [], alt: ["Sunucu <span>sizin ofisinizde.</span>", "Veri <span>içeride kalır.</span>"] },
+  ];
+  document.getElementById("all").innerHTML = P.map((p) => `
+  <div class="stage" data-id="proje-${p.slug}">
+    <div class="bg" style="background-image:url(assets/ekran/${p.tel ? p.tel[1] : p.slug}.webp)"></div><div class="shade"></div>
+    <img class="lk" src="assets/piton-yatay-beyaz.svg" alt="piton">
+    <span class="cap" style="left:${1080 - 98}px; transform:translateX(-100%)">${p.sektor}</span>
+    <div class="txt"><div class="kind">${p.kind}</div><div class="ttl"${p.ts ? ` style="font-size:${p.ts}px"` : ""}>${p.ttl}</div><div class="sum">${p.sum}</div>
+      <div class="feat">${p.feat.map(([i, a, b]) => `<div><svg viewBox="0 0 24 24">${I[i]}</svg>${a}<small>${b}</small></div>`).join("")}</div></div>
+    <div class="url"><i></i>pitonstudios.com</div>
+    ${p.tel ? p.tel.map((s, i) => `<div class="iphone t${i}"><img src="assets/ekran/${s}-m.webp" alt=""><div class="gloss"></div></div>`).join("") : `<div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
+    <div class="macbook"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>`}
+    ${(p.alt || []).map((t, i) => `<div class="alt" style="left:${(i + 1) * 1080}px">${t}</div>`).join("")}
+  </div>`).join("");
+  // ?seffaf=1: kendi zemini olmadan çizer; dokuzluk blok zemini üstüne bindirmek için (kapak/satirlar.html?z=blok)
+  if (new URLSearchParams(location.search).has("seffaf")) document.head.insertAdjacentHTML("beforeend", "<style>html, body, .stage { background: transparent !important } .stage .bg, .stage .shade { display: none }</style>");
+</script></body></html>

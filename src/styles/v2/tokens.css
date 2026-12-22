@@ -1,0 +1,97 @@
+/* site-v2 token'ları. Hepsi `.v2` kökünde (components/v2/v2-shell.tsx) ve `--v2-` önekli:
+   eski sayfa CSS'i (globals.css :root --ink, --muted ...) ile çakışmaz, dışarı da sızmaz.
+   Görsel kaynak: anasayfa /v2 (home-v2.css) ve piton-plans/site-v2/ic-sayfalar.html. */
+
+.v2 {
+  /* Renk: siyah ve kırık beyaz tam genişlik yüzeyler; kırmızı yalnız tek bir vurgu için. */
+  --v2-night: #0a0a0a;
+  --v2-night-2: #151515;
+  --v2-paper: #f7f6f4;
+  --v2-white: #fafafa;
+  --v2-ink: #121212;
+  --v2-red: #c4202f;
+
+  /* Yazı: Outfit başlık, Inter gövde. /ru için yığın aşağıda değişir. */
+  --v2-font-display: var(--v2-f-outfit), var(--v2-f-outfit-ext), ui-sans-serif, system-ui, sans-serif;
+  --v2-font-body: var(--v2-f-inter), var(--v2-f-inter-ext), var(--v2-f-inter-cyr), ui-sans-serif, system-ui, sans-serif;
+  --v2-font-mark: var(--v2-f-outfit), ui-sans-serif, sans-serif;
+
+  /* Ölçek: kök font-size'a bağlı değil (globals.css html 15px), px/vw clamp. */
+  --v2-t-label: 12px;
+  --v2-t-small: 14px;
+  --v2-t-body: clamp(16px, 0.95rem + 0.25vw, 18px);
+  --v2-t-lead: clamp(19px, 1.6vw, 26px);
+  --v2-t-title: clamp(24px, 2.4vw, 40px);
+  --v2-t-heading: clamp(32px, 4.4vw, 64px);
+  --v2-t-display: clamp(40px, 6.4vw, 92px);
+  --v2-t-display-lg: clamp(44px, 7.4vw, 124px);
+  --v2-t-giant: clamp(96px, 14vw, 208px);
+
+  --v2-track-display: -0.04em;
+  --v2-track-heading: -0.035em;
+  --v2-track-title: -0.03em;
+  --v2-track-label: 0.08em;
+
+  /* Yerleşim: çerçeve içi boşluk anasayfayla aynı (20px, geniş ekranda 40px). */
+  --v2-inset: 20px;
+  --v2-gutter: clamp(20px, 2.8vw, 40px);
+  --v2-section-y: clamp(96px, 11vw, 176px);
+  --v2-frame-h: 44px;
+  --v2-header-clear: calc(var(--v2-inset) + 96px);
+  --v2-radius-sheet: clamp(18px, 1.8vw, 28px);
+  --v2-radius-media: 14px;
+  --v2-measure: 62ch;
+
+  /* Hareket: anasayfanın eğrileri. */
+  --v2-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --v2-ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --v2-dur-fast: 200ms;
+  --v2-dur-med: 400ms;
+  --v2-dur-slow: 700ms;
+
+  /* Yüzeye bağlı renkler (koyu varsayılan). Bileşenler yalnız bunları kullanır. */
+  --v2-bg: var(--v2-night);
+  --v2-fg: var(--v2-white);
+  --v2-fg-muted: rgba(250, 250, 250, 0.58);
+  --v2-fg-faint: rgba(250, 250, 250, 0.32);
+  --v2-line: rgba(250, 250, 250, 0.14);
+  --v2-raise: var(--v2-night-2);
+}
+
+@media (min-width: 1441px) {
+  .v2 {
+    --v2-inset: 40px;
+  }
+}
+
+/* /ru: Outfit/Inter dosyalarında Kiril yok. Başlıkta Onest (geometrik, Kiril'i özgün), gövdede Inter Kiril.
+   Onest Outfit'ten biraz daha geniş; izleme bir tık açılır. */
+.v2:lang(ru) {
+  --v2-font-display: var(--v2-f-onest), ui-sans-serif, system-ui, sans-serif;
+  --v2-track-display: -0.03em;
+  --v2-track-heading: -0.028em;
+  --v2-track-title: -0.022em;
+  /* Rusça sözcükler ~%30 daha uzun ve Onest daha geniş: büyük başlıklar bir kademe küçük. */
+  --v2-t-display: clamp(34px, 5.2vw, 76px);
+  --v2-t-display-lg: clamp(36px, 5.6vw, 96px);
+}
+
+/* Açık yüzey (Surface tone="light", proje kartları ...): aynı değişkenler, ters değerler. */
+.v2 .v2-tone-light,
+.v2 [data-v2-surface='light'] {
+  --v2-bg: var(--v2-paper);
+  --v2-fg: var(--v2-ink);
+  --v2-fg-muted: rgba(18, 18, 18, 0.62);
+  --v2-fg-faint: rgba(18, 18, 18, 0.34);
+  --v2-line: rgba(18, 18, 18, 0.14);
+  --v2-raise: #ecebe8;
+}
+
+.v2 [data-v2-surface='dark'] {
+  --v2-bg: var(--v2-night);
+  --v2-fg: var(--v2-white);
+  --v2-fg-muted: rgba(250, 250, 250, 0.58);
+  --v2-fg-faint: rgba(250, 250, 250, 0.32);
+  --v2-line: rgba(250, 250, 250, 0.14);
+  --v2-raise: var(--v2-night-2);
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>07 · Karar · 3 Uygulama</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  /* kapak: dağılan küre sağda, kenardan taşıyor; başlık altta */
+  .cover .scene { inset: auto; width: 1080px; height: 1350px; left: 333px; top: -175px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 68%, transparent 80%), linear-gradient(to right, transparent 0, #000 14%, #000 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 68%, transparent 80%), linear-gradient(to right, transparent 0, #000 14%, #000 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .cover .copy { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  .cover .copy p { margin-top: 26px; max-width: 26ch; }
+  .story.cover .scene { width: 907px; height: 1134px; left: 407px; top: -27px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 76%, transparent 88%), linear-gradient(to right, transparent 0, #000 16%, #000 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 76%, transparent 88%), linear-gradient(to right, transparent 0, #000 16%, #000 100%); }
+  .story.cover .copy { bottom: calc(var(--bottom) + 110px); }
+
+  /* ortak: dolu nokta = PWA, boş halka = native */
+  .mk { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #f4f2ee; flex: none; }
+  .mk.o { background: #000; border: 2px solid #f4f2ee; }
+  .s2 .head, .s3 .head { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .s2 .note { position: absolute; left: var(--x); top: 300px; z-index: 3; }
+  .chart { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .q { position: absolute; left: 156px; width: 480px; z-index: 3; }
+  .yes { position: absolute; left: 664px; font: 400 24px/1 Inter; color: var(--ink-2); z-index: 3; }
+  .out { position: absolute; right: var(--x); text-align: right; z-index: 3; }
+  .no-l { position: absolute; left: 134px; font: 400 24px/1 Inter; color: var(--ink-2); z-index: 3; }
+  .final { position: absolute; left: 156px; right: var(--x); z-index: 3; }
+  .final p { margin-top: 14px; max-width: 720px; }
+  .legend { position: absolute; left: var(--x); top: 1184px; display: flex; gap: 44px; align-items: center; font: 400 24px/1 Inter; color: var(--ink-2); z-index: 3; }
+  .legend span { display: inline-flex; align-items: center; gap: 14px; }
+  .legend .mk { width: 22px; height: 22px; }
+  .legend b { font-weight: 400; }
+
+  /* s3 iletişim */
+  .s3 .mail { position: absolute; left: var(--x); top: 470px; z-index: 3; }
+  .s3 .url { position: absolute; left: var(--x); top: 588px; color: var(--ink-2); z-index: 3; }
+  .s3 .sub { position: absolute; left: var(--x); top: 680px; max-width: 24ch; z-index: 3; }
+  .s3 .dome { position: absolute; left: 150px; top: 700px; width: 1080px; height: 1350px; z-index: 1;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 20%, #000 26%), linear-gradient(to right, transparent 0, #000 14%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, transparent 20%, #000 26%), linear-gradient(to right, transparent 0, #000 14%, #000 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .s3 .dome img { width: 1080px; height: 1350px; }
+</style>
+</head>
+<body>
+
+  <div class="post cover" data-id="3-uygulama-s1">
+    <img class="scene" src="../../satir-01-v2/assets/dokulen-feed.jpg" alt="">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">PWA mı,<br><span class="later">native uygulama mı?</span></h1>
+      <p class="t-body dim">Mobil ürün için iki yol. Hangisinin size uyduğunu kaydırarak görün.</p>
+    </div>
+    <div class="foot"><span class="no">07</span><span>Karar</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s2" data-id="3-uygulama-s2">
+    <svg class="chart" viewBox="0 0 1080 1350" aria-hidden="true">
+      <!-- omurga -->
+      <path d="M110 470 V1010" stroke="rgba(244,242,238,.68)" stroke-width="1.5" fill="none"/>
+      <!-- evet dalları -->
+      <g stroke="rgba(244,242,238,.68)" stroke-width="1.5" fill="none"><path d="M664 470 H956"/><path d="M664 760 H956"/></g>
+      <!-- düğümler -->
+      <g fill="#000" stroke="#f4f2ee" stroke-width="1.6"><circle cx="110" cy="470" r="8"/><circle cx="110" cy="760" r="8"/></g>
+      <g fill="#000" stroke="#f4f2ee" stroke-width="2"><circle cx="969" cy="470" r="13"/><circle cx="969" cy="760" r="13"/></g>
+      <circle cx="110" cy="1010" r="13" fill="#f4f2ee"/>
+    </svg>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+    <div class="head"><h2 class="t-h1">Karar <span class="later">donanımda başlar.</span></h2></div>
+    <p class="t-small dim note">Yukarıdan aşağı okuyun.</p>
+
+    <div class="q t-h3" style="top:448px">Bluetooth, NFC, gelişmiş kamera ya da arka planda sürekli konum gerekiyor mu?</div>
+    <div class="yes" style="top:430px">Evet</div>
+    <div class="out t-h3" style="top:496px">Native uygulama</div>
+    <div class="no-l" style="top:652px">Hayır</div>
+
+    <div class="q t-h3" style="top:738px">Ağır grafik işleme gerekiyor ya da mağazada “gerçek uygulama” görünmek şart mı?</div>
+    <div class="yes" style="top:720px">Evet</div>
+    <div class="out t-h3" style="top:786px">Native uygulama</div>
+    <div class="no-l" style="top:930px">Hayır</div>
+
+    <div class="final" style="top:982px"><h3 class="t-h2">PWA ile başlayın.</h3><p class="t-small dim">Tek kod tabanı, mağaza onayı beklemeden güncelleme. Gerçek talep görününce native’e geçilebilir.</p></div>
+
+    <div class="legend"><span><i class="mk"></i><b>PWA</b></span><span><i class="mk o"></i><b>Native</b></span></div>
+    <div class="foot"><span class="no">07</span><span>Karar</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s3" data-id="3-uygulama-s3">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+    <div class="head"><h2 class="t-h1">Hangi tarafa düştüğünüzü <span class="later">birlikte görelim.</span></h2></div>
+    <div class="dome"><img src="../../satir-01-v2/assets/dokulen-feed.jpg" alt=""></div>
+    <p class="t-h1 mail">hi@pitonstudios.com</p>
+    <p class="t-h3 url">pitonstudios.com</p>
+    <p class="t-body dim sub">Projenizi anlatın, ihtiyacı birlikte netleştirelim.</p>
+    <div class="foot"><span class="no">07</span><span>Karar</span></div>
+  </div>
+
+  <div class="post story cover" data-id="3-uygulama-story">
+    <img class="scene" src="../../satir-01-v2/assets/dokulen-feed.jpg" alt="">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">PWA mı,<br><span class="later">native uygulama mı?</span></h1>
+      <p class="t-body dim">Karşılaştırma profildeki gönderide.</p>
+    </div>
+    <div class="foot"><span class="no">07</span><span>Karar</span></div>
+  </div>
+</body>
+</html>

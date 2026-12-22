@@ -1,0 +1,144 @@
+{
+  "sections": {
+    "overview": "Proje",
+    "screens": "Her ekran",
+    "case": "Vaka"
+  },
+  "lensAlt": "{title}: ana sayfa",
+  "phoneAlt": "{title}: telefon görünümü",
+  "screensTitle": "Tek site, her ekran",
+  "screensText": "Masaüstünde ve telefonda aynı site: tasarım ekran genişliğine göre yeniden dizilir.",
+  "layersTitle": "Görünen yüzün altında",
+  "layersText": "Ekranda görünenin altında çalışan üç teknik karar.",
+  "moreHighlights": "Diğer teknik kararlar",
+  "prevProject": "Önceki proje",
+  "allProjects": "Tüm projeler",
+  "layers": {
+    "gel-gez-gor": [
+      {
+        "i": 2,
+        "title": "Sosyal medya görselleri"
+      },
+      {
+        "i": 1,
+        "title": "WhatsApp bildirimi"
+      },
+      {
+        "i": 0,
+        "title": "Trend ilan tespiti"
+      }
+    ],
+    "nexos-investment": [
+      {
+        "i": 0,
+        "title": "İnteraktif harita"
+      },
+      {
+        "i": 1,
+        "title": "Otomatik teklif üretimi"
+      },
+      {
+        "i": 4,
+        "title": "PWA desteği"
+      }
+    ],
+    "ambalaj-cini": [
+      {
+        "i": 0,
+        "title": "Ödeme ve kargo"
+      },
+      {
+        "i": 2,
+        "title": "Sunucuda fiyat hesabı"
+      },
+      {
+        "i": 1,
+        "title": "Yönetim paneli güvenliği"
+      }
+    ],
+    "odeme-takip-botu": [
+      {
+        "i": 1,
+        "title": "Telegram hatırlatmaları"
+      },
+      {
+        "i": 0,
+        "title": "Taksit planı otomasyonu"
+      },
+      {
+        "i": 2,
+        "title": "Tekrarsız bildirim"
+      }
+    ],
+    "holly-trader": [
+      {
+        "i": 3,
+        "title": "Strateji motoru"
+      },
+      {
+        "i": 0,
+        "title": "Sunucuda risk denetimi"
+      },
+      {
+        "i": 2,
+        "title": "Arka plan kuyrukları"
+      }
+    ],
+    "fur-crm": [
+      {
+        "i": 5,
+        "title": "Özet paneli"
+      },
+      {
+        "i": 1,
+        "title": "Tek belge modeli"
+      },
+      {
+        "i": 0,
+        "title": "Mobilyaya özel ürün varyantı"
+      }
+    ],
+    "velair-experience": [
+      {
+        "i": 0,
+        "title": "Tarayıcıda üretilen uçak"
+      },
+      {
+        "i": 1,
+        "title": "Tek ilerleme değeri"
+      },
+      {
+        "i": 2,
+        "title": "Talep üzerine render"
+      }
+    ],
+    "kabizzu": [
+      {
+        "i": 2,
+        "title": "Yatay mekân sahnesi"
+      },
+      {
+        "i": 1,
+        "title": "Kurgulu açılış"
+      },
+      {
+        "i": 0,
+        "title": "Framework ve build adımı yok"
+      }
+    ],
+    "3monkeys-bozuyuk": [
+      {
+        "i": 0,
+        "title": "Altı fotoğraf katmanı"
+      },
+      {
+        "i": 1,
+        "title": "WebGL duman"
+      },
+      {
+        "i": 3,
+        "title": "JavaScript'siz içerik"
+      }
+    ]
+  }
+}

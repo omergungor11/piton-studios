@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>1 · Soru</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  .copy { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  .copy p { margin-top: 26px; max-width: 30ch; }
+
+  /* s1 kapak: eksik yamalı küre yukarıda, başlık altta */
+  .cover .scene { transform: translateY(-135px); object-position: 50% 40%; -webkit-mask-image: linear-gradient(to bottom,#000 80%,transparent); }
+  .cover .copy { bottom: calc(var(--bottom) + 92px); }
+  .story.cover .scene { inset: 0 auto auto 0; width: 1080px; height: 1350px; object-fit: fill; transform-origin: 540px 672px; transform: translateY(-330px) scale(.9);
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%); }
+  .story.cover .copy { bottom: 750px; }
+
+  /* s2 imza: iki sütunlu karşılaştırma */
+  .s2 svg { position: absolute; inset: 0; width: 1080px; height: 1350px; z-index: 2; }
+  .s2 .card { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+  .s2 .bar { fill: rgba(244,242,238,.16); }
+  .s2 .bar.hi { fill: rgba(244,242,238,.62); }
+  .s2 .bar.ans { fill: rgba(244,242,238,.46); }
+  .s2 .sep { stroke: var(--hair); stroke-width: 1.5; }
+  .s2 .chip { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+  .s2 .mk { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+  .s2 .you { fill: var(--red); }
+  .s2 .hd { position: absolute; top: 150px; z-index: 3; }
+  .s2 .hd.l { left: var(--x); } .s2 .hd.r { left: 560px; }
+  .s2 .cap { position: absolute; top: 926px; width: 380px; z-index: 3; color: var(--ink-2); }
+  .s2 .cap.l { left: 98px; } .s2 .cap.r { left: 560px; }
+  .s2 .head { bottom: calc(var(--bottom) + 92px); }
+
+  /* s3 köprü: yaması eksik kürenin yakın planı */
+  .s3 .scene { transform-origin: 0 0; transform: translate(-522px,-960px) scale(2); width: 1080px; height: 1350px; object-fit: fill; }
+  .s3 .top { position: absolute; inset: 0 0 auto 0; height: 240px; background: linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,0)); }
+  .s3 .copy { bottom: calc(var(--bottom) + 92px); }
+  .s3 .copy p { max-width: 26ch; }
+</style>
+</head>
+<body>
+  <div class="post cover" data-id="1-soru-s1">
+    <img class="scene" src="../../satir-01-v2/assets/eksik-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Müşteriniz artık<br><span class="later">yapay zekâya<br>da soruyor.</span></h1>
+      <p class="t-body dim">Soru aynı, cevabın geldiği yer değişti.</p>
+    </div>
+    <div class="foot"><span class="no">04</span><span>Arama</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s2" data-id="1-soru-s2">
+    <svg viewBox="0 0 1080 1350" aria-hidden="true">
+      <rect class="card" x="98" y="220" width="422" height="680" rx="14"/>
+      <rect class="card" x="560" y="220" width="422" height="680" rx="14"/>
+      <g>
+<g transform="translate(0,0)"><rect class="bar" x="126" y="252" width="110" height="8" rx="4"/><rect class="bar hi" x="126" y="276" width="300" height="12" rx="6"/><rect class="bar" x="126" y="304" width="360" height="8" rx="4"/><rect class="bar" x="126" y="324" width="250" height="8" rx="4"/></g>
+<g transform="translate(0,106)"><rect class="bar" x="126" y="252" width="140" height="8" rx="4"/><rect class="bar hi" x="126" y="276" width="260" height="12" rx="6"/><rect class="bar" x="126" y="304" width="360" height="8" rx="4"/><rect class="bar" x="126" y="324" width="300" height="8" rx="4"/></g>
+<g transform="translate(0,212)"><rect class="bar" x="126" y="252" width="100" height="8" rx="4"/><rect class="bar hi" x="126" y="276" width="330" height="12" rx="6"/><rect class="bar" x="126" y="304" width="340" height="8" rx="4"/><rect class="bar" x="126" y="324" width="210" height="8" rx="4"/></g>
+<g transform="translate(0,318)"><rect class="bar" x="126" y="252" width="130" height="8" rx="4"/><rect class="bar hi" x="126" y="276" width="280" height="12" rx="6"/><rect class="bar" x="126" y="304" width="360" height="8" rx="4"/><rect class="bar" x="126" y="324" width="270" height="8" rx="4"/></g>
+<g transform="translate(0,424)"><rect class="bar" x="126" y="252" width="120" height="8" rx="4"/><rect class="bar hi" x="126" y="276" width="310" height="12" rx="6"/><rect class="bar" x="126" y="304" width="350" height="8" rx="4"/><rect class="bar" x="126" y="324" width="230" height="8" rx="4"/></g>
+<g transform="translate(0,530)"><rect class="bar" x="126" y="252" width="110" height="8" rx="4"/><rect class="bar hi" x="126" y="276" width="290" height="12" rx="6"/><rect class="bar" x="126" y="304" width="340" height="8" rx="4"/><rect class="bar" x="126" y="324" width="260" height="8" rx="4"/></g>
+</g>
+      <g>
+<rect class="bar ans" x="588" y="256" width="366" height="9" rx="4.5"/>
+<rect class="bar ans" x="588" y="286" width="340" height="9" rx="4.5"/>
+<rect class="bar ans" x="588" y="316" width="366" height="9" rx="4.5"/>
+<rect class="bar ans" x="588" y="346" width="300" height="9" rx="4.5"/>
+<rect class="bar ans" x="588" y="376" width="352" height="9" rx="4.5"/>
+<rect class="bar ans" x="588" y="406" width="330" height="9" rx="4.5"/>
+<rect class="bar ans" x="588" y="436" width="220" height="9" rx="4.5"/>
+<line class="sep" x1="588" y1="500" x2="954" y2="500"/>
+<rect class="chip" x="588" y="560" width="366" height="72" rx="12"/><circle class="mk" cx="620" cy="596" r="9"/><rect class="bar" x="650" y="592" width="190" height="8" rx="4"/>
+<rect class="chip" x="588" y="664" width="366" height="72" rx="12"/><circle class="you" cx="620" cy="700" r="9"/><rect class="bar hi" x="650" y="696" width="150" height="8" rx="4"/>
+<rect class="chip" x="588" y="768" width="366" height="72" rx="12"/><circle class="mk" cx="620" cy="804" r="9"/><rect class="bar" x="650" y="800" width="210" height="8" rx="4"/>
+</g>
+    </svg>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+    <span class="t-note" style="position:absolute;right:154px;top:689px;z-index:3;color:var(--ink)">siz</span>
+    <div class="hd l t-h3">Klasik arama</div><div class="hd r t-h3">Yapay zekâ cevabı</div>
+    <div class="cap l t-small">Bağlantı listesi: sıra yarışı.</div>
+    <div class="cap r t-small">Tek cevap: kaynak seçimi. Kırmızı nokta: kaynak olarak siz.</div>
+    <div class="copy head"><h2 class="t-h2">Listede yer aramak yerine,<br><span class="later">cevabın kaynağı olmak.</span></h2></div>
+    <div class="foot"><span class="no">04</span><span>Arama</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s3" data-id="1-soru-s3">
+    <img class="scene" src="../../satir-01-v2/assets/eksik-feed.jpg" alt="">
+    <div class="veil-bottom"></div><div class="top"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+    <div class="copy">
+      <h2 class="t-display">Sitenizi artık<br><span class="later">iki okuyucu okuyor.</span></h2>
+      <p class="t-body dim">İnsanlar ve yapay zekâ. Sıradaki gönderide ikincisini anlatıyoruz.</p>
+    </div>
+    <div class="foot"><span class="no">04</span><span>Arama</span></div>
+  </div>
+
+  <div class="post story cover" data-id="1-soru-story">
+    <img class="scene" src="../../satir-01-v2/assets/eksik-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">Müşteriniz<br><span class="later">yapay zekâya<br>da soruyor.</span></h1>
+      <p class="t-body dim">Aramanın yeni hâli profildeki gönderide.</p>
+    </div>
+    <div class="foot"><span class="no">04</span><span>Arama</span></div>
+  </div>
+</body>
+</html>

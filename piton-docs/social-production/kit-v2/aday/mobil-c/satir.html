@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Aday · Mobil (telefon ekranı duvarı, üçlü telefon, tek telefon)</title>
+<link rel="stylesheet" href="../../satir-02/cihaz.css">
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #2a2a2c; }
+  /* Düzen proje satırıyla aynı (satir-02/proje-uclu.html); yeni öğeler: zeminde telefon ekranı duvarı, orta karede üçlü telefon.
+     Ekranların hepsi kendi işlerimizin telefondaki site görünümü (public/assets/previews/mobile). Mobil uygulama ekranı yok. */
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #060607; color: #f4f2ee; -webkit-font-smoothing: antialiased; --x: 98px; }
+  /* Duvar: dikey şeritler, biri yukarı biri aşağı kaymış (akış hissi), hafif eğik */
+  .wall { position: absolute; left: 50%; top: 50%; display: flex; gap: 22px; transform: translate(-50%, -50%) rotate(-8deg); filter: brightness(.36) saturate(.85); }
+  .col { display: flex; flex-direction: column; gap: 22px; flex: none; }
+  .col:nth-child(odd) { transform: translateY(-150px); } .col:nth-child(even) { transform: translateY(90px); }
+  .card { width: 212px; height: 457px; border-radius: 22px; overflow: hidden; background: #0e0e0f; box-shadow: inset 0 0 0 1px rgba(244,242,238,.10); }
+  .card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.94) 0, rgba(0,0,0,.84) 900px, rgba(0,0,0,.2) 1500px, rgba(0,0,0,0) 2000px), linear-gradient(0deg, rgba(0,0,0,.86) 0, rgba(0,0,0,.6) 190px, rgba(0,0,0,0) 420px); }
+  .lk { position: absolute; left: var(--x); top: 64px; height: 46px; }
+  .not { position: absolute; top: 72px; font: 400 26px Outfit; color: rgba(244,242,238,.68); left: 982px; transform: translateX(-100%); white-space: nowrap; }
+  .txt { position: absolute; left: var(--x); width: 884px; bottom: 150px; }
+  .kind { font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .ttl { font: 300 84px/1.04 Outfit; letter-spacing: -.04em; margin-top: 18px; }
+  .ttl span { display: block; color: rgba(244,242,238,.42); }
+  .sum { font: 300 40px/1.22 Outfit; letter-spacing: -.02em; margin-top: 34px; max-width: 21.5em; }
+  .feat { margin-top: 50px; border-top: 1px solid rgba(244,242,238,.22); }
+  .feat div { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 400 30px Inter; }
+  .feat svg { width: 40px; height: 40px; flex: none; fill: none; stroke: #f4f2ee; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .feat small { margin-left: auto; font: 400 24px Inter; color: rgba(244,242,238,.5); }
+  .url { position: absolute; left: var(--x); bottom: 72px; font: 400 24px Inter; color: rgba(244,242,238,.5); }
+  .url i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; margin-right: 14px; }
+  /* Orta kare: üçlü telefon (ortadaki önde ve büyük) */
+  .stage .iphone { position: absolute; }
+  .p-l { font-size: 3.5px; left: 1100px; top: 290px; }
+  .p-c { font-size: 4.3px; left: 1405px; top: 160px; z-index: 2; }
+  .p-r { font-size: 3.5px; left: 1790px; top: 290px; }
+  /* Sağ kare: tek telefon (yayında ekranı video olur) */
+  .p-s { font-size: 4.6px; left: 2470px; top: 130px; }
+  .alt { position: absolute; bottom: 78px; width: 1080px; text-align: center; font: 300 40px/1.2 Outfit; letter-spacing: -.02em; }
+  .alt span { color: rgba(244,242,238,.5); }
+</style></head>
+<body>
+<div class="stage" data-id="satir-mobil-c">
+  <div class="wall" id="wall"></div><div class="shade"></div>
+  <img class="lk" src="../../satir-02/assets/piton-yatay-beyaz.svg" alt="piton">
+  <span class="not">Mobil</span>
+  <div class="txt" id="txt"></div>
+  <div class="url"><i></i>pitonstudios.com</div>
+  <div class="iphone p-l"><img src="/satir-02/assets/ekran/apekon-m.webp" alt=""><div class="gloss"></div></div>
+  <div class="iphone p-r"><img src="/satir-02/assets/ekran/31-for-31-m.webp" alt=""><div class="gloss"></div></div>
+  <div class="iphone p-c"><img src="/satir-02/assets/ekran/karga-m.webp" alt=""><div class="gloss"></div></div>
+  <div class="iphone p-s"><img src="/satir-02/assets/ekran/velair-experience-m.webp" alt=""><div class="gloss"></div></div>
+  <div class="alt" style="left:1080px" id="a1"></div>
+  <div class="alt" style="left:2160px" id="a2"></div>
+</div>
+<script>
+  // Duvar: gerçek kişi yüzü ya da başka marka logosu taşıyan işler yok (galeri.html ile aynı kural).
+  const W = ["karga", "nexos-investment", "apekon", "horizonte", "ambalaj-cini", "futurist", "velair-experience", "alp-sigorta", "grail", "kabizzu", "sammys-hotel", "fur-crm", "daily-food", "cinetic", "evolve", "naiben", "neuneu", "31-for-31", "mindloop", "veldara", "lithos", "securify", "vanguard", "virginia-ice-cream", "3monkeys-bozuyuk"];
+  const wall = document.getElementById("wall");
+  for (let c = 0; c < 17; c++) wall.insertAdjacentHTML("beforeend", `<div class="col">${[0, 1, 2, 3, 4].map((r) => `<div class="card"><img src="/satir-02/assets/ekran/${W[(c * 7 + r * 3) % W.length]}-m.webp" alt=""></div>`).join("")}</div>`);
+  const IK = { link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>', tel: '<rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/>', par: '<path d="M9 11V5.500a1.500 1.500 0 0 1 3 0V11m0-1.500a1.500 1.500 0 0 1 3 0V11m0-.5a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.900-2.600L5 14.500a1.500 1.500 0 0 1 2.500-1.700L9 14.500"/>' };
+  const feat = [["link", "İndirme yok, linke basınca açılır", ""], ["tel", "Telefon ekranı için ayrıca tasarlanır", ""], ["par", "Menü ve düğmeler parmağa göre", ""]];
+  document.getElementById("txt").innerHTML = `<div class="kind">Konsept çalışmalar, telefon görünümü</div><div class="ttl">Uygulama mı lazım, <span>telefonda iyi<br>açılan site mi?</span></div><div class="sum">Müşteri bir şey indirmez. Linke basar, telefonunda açılır; odayı ayırtır, siparişi verir.</div><div class="feat">${feat.map(([i, t, s]) => `<div><svg viewBox="0 0 24 24">${IK[i]}</svg>${t}<small>${s}</small></div>`).join("")}</div>`;
+  document.getElementById("a1").innerHTML = "Üçü de site. <span>İndirmeden açılır.</span>";
+  document.getElementById("a2").innerHTML = "Aynı site, <span>telefon ekranında.</span>";
+</script>
+</body></html>

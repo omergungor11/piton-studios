@@ -1,0 +1,30 @@
+{
+  "id": "ornek-proje",
+  "series": "Seçili işler",
+  "formats": [
+    "feed45",
+    "story"
+  ],
+  "caption": "Nexos Investment için sıfırdan bir emlak ilan ve yönetim sistemi kurduk: harita, çok dil ve ilan verisinden otomatik teklif üretimi tek panelde.\n\npitonstudios.com",
+  "alt": [
+    "Nexos Investment emlak platformunun masaüstü ve mobil ekranları; üstte proje adı ve kısa açıklama."
+  ],
+  "slides": [
+    {
+      "template": "project",
+      "name": "Nexos Investment",
+      "sector": "Gayrimenkul",
+      "year": "2026",
+      "title": "İlan, harita ve teklif *tek sistemde.*",
+      "summary": "Harita, çok dil ve ilan verisinden otomatik PDF teklif üretimi.",
+      "tags": [
+        "Web uygulaması",
+        "Yönetim paneli",
+        "Çok dilli"
+      ],
+      "desktop": "/assets/previews/desktop/nexos-investment.webp",
+      "mobile": "/assets/previews/mobile/nexos-investment.webp"
+    }
+  ],
+  "layout": "piton"
+}

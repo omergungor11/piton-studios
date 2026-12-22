@@ -1,0 +1,20 @@
+{
+  "contact": {
+    "title": "Let's talk about your project.",
+    "lead": "Tell us briefly what you want to build. We usually reply within 24 hours.",
+    "emailNote": "Fastest way to reach us",
+    "whatsappNote": "Quick first chat",
+    "phoneNote": "Call on weekdays",
+    "studioNote": "We work remotely",
+    "channels": "Ways to reach us",
+    "socials": "Our accounts",
+    "formTitle": "Write to us",
+    "required": "Required",
+    "projectsTitle": "Would you rather see our work first?",
+    "projectsCta": "See projects"
+  },
+  "pricing": {
+    "packagesTitle": "Project packages",
+    "factorsAside": "Factors"
+  }
+}

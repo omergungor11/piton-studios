@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { ReactLenis, useLenis } from 'lenis/react';
+import { useIsHomeV2 } from '@/components/home-v2/not-on-v2';
 
 /**
  * Lenis yumusak kaydirma (plan: piton-plans/motion-plan.md).
@@ -13,6 +14,8 @@ import { ReactLenis, useLenis } from 'lenis/react';
  * - Kendi icinde kaydirilan alanlar `data-lenis-prevent` ile isaretlenir (mega menu, mobil menu).
  */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
+  // /v2 (dev-only prototip) kendi Lenis'ini kurar (components/home-v2/runtime); iki kaydirma dongusu cakismasin.
+  if (useIsHomeV2()) return <>{children}</>;
   return (
     <ReactLenis
       root

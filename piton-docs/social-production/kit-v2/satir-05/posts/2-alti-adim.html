@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>05 · Stüdyo · 2 Altı adım</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  /* kapak: tipografi üstte, şekil alta taşıyor */
+  .cover .scene { inset: auto; width: 1728px; height: 2160px; left: -270px; top: -101px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%, #000 100%); }
+  .cover .copy { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .cover .copy h1 { font-size: 92px; line-height: 1; }
+  .cover .copy p { margin-top: 36px; max-width: 24ch; }
+  .story.cover .scene { width: 1080px; height: 1350px; left: 40px; top: -160px;
+    -webkit-mask-image: radial-gradient(ellipse 50% 46% at 52% 51%, #000 50%, transparent 98%); mask-image: radial-gradient(ellipse 50% 46% at 52% 51%, #000 50%, transparent 98%); }
+  .story.cover .copy { top: auto; bottom: calc(var(--bottom) + 110px); }
+  .story.cover .copy h1 { font-size: 88px; }
+
+  /* zaman çizgisi */
+  .tl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .s2 .head { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .step { position: absolute; left: var(--x); width: 800px; z-index: 3; }
+  .step .row { display: flex; align-items: baseline; gap: 22px; }
+  .step .n { font: 400 24px/1 Outfit; letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; width: 34px; }
+  .step p { margin-top: 12px; padding-left: 56px; max-width: 700px; }
+  .s3 .close { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+</style>
+</head>
+<body>
+
+  <div class="post cover" data-id="2-alti-adim-s1">
+    <img class="scene" src="../../satir-01-v2/assets/sekil-feed.jpg" alt="">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Belirsizlik yok:<br><span class="later">altı adımda fikirden yayına.</span></h1>
+      <p class="t-body dim">Her projede aynı akışı izliyoruz.</p>
+    </div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s2" data-id="2-alti-adim-s2">
+    <svg class="tl" viewBox="0 0 1080 1350" aria-hidden="true">
+      <g fill="none" stroke="rgba(244,242,238,.22)" stroke-width="1.5">
+        <path d="M98 460 H990 M98 720 H990 M98 980 H990"/>
+      </g>
+      <path d="M1002 460 V1350" stroke="#f4f2ee" stroke-width="2" fill="none"/>
+      <g fill="#000" stroke="#f4f2ee" stroke-width="1.6"><circle cx="1002" cy="460" r="9"/><circle cx="1002" cy="720" r="9"/><circle cx="1002" cy="980" r="9"/></g>
+    </svg>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+    <div class="head"><h2 class="t-h1">Altı adım, <span class="later">her projede aynı.</span></h2></div>
+    <div class="step" style="top:484px"><div class="row"><span class="n">01</span><h3 class="t-h2">Keşif &amp; Analiz</h3></div><p class="t-small dim">İhtiyacınızı, hedeflerinizi ve rakiplerinizi birlikte netleştiriyoruz.</p></div>
+    <div class="step" style="top:744px"><div class="row"><span class="n">02</span><h3 class="t-h2">Teklif &amp; Kapsam</h3></div><p class="t-small dim">Net fiyat bandı ve takvimle yazılı teklif alırsınız.</p></div>
+    <div class="step" style="top:1004px"><div class="row"><span class="n">03</span><h3 class="t-h2">Tasarım</h3></div><p class="t-small dim">Onay turlarıyla her ekranı kod yazılmadan görürsünüz.</p></div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s3" data-id="2-alti-adim-s3">
+    <svg class="tl" viewBox="0 0 1080 1350" aria-hidden="true">
+      <g fill="none" stroke="rgba(244,242,238,.22)" stroke-width="1.5">
+        <path d="M98 300 H990 M98 560 H990 M98 820 H990"/>
+      </g>
+      <path d="M1002 0 V820" stroke="#f4f2ee" stroke-width="2" fill="none"/>
+      <g fill="#000" stroke="#f4f2ee" stroke-width="1.6"><circle cx="1002" cy="300" r="9"/><circle cx="1002" cy="560" r="9"/></g>
+      <circle cx="1002" cy="820" r="9" fill="#c4202f" stroke="#c4202f"/>
+    </svg>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+    <div class="step" style="top:324px"><div class="row"><span class="n">04</span><h3 class="t-h2">Geliştirme</h3></div><p class="t-small dim">Her hafta çalışan bir sürüm görürsünüz.</p></div>
+    <div class="step" style="top:584px"><div class="row"><span class="n">05</span><h3 class="t-h2">Yayın</h3></div><p class="t-small dim">SEO ve performans kontrollerinden geçmeden hiçbir site canlıya çıkmaz.</p></div>
+    <div class="step" style="top:844px"><div class="row"><span class="n">06</span><h3 class="t-h2">Destek &amp; Büyüme</h3></div><p class="t-small dim">Yayın bitiş değil, başlangıç.</p></div>
+    <div class="close" style="top:1030px"><p class="t-h2">Önce bir saatlik sohbet, <span class="later">yükümlülük yok.</span></p></div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span></div>
+  </div>
+
+  <div class="post story cover" data-id="2-alti-adim-story">
+    <img class="scene" src="../../satir-01-v2/assets/sekil-feed.jpg" alt="">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">Belirsizlik yok:<br><span class="later">altı adımda fikirden yayına.</span></h1>
+    </div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span></div>
+  </div>
+</body>
+</html>

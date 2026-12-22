@@ -1,0 +1,13 @@
+{
+  "heroTitle": "The work we have made.",
+  "wallLabel": "Project screenshots",
+  "pause": "Pause motion",
+  "resume": "Resume motion",
+  "directoryLabel": "All projects",
+  "directoryTitle": "All projects",
+  "count": "{count, plural, one {# project} other {# projects}}",
+  "filterLabel": "Filter by area",
+  "open": "Open project",
+  "processLabel": "How we work",
+  "processTitle": "From idea to a working system, in six steps."
+}

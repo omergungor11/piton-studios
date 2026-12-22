@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>07 · Karar · 1 Altyapı</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  /* kapak: tel küre solda, kenardan taşıyor; başlık altta */
+  .cover .scene { inset: auto; width: 1296px; height: 1620px; left: -470px; top: -330px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 52%, transparent 72%), linear-gradient(to right, #000 0, #000 76%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 0, #000 52%, transparent 72%), linear-gradient(to right, #000 0, #000 76%, transparent 100%); mask-composite: intersect; }
+  .cover .copy { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  .cover .copy p { margin-top: 26px; max-width: 26ch; }
+  .story.cover .scene { width: 1080px; height: 1350px; left: 110px; top: -35px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 56%, transparent 68%), linear-gradient(to right, transparent 0, #000 26%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 56%, transparent 68%), linear-gradient(to right, transparent 0, #000 26%, #000 78%, transparent 100%); }
+  .story.cover .copy { bottom: calc(var(--bottom) + 110px); }
+  .s2 .note { position: absolute; left: var(--x); top: 290px; z-index: 3; }
+  .s3 .dome { position: absolute; left: 0; top: 700px; width: 1296px; height: 1620px; z-index: 1;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 25%, #000 32%); mask-image: linear-gradient(to bottom, transparent 0, transparent 25%, #000 32%); }
+  .s3 .dome img { width: 1296px; height: 1620px; margin-left: 0; }
+
+  /* ortak: dolu nokta = Next.js, boş halka = WordPress */
+  .mk { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #f4f2ee; flex: none; }
+  .mk.o { background: #000; border: 2px solid #f4f2ee; }
+  .s2 .head, .s3 .head { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .chart { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .crit { position: absolute; left: var(--x); font: 400 36px/1.15 Outfit; letter-spacing: -0.02em; z-index: 3; }
+  .pole { position: absolute; font: 400 24px/1.3 Inter; color: var(--ink-2); z-index: 3; white-space: nowrap; }
+  .pole.r { right: var(--x); text-align: right; }
+  .pole.l { left: var(--x); }
+  .legend { position: absolute; left: var(--x); top: 1176px; display: flex; gap: 44px; align-items: center; font: 400 24px/1 Inter; color: var(--ink-2); z-index: 3; }
+  .legend span { display: inline-flex; align-items: center; gap: 14px; }
+  .legend .mk { width: 22px; height: 22px; }
+  .legend b { font-weight: 400; }
+
+  /* s3 */
+  .opt { position: absolute; left: var(--x); right: var(--x); border-top: 1.5px solid var(--hair); padding-top: 34px; z-index: 3; }
+  .opt .cond { max-width: 760px; }
+  .opt .verdict { display: flex; align-items: center; gap: 26px; margin-top: 22px; }
+  .s3 .bridge { position: absolute; left: var(--x); right: var(--x); top: 930px; z-index: 3; max-width: 800px; }
+</style>
+</head>
+<body>
+
+  <div class="post cover" data-id="1-altyapi-s1">
+    <img class="scene" src="../../satir-01-v2/assets/sekil-feed.jpg" alt="">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Next.js mi,<br><span class="later">WordPress mi?</span></h1>
+      <p class="t-body dim">Kurumsal site için iki yol. Hangisinin size uyduğunu kaydırarak görün.</p>
+    </div>
+    <div class="foot"><span class="no">07</span><span>Karar</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s2" data-id="1-altyapi-s2">
+    <svg class="chart" viewBox="0 0 1080 1350" aria-hidden="true">
+      <!-- eksenler: y = 462, 616, 770, 924, 1078 -->
+      <g stroke="rgba(244,242,238,.22)" stroke-width="1.5" fill="none">
+        <path d="M98 462 H982 M98 616 H982 M98 770 H982 M98 924 H982 M98 1078 H982"/>
+        <path d="M98 452 V472 M982 452 V472 M98 606 V626 M982 606 V626 M98 760 V780 M982 760 V780 M98 914 V934 M982 914 V934 M98 1068 V1088 M982 1068 V1088"/>
+      </g>
+      <!-- fark çubukları -->
+      <g stroke="rgba(244,242,238,.68)" stroke-width="3" fill="none">
+        <path d="M217 462 H722"/><path d="M198 616 H792"/><path d="M482 770 H845"/><path d="M288 924 H836"/><path d="M244 1078 H792"/>
+      </g>
+      <!-- WordPress: boş halka -->
+      <g fill="#000" stroke="#f4f2ee" stroke-width="2">
+        <circle cx="204" cy="462" r="13"/><circle cx="186" cy="616" r="13"/><circle cx="469" cy="770" r="13"/><circle cx="275" cy="924" r="13"/><circle cx="231" cy="1078" r="13"/>
+      </g>
+      <!-- Next.js: dolu nokta -->
+      <g fill="#f4f2ee">
+        <circle cx="735" cy="462" r="13"/><circle cx="805" cy="616" r="13"/><circle cx="858" cy="770" r="13"/><circle cx="849" cy="924" r="13"/><circle cx="805" cy="1078" r="13"/>
+      </g>
+    </svg>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+    <div class="head"><h2 class="t-h1">Fark hızdan çok, <span class="later">sahiplikte.</span></h2></div>
+    <p class="t-small dim note">Konumlar nitel bir okumadır, ölçüm değildir.</p>
+
+    <div class="crit" style="top:392px">Başlangıç bütçesi</div>
+    <div class="pole l" style="top:482px">Düşük</div><div class="pole r" style="top:482px">Yüksek</div>
+    <div class="crit" style="top:546px">İçerik güncelleme</div>
+    <div class="pole l" style="top:636px">Panelden, günlük</div><div class="pole r" style="top:636px">Dosyadan ya da CMS'ten</div>
+    <div class="crit" style="top:700px">Sayfanın hazır oluşu</div>
+    <div class="pole l" style="top:790px">İstek anında üretilir</div><div class="pole r" style="top:790px">Önceden hazır</div>
+    <div class="crit" style="top:854px">Özel iş mantığı</div>
+    <div class="pole l" style="top:944px">Eklentiyle</div><div class="pole r" style="top:944px">Kodla</div>
+    <div class="crit" style="top:1008px">Bakım yükü</div>
+    <div class="pole l" style="top:1098px">Sürekli güncelleme</div><div class="pole r" style="top:1098px">Asgari</div>
+
+    <div class="legend"><span><i class="mk"></i><b>Next.js</b></span><span><i class="mk o"></i><b>WordPress</b></span></div>
+    <div class="foot"><span class="no">07</span><span>Karar</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s3" data-id="1-altyapi-s3">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+    <div class="head"><h2 class="t-h1">Hangisi <span class="later">size uygun?</span></h2></div>
+    <div class="opt" style="top:340px">
+      <p class="t-h3 cond">İçeriği ekibiniz her gün güncelliyorsa ve başlangıç bütçeniz sınırlıysa,</p>
+      <div class="verdict"><i class="mk o"></i><span class="t-h1">WordPress.</span></div>
+    </div>
+    <div class="opt" style="top:620px">
+      <p class="t-h3 cond">Özel iş mantığı, birden çok dil ya da ölçülen bir hız hedefi varsa,</p>
+      <div class="verdict"><i class="mk"></i><span class="t-h1">Next.js.</span></div>
+    </div>
+    <div class="dome"><img src="../../satir-01-v2/assets/sekil-feed.jpg" alt=""></div>
+    <div class="bridge"><p class="t-h2">Hangi tarafa düştüğünüzü <span class="later">birlikte netleştirelim.</span></p></div>
+    <div class="foot"><span class="no">07</span><span>Karar</span></div>
+  </div>
+
+  <div class="post story cover" data-id="1-altyapi-story">
+    <img class="scene" src="../../satir-01-v2/assets/sekil-feed.jpg" alt="">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">Next.js mi,<br><span class="later">WordPress mi?</span></h1>
+      <p class="t-body dim">Karşılaştırma profildeki gönderide.</p>
+    </div>
+    <div class="foot"><span class="no">07</span><span>Karar</span></div>
+  </div>
+</body>
+</html>

@@ -27,7 +27,6 @@ const HIDDEN_PROJECT_SLUGS = new Set([
   'ozge-ozler',
   'rnv-trading',
   'homes-in-mediterranean',
-  'aydin-transfer',
   'all-pro-cyprus',
   'pampas-investment',
 ]);
@@ -62,5 +61,4 @@ export const SHOWCASE_HIDDEN_SLUGS: ReadonlySet<string> = new Set([
   'ekh-yapi',
   'pampas-investment',
   'arslan-coin-center',
-  'aydin-transfer',
 ]);

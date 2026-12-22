@@ -1,15 +1,2 @@
-import { getRequestConfig } from 'next-intl/server';
-import { routing } from '../src/i18n/routing';
-
-export default getRequestConfig(async ({ requestLocale }) => {
-  let locale = await requestLocale;
-
-  if (!locale || !routing.locales.includes(locale as typeof routing.locales[number])) {
-    locale = routing.defaultLocale;
-  }
-
-  return {
-    locale,
-    messages: (await import(`../src/messages/${locale}.json`)).default,
-  };
-});
+// next-intl bu yolu kullanir (Vercel uyumu icin kokte). Tek kaynak: src/i18n/request.ts
+export { default } from '../src/i18n/request';

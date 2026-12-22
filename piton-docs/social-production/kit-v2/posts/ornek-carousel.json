@@ -1,0 +1,84 @@
+{
+  "id": "ornek-carousel",
+  "layout": "piton",
+  "series": "Piton notları",
+  "formats": [
+    "feed45",
+    "story"
+  ],
+  "caption": "Web siteniz iş getiriyor mu? Dört adımda kontrol edin: dikkat, güven, aksiyon, ölçüm.\n\nSitenizi birlikte inceleyelim: pitonstudios.com",
+  "alt": [
+    "Kapak: Web siteniz iş getiriyor mu sorusu, arkada bir sigorta sitesinin büyütülmüş ekran görüntüsü.",
+    "Dört adımlık kontrol listesi: dikkat, güven, aksiyon ve ölçüm, her biri kısa açıklamayla.",
+    "Alp Sigorta kurumsal sitesinin dizüstü ve telefon ekranları.",
+    "İletişim sayfası: site adresi, WhatsApp numarası ve e-posta."
+  ],
+  "slides": [
+    {
+      "template": "cover",
+      "eyebrow": "Kontrol listesi",
+      "title": "Web siteniz *iş getiriyor* mu?",
+      "lead": "Ziyaretçiyi müşteriye çeviren dört adım: dikkat, güven, aksiyon, ölçüm.",
+      "image": "/assets/previews/desktop/alp-sigorta.webp"
+    },
+    {
+      "template": "points",
+      "eyebrow": "Dört adım",
+      "title": "Ziyaretçi *nerede* kayboluyor?",
+      "items": [
+        {
+          "title": "Dikkat",
+          "text": "İlk ekranda ne yaptığınız ve kime hizmet verdiğiniz üç saniyede anlaşılıyor mu?"
+        },
+        {
+          "title": "Güven",
+          "text": "Gerçek projeler, adres ve iletişim bilgisi görünür yerde mi?"
+        },
+        {
+          "title": "Aksiyon",
+          "text": "Ara, WhatsApp, teklif formu: her sayfada tek bir net adım var mı?"
+        },
+        {
+          "title": "Ölçüm",
+          "text": "Hangi kanaldan kaç talep geldiğini görebiliyor musunuz?"
+        }
+      ],
+      "footer": "Sonraki: örnek bir site"
+    },
+    {
+      "template": "project",
+      "name": "Alp Sigorta",
+      "sector": "Sigorta",
+      "year": "2026",
+      "title": "Hizmetler ve iletişim *ilk ekranda.*",
+      "summary": "Sigorta acentesi için kurumsal site ve hizmet kataloğu.",
+      "tags": [
+        "Kurumsal site",
+        "Mobil uyum",
+        "SEO"
+      ],
+      "desktop": "/assets/previews/desktop/alp-sigorta.webp",
+      "mobile": "/assets/previews/mobile/alp-sigorta.webp"
+    },
+    {
+      "template": "cta",
+      "eyebrow": "Ücretsiz ön inceleme",
+      "title": "Sitenize *birlikte* bakalım.",
+      "lead": "Adresinizi gönderin; dört adımda nerede müşteri kaybettiğinizi söyleyelim.",
+      "contact": [
+        {
+          "label": "Web",
+          "value": "pitonstudios.com"
+        },
+        {
+          "label": "WhatsApp",
+          "value": "+90 543 950 07 50"
+        },
+        {
+          "label": "E-posta",
+          "value": "hi@pitonstudios.com"
+        }
+      ]
+    }
+  ]
+}

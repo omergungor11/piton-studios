@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton sosyal medya: sanat yönetimi önerisi</title>
+<style>
+  :root { --bg:#0b0b0c; --card:#141416; --line:rgba(242,239,233,.12); --ink:#f2efe9; --mute:rgba(242,239,233,.6); --red:#c4202f; --ok:#4fc98a; --no:#ff6b5e; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, "Helvetica Neue", sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 56px 28px 96px; }
+  .eyebrow { font: 600 12px/1 Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+  h1 { font-size: 46px; line-height: 1.05; letter-spacing: -.03em; font-weight: 500; max-width: 18ch; }
+  h2 { font-size: 28px; letter-spacing: -.02em; font-weight: 500; margin: 72px 0 8px; }
+  h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  p.lede { color: var(--mute); max-width: 68ch; margin-top: 14px; }
+  .num { font: 600 12px Menlo, monospace; color: var(--mute); margin-right: 10px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
+  .shots figure img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--mute); font-size: 14px; margin-top: 8px; }
+  .shots figcaption b { color: var(--ink); font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card p { color: var(--mute); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--mute); font-weight: 500; font-size: 13px; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+  .list { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .list ul { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
+  .list li { padding-left: 22px; position: relative; color: var(--mute); font-size: 15px; }
+  .list li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+  .yes li::before { content: "✓"; color: var(--ok); }
+  .no li::before { content: "✕"; color: var(--no); }
+  .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 22px; }
+  .scene { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .scene .frame { aspect-ratio: 9/16; border-radius: 8px; background: #050505; border: 1px solid var(--line); position: relative; overflow: hidden; display: grid; place-items: center; color: var(--mute); font: 12px Menlo, monospace; text-align: center; padding: 10px; }
+  .scene .t { font: 600 12px Menlo, monospace; color: var(--red); }
+  .scene p { color: var(--mute); font-size: 13.5px; line-height: 1.5; }
+  .steps { counter-reset: s; display: grid; gap: 10px; margin-top: 20px; }
+  .steps div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 16px 58px; position: relative; }
+  .steps div::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 14px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font: 600 13px Menlo, monospace; }
+  .steps p { color: var(--mute); font-size: 15px; }
+  .note { margin-top: 18px; background: #18140f; border: 1px solid #3a2f1d; border-radius: 12px; padding: 14px 16px; color: #ecd9b0; font-size: 15px; }
+  code { font: 13px Menlo, monospace; background: #1d1d20; padding: 1px 5px; border-radius: 4px; }
+  @media (max-width: 860px) { .shots, .cards, .two, .board { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Öneri · onayınızı bekliyor · 2026-12-17</p>
+  <h1>Sosyal medya, sitenin devamı gibi görünecek.</h1>
+  <p class="lede">Kaynak site-v2'nin bugünkü hâli (solv uyarlaması). Burada üretilmiş gönderi yok, bilerek. Önce dil ve kalite çubuğu üzerinde anlaşalım; sonra tek bir carousel ve tek bir reel yayına hazır kaliteye getirilsin, onayınızdan sonra çoğaltılsın.</p>
+
+  <!-- 1 -->
+  <h2><span class="num">01</span>Kaynak: site-v2</h2>
+  <div class="shots">
+    <figure><img src="sanat/tr-hero.jpg" alt="Site-v2 ana ekranı: siyah sahnede 3B tel kafes nesne, sol altta büyük cümle"><figcaption><b>Sahne.</b> Siyah boşluk, ortada 3B işaret, ışık şeritleri ve gren. Cümle sol altta, ince ve büyük.</figcaption></figure>
+    <figure><img src="sanat/tr-projects.jpg" alt="Site-v2 projeler: açık renkli kart içinde proje adı, açıklama, temiz cihaz mockup'ı"><figcaption><b>Proje kartı.</b> Açık yüzey, büyük ad, ince çizgi, sağda temiz cihaz ekranı. Ürün net okunuyor.</figcaption></figure>
+    <figure><img src="sanat/tr-services.jpg" alt="Site-v2 hizmetler: dev 05 rakamı ve listede açılan hizmet"><figcaption><b>Dev rakam ve liste.</b> Sayaç "05 /05", pasif satırlar gri, aktif satır beyaz.</figcaption></figure>
+    <figure><img src="sanat/tr-numbers.jpg" alt="Site-v2 rakamlar: dev 68 ve proje kelimesi, griden beyaza açılan cümle"><figcaption><b>Kaydırınca açılan metin.</b> Cümle kelime kelime griden beyaza dönüyor. Videonun ana hareketi bu olur.</figcaption></figure>
+  </div>
+
+  <!-- 2 -->
+  <h2><span class="num">02</span>Dilin altı kuralı</h2>
+  <div class="cards">
+    <div class="card"><h3>Monokrom</h3><p>Siyah, beyaz ve gri tonlar. Kırmızı (#c4202f) yalnız küçük işaretlerde: bölüm numarası, tek kelime, nokta. Geniş kırmızı alan yok.</p></div>
+    <div class="card"><h3>Tek kahraman nesne</h3><p>Sitedeki krom "p" işareti 3B olarak üretiliyor. Aynı geometri kapaklarda ve videoda markanın imzası olur.</p></div>
+    <div class="card"><h3>İnce, büyük tipografi</h3><p>Başlık Outfit (ince/orta ağırlık, sıkı aralık), gövde Inter. Kalın, bağıran başlık yok. Büyüklük ağırlığın yerini tutar.</p></div>
+    <div class="card"><h3>Boşluk</h3><p>Kare dolu değil. Metin bir köşeye yaslanır, geri kalan sahne nefes alır.</p></div>
+    <div class="card"><h3>Işık, efekt değil</h3><p>Prizma şeritleri, gren, yumuşak yansıma. Neon, degrade buton, gölgeli kart yığını yok.</p></div>
+    <div class="card"><h3>Ürün temiz görünür</h3><p>Müşteri işi açık kart üstünde, düz ve keskin. Döndürülmez, büyütülüp kırpılmaz; yazısı bizim başlığımızla yarışmaz.</p></div>
+  </div>
+
+  <!-- 3 -->
+  <h2><span class="num">03</span>Sitedeki her parça sosyalde neye dönüşür?</h2>
+  <table>
+    <tr><th>Gönderi türü</th><th>Sitedeki karşılığı</th><th>Sosyal medyada</th></tr>
+    <tr><td>Kapak</td><td>Hero sahnesi</td><td>Siyah sahne, 3B işaret ya da ışık şeridi, sol altta tek cümle. Satırdaki üç kapak aynı sahnede farklı açı ve ışıkla çekilir; satır bir film şeridi gibi okunur.</td></tr>
+    <tr><td>İçerik sayfası</td><td>Kaydırınca açılan metin, hizmet listesi</td><td>Büyük cümle: okunmuş kısım beyaz, kalan gri. Listede aktif madde beyaz, diğerleri gri; carousel'de her kaydırma bir sonraki maddeyi açar.</td></tr>
+    <tr><td>Proje</td><td>Açık proje kartı</td><td>Açık kart, büyük proje adı, ince çizgi, keskin 2x ekran görüntüsü (masaüstü + mobil). Sektör ve yıl mono etiketle.</td></tr>
+    <tr><td>Rakam / iddia</td><td>Dev rakam (68, 05)</td><td>Ekranın yarısını kaplayan rakam, altında tek satır açıklama. Yalnız doğrulanmış rakam.</td></tr>
+    <tr><td>İletişim</td><td>Footer'daki dev e-posta</td><td>hi@pitonstudios.com ekran genişliğinde, altında WhatsApp. Başka bir şey yok.</td></tr>
+    <tr><td>Reel</td><td>Sitenin bütün hareketi</td><td>İşaretin dönerek gelişi, griden beyaza açılan cümle, kayarak gelen proje kartı, gerçek site kaydırma kaydı, logo. Ses ve ritimle.</td></tr>
+  </table>
+
+  <!-- 4 -->
+  <h2><span class="num">04</span>Bu sefer neyi farklı yapıyorum</h2>
+  <div class="two">
+    <div class="list yes"><h3>Yapacaklarım</h3><ul>
+      <li>Müşteri sitelerinden 2x çözünürlükte yeni ekran görüntüsü ve gerçek kaydırma kaydı (canlı sitelerden, salt okuma).</li>
+      <li>3B işareti sitenin kendi geometrisinden (<code>brandMark.ts</code>) render etmek; videoda aynı nesneyi canlı döndürmek.</li>
+      <li>Önce tek carousel + tek reel; ikisini yayına hazır kaliteye getirip size göstermek.</li>
+      <li>Her kreatifi telefonda gerçek boyutta kontrol etmek (ekran görüntüsü değil, telefon ölçeğinde).</li>
+    </ul></div>
+    <div class="list no"><h3>Yapmayacaklarım</h3><ul>
+      <li>Küçük önizlemeyi büyütmek, ekran görüntüsünü döndürmek ya da başlığın arkasına koymak.</li>
+      <li>Kendi kafamdan yön uydurmak. Dil site-v2'den gelir; sapma gerekirse önce size sorarım.</li>
+      <li>Aynı turda birden çok iş açmak (satır, video, şablon aynı anda).</li>
+      <li>"Kontroller geçti" demeyi kalite kanıtı saymak. Kontrol yalnız okunabilirliği ölçer.</li>
+    </ul></div>
+  </div>
+
+  <!-- 5 -->
+  <h2><span class="num">05</span>Pilot reel: kurgu taslağı (15 sn, Remotion)</h2>
+  <p class="lede">Kareler henüz çizilmedi; aşağıdaki kurgu önerisidir. Onaylanınca ilk sürümü bu sırayla üretirim.</p>
+  <div class="board">
+    <div class="scene"><span class="t">0,0 – 2,5 sn</span><div class="frame">siyah · gren<br>krom "p" ışıktan<br>dönerek oluşur</div><p>Ses: tek, derin vuruş. İşaret yavaş döner, prizma şeridi üstünden geçer.</p></div>
+    <div class="scene"><span class="t">2,5 – 6 sn</span><div class="frame">"Dijital çözümler,<br>otomasyonlar ve<br>yapay zekâ…"</div><p>Sitedeki cümle kelime kelime griden beyaza açılır, ritim müziğe oturur.</p></div>
+    <div class="scene"><span class="t">6 – 10 sn</span><div class="frame">açık proje kartı<br>aşağıdan kayar<br>içinde gerçek kaydırma</div><p>Nexos kartı; ekranda 2x kaydırma kaydı. Ad ve etiket mono yazıyla girer.</p></div>
+    <div class="scene"><span class="t">10 – 12,5 sn</span><div class="frame">dev "68"<br>proje</div><p>Rakam sayarak oturur. Sitedeki gibi dürüst: "bir kısmı konsept çalışması" notuyla.</p></div>
+    <div class="scene"><span class="t">12,5 – 15 sn</span><div class="frame">piton<br>pitonstudios.com</div><p>İşaret küçülerek logoya dönüşür. Son kare reel kapağı olarak da kullanılır.</p></div>
+  </div>
+
+  <!-- 6 -->
+  <h2><span class="num">06</span>Adımlar</h2>
+  <div class="steps">
+    <div><h3>Bu sayfanın onayı</h3><p>Dil, kurallar ve pilot kapsamı. İstediğiniz değişikliği yazın.</p></div>
+    <div><h3>Kaynak toplama</h3><p>Seçilecek 3–4 projenin 2x ekran görüntüleri ve kaydırma kayıtları; 3B işaretin sahne render'ları. Size ham hâliyle gösteririm.</p></div>
+    <div><h3>Pilot carousel (kapak + 2 sayfa)</h3><p>Tek gönderi, feed ve story. Telefon ölçeğinde kontrol, sonra size.</p></div>
+    <div><h3>Pilot reel</h3><p>Yukarıdaki kurgu, Remotion ile, sesli. Size taslak + son hâl.</p></div>
+    <div><h3>Onaydan sonra çoğaltma</h3><p>Şablonlaştırma, satır planı (3'lü), takvim.</p></div>
+  </div>
+
+  <div class="note"><b>Mevcut kit'ten kalan:</b> format ölçüleri, güvenli alanlar ve okunabilirlik kontrolü. Vitrin/kadraj yerleşimleri, örnek gönderiler ve ilk videolar bu dile göre baştan yapılacak; eski hâlleri git geçmişinde.</div>
+</div>
+</body>
+</html>

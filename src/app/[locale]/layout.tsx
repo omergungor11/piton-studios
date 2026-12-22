@@ -3,10 +3,9 @@ import { setRequestLocale } from 'next-intl/server';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { routing } from '@/i18n/routing';
-import Preloader from '@/components/preloader';
-import SnakeScroll from '@/components/snake-scroll';
 import ConversionTracker from '@/components/conversion-tracker';
 import SmoothScroll from '@/components/motion/smooth-scroll';
+import NotOnV2 from '@/components/home-v2/not-on-v2';
 import RevealObserver, { REVEAL_BOOT_SCRIPT } from '@/components/motion/reveal-observer';
 import { spaceGrotesk, ibmPlexMono, nippo } from '@/lib/fonts';
 import { SITE_URL } from '@/lib/site';
@@ -49,11 +48,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
       <body>
         <SmoothScroll>
-          <Preloader />
-          <SnakeScroll />
           {children}
         </SmoothScroll>
-        <RevealObserver />
+        <NotOnV2>
+          <RevealObserver />
+        </NotOnV2>
         <Analytics />
         <ConversionTracker />
         <SpeedInsights />

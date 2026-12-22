@@ -1,0 +1,20 @@
+{
+  "contact": {
+    "title": "Projenizi konuşalım.",
+    "lead": "Ne yapmak istediğinizi kısaca yazın. Genellikle 24 saat içinde dönüş yapıyoruz.",
+    "emailNote": "En hızlı yanıt kanalı",
+    "whatsappNote": "Hızlı ön görüşme",
+    "phoneNote": "Hafta içi arayın",
+    "studioNote": "Uzaktan çalışıyoruz",
+    "channels": "İletişim kanalları",
+    "socials": "Hesaplarımız",
+    "formTitle": "Bize yazın",
+    "required": "Zorunlu alan",
+    "projectsTitle": "Önce işlerimize bakmak ister misiniz?",
+    "projectsCta": "Projeleri gör"
+  },
+  "pricing": {
+    "packagesTitle": "Proje paketleri",
+    "factorsAside": "Kalemler"
+  }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hizmetler sayfası — üç yön</title>
+<style>
+@font-face { font-family: Outfit; src: url('../../../src/components/home-v2/fonts/Outfit-latin.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: Outfit; src: url('../../../src/components/home-v2/fonts/Outfit-latin-ext.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+0100-024F, U+1E00-1EFF; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #121212; color: #fafafa; font: 16px/1.5 Outfit, system-ui, sans-serif; }
+header { padding: 48px 40px 24px; max-width: 1500px; margin: 0 auto; }
+h1 { font-size: clamp(2rem, 4.5vw, 4rem); line-height: 1.02; letter-spacing: -0.04em; margin: 0 0 12px; font-weight: 500; }
+header p { color: rgba(250,250,250,.6); max-width: 70ch; margin: 0; }
+nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; padding: 12px 40px; background: rgba(18,18,18,.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.08); }
+nav a { color: #fafafa; text-decoration: none; padding: 6px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 99px; font-size: .9rem; }
+section { max-width: 1500px; margin: 0 auto; padding: 56px 40px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.top { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.top h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.8rem); letter-spacing: -0.03em; font-weight: 500; }
+.top h2 span { color: #B71727; }
+.open { color: #121212; background: #fafafa; padding: 10px 20px; border-radius: 99px; text-decoration: none; font-weight: 500; }
+.idea { color: rgba(250,250,250,.75); max-width: 80ch; margin: 0 0 24px; }
+.grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+.grid img, .grid video { width: 100%; display: block; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: #000; }
+.col { display: grid; gap: 16px; align-content: start; }
+.row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+.row img { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); }
+.mob { max-height: 520px; object-fit: cover; object-position: top; }
+figcaption, .cap { font-size: .8rem; color: rgba(250,250,250,.5); margin-top: 6px; letter-spacing: .04em; }
+ul.pros { margin: 0; padding-left: 1.1em; color: rgba(250,250,250,.75); font-size: .95rem; }
+ul.pros b { color: #fafafa; font-weight: 500; }
+@media (max-width: 900px) { .grid, .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hizmetler sayfası: üç yön</h1>
+  <p>Üçü de 18 hizmetin tamamını, gerçek sahne görsellerini ve teknoloji yığınlarını kullanıyor; küre kapak ve anasayfadaki hizmet listesi yok. "Aç" ile prototipi tam sayfa gez: kaydır, hizmetlerin üstüne gel, tıkla. Üstteki menüler yalnız yer tutucu; seçilen yön sitenin kendi menüsü ve geçişleriyle motora taşınacak.</p>
+</header>
+<nav><a href="#a">A · Yığın</a><a href="#b">B · Katalog</a><a href="#c">C · Şema</a></nav>
+
+<section id="a">
+  <div class="top"><h2><span>A</span> · Yığın</h2><a class="open" href="a-yigin/index.html">Prototipi aç →</a></div>
+  <p class="idea">Açılışta 18 hizmet tek bakışta dizin. Sonra her hizmet tam ekran bir yaprak; kaydırdıkça yeni yaprak öncekinin üstüne biner, alttaki küçülüp kararır (deste). Sağda 18 çentikli ilerleme. Sonda tüm teknolojilerin katman katman dizildiği "ortak yığın".</p>
+  <div class="grid">
+    <div class="col"><img src="a-yigin/ilk-ekran.jpeg" alt=""><img src="a-yigin/orta.jpeg" alt=""></div>
+    <div class="col">
+      <video src="a-yigin/gecis.mp4" autoplay muted loop playsinline></video><div class="cap">GEÇİŞ</div>
+      <img class="mob" src="a-yigin/mobil.jpeg" alt=""><div class="cap">TELEFON</div>
+      <ul class="pros"><li><b>Güçlü:</b> her hizmete tek tek sahne, en "şov" olan.</li><li><b>Zayıf:</b> sayfa uzun (18 ekran); karşılaştırarak bakmak zor.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="b">
+  <div class="top"><h2><span>B</span> · Katalog</h2><a class="open" href="b-katalog/index.html">Prototipi aç →</a></div>
+  <p class="idea">İlk ekranda 18 hizmet kategorilere göre sütunlarda; bir ada gelince sağdaki panel o hizmetin sahnesine, özetine ve teknolojilerine kayar. Kategori sekmeleri listeyi yumuşakça yeniden dizer. Altında hizmet × teknoloji matrisi, hizmetlerin ilişki şeması ve fiyat bandı.</p>
+  <div class="grid">
+    <div class="col"><img src="b-katalog/ilk-ekran.jpeg" alt=""><img src="b-katalog/orta.jpeg" alt=""></div>
+    <div class="col">
+      <video src="b-katalog/gecis.mp4" autoplay muted loop playsinline></video><div class="cap">GEÇİŞ</div>
+      <img class="mob" src="b-katalog/mobil.jpeg" alt=""><div class="cap">TELEFON</div>
+      <ul class="pros"><li><b>Güçlü:</b> en açık ve net; hepsi bir ekranda, en kısa sayfa.</li><li><b>Zayıf:</b> en az sahne şovu; panel 900px yükseklikte alttan biraz kırpılıyor (düzeltilir).</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="c">
+  <div class="top"><h2><span>C</span> · Şema</h2><a class="open" href="c-sema/index.html">Prototipi aç →</a></div>
+  <p class="idea">Hizmetler bir işin yolculuğu: Kur → Bağla → Büyüt → Sürdür. Kaydırdıkça koyu sahnede yatay ilerlenir, çizgiler kaydırmayla çizilir; düğüme tıklayınca yandan çekmece açılır. Sonra teknoloji × evre ısı haritası ve düz, süzülebilir dizin. Telefonda dikey zaman çizelgesi.</p>
+  <div class="grid">
+    <div class="col"><img src="c-sema/ilk-ekran.jpeg" alt=""><img src="c-sema/orta.jpeg" alt=""></div>
+    <div class="col">
+      <video src="c-sema/gecis.mp4" autoplay muted loop playsinline></video><div class="cap">GEÇİŞ</div>
+      <img class="mob" src="c-sema/mobil-sema.jpeg" alt=""><div class="cap">TELEFON</div>
+      <ul class="pros"><li><b>Güçlü:</b> en özgün; hizmetleri bir hikâye olarak anlatıyor.</li><li><b>Zayıf:</b> evre ataması yeni bir sınıflama (sitede başka yerde yok); şema ~4,5 ekran kaydırma.</li></ul>
+    </div>
+  </div>
+  <div class="row"><figure style="margin:0"><img src="c-sema/cekmece.jpeg" alt=""><figcaption>ÇEKMECE</figcaption></figure><figure style="margin:0"><img src="c-sema/yigin.jpeg" alt=""><figcaption>ISI HARİTASI</figcaption></figure><figure style="margin:0"><img src="c-sema/dizin.jpeg" alt=""><figcaption>DÜZ DİZİN</figcaption></figure><figure style="margin:0"><img class="mob" src="c-sema/mobil-cekmece.jpeg" alt=""><figcaption>TELEFON ÇEKMECE</figcaption></figure></div>
+</section>
+</body>
+</html>

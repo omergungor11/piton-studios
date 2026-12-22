@@ -1,16 +1,9 @@
-import '@/styles/blog.css';
-import '@/styles/page-scoped/blog-motion.css';
 import type { Metadata } from 'next';
-import type { CSSProperties } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { pickMessages } from '@/lib/pick-messages';
-import { Link } from '@/components/navigation/intent-link';
-import PageShell from '@/components/page-shell';
 import JsonLd from '@/components/json-ld';
-import SplitWords from '@/components/motion/split-words';
-import BlogPostList from '@/components/blog-post-list';
-import BlogPagination from '@/components/blog-pagination';
+import BlogListPage from '@/components/home-v2/inner/blog-list-page';
 import {
   getAllTags,
   getPageCount,
@@ -22,7 +15,7 @@ import { blogTagPageHref } from '@/lib/blog-links';
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, clampText } from '@/lib/seo';
 import type { Locale } from '@/lib/site';
 
-const NAMESPACES = ['blog', 'common'] as const;
+const NAMESPACES = ['common', 'homeV2', 'v2Inner'] as const;
 
 /** Slug'lastirilmis etiketten okunabilir orijinal etikete geri doner. */
 export function displayTag(locale: Locale, tagSlug: string): string | undefined {
@@ -74,26 +67,15 @@ export default async function BlogTagView({
         ])}
       />
 
-      <PageShell>
-        <section className="sp-hero">
-          <div className="sp-hero-eyebrow" data-reveal="fade-hero">{t('tags')}</div>
-          <SplitWords as="h1" hero className="sp-hero-title" text={label} />
-          <p className="sp-hero-sub" data-reveal="fade-hero" style={{ '--reveal-delay': '180ms' } as CSSProperties}>
-            {t('postCount', { count: allPosts.length })}
-          </p>
-          <Link href="/blog" className="blog-back" data-cursor="hover">
-            ← {t('allPosts')}
-          </Link>
-        </section>
-
-        <BlogPostList posts={posts} locale={locale} emptyKey="emptyTag" />
-
-        <BlogPagination
-          page={page}
-          totalPages={totalPages}
-          hrefFor={(n) => blogTagPageHref(tag, n)}
-        />
-      </PageShell>
+      <BlogListPage
+        page={page}
+        totalPages={totalPages}
+        posts={posts}
+        total={allPosts.length}
+        tags={getAllTags(locale)}
+        current={{ slug: tag, label }}
+        hrefFor={(n) => blogTagPageHref(tag, n)}
+      />
     </NextIntlClientProvider>
   );
 }

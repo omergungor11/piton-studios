@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Satır 02 · Üçlü setler (telefon)</title>
+<link rel="stylesheet" href="cihaz.css">
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  body { margin: 0; background: #1c1c1e; color: #f4f2ee; font: 16px/1.5 Inter, sans-serif; }
+  .set { display: flex; gap: 6px; margin: 0 0 6px; }
+
+  /* Gönderi tuvali: 1080×1440 (profil ızgarası 3:4). Telefon ekranı 315 px; kaynak 430 px, büyütme yok. */
+  .post { position: relative; flex: none; width: 1080px; height: 1440px; overflow: hidden; background: #000; color: #f4f2ee;
+    -webkit-font-smoothing: antialiased; --x: 98px; }
+  .post .bg { position: absolute; inset: -60px; background-size: cover; background-position: top; filter: blur(38px) brightness(.38) saturate(1.2); }
+  .post .lk { position: absolute; left: var(--x); top: 64px; height: 46px; }
+  .post .ct { position: absolute; right: var(--x); top: 72px; font: 400 26px Outfit; color: rgba(244,242,238,.68); }
+  .post .iphone { position: absolute; font-size: 3.5px; left: 365px; top: 210px; transform: rotate(-6deg); }
+  .post .txt { position: absolute; left: var(--x); right: var(--x); bottom: 92px; }
+  .post .ttl { font: 300 64px/1 Outfit; letter-spacing: -.035em; }
+  .post .sum { font: 400 26px/1.4 Inter; color: rgba(244,242,238,.68); max-width: 30ch; margin-top: 22px; }
+</style></head>
+<body><div id="sets"></div>
+<script>
+  // Bir satır = bir sektör, her kare tek proje. Yalnız gerçek müşteri işleri; özetler sitedeki proje özetlerinden kısaltıldı.
+  const SETS = [
+    ["gayrimenkul", "Gayrimenkul", [
+      ["nexos-investment", "Nexos Investment", "Harita, çok dil ve otomatik teklif üretimli ilan sistemi."],
+      ["pampas-investment", "Pampas Investment", "Proje portföylü, çok dilli kurumsal site."],
+      ["pinnacle-yatirim", "Pinnacle Yatırım", "Portföy ve danışmanlık hizmetlerini sergileyen kurumsal site."]]],
+    ["ulasim", "Ulaşım", [
+      ["kibris-lefkosa-taksi", "Kıbrıs Lefkoşa Taksi", "Online taksi çağırma ve ulaşım hizmeti sitesi."],
+      ["aydin-transfer", "Aydın Transfer", "Yerel SEO odaklı, mobil öncelikli rezervasyon sitesi."],
+      ["welcome-pickups", "Welcome Pickups", "Havalimanı transfer ve karşılama hizmeti sitesi."]]],
+    ["ticaret", "Ticaret", [
+      ["ambalaj-cini", "Ambalaj Cini", "E-ticaret mağazası ve reklam yönetimi."],
+      ["beton-store", "Beton Store", "Yapı malzemeleri ve beton ürünleri online mağazası."],
+      ["rnv-trading", "RNV Trading", "İthalat ve ihracat şirketi için kurumsal site."]]],
+    ["yasam", "Otel, lezzet, eğlence", [
+      ["sammys-hotel", "Sammys Hotel", "Özel kodlanmış rezervasyon sistemli butik otel sitesi."],
+      ["virginia-ice-cream", "Virginia Ice Cream", "Menü ve şube bilgileriyle dondurma markası sitesi."],
+      ["radyo-juke", "Radyo Juke", "Özel canlı yayın entegrasyonlu online radyo platformu."]]],
+    ["hizmet", "Hizmet", [
+      ["alp-sigorta", "Alp Sigorta", "Kurumsal site ve hizmet kataloğu."],
+      ["dental-health", "Dental Health", "Hizmet vurgusu ve randevu akışıyla diş kliniği sitesi."],
+      ["bt-elevator", "BT Elevator", "Çok dilli, SEO optimizasyonlu asansör firması sitesi."]]],
+    ["insaat", "İnşaat", [
+      ["ekh-yapi", "EKH Yapı", "Kurumsal site ve proje portföyü."],
+      ["alert-muhendislik", "Alert Mühendislik", "Mühendislik ve inşaat hizmetlerini sergileyen kurumsal site."],
+      ["velis-ltd", "Velis LTD", "Kurumsal site ve ürün kataloğu."]]],
+  ];
+  document.getElementById("sets").innerHTML = SETS.map(([key, label, items]) => `<div class="set">${items.map(([slug, ttl, sum], i) => `
+    <div class="post" data-id="uclu-${key}-${i + 1}"><div class="bg" style="background-image:url(assets/ekran/${slug}.webp)"></div>
+      <img class="lk" src="assets/piton-yatay-beyaz.svg" alt=""><span class="ct">${label}</span>
+      <div class="iphone"><img src="assets/ekran/${slug}-m.webp" alt=""><div class="gloss"></div></div>
+      <div class="txt"><div class="ttl">${ttl}</div><div class="sum">${sum}</div></div></div>`).join("")}</div>`).join("");
+</script></body></html>

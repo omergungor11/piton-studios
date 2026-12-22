@@ -1,0 +1,19 @@
+{
+  "paket": "sayfalar",
+  "ozet": "Fiyatlar, SSS, İletişim ve Süreç sayfalarının açılışı birbirinden farklıydı (başlık bir sayfada ekranın ortasında, ötekilerde en üstte). Şimdi dördü aynı yerden başlıyor. SSS'deki çipler ve yuvarlak arama kutusu anasayfada olmayan öğelerdi; yerine numaralı çizgili satırlar ve çizgi altı arama alanı geldi. Süreç sayfası adımlardan sonra doğrudan kapanışa geçiyordu; araya \"İlk adım\" cümlesi eklendi.",
+  "bulgular": [
+    { "sayfa": "/tr/fiyatlandirma", "baslik": "Açılış hizası ve bölüm dizini", "sorun": "Başlık ekranın ortasında duruyordu, altı ve üstü boştu; SSS ve İletişim'de ise başlık en üstteydi. Sayfada aşağı inecek yer de gösterilmiyordu.", "cozum": "Başlık dört sayfada da aynı yerde başlıyor. Altına anasayfa satır diliyle numaralı bölüm dizini (Paketler, Bütçe, Aylık, Kalemler) eklendi.", "once": "01-fiyat-once.jpeg", "sonra": "01-fiyat-sonra.jpeg" },
+    { "sayfa": "/tr/sss", "baslik": "Arama ve kategori gezinmesi", "sorun": "12 kategori yuvarlak çipler olarak diziliyordu, arama kutusu da yuvarlak kenarlıydı; ikisi de anasayfada olmayan öğeler.", "cozum": "Kategoriler numaralı, ince çizgili satırlara dönüştü (üzerine gelince kayar, ok belirir). Arama, iletişim formundaki gibi çizgi altı ve büyük yazı. Sorulara üzerine gelince kayma eklendi. Cevaplar, arama ve #faq bağlantıları aynen duruyor.", "once": "03-sss-once.jpeg", "sonra": "03-sss-sonra.jpeg" },
+    { "sayfa": "/tr/iletisim", "baslik": "Açılış ve form hizası", "sorun": "Başlık diğer sayfalardan farklı yükseklikteydi; \"Bize yazın\" başlığı soldaki ilk kanalla aynı hizada değildi; kanal satırları hover'da tepkisizdi.", "cozum": "Açılış ortak ölçüye alındı, form başlığı ilk kanal satırıyla hizalandı, kanal satırlarına hover kayması eklendi. Form alanları ve Gönder butonu zaten sitenin diliyle uyumluydu, alanlara dokunulmadı.", "once": "05-iletisim-once.jpeg", "sonra": "05-iletisim-sonra.jpeg" },
+    { "sayfa": "/tr/nasil-calisiyoruz", "baslik": "Süreç sayfası ince kalıyordu", "sorun": "Sayfa yalnız açılış + tek adımlar bölümünden oluşuyordu; \"çoğu proje 1-2 haftada tasarıma geçer, ilk adım ücretsiz sohbet\" cümlesi kapanışta küçük gri yazıydı. Açılış başlığı da ekran ortasındaydı.", "cozum": "Açılış ortak ölçüye alındı. Adımlardan sonra, o cümle anasayfa ölçeğinde büyük yazıyla \"İlk adım\" bölümü olarak eklendi (mevcut metin, yeni metin yok); kapanışta tekrarlanmasın diye oradan çıkarıldı.", "once": "06-surec-once.jpeg", "sonra": "06-surec-sonra.jpeg" },
+    { "sayfa": "/tr/nasil-calisiyoruz", "baslik": "İlk adım bölümü", "sorun": "Adımlar bölümünden sonra doğrudan kapanış geliyordu (soldaki görüntü: adımlar bölümü, sayfanın ağırlık merkezi).", "cozum": "Adımlar ile kapanış arasına büyük cümleli İlk adım bölümü kondu.", "once": "07-surec-adimlar-once.jpeg", "sonra": "07-surec-ilk-adim-sonra.jpeg" }
+  ],
+  "karar_bekleyen": [
+    "Süreç sayfasındaki yatay adım şeridi anasayfadaki Süreç bölümünün aynısı ve her sütunda metin üstte, altı boş kalıyor. Ortak bileşen (shell.tsx) olduğu için dokunmadım; sütunlara numara/ikon eklemek istenirse onay gerekir.",
+    "Fiyat sayfasındaki satır listesi anasayfa Hizmetler diliyle zaten uyumlu olduğundan değiştirmedim. Başka fiyat sayfası görünümü isterseniz söyleyin."
+  ],
+  "ana_oturuma": [
+    "shell.tsx içindeki Steps yatay şeridinde sütunlar yüksek, metin kısa; sayfa özelinde çözülemedi.",
+    "budget-ruler (ruler__input) 390 px genişlikte sağ kenarı aşıyor gibi ölçülüyor; sayfada yatay kaydırma yaratmıyor (scrollWidth 390) ama bu dosya benim listemde değil."
+  ]
+}

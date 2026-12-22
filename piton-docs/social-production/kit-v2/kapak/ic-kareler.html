@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İç kareler · 18 gönderi × 2</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<style>
+  /* Kaydırınca gelen kareler: her gönderi için 2. ve 3. kare. Kapaklarla aynı dil: stüdyo ışığı, cam kutu, müşteri dili.
+     Üç kalıp: "liste" (numaralı maddeler), "iki" (iki seçenek yan yana), "son" (kapanış + iletişim). İçerik aşağıdaki POSTS dizisinde. */
+  body { margin: 0; background: #1a1a1c; display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+  .post { overflow: hidden; background: #070708; }
+  .post .bg { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 1200px at var(--lx) -160px, rgba(244,242,238,.24), transparent 72%), radial-gradient(ellipse 1000px 700px at calc(100% - var(--lx)) 1400px, rgba(244,242,238,.1), transparent 72%); }
+  .post .kure { position: absolute; left: -108px; top: 610px; width: 1296px; height: 1620px; max-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 22%, #000 40%); mask-image: linear-gradient(to bottom, transparent 22%, #000 40%); }
+  .body { position: absolute; left: var(--x); right: var(--x); top: 176px; bottom: var(--bottom); display: flex; flex-direction: column; z-index: 3; }
+  .eye { display: flex; align-items: center; gap: 12px; font: 400 22px/1 Outfit; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .eye::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+  .body h2 { margin: 26px 0 0; font: 300 76px/1.04 Outfit; letter-spacing: -0.04em; }
+  .body .sub { margin: 26px 0 0; font: 400 32px/1.42 Inter; color: var(--ink-2); max-width: 780px; }
+  .glass { border-radius: 26px; background: rgba(16,16,18,.5); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  /* liste */
+  .list { margin-top: 52px; display: flex; flex-direction: column; gap: 18px; }
+  .list .it { display: flex; align-items: baseline; gap: 26px; padding: 30px 36px; }
+  .list .it > i { flex: none; width: 34px; font: 400 24px/1 Outfit; font-style: normal; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .list .it b { display: block; font: 400 40px/1.15 Outfit; letter-spacing: -0.02em; }
+  .list .it small { display: block; margin-top: 10px; font: 400 27px/1.4 Inter; color: var(--ink-2); }
+  .list .it em { margin-left: auto; padding-left: 20px; font: 400 32px/1 Outfit; font-style: normal; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .list.sec .it { display: block; padding: 30px 34px; }
+  .list.sec .it small { margin: 0 0 12px; font-size: 27px; }
+  .list.sec .it b { font: 300 56px/1.05 Outfit; letter-spacing: -0.035em; }
+  /* iki */
+  .two { margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .two .c { padding: 32px 30px 12px; }
+  .two .c h3 { margin: 0 0 18px; display: flex; align-items: center; gap: 14px; font: 400 38px/1.1 Outfit; letter-spacing: -0.02em; }
+  .two .c h3::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; }
+  .two .c.b h3::before { background: var(--ink); }
+  .two .c p { margin: 0; padding: 26px 0; border-top: 1.5px solid rgba(244,242,238,.12); font: 400 28px/1.36 Inter; color: var(--ink-2); }
+  .list, .two { margin-top: auto; margin-bottom: auto; padding-top: 40px; }
+  .list ~ .cta { margin-top: 0; }
+  /* kapanış */
+  .son .body { justify-content: flex-start; }
+  .son .body h2 { font-size: 88px; line-height: 1; margin-top: 30px; }
+  .cta { margin-top: auto; align-self: flex-start; display: flex; align-items: center; gap: 22px; padding: 22px 34px; border-radius: 99px; font: 400 30px/1 Outfit; }
+  .cta span { color: var(--ink-2); } .cta i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-2); }
+  .note { margin-top: 20px; font: 400 23px/1.4 Inter; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<script>
+  const L = (title, items, o = {}) => ({ k: "liste", title, items, ...o });
+  const T = (title, a, b, o = {}) => ({ k: "iki", title, a, b, ...o });
+  const S = (title, sub) => ({ k: "son", title, sub });
+  // [gönderi kimliği, satır adı, 2. kare, 3. kare]  ·  başlıkta "|" sonrası gri yazılır
+  const POSTS = [
+    ["07-1", "Karar",
+      T("İkisi de olur,| işinize göre değişir.", ["Hazır site", "Birkaç günde açılır.", "Ucuza çıkar.", "Başka sitelere benzer."], ["Size özel site", "Sizin işinize göre yapılır.", "İstediğiniz her şey eklenir.", "Daha uzun sürer, daha pahalıdır."]),
+      L("Peki siz| hangisini seçmelisiniz?", [["Hazır site işinizi görür.", "İşe yeni başladıysanız ve bütçeniz kısıtlıysa"], ["Size özel site yaptırın.", "Rakiplerinize benzemek istemiyorsanız"]], { sec: 1, cta: 1 })],
+    ["07-2", "Karar",
+      T("Dükkân kiralamak mı,| satın almak mı?", ["Kiralık mağaza", "Bugün açar, bugün satarsınız.", "Her ay kira ödersiniz.", "Kuralları ev sahibi koyar."], ["Kendi mağazanız", "Kurulması biraz zaman alır.", "Kira ödemezsiniz.", "Her şeye siz karar verirsiniz."]),
+      L("Peki siz| hangisini seçmelisiniz?", [["Kiralık mağazayla başlayın.", "Önce az ürünle denemek istiyorsanız"], ["Kendi mağazanızı kurun.", "Bayiye ayrı fiyat ya da kendi kampanyanız gerekiyorsa"]], { sec: 1, cta: 1 })],
+    ["07-3", "Karar",
+      T("Çoğu işletmeye| site yeter.", ["Site", "İndirmeye gerek yok, linke tıklanır.", "Telefonda da bilgisayarda da açılır.", "Yaptırması daha ucuzdur."], ["Uygulama", "Müşteri telefonuna indirir.", "Bildirim gönderebilirsiniz.", "Yaptırması ve bakımı pahalıdır."]),
+      L("Peki siz| hangisini seçmelisiniz?", [["Site size yeter.", "Müşteriniz size arada bir uğruyorsa"], ["Uygulama yaptırın.", "Müşteriniz her gün açıp kullanacaksa"]], { sec: 1, cta: 1 })],
+    ["06-1", "Vaka",
+      L("Bunları artık| bilgisayar yapabiliyor.", [["Teklif hazırlamak", "Bilgileri girersiniz, teklif dosyası hazır gelir."], ["Aynı ilanı beş ayrı yere girmek", "Bir kere girersiniz, hepsinde yayınlanır."], ["Müşteriye hatırlatma yazmak", "Günü gelince mesaj kendi gider."], ["Fatura kesmek", "Sipariş onaylanınca fatura hazır olur."]]),
+      S("Sizin işinizde| hangisi var?", "Bize anlatın. Hangisini sizin yerinize sistemin yapabileceğini söyleyelim.")],
+    ["06-2", "Vaka · Gel Gez Gör",
+      L("Gel Gez Gör'de| işler böyle yürüyor.", [["İlanlar taranır", "Sitede öne çıkan ilanlar bulunur."], ["Sahibine haber gider", "WhatsApp'tan mesaj atılır."], ["Görsel hazırlanır", "Altı hazır şablondan biriyle."], ["Paylaşılır", "Instagram'da ve Facebook'ta."]]),
+      S("Eskiden bunların hepsi| elle yapılıyordu.", "İlanı takip etmek, sahibine ulaşmak, görsel hazırlamak. Şimdi hepsi kendi kendine oluyor.")],
+    ["06-3", "Vaka · FurCRM",
+      L("Mobilyacılar için| yaptığımız program.", [["Teklif", "Kumaşı, ahşabı, ölçüyü seçer, teklifi verirsiniz."], ["Sipariş", "Müşteri kabul edince teklif siparişe döner."], ["Fatura", "Aynı bilgilerle kesilir, baştan yazmazsınız."], ["Cari", "Kimin ne kadar borcu var, hemen görürsünüz."]]),
+      S("Excel'e, deftere| dönmek yok.", "FurCRM bizim kendi ürünümüz, deneyip görebilirsiniz. Sizin işinize göre olanını da yaparız.")],
+    ["05-1", "Stüdyo",
+      L("Tek kişiyle çalışınca| ne değişir?", [["Derdinizi bir kere anlatırsınız", "Satışçıya ayrı, tasarımcıya ayrı anlatmazsınız."], ["Söz veren de yapan da aynı kişi", "“Ben öyle dememiştim” olmaz."], ["Sorunuza hemen cevap alırsınız", "Çünkü işi yapan kişiye sorarsınız."]]),
+      S("İş büyürse| ekip de büyür.", "Büyük işlerde ortaklarımızla çalışıyoruz. Siz yine aynı kişiyle konuşursunuz.")],
+    ["05-2", "Stüdyo",
+      L("Sizinle nasıl| çalışıyoruz?", [["Önce konuşuruz", "İşinizi ve ne istediğinizi dinleriz."], ["Fiyatı yazılı veririz", "Ne kadar tutacağı ve ne zaman biteceği bellidir."], ["Tasarımı gösteririz", "Siz beğenmeden yapımına başlamayız."]]),
+      L("Sonra| ne oluyor?", [["Yapımına başlarız", "Her hafta gelinen yeri görürsünüz."], ["Yayına alırız", "Hızlı açıldığından ve aramada çıktığından emin oluruz."], ["Yanınızda kalırız", "Site açıldıktan sonra da bize ulaşabilirsiniz."]], { from: 4, cta: 1 })],
+    ["05-4", "Stüdyo",
+      L("Bize neler| yaptırabilirsiniz?", [["Web sitesi ve uygulama", "Tanıtım sitesi, internet mağazası, telefon uygulaması."], ["İşinizi kolaylaştıran sistemler", "Elle yaptığınız işi bilgisayar yapar."], ["Müşteri ve stok takibi", "Teklif, sipariş, borç alacak tek yerde."], ["Reklam", "Google'da, Instagram'da, Facebook'ta."]]),
+      S("Önce bir| konuşalım.", "Bir saat ayırın, ücreti yok. Neye ihtiyacınız olduğunu da, olmadığını da söyleriz.")],
+    ["04-1", "Arama",
+      T("Eskiden Google'a sorardık,| şimdi yapay zekâya.", ["Google", "Bir sürü site sıralar.", "Tek tek açıp bakarsınız.", "Üstte çıkan kazanırdı."], ["Yapay zekâ", "Doğrudan cevap verir.", "Birkaç işletmenin adını söyler.", "Adı geçen kazanır."]),
+      S("Peki sizin adınız| geçiyor mu?", "Yapay zekâ cevabını sitelerden okuyor. Siteniz ne kadar açık yazılmışsa, adınızın geçme ihtimali o kadar artar.")],
+    ["04-2", "Arama",
+      L("Yapay zekâ| kimi öneriyor?", [["Soruya cevap veren siteyi", "Müşterinin sorduğu şey sitenizde yazıyorsa."], ["Bilgisi güncel olanı", "Fiyat, çalışma saati, hizmetler yeniyse."], ["Kim olduğu belli olanı", "Adres, telefon ve ne iş yaptığınız açıksa."], ["Adı başka yerlerde de geçeni", "Haritada, yorumlarda, rehberlerde varsanız."]]),
+      S("Google'da çıkmak| hâlâ önemli.", "Onun için yaptığınız her şey burada da işe yarıyor. Üstüne, müşterinin sorularının cevabını sitenize yazmanız gerekiyor.")],
+    ["04-3", "Arama",
+      L("Sitenizi açın,| beş şeye bakın.", [["Yazılar gerçekten yazı mı?", "Resmin içindeki yazı çoğu zaman okunmaz."], ["Site hızlı açılıyor mu?", "Geç açılan siteyi kimse beklemez."], ["Sorunun cevabı hemen geliyor mu?", "Yoksa sayfanın dibinde mi?"], ["Adres, saat, fiyat kolay bulunuyor mu?", "Aramadan görülebilmeli."], ["En son ne zaman güncellendi?", "Eski bilgi güven vermez."]], { dar: 1 }),
+      S("Kaçına| evet dediniz?", "Hayır dedikleriniz düzeltilebilir. Sitenizin adresini gönderin, birlikte bakalım.")],
+    ["03-1", "Fiyat",
+      L("Bir site| kaça yaptırılır?", [["Hazır şablonla site", "", "10.000 ₺'den"], ["Size özel kurumsal site", "", "35.000 ₺'den"], ["İnternet mağazası", "", "40.000 ₺'den"], ["Web uygulaması", "", "150.000 ₺'den"], ["Telefon uygulaması", "", "180.000 ₺'den"]], { note: "Bunlar başlangıç fiyatları. Net fiyatı işinizi dinleyince söyleriz." }),
+      S("Fiyatı| saklamıyoruz.", "Teklifimiz yazılı gelir. Neye ne kadar ödediğinizi kalem kalem görürsünüz.")],
+    ["03-2", "Fiyat",
+      L("Fiyat neye göre| değişiyor?", [["Kaç sayfa olacak?", "Beş sayfa ile elli sayfa aynı iş değil."], ["Kaç dilde olacak?", "Her dil için yazılar yeniden yazılır."], ["Tasarım hazır mı, özel mi?", "Size özel tasarım daha çok emek ister."], ["Ödeme, randevu gibi şeyler olacak mı?", "Her ek özellik işi büyütür."]]),
+      S("O yüzden önce| soruyoruz.", "Ne istediğinizi öğrenmeden fiyat vermek doğru olmaz. Konuşalım, net rakamı söyleyelim.")],
+    ["03-3", "Fiyat",
+      L("Site açıldıktan sonra| ne ödersiniz?", [["Google'da görünürlük çalışması", "", "7.000 ₺ / ay"], ["Google reklamı", "", "10.000 ₺ / ay"], ["Instagram ve Facebook reklamı", "", "10.000 ₺ / ay"]], { note: "Reklama harcayacağınız para bunun dışında. Onu doğrudan Google'a ve Meta'ya ödersiniz." }),
+      S("İstemezseniz| almazsınız.", "Site bitince sizindir. Aylık hizmetler isteğe bağlıdır, siteyle birlikte almak zorunda değilsiniz.")],
+    ["01-1", "Müşteri yolu",
+      L("Müşteri neden| aramadan çıkıyor?", [["Site geç açılıyor", "Beklemiyor, geri dönüyor."], ["Telefon numarasını bulamıyor", "Arayacak ama numara ortada yok."], ["Fiyat yazmıyor", "Sormak yerine başka siteye bakıyor."], ["Form çok uzun", "Doldurmaya üşeniyor."]]),
+      S("Demek ki sorun| ziyaretçide değil.", "Siteye gelen var ama yolda vazgeçiyor. Nerede vazgeçtiğini bulup orayı düzeltiyoruz.")],
+    ["01-2", "Müşteri yolu",
+      L("Siteyi yapmadan önce| üç şey soruyoruz.", [["Müşteri sizi nereden buluyor?", "Google'dan mı, Instagram'dan mı, tavsiyeyle mi?"], ["Siteye girince ilk ne görmeli?", "Ne sattığınızı hemen anlamalı."], ["Sizi ne zaman aramalı?", "Arama düğmesi tam o anda karşısına çıkmalı."]]),
+      S("Güzel olması| yetmez.", "Site güzel ama telefon çalmıyorsa işini yapmıyor demektir. Biz ikisini birlikte düşünüyoruz.")],
+    ["01-3", "Müşteri yolu · Ambalaj Cini",
+      L("Ambalaj Cini'nde| sipariş böyle ilerliyor.", [["Müşteri ürünü seçer", "Katalogdan bakar, sepete atar."], ["Kartla öder", "Güvenli ödeme sayfasında."], ["Kargosunu takip eder", "Kargo bilgisi siparişle birlikte görünür."], ["Siz panelden izlersiniz", "Stok, sipariş ve fatura tek ekranda."]]),
+      S("Sizin sitenizde| nasıl ilerliyor?", "Adresini gönderin. Bir müşteri gibi gezip nerede takıldığımızı söyleyelim.")],
+    ["08-1", "WhatsApp",
+      L("Müşteri neden| beklemiyor?", [["Gece yazıyor", "İşten çıkınca, yatmadan önce."], ["Birkaç yere birden yazıyor", "İlk cevap veren öne geçiyor."], ["Sabaha kadar unutuyor", "Ya da çoktan başkasıyla anlaşmış oluyor."]]),
+      S("Dün gece kaç mesaj| cevapsız kaldı?", "Sabah WhatsApp'ı açınca sayın. Siz müsait değilken de müşteriye hemen cevap giden bir düzen kurulabiliyor.")],
+    ["08-2", "WhatsApp",
+      L("Otomatik cevap| neleri halleder?", [["Karşılar", "“Merhaba, nasıl yardımcı olalım?”"], ["Sık sorulanı cevaplar", "Fiyat, adres, çalışma saati."], ["Randevu yazar", "Boş saati söyler, müşteri seçer."], ["Gerekince size devreder", "Özel bir soru gelirse sizi çağırır."]]),
+      S("Ne yazılacağını| siz söylersiniz.", "Biz kurarız, cevaplara siz karar verirsiniz: fiyat, saat, adres. Müşteri sizin ağzınızdan duyar.")],
+    ["08-3", "WhatsApp",
+      L("Hangi soruya| ne cevap gider?", [["“Fiyat ne kadar?”", "Fiyat listeniz gider."], ["“Neredesiniz?”", "Adresiniz ve konumunuz gider."], ["“Kaça kadar açıksınız?”", "Çalışma saatiniz gider."], ["“Yarın yeriniz var mı?”", "Boş saatler gider, müşteri seçer."]], { note: "Bunların cevabı hep aynı. Bir kere yazılır, her seferinde kendi gider." }),
+      S("Aynı soruyu| kaç kere yazdınız?", "Son bir haftanın mesajlarına bakın. Pazarlık, özel istek, şikâyet size kalır. Gerisi hazır cevaba döner.")],
+    ["09-1", "Reklam",
+      L("Reklam var, arayan yok.| Neden?", [["Reklam yanlış kişiye gidiyor", "İlgisi olmayan görüyor, tıklamıyor."], ["Tıklıyor ama site geç açılıyor", "Beklemeden çıkıyor."], ["Sitede ne yapacağını bulamıyor", "Arama düğmesi ortada yok."], ["Fiyat ya da bilgi eksik", "Emin olamadan gidiyor."]]),
+      S("Reklamı kapatmadan| önce siteye bakın.", "Tıklayan kişi sitede ne görüyor? Numara ilk ekranda mı, site hemen açılıyor mu? Önce bunlara bakın.")],
+    ["09-2", "Reklam",
+      T("Reklamın işi ne,| sitenin işi ne?", ["Reklamın işi", "Doğru kişiye görünmek.", "Merak ettirmek.", "Siteye getirmek."], ["Sitenin işi", "Hemen açılmak.", "Ne sattığınızı anlatmak.", "Aratmak ya da sipariş aldırmak."]),
+      S("Reklamdan önce| sitenize bakıyoruz.", "Site geç açılıyorsa ya da arama düğmesi yoksa reklam parası boşa gider. Önce onu düzeltmeyi öneririz.")],
+    ["09-3", "Reklam",
+      L("Reklamda iki ayrı| ödeme var.", [["Reklam bütçesi", "Doğrudan Google'a ya da Instagram'a ödersiniz."], ["Yönetim ücreti", "Reklamı kuran ve takip eden kişiye ödersiniz."]], { note: "Piton'da yönetim ücreti aylık 10.000 ₺. Reklam bütçesi bunun dışındadır." }),
+      S("Harcamayı| kendiniz görürsünüz.", "Reklam parası sizin hesabınızdan çıkar, nereye gittiğini ekrandan izlersiniz. Biz yalnız yönetim ücretini alırız.")],
+    ["10-1", "Harita",
+      L("“Yakınımda” diye arayan| ne görüyor?", [["Önce haritayı", "Listenin üstünde birkaç işletme çıkıyor."], ["Sonra yıldızları", "Yorumu çok olan daha güvenilir görünüyor."], ["Sonra açık mı diye", "Kapalı görünüyorsa geçiyor."]]),
+      S("Önce kendinizi| aratın.", "Telefonunuza “yakınımda” ve yaptığınız işi yazın. Haritada çıkıyor musunuz, kaçıncı sıradasınız, bakın.")],
+    ["10-2", "Harita",
+      L("Haritada kolay bulunmak için| ne yapılır?", [["Bilgileriniz eksiksiz olmalı", "Adres, telefon, saat, fotoğraf."], ["Yorum almalısınız", "Memnun müşteriden yazmasını rica edin."], ["Yorumlara cevap vermelisiniz", "İyisine de kötüsüne de."], ["Bilgiler güncel kalmalı", "Bayram saati, yeni telefon, yeni adres."]]),
+      S("Hepsini siz de| yapabilirsiniz.", "Para ödemeniz gerekmiyor. Nereden başlayacağınızı bilmiyorsanız yazın, eksikleri birlikte çıkaralım.")],
+    ["10-3", "Harita",
+      L("Haritadaki sayfanıza| şimdi bakın.", [["Telefon numarası doğru mu?", "Yanlışsa müşteri size ulaşamaz."], ["Çalışma saatleri güncel mi?", "Kapalı görünürseniz kimse gelmez."], ["Son fotoğraf ne zaman eklendi?", "Dükkânın bugünkü hâli görünmeli."], ["Yorumlara cevap verilmiş mi?", "İyisine de kötüsüne de."], ["Site adresiniz yazıyor mu?", "Fiyata bakmak isteyen oradan girer."]], { dar: 1 }),
+      S("Kaçı| eksik çıktı?", "Eksik çıkanı bize yazın, nasıl düzeltileceğine birlikte bakalım.")],
+    ["11-1", "Hız",
+      L("Telefonda site| neden yavaş açılır?", [["Fotoğraflar çok büyük", "Küçültülmeden yüklenmiş."], ["Sayfada gereksiz şeyler var", "Hiç kullanılmayan süslemeler, kayan yazılar."], ["Site telefona göre yapılmamış", "Bilgisayar için yapılıp küçültülmüş."]]),
+      S("Yeni site| şart olmayabilir.", "Bazen fotoğrafları küçültmek, gereksizleri atmak yetiyor. Adresini yazın, bakıp söyleyelim.")],
+    ["11-2", "Hız",
+      L("Sitenizin hızına| nasıl bakarsınız?", [["Wi-Fi'yi kapatın", "Müşteri gibi mobil internetle deneyin."], ["Açın ve sayın", "Sayfa açılana kadar kaç saniye geçti?"], ["Birkaç sayfa gezin", "Yalnız anasayfaya değil, fiyat ve iletişim sayfasına da bakın."]]),
+      S("Siz beklediyseniz| müşteri de bekliyor.", "Adresini bize yazın, neden geç açıldığına bakıp söyleyelim.")],
+    ["11-3", "Hız",
+      L("Açılınca| nelere bakmalısınız?", [["Yazılar okunuyor mu?", "Büyütmeden okunabilmeli."], ["Düğmelere rahat basılıyor mu?", "Parmakla, ıskalamadan."], ["Numaraya basınca arıyor mu?", "Kopyalayıp yapıştırmak zorunda kalmamalı."], ["Sayfa sağa sola kayıyor mu?", "Kaymamalı."]]),
+      S("Takıldığınız yerde| müşteri de takılır.", "Telefonu alın, sitenizden kendi numaranızı arayın. Nerede takıldığınızı bize yazın.")],
+    ["12-1", "Instagram",
+      L("Instagram tek başına| nerede yetmiyor?", [["Paylaşım aşağıda kalıyor", "Fiyat listeniz birkaç gün sonra görünmüyor."], ["Müşteri aynı şeyi soruyor", "Fiyat, adres, saat; hepsi tek tek mesajla."], ["Hesap sizin elinizde değil", "Kapanırsa ya da çalınırsa takipçiniz de gider."]]),
+      S("Instagram'ı bırakmayın.| Yanına site koyun.", "Paylaşmaya devam edin. Fiyatı, adresi, randevuyu arayan müşteriyi de siteye yollayın.")],
+    ["12-2", "Instagram",
+      L("Profildeki bağlantıya| ne koymalısınız?", [["Fiyat listenizi", "Müşteri sormadan görsün."], ["Randevu ya da sipariş sayfasını", "Mesaj beklemeden işini halletsin."], ["Adres ve yol tarifini", "Tek dokunuşla haritada açılsın."], ["Arama düğmesini", "Numarayı ezberlemesin, dokunsun."]]),
+      S("Sizin bağlantınız| şu an nereye gidiyor?", "Profilinizi açıp bakın. Boşsa, merak eden müşterinin gidecek yeri yok.")],
+    ["12-3", "Instagram",
+      L("Hangisi| ne işe yarar?", [["Instagram", "Yeni insanlar sizi orada görür, tanır."], ["Site", "Merak eden gelir; fiyatı, adresi, randevuyu orada bulur."], ["İkisi birlikte", "Instagram'da görür, sitede ayrıntıya bakar."]]),
+      S("Takipçiniz var,| müşteriniz var mı?", "Profilden siteye, siteden telefona giden yolu birlikte kuralım. Adresinizi ya da profilinizi yazın.")],
+    ["13-1", "Randevu",
+      L("Telefonla ve defterle randevu| nerede aksıyor?", [["İş üstündeyken çalıyor", "Açamıyorsunuz, müşteri başkasını arıyor."], ["Kapalıyken de arıyorlar", "Akşam aklına geliyor, sabaha unutuyor."], ["Defter karışıyor", "Aynı saate iki kişi yazılıyor."]]),
+      S("Dün kaç aramayı| açamadınız?", "Cevapsız aramalarınıza bakın. Her biri yazılamamış bir randevu olabilir.")],
+    ["13-2", "Randevu",
+      L("Siteden randevu| nasıl alınır?", [["Müşteri günü seçer", "Boş günler takvimde görünür."], ["Saati seçer", "Dolu saatler kapalıdır, çakışma olmaz."], ["Adını ve telefonunu yazar", "Kimin geleceğini bilirsiniz."], ["Size haber gelir", "Randevu takviminize düşer."]]),
+      S("Hangi saatin açık olacağına| siz karar verirsiniz.", "Öğle arası, izin günü, bayram; takvimi siz ayarlarsınız. Müşteri yalnız boş saati görür.")],
+    ["13-3", "Randevu",
+      L("Hatırlatma| ne işe yarar?", [["Bir gün önce mesaj gider", "“Yarın 14:30’da randevunuz var.”"], ["Gelemeyecekse haber verir", "Mesaja cevap yazması yeter."], ["Boşalan saati bilirsiniz", "Başka bir müşteriye verebilirsiniz."]]),
+      S("Geçen hafta kaç kişi| gelmedi?", "Sayın. Gelmeyen her randevu boş geçen bir saat. Hatırlatma düzenini birlikte kuralım.")],
+    ["14-1", "Eski site",
+      L("Eski site| müşteriye ne düşündürür?", [["“Burası hâlâ açık mı?”", "Son duyuru yıllar önceyse emin olamaz."], ["“Fiyatlar güncel mi?”", "Eski fiyatı görür, gelince tatsızlık çıkar."], ["“Bu numara doğru mu?”", "Arar, ulaşamaz, başkasına gider."]]),
+      S("Sitenize en son| ne zaman baktınız?", "Bugün açın, bir müşteri gibi okuyun. Yanlış ya da eski ne varsa not alın.")],
+    ["14-2", "Eski site",
+      L("Sitenizin eskidiğini| ne ele verir?", [["Alttaki yıl", "Sayfanın en altında eski bir yıl yazıyorsa."], ["Bitmiş kampanya", "Geçen yılın indirimi hâlâ anasayfadaysa."], ["Değişen bilgiler", "Telefon, adres, çalışma saati eskiyse."], ["Telefonda bozuk görünüm", "Yazılar taşıyor, düğmeye basılmıyorsa."]]),
+      S("Kaç tanesi| sizde var?", "Bir ikisi varsa küçük bir bakım yeter. Hepsi varsa siteyi baştan düşünmenin vakti gelmiştir.")],
+    ["14-3", "Eski site",
+      L("Güncellemek mi,| baştan yapmak mı?", [["Bilgiler eskiyse", "Yazı, fotoğraf, fiyat güncellenir. Site aynı kalır."], ["Görünüm eskiyse", "Tasarım yenilenir, içerik yeni siteye taşınır."], ["Telefonda çalışmıyorsa", "Baştan yapmak gerekebilir; bakıp söyleriz."]]),
+      S("Hangisi gerektiğini| bakıp söyleyelim.", "Adresini yazın. Güncellemek yetiyorsa öyle söyleriz, gereksiz yere baştan yaptırmayız.")],
+  ];
+  const H = (t) => { const [a, b] = t.split("|"); return `${a}${b ? `<span class="later">${b}</span>` : ""}`; };
+  const CTA = `<div class="cta glass">hi@pitonstudios.com<i></i><span>pitonstudios.com</span></div>`;
+  const body = (ad, s) => {
+    if (s.k === "son") return `<div class="eye">${ad}</div><h2>${H(s.title)}</h2><p class="sub">${s.sub}</p>${CTA}`;
+    if (s.k === "iki") return `<div class="eye">${ad}</div><h2>${H(s.title)}</h2><div class="two">${[s.a, s.b].map((c, j) => `<div class="c glass${j ? " b" : ""}"><h3>${c[0]}</h3>${c.slice(1).map((p) => `<p>${p}</p>`).join("")}</div>`).join("")}</div>`;
+    return `<div class="eye">${ad}</div><h2>${H(s.title)}</h2><div class="list${s.sec ? " sec" : ""}" ${s.dar ? `style="gap:12px"` : ""}>${s.items.map(([b, sm, em], j) =>
+      s.sec ? `<div class="it glass"><small>${sm}</small><b>${b}</b></div>`
+        : `<div class="it glass" ${s.dar ? `style="padding:20px 36px"` : ""}><i>${String((s.from || 1) + j).padStart(2, "0")}</i><div><b>${b}</b>${sm ? `<small>${sm}</small>` : ""}</div>${em ? `<em>${em}</em>` : ""}</div>`).join("")}</div>${s.note ? `<p class="note">${s.note}</p>` : ""}${s.cta ? CTA : ""}`;
+  };
+  for (const [id, ad, s2, s3] of POSTS) [s2, s3].forEach((s, j) => {
+    const el = document.createElement("div"); el.className = "post " + (s.k === "son" ? "son" : ""); el.dataset.id = `ic-${id}-${j + 2}`;
+    el.innerHTML = `<div class="bg" style="--lx:${j ? "28%" : "72%"}"></div>${s.k === "son" ? `<img class="kure" src="/satir-01-v2/assets/butun-feed.jpg" alt="">` : ""}
+      <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><div class="body">${body(ad, s)}</div>`;
+    document.body.append(el);
+  });
+</script>
+</body>
+</html>

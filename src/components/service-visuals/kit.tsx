@@ -5,7 +5,8 @@ import { createContext, useContext, useId, type ReactNode } from 'react';
 /**
  * Hizmet sahneleri icin cizim kiti (plan: piton-plans/service-visuals-plan.md).
  *
- * Tum sahneler 640x400 viewBox'ta, koyu zeminde, tek vurgu rengiyle cizilir. Sahneler YALNIZCA bu
+ * Tum sahneler 640x400 viewBox'ta, siyah/gri/beyaz agirlikli zeminde, tek vurgu rengiyle cizilir (site-v2).
+ * Isima yalnizca sahnenin icinde kalir (filtre bolgeleri sinirli, alfa kisik). Sahneler YALNIZCA bu
  * dosyadaki renkleri, filtreleri ve parcalari kullanir — tutarlilik buradan gelir. Sahnede kelime
  * olmaz (dil bagimsiz); metin yerine `Lines` yer tutucu cizgileri kullanilir.
  * Hareket yalnizca CSS siniflariyla (sv-flow, sv-pulse, sv-float) — reduced-motion'da durur.
@@ -16,14 +17,15 @@ export const H = 400;
 
 export const C = {
   bg: '#0A0A0A',
-  bg2: '#151414',
-  ink: '#F2EFE9',
-  muted: 'rgba(242,239,233,0.55)',
-  faint: 'rgba(242,239,233,0.12)',
-  line: 'rgba(242,239,233,0.24)',
-  accent: '#D33A3E',
-  hot: '#FF6A5E',
-  deep: '#6E1418',
+  bg2: '#151515',
+  ink: '#F4F4F2',
+  muted: 'rgba(244,244,242,0.55)',
+  faint: 'rgba(244,244,242,0.12)',
+  line: 'rgba(244,244,242,0.24)',
+  // Tek vurgu: site-v2 kirmizisi. `hot` vurgunun acik tonu; sahnede yalnizca odak ogelerinde.
+  accent: '#C4202F',
+  hot: '#EF4B58',
+  deep: '#4F0F16',
 } as const;
 
 type Ids = Record<'bg' | 'spot' | 'accent' | 'panel' | 'panelHot' | 'glow' | 'bloom' | 'floorMask' | 'floorFade' | 'vignette', string>;
@@ -57,13 +59,13 @@ export function ArtFrame({ label, children }: { label: string; children: ReactNo
     <svg className="sv-art" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id={ids.bg} cx="55%" cy="30%" r="80%">
-          <stop offset="0" stopColor="#1B1918" />
+          <stop offset="0" stopColor="#1C1C1C" />
           <stop offset="1" stopColor={C.bg} />
         </radialGradient>
         <radialGradient id={ids.spot}>
-          <stop offset="0" stopColor={C.accent} stopOpacity="0.42" />
-          <stop offset="0.45" stopColor={C.accent} stopOpacity="0.12" />
-          <stop offset="1" stopColor={C.accent} stopOpacity="0" />
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.1" />
+          <stop offset="0.45" stopColor="#FFFFFF" stopOpacity="0.035" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={ids.accent} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={C.hot} />
@@ -75,18 +77,21 @@ export function ArtFrame({ label, children }: { label: string; children: ReactNo
           <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.02" />
         </linearGradient>
         <linearGradient id={ids.panelHot} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={C.accent} stopOpacity="0.28" />
-          <stop offset="1" stopColor={C.accent} stopOpacity="0.04" />
+          <stop offset="0" stopColor={C.accent} stopOpacity="0.2" />
+          <stop offset="1" stopColor={C.accent} stopOpacity="0.03" />
         </linearGradient>
         <filter id={ids.glow} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="4" result="b" />
+          <feGaussianBlur stdDeviation="2.4" result="b" />
           <feMerge>
             <feMergeNode in="b" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
-        <filter id={ids.bloom} x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="16" />
+        <filter id={ids.bloom} x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="12" />
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.45" />
+          </feComponentTransfer>
         </filter>
         <linearGradient id={ids.floorFade} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#FFFFFF" stopOpacity="0" />
@@ -109,7 +114,7 @@ export function ArtFrame({ label, children }: { label: string; children: ReactNo
   );
 }
 
-/** Kirmizi ortam isigi — sahnenin odak noktasinin arkasina. */
+/** Notr (gri) ortam isigi — sahnenin odak noktasinin arkasina. */
 export function Ambient({ cx, cy, r = 220 }: { cx: number; cy: number; r?: number }) {
   const ids = useArt();
   return <circle cx={cx} cy={cy} r={r} fill={`url(#${ids.spot})`} />;
@@ -133,10 +138,10 @@ export function Floor({ horizon = 270, vx = W / 2 }: { horizon?: number; vx?: nu
   );
 }
 
-/** Nesnenin zemine dusen kirmizi yansimasi. */
+/** Nesnenin zemine dusen yumusak golge/yansima (notr). */
 export function Reflection({ cx, cy, rx = 120, ry = 16, opacity = 0.5 }: { cx: number; cy: number; rx?: number; ry?: number; opacity?: number }) {
   const ids = useArt();
-  return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={C.accent} opacity={opacity} filter={`url(#${ids.bloom})`} />;
+  return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={C.ink} opacity={opacity * 0.14} filter={`url(#${ids.bloom})`} />;
 }
 
 /** Cam panel. `hot` kirmizi cerceve ve ic isik verir. */

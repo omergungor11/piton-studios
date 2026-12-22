@@ -1,0 +1,60 @@
+{
+  "id": "satir-01-1-sorun",
+  "layout": "piton",
+  "series": "Müşteri yolu",
+  "row": {
+    "name": "Müşteri yolu",
+    "of": 3,
+    "index": 1,
+    "label": "Sorun"
+  },
+  "formats": [
+    "feed45",
+    "story"
+  ],
+  "caption": "Ziyaretçi geliyor ama telefon çalmıyor mu? Çoğu zaman eksik olan tasarım değil, ziyaretçiye gösterilen yol.\n\nKaydırın: ziyaretçinin kaybolduğu dört yer.\n\nBu satırın devamı: nasıl düzelttiğimiz ve bir örnek.",
+  "alt": [
+    "Büyük yazıyla: Ziyaretçi geliyor, telefon çalmıyor.",
+    "Dört madde: dikkat, güven, aksiyon ve ölçüm, her biri kısa bir soruyla.",
+    "Büyük yazıyla: İyi haber, dördü de düzeltilebilir."
+  ],
+  "slides": [
+    {
+      "template": "statement",
+      "eyebrow": "Müşteri yolu · 01",
+      "title": "Ziyaretçi geliyor, *telefon çalmıyor.*",
+      "lead": "Çoğu sitede eksik olan tasarım değil, ziyaretçiye gösterilen yol.",
+      "footer": "Kaydırın →"
+    },
+    {
+      "template": "points",
+      "eyebrow": "Dört kayıp noktası",
+      "title": "Ziyaretçi *nerede* kayboluyor?",
+      "items": [
+        {
+          "title": "Dikkat",
+          "text": "Ne yaptığınız ve kime hizmet verdiğiniz ilk ekranda anlaşılıyor mu?"
+        },
+        {
+          "title": "Güven",
+          "text": "Gerçek işler, adres ve iletişim bilgisi görünür yerde mi?"
+        },
+        {
+          "title": "Aksiyon",
+          "text": "Ara, WhatsApp, teklif formu: her sayfada tek bir net adım var mı?"
+        },
+        {
+          "title": "Ölçüm",
+          "text": "Hangi kanaldan kaç talep geldiğini görebiliyor musunuz?"
+        }
+      ]
+    },
+    {
+      "template": "statement",
+      "eyebrow": "Sonuç",
+      "title": "İyi haber: dördü de *düzeltilebilir.*",
+      "lead": "Sıradaki gönderide nasıl düzelttiğimizi anlatıyoruz.",
+      "footer": "Satırın devamı → Yöntem"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>05 · Stüdyo · 3 Ne yapıyoruz</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  /* kapak: krom p büyütülmüş, ortada; başlık altta */
+  .cover .scene { inset: auto; width: 1944px; height: 2430px; left: -455px; top: -469px; }
+  .cover .copy { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  .cover .copy h1 { font-size: 100px; }
+  .cover .copy p { margin-top: 26px; max-width: 26ch; }
+  .cover .veil-bottom { background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,.82) 66%, #000 92%); }
+  .story.cover .scene { width: 1080px; height: 1350px; left: 0; top: -250px; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 40%, transparent 66%); mask-image: linear-gradient(to bottom, #000 0, #000 40%, transparent 66%); }
+  .story.cover .copy { bottom: calc(var(--bottom) + 110px); }
+  .story.cover .veil-bottom { background: linear-gradient(to bottom, rgba(0,0,0,0) 28%, rgba(0,0,0,.85) 52%, #000 70%); }
+
+  /* s2 hizmet haritası */
+  .s2 .head { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .cl { position: absolute; width: 396px; z-index: 3; }
+  .cl h3 { padding-top: 22px; }
+  .cl ul { list-style: none; margin-top: 16px; }
+  .cl li { font: 400 24px/1.5 Inter; color: var(--ink-2); }
+  .hub { position: absolute; z-index: 3; width: 88px; height: 88px; left: 496px; top: 726px; border-radius: 50%; background: #000; border: 1.5px solid rgba(244,242,238,.68); display: grid; place-items: center; }
+  .hub img { width: 40px; height: auto; }
+
+  /* s3 iletişim */
+  .s3 .copy { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .s3 .mail { margin-top: 120px; }
+  .s3 .url { margin-top: 28px; color: var(--ink-2); }
+  .s3 .sub { margin-top: 56px; max-width: 24ch; }
+  .s3 .dome { position: absolute; left: 0; top: 780px; width: 1080px; height: 440px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 35%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 35%, #000 62%, transparent 100%); }
+  .s3 .dome img { position: absolute; left: 0; top: -760px; width: 1080px; height: 1350px; }
+</style>
+</head>
+<body>
+
+  <div class="post cover" data-id="3-ne-yapiyoruz-s1">
+    <img class="scene" src="../../sahne-assets/isaret-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Fikirden yayına,<br><span class="later">tek ekip.</span></h1>
+      <p class="t-body dim">Tasarım, kod ve yapay zekâ.</p>
+    </div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s2" data-id="3-ne-yapiyoruz-s2">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+    <div class="head"><h2 class="t-h1">Dört alanda, <span class="later">tek çatı.</span></h2></div>
+    <svg class="map" viewBox="0 0 1080 1350" aria-hidden="true">
+      <g fill="none" stroke="rgba(244,242,238,.22)" stroke-width="1.5">
+        <path d="M98 350 H494 M586 350 H982 M98 840 H494 M586 840 H982"/>
+      </g>
+      <g fill="none" stroke="rgba(244,242,238,.68)" stroke-width="1.5">
+        <path d="M540 350 V726 M540 814 V1200 M98 770 H496 M584 770 H982"/>
+      </g>
+      <g fill="#000" stroke="#f4f2ee" stroke-width="1.6"><circle cx="540" cy="350" r="7"/><circle cx="540" cy="1200" r="7"/><circle cx="98" cy="770" r="7"/><circle cx="982" cy="770" r="7"/></g>
+    </svg>
+    <div class="hub"><img src="../../sahne-assets/isaret-beyaz.svg" alt=""></div>
+    <div class="cl" style="left:98px;top:350px"><h3 class="t-h3">Site ve uygulama</h3><ul><li>Web Tasarım</li><li>Web Uygulama</li><li>Mobil Uygulama</li><li>Progressive Web App</li><li>E-ticaret</li><li>Özel Yazılım</li></ul></div>
+    <div class="cl" style="left:586px;top:350px"><h3 class="t-h3">Yapay zekâ ve otomasyon</h3><ul><li>AI Entegrasyonu</li><li>Otomasyon</li><li>WhatsApp &amp; Chatbot</li><li>AI Danışmanlık</li></ul></div>
+    <div class="cl" style="left:98px;top:840px"><h3 class="t-h3">Veri ve sistem</h3><ul><li>ERP &amp; CRM</li><li>Veri Mühendisliği</li><li>Cloud Ekosistemi</li></ul></div>
+    <div class="cl" style="left:586px;top:840px"><h3 class="t-h3">Büyüme ve destek</h3><ul><li>SEO &amp; GEO</li><li>Google Ads</li><li>Meta Reklamları</li><li>Eğitim &amp; Danışmanlık</li><li>Bakım &amp; Destek</li></ul></div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post s3" data-id="3-ne-yapiyoruz-s3">
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+    <div class="dome"><img src="../../sahne-assets/isaret-feed.jpg" alt=""></div>
+    <div class="copy">
+      <h2 class="t-h1">Projenizi <span class="later">anlatın.</span></h2>
+      <p class="t-h1 mail">hi@pitonstudios.com</p>
+      <p class="t-h3 url">pitonstudios.com</p>
+      <p class="t-body dim sub">İlk adım bir saatlik bir sohbet, yükümlülük yok.</p>
+    </div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span></div>
+  </div>
+
+  <div class="post story cover" data-id="3-ne-yapiyoruz-story">
+    <img class="scene" src="../../sahne-assets/isaret-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">Fikirden yayına,<br><span class="later">tek ekip.</span></h1>
+      <p class="t-body dim">Tasarım, kod ve yapay zekâ.</p>
+    </div>
+    <div class="foot"><span class="no">05</span><span>Stüdyo</span></div>
+  </div>
+</body>
+</html>

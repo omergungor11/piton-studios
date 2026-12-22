@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Piton · logo açılışı</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/loaders/SVGLoader.js": "../vendor/SVGLoader.js", "three/addons/environments/RoomEnvironment.js": "../vendor/RoomEnvironment.js", "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js" } }</script>
+<style>html,body{margin:0;background:#000;overflow:hidden} #st{display:block}</style>
+</head><body><div id="st"></div>
+<script type="module">
+// Logo açılışı: yılan p'yi çizer (baş önde), merkezde durur, göz kırpar; isteğe bağlı yatay kilide geçer.
+// Her kare belirlenimli: window.frame(t) t saniyesindeki kareyi çizer. kaydet.mjs kareleri toplar.
+// URL: ?mode=2d|3d &w=1080 &h=1350 &lockup=1 &bg=000000 &ink=f4f2ee
+import { p2b, makeSnake } from "../marks3.js";
+import { resample } from "../marks.js";
+
+const Q = new URLSearchParams(location.search);
+const MODE = Q.get("mode") || "2d", W = +(Q.get("w") || 1080), H = +(Q.get("h") || 1350), LOCK = Q.get("lockup") !== "0";
+const BG = "#" + (Q.get("bg") || "000000"), INK = "#" + (Q.get("ink") || "f4f2ee");
+const OPT = { body: 10, swell: 0.08, tail: 46, tip: 2.4, head: 13.5, eyeSide: 1 }; // marks3.js P2b ile aynı
+const LINE = p2b.tube.pts;
+
+// Zaman çizelgesi (sn)
+const T = { drawA: 0.3, drawB: 2.35, blink: 2.62, lockA: 2.95, lockB: 3.85, end: LOCK ? 5.0 : 3.6 };
+export const DURATION = T.end; window.DURATION = T.end;
+
+/* ── yardımcılar ── */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function cubic(x1, y1, x2, y2) { // CSS cubic-bezier
+  return (x) => { let t = x; for (let i = 0; i < 8; i++) { const u = 1 - t, X = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t - x, dX = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2); if (Math.abs(dX) < 1e-6) break; t = clamp(t - X / dX); } const u = 1 - t; return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t; };
+}
+const easeDraw = cubic(0.55, 0.02, 0.22, 1);   // hızlanır, merkeze yaklaşırken yumuşakça yavaşlar
+const easeMove = cubic(0.65, 0, 0.2, 1);
+const cum = [0]; for (let i = 1; i < LINE.length; i++) cum.push(cum[i - 1] + Math.hypot(LINE[i][0] - LINE[i - 1][0], LINE[i][1] - LINE[i - 1][1], (LINE[i][2] || 0) - (LINE[i - 1][2] || 0)));
+const LFULL = cum[cum.length - 1];
+// Yolun ilk l birimi (son nokta enterpolasyonlu)
+function partial(l) {
+  let j = 1; while (j < cum.length - 1 && cum[j] < l) j++;
+  const a = LINE[j - 1], b = LINE[j], f = clamp((l - cum[j - 1]) / (cum[j] - cum[j - 1] || 1));
+  const pts = LINE.slice(0, j); pts.push([lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2] || 0, b[2] || 0, f)]);
+  return resample(pts, Math.max(80, Math.round(l * 2.2))); // ~0.45 birim aralık: baş seyrek örneklenip çentiklenmesin
+}
+// t anındaki yılan: uzunluk çizime göre; kısa iken kuyruk incelmesi orantılı
+function snakeAt(t) {
+  const p = clamp((t - T.drawA) / (T.drawB - T.drawA));
+  if (p <= 0) return null;
+  const l = Math.max(OPT.head * 3.6, LFULL * easeDraw(p));
+  if (p >= 1) return makeSnake("A", LINE, OPT);
+  // yol boyunca boyun incelmesi biraz yumuşak, varışta asıl değerine oturur
+  return makeSnake("A", partial(l), { ...OPT, tail: Math.min(OPT.tail, l * 0.42), neck: lerp(0.86, 0.74, clamp((p - 0.75) / 0.25)) });
+}
+// Göz kırpma: 0 açık → 1 kapalı
+const blinkAt = (t) => { const x = (t - T.blink) / 0.2; return x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x); };
+
+/* ── yerleşim: işaret tek başına büyük ve ortada; kilitte küçülüp sola kayar, yazı yanına gelir ── */
+const WORD = await (await fetch("../final/wordmark-path.txt")).text();
+const ns = "http://www.w3.org/2000/svg";
+const bbox = (inner, vb) => { const s = document.createElementNS(ns, "svg"); s.setAttribute("viewBox", vb); s.style.cssText = "position:absolute;width:1000px;height:1000px;visibility:hidden"; s.innerHTML = inner; document.body.append(s); const b = s.getBBox(); s.remove(); return b; };
+const MB = bbox(p2b.withEye(), "0 0 100 100"), WB = bbox(`<path d="${WORD}"/>`, "0 0 450 190.6");
+const soloH = H * (W / H < 0.7 ? 0.26 : 0.34);                    // tek başına işaret yüksekliği
+const lockW = W * (W > H ? 0.46 : 0.66);                           // kilidin toplam genişliği
+// kilit oranları (export.html ile aynı): işaret yüksekliği = yazı yüksekliği × 1.04, boşluk = 0.42 × işaret yüksekliği
+const mhU = WB.height * 1.04, mwU = MB.width * (mhU / MB.height), gapU = mhU * 0.42, totU = mwU + gapU + WB.width;
+const lockS = lockW / totU, lockH = mhU * lockS;                    // px/birim ve işaret yüksekliği (px)
+const solo = { s: soloH / MB.height, x: W / 2 - (MB.width * soloH / MB.height) / 2 - MB.x * soloH / MB.height, y: H / 2 - soloH / 2 - MB.y * soloH / MB.height };
+const lockX0 = W / 2 - lockW / 2, lockMidY = H / 2;
+const lock = { s: lockH / MB.height, x: lockX0 - MB.x * lockH / MB.height, y: lockMidY - lockH / 2 - MB.y * lockH / MB.height };
+const wordT = { s: lockS, x: lockX0 + (mwU + gapU) * lockS - WB.x * lockS, y: lockMidY - (WB.y + WB.height / 2) * lockS };
+const markXf = (t) => { const k = LOCK ? easeMove(clamp((t - T.lockA) / (T.lockB - T.lockA))) : 0; return { s: lerp(solo.s, lock.s, k), x: lerp(solo.x, lock.x, k), y: lerp(solo.y, lock.y, k), k }; };
+
+const eyePath = (e, b) => { const ry = Math.max(0.05, e.r * (1 - b)); return `M${e.x - e.r} ${e.y}a${e.r} ${ry} 0 1 0 ${2 * e.r} 0a${e.r} ${ry} 0 1 0 ${-2 * e.r} 0Z`; };
+
+/* ── 2B ── */
+let frame;
+if (MODE === "2d") {
+  const st = document.getElementById("st");
+  st.innerHTML = `<svg id="sv" xmlns="${ns}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${BG}"/>
+    <defs><linearGradient id="wipe" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop id="w1" offset="0" stop-color="#fff"/><stop id="w2" offset="0" stop-color="#000"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="wm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="${lockX0 + mwU * lockS}" y="0" width="${(gapU + WB.width) * lockS + 4}" height="${H}" fill="url(#wipe)"/></mask></defs>
+    <g id="mk" fill="${INK}"></g><g mask="url(#wm)"><g id="wd" fill="${INK}"><path d="${WORD}"/></g></g></svg>`;
+  const mk = st.querySelector("#mk"), wd = st.querySelector("#wd"), w1 = st.querySelector("#w1"), w2 = st.querySelector("#w2");
+  frame = (t) => {
+    const sn = snakeAt(t), m = markXf(t);
+    mk.setAttribute("transform", `translate(${m.x} ${m.y}) scale(${m.s})`);
+    mk.style.opacity = clamp((t - T.drawA) / 0.18); // ilk an: yumuşak belirme
+    if (!sn) mk.innerHTML = "";
+    else {
+      const showEye = t > T.drawA + 0.05;
+      const d = sn.withEye().match(/d="([^"]+)"/)[1].replace(/M[^M]*$/, ""); // gövde (son alt yol göz)
+      mk.innerHTML = `<path fill-rule="evenodd" d="${d}${showEye ? eyePath(sn.eye, blinkAt(t)) : ""}"/>`;
+    }
+    // yazı: soldan sağa yumuşak kenarlı silme + hafif kayma
+    const k = LOCK ? clamp((t - (T.lockA + 0.28)) / (T.lockB - T.lockA)) : 0, e = easeMove(k);
+    wd.setAttribute("transform", `translate(${wordT.x + (1 - e) * -18 * lockS} ${wordT.y}) scale(${wordT.s})`);
+    w1.setAttribute("offset", Math.max(0, e * 1.25 - 0.25)); w2.setAttribute("offset", Math.min(1, e * 1.25));
+    wd.style.display = k > 0 ? "" : "none";
+  };
+}
+
+/* ── 3B ── */
+if (MODE === "3d") {
+  const THREE = await import("three");
+  const { buildMark } = await import("../viewer.js");
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; document.getElementById("st").append(cv);
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(W, H, false);
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(BG);
+  sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(26, W / H, 0.1, 50);
+  const camEase = cubic(0.45, 0, 0.15, 1);
+  let obj;
+  frame = (t) => {
+    if (obj) { sc.remove(obj); obj.traverse((o) => o.geometry && o.geometry.dispose()); obj = null; }
+    const sn = snakeAt(t);
+    // son işaretin sınır kutusu merkezi orijine gelsin (çizim boyunca sabit kalır)
+    if (sn) { obj = buildMark({ tube: sn.tube }); obj.position.set(-(MB.x + MB.width / 2 - 50) * 0.02, (MB.y + MB.height / 2 - 50) * 0.02, 0); sc.add(obj); }
+    // kamera: yandan-üstten başlar, çizim boyunca öne döner, sonra çok hafif nefes
+    const k = camEase(clamp((t - 0.0) / (T.drawB + 0.5))), dist = 5.2 * (H / W > 1.2 ? 1.25 : 1);
+    const yaw = lerp(-0.95, 0, k) + 0.04 * Math.sin(Math.max(0, t - T.drawB) * 1.6) * (1 - Math.exp(-Math.max(0, t - T.drawB)));
+    const pitch = lerp(0.5, 0.02, k);
+    cam.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
+    cam.lookAt(0, 0, 0); r.render(sc, cam);
+  };
+}
+
+window.frame = (t) => { frame(t); return new Promise((res) => requestAnimationFrame(() => res())); };
+window.__ready = true;
+// Önizleme: ?play=1 ile gerçek zamanlı döngü
+if (Q.get("play")) { const t0 = performance.now(); const loop = () => { frame(((performance.now() - t0) / 1000) % (T.end + 0.6)); requestAnimationFrame(loop); }; loop(); }
+</script></body></html>

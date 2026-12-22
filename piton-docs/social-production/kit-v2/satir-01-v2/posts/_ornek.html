@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Örnek kapak · kalite çıtası</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  /* Kapak: sahne tam kadraj, başlık altta, sola hizalı. */
+  .cover .scene { object-position: 50% 40%; }
+  .cover .copy { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  .cover .copy p { margin-top: 26px; max-width: 26ch; }
+  .story.cover .copy { bottom: calc(var(--bottom) + 110px); }
+  .story.cover .scene { transform: translateY(-330px); }  /* story: nesne üst üçte birde, metin asla nesnenin üstünde değil */
+</style>
+</head>
+<body>
+  <div class="post cover" data-id="_ornek-feed">
+    <img class="scene" src="../assets/dokulen-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Ziyaretçi geliyor, <span class="later">telefon çalmıyor.</span></h1>
+      <p class="t-body dim">Müşteri sitede bir yerden düşüyor. Nereden düştüğünü kaydırarak görün.</p>
+    </div>
+    <div class="foot"><span class="no">01</span><span>Müşteri yolu</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <div class="post story cover" data-id="_ornek-story">
+    <img class="scene" src="../assets/dokulen-story.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">Ziyaretçi geliyor, <span class="later">telefon çalmıyor.</span></h1>
+      <p class="t-body dim">Nereden düştüğünü profildeki gönderide anlattık.</p>
+    </div>
+    <div class="foot"><span class="no">01</span><span>Müşteri yolu</span></div>
+  </div>
+</body>
+</html>

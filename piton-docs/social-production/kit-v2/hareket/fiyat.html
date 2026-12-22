@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hareket · Fiyat (satır 03)</title>
+<link rel="stylesheet" href="../satir-01-v2/base.css">
+<style>
+  html, body { background: #000; } body { display: block; padding: 0; }
+  .layer { position: absolute; inset: 0; }
+  .copy { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  #tri { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 9; }
+
+  /* A: kanca */
+  #A .scene { transform-origin: 50% 50%; }
+  #A .copy { bottom: calc(var(--bottom) + 92px); }
+  #A .copy p { margin-top: 26px; max-width: 27ch; }
+  .story #A .scene { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 98%); }
+  .story #A .copy { bottom: 510px; }
+
+  /* B/C: 1080x1350 kompozisyon, story'de dikeyde ortalanır */
+  .frame { position: absolute; left: 0; top: var(--oy); width: 1080px; height: 1350px; }
+  .frame .copy { left: 98px; right: 98px; }
+  .chart { position: absolute; inset: 0; width: 1080px; height: 1350px; z-index: 2; overflow: visible; }
+  .chart text { font-family: Outfit, sans-serif; fill: #f4f2ee; }
+  .chart .pk { font-size: 30px; letter-spacing: -0.02em; }
+  .chart .bv { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .chart .ax { font-family: Inter, sans-serif; font-size: 20px; fill: rgba(244,242,238,.68); font-variant-numeric: tabular-nums; }
+  .chart .nm1 { font-size: 32px; }
+  #B .head { top: 172px; }
+  #B .head p { margin-top: 14px; }
+  #C .head { top: 172px; }
+  #C .mail { top: 1100px; }
+  #C .mail h3 { font-weight: 400; }
+  .story .frame { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%); }
+</style>
+</head>
+<body>
+<div class="post" id="stage">
+  <div class="layer" id="A">
+    <img class="scene" id="As" src="../yonler-v2/assets/img/sahne-kutle.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <div class="copy">
+      <h1 class="t-display" id="Ah">Bir site ne kadar tutar?</h1>
+      <p class="t-body dim" id="Ap">Rakamı saklamıyoruz.</p>
+    </div>
+  </div>
+
+  <div class="layer" id="B">
+    <div class="frame">
+      <svg class="chart" id="Bsvg" viewBox="0 0 1080 1350" aria-hidden="true">
+        <defs>
+          <linearGradient id="fadeS" gradientUnits="userSpaceOnUse" x1="364" y1="0" x2="982" y2="0"><stop offset="0" stop-color="#f4f2ee" stop-opacity=".9"/><stop offset="1" stop-color="#f4f2ee" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g id="axis"></g>
+        <g id="grid"></g>
+        <g id="rows"></g>
+      </svg>
+      <div class="copy head">
+        <h2 class="t-h1" id="Bh">Beş paket, tek ₺ ekseni.</h2>
+        <p class="t-small dim" id="Bp">Başlangıç bantları. Kesin fiyat teklifle belirlenir.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="C">
+    <div class="frame">
+      <div class="copy head"><h2 class="t-h1" id="Ch">Kesin fiyat teklifte netleşir.</h2></div>
+      <svg class="chart" id="Csvg" viewBox="0 0 1080 1350" aria-hidden="true">
+        <g id="Cg">
+          <path id="cL" d="M98 570 V910" fill="none" stroke="rgba(244,242,238,.85)" stroke-width="1.5"/>
+          <path id="cD" d="M98 740 H982" fill="none" stroke="rgba(244,242,238,.18)" stroke-width="1.5" stroke-dasharray="3 9"/>
+          <path id="cT" d="M98 570 L982 740" fill="none" stroke="rgba(244,242,238,.85)" stroke-width="1.5"/>
+          <path id="cB" d="M98 910 L982 740" fill="none" stroke="rgba(244,242,238,.85)" stroke-width="1.5"/>
+          <path id="cM" d="M540 655 V825" fill="none" stroke="rgba(244,242,238,.4)" stroke-width="1.5"/>
+          <circle id="cMd" cx="540" cy="740" r="6" fill="#000" stroke="#f4f2ee" stroke-width="1.6"/>
+          <circle id="cRing" cx="982" cy="740" r="22" fill="none" stroke="rgba(244,242,238,.22)" stroke-width="1.5"/>
+          <circle id="cRed" cx="982" cy="740" r="10" fill="#c4202f"/>
+          <text id="l1" x="98" y="980" class="nm1">Bant</text>
+          <text id="l2" x="540" y="980" text-anchor="middle" class="nm1">Ön görüşme</text>
+          <text id="l3" x="982" y="980" text-anchor="end" class="nm1">Teklif</text>
+        </g>
+      </svg>
+      <div class="copy mail"><h3 class="t-h2" id="Cm">hi@pitonstudios.com</h3></div>
+    </div>
+  </div>
+
+  <canvas id="tri"></canvas>
+  <img class="wordmark" id="wm" src="../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="foot" id="ft"><span class="no">03</span><span>Fiyat</span></div>
+  <div id="fade"></div>
+</div>
+
+<script type="module">
+  import { p, out, inOut, lerp, lines, reveal, fill, prep, draw, rise, pop, triangles } from "./motor.js";
+  const q = new URLSearchParams(location.search);
+  const W = 1080, H = +(q.get("h") || 1920), STORY = H > 1500;
+  const stage = document.getElementById("stage"); if (STORY) stage.classList.add("story");
+  stage.style.setProperty("--oy", (STORY ? 250 : 0) + "px");
+  if (STORY) stage.style.setProperty("--bottom", "400px");
+  const tri = document.getElementById("tri"); tri.width = W; tri.height = H;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; return e; };
+  await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+
+  // ── B: veri (durağan karedekiyle aynı) ──
+  const X = (v) => 98 + v / 500000 * 884;
+  const fmt = (n) => n.toLocaleString("tr-TR");
+  const rowsData = [
+    { name: "Şablon tanıtım sitesi",      lo: 10000,  hi: 30000 },
+    { name: "Özel tasarım kurumsal site", lo: 35000,  hi: 120000 },
+    { name: "E-ticaret sitesi",           lo: 40000,  hi: 200000 },
+    { name: "Özel web uygulaması",        lo: 150000, hi: null },
+    { name: "Mobil uygulama",             lo: 180000, hi: 500000 },
+  ];
+  const GX = [274.8, 451.6, 628.4, 805.2];
+  // eksen
+  const axisG = $("#axis");
+  const axLine = el("path", { d: "M98 1130 H982", stroke: "rgba(244,242,238,.22)", "stroke-width": 1.5, fill: "none" }); axisG.appendChild(axLine);
+  const tickX = [98, 274.8, 451.6, 628.4, 805.2, 982], tickL = ["0", "100.000", "200.000", "300.000", "400.000", "500.000 ₺"], tickA = ["start", "middle", "middle", "middle", "middle", "end"];
+  const ticks = tickX.map((x, i) => ({
+    path: axisG.appendChild(el("path", { d: `M${x} 1122 V1138`, stroke: "rgba(244,242,238,.22)", "stroke-width": 1.5, fill: "none" })),
+    txt: axisG.appendChild(el("text", { x, y: 1172, class: "ax", "text-anchor": tickA[i] }, tickL[i])),
+  }));
+  // ızgara: sütun başına grup
+  const gridCols = GX.map((gx) => { const g = el("g", {}); $("#grid").appendChild(g); return g; });
+  const rows = rowsData.map((r, i) => {
+    const top = 318 + i * 162, y = top + 52, h = 22, ly = y + h + 38;
+    const x1 = X(r.lo), x2 = r.hi ? X(r.hi) : 982, width = x2 - x1;
+    GX.forEach((gx, k) => gridCols[k].appendChild(el("path", { d: `M${gx} ${y - 14} V${y + h + 14}`, stroke: "rgba(244,242,238,.22)", "stroke-width": 1.5, fill: "none" })));
+    const g = $("#rows");
+    const name = g.appendChild(el("text", { x: 98, y: top + 28, class: "pk" }, r.name));
+    const bar = g.appendChild(el("rect", { x: x1, y, width: 0, height: h, rx: 2, fill: r.hi ? "rgba(244,242,238,.9)" : "url(#fadeS)" }));
+    const o = { r, x1, x2, width, ly, name, bar, mode: !r.hi ? "open" : width < 230 ? "narrow" : "wide" };
+    if (o.mode === "open") o.lab = g.appendChild(el("text", { x: x1, y: ly, class: "bv", "text-anchor": "start" }, `${fmt(r.lo)} ₺ ve üzeri`));
+    if (o.mode === "wide") o.lo = g.appendChild(el("text", { x: x1, y: ly, class: "bv", "text-anchor": "start" }, fmt(r.lo)));
+    if (o.mode !== "open") o.cnt = g.appendChild(el("text", { x: x1, y: ly, class: "bv", "text-anchor": o.mode === "wide" ? "end" : "start" }, ""));
+    [name, o.lab, o.lo, o.cnt].forEach((e) => e && (e.style.opacity = 0));
+    return o;
+  });
+  const gridPaths = $$("#grid g");
+  prep(axLine);
+
+  // ── C: yollar ──
+  const cPaths = ["#cL", "#cT", "#cB", "#cD"].map((s) => prep($(s)));
+  const [cL, cT, cB, cD] = cPaths;
+  const cM = prep($("#cM"));
+
+  const AhL = lines($("#Ah")), AhW = $$("#Ah .w");
+  const BhL = lines($("#Bh")), BhW = $$("#Bh .w");
+  const ChL = lines($("#Ch")), ChW = $$("#Ch .w");
+
+  const T = { AB: 2.8, B: 3.5, BC: 11.7, C: 12.3, END: 16.3 };
+  window.DUR = T.END;
+  window.frame = (t) => {
+    $("#A").style.visibility = t < T.B ? "visible" : "hidden";
+    $("#B").style.visibility = t >= T.B && t < T.C ? "visible" : "hidden";
+    $("#C").style.visibility = t >= T.C ? "visible" : "hidden";
+
+    let open = 1, ox = 0.5, oy = 0.42;
+    if (t < 0.9) open = inOut(p(t, 0, 0.9));
+    else if (t >= T.AB && t < T.B) open = 1 - inOut(p(t, T.AB, T.B - T.AB));
+    else if (t >= T.B && t < T.B + 0.8) open = inOut(p(t, T.B, 0.8));
+    else if (t >= T.BC && t < T.C) { open = 1 - inOut(p(t, T.BC, T.C - T.BC)); oy = 0.5; }
+    else if (t >= T.C && t < T.C + 0.8) { open = inOut(p(t, T.C, 0.8)); oy = 0.3; }
+    triangles(tri, open, { size: 108, ox, oy });
+
+    $("#wm").style.opacity = out(p(t, 0.3, 0.8));
+    $("#ft").style.opacity = out(p(t, 0.6, 0.8));
+
+    // A · kanca
+    const a = p(t, 0, T.B);
+    $("#As").style.transform = STORY
+      ? `translateY(${lerp(-440, -462, a)}px) scale(${lerp(0.8, 0.86, a)})`
+      : `translateY(${lerp(-300, -325, a)}px) scale(${lerp(1.3, 1.38, a)})`;
+    reveal(AhL, t, 0.5);
+    fill(AhW, t, 1.0, { step: 0.14 });
+    rise($("#Ap"), p(t, 1.9, 0.8));
+
+    // B · bant grafiği
+    const b = t - T.B;
+    $("#Bsvg").style.transform = `scale(${lerp(1, 1.025, p(b, 0, T.BC - T.B))})`;
+    $("#Bsvg").style.transformOrigin = "540px 740px";
+    reveal(BhL, t, T.B + 0.35);
+    fill(BhW, t, T.B + 0.6, { step: 0.12 });
+    rise($("#Bp"), p(b, 1.3, 0.7), 14);
+    draw(axLine, inOut(p(b, 0.5, 0.9)));
+    ticks.forEach((k, i) => { const x = out(p(b, 0.8 + i * 0.15, 0.5)); k.path.style.opacity = x; k.txt.style.opacity = x; });
+    gridPaths.forEach((g, i) => { g.style.opacity = out(p(b, 1.2 + i * 0.15, 0.6)); });
+    rows.forEach((o, i) => {
+      const s = 1.6 + i * 1.0;
+      const nx = out(p(b, s, 0.6));
+      o.name.style.opacity = nx; o.name.style.transform = `translateY(${(1 - nx) * 14}px)`;
+      const grow = inOut(p(b, s + 0.25, o.mode === "open" ? 1.3 : 0.9));
+      o.bar.setAttribute("width", ((o.mode === "open" ? 982 - o.x1 : o.width) * grow).toFixed(2));
+      if (o.mode === "open") {
+        o.lab.style.opacity = out(p(b, s + 1.2, 0.5));
+        return;
+      }
+      const v = grow >= 1 ? o.r.hi : Math.round((o.r.lo + (o.r.hi - o.r.lo) * grow) / 100) * 100;
+      const cx = out(p(b, s + 0.25, 0.25));
+      o.cnt.style.opacity = cx;
+      if (o.mode === "wide") {
+        o.cnt.setAttribute("x", Math.max(o.x1 + o.width * grow, o.x1 + 125).toFixed(2));
+        o.cnt.textContent = `${fmt(v)}${grow >= 1 ? " ₺" : ""}`;
+        o.lo.style.opacity = out(p(b, s + 1.1, 0.4));
+      } else {
+        o.cnt.textContent = `${fmt(o.r.lo)}–${fmt(v)} ₺`;
+      }
+    });
+
+    // C · kapanış
+    const c = t - T.C;
+    $("#Cg").style.transform = `scale(${lerp(1, 1.04, p(c, 0, T.END - T.C))})`;
+    $("#Cg").style.transformOrigin = "540px 740px";
+    reveal(ChL, t, T.C + 0.35);
+    fill(ChW, t, T.C + 0.6, { step: 0.14 });
+    draw(cL, inOut(p(c, 0.5, 0.35)));
+    draw(cT, inOut(p(c, 0.7, 0.9))); draw(cB, inOut(p(c, 0.7, 0.9)));
+    draw(cD, inOut(p(c, 1.0, 0.8))); $("#cD").style.opacity = p(c, 1.0, 0.1);
+    rise($("#l1"), p(c, 0.6, 0.5), 12);
+    draw(cM, inOut(p(c, 1.4, 0.35))); pop($("#cMd"), p(c, 1.5, 0.45));
+    rise($("#l2"), p(c, 1.65, 0.6), 12);
+    pop($("#cRed"), p(c, 1.7, 0.5)); pop($("#cRing"), p(c, 1.8, 0.7));
+    rise($("#l3"), p(c, 1.9, 0.6), 12);
+    reveal(lines2, t, T.C + 2.25);
+    $("#fade").style.opacity = inOut(p(t, T.END - 0.7, 0.7));
+  };
+  const lines2 = lines($("#Cm"));
+  window.frame(+(q.get("t") || 8));
+</script>
+</body>
+</html>

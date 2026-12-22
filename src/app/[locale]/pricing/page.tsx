@@ -12,13 +12,12 @@ import {
   webPageJsonLd,
 } from '@/lib/seo';
 import type { Locale } from '@/lib/site';
-import PricingContent, { type PricingPostLink } from '@/components/pricing-content';
+import PricingPage, { type PricingPostLink } from '@/components/home-v2/inner/pricing-page';
 
 /** Bantlar guncellendiginde bu tarihi de guncelleyin — WebPage.dateModified buradan okunur. */
 const PRICING_UPDATED = '2026-09-20';
 
-// PageShell `common`, alt CTA ise `spark` namespace'ini kullaniyor.
-const NAMESPACES = ['common', 'spark'] as const;
+const NAMESPACES = ['common', 'homeV2', 'v2Inner', 'v2InnerPages'] as const;
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -34,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function PricingPage({ params }: Props) {
+export default async function Page({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
@@ -77,7 +76,7 @@ export default async function PricingPage({ params }: Props) {
           },
         ]}
       />
-      <PricingContent locale={locale as Locale} roiPost={roiPost} />
+      <PricingPage roiPost={roiPost} />
     </NextIntlClientProvider>
   );
 }

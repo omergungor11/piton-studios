@@ -1,0 +1,11 @@
+{
+  "id": "nexos-teklif-reklam",
+  "template": "teklif-reklam",
+  "formats": ["story", "feed45"],
+  "title": "İşinize *çalışan* bir web sitesi.",
+  "price": "10.000 TL'den başlayan fiyatlarla",
+  "action": "WhatsApp'tan yazın",
+  "desktop": "/assets/previews/desktop/nexos-investment.webp",
+  "mobile": "/assets/previews/mobile/nexos-investment.webp",
+  "caption": "İşinize çalışan bir web sitesi. 10.000 TL'den başlayan fiyatlarla. WhatsApp'tan yazın.\n\npitonstudios.com"
+}

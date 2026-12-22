@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton işareti · Kangal p</title>
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="svg/favicon.svg" type="image/svg+xml">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js", "three/addons/loaders/SVGLoader.js": "../vendor/SVGLoader.js", "three/addons/environments/RoomEnvironment.js": "../vendor/RoomEnvironment.js", "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js" } }</script>
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../assets/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../assets/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../assets/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../assets/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  body { margin: 0; background: #000; color: #f4f2ee; font: 15px/1.55 Inter, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 64px 28px 120px; }
+  h1 { font: 300 56px/1 Outfit; letter-spacing: -.04em; margin: 0; }
+  h2 { font: 300 32px/1.1 Outfit; letter-spacing: -.03em; margin: 72px 0 16px; }
+  p { color: rgba(244,242,238,.66); max-width: 68ch; }
+  .lock { margin-top: 40px; padding: 72px 0; display: grid; place-items: center; border-top: 1px solid rgba(244,242,238,.12); }
+  .lock img { width: min(560px, 80%); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid figure { margin: 0; }
+  .grid .t { aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center; background: #0d0d0e; }
+  .grid .t.light { background: #f3f2ef; }
+  .grid .t img { width: 62%; }
+  figcaption { font-size: 13px; color: rgba(244,242,238,.66); margin-top: 8px; }
+  .row { display: flex; gap: 28px; align-items: end; flex-wrap: wrap; }
+  .row img { display: block; }
+  .av { width: 180px; height: 180px; border-radius: 50%; }
+  .three { display: grid; grid-template-columns: 1fr 220px; gap: 16px; }
+  canvas { width: 100%; aspect-ratio: 16/10; border-radius: 14px; background: #000; display: block; }
+  .pick { display: flex; flex-direction: column; gap: 8px; }
+  .pick button { font: 15px Inter; color: inherit; background: #0d0d0e; border: 1px solid rgba(244,242,238,.14); border-radius: 10px; padding: 12px 14px; text-align: left; cursor: pointer; }
+  .pick button[aria-pressed="true"] { border-color: #f4f2ee; }
+  .pick button:focus-visible { outline: 2px solid #c4202f; outline-offset: 2px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } .three { grid-template-columns: 1fr; } }
+</style></head>
+<body><div class="wrap">
+  <h1>Piton işareti: Kangal p</h1>
+  <p>Bir piton "p" çiziyor: kuyruk sapın dibinde incelir, gövde göbeği çizip içeri kıvrılır, baş göbeğin ortasında dinlenir. Tek bir merkez çizgisinden çizilir; düz ikon ve 3B gövde aynı formdur. Yedek işaret: Kangal. Dosyalar ve kullanım kuralları <code>README.md</code> içinde.</p>
+  <div class="lock"><img src="svg/piton-yatay-beyaz.svg" alt="Piton yatay logo: kangal p işareti ve piton yazısı"></div>
+
+  <h2>Çizimler</h2>
+  <div class="grid">
+    <figure><div class="t"><img src="svg/piton-kangal-p-beyaz.svg" alt=""></div><figcaption>Ana · 64 px ve üstü</figcaption></figure>
+    <figure><div class="t"><img src="svg/piton-kangal-p-kucuk-beyaz.svg" alt=""></div><figcaption>Küçük boy · 48 px ve altı</figcaption></figure>
+    <figure><div class="t"><img src="svg/piton-kangal-p-pullu-beyaz.svg" alt=""></div><figcaption>Pullu · büyük yüzeyler, sahne</figcaption></figure>
+    <figure><div class="t"><img src="svg/piton-kangal-beyaz.svg" alt=""></div><figcaption>Yedek: Kangal</figcaption></figure>
+    <figure><div class="t light"><img src="svg/piton-kangal-p-siyah.svg" alt=""></div><figcaption>Açık zeminde</figcaption></figure>
+    <figure><div class="t light"><img src="svg/piton-kangal-p-kucuk-siyah.svg" alt=""></div><figcaption>Küçük boy, açık zemin</figcaption></figure>
+    <figure><div class="t light"><img src="svg/piton-kangal-p-pullu-siyah.svg" alt=""></div><figcaption>Pullu, açık zemin</figcaption></figure>
+    <figure><div class="t light"><img src="svg/piton-kangal-pullu-siyah.svg" alt=""></div><figcaption>Yedek pullu, açık zemin</figcaption></figure>
+  </div>
+
+  <h2>Kullanım yerleri</h2>
+  <div class="row">
+    <figure style="margin:0"><img class="av" src="png/instagram-profil-1080.png" alt=""><figcaption>Instagram profili</figcaption></figure>
+    <figure style="margin:0"><img class="av" src="png/instagram-profil-pullu-1080.png" alt=""><figcaption>Profil, pullu</figcaption></figure>
+    <figure style="margin:0"><img src="png/icon-512.png" width="180" alt=""><figcaption>Uygulama ikonu</figcaption></figure>
+    <figure style="margin:0"><div class="row" style="gap:14px"><img src="png/favicon-48.png" width="48"><img src="png/favicon-32.png" width="32"><img src="png/favicon-16.png" width="16"></div><figcaption>Favicon 48 · 32 · 16 (bu sekmede de)</figcaption></figure>
+  </div>
+
+  <h2>3B</h2>
+  <div class="three"><canvas aria-label="Döndürülebilir 3B işaret"></canvas>
+    <div class="pick"><button data-k="ANA" aria-pressed="true">Krom</button><button data-k="ANA" data-mesh="1" aria-pressed="false">Ağ (sitenin küresiyle)</button><button data-k="YEDEK" aria-pressed="false">Yedek: Kangal</button>
+      <p style="font-size:13px;margin:8px 0 0">Sürükleyerek döndür. GLB dosyaları <code>3b/</code> içinde.</p></div></div>
+</div>
+<script type="module">
+  import * as K from "./kangal.js";
+  import { openViewer } from "../viewer.js";
+  const canvas = document.querySelector("canvas"); let stop;
+  let cur = canvas;
+  document.querySelectorAll(".pick button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".pick button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    stop && stop(); const c = cur.cloneNode(); cur.replaceWith(c); cur = c; stop = openViewer(c, { tube: { ...K[b.dataset.k].tube, mesh: !!b.dataset.mesh } });
+  }));
+  stop = openViewer(cur, { tube: K.ANA.tube });
+</script>
+</body></html>

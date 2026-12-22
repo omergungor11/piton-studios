@@ -1,0 +1,756 @@
+/* Fiyatlar, SSS, İletişim, Süreç (inner/pricing-page, faq-page, contact-page, process-page). Seçiciler .hv2 altında, inner-pages- / inner-faq- önekli. */
+
+/* ---------- Ortak: ilk bölüm ---------- */
+.hv2 .inner-pages-head__title {
+  max-width: 18ch;
+  margin-top: 1rem;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+.hv2 .inner-pages-head__lead {
+  max-width: 44ch;
+  margin: 1.5rem 0 0;
+  font-size: var(--type-lead);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.hv2 [data-rhythm] .home-about--direct.inner-pages-head,
+.hv2 [data-rhythm] .home-about--direct.inner-pages-head .about__pin {
+  min-height: 0;
+}
+/* Dört sayfanın açılışı aynı yerden başlar: başlık üstte, altında giriş ve (varsa) dizin. */
+.hv2 .inner-pages-head .about__pin--stage {
+  justify-content: flex-start;
+  padding-top: clamp(5.5rem, 10vh, 7rem);
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+}
+
+/* Dizin: numaralı, ince çizgili satırlar (anasayfadaki hizmet satırı dili); pill/çip yok. */
+.hv2 .inner-pages-index {
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+.hv2 .inner-pages-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-pages-index li {
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-pages-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 0;
+  color: inherit;
+  font-size: var(--type-body);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: padding-left 0.3s var(--ease-out);
+}
+.hv2 .inner-pages-index__n {
+  flex: none;
+  min-width: 1.6rem;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.hv2 .inner-pages-index__t {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.hv2 .inner-pages-index__go {
+  flex: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+.hv2 .inner-pages-index a:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 2px;
+}
+.hv2 .inner-pages-index a:focus-visible .inner-pages-index__go {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .hv2 .inner-pages-index a:hover {
+    padding-left: 0.6rem;
+  }
+  .hv2 .inner-pages-index a:hover .inner-pages-index__go {
+    opacity: 1;
+  }
+}
+
+/* Süreç: ilk adım cümlesi */
+.hv2 .inner-process-first__text {
+  max-width: 28ch;
+  margin: 1.5rem 0 0;
+  font-size: var(--type-display);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* ---------- Ortak: kapanış ---------- */
+.hv2 .inner-pages-closing__text {
+  max-width: 40ch;
+  margin: -1rem 0 0;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hv2 .inner-pages-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+/* ---------- Fiyatlar ---------- */
+.hv2 .inner-pages-aside {
+  margin: 0 0 0.5rem;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .inner-pages-roi {
+  margin-top: 1rem;
+}
+.hv2 .inner-pages-inline {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hv2 .inner-pages-inline:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.hv2 .inner-pages-note {
+  max-width: 52ch;
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+  font-size: var(--type-small);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hv2 .inner-pages-priced .service__tags {
+  align-self: start;
+}
+.hv2 .inner-pages-priced .service__price {
+  font-size: var(--type-body);
+}
+
+.hv2 .inner-pages-links__lead {
+  max-width: 40ch;
+  margin: 1rem 0 0;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hv2 .inner-pages-links__list {
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 1rem;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--line) solid var(--rule);
+}
+.hv2 .inner-pages-links__list li {
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-pages-links__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.5rem;
+  padding: 1.1rem 0;
+  color: inherit;
+  font-size: var(--type-lead);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: padding-left 0.3s var(--ease-out);
+}
+.hv2 .inner-pages-links__go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.hv2 .inner-pages-links__list a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .hv2 .inner-pages-links__list a:hover {
+    padding-left: 1rem;
+  }
+}
+
+/* ---------- SSS ---------- */
+.hv2 .inner-faq-search {
+  max-width: 40rem;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+.hv2 .inner-faq-search input {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.85rem 0;
+  border: 0;
+  border-bottom: 1px solid rgb(18 18 18 / 0.35);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--type-lead);
+  letter-spacing: -0.01em;
+}
+.hv2 .inner-faq-search input:focus {
+  border-bottom-color: #121212;
+  box-shadow: 0 1px 0 #121212;
+}
+.hv2 .inner-faq-search input::placeholder {
+  color: var(--muted);
+}
+.hv2 .inner-faq-search input:focus-visible {
+  outline: none;
+}
+.hv2 .inner-faq-search__status {
+  margin: 0.75rem 0 0;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .inner-faq-search__reset {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hv2 .inner-faq-search__reset:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 2px;
+}
+
+.hv2 .inner-faq-body {
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
+.hv2 .inner-faq-body [hidden] {
+  display: none;
+}
+.hv2 .inner-faq-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-bottom: clamp(2rem, 6vh, 4rem);
+}
+.hv2 .inner-faq-featured__title {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.hv2 .inner-faq-featured ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-faq-featured li + li {
+  margin-top: 0.25rem;
+}
+.hv2 .inner-faq-featured .text-link {
+  margin-top: 0;
+  min-height: 2.75rem;
+  font-size: var(--type-body);
+}
+.hv2 .inner-faq-cat {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  /* Motor #bağlantıya kutunun üst kenarına kaydırır (scroll-margin'e bakmaz): boşluk padding'de, logonun altında kalmasın. */
+  padding-top: 4rem;
+}
+.hv2 .inner-faq-cat__head {
+  position: sticky;
+  top: 6rem;
+}
+.hv2 .inner-faq-cat__n {
+  margin: 0 0 0.75rem;
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.hv2 .inner-faq-cat__title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+.hv2 .inner-faq-cat__desc {
+  max-width: 28ch;
+  margin: 1rem 0 0;
+  font-size: var(--type-small);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.hv2 .inner-faq-list {
+  min-width: 0;
+  max-width: 46rem;
+  border-bottom: 1px solid var(--rule);
+}
+.hv2 .inner-faq-item {
+  /* Aynı numara: soru #bağlantısı kutunun üstüne kayar; üstteki 4rem boş şerit komşuya bindirilir ve tıklamayı geçirir. */
+  margin-top: -4rem;
+  padding-top: 4rem;
+  pointer-events: none;
+}
+.hv2 .inner-faq-item > * {
+  pointer-events: auto;
+}
+.hv2 .inner-faq-list > .inner-faq-item:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+.hv2 .inner-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  cursor: pointer;
+}
+.hv2 .inner-faq-item summary .faq-q {
+  transition: transform 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  .hv2 .inner-faq-item summary:hover .faq-q {
+    transform: translateX(0.5rem);
+  }
+}
+.hv2 .inner-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.hv2 .inner-faq-item summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.hv2 .inner-faq-item[open] summary::after {
+  content: "\2212";
+}
+.hv2 .inner-faq-item summary:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 3px;
+}
+.hv2 .inner-faq-item .faq-q {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.hv2 .inner-faq-answer {
+  padding: 0 0 1.5rem;
+}
+.hv2 .inner-faq-answer p {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgb(18 18 18 / 0.82);
+}
+.hv2 .inner-faq-answer ul {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgb(18 18 18 / 0.82);
+}
+.hv2 .inner-faq-answer .faq-lead {
+  color: #121212;
+}
+.hv2 .inner-faq-links {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+}
+.hv2 .inner-faq-links p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin: 0;
+  font-size: var(--type-small);
+}
+.hv2 .inner-faq-links p span {
+  color: var(--muted);
+}
+.hv2 .inner-faq-links .text-link {
+  margin-top: 0;
+  min-height: 2.75rem;
+  color: #121212;
+}
+.hv2 .inner-faq-links__copy {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  min-height: 2.75rem;
+  font-size: var(--type-small);
+  color: var(--muted);
+  text-decoration: none;
+}
+.hv2 .inner-faq-links__copy:hover {
+  color: #121212;
+}
+.hv2 .inner-faq-empty {
+  margin: 3rem 0 0;
+  max-width: 40ch;
+  font-size: var(--type-lead);
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* ---------- İletişim ---------- */
+.hv2 .inner-pages-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 7rem);
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+.hv2 .inner-pages-channels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+.hv2 .inner-pages-channels li {
+  border-top: 1px solid var(--rule);
+}
+.hv2 .inner-pages-channels li > a,
+.hv2 .inner-pages-channels li > div {
+  display: grid;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 1.1rem 0;
+  color: inherit;
+  text-decoration: none;
+  /* Hover kayması transform ile: padding animasyonu her karede yerleşimi yeniden hesaplatır. */
+  transition: transform 0.3s var(--ease-out);
+}
+.hv2 .inner-pages-channels__label {
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .inner-pages-channels__value {
+  font-size: var(--type-title);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.hv2 .inner-pages-channels__note {
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .inner-pages-channels a:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .hv2 .inner-pages-channels li > a:hover {
+    transform: translateX(0.6rem);
+  }
+}
+.hv2 .inner-pages-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 1.25rem;
+  margin-left: -0.5rem;
+}
+/* Yalnız marka işareti; ad aria-label ve ipucunda. */
+.hv2 .inner-pages-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: inherit;
+  opacity: 0.75;
+  transition: opacity 0.3s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.hv2 .inner-pages-socials a:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.hv2 .inner-pages-socials a:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 2px;
+}
+
+.hv2 .inner-pages-form {
+  position: relative;
+}
+.hv2 .inner-pages-form__title {
+  margin: 1.1rem 0 1.5rem;
+  font-size: var(--type-title);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.hv2 .inner-pages-form__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.hv2 .inner-pages-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.hv2 .inner-pages-field--full {
+  grid-column: 1 / -1;
+}
+.hv2 .inner-pages-field label {
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .inner-pages-field input,
+.hv2 .inner-pages-field textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.85rem 0;
+  border: 0;
+  border-bottom: 1px solid rgb(18 18 18 / 0.35);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--type-body);
+  line-height: 1.4;
+  cursor: text;
+}
+.hv2 .inner-pages-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+.hv2 .inner-pages-field input::placeholder,
+.hv2 .inner-pages-field textarea::placeholder {
+  color: rgb(18 18 18 / 0.4);
+}
+.hv2 .inner-pages-field input:focus,
+.hv2 .inner-pages-field textarea:focus {
+  border-bottom-color: #121212;
+  outline: none;
+  box-shadow: 0 1px 0 #121212;
+}
+.hv2 .inner-pages-field input:focus-visible,
+.hv2 .inner-pages-field textarea:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 4px;
+}
+.hv2 .inner-pages-form__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+.hv2 .inner-pages-form__foot .btn-glass[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.hv2 .inner-pages-form__legal {
+  flex: 1 1 16rem;
+  max-width: 28rem;
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.hv2 .inner-pages-form__legal a,
+.hv2 .inner-pages-form__status a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hv2 .inner-pages-form__status {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  font-size: var(--type-body);
+}
+.hv2 .inner-pages-form__status p {
+  margin: 0;
+}
+.hv2 .inner-pages-sent {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.hv2 .inner-pages-sent p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: var(--type-lead);
+  line-height: 1.35;
+}
+.hv2 .inner-pages-sent__again {
+  min-height: 2.75rem;
+  margin-top: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--type-small);
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- İletişim: hareket (contact-motion.tsx açılışı getirir) ---------- */
+/* Odak çizgisi: alanın alt çizgisi soldan sağa koyulaşır (anasayfa rayıyla aynı dil). Son hâli önceki odak görünümüyle aynı:
+   1px koyu kenar + altında 1px. */
+.hv2 .inner-pages-form .inner-pages-field {
+  position: relative;
+}
+.hv2 .inner-pages-form .inner-pages-field::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 0;
+  border-top: 2px solid #121212;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+  pointer-events: none;
+}
+.hv2 .inner-pages-form .inner-pages-field:focus-within::after {
+  transform: scaleX(1);
+}
+.hv2 .inner-pages-form .inner-pages-field input:focus,
+.hv2 .inner-pages-form .inner-pages-field textarea:focus {
+  border-bottom-color: rgb(18 18 18 / 0.35);
+  box-shadow: none;
+}
+/* Gönderim sonucu: hata satırı ve teşekkür bloğu motorun satır girişiyle gelir (opacity + 18px, 0,8 sn). */
+/* Koyu açılış (iletişim): sabit koyu çizgi ve odak renkleri açığa döner. */
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-channels a:focus-visible,
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-socials a:focus-visible,
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-field input:focus-visible,
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-field textarea:focus-visible {
+  outline-color: #fafafa;
+}
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-field input,
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-field textarea,
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-form .inner-pages-field input:focus,
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-form .inner-pages-field textarea:focus {
+  border-bottom-color: rgb(250 250 250 / 0.35);
+}
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-field input::placeholder,
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-field textarea::placeholder {
+  color: rgb(250 250 250 / 0.4);
+}
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-field input:focus,
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-field textarea:focus {
+  border-bottom-color: #fafafa;
+  box-shadow: 0 1px 0 #fafafa;
+}
+.hv2 .inner-pages-head:not(.surface-white) .inner-pages-form .inner-pages-field::after {
+  border-top-color: #fafafa;
+}
+
+@keyframes inner-contact-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hv2 .inner-pages-form__status [data-error],
+.hv2 .inner-pages-sent > * {
+  animation: inner-contact-in 0.8s var(--ease-out) both;
+}
+.hv2 .inner-pages-sent > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.hv2 .inner-pages-sent > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.hv2.reduce-motion .inner-pages-form .inner-pages-field::after,
+.hv2.reduce-motion .inner-pages-channels li > a {
+  transition: none;
+}
+.hv2.reduce-motion .inner-pages-form__status [data-error],
+.hv2.reduce-motion .inner-pages-sent > * {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2 .inner-pages-form .inner-pages-field::after,
+  .hv2 .inner-pages-channels li > a {
+    transition: none;
+  }
+  .hv2 .inner-pages-form__status [data-error],
+  .hv2 .inner-pages-sent > * {
+    animation: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .hv2 .inner-faq-featured,
+  .hv2 .inner-faq-cat,
+  .hv2 .inner-pages-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hv2 .inner-faq-cat__head {
+    position: static;
+  }
+  .hv2 .inner-faq-cat__title,
+  .hv2 .inner-faq-cat__desc {
+    max-width: none;
+  }
+  .hv2 .inner-pages-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Açık yüzeyde cam düğme: zemin beyaz olduğu için dolgu koyu, ışık yine runtime'dan gelir. */
+.hv2 .inner-pages-form .btn-white.btn-glass,
+.hv2 .inner-pages-form .btn-white.btn-glass:hover,
+.hv2 .inner-pages-form .btn-white.btn-glass:active {
+  background:
+    radial-gradient(5.5rem 3.25rem at var(--lx, 20%) var(--ly, 0%), rgb(255 255 255 / 0.22), transparent 72%),
+    #121212;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 14px 34px -18px rgb(18 18 18 / 0.7);
+}
+.hv2 .inner-pages-form .btn-white.btn-glass:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 4px;
+}

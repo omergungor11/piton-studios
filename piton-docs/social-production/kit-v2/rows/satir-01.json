@@ -1,0 +1,10 @@
+{
+  "id": "satir-01",
+  "name": "Satır 01 · Müşteri yolu",
+  "story": "Profilde soldan sağa: Sorun → Yöntem → Kanıt. Kapaklar üç farklı teknikle ritim kurar (yazı · kadraj · cihaz), üst şeritteki bölüm etiketi (1/3, 2/3, 3/3) satırı bağlar.",
+  "posts": [
+    "posts/satir-01/1-sorun.json",
+    "posts/satir-01/2-yontem.json",
+    "posts/satir-01/3-kanit.json"
+  ]
+}

@@ -1,0 +1,30 @@
+/* Cihaz mockup'ları: mockups-design.com (MD942 iPhone 16, MD254 MacBook Pro), Royalty Free lisans.
+   Katmanlar mockup/ klasöründe (PSD'den çıkarıldı, repoya girmez; bkz. MOCKUP.md). Ölçek: font-size = genişlik / 100.
+   Kullanım: <div class="iphone" style="font-size:4px"><img src=…><div class="gloss"></div></div>  → 400 px genişlik
+             <div class="macbook" style="font-size:9px"><div class="lid"><img src=…><div class="gloss"></div></div></div> → 900 px */
+
+/* ── iPhone 16 (gövde 1046×2159, ekran 37,25 → 1014,2137) ── */
+.iphone { position: relative; width: 100em; aspect-ratio: 1046 / 2159; flex: none;
+  background: url(mockup/iphone-govde.png) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4em 7em rgba(0,0,0,.5)) drop-shadow(0 1em 2em rgba(0,0,0,.35)); }
+.iphone > img { position: absolute; left: 3.537%; top: 1.158%; width: 93.403%; height: 97.823%;
+  object-fit: cover; object-position: top; display: block;
+  -webkit-mask: url(mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat;
+          mask: url(mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat; }
+.iphone .gloss { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: url(mockup/iphone-isik.png) center / 100% 100% no-repeat;
+  /* filter grubu yalıtır: siyah ışık katmanı gövdenin dışına taşmasın */
+  -webkit-mask: url(mockup/iphone-govde.png) center / 100% 100% no-repeat; mask: url(mockup/iphone-govde.png) center / 100% 100% no-repeat; }
+
+/* ── MacBook Pro (gövde 2020×1374, ekran dörtgeni 190,51 · 1831,51 · 1841,1080 · 181,1080) ── */
+.macbook { position: relative; width: 100em; aspect-ratio: 2020 / 1374; flex: none;
+  background: url(mockup/macbook-govde.png) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3em 5em rgba(0,0,0,.5)); }
+.macbook .lid { position: absolute; inset: 0; }
+.macbook .lid > img { position: absolute; left: 8.960%; top: 3.712%; width: 82.178%; height: 74.891%;
+  object-fit: cover; object-position: top center; display: block;
+  clip-path: polygon(.542% 0, 99.398% 0, 100% 100%, 0 100%); }
+.macbook .gloss { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .55;
+  background: url(mockup/macbook-isik.png) center / 100% 100% no-repeat;
+  -webkit-mask: url(mockup/macbook-govde.png) center / 100% 100% no-repeat; mask: url(mockup/macbook-govde.png) center / 100% 100% no-repeat; }
+.macbook .base { display: none; }

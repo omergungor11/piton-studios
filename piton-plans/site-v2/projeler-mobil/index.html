@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Projeler · mobil dizin görsel yönleri</title>
+<style>
+  :root { --bg:#0f0f10; --fg:#fafafa; --dim:rgb(250 250 250/.55); --line:rgb(250 250 250/.14); --red:#b71727; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:#1b1b1d; color:var(--fg); font-family:"Outfit", "Avenir Next", system-ui, sans-serif; padding:40px 32px 60px; }
+  h1 { font-weight:400; font-size:28px; letter-spacing:-.01em; }
+  .lede { color:var(--dim); margin:8px 0 32px; max-width:70ch; line-height:1.5; font-size:15px; }
+  .row-of-phones { display:flex; gap:40px; flex-wrap:wrap; }
+  .col { width:390px; }
+  .col h2 { font-weight:500; font-size:20px; } .col h2 b { color:var(--red); font-weight:500; }
+  .col p { color:var(--dim); font-size:14px; line-height:1.45; margin:6px 0 16px; min-height:80px; }
+  .phone { width:390px; height:780px; border-radius:44px; border:10px solid #000; background:var(--bg); overflow:hidden; position:relative; box-shadow:0 30px 80px rgb(0 0 0/.5); }
+  .scroll { position:absolute; inset:0; overflow-y:auto; scrollbar-width:none; }
+  .scroll::-webkit-scrollbar { display:none; }
+  .head { padding:90px 20px 24px; } .head .k { color:var(--dim); font-size:12px; letter-spacing:.14em; } .head .t { font-size:44px; margin-top:6px; letter-spacing:-.02em; }
+  ul { list-style:none; padding:0 20px 300px; }
+  li { border-top:1px solid var(--line); }
+  .num { color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums; }
+  .ttl { font-size:26px; letter-spacing:-.01em; }
+  .kind { color:var(--dim); font-size:14px; }
+  .yr { color:var(--dim); font-size:14px; }
+  img { display:block; width:100%; height:100%; object-fit:cover; }
+  .gray img { filter:grayscale(1) brightness(.55); transition:filter .6s ease; }
+  .on .gray img, .on.gray img { filter:none; }
+
+  /* A · Satır içi şerit */
+  .A li { padding:22px 0 26px; }
+  .A .top { display:grid; grid-template-columns:44px 1fr auto; align-items:baseline; gap:0 10px; }
+  .A .kind { grid-column:2 / 4; margin-top:6px; }
+  .A .frame { margin:16px 0 0 54px; aspect-ratio:16/10; border-radius:14px; overflow:hidden; position:relative; }
+  .A .frame img { position:absolute; left:0; top:-15%; height:130%; will-change:transform; }
+
+  /* B · Odak satırı: tek sabit görsel, ortadaki satır değiştirir */
+  .B .stage { position:absolute; left:20px; right:20px; top:96px; aspect-ratio:16/10; border-radius:14px; overflow:hidden; z-index:2; box-shadow:0 20px 40px rgb(0 0 0/.6); }
+  .B .stage img { position:absolute; inset:-8% 0; height:116%; opacity:0; transition:opacity .45s ease; will-change:transform; }
+  .B .stage img.on { opacity:1; }
+  .B .head { padding-top:330px; }
+  .B li { padding:20px 0; display:grid; grid-template-columns:44px 1fr auto; align-items:baseline; gap:4px 10px; transition:opacity .4s; }
+  .B li .kind { grid-column:2 / 4; }
+  .B li:not(.on) { opacity:.38; }
+  .B .fade { position:absolute; left:0; right:0; top:0; height:330px; background:linear-gradient(var(--bg) 75%, transparent); z-index:1; pointer-events:none; }
+
+  /* C · Yan küçük resim */
+  .C li { padding:18px 0; display:grid; grid-template-columns:1fr 112px; gap:14px; align-items:center; }
+  .C .txt .num { display:block; margin-bottom:4px; }
+  .C .txt .ttl { font-size:23px; }
+  .C .txt .kind { margin-top:4px; display:block; }
+  .C .thumb { aspect-ratio:4/5; border-radius:10px; overflow:hidden; position:relative; }
+  .C .thumb img { position:absolute; left:-30%; width:160%; top:0; height:100%; will-change:transform; }
+
+  .note { margin-top:40px; color:var(--dim); font-size:13px; line-height:1.6; max-width:90ch; }
+</style>
+</head>
+<body>
+<h1>Projeler · mobil dizinde görsel</h1>
+<p class="lede">Üç telefonu ayrı ayrı kaydırın. Hepsinde görseller kaydırmadan biraz yavaş akar (parallax). Ekranın ortasına gelen proje gri hâlden renge döner; masaüstündeki hover'ın dokunmatik karşılığı bu. Görseller sitedeki gerçek proje görüntüleri.</p>
+<div class="row-of-phones">
+  <div class="col"><h2><b>A</b> · Satır içi şerit</h2><p>Her satırın altında geniş bir görsel penceresi. Görsel pencerenin içinde ters yönde kayar. En "galeri" hissi veren yön, ama liste uzar: 40 proje yaklaşık 13 ekran.</p><div class="phone"><div class="scroll A" data-dir="A"></div></div></div>
+  <div class="col"><h2><b>B</b> · Odak satırı</h2><p>Üstte sabit tek bir görsel sahnesi. Liste altından akar, ortadaki satır sahneyi değiştirir. Liste kısa kalır, masaüstündeki hover önizlemesine en yakın yön.</p><div class="phone"><div class="scroll B" data-dir="B"></div></div></div>
+  <div class="col"><h2><b>C</b> · Yan küçük resim</h2><p>Her satırın sağında dikey küçük bir pencere, görsel içinde yatay kayar. Liste neredeyse bugünkü kadar kısa kalır, sakin ve düzenli bir görünüm.</p><div class="phone"><div class="scroll C" data-dir="C"></div></div></div>
+</div>
+<p class="note">Ortak: 40 projenin 40'ında görsel var (dizindeki her satır). Hareketi azalt açıkken parallax durur, yalnız renk geçişi kalır. Görseller tembel yüklenir. Uygulamada mevcut gri görseller (river-gray) kullanılır, renkli olan ancak satır ortaya gelince yüklenir; Projeler sayfasında az önce kazandığımız akıcılık korunur.</p>
+
+<script>
+const IMG = '../../../public/v2/images/river/';
+const P = [
+  ['grail','Grail','Web Tasarım · Mobil Uygulama Tanıtımı'],
+  ['apekon','Apekon','Web Tasarım · Dijital Ürün Stüdyosu'],
+  ['futurist','Futurist','Web Tasarım · Yapay Zeka Danışmanlığı'],
+  ['daily-food','Daily Food','Web Tasarım · Gıda İhracatı'],
+  ['maurice','Maurice','Web Tasarım · Yaratıcı Portfolyo'],
+  ['cinetic','Cinetic','Web Tasarım · Film Prodüksiyon'],
+  ['blue','Blue','Web Tasarım · LED Ekran Teknolojisi'],
+  ['jefferson','Jefferson','Web Tasarım · Sporcu Portfolyosu'],
+];
+const n = (i) => String(i + 1).padStart(2, '0');
+function build(el) {
+  const d = el.dataset.dir;
+  const head = `<div class="head"><div class="k">02 · DİZİN</div><div class="t">Projeler</div></div>`;
+  let rows = '';
+  P.forEach(([s, t, k], i) => {
+    if (d === 'A') rows += `<li data-i="${i}"><div class="top"><span class="num">${n(i)}</span><span class="ttl">${t}</span><span class="yr">2026 →</span><span class="kind">${k}</span></div><div class="frame gray"><img src="${IMG + s}.webp" alt=""></div></li>`;
+    if (d === 'B') rows += `<li data-i="${i}"><span class="num">${n(i)}</span><span class="ttl">${t}</span><span class="yr">2026 →</span><span class="kind">${k}</span></li>`;
+    if (d === 'C') rows += `<li data-i="${i}"><div class="txt"><span class="num">${n(i)} · 2026</span><span class="ttl">${t}</span><span class="kind">${k}</span></div><div class="thumb gray"><img src="${IMG + s}.webp" alt=""></div></li>`;
+  });
+  let stage = '';
+  if (d === 'B') stage = `<div class="fade"></div><div class="stage">${P.map(([s]) => `<img src="${IMG + s}.webp" alt="">`).join('')}</div>`;
+  el.innerHTML = head + `<ul>${rows}</ul>`;
+  if (stage) el.parentElement.insertAdjacentHTML('beforeend', stage);
+}
+function tick(el) {
+  const d = el.dataset.dir, box = el.getBoundingClientRect(), mid = box.top + box.height * (d === 'B' ? 0.62 : 0.5);
+  let best = null, bestDist = 1e9;
+  el.querySelectorAll('li').forEach((li) => {
+    const r = li.getBoundingClientRect(), c = r.top + r.height / 2, dist = Math.abs(c - mid);
+    if (dist < bestDist) { bestDist = dist; best = li; }
+    const p = Math.max(-1, Math.min(1, (c - (box.top + box.height / 2)) / box.height)); // -1 üst, 1 alt
+    if (d === 'A') li.querySelector('img').style.transform = `translate3d(0, ${p * 12}%, 0)`;
+    if (d === 'C') li.querySelector('img').style.transform = `translate3d(${p * 16}%, 0, 0)`;
+  });
+  el.querySelectorAll('li').forEach((li) => li.classList.toggle('on', li === best));
+  if (d === 'A' || d === 'C') el.querySelectorAll('.gray').forEach((g) => g.classList.toggle('on', g.closest('li') === best));
+  if (d === 'B') {
+    const imgs = el.parentElement.querySelectorAll('.stage img');
+    imgs.forEach((im, i) => { im.classList.toggle('on', String(i) === best.dataset.i); im.style.transform = `translate3d(0, ${(-(el.scrollTop % 220) / 220) * 6}%, 0)`; });
+  }
+}
+document.querySelectorAll('.scroll').forEach((el) => {
+  build(el);
+  let q = false;
+  el.addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; tick(el); }); }, { passive: true });
+  tick(el);
+});
+</script>
+</body>
+</html>

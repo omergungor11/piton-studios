@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Satırlar · üçlü bütün</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<link rel="stylesheet" href="/satir-02/cihaz.css">
+<style>
+  /* Bir satır = tek cümle: solda yazı, ortada görsel, sağda görsel. Üç kare ortak zeminde yan yana durur,
+     profil ızgarasında tek parça okunur. Görseller kapaklar.html'deki .vis bloklarından alınır. */
+  body { display: block; padding: 40px; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #000; margin-bottom: 40px; }
+  .stage > .wall { position: absolute; inset: 0; overflow: hidden; }
+  .stage > .wall .in { position: absolute; left: 50%; top: 40%; width: 5600px; display: grid; grid-template-columns: repeat(11, 1fr); gap: 24px;
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1.1); filter: blur(14px) brightness(.5) saturate(1.3); }
+  .stage > .wall img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 16px; }
+  .stage > .scrim { position: absolute; inset: 0; background:
+    linear-gradient(to right, rgba(0,0,0,.82) 0%, rgba(0,0,0,.7) 26%, rgba(0,0,0,0) 40%),
+    linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,.05) 22%, rgba(0,0,0,.05) 56%, rgba(0,0,0,.9) 82%, #000 100%); }
+  .stage .post { position: absolute; top: 0; background: none; }
+  .stage .post.t1 { left: 0; } .stage .post.t2 { left: 1080px; } .stage .post.t3 { left: 2160px; }
+  .stage .post .vis { transform: translateY(64px); }
+  .stage .post .copy { bottom: var(--bottom); }
+  .stage .post .tv { position: absolute; inset: 0; z-index: 5; background: linear-gradient(to bottom, rgba(0,0,0,0) 62%, rgba(0,0,0,.88) 76%, #000 92%); }
+  .stage .post .wordmark, .stage .post .count, .stage .post .foot { z-index: 6; }
+  /* ── Profil ızgarası (?z=blok): her satırın zemini türüne göre; zemin ve küre alttaki satıra taşar ── */
+  .zblok { margin-bottom: 0; }
+  .zsheet { position: absolute; left: 0; width: 3240px; height: 12150px; }
+  .zblok .zsheet { top: 0; height: 1350px; }
+  /* en üstteki galeri satırının yarım kalan proje sırası bu satırın üstünde devam eder (satir-02/galeri.html?h=ek) */
+  .gek { position: absolute; left: 0; top: 0; width: 3240px; height: 450px; background: url(/kapak/out/galeri-ek.png) 0 0 / 3240px 450px no-repeat; }
+  .gb { position: absolute; left: 0; width: 3240px; height: 2250px; overflow: hidden; background: #070708; }
+  .gi { background: radial-gradient(ellipse 1150px 760px at var(--x) 1350px, rgba(244,242,238,.2), transparent 72%), radial-gradient(ellipse 900px 1300px at var(--x) -160px, rgba(244,242,238,.26), transparent 72%), #070708; }
+  .gp i { position: absolute; inset: -300px; background-size: cover; background-position: center; filter: blur(150px) brightness(.5) saturate(2.4); }
+  .gp b { position: absolute; inset: 0; background: radial-gradient(ellipse 1500px 900px at 62% 620px, hsl(var(--c) / .8), transparent 72%), radial-gradient(ellipse 1500px 900px at 30% 1350px, hsl(var(--c) / .5), transparent 72%); }
+  .gw .in { position: absolute; left: 50%; top: 40%; width: 5600px; display: grid; grid-template-columns: repeat(11, 1fr); gap: 24px; transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--sc)); filter: blur(14px) brightness(.5) saturate(1.3); }
+  .gw img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 16px; }
+  .gm { background: none; }
+  .gm .in { position: absolute; left: 50%; top: 675px; display: flex; gap: 22px; transform: translate(-50%, -50%) rotate(-8deg); filter: brightness(.36) saturate(.85); }
+  .gm .in > div { display: flex; flex-direction: column; gap: 22px; flex: none; } .gm .in > div:nth-child(odd) { transform: translateY(-150px); } .gm .in > div:nth-child(even) { transform: translateY(90px); }
+  .gm img { display: block; width: 212px; height: 457px; object-fit: cover; object-position: top; border-radius: 22px; }
+  .gm::after { content: ""; position: absolute; left: 0; right: 0; top: 930px; height: 760px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,.78) 36%, rgba(0,0,0,.7) 56%, transparent); }
+  /* fotoğraf 3240 px genişlikte ~2160 px yüksek: satırın altında kendi devamı görünür ve alttaki satıra eriyerek taşar */
+  .gf i { position: absolute; left: 0; top: 0; width: 3240px; height: 2250px; background-size: 3240px auto; background-repeat: no-repeat; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.55) 1520px, transparent 1700px); mask-image: linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.55) 1520px, transparent 1700px); }
+  .gf::after { content: ""; position: absolute; left: 0; right: 0; top: 930px; height: 760px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,.8) 40%, rgba(0,0,0,.7) 56%, transparent); }
+  .gk { background: #0b0b0c; } .gk img { position: absolute; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 11%, #000 87%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 11%, #000 87%, transparent 100%); }
+  .zblok > .scrim { background: linear-gradient(to right, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 26%, rgba(0,0,0,.16) 42%, rgba(0,0,0,.16) 100%); }
+  .zblok .post .tv { background: none; }
+  /* görsel karelerde alt yazı yarı saydam cam kutuda: zemin ne olursa olsun okunur */
+  .zblok .post:not(.lead) .copy { left: calc(var(--x) - 36px); right: auto; max-width: calc(100% - 2 * var(--x) + 72px); padding: 30px 38px 34px; border-radius: 30px; background: rgba(16,16,18,.5);
+    -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .zblok .pt { position: absolute; top: 0; width: 1012.5px; height: 1350px; background-size: 3037.5px 1350px; background-repeat: no-repeat; }
+  /* yazı karesi */
+  .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
+  .lead .copy { top: 250px; bottom: auto; }
+  .lead .copy p { margin-top: 44px; max-width: 24ch; font: 400 36px/1.38 Inter; color: var(--ink-2); }
+  .lead .rule { position: absolute; left: var(--x); top: 196px; display: flex; align-items: center; gap: 14px; font: 400 24px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .lead .rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .lead .next { position: absolute; left: var(--x); bottom: var(--bottom); display: flex; align-items: center; gap: 22px; font: 400 30px/1 Outfit; letter-spacing: -0.01em; }
+  .lead .next svg { width: 150px; height: 24px; }
+</style>
+</head>
+<body>
+<script type="module">
+  const P = ["nexos-investment","ambalaj-cini","sammys-hotel","kibris-lefkosa-taksi","pampas-investment","beton-store","radyo-juke","alp-sigorta","pinnacle-yatirim","dental-health","rnv-trading","bt-elevator","ekh-yapi","alert-muhendislik","velis-ltd","horizonte","karga","futurist","favori","31-for-31","grail","naiben","evolve"];
+  // no, ad, yazı karesi (başlık beyaz + gri devam, alt cümle), orta ve sağ kare (kapak id'si, kısa başlık)
+  const ROWS = [
+    { no: "01", ad: "Müşteri yolu", skip: ["kibris-lefkosa-taksi"], t: ["Ziyaretçi geliyor,", "telefon çalmıyor."], p: "Müşteri sitede bir yerden düşüyor. Nereden düştüğünü kaydırarak görün.",
+      a: ["01-2-yontem", "Önce müşterinin yolu,", "sonra tasarım."], b: ["01-3-kanit", "Sipariş, ödeme ve", "kargo tek yolda."] },
+    { no: "03", ad: "Fiyat", t: ["Bir site ne kadar", "tutar?"], p: "Rakamı saklamıyoruz. Beş paketin başlangıç fiyatları tek karede.",
+      a: ["03-2-belirleyen", "Fiyatı", "ne belirler?"], b: ["03-3-aylik", "Yayından sonra:", "aylık hizmetler."] },
+    { no: "04", ad: "Arama", t: ["Müşteriniz artık yapay zekâya da", "soruyor."], p: "Soru aynı, cevabın geldiği yer değişti.",
+      a: ["04-2-geo", "Yapay zekâ", "sizi öneriyor mu?"], b: ["04-3-kontrol", "Siteniz yapay zekâya", "hazır mı?"] },
+    { no: "05", ad: "Stüdyo", t: ["Teklifi veren de, tasarlayan da", "aynı kişi."], p: "Tasarım, yazılım ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz.",
+      a: ["05-2-alti-adim", "Altı adımda", "fikirden yayına."], b: ["05-4-figur", "Karşınızda", "tek muhatap."] },
+    { no: "06", ad: "Vaka", t: ["Her gün aynı işi", "tekrar tekrar mı yapıyorsunuz?"], p: "Tekrar eden işi sisteme bıraktık. İki örnek, kaydırarak görün.",
+      a: ["06-2-gelgezgor", "Gel Gez Gör,", "ilandan paylaşıma otomatik."], b: ["06-3-furcrm", "FurCRM,", "müşteri ve cari tek ekranda."] },
+    { no: "07", ad: "Karar", t: ["Hazır site mi,<br>", "size özel site mi?"], p: "En sık sorulan üç soru. Hangisinin size uyduğunu kaydırarak görün.",
+      a: ["07-2-magaza", "Kiralık mağaza mı,", "kendi mağazanız mı?"], b: ["07-3-uygulama", "Uygulama şart mı,", "site yeter mi?"] },
+    { no: "08", ad: "WhatsApp", t: ["Müşteri gece yazdı,", "cevap sabaha kaldı."], p: "O sırada başka birine de yazdı. Kaydırın, nasıl kaçırmayacağınızı görün.",
+      a: ["08-2-cevap", "Siz uyurken", "müşteriye cevap gidiyor."], b: ["08-3-sorular", "Aynı soruya", "yüz kere cevap yazmayın."] },
+    { no: "09", ad: "Reklam", t: ["Reklam veriyorum", "ama arayan yok."], p: "Sorun reklamda mı, sitede mi? Kaydırarak bakın.",
+      a: ["09-2-huni", "Reklam getirir,", "site ikna eder."], b: ["09-3-tik", "Reklama verdiğiniz para", "kime gidiyor?"] },
+    { no: "10", ad: "Harita", t: ["Yakınınızda arayan", "sizi buluyor mu?"], p: "Müşteri telefonunu açıp “yakınımda” diye arıyor. Kaydırın, çıkıyor musunuz bakın.",
+      a: ["10-2-harita", "Haritada", "görünüyor musunuz?"], b: ["10-3-kayit", "Haritadaki bilgileriniz", "eksiksiz mi?"] },
+    { no: "11", ad: "Hız", t: ["Siteniz telefonda", "kaç saniyede açılıyor?"], p: "Müşteri sitenize çoğu zaman telefondan giriyor. Kaydırın, kendi sitenizi nasıl deneyeceğinizi görün.",
+      a: ["11-2-hiz", "Site geç açılırsa", "müşteri bekler mi?"], b: ["11-3-dene", "Kendi sitenizi", "şimdi deneyin."] },
+    { no: "12", ad: "Instagram", t: ["Instagram'ım var,", "site de lazım mı?"], p: "İkisi aynı işi yapmıyor. Kaydırın, sitenin neyi tamamladığını görün.",
+      a: ["12-2-baglanti", "Profildeki bağlantı", "nereye gidiyor?"], b: ["12-3-fark", "Instagram tanıtır,", "site işi bağlar."] },
+    { no: "13", ad: "Randevu", t: ["Randevu defteri", "hâlâ kâğıtta mı?"], p: "Siz iş üstündeyken telefon çalıyor, açamıyorsunuz. Kaydırın, randevunun kendiliğinden nasıl yazıldığını görün.",
+      a: ["13-2-saat", "Aynı saate", "iki kişi yazılmaz."], b: ["13-3-hatirlatma", "Randevuyu", "kim hatırlatıyor?"] },
+    { no: "14", ad: "Eski site", t: ["Siteniz güncel mi,", "yoksa eskidi mi?"], p: "Güncellenmeyen site, kepengi inik dükkân gibi durur. Kaydırın, sitenizin eskidiğini gösteren işaretlere bakın.",
+      a: ["14-2-isaret", "Eskidiğini", "ne ele verir?"], b: ["14-3-yenile", "Güncellemek mi,", "baştan mı?"] },
+  ];
+  const doc = new DOMParser().parseFromString(await (await fetch("/kapak/kapaklar.html")).text(), "text/html");
+  document.head.append(...doc.querySelectorAll("style"));
+  const mark = `<img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">`;
+  const Z = new URLSearchParams(location.search).get("z");
+  ROWS.forEach((r, k) => {
+    const st = document.createElement("div"); st.className = "stage"; st.dataset.id = "satir-" + r.no;
+    const list = P.filter((p) => !(r.skip || []).includes(p));
+    st.innerHTML = `<div class="wall"><div class="in">${Array.from({ length: 77 }, (_, i) => `<img src="/assets/ekran/${list[(i * 3 + k * 5) % list.length]}.webp">`).join("")}</div></div><div class="scrim"></div>
+      <div class="post lead t1" data-id="${r.no}-1">${mark}
+        <span class="rule">${r.ad}</span>
+        <div class="copy"><h1 class="big">${r.t[0]} <span class="later">${r.t[1]}</span></h1><p>${r.p}</p></div>
+        <div class="next">Kaydırın<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg></div></div>` +
+      [r.a, r.b].map((t, i) => `<div class="post t${i + 2} ${doc.querySelector(`[data-id="${t[0]}"]`).className.replace("post", "")}" data-id="${r.no}-${i + 2}">
+        ${doc.querySelector(`[data-id="${t[0]}"] .vis`).outerHTML}<div class="tv"></div>
+        <div class="copy"><h2 class="t-h1" style="font-size:64px">${t[1]} <span class="later">${t[2]}</span></h2></div></div>`).join("");
+    document.body.append(st);
+  });
+  if (Z === "blok") {
+    // Profilde yukarıdan aşağı: her blok 3 satır (bir proje + iki konu). En üstteki en yeni blok.
+    const ORDER = ["07", "p:karga", "06", "p:satis", "05", "p:alp-sigorta", "p:danisma", "04", "p:mobil", "03", "p:nexos-investment", "01", "p:horizonte", "p:bulut", "08", "p:menu", "09", "p:ambalaj-cini", "10", "p:kabizzu", "p:rag", "11", "p:futurist", "12", "p:jefferson", "13", "p:fur-crm", "p:model", "14", "p:grail"];
+    // Her satırın kendi zemini var, türü satıra göre değişir: stüdyo ışığı, bulanık proje duvarı, sitenin küresi,
+    // proje satırlarında o projenin renginde bulanık zemin (proje seçilmez). Satırlar birbirine taşan öğeyle bağlanır:
+    // her zemin alttaki satıra 500 px uzanıp erir; küre ve ışık havuzu tam sınırın üstünde durur, yarısı alttaki satırdadır.
+    const T = "satir";
+    const MW = ["karga", "nexos-investment", "apekon", "horizonte", "ambalaj-cini", "futurist", "velair-experience", "alp-sigorta", "grail", "kabizzu", "sammys-hotel", "fur-crm", "daily-food", "cinetic", "evolve", "naiben", "neuneu", "31-for-31", "mindloop", "veldara", "lithos", "securify", "vanguard", "virginia-ice-cream", "3monkeys-bozuyuk"];
+    const BG = [["isik", "68%"], ["proje", "karga", "12 92% 50%"], ["duvar", -14, 1.1], ["proje", "satis", "197 80% 48%"], ["kure", "butun", 1340, 860, 0.5, 1], ["proje", "alp-sigorta", "214 92% 46%"], ["foto", "/aday/danisma-c/foto/pexels-5721013.jpg", -1, "50%", 0.6], ["isik", "58%"], ["mduvar"], ["kure", "sekil", 1560, 900, 0.52, 0.8], ["proje", "nexos-investment", "44 92% 46%"], ["isik", "30%"], ["proje", "horizonte", "196 60% 40%"], ["foto", "/aday/bulut-c/foto/pexels-4508751.jpg", -1, "58%"], ["isik", "36%"], ["proje", "menu", "342 70% 36%"], ["duvar", -12, 1.1], ["proje", "ambalaj-cini", "205 80% 42%"], ["kure", "butun", 1700, 860, 0.5, 1], ["proje", "kabizzu", "62 34% 38%"], ["foto", "/aday/rag-c/foto/pexels-37605911.jpg", 1, "45%", 0.7], ["isik", "62%"], ["proje", "futurist", "168 80% 38%"], ["duvar", 12, 1.1], ["proje", "jefferson", "262 70% 46%"], ["isik", "40%"], ["proje", "fur-crm", "30 72% 42%"], ["foto", "/aday/model-c/foto/pexels-17489150.jpg", 1, "50%", 0.7], ["duvar", -10, 1.1], ["proje", "grail", "285 70% 62%"]];
+    // erime tam satır sınırında başlar (1350): sınırın üstünde zemin tam, altında 900 px boyunca yumuşakça kaybolur → birleşim yerinde basamak olmaz
+    const FADE = "linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.72) 1560px, rgba(0,0,0,.4) 1800px, rgba(0,0,0,.14) 2040px, transparent 2250px)";
+    const layer = (r, i) => {
+      if (r < 0) return ""; const [t, a, b2, kr, kx, ks] = BG[r], st = (m) => `top:${(r - i) * 1350}px; -webkit-mask-image:${m}; mask-image:${m};`;
+      if (t === "isik") return `<div class="gb gi" style="${st(FADE)} --x:${a}"></div>`;
+      // proje satırı: ekranı açık renkli sitelerde bulanıklık griye döner; o zaman projenin vurgu rengi elle verilir (b2)
+      if (t === "proje") return `<div class="gb gp" style="${st(FADE)}">${b2 ? `<b style="--c:${b2}"></b>` : `<i style="background-image:url(/assets/ekran/${a}.webp)"></i>`}</div>`;
+      // Mobil satırı: dikey telefon ekranı şeritleri, biri yukarı biri aşağı kaymış, hafif eğik
+      if (t === "mduvar") return `<div class="gb gm" style="${st("linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 170px, #000 400px, #000 1350px, rgba(0,0,0,.45) 1500px, transparent 1700px)")}"><div class="in">${Array.from({ length: 17 }, (_, c) => `<div>${[0, 1, 2, 3, 4, 5].map((q) => `<img src="/assets/ekran/${MW[(c * 7 + q * 3) % MW.length]}-m.webp">`).join("")}</div>`).join("")}</div></div>`;
+      if (t === "foto") return `<div class="gb gf" style="${st(FADE)}"><i style="background-image:url(${a}); background-position:center ${-812 * parseFloat(kr) / 100}px; transform:scaleX(${b2}); filter:brightness(${kx || .74}) saturate(.9)"></i></div>`;
+      if (t === "duvar") return `<div class="gb gw" style="${st(FADE)}"><div class="in" style="--rot:${a}deg; --sc:${b2}">${Array.from({ length: 11 * 16 }, (_, k) => `<img src="/assets/ekran/${P[(k * 7 + Math.floor(k / 11) * 3 + r * 5) % P.length]}.webp">`).join("")}</div></div>`;
+      const m = `linear-gradient(to bottom, #000 0, #000 1350px, rgba(0,0,0,.5) 1650px, transparent 1950px), radial-gradient(circle ${kr}px at ${b2}px 1350px, #000 94%, transparent 100%)`; // kürenin merkezi tam satır sınırında
+      return `<div class="gb gk" style="height:2520px; ${st(m)}"><img src="/satir-01-v2/assets/${a}-feed.jpg" style="left:${b2 - kx * 3800 * ks}px; top:${1350 - 0.497 * 4750 * ks}px; width:${3800 * ks}px; height:${4750 * ks}px" alt=""></div>`;
+    };
+    const by = Object.fromEntries([...document.querySelectorAll(".stage")].map((e) => [e.dataset.id.slice(6), e]));
+    document.querySelectorAll(".stage").forEach((e) => e.remove());
+    ORDER.forEach((o, i) => {
+      let st;
+      if (o.startsWith("p:")) {
+        st = document.createElement("div"); st.className = "stage";
+        st.innerHTML = `<div class="scrim"></div>` + [0, 1, 2].map((j) => `<div class="pt" style="left:${(j ? 34 : 6) + j * 1080}px; background-image:url(/kapak/out/proje-${o.slice(2)}.png); background-position:${-j * 1012.5}px 0"></div>`).join("");
+      } else { st = by[o]; st.querySelector(".wall").remove(); st.querySelectorAll(".post").forEach((e) => (e.dataset.id = "blok-" + e.dataset.id)); }
+      st.classList.add("zblok"); st.dataset.id = "grup-" + T + "-" + String(i + 1).padStart(2, "0");
+      st.insertAdjacentHTML("afterbegin", `<div class="zsheet">${BG[i][0] === "mduvar" ? layer(i - 1, i) + layer(i, i) : layer(i, i) + layer(i - 1, i)}${i ? "" : `<div class="gek"></div>`}</div>`);
+      document.body.append(st);
+    });
+  }
+  document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

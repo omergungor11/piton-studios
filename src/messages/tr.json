@@ -812,7 +812,8 @@
       "body": [
         "Velis LTD için 25 yılı aşkın sektör deneyimini yansıtan kurumsal bir web sitesi tasarladık. WordPress altyapısı üzerine ürün kataloğu, çok dilli yapı ve SEO optimizasyonu dahil.",
         "İnşaat ve imalat sektörüne yönelik profesyonel bir dijital kimlik oluşturduk. Responsive tasarım, hızlı yüklenme süreleri ve kolay içerik yönetimi ile müşterinin dijital varlığını güçlendirdik."
-      ]
+      ],
+      "kind": "Web Tasarım · CMS"
     },
     "bt-elevator": {
       "title": "BT Elevator",
@@ -820,7 +821,8 @@
       "body": [
         "BT Elevator için Eskişehir merkezli asansör firmasının kurumsal web sitesini tasarladık ve geliştirdik. Çok dilli yapı, SEO optimizasyonu ve modern tasarım anlayışıyla sektörde fark yaratan bir dijital varlık oluşturduk.",
         "Teknik SEO çalışmaları, schema markup ve performans optimizasyonu ile arama motorlarında üst sıralarda yer almayı hedefledik. Kurumsal kimliğe uygun, güven veren bir kullanıcı deneyimi sunduk."
-      ]
+      ],
+      "kind": "Web Tasarım · SEO"
     },
     "gel-gez-gor": {
       "title": "Gel Gez Gör",
@@ -852,7 +854,8 @@
           "Google Gemini"
         ],
         "outcome": "Sonuç, Gel Gez Gör için trend ilanlarını scrape'ten WhatsApp bildirimine ve sosyal medya paylaşımına kadar tek bir otomatik akışta birleştiren bir pipeline. Panel üzerinden manuel kontrol ve dry-run modu, üretime geçmeden önce güvenle test imkânı sağlıyor. Sistem, hem SQLite ile tek makinede hem bulut PostgreSQL ile Vercel üzerinde çalışacak şekilde taşınabilir kuruldu."
-      }
+      },
+      "kind": "Otomasyon · İçerik Akışı"
     },
     "nexos-investment": {
       "title": "Nexos Investment",
@@ -884,7 +887,8 @@
           "Playwright"
         ],
         "outcome": "Nexos Investment artık ilan ve proje verisini, haritayı, çok dilli içeriği ve yatırımcı tekliflerini tek bir sistemden, danışmanların kendi kontrolünde yönetiyor. Elle hazırlanan sunumlar yerini otomatik üretilen PDF/PowerPoint tekliflere bıraktı; ilanlar tüm dillerde tek panelden güncelleniyor. Firma, hazır temaların sınırlarından çıkıp kendi iş akışına özel, ölçeklenebilir bir teknik altyapıya kavuştu."
-      }
+      },
+      "kind": "Web Uygulaması · Full-Stack"
     },
     "ambalaj-cini": {
       "title": "Ambalaj Cini",
@@ -916,7 +920,8 @@
           "Vitest"
         ],
         "outcome": "Ambalaj Cini artık katalog, sipariş, ödeme, kargo ve muhasebe süreçlerini tek bir sistemden, kendi ekibiyle uçtan uca yönetebiliyor. Kart ödemeleri ve kargo takibi otomatikleşti, admin erişimi çok faktörlü kimlik doğrulamayla güvence altına alındı, müşteri ve ekip bildirimleri anlık akıyor. Geliştirmenin yanında yürüttüğümüz Google Ads ve Meta reklam kampanyaları sonucunda firma %30 büyüme elde etti."
-      }
+      },
+      "kind": "E-ticaret · Web"
     },
     "alp-sigorta": {
       "title": "Alp Sigorta",
@@ -924,7 +929,8 @@
       "body": [
         "Alp Sigorta için sigorta hizmetlerini sergileyen, güven veren ve profesyonel bir kurumsal web sitesi tasarladık. Hizmet kataloğu, teklif formu ve müşteri bilgilendirme sayfaları ile kapsamlı bir dijital platform oluşturduk.",
         "Responsive tasarım, hızlı yüklenme süreleri ve SEO optimizasyonu ile potansiyel müşterilerin kolayca ulaşmasını sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Sigorta"
     },
     "pampas-investment": {
       "title": "Pampas Investment",
@@ -932,7 +938,8 @@
       "body": [
         "Kuzey Kıbrıs Esentepe merkezli Pampas Investment için gayrimenkul yatırım ve satış odaklı kurumsal bir web sitesi geliştirdik. Proje portföyü, arazi detayları ve yatırımcı bilgilendirme sayfaları ile güçlü bir dijital varlık oluşturduk.",
         "SEO optimizasyonu, çok dilli yapı ve responsive tasarım ile uluslararası yatırımcılara ulaşmayı hedefledik. Emlak ilan entegrasyonları ve sosyal medya bağlantıları ile müşteri edinimini artırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Gayrimenkul"
     },
     "ekh-yapi": {
       "title": "EKH Yapı",
@@ -940,7 +947,8 @@
       "body": [
         "EKH Yapı için inşaat ve müteahhitlik hizmetlerini sergileyen kurumsal bir web sitesi tasarladık. Tamamlanan ve devam eden projelerin portföyü, hizmet detayları ve referanslar ile sektörde güçlü bir dijital kimlik oluşturduk.",
         "Proje galerisi, iletişim formları ve mobil uyumlu tasarım ile müşteri edinimini kolaylaştırdık. WordPress altyapısı ile kolay içerik yönetimi sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · İnşaat"
     },
     "radyo-juke": {
       "title": "Radyo Juke",
@@ -948,7 +956,8 @@
       "body": [
         "Radyo Juke için canlı yayın akışını hazır bir çözümle değil, özel entegrasyon kodlamasıyla kurduk — kesintisiz streaming, program rehberi ve dinleyici etkileşimi tek platformda.",
         "Responsive yapı ile mobil ve masaüstünde sorunsuz dinleme deneyimi sağladık; sosyal medya entegrasyonu ve paylaşım akışlarıyla dinleyici kitlesini büyüttük. Özel geliştirme yetkinliğimizin somut bir örneği."
-      ]
+      ],
+      "kind": "Web Uygulaması · Eğlence"
     },
     "ozge-ozler": {
       "title": "Özge Özler",
@@ -956,7 +965,8 @@
       "body": [
         "Özge Özler için kişisel markayı ön plana çıkaran, profesyonel ve şık bir portfolyo web sitesi tasarladık. Minimalist tasarım anlayışı ile içeriklerin öne çıkmasını sağladık.",
         "SEO optimizasyonu, hızlı yüklenme süreleri ve mobil uyumlu yapı ile güçlü bir dijital varlık oluşturduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Kişisel Site"
     },
     "rnv-trading": {
       "title": "RNV Trading",
@@ -964,7 +974,8 @@
       "body": [
         "RNV Trading için uluslararası ticaret ve ithalat-ihracat faaliyetlerini sergileyen kurumsal bir web sitesi geliştirdik. Profesyonel imaj, ürün kataloğu ve iş ortaklığı bilgileri ile güçlü bir dijital kimlik oluşturduk.",
         "Çok dilli yapı, SEO optimizasyonu ve modern tasarım ile global müşterilere ulaşmayı hedefledik."
-      ]
+      ],
+      "kind": "Web Tasarım · Kurumsal"
     },
     "pinnacle-yatirim": {
       "title": "Pinnacle Yatırım",
@@ -972,7 +983,8 @@
       "body": [
         "Pinnacle Yatırım için Kuzey Kıbrıs gayrimenkul yatırım sektörüne yönelik profesyonel bir kurumsal web sitesi geliştirdik. Yatırım portföyü, proje detayları ve danışmanlık hizmetlerini sergileyen kapsamlı bir platform oluşturduk.",
         "Modern tasarım, SEO optimizasyonu ve mobil uyumlu yapı ile potansiyel yatırımcılara güçlü bir dijital deneyim sunduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Gayrimenkul"
     },
     "jet-transfer-cyprus": {
       "title": "Jet Transfer Cyprus",
@@ -980,7 +992,8 @@
       "body": [
         "Jet Transfer Cyprus için havalimanı transfer ve VIP ulaşım hizmetlerini sunan profesyonel bir web sitesi geliştirdik. Online rezervasyon sistemi, rota bilgileri ve fiyat hesaplama araçları ile kullanıcı deneyimini ön plana çıkardık.",
         "Mobil uyumlu tasarım, WhatsApp entegrasyonu ve çok dilli yapı ile yerli ve yabancı turistlere kolayca ulaşmayı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "boon-fresh": {
       "title": "Boon Fresh",
@@ -988,7 +1001,8 @@
       "body": [
         "Boon Fresh için taze gıda ve market ürünleri teslimat platformu geliştirdik. Ürün kataloğu, sipariş yönetimi ve teslimat takibi ile kapsamlı bir e-ticaret altyapısı kurduk.",
         "Kullanıcı dostu arayüz, hızlı sipariş akışı ve mobil uyumlu tasarım ile müşteri memnuniyetini ön plana çıkardık. SEO optimizasyonu ile organik trafik artışı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · E-ticaret"
     },
     "halas-exchange": {
       "title": "Halas Exchange",
@@ -996,7 +1010,8 @@
       "body": [
         "Halas Exchange için döviz alım-satım hizmetlerini sunan, güvenilir ve profesyonel bir web sitesi geliştirdik. Canlı kur bilgileri, şube lokasyonları ve kurumsal bilgiler ile kapsamlı bir platform oluşturduk.",
         "Hızlı yüklenme süreleri, responsive tasarım ve SEO optimizasyonu ile müşterilerin kolayca ulaşmasını sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Finans"
     },
     "arslan-estates": {
       "title": "Arslan Estates",
@@ -1004,7 +1019,8 @@
       "body": [
         "Arslan Estates için emlak ilan yönetimi, mülk detay sayfaları ve müşteri iletişimi sunan profesyonel bir gayrimenkul web sitesi geliştirdik. Modern tasarım ve gelişmiş filtreleme sistemi ile alıcı deneyimini iyileştirdik.",
         "SEO optimizasyonu, harita entegrasyonu ve sosyal medya bağlantıları ile dijital görünürlüğü artırdık. Çok dilli yapı ile uluslararası müşterilere ulaşmayı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Gayrimenkul"
     },
     "arslan-coin-center": {
       "title": "Arslan Coin Center",
@@ -1012,7 +1028,8 @@
       "body": [
         "Arslan Coin Center için kripto para alım-satım ve takas hizmetlerini sunan modern bir web sitesi geliştirdik. Güvenilirlik ve şeffaflık vurgulayan profesyonel bir tasarım uyguladık.",
         "Hizmet bilgileri, konum detayları ve iletişim araçları ile müşteri edinimini kolaylaştırdık. SEO ve sosyal medya entegrasyonu ile dijital varlığı güçlendirdik."
-      ]
+      ],
+      "kind": "Web Tasarım · Finans"
     },
     "arslan-group": {
       "title": "Arslan Group",
@@ -1020,7 +1037,8 @@
       "body": [
         "Arslan Group için emlak, finans ve ticaret alanlarındaki şirketlerini tek çatı altında sunan kurumsal bir holding web sitesi geliştirdik. Grup yapısını, iş kollarını ve kurumsal vizyonu profesyonel şekilde sergileyen kapsamlı bir platform oluşturduk.",
         "Modern tasarım, çok dilli yapı ve SEO optimizasyonu ile güçlü bir kurumsal dijital kimlik oluşturduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Kurumsal"
     },
     "homes-in-mediterranean": {
       "title": "Homes in Mediterranean",
@@ -1028,7 +1046,8 @@
       "body": [
         "Homes in Mediterranean için Akdeniz bölgesindeki gayrimenkul fırsatlarını uluslararası yatırımcılara sunan kapsamlı bir emlak platformu geliştirdik. Mülk detayları, bölge rehberleri ve yatırım bilgileri ile zengin bir içerik yapısı oluşturduk.",
         "Çok dilli yapı, gelişmiş arama ve filtreleme özellikleri, SEO optimizasyonu ile global müşteri kitlesine ulaşmayı hedefledik."
-      ]
+      ],
+      "kind": "Web Tasarım · Gayrimenkul"
     },
     "sosyal-piton": {
       "title": "Sosyal Piton",
@@ -1036,7 +1055,8 @@
       "body": [
         "Sosyal Piton için sosyal medya yönetimi ve dijital pazarlama hizmetlerini sergileyen yaratıcı bir ajans web sitesi geliştirdik. Portfolyo, hizmet detayları ve müşteri referansları ile güçlü bir marka imajı oluşturduk.",
         "Dinamik tasarım, animasyonlar ve görsel odaklı içerik ile ajansın yaratıcı kimliğini dijitale taşıdık. SEO ve performans optimizasyonu ile organik erişimi artırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Ajans"
     },
     "kibris-lefkosa-taksi": {
       "title": "Kıbrıs Lefkoşa Taksi",
@@ -1044,15 +1064,8 @@
       "body": [
         "Kıbrıs Lefkoşa Taksi için online taksi çağırma, rota hesaplama ve fiyat bilgisi sunan profesyonel bir web sitesi geliştirdik. WhatsApp ve telefon entegrasyonu ile hızlı iletişim sağladık.",
         "Yerel SEO optimizasyonu ile 'lefkoşa taksi', 'kıbrıs taksi' gibi aramalarda üst sıralarda yer almayı başardık. Mobil öncelikli tasarım ile hareket halindeki kullanıcılara kolay erişim sunduk."
-      ]
-    },
-    "aydin-transfer": {
-      "title": "Aydın Transfer",
-      "summary": "Havalimanı ve şehirlerarası transfer için yerel SEO odaklı, mobil öncelikli rezervasyon sitesi.",
-      "body": [
-        "Aydın Transfer için havalimanı transfer ve şehirlerarası ulaşım hizmetlerini sunan profesyonel bir web sitesi geliştirdik. Online rezervasyon, rota bilgileri ve fiyat hesaplama ile kullanıcı deneyimini ön plana çıkardık.",
-        "Yerel SEO optimizasyonu, WhatsApp entegrasyonu ve mobil öncelikli tasarım ile müşteri edinimini artırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "kardesler-taxi": {
       "title": "Kardeşler Taxi",
@@ -1060,7 +1073,8 @@
       "body": [
         "Kardeşler Taxi için online taksi çağırma, fiyat bilgisi ve rota hesaplama sunan modern bir web sitesi geliştirdik. Hızlı iletişim butonları ve WhatsApp entegrasyonu ile anında ulaşım sağladık.",
         "Yerel SEO çalışmaları ile taksi aramalarında üst sıralarda yer almayı hedefledik. Mobil uyumlu tasarım ile hareket halindeki kullanıcılara kolay erişim sunduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "sammys-hotel": {
       "title": "Sammys Hotel",
@@ -1068,7 +1082,8 @@
       "body": [
         "Sammys Hotel için hazır eklenti yerine otelin iş akışına göre özel kodlanmış bir rezervasyon sistemi geliştirdik — oda seçimi, tarih ve talep akışı markaya özel tasarımla bütünleşik.",
         "Fotoğraf galerisi, çok dilli yapı ve SEO optimizasyonu ile uluslararası turistlere ulaşan şık bir dijital vitrin teslim ettik. Özel fonksiyon geliştirme yetkinliğimizin en güçlü kanıtlarından."
-      ]
+      ],
+      "kind": "Web Tasarım · Otelcilik"
     },
     "all-pro-cyprus": {
       "title": "All Pro Cyprus",
@@ -1076,7 +1091,8 @@
       "body": [
         "All Pro Cyprus için çoklu hizmet alanlarını kapsayan profesyonel bir kurumsal web sitesi geliştirdik. Hizmet detayları, referanslar ve iletişim bilgileri ile güçlü bir dijital varlık oluşturduk.",
         "Modern tasarım, SEO optimizasyonu ve mobil uyumlu yapı ile müşteri edinimini kolaylaştırdık. Çok dilli yapı ile yerli ve yabancı müşterilere ulaşmayı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Hizmet"
     },
     "alert-muhendislik": {
       "title": "Alert Mühendislik",
@@ -1084,7 +1100,8 @@
       "body": [
         "Alert Mühendislik için mühendislik ve inşaat hizmetlerini sergileyen kurumsal bir web sitesi tasarladık. Proje portföyü, hizmet detayları ve iletişim bilgileri ile güçlü bir dijital kimlik oluşturduk.",
         "Responsive tasarım, hızlı yüklenme süreleri ve SEO optimizasyonu ile potansiyel müşterilerin kolayca ulaşmasını sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · Kurumsal"
     },
     "beton-store": {
       "title": "Beton Store",
@@ -1092,7 +1109,8 @@
       "body": [
         "Beton Store için yapı malzemeleri ve beton ürünlerinin satışını yapan bir e-ticaret platformu geliştirdik. Ürün kataloğu, sipariş yönetimi ve iletişim sistemi ile kapsamlı bir dijital mağaza oluşturduk.",
         "Modern tasarım ve kullanıcı dostu arayüz ile müşteri deneyimini ön plana çıkardık. SEO optimizasyonu ile organik trafik artışı sağladık."
-      ]
+      ],
+      "kind": "Web Tasarım · E-ticaret"
     },
     "virginia-ice-cream": {
       "title": "Virginia Ice Cream",
@@ -1100,7 +1118,8 @@
       "body": [
         "Virginia Ice Cream için premium dondurma markasının dijital kimliğini oluşturan şık ve renkli bir web sitesi tasarladık. Menü, lezzet kataloğu ve şube bilgileri ile müşteri deneyimini ön plana çıkardık.",
         "Markanın enerjik ve eğlenceli kişiliğini yansıtan görsel tasarım, animasyonlar ve responsive yapı ile güçlü bir marka dijitale taşıdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Yeme İçme"
     },
     "welcome-pickups": {
       "title": "Welcome Pickups",
@@ -1108,7 +1127,8 @@
       "body": [
         "Welcome Pickups için havalimanı karşılama ve transfer hizmetlerini sunan profesyonel bir web sitesi geliştirdik. Online rezervasyon, rota bilgileri ve müşteri yorumları ile kapsamlı bir platform oluşturduk.",
         "Uluslararası müşterilere yönelik çok dilli yapı, hızlı yüklenme ve mobil uyumlu tasarım ile güçlü bir dijital varlık oluşturduk."
-      ]
+      ],
+      "kind": "Web Tasarım · Ulaşım"
     },
     "mindloop": {
       "title": "Mindloop",
@@ -1116,7 +1136,8 @@
       "body": [
         "Mindloop, kişisel markamı 3D ve interaktif bir deneyimle sergilediğim bireysel bir proje. Koyu temalı, atmosferik bir 3D sahne üzerine kurulu hero bölümü ve scroll ile derinleşen bir anlatım kurguladım.",
         "Newsletter aboneliği, sosyal medya entegrasyonu ve Home / How It Works / Philosophy / Use Cases sayfalarıyla teknoloji ve derinlik temalı bir içerik akışı sunuyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Kişisel Site"
     },
     "dental-health": {
       "title": "Dental Health",
@@ -1124,7 +1145,8 @@
       "body": [
         "Dental Health için West New York merkezli diş kliniğinin hizmetlerini sergileyen temiz ve güven veren bir web sitesi tasarladık. Gelişmiş diş tedavileri, kaliteli ekipman ve uzman kadro vurgusu ile hasta güveni oluşturan bir dijital kimlik oluşturduk.",
         "Ücretsiz konsültasyon çağrısı, acil durum iletişim bilgileri ve responsive tasarım ile hasta edinimini kolaylaştırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · Sağlık"
     },
     "securify": {
       "title": "Securify",
@@ -1132,7 +1154,8 @@
       "body": [
         "Securify için veri güvenliği ve gizlilik odaklı bir SaaS platformunun landing page'ini tasarladık. Koyu temalı, büyük tipografi ve etkileyici istatistiklerle (1.5B+ korunan veri, 65K+ girişim kullanıcısı) güven veren bir marka anlatımı kurguladık.",
         "Platform, çözümler, şirket ve destek sayfalarını kapsayan modern bir navigasyon yapısı ile SaaS ürününü net şekilde konumlandırdık."
-      ]
+      ],
+      "kind": "Web Tasarım · SaaS"
     },
     "odeme-takip-botu": {
       "title": "Ödeme Takip Botu",
@@ -1162,7 +1185,8 @@
           "bcrypt"
         ],
         "outcome": "Şirket artık tüm ödeme türlerini tek panelden takip edebiliyor ve vade tarihlerini elle hatırlamak zorunda kalmıyor; Telegram üzerinden gelen otomatik hatırlatmalar ve günlük/haftalık özetlerle gecikme riski azaldı. Ödenmiş kayıtlar düzenleme sırasında korunduğu için finansal geçmiş güvenilir kalıyor, dönem sonu raporlama filtrelerle uyumlu CSV dışa aktarımla hızlanıyor ve oturumlar sunucu yeniden başlasa da kesintiye uğramıyor."
-      }
+      },
+      "kind": "Otomasyon · Backend"
     },
     "deprem-erken-uyari": {
       "title": "Deprem Erken Uyarı",
@@ -1170,7 +1194,8 @@
       "body": [
         "Sismik zaman serisi verisinden P-dalgalarını tespit ederek deprem erken uyarı senaryosunu simüle eden bir derin öğrenme projesi geliştirdik. Python ile kurulan 1D CNN mimarisi, ham sinyalden hızlı ve doğru dalga tespiti yapıyor.",
         "Bir Ar-Ge projesi olarak; veri hazırlama, model eğitimi ve değerlendirme adımlarının tamamını kapsıyor. Zaman serisi derin öğrenme yetkinliğimizin somut bir kanıtı."
-      ]
+      ],
+      "kind": "Yapay Zeka · Derin Öğrenme"
     },
     "arac-takip-yolo": {
       "title": "Araç Takip Sistemi",
@@ -1178,7 +1203,8 @@
       "body": [
         "Video akışında birden fazla aracı gerçek zamanlı tespit edip takip eden bir bilgisayarlı görü sistemi geliştirdik. Ultralytics YOLO11 modelini kendi veri setimizle fine-tune ederek, ByteTrack ile kimlik korumalı takip sağladık.",
         "Trafik analizi, güvenlik ve akıllı şehir senaryolarına uyarlanabilir bu Ar-Ge projesi; nesne tespiti, takip ve model iyileştirme yetkinliklerimizi bir arada sergiliyor."
-      ]
+      ],
+      "kind": "Yapay Zeka · Görüntü İşleme"
     },
     "trafik-levha-okuma": {
       "title": "Trafik Levha Okuma",
@@ -1186,7 +1212,8 @@
       "body": [
         "Görüntüdeki trafik levhalarını önce YOLO ile tespit eden, ardından kırpılan bölgeleri CNN ile sınıflandıran iki aşamalı bir bilgisayarlı görü pipeline'ı geliştirdik.",
         "Sürücü destek sistemleri ve harita güncelleme senaryolarına temel olabilecek bu Ar-Ge çalışması; tespit ve sınıflandırma modellerini tek üretim hattında birleştirme deneyimimizi gösteriyor."
-      ]
+      ],
+      "kind": "Yapay Zeka · Görüntü İşleme"
     },
     "yuz-duygu-analizi": {
       "title": "Yüz Duygu Analizi",
@@ -1194,7 +1221,8 @@
       "body": [
         "MediaPipe Face Mesh'in çıkardığı 468 yüz noktasını kullanarak gerçek zamanlı duygu tahmini yapan bir sistem geliştirdik. Kara kutu yerine kural tabanlı ve açıklanabilir bir yaklaşım tercih ettik — her tahminin gerekçesi izlenebilir.",
         "Web kamerasıyla anlık çalışan bu Ar-Ge projesi; kullanıcı deneyimi araştırmaları ve etkileşimli uygulamalar için temel oluşturabilecek pratik bir bilgisayarlı görü örneği."
-      ]
+      ],
+      "kind": "Yapay Zeka · Görüntü İşleme"
     },
     "hava-goruntu-segmentasyonu": {
       "title": "Hava Görüntüsü Segmentasyonu",
@@ -1202,7 +1230,8 @@
       "body": [
         "Uydu görüntülerini bina, yol, bitki örtüsü gibi 6 sınıfa ayıran bir semantik segmentasyon modeli geliştirdik. U-Net mimarisi ile piksel bazında yüksek doğruluklu ayrım sağladık.",
         "Üretime yakın bir yapıda kurgulanan bu Ar-Ge projesi; şehir planlama, tarım ve afet analizi gibi alanlarda kullanılabilecek coğrafi veri işleme yetkinliğimizi gösteriyor."
-      ]
+      ],
+      "kind": "Yapay Zeka · Görüntü İşleme"
     },
     "fuze-gudum-simulasyonu": {
       "title": "Füze Güdüm Görselleştirme",
@@ -1210,7 +1239,8 @@
       "body": [
         "Güdüm algoritmalarının davranışını simüle eden ve adım adım görselleştiren bir Python projesi geliştirdik. Takip geometrisi ve yörünge hesaplamaları etkileşimli grafiklerle izlenebiliyor.",
         "Matematiksel modelleme ile görselleştirmeyi birleştiren bu Ar-Ge çalışması; karmaşık algoritmaları anlaşılır çıktılara dönüştürme yetkinliğimizin bir örneği."
-      ]
+      ],
+      "kind": "Simülasyon · Görselleştirme"
     },
     "contentflow-ai": {
       "title": "ContentFlow AI",
@@ -1218,7 +1248,8 @@
       "body": [
         "ContentFlow AI, içerik üretim sürecini yapay zekâ ile hızlandıran bir SaaS ürün prototipi. Next.js üzerinde kurulan yapı; içerik fikrinden taslağa ve yayın akışına uzanan adımları tek panelde topluyor.",
         "Kendi ürün fikrimiz olarak geliştirdiğimiz bu prototip; AI entegrasyonu, SaaS mimarisi ve ürünleştirme deneyimimizi bir arada gösteriyor."
-      ]
+      ],
+      "kind": "SaaS · Yapay Zeka"
     },
     "social-pro": {
       "title": "Social Pro",
@@ -1226,7 +1257,8 @@
       "body": [
         "Social Pro, birden fazla sosyal medya hesabını tek panelden yönetmeyi hedefleyen bir SaaS prototipi. İçerik planlama, takvim ve performans görünümleri Next.js üzerinde kurgulandı.",
         "Kendi ürün fikrimiz olan bu çalışma; dashboard tasarımı, çoklu hesap mimarisi ve SaaS ürünleştirme adımlarındaki deneyimimizi yansıtıyor."
-      ]
+      ],
+      "kind": "SaaS · Sosyal Medya"
     },
     "holly-trader": {
       "title": "Holly Trader",
@@ -1258,7 +1290,8 @@
           "Turborepo"
         ],
         "outcome": "Sonuç, kripto, hisse ve emtia piyasalarını tek arayüzde birleştiren, riski sunucu tarafında denetleyen bir trading altyapısı prototipi. Backend ve frontend ayrı paketlerde, ortak tipler paylaşılan bir paket üzerinden kullanılacak şekilde kuruldu. Proje, gerçek zamanlı veri işleme, kuyruklu iş yürütme ve çoklu borsa entegrasyonu konusundaki teknik yetkinliğimizi gösteren bir yan çalışma; canlı sermaye veya işlem performansı iddiası taşımıyor."
-      }
+      },
+      "kind": "Web Uygulaması · Fintek"
     },
     "fur-crm": {
       "title": "FurCRM",
@@ -1288,7 +1321,8 @@
           "Motion"
         ],
         "outcome": "Sonuç, bir mobilya işletmesinin satış, üretim, tahsilat ve personel akışını tek panelde, sektörün kendi terimleriyle yöneten bir CRM. Kendi ürünümüz olarak geliştirdiğimiz FurCRM, demo verisiyle canlıda inceleniyor ve sektöre özel bir SaaS ürününe dönüştürülebilecek bir çekirdek olarak tasarlandı."
-      }
+      },
+      "kind": "Web Uygulaması · SaaS"
     },
     "lithos": {
       "title": "Lithos",
@@ -1296,7 +1330,8 @@
       "body": [
         "Lithos, jeolojiyi interaktif bir deneyimle anlatan bir eğitim platformu konsepti. 'Layers hold tales of time' teması etrafında; imleç hareketiyle yer kabuğunun katmanlarını keşfettiren etkileşimli bir hero deneyimi kurguladık.",
         "Kurs, saha rehberleri ve canlı tur bölümleriyle kurgulanan bu kendini geliştirme projesi; interaktif storytelling ve deneysel arayüz tasarımı yetkinliğimizi gösteriyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Etkileşimli"
     },
     "vanguard": {
       "title": "Vanguard",
@@ -1304,7 +1339,8 @@
       "body": [
         "Vanguard, kreatif ajans kimliği için tasarladığımız cesur bir landing page konsepti. 'Design. Disrupt. Conquer.' sloganı etrafında büyük tipografi, güçlü kontrast ve etkileyici istatistik blokları (250+ marka, %95 müşteri sadakati) kullandık.",
         "Kendini geliştirme amaçlı bu çalışma; marka dili kurma, tipografik hiyerarşi ve yüksek etkili landing tasarımı becerilerimizi sergiliyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Açılış Sayfası"
     },
     "jack-portfolio": {
       "title": "Jack — 3D Creator",
@@ -1312,7 +1348,8 @@
       "body": [
         "Jack, bir 3D içerik üreticisi için tasarladığımız portfolyo sitesi konsepti. Scroll ile harf harf açılan metin animasyonları, projeler galerisi ve fiyatlar bölümüyle kişisel marka anlatısı kurduk.",
         "Kendini geliştirme amaçlı bu çalışma; animasyon koreografisi ve kişisel marka portfolyosu tasarımındaki yaklaşımımızı gösteriyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Portfolyo"
     },
     "veldara": {
       "title": "Veldara",
@@ -1320,7 +1357,8 @@
       "body": [
         "Veldara, Svelte 5 ile Three.js'i birleştiren bir geliştirici kütüphanesi konsepti için tasarladığımız landing page. Dokümantasyon, showcase ve modüller bölümleriyle developer-first bir ürün anlatımı kurduk.",
         "3D web deneyimlerine odaklanan bu kendini geliştirme projesi; teknik ürün pazarlaması ve developer-tool arayüz tasarımı yetkinliğimizi gösteriyor."
-      ]
+      ],
+      "kind": "Web Tasarım · Geliştirici Aracı"
     },
     "emlak-sync": {
       "title": "Emlak Sync",
@@ -1328,7 +1366,8 @@
       "body": [
         "Emlak Sync, emlak ofisleri için geliştirdiğimiz çoklu-platform ilan senkronizasyon paneli. İlan tek yerden girilir; KKTC emlak portallarına (HangiEv, 101evler) otomatik yayınlanır ve senkron tutulur.",
         "Mükerrer veri girişini ortadan kaldıran bu kendi ürünümüz; portal entegrasyonları, veri senkronizasyonu ve emlak sektörüne özel otomasyon yetkinliğimizi gösteriyor."
-      ]
+      ],
+      "kind": "Web Uygulaması · Otomasyon"
     },
     "dolmus-kontrol": {
       "title": "Dolmuş Güzergah Kontrol",
@@ -1336,7 +1375,8 @@
       "body": [
         "Şehirdeki dolmuş hatlarının zamanında çalışıp çalışmadığını denetleyen bir otomasyon sistemi geliştirdik. GPS takip programından alınan Excel verisi işlenerek hat bazında güzergah kontrol raporları üretiliyor.",
         "Flask tabanlı bu web uygulaması; elle yapılan saatlerce süren kontrolü dakikalara indiriyor — veri işleme ve süreç otomasyonu yetkinliğimizin sahadan bir örneği."
-      ]
+      ],
+      "kind": "Otomasyon · Veri"
     },
     "velair-experience": {
       "title": "VELAIR",
@@ -1366,7 +1406,8 @@
           "Vercel"
         ],
         "outcome": "Sonuç, canlıda yayınlanan ve altı bölümü tek scroll akışında kesintisiz gezdiren bir konsept demo. WebGL yokluğunda, azaltılmış harekette ve mobilde okunabilir kalan yapısıyla üç boyutlu anlatım ve motion tasarımı yetkinliğimizi gösteren bir referans niteliğinde. Kendi dokümantasyonumuzda not ettiğimiz gibi, lisanslı sanatçı modeli ve cihaz bazlı performans ölçümleri sonraki üretim turunun konusu."
-      }
+      },
+      "kind": "Web Tasarım · 3B Deneyim"
     },
     "kabizzu": {
       "title": "Kabizzu",
@@ -1395,7 +1436,8 @@
           "Vercel"
         ],
         "outcome": "Sonuç, canlıda yayınlanan ve masaüstünde olduğu kadar mobilde de akıcı ilerleyen bir konsept stüdyo sitesi. Mimarlık, iç mimarlık ve butik markalar için editoryal görünümlü, hareketle anlatan siteler kurma yetkinliğimizi gösteriyor. İç mekân görselleri bu konsept için yapay zekâ ile üretildi; gerçek bir uygulamada yerlerini stüdyonun kendi proje fotoğrafları alır."
-      }
+      },
+      "kind": "Web Tasarım · Mimarlık"
     },
     "3monkeys-bozuyuk": {
       "title": "3 Monkeys Bozüyük",
@@ -1424,7 +1466,8 @@
           "Vercel"
         ],
         "outcome": "Sonuç, canlıda yayınlanan dört sayfalık bir konsept site: güçlü bir hero, ürünü katman katman anlatan bir scroll sahnesi ve menüye doğrudan erişim. Restoran, kafe ve yerel işletmeler için hafif ama akılda kalan siteler kurma yaklaşımımızı gösteriyor. Sahne ve menü görselleri temsilîdir ve bu konsept için yapay zekâ ile üretildi; marka ve logo ilgili sahibine aittir."
-      }
+      },
+      "kind": "Web Tasarım · Restoran"
     }
   },
   "areas": {
@@ -4365,8 +4408,8 @@
       "metaDescription": "Taksi ve transfer firmaları için rezervasyon formlu siteler, WhatsApp entegrasyonu, güzergah otomasyonu ve yerel SEO — uçtan uca dijital çözümler kuruyoruz.",
       "intro": "Taksi ve transfer işletmelerinde dijital ihtiyaç, müşterinin telefonu açmadan rezervasyon yapabildiği bir siteyle başlar; buna WhatsApp üzerinden anında iletişim, yerel aramalarda görünürlük ve filo/güzergah tarafında operasyonel otomasyon eklenir. Welcome Pickups, Jet Transfer Cyprus ve Kıbrıs Lefkoşa Taksi gibi projelerdeki site deneyimimizi, Dolmuş Güzergah Kontrol ürünümüzdeki otomasyon birikimimizle birleştiriyoruz.",
       "bullets": {
-        "1": "Web Tasarım — Welcome Pickups, Jet Transfer Cyprus, Aydın Transfer, Kardeşler Taxi ve Kıbrıs Lefkoşa Taksi'de olduğu gibi rezervasyon formlu, rota bilgili taşımacılık siteleri kurarız.",
-        "2": "Web Uygulama — Jet Transfer Cyprus ve Aydın Transfer'de yaptığımız gibi online rezervasyon akışı ve fiyat hesaplama araçlarını sitenize gömeriz.",
+        "1": "Web Tasarım — Welcome Pickups, Jet Transfer Cyprus, Kardeşler Taxi ve Kıbrıs Lefkoşa Taksi'de olduğu gibi rezervasyon formlu, rota bilgili taşımacılık siteleri kurarız.",
+        "2": "Web Uygulama — Jet Transfer Cyprus'ta yaptığımız gibi online rezervasyon akışı ve fiyat hesaplama araçlarını sitenize gömeriz.",
         "3": "WhatsApp & Chatbot — mevcut projelerimizde kurduğumuz WhatsApp entegrasyonunu, fiyat ve rota sorularını otomatik yanıtlayan bir akışa taşırız.",
         "4": "Otomasyon — Dolmuş Güzergah Kontrol ürünümüzde yaptığımız gibi, GPS verisinden güzergah ve filo raporlarını otomatik üreten bir sistem kurarız.",
         "5": "Google Ads & SEO — Kıbrıs Lefkoşa Taksi'de 'lefkoşa taksi' gibi aramalarda yakaladığımız yerel SEO başarısını, turist sezonuna göre kurgulanan Google Ads kampanyalarıyla destekleriz."
@@ -4380,7 +4423,7 @@
       "ctaText": "Taşımacılık işletmeniz için bize yazın — sitenizden rezervasyon ve otomasyona kadar birlikte planlayalım.",
       "detail": {
         "1": "Taşımacılık işletmelerinde dijital varlığın işi, müşteriyi aramadan doğrudan rezervasyona yönlendirmektir. Rezervasyon formu, rota bilgisi ve fiyat hesaplama aracı içeren bir site; buna eklenen WhatsApp entegrasyonu ile turist ve yerel müşteriye aynı anda ulaşılır — özellikle yabancı turistler telefonla arama yerine mesajlaşmayı tercih eder. Filo veya güzergah tarafında ise operasyonel otomasyon, müşteri görmeyen ama işletmenin verimini doğrudan etkileyen ikinci bir katmandır: güzergah kontrolü elle yapıldığında saatler süren bir iş, doğru veri akışıyla dakikalara iner. Bu iki katmanı — müşteriye dönük site ve operasyona dönük otomasyon — birlikte kurmak, taşımacılık işletmesinin hem büyümesini hem verimini aynı anda destekler.",
-        "2": "Bu yaklaşımı beş projede uyguladık: Welcome Pickups, Jet Transfer Cyprus, Aydın Transfer, Kardeşler Taxi ve Kıbrıs Lefkoşa Taksi için online rezervasyon, rota bilgisi, fiyat hesaplama ve WhatsApp entegrasyonu içeren siteler geliştirdik; Kıbrıs Lefkoşa Taksi'de yerel SEO ile 'lefkoşa taksi', 'kıbrıs taksi' gibi aramalarda üst sıralara çıktık, Welcome Pickups'ta ise uluslararası müşteriye yönelik çok dilli bir yapı kurduk. Operasyon tarafında ise kendi ürünümüz Dolmuş Güzergah Kontrol'de, GPS takip programından alınan Excel verisini işleyerek dolmuş hatlarının zamanında çalışıp çalışmadığını otomatik rapora döktük — elle günlerce süren kontrolü dakikalara indirdik.",
+        "2": "Bu yaklaşımı dört projede uyguladık: Welcome Pickups, Jet Transfer Cyprus, Kardeşler Taxi ve Kıbrıs Lefkoşa Taksi için online rezervasyon, rota bilgisi, fiyat hesaplama ve WhatsApp entegrasyonu içeren siteler geliştirdik; Kıbrıs Lefkoşa Taksi'de yerel SEO ile 'lefkoşa taksi', 'kıbrıs taksi' gibi aramalarda üst sıralara çıktık, Welcome Pickups'ta ise uluslararası müşteriye yönelik çok dilli bir yapı kurduk. Operasyon tarafında ise kendi ürünümüz Dolmuş Güzergah Kontrol'de, GPS takip programından alınan Excel verisini işleyerek dolmuş hatlarının zamanında çalışıp çalışmadığını otomatik rapora döktük — elle günlerce süren kontrolü dakikalara indirdik.",
         "3": "Sonuç tarafında müşteri edinimi ve operasyonel verim birlikte hedeflenir. Yerel SEO ve turist sezonuna göre kurgulanan Google Ads kampanyaları talebi siteye yönlendirirken, WhatsApp entegrasyonu bu talebi hızlıca rezervasyona çevirir; sitenin mobil öncelikli tasarımı ise hareket halindeki, telefonundan arama yapan kullanıcı için belirleyicidir. Güzergah veya filo otomasyonu ise arka planda harcanan zamanı azaltır, elle yapılan kontrolü sistematik bir rapora dönüştürür. Yayın sonrası bakım ve destek ile sistemin sezon boyunca — talebin en yoğun olduğu dönemde de — kesintisiz çalışması sağlanır, güncelleme ve izleme ihtiyacı ekip yerine bize kalır."
       }
     },
@@ -4413,11 +4456,11 @@
       "title": "Turizm ve Otelcilik için Dijital Çözümler",
       "metaTitle": "Turizm ve Otelcilik için Dijital Çözümler | Piton",
       "metaDescription": "Otel, tur ve transfer işletmeleri için tanıtım sitesinden rezervasyona, WhatsApp entegrasyonundan çok dilli SEO'ya kadar dijital çözümler kuruyoruz.",
-      "intro": "Otel, tur operatörü ve transfer işletmeleri için yalnızca tanıtım sitesi değil, misafirin karar anından rezervasyona kadar tüm yolculuğu kapsayan dijital çözümler kuruyoruz. Sammys Hotel'in galeri odaklı otel sitesinden Jet Transfer Cyprus ve Aydın Transfer'in WhatsApp entegreli rezervasyon akışlarına kadar, bu sektörü hem tanıtım hem operasyon tarafıyla tanıyoruz.",
+      "intro": "Otel, tur operatörü ve transfer işletmeleri için yalnızca tanıtım sitesi değil, misafirin karar anından rezervasyona kadar tüm yolculuğu kapsayan dijital çözümler kuruyoruz. Sammys Hotel'in galeri odaklı otel sitesinden Jet Transfer Cyprus'ın WhatsApp entegreli rezervasyon akışlarına kadar, bu sektörü hem tanıtım hem operasyon tarafıyla tanıyoruz.",
       "bullets": {
         "1": "Web Tasarım — Sammys Hotel'de olduğu gibi galeriyi sitenin taşıyıcısı yapan, çok dilli ve hızlı yüklenen tanıtım siteleri kurarız.",
         "2": "Web Uygulama — tarih ve kişi seçiminden fiyat hesaplamaya kadar giden özel rezervasyon akışları geliştiririz; Jet Transfer Cyprus'taki fiyat hesaplama aracı bir örnektir.",
-        "3": "WhatsApp & Chatbot — Jet Transfer Cyprus ve Aydın Transfer'de kurduğumuz WhatsApp entegrasyonunda olduğu gibi, rezervasyon taleplerini misafirin tercih ettiği kanaldan karşılarız.",
+        "3": "WhatsApp & Chatbot — Jet Transfer Cyprus'ta kurduğumuz WhatsApp entegrasyonunda olduğu gibi, rezervasyon taleplerini misafirin tercih ettiği kanaldan karşılarız.",
         "4": "SEO & GEO — hreflang'li çok dilli sayfa yapısıyla her hedef pazarda kendi dilinizdeki aramalarda bulunmanızı sağlarız.",
         "5": "Google Ads — sezon öncesi ve düşük sezonda talebi canlı tutan, dönüşüm odaklı arama ve görüntülü reklam kampanyaları kurarız."
       },
@@ -4429,8 +4472,8 @@
       },
       "ctaText": "Misafirleriniz sizi kendi dillerinde ve tercih ettikleri kanaldan bulsun — turizm işletmeniz için bize yazın.",
       "detail": {
-        "1": "Bir otel ya da tur işletmesinin dijital ihtiyacı fotoğraf galerisiyle bitmiyor: misafir tesisi beğense bile rezervasyon akışı karmaşıksa ya da talebini bıraktığı kanaldan yanıt gelmiyorsa vazgeçip platforma dönüyor. Bu yüzden turizm projelerine tanıtım, rezervasyon ve iletişim kanallarını birlikte kurarak yaklaşıyoruz. Sammys Hotel'de galeri ve oda rezervasyonu odaklı bir otel sitesi kurduk; Jet Transfer Cyprus ve Aydın Transfer'de rezervasyon akışını fiyat hesaplama ve WhatsApp entegrasyonuyla birleştirdik. Aynı sektörde farklı işletme modelleri farklı dijital kombinasyonlar gerektiriyor — otelin ihtiyacı galeri ve oda rezervasyonuyken, transfer işletmesinin ihtiyacı hızlı fiyat teklifi ve anlık iletişimdir.",
-        "2": "Rezervasyon tarafında misafirin yolculuğundan başlıyoruz: hangi ülkeden, hangi dilde ve hangi cihazla geliyor, talebini kaç adımda bırakabiliyor. Jet Transfer Cyprus ve Aydın Transfer sitelerinde kurduğumuz WhatsApp entegrasyonu, misafirin siteden ayrılmadan tercih ettiği kanaldan rezervasyon talebini bırakmasını sağlıyor; bu akış telefon hattının meşgul olduğu saatlerde talebin kaybolmasını önlüyor. Otel tarafında Sammys Hotel'de olduğu gibi tarih ve kişi seçiminden talebin size ulaşmasına kadar giden akışı az adımlı kurarız. Talep hacmi arttıkça bu akışın üzerine basit otomasyonlar — örneğin onay mesajı veya hatırlatma — eklemek de mümkündür. Böylece talebin nereden geldiği ve nasıl karşılandığı ekibiniz için her zaman görünür kalır.",
+        "1": "Bir otel ya da tur işletmesinin dijital ihtiyacı fotoğraf galerisiyle bitmiyor: misafir tesisi beğense bile rezervasyon akışı karmaşıksa ya da talebini bıraktığı kanaldan yanıt gelmiyorsa vazgeçip platforma dönüyor. Bu yüzden turizm projelerine tanıtım, rezervasyon ve iletişim kanallarını birlikte kurarak yaklaşıyoruz. Sammys Hotel'de galeri ve oda rezervasyonu odaklı bir otel sitesi kurduk; Jet Transfer Cyprus'ta rezervasyon akışını fiyat hesaplama ve WhatsApp entegrasyonuyla birleştirdik. Aynı sektörde farklı işletme modelleri farklı dijital kombinasyonlar gerektiriyor — otelin ihtiyacı galeri ve oda rezervasyonuyken, transfer işletmesinin ihtiyacı hızlı fiyat teklifi ve anlık iletişimdir.",
+        "2": "Rezervasyon tarafında misafirin yolculuğundan başlıyoruz: hangi ülkeden, hangi dilde ve hangi cihazla geliyor, talebini kaç adımda bırakabiliyor. Jet Transfer Cyprus sitesinde kurduğumuz WhatsApp entegrasyonu, misafirin siteden ayrılmadan tercih ettiği kanaldan rezervasyon talebini bırakmasını sağlıyor; bu akış telefon hattının meşgul olduğu saatlerde talebin kaybolmasını önlüyor. Otel tarafında Sammys Hotel'de olduğu gibi tarih ve kişi seçiminden talebin size ulaşmasına kadar giden akışı az adımlı kurarız. Talep hacmi arttıkça bu akışın üzerine basit otomasyonlar — örneğin onay mesajı veya hatırlatma — eklemek de mümkündür. Böylece talebin nereden geldiği ve nasıl karşılandığı ekibiniz için her zaman görünür kalır.",
         "3": "Görünürlük tarafında çok dilli teknik SEO'yu sitenin omurgası olarak kurarız; hreflang yapısı her pazarın kendi dilindeki aramada doğru sayfayı bulmasını sağlar. Bu altyapı, tesisinizin klasik aramada olduğu kadar yapay zekâ destekli seyahat önerilerinde de doğru bilgiyle görünmesini hedefler. Sezon öncesi talebi hızlandırmak için Google Ads kampanyalarını SEO'nun tamamlayıcısı olarak kurarız — SEO zamanla biriken bir varlık, Ads ise sezon başlangıcında ya da yeni açılan bir tesiste ilk trafiği getiren kısa vadeli araçtır. Doğrudan gelen her rezervasyon talebi, platform komisyonuna gitmeyen bir kazanç olarak görünür hale gelir. Zamanla bu iki kanal birbirini besler: SEO'nun getirdiği organik trafik, reklam bütçesinin daha az işle daha fazla dönüş vermesini sağlar."
       }
     },
@@ -4504,7 +4547,7 @@
       },
       "ctaText": "Kayıt sürecinin tamamını dijitalleştirelim — eğitim kurumunuz için bize yazın.",
       "detail": {
-        "1": "Eğitim sektöründe henüz doğrudan bir referans projemiz yok — bunu olduğu gibi söylüyoruz, üstünü örtmüyoruz. Ama kurduğumuz sistemlerin büyük kısmı aynı problemi farklı bir sektörde zaten çözüyor: jet-transfer-cyprus ve Aydın Transfer gibi projelerde kurduğumuz online rezervasyon akışı — hizmet seçimi, tarih ve saat seçimi, form doğrulama, anında bildirim — bir kayıt ve başvuru formundan yapısal olarak farksız. Nexos Investment ve FurCRM'de kurduğumuz yönetim panelleri de dönem takvimi, program yönetimi ve rol bazlı erişim gibi ihtiyaçlara doğrudan uyarlanabiliyor. Aynı disiplinle, sıfırdan değil denenmiş bir temelden yola çıkarak eğitim kurumunuza özel bir başvuru ve yönetim sistemi kurar, bu sektördeki ilk somut referansımızı sizinle birlikte oluştururuz.",
+        "1": "Eğitim sektöründe henüz doğrudan bir referans projemiz yok — bunu olduğu gibi söylüyoruz, üstünü örtmüyoruz. Ama kurduğumuz sistemlerin büyük kısmı aynı problemi farklı bir sektörde zaten çözüyor: Jet Transfer Cyprus gibi projelerde kurduğumuz online rezervasyon akışı — hizmet seçimi, tarih ve saat seçimi, form doğrulama, anında bildirim — bir kayıt ve başvuru formundan yapısal olarak farksız. Nexos Investment ve FurCRM'de kurduğumuz yönetim panelleri de dönem takvimi, program yönetimi ve rol bazlı erişim gibi ihtiyaçlara doğrudan uyarlanabiliyor. Aynı disiplinle, sıfırdan değil denenmiş bir temelden yola çıkarak eğitim kurumunuza özel bir başvuru ve yönetim sistemi kurar, bu sektördeki ilk somut referansımızı sizinle birlikte oluştururuz.",
         "2": "Yaklaşımımız, program sayfalarını, başvuru formunu ve arka plandaki bildirim akışını tek bir sistem olarak tasarlamaktır. Projeye uygun teknolojiyle her programa kendi sayfasını veriyor, içeriğini, süresini ve takvimini net biçimde anlatıyor, başvuru formunu kısa ve mobil uyumlu tutuyoruz. Onay ve hatırlatma mesajlarını WhatsApp ve e-posta üzerinden otomatik hale getiriyor, veli veya öğrencinin kayıt sürecinin her adımında nerede olduğunu bilmesini sağlıyoruz. Sık sorulan soruları yanıtlayan yapay zekâ asistanı, mesai saatleri dışında gelen ilgiyi de kaybetmemenizi sağlar; duyuru ve dönem takvimi gibi sık değişen içerikleri de ekibinizin bize bağımlı kalmadan, kolayca güncelleyebileceği bir yapıya bağlarız.",
         "3": "Doğru kurulmuş bir eğitim sistemi, kayıt döneminin yükünü ekibinizle paylaşmalı. Başvurular tek kanalda ve yapılandırılmış biçimde toplandığında hiçbir talep gözden kaçmaz, kim hangi programa hangi tarihte başvurdu net biçimde görülür. Otomasyon ve WhatsApp bildirimleri, aynı hatırlatmayı elle tekrar tekrar göndermenin önüne geçer; ekibiniz telefonda aynı bilgiyi tekrarlamak yerine gelen başvuruları değerlendirmeye zaman ayırır. Programlarınızın aramalarda bulunması ve yapay zekâ asistanının mesai dışı sorulara yanıt vermesi de tanıtımı yalnızca kayıt dönemi reklamlarına ve tavsiyeye bağımlı olmaktan çıkarır; ilgi, yıl boyunca daha istikrarlı bir kayıt akışına dönüşür."
       }
@@ -4529,7 +4572,7 @@
       },
       "ctaText": "Randevuları mesaj trafiğinden çıkaralım — salon veya spa merkeziniz için bize yazın.",
       "detail": {
-        "1": "Güzellik sektöründe henüz doğrudan bir referans projemiz yok — bunu olduğu gibi söylüyoruz. Ama kurduğumuz randevu ve rezervasyon sistemleri aynı problemi farklı bir sektörde çözüyor: jet-transfer-cyprus, Aydın Transfer ve Welcome Pickups gibi projelerde müşteri hizmetini seçiyor, uygun zamanını belirtiyor, talebi anında ilgili kişiye ulaşıyor ve onay bildirimi otomatik gidiyor. Bu akış — hizmet seçimi, zaman seçimi, anında bildirim — bir güzellik salonunun randevu ihtiyacından yapısal olarak farksız. Aynı disiplinle, sıfırdan değil denenmiş bir temelden yola çıkarak salonunuza özel bir randevu ve hatırlatma sistemi kurar, bu sektördeki ilk somut referansımızı sizinle birlikte oluştururuz.",
+        "1": "Güzellik sektöründe henüz doğrudan bir referans projemiz yok — bunu olduğu gibi söylüyoruz. Ama kurduğumuz randevu ve rezervasyon sistemleri aynı problemi farklı bir sektörde çözüyor: Jet Transfer Cyprus ve Welcome Pickups gibi projelerde müşteri hizmetini seçiyor, uygun zamanını belirtiyor, talebi anında ilgili kişiye ulaşıyor ve onay bildirimi otomatik gidiyor. Bu akış — hizmet seçimi, zaman seçimi, anında bildirim — bir güzellik salonunun randevu ihtiyacından yapısal olarak farksız. Aynı disiplinle, sıfırdan değil denenmiş bir temelden yola çıkarak salonunuza özel bir randevu ve hatırlatma sistemi kurar, bu sektördeki ilk somut referansımızı sizinle birlikte oluştururuz.",
         "2": "Yaklaşımımız, siteyi Instagram'ınızla yarıştırmak değil birleştirmektir. Hızlı ve mobil öncelikli bir sayfa kuruyor, hizmet menünüzü süre ve fiyat bilgisiyle net anlatıyor, salon bilgilerinizi arama motorlarının anlayacağı yapıda işaretliyoruz. Randevu talebini form yerine doğrudan WhatsApp'a bağlıyor, müşteri hizmetini seçtiği anda talebin size veya ilgili personele düşmesini sağlıyoruz. Randevu öncesi otomatik hatırlatma mesajlarıyla no-show oranını düşürüyoruz. Yerel SEO tarafında harita kaydınız ve site içeriği birbirini destekleyecek, Meta ve Google reklamlarında da doğru bölgedeki, o an randevu almak isteyen müşteriye ulaşacak şekilde kurguluyoruz.",
         "3": "Doğru kurulmuş bir salon sistemi, koltuk başında çalışırken telefona koşmak zorunda kalmamanızı sağlamalı. Randevu talebi WhatsApp'a otomatik düştüğünde ve hatırlatma mesajı kendiliğinden gittiğinde, hem mesaj yükünüz azalır hem boş kalan koltuk sayısı düşer, hem de hangi randevunun onaylandığı net biçimde görülür. 'Yakınımda kuaför' gibi aramalarda görünür olmak da yeni müşteri kazanımını sosyal medya algoritmasına bağımlı olmaktan çıkarır; Instagram profiliniz vitrin olmaya devam ederken, site randevunun toplandığı asıl adres hâline gelir."
       }
@@ -4855,7 +4898,7 @@
       "ctaText": "Antalya'daki otel veya transfer işletmenizin projesini anlatın, 24 saat içinde bir yol haritasıyla dönelim.",
       "detail": {
         "1": "Antalya, Türkiye'nin turizm merkezi olarak yıl boyu yerli ve özellikle yabancı misafir ağırlıyor; bu misafir profili web sitesinden beklentiyi de kökten değiştiriyor. Sammys Hotel için kurduğumuz oda rezervasyonu ve fotoğraf galerisi odaklı site, misafir deneyimini ilk temastan itibaren sıcak ve davetkâr kılmayı hedefliyordu — çok dilli yapı ve online rezervasyon entegrasyonu ile uluslararası misafire doğrudan, aracısız ulaşan bir yapı kurduk. Antalya'daki otel ve pansiyon işletmeleri için de aynı önceliklerle çalışıyoruz: galeri, oda ve hizmet detayı, rezervasyon akışı net ve hızlı olmalı; misafir siteye girdiği ilk dakikada güven duymalı ve rezervasyona kadar tereddüt etmemeli.",
-        "2": "Transfer ve ulaşım tarafında Welcome Pickups, Aydın Transfer ve Jet Transfer Cyprus için geliştirdiğimiz siteler, havalimanı transferi arayan misafirin ihtiyacını doğrudan karşılıyor: online rezervasyon sistemi, rota bilgisi, fiyat hesaplama aracı ve WhatsApp entegrasyonu bir arada çalışıyor. Antalya'nın yoğun havalimanı trafiği ve sezonluk misafir yoğunluğu düşünüldüğünde, bu tür bir sistemin telefon trafiğini azaltıp talebi dijitale taşıması, işletmeye doğrudan operasyonel rahatlık ve daha az kaçan talep sağlıyor; sezon dışında da rezervasyon akışı kesintisiz sürüyor ve şoför ya da resepsiyon ekibi her taleple tek tek telefonda uğraşmak zorunda kalmıyor, zamanını asıl işine ayırabiliyor.",
+        "2": "Transfer ve ulaşım tarafında Welcome Pickups ve Jet Transfer Cyprus için geliştirdiğimiz siteler, havalimanı transferi arayan misafirin ihtiyacını doğrudan karşılıyor: online rezervasyon sistemi, rota bilgisi, fiyat hesaplama aracı ve WhatsApp entegrasyonu bir arada çalışıyor. Antalya'nın yoğun havalimanı trafiği ve sezonluk misafir yoğunluğu düşünüldüğünde, bu tür bir sistemin telefon trafiğini azaltıp talebi dijitale taşıması, işletmeye doğrudan operasyonel rahatlık ve daha az kaçan talep sağlıyor; sezon dışında da rezervasyon akışı kesintisiz sürüyor ve şoför ya da resepsiyon ekibi her taleple tek tek telefonda uğraşmak zorunda kalmıyor, zamanını asıl işine ayırabiliyor.",
         "3": "Görünürlük tarafında turizm sektöründe rekabet mevsimsel ve yoğun; bu yüzden hem klasik SEO hem de yapay zekâ destekli aramalara (GEO) uygun net, yapılandırılmış içerik önemli hale geliyor. Antalya'daki bir otel veya transfer firması için hedefimiz, misafirin arama yaptığı her kanalda — Google, harita uygulaması veya bir AI asistanı — bulunabilir olmak. Hizmet tamamen uzaktan yürüdüğü için sezon öncesi hazırlık süreci, saha ziyareti beklemeden hızlıca ve zamanında ilerliyor; yoğun sezon başlamadan önce site ve rezervasyon altyapısı hazır oluyor, ekip yaz ayı yoğunluğunda tekrar dijital işlerle uğraşmak zorunda kalmıyor ve tüm dikkatini misafir ağırlamaya verebiliyor."
       }
     },
@@ -4939,8 +4982,8 @@
     "transfer-booking-system": {
       "title": "Transfer Rezervasyon Sistemi",
       "metaTitle": "Transfer Rezervasyon Sistemi | Piton",
-      "metaDescription": "Transfer ve taksi firmaları için online rezervasyon, rota bazlı fiyat hesaplama ve WhatsApp entegrasyonlu sistemler kuruyoruz; beş projede uyguladık.",
-      "intro": "Transfer rezervasyon sistemi, yolcunun güzergâhını ve tarihini seçip talebini doğrudan bıraktığı bir akıştır. Jet Transfer Cyprus, Aydın Transfer, Kıbrıs Lefkoşa Taksi, Kardeşler Taxi ve Welcome Pickups'ta bu akışı rota/fiyat hesaplama ve WhatsApp entegrasyonuyla kurduk. İhtiyaç büyüdükçe aynı yapıyı araç ve şoför yönetimi olan tam bir web uygulamasına genişletebiliriz.",
+      "metaDescription": "Transfer ve taksi firmaları için online rezervasyon, rota bazlı fiyat hesaplama ve WhatsApp entegrasyonlu sistemler kuruyoruz; dört projede uyguladık.",
+      "intro": "Transfer rezervasyon sistemi, yolcunun güzergâhını ve tarihini seçip talebini doğrudan bıraktığı bir akıştır. Jet Transfer Cyprus, Kıbrıs Lefkoşa Taksi, Kardeşler Taxi ve Welcome Pickups'ta bu akışı rota/fiyat hesaplama ve WhatsApp entegrasyonuyla kurduk. İhtiyaç büyüdükçe aynı yapıyı araç ve şoför yönetimi olan tam bir web uygulamasına genişletebiliriz.",
       "bullets": {
         "1": "Güzergâh ve tarih seçimli online rezervasyon formu; talep anında firmaya ulaşır.",
         "2": "Rota ve mesafeye göre otomatik fiyat hesaplama — müşteri aramadan önce net fiyatı görür.",
@@ -4957,7 +5000,7 @@
       "ctaText": "Rezervasyonları telefon hattından web'e taşıyalım — transfer sisteminizi konuşmak için yazın.",
       "detail": {
         "1": "Transfer rezervasyon sistemi iki farklı ölçekte kurulabilir: güzergâh, tarih ve fiyat hesaplamayı içeren bir talep formu, ya da araç/şoför ataması, gerçek zamanlı takip ve çoklu kullanıcı rolü olan tam bir rezervasyon platformu. İlkini beş projede teslim ettik; ikincisi için Nexos Investment ve Emlak Sync'te kurduğumuz auth, admin panel ve gerçek zamanlı özellik altyapısını transfer sektörüne uyarlarız. Hangi ölçekte başlamanız gerektiği, günlük rezervasyon hacmine ve filonuzun büyüklüğüne göre değişir; bu kararı ilk görüşmede birlikte netleştiririz, gereksiz karmaşıklığa baştan yatırım yapmazsınız. Çoğu firma için doğru başlangıç noktası, önce talep formunu kurup rezervasyon hacmi arttıkça platforma geçmektir.",
-        "2": "Jet Transfer Cyprus ve Aydın Transfer'de online rezervasyonu rota ve fiyat hesaplama araçlarıyla birleştirdik; Kıbrıs Lefkoşa Taksi ve Kardeşler Taxi'de tek dokunuşla arama ve WhatsApp akışını mobil öncelikli tasarıma bağladık; Welcome Pickups'ta çok dilli yapı ve müşteri yorumlarıyla uluslararası yolcuya güven veren bir rezervasyon deneyimi kurduk. Her beş projede yerel SEO çalışması da rezervasyon akışına eşlik etti, çünkü talep alan bir form ancak müşteri siteyi bulduğunda işe yarar. Bu beş proje, talep formundan öteye geçmeyen ama telefon hattını rahatlatan gerçek ve çalışan bir çözüm; kurulum süresi de buna göre kısa tutuldu.",
+        "2": "Jet Transfer Cyprus'ta online rezervasyonu rota ve fiyat hesaplama araçlarıyla birleştirdik; Kıbrıs Lefkoşa Taksi ve Kardeşler Taxi'de tek dokunuşla arama ve WhatsApp akışını mobil öncelikli tasarıma bağladık; Welcome Pickups'ta çok dilli yapı ve müşteri yorumlarıyla uluslararası yolcuya güven veren bir rezervasyon deneyimi kurduk. Her dört projede yerel SEO çalışması da rezervasyon akışına eşlik etti, çünkü talep alan bir form ancak müşteri siteyi bulduğunda işe yarar. Bu dört proje, talep formundan öteye geçmeyen ama telefon hattını rahatlatan gerçek ve çalışan bir çözüm; kurulum süresi de buna göre kısa tutuldu.",
         "3": "Filo büyüdüğünde ya da online ödeme, araç atama ve şoför paneli gibi ihtiyaçlar doğduğunda bu yapı bir web uygulamasına dönüşür. Bu ölçekte henüz transfer sektöründe bir projemiz yok; bunu açıkça söylüyoruz. Ama Nexos Investment'ta kurduğumuz auth, admin panel ve gerçek zamanlı özellik mimarisi aynı yaklaşımla transfer rezervasyonuna uygulanabilir: rol bazlı erişim, canlı durum güncellemesi ve raporlama aynı temel üzerine kurulur. Hangi ölçekte başlamanız gerektiğine ihtiyacınıza göre birlikte karar veririz; küçük bir talep formuyla başlayıp zamanla platforma genişlemek de bir seçenektir. Bu geçişte veri modelini baştan doğru kurduğumuz için mevcut rezervasyon geçmişiniz kaybolmadan yeni sisteme taşınır."
       }
     },
@@ -5431,7 +5474,7 @@
       },
       "detail": {
         "1": "Transfer ve taksi firmalarında merkez ile şoför arasındaki koordinasyon genellikle telefon ve WhatsApp üzerinden yürür; bu, iş yoğunlaştığında darboğaza dönüşür — merkez hangi şoförün müsait olduğunu hafızadan takip eder, şoför işin detayını sözlü aktarımla öğrenir. Bir şoför uygulaması bu koordinasyonu yapılandırılmış bir akışa dönüştürür: iş merkezden doğrudan şoföre düşer, şoför güzergahı ve müşteri bilgisini uygulamadan görür, durumunu tek dokunuşla günceller. Merkez tarafında da hangi şoförün hangi işte olduğu anlık görünür hale gelir; vardiya sonu raporlama da elle toparlanmaz, sistem üzerinden otomatik çıkar; hangi şoförün kaç iş tamamladığı ay sonunu beklemeden görülür.",
-        "2": "Bugüne kadar yayınladığımız bir native mobil uygulama yok; bunu açıkça söylüyoruz. Ama Jet Transfer Cyprus, Aydın Transfer, Kıbrıs Lefkoşa Taksi, Kardeşler Taxi ve Welcome Pickups'ta kurduğumuz rezervasyon akışı bu sektörün iş modelini — güzergah, fiyat, müşteri iletişimi — derinlemesine tanımamızı sağladı; eksik olan yalnızca bu bilginin şoför tarafına, mobil bir arayüze taşınması. Mobile-app hizmetimizde önce native ile PWA arasında karar veririz: kamera, Bluetooth gibi donanım erişimi gerekmiyorsa PWA — tek kod tabanı, mağaza incelemesi yok — genelde daha hızlı ve ucuz bir yoldur; gerçekten native gerekiyorsa React Native/Expo ile tek kod tabanından iki mağazaya yayınlarız.",
+        "2": "Bugüne kadar yayınladığımız bir native mobil uygulama yok; bunu açıkça söylüyoruz. Ama Jet Transfer Cyprus, Kıbrıs Lefkoşa Taksi, Kardeşler Taxi ve Welcome Pickups'ta kurduğumuz rezervasyon akışı bu sektörün iş modelini — güzergah, fiyat, müşteri iletişimi — derinlemesine tanımamızı sağladı; eksik olan yalnızca bu bilginin şoför tarafına, mobil bir arayüze taşınması. Mobile-app hizmetimizde önce native ile PWA arasında karar veririz: kamera, Bluetooth gibi donanım erişimi gerekmiyorsa PWA — tek kod tabanı, mağaza incelemesi yok — genelde daha hızlı ve ucuz bir yoldur; gerçekten native gerekiyorsa React Native/Expo ile tek kod tabanından iki mağazaya yayınlarız.",
         "3": "Kurulumda önce merkezin iş atama sürecini ve şoförlerin gerçek çalışma düzenini haritalarız — kaç şoför, kaç eşzamanlı iş, hangi bilgiye ihtiyaç duyuyorlar. Ardından merkez paneli ile şoför uygulamasını aynı veri modeli üzerine, mevcut rezervasyon sistemimizin devamı olarak kurarız; ayrı bir sistem olarak değil. Native gerekiyorsa App Store ve Google Play hesapları sizin adınıza açılır, mağaza incelemesi ve yayın süreci bizim tarafımızdan yürütülür. Kapsam filo büyüklüğüne ve günlük iş hacmine göre değişir; küçük bir filo için basit bir durum güncelleme ekranı yeterli olabilirken, büyük bir filoda gerçek zamanlı konum takibi öncelik kazanır."
       },
       "ctaText": "Şoför koordinasyonunu telefon-WhatsApp'tan uygulamaya taşıyalım — mobil uygulama ihtiyacınızı konuşalım."
@@ -5743,6 +5786,283 @@
           "independent": "Bağımsız ve yetkin ekip"
         }
       }
+    }
+  },
+  "homeV2": {
+    "meta": {
+      "title": "Ana sayfa V2 · Yerel prototip — Piton",
+      "description": "Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz. Web, mobil, e-ticaret, AI entegrasyonu ve SEO."
+    },
+    "skip": "İçeriğe geç",
+    "loader": {
+      "label": "Yükleniyor",
+      "aria": "Piton yükleniyor"
+    },
+    "header": {
+      "logoAria": "Piton ana sayfa",
+      "logoSay": "Ana sayfa",
+      "navAria": "Ana menü",
+      "about": "Hakkımızda",
+      "services": "Hizmetler",
+      "projects": "Projeler",
+      "process": "Süreç",
+      "contact": "İletişim",
+      "menu": "Menü",
+      "menuToggle": "Menüyü aç/kapat",
+      "bookTip": "Görüşme planlayın"
+    },
+    "frame": {
+      "toTop": "Başa dön"
+    },
+    "hero": {
+      "h1": "Piton: Lefkoşa, KKTC merkezli dijital stüdyo. Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz. Web, mobil, e-ticaret, AI entegrasyonu ve SEO.",
+      "location": "Yeni müşterilere %20 indirim",
+      "title": "İşletmeler için web sitesi, uygulama ve yapay zekâ.",
+      "insight": "açılış",
+      "write": "WhatsApp’tan yazın",
+      "tour": "Turu başlatın"
+    },
+    "studio": {
+      "text": "Tasarım, kod ve yapay zekâ. Fikirden yayına, tek ekip.",
+      "insight": "giriş"
+    },
+    "about": {
+      "label": "Hakkımızda",
+      "line1": "Tasarımı çizen ekip,",
+      "line2": "kodu da yazan ekip.",
+      "copy": "Projenizin her adımında yanınızdayız: fikirden yayına, tasarımdan koda kadar. Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz. Startup’tan kurumsal markaya her ölçekte; hız, kalite ve ölçülebilir iş değeriyle."
+    },
+    "services": {
+      "label": "Hizmetler",
+      "insight": "Hizmetler",
+      "h1": "Fikirden",
+      "h2": "yayına,",
+      "h3": "tek ekip.",
+      "intro": "Piton’un {count} hizmetinden öne çıkan beşi. Web sitesi, uygulama, e-ticaret ya da yapay zekâ: ihtiyacınızı birlikte netleştirelim.",
+      "price": "Fiyat bandı",
+      "detail": "Hizmeti inceleyin",
+      "all": "Tüm hizmetler"
+    },
+    "products": {
+      "label": "Projeler",
+      "heading": "Seçilmiş projeler",
+      "speedSay": "Üç proje, sırayla.",
+      "status": {
+        "nexos": "Web App · {year}",
+        "ambalaj": "E-ticaret · {year}",
+        "horizonte": "Gayrimenkul · Konsept · {year}"
+      },
+      "link": {
+        "contact": "Benzer bir proje konuşalım",
+        "site": "Siteyi inceleyin"
+      }
+    },
+    "process": {
+      "label": "Süreç",
+      "heading": "Belirsizlik yok: altı adımda fikirden yayına",
+      "note": "Her projede aynı akışı izliyoruz.",
+      "chips": {
+        "1": {
+          "a": "İhtiyaç ve hedefler",
+          "b": "Rakip analizi"
+        },
+        "2": {
+          "a": "Net fiyat bandı",
+          "b": "Yazılı kapsam"
+        },
+        "3": {
+          "a": "Wireframe’den arayüze",
+          "b": "Onay turları"
+        },
+        "4": {
+          "a": "Projeye uygun teknoloji",
+          "b": "Haftalık çalışan sürüm"
+        },
+        "5": {
+          "a": "SEO ve performans kontrolü",
+          "b": "Birlikte doğrulama"
+        },
+        "6": {
+          "a": "Bakım",
+          "b": "İçerik",
+          "c": "Veriye dayalı iterasyon"
+        }
+      },
+      "prompt": "Önce bir saatlik sohbet, yükümlülük yok.",
+      "cta1": "Projenizi",
+      "cta2": "konuşalım.",
+      "durations": {
+        "1": "1–3 gün",
+        "2": "1–2 gün",
+        "3": "3–7 gün",
+        "4": "1–3 hafta",
+        "5": "1 gün",
+        "6": "Aylık · sürekli"
+      }
+    },
+    "numbers": {
+      "label": "Projeler",
+      "insight": "Projeler",
+      "unit": "proje",
+      "statement": "Portfolyomuzda {projects} proje var; bir kısmı konsept çalışmamız. {services} hizmet, {sectors} sektör, {languages} dilde yayın: Türkçe, İngilizce ve Rusça.",
+      "all": "Tüm projeler"
+    },
+    "footer": {
+      "emblemAlt": "Piton işareti",
+      "copyTip": "E-posta adresini kopyala",
+      "copyAria": "E-posta adresini kopyala: {email}",
+      "tagline": "Tasarım, kod ve yapay zekâ ile dijital stüdyo."
+    },
+    "rt": {
+      "player": {
+        "prev": "Önceki şarkı",
+        "next": "Sonraki şarkı",
+        "loading": "Yükleniyor...",
+        "upload": "Kendi şarkını çal",
+        "badFile": "Lütfen geçerli bir MP3 dosyası yükleyin.",
+        "playFailed": "Yüklenen dosya çalınamadı. Lütfen tekrar deneyin.",
+        "ownSong": "Senin şarkın: {name}",
+        "noMic": "Kullanılabilir mikrofon yok",
+        "micDenied": "Mikrofon erişimine izin verilmedi",
+        "micOn": "Mikrofonunu kullan",
+        "micOff": "Mikrofonu kapat",
+        "micListening": "Mikrofonun dinleniyor"
+      },
+      "say": {
+        "idle": "Hâlâ orada mısın?",
+        "back": "Aa, merhaba.",
+        "dizzy": "Yavaş…",
+        "late": "Geç saate kadar mı çalışıyorsun?",
+        "waves": "Dalgaları buldun.",
+        "loop": "Yine mi?",
+        "secret": "Buldun.",
+        "bye": "Yine bekleriz. Piton"
+      },
+      "backToTop": "Başa dön",
+      "email": {
+        "copy": "E-posta adresini kopyala",
+        "follow": "Görüşmek üzere.",
+        "copied": "E-posta kopyalandı"
+      },
+      "volume": {
+        "mute": "Müziğin sesini kapat",
+        "unmute": "Müziğin sesini aç",
+        "play": "Müziği çal"
+      },
+      "scroll": {
+        "aria": "Sayfayı benim için kaydır",
+        "tip": "Benim için kaydır",
+        "stopAria": "Kaydırmayı durdur",
+        "stop": "Durdur",
+        "restart": "Turu yeniden başlat",
+        "join": "Tura katıl",
+        "countdown": "{n} sn içinde başlıyor"
+      },
+      "loader": {
+        "failed": "İçerik yüklenemedi. Lütfen sayfayı yenileyin."
+      },
+      "events": {
+        "playKey": "Çalmak için tıkla ya da M’ye bas",
+        "play": "Çalmak için tıkla"
+      },
+      "cookie": {
+        "title": "Çerezler",
+        "hide": "Seçenekleri gizle",
+        "text": "Analitik ve pazarlama çerezleri siz izin vermedikçe kapalı kalır.",
+        "privacy": "Gizlilik politikası",
+        "categories": "Çerez kategorileri",
+        "necessary": "Zorunlu",
+        "analytics": "Analitik",
+        "marketing": "Pazarlama",
+        "rejectAll": "Tümünü reddet",
+        "acceptAll": "Tümünü kabul et",
+        "customize": "Özelleştir",
+        "save": "Seçimi kaydet"
+      }
+    },
+    "wa": {
+      "default": {
+        "topic": "WhatsApp’tan yazın",
+        "message": "Merhaba, bir proje hakkında konuşmak istiyorum."
+      },
+      "about": {
+        "topic": "Birlikte çalışalım",
+        "message": "Merhaba, sitenizi inceledim. Projemi sizinle konuşmak istiyorum."
+      },
+      "services": {
+        "topic": "Hizmet sorun",
+        "message": "Merhaba, hizmetleriniz hakkında bilgi almak istiyorum."
+      },
+      "service": {
+        "topic": "{title} için yazın",
+        "message": "Merhaba, {title} hizmetiniz hakkında bilgi almak istiyorum."
+      },
+      "project": {
+        "topic": "{title} gibi bir proje",
+        "message": "Merhaba, {title} projenize benzer bir iş düşünüyorum."
+      },
+      "process": {
+        "topic": "Süreci başlatalım",
+        "message": "Merhaba, bir projeye başlamak istiyorum. İlk görüşmeyi ne zaman yapabiliriz?"
+      },
+      "projects": {
+        "topic": "Benzer bir proje",
+        "message": "Merhaba, projelerinizi inceledim. Benzer bir iş düşünüyorum."
+      },
+      "person": {
+        "topic": "Ömer’e yazın",
+        "message": "Merhaba Ömer, projem hakkında konuşmak istiyorum."
+      }
+    },
+    "person": {
+      "label": "Muhatabınız",
+      "statement": "Teklifi veren, tasarlayan ve kodu yazan aynı kişi.",
+      "name": "Ömer Faruk Güngör",
+      "note": "Büyük işlerde Saiber ile ortak çalışırız.",
+      "figure": "Şapkalı ve güneş gözlüklü 3B büst",
+      "mail": "E-posta gönderin"
+    }
+  },
+  "v2": {
+    "shell": {
+      "skip": "İçeriğe geç",
+      "home": "Piton ana sayfa",
+      "nav": "Ana menü",
+      "menu": "Menü",
+      "openMenu": "Menüyü aç",
+      "closeMenu": "Menüyü kapat",
+      "servicesPanel": "Hizmetler alt menüsü",
+      "toTop": "Başa dön",
+      "scroll": "Kaydırın",
+      "whatsapp": "WhatsApp’tan yazın",
+      "phone": "Telefonla arayın",
+      "language": "Dil seçimi",
+      "languages": {
+        "tr": "Türkçe",
+        "en": "English",
+        "ru": "Русский"
+      }
+    },
+    "footer": {
+      "tagline": "KKTC ve Türkiye: tasarım, kod ve yapay zekâ ile dijital stüdyo.",
+      "pages": "Sayfalar",
+      "social": "Sosyal medya",
+      "legal": "Yasal",
+      "email": "E-posta gönderin"
+    },
+    "kit": {
+      "next": "Sıradaki",
+      "contactTitle": "Benzer bir iş mi düşünüyorsunuz?",
+      "contactText": "Ne istediğinizi birkaç cümleyle yazın; kapsamı ve ilk adımı birlikte netleştirelim.",
+      "contactCta": "Projeyi konuşalım",
+      "whatsappCta": "WhatsApp’tan yazın",
+      "noPreview": "{title}: ekran görüntüsü henüz yok",
+      "lensHint": "İmleci gezdirin",
+      "lensHintTouch": "Sürükleyin",
+      "desktop": "Masaüstü",
+      "phone": "Telefon",
+      "width": "Ekran genişliği",
+      "layers": "Katmanlar"
     }
   }
 }

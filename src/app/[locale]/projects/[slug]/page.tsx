@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { pickMessages } from "@/lib/pick-messages";
 import { getProjectBySlug, getAllProjectSlugs } from "@/lib/data";
-import ProjectDetail from "@/components/project-detail";
+import WorkPage from "@/components/home-v2/inner/work-page";
 import JsonLd from "@/components/json-ld";
 import { getLocalizedProject } from "@/lib/content-i18n";
 import { getSolutionsByWork } from "@/lib/solutions";
@@ -18,7 +18,8 @@ import {
 } from "@/lib/seo";
 import type { Locale } from "@/lib/site";
 
-const NAMESPACES = ["projectDetail", "works", "stories", "common"] as const;
+// Proje detayı anasayfa motoruyla (home-v2/inner/work-page); istemciye yalnız kabuğun metni gider.
+const NAMESPACES = ["common", "homeV2", "v2Inner"] as const;
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -84,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
           ]}
         />
       )}
-      <ProjectDetail
+      <WorkPage
         project={project}
         relatedSolutions={getSolutionsByWork(slug).map((x) => ({
           slug: x.slug,

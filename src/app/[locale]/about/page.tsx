@@ -5,9 +5,9 @@ import { pickMessages } from "@/lib/pick-messages";
 import { buildPageMetadata, absoluteUrl, listingPageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/json-ld";
 import type { Locale } from "@/lib/site";
-import AboutPageClient from "./page-client";
+import AboutPage from "@/components/home-v2/inner/about-page";
 
-const NAMESPACES = ["about", "aboutSections", "areas", "works", "testimonials", "spark", "common"] as const;
+const NAMESPACES = ["common", "homeV2", "v2Inner"] as const;
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -30,8 +30,10 @@ export default async function Page({ params }: Props) {
   setRequestLocale(locale);
   const messages = await getMessages();
   const l = locale as Locale;
-  const tm = await getTranslations({ locale, namespace: "pageMeta" });
-  const tc = await getTranslations({ locale, namespace: "common" });
+  const [tm, tc] = await Promise.all([
+    getTranslations({ locale, namespace: "pageMeta" }),
+    getTranslations({ locale, namespace: "common" }),
+  ]);
   const url = absoluteUrl(l, "/about");
 
   return (
@@ -49,7 +51,7 @@ export default async function Page({ params }: Props) {
           ],
         })}
       />
-      <AboutPageClient />
+      <AboutPage />
     </NextIntlClientProvider>
   );
 }

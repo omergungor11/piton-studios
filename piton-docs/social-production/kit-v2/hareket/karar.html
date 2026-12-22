@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hareket · Karar (satır 07, Next.js / WordPress)</title>
+<link rel="stylesheet" href="../satir-01-v2/base.css">
+<style>
+  html, body { background: #000; } body { display: block; padding: 0; }
+  .layer { position: absolute; inset: 0; }
+  #tri { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 9; }
+  h1 b, h2 b, p b { font-weight: inherit; color: var(--ink-3); }
+
+  /* A: kapak (statik kapakla aynı kadraj) */
+  #A .scene { inset: auto; width: 1296px; height: 1620px; left: -470px; top: -330px; transform-origin: 30% 50%; will-change: transform;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 52%, transparent 72%), linear-gradient(to right, #000 0, #000 76%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 0, #000 52%, transparent 72%), linear-gradient(to right, #000 0, #000 76%, transparent 100%); mask-composite: intersect; }
+  #A .copy { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  #A .copy p { margin-top: 26px; max-width: 26ch; }
+  .story #A .scene { width: 1080px; height: 1350px; left: 110px; top: -35px; transform-origin: 50% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 56%, transparent 68%), linear-gradient(to right, transparent 0, #000 26%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 0, #000 56%, transparent 68%), linear-gradient(to right, transparent 0, #000 26%, #000 78%, transparent 100%); mask-composite: intersect; }
+  .story #A .copy { bottom: calc(var(--bottom) + 110px); }
+
+  /* B + C: 1080×1350 kompozisyon, story'de dikeyde ortalanır */
+  .frame { position: absolute; left: 0; top: var(--oy); width: 1080px; height: 1350px; will-change: transform; }
+  .frame svg { position: absolute; inset: 0; width: 1080px; height: 1350px; z-index: 2; overflow: visible; }
+  .frame .head { position: absolute; left: var(--x); right: var(--x); top: 176px; z-index: 3; }
+  .note { position: absolute; left: var(--x); top: 290px; z-index: 3; }
+  .crit { position: absolute; left: var(--x); font: 400 36px/1.15 Outfit; letter-spacing: -0.02em; z-index: 3; }
+  .pole { position: absolute; font: 400 24px/1.3 Inter; color: var(--ink-2); z-index: 3; white-space: nowrap; }
+  .pole.r { right: var(--x); text-align: right; } .pole.l { left: var(--x); }
+  .legend { position: absolute; left: var(--x); top: 1176px; display: flex; gap: 44px; align-items: center; font: 400 24px/1 Inter; color: var(--ink-2); z-index: 3; }
+  .legend span { display: inline-flex; align-items: center; gap: 14px; }
+  .mk { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #f4f2ee; flex: none; }
+  .mk.o { background: #000; border: 2px solid #f4f2ee; }
+  .legend .mk { width: 22px; height: 22px; } .legend b { font-weight: 400; }
+
+  .opt { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  .opt .ln { height: 1.5px; background: var(--hair); transform-origin: 0 0; }
+  .opt .cond { max-width: 760px; margin-top: 34px; }
+  .opt .verdict { display: flex; align-items: center; gap: 26px; margin-top: 22px; }
+  .bridge { position: absolute; left: var(--x); right: var(--x); top: 920px; z-index: 3; max-width: 800px; }
+  .mail { position: absolute; left: var(--x); top: 1060px; z-index: 3; font: 400 48px/1.08 Outfit; letter-spacing: -0.025em; }
+  .dome { position: absolute; left: 0; top: 700px; width: 1296px; height: 1620px; z-index: 1; opacity: .8;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 25%, #000 32%); mask-image: linear-gradient(to bottom, transparent 0, transparent 25%, #000 32%); }
+  .dome img { width: 1296px; height: 1620px; }
+</style>
+</head>
+<body>
+<div class="post" id="stage">
+  <div class="layer" id="A">
+    <img class="scene" id="As" src="../satir-01-v2/assets/sekil-feed.jpg" alt="">
+    <div class="copy">
+      <h1 class="t-display" id="Ah">Next.js mi,<br><b>WordPress</b> <b>mi?</b></h1>
+      <p class="t-body dim" id="Ap">Kurumsal site için iki yol.</p>
+    </div>
+  </div>
+
+  <div class="layer" id="B"><div class="frame" id="Bf">
+    <svg viewBox="0 0 1080 1350" aria-hidden="true" id="Bsvg"></svg>
+    <div class="head"><h2 class="t-h1" id="Bh">Fark hızdan çok, <b>sahiplikte.</b></h2></div>
+    <p class="t-small dim note" id="Bn">Konumlar nitel bir okumadır, ölçüm değildir.</p>
+    <div class="legend" id="Bl"><span><i class="mk"></i><b>Next.js</b></span><span><i class="mk o"></i><b>WordPress</b></span></div>
+  </div></div>
+
+  <div class="layer" id="C"><div class="frame" id="Cf">
+    <div class="dome" id="Cd"><img src="../satir-01-v2/assets/sekil-feed.jpg" alt=""></div>
+    <div class="head"><h2 class="t-h1" id="Ch">Hangisi <b>size</b> <b>uygun?</b></h2></div>
+    <div class="opt" style="top:340px"><div class="ln"></div>
+      <p class="t-h3 cond">İçeriği ekibiniz her gün güncelliyorsa ve başlangıç bütçeniz sınırlıysa,</p>
+      <div class="verdict"><i class="mk o"></i><span class="t-h1">WordPress.</span></div></div>
+    <div class="opt" style="top:620px"><div class="ln"></div>
+      <p class="t-h3 cond">Özel iş mantığı, birden çok dil ya da ölçülen bir hız hedefi varsa,</p>
+      <div class="verdict"><i class="mk"></i><span class="t-h1">Next.js.</span></div></div>
+    <div class="bridge"><p class="t-h2" id="Cb">Hangi tarafa düştüğünüzü <b>birlikte</b> <b>netleştirelim.</b></p></div>
+    <div class="mail" id="Cm">hi@pitonstudios.com</div>
+  </div></div>
+
+  <canvas id="tri"></canvas>
+  <img class="wordmark" id="wm" src="../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="foot" id="ft"><span class="no">07</span><span>Karar</span></div>
+  <div id="fade"></div>
+</div>
+
+<script type="module">
+  import { clamp, p, out, inOut, lerp, lines, reveal, rise, pop, triangles } from "./motor.js";
+  const q = new URLSearchParams(location.search);
+  const W = 1080, H = +(q.get("h") || 1920), STORY = H > 1500;
+  const stage = document.getElementById("stage"); if (STORY) { stage.classList.add("story"); stage.style.setProperty("--bottom", "400px"); }
+  stage.style.setProperty("--oy", (STORY ? 250 : 0) + "px");
+  const tri = document.getElementById("tri"); tri.width = W; tri.height = H;
+  await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+
+  // Başlıklar: satır maskesi; sonraki (gri) kelimeler <b> içinde griden beyaza dolar
+  const AhL = lines($("#Ah")), BhL = lines($("#Bh")), ChL = lines($("#Ch")), CbL = lines($("#Cb"));
+  const bWords = (sel) => $$(sel + " b").map((b) => b);
+  const AhB = bWords("#Ah"), BhB = bWords("#Bh"), ChB = bWords("#Ch"), CbB = bWords("#Cb");
+  const fillB = (els, t, start, step = 0.13) => els.forEach((b, i) => { b.style.color = `rgba(244,242,238,${lerp(0.4, 1, out(p(t, start + i * step, 0.7)))})`; });
+
+  // Nokta çizelgesi: durağan kareyle birebir
+  const NS = "http://www.w3.org/2000/svg", svg = $("#Bsvg"), frame = $("#Bf");
+  const mk = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+  const DATA = [
+    ["Başlangıç bütçesi", "Düşük", "Yüksek", 204, 735],
+    ["İçerik güncelleme", "Panelden, günlük", "Dosyadan ya da CMS'ten", 186, 805],
+    ["Sayfanın hazır oluşu", "İstek anında üretilir", "Önceden hazır", 469, 858],
+    ["Özel iş mantığı", "Eklentiyle", "Kodla", 275, 849],
+    ["Bakım yükü", "Sürekli güncelleme", "Asgari", 231, 805],
+  ];
+  const MID = 540, STEP = 1.3, S0 = 0.6;
+  const rows = DATA.map(([name, pl, pr, xw, xn], i) => {
+    const y = 462 + 154 * i, st = S0 + STEP * i;
+    const crit = document.createElement("div"); crit.className = "crit"; crit.style.top = (y - 70) + "px"; crit.textContent = name;
+    const l = document.createElement("div"); l.className = "pole l"; l.style.top = (y + 20) + "px"; l.textContent = pl;
+    const r = document.createElement("div"); r.className = "pole r"; r.style.top = (y + 20) + "px"; r.textContent = pr;
+    frame.append(crit, l, r);
+    const axis = mk("path", { d: `M98 ${y} H982`, stroke: "rgba(244,242,238,.22)", "stroke-width": 1.5, fill: "none" });
+    axis.style.strokeDasharray = 884; axis.style.strokeDashoffset = 884;
+    const ticks = mk("path", { d: `M98 ${y - 10} V${y + 10} M982 ${y - 10} V${y + 10}`, stroke: "rgba(244,242,238,.22)", "stroke-width": 1.5, fill: "none" });
+    const bar = mk("line", { y1: y, y2: y, stroke: "rgba(244,242,238,.68)", "stroke-width": 3 });
+    const dn = mk("circle", { cy: y, r: 13, fill: "#f4f2ee" });
+    const dw = mk("circle", { cy: y, r: 13, fill: "#000", stroke: "#f4f2ee", "stroke-width": 2 });
+    return { crit, l, r, axis, ticks, bar, dn, dw, xw, xn, st };
+  });
+
+  const T = { AB: 2.8, B: 3.4, BC: 12.1, C: 12.7, END: 16.7 };
+  window.DUR = T.END;
+
+  window.frame = (t) => {
+    $("#A").style.visibility = t < T.B ? "visible" : "hidden";
+    $("#B").style.visibility = t >= T.B && t < T.C ? "visible" : "hidden";
+    $("#C").style.visibility = t >= T.C ? "visible" : "hidden";
+
+    let open = 1, ox = 0.5, oy = 0.42;
+    if (t < 0.9) open = inOut(p(t, 0, 0.9));
+    else if (t >= T.AB && t < T.B) open = 1 - inOut(p(t, T.AB, T.B - T.AB));
+    else if (t >= T.B && t < T.B + 0.8) open = inOut(p(t, T.B, 0.8));
+    else if (t >= T.BC && t < T.C) { open = 1 - inOut(p(t, T.BC, T.C - T.BC)); oy = 0.5; }
+    else if (t >= T.C && t < T.C + 0.8) { open = inOut(p(t, T.C, 0.8)); oy = 0.3; }
+    triangles(tri, open, { size: 108, ox, oy });
+
+    $("#wm").style.opacity = out(p(t, 0.3, 0.8));
+    $("#ft").style.opacity = out(p(t, 0.6, 0.8));
+
+    // A · kapak
+    const a = p(t, 0, T.B);
+    $("#As").style.transform = `scale(${lerp(1, 1.07, a)}) translateX(${lerp(0, 14, a)}px)`;
+    reveal(AhL, t, 0.5);
+    fillB(AhB, t, 1.0, 0.18);
+    rise($("#Ap"), p(t, 1.7, 0.8));
+
+    // B · nokta çizelgesi
+    const s = t - T.B;
+    frame.style.transform = `scale(${lerp(1, 1.025, p(t, T.B, T.C - T.B))})`;
+    reveal(BhL, t, T.B + 0.4);
+    fillB(BhB, t, T.B + 0.7);
+    rise($("#Bn"), p(s, 1.0, 0.7), 12);
+    const lg = $("#Bl"); lg.style.opacity = out(p(s, S0 + 0.3, 0.6));
+    rows.forEach((r) => {
+      const u = s - r.st;
+      rise(r.crit, p(u, 0, 0.5), 14);
+      const ax = out(p(u, 0.15, 0.6)); r.axis.style.strokeDashoffset = (1 - ax) * 884;
+      r.ticks.style.opacity = out(p(u, 0.55, 0.3));
+      const po = out(p(u, 0.55, 0.4)); r.l.style.opacity = po; r.r.style.opacity = po;
+      const k = inOut(p(u, 0.85, 0.7)), xn = lerp(MID, r.xn, k), xw = lerp(MID, r.xw, k);
+      const op = out(p(u, 0.75, 0.2));
+      r.dn.setAttribute("cx", xn); r.dw.setAttribute("cx", xw);
+      r.bar.setAttribute("x1", Math.min(xn, xw)); r.bar.setAttribute("x2", Math.max(xn, xw));
+      r.dn.style.opacity = op; r.dw.style.opacity = op; r.bar.style.opacity = op;
+    });
+
+    // C · kapanış
+    const c = t - T.C, cf = $("#Cf");
+    cf.style.transform = `scale(${lerp(1, 1.02, p(t, T.C, T.END - T.C))})`;
+    reveal(ChL, t, T.C + 0.4); fillB(ChB, t, T.C + 0.7);
+    $("#Cd").style.opacity = 0.8 * out(p(c, 0.4, 1.2));
+    $("#Cd").style.transform = `translateY(${lerp(30, -10, p(c, 0.3, 3.7))}px)`;
+    $$(".opt").forEach((o, i) => {
+      const u = c - (0.6 + 0.6 * i);
+      o.querySelector(".ln").style.transform = `scaleX(${out(p(u, 0, 0.6))})`;
+      rise(o.querySelector(".cond"), p(u, 0.1, 0.6), 16);
+      const m = o.querySelector(".mk"); m.style.opacity = clamp(p(u, 0.5, 0.3) * 3); m.style.transform = `scale(${lerp(0.4, 1, back2(p(u, 0.5, 0.5)))})`;
+      rise(o.querySelector(".t-h1"), p(u, 0.55, 0.6), 18);
+    });
+    reveal(CbL, t, T.C + 1.7); fillB(CbB, t, T.C + 2.0);
+    rise($("#Cm"), p(c, 2.3, 0.7), 18);
+    $("#fade").style.opacity = inOut(p(t, T.END - 0.7, 0.7));
+  };
+  function back2(x) { const c = 1.9; x = clamp(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+  window.frame(+(q.get("t") || 8));
+</script>
+</body>
+</html>

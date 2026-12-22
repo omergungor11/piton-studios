@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Fiyat · 3 · Aylık</title>
+<link rel="stylesheet" href="../../satir-01-v2/base.css">
+<style>
+  /* Kapak: ışık şeritleri, tipografi baskın; başlık sahnenin üstünde, altta üç hizmet satırı */
+  /* serit-temiz.jpg (yazı kalıntısı temizlenmiş sürüm), tam kadraj, parlatılmış */
+  .cover .scene { object-position: 50% 50%; filter: brightness(2.3) contrast(1.12); }
+  .cover .veil-bottom { background: linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 50%, rgba(0,0,0,.85) 82%, #000 100%); }
+  .cover .copy { position: absolute; left: var(--x); right: var(--x); top: 250px; z-index: 3; }
+  .cover .copy p { margin-top: 28px; max-width: 24ch; }
+  .rows { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  .rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0 24px; border-top: 1.5px solid var(--hair); }
+  .rows small { font: 400 22px/1 Inter; color: var(--ink-2); margin-left: 14px; }
+  .rows div:last-child { border-bottom: 1.5px solid var(--hair); }
+  .story.cover .scene { transform: none; }
+  .story.cover .copy { top: 400px; }
+  .story.cover .rows { bottom: calc(var(--bottom) + 110px); }
+
+  .chart { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .chart text { font-family: Outfit, sans-serif; fill: currentColor; color: #f4f2ee; }
+  .chart .nm { font-size: 36px; letter-spacing: -0.02em; }
+  .chart .pr { font-size: 36px; letter-spacing: -0.02em; }
+  .chart .vl { font-family: Inter, sans-serif; font-size: 22px; color: rgba(244,242,238,.68); }
+  .chart .ax { font-family: Inter, sans-serif; font-size: 20px; color: rgba(244,242,238,.68); }
+  .s2 .head, .s3 .head { position: absolute; left: var(--x); top: 172px; z-index: 3; }
+  .s2 .note { position: absolute; left: var(--x); right: var(--x); top: 1114px; z-index: 3; }
+
+  /* s3 iletişim */
+  .s3 .scene { transform: translate(-40px, -240px) scale(1.15); }
+  .s3 .copy { position: absolute; left: var(--x); right: var(--x); bottom: calc(var(--bottom) + 92px); z-index: 3; }
+  .s3 .mail { margin-top: 34px; }
+  .s3 .site { margin-top: 12px; }
+  .s3 .copy p.sent { margin-top: 30px; max-width: 28ch; }
+</style>
+</head>
+<body>
+
+  <!-- s1 · kapak -->
+  <div class="post cover" data-id="3-aylik-s1">
+    <img class="scene" src="../../sahne-assets/serit-temiz.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">1 / 3</span>
+    <div class="copy">
+      <h1 class="t-display">Yayından<br>sonrası <span class="later">ayrı<br>bir iş.</span></h1>
+      <p class="t-body dim">Görünürlük ve talep için üç hizmet, aylık çalışır.</p>
+    </div>
+    <div class="rows">
+      <div class="t-h3"><span>SEO &amp; GEO</span><span>7.000 ₺<small>aylık, başlangıç</small></span></div>
+      <div class="t-h3"><span>Google Ads</span><span>10.000 ₺<small>aylık yönetim · bütçe hariç</small></span></div>
+      <div class="t-h3"><span>Meta Reklamları</span><span>10.000 ₺<small>aylık yönetim · bütçe hariç</small></span></div>
+    </div>
+    <div class="foot"><span class="no">03</span><span>Fiyat</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <!-- s2 · aylık ritim -->
+  <div class="post s2" data-id="3-aylik-s2">
+    <svg class="chart" viewBox="0 0 1080 1350" aria-hidden="true"><g id="g" fill="none" stroke-width="1.5"></g><g id="t"></g></svg>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">2 / 3</span>
+    <div class="head"><h2 class="t-h1">Aylık ritim, <span class="later">üç hizmet.</span></h2></div>
+    <p class="note t-small dim">Reklam bütçesi bu bedellere dahil değildir; Google ve Meta’ya doğrudan siz ödersiniz. Asgari aylık 1.500 $ reklam bütçesi öneriyoruz.</p>
+    <div class="foot"><span class="no">03</span><span>Fiyat</span><span class="end">Kaydırın</span></div>
+  </div>
+
+  <!-- s3 · iletişim -->
+  <div class="post s3" data-id="3-aylik-s3">
+    <img class="scene" src="../../satir-01-v2/assets/butun-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton"><span class="count">3 / 3</span>
+    <div class="copy">
+      <h2 class="t-h2 dim">Rakamı birlikte netleştirelim.</h2>
+      <div class="mail t-h1">hi@pitonstudios.com</div>
+      <div class="site t-h3 dim">pitonstudios.com</div>
+      <p class="sent t-body dim">Kapsamı konuşalım, genelde 24 saat içinde size özel bir teklifle dönüyoruz.</p>
+    </div>
+    <div class="foot"><span class="no">03</span><span>Fiyat</span></div>
+  </div>
+
+  <!-- story -->
+  <div class="post story cover" data-id="3-aylik-story">
+    <img class="scene" src="../../sahne-assets/serit-temiz.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <img class="wordmark" src="../../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="copy">
+      <h1 class="t-display">Yayından<br>sonrası <span class="later">ayrı<br>bir iş.</span></h1>
+      <p class="t-body dim">Aylık ritim profildeki gönderide.</p>
+    </div>
+    <div class="foot"><span class="no">03</span><span>Fiyat</span></div>
+  </div>
+
+<script>
+  // tr.json → pricingPage.growth.items: seo-geo 7.000 ₺, google-ads 10.000 ₺, meta-ads 10.000 ₺
+  // etiketler: monthlyLabel "aylık, başlangıç", adsLabel "aylık yönetim · bütçe hariç"
+  // SEO notu: teknik düzeltme etkisi 2–4 hafta, içerik etkisi 3–6 ay; Google: haftalık optimizasyon döngüsü; Meta: düzenli kreatif yenileme ve test; hepsi aylık rapor
+  const NS = "http://www.w3.org/2000/svg", g = document.getElementById("g"), t = document.getElementById("t");
+  const mk = (tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; return e; };
+  const PM = 884 / 6, X = (m) => 98 + m * PM, W = (w) => X(w * 12 / 52);
+  const INK2 = "rgba(244,242,238,.68)", HAIR = "rgba(244,242,238,.22)", FILL = "rgba(244,242,238,.26)";
+  const lanes = [
+    { n: "SEO & GEO", p: "7.000 ₺", s: "aylık, başlangıç" },
+    { n: "Google Ads", p: "10.000 ₺", s: "aylık yönetim · bütçe hariç" },
+    { n: "Meta Reklamları", p: "10.000 ₺", s: "aylık yönetim · bütçe hariç" },
+  ];
+  lanes.forEach((L, i) => {
+    const y = 296 + i * 240;
+    t.appendChild(mk("text", { x: 98, y: y + 30, class: "nm" }, L.n));
+    t.appendChild(mk("text", { x: 982, y: y + 30, class: "pr", "text-anchor": "end" }, L.p));
+    t.appendChild(mk("text", { x: 982, y: y + 62, class: "vl", "text-anchor": "end" }, L.s));
+    const ty = y + 104; // iz hattı
+    g.appendChild(mk("path", { d: `M98 ${ty} H982`, stroke: HAIR }));
+    for (let m = 1; m <= 5; m++) g.appendChild(mk("path", { d: `M${X(m)} ${ty-14} V${ty+14}`, stroke: "rgba(244,242,238,.12)" }));
+    if (i === 0) {
+      [[W(2), W(4)], [X(3), X(6)]].forEach(([a, b]) => g.appendChild(mk("rect", { x: a, y: ty - 9, width: b - a, height: 18, fill: FILL, stroke: INK2 })));
+      g.appendChild(mk("path", { d: `M${W(2)} ${ty+9} V${ty+30}`, stroke: INK2 }));
+      g.appendChild(mk("path", { d: `M982 ${ty+9} V${ty+30}`, stroke: INK2 }));
+      t.appendChild(mk("text", { x: W(2), y: ty + 50, class: "vl" }, "2–4 hafta: teknik düzeltme etkisi"));
+      t.appendChild(mk("text", { x: 982, y: ty + 50, class: "vl", "text-anchor": "end" }, "3–6 ay: içerik etkisi"));
+    } else if (i === 1) {
+      for (let w = 0; w <= 26; w++) g.appendChild(mk("path", { d: `M${W(w)} ${ty-12} V${ty+12}`, stroke: INK2 }));
+      t.appendChild(mk("text", { x: 98, y: ty + 50, class: "vl" }, "Haftalık optimizasyon döngüsü"));
+    } else {
+      g.appendChild(mk("rect", { x: 98, y: ty - 9, width: 884, height: 18, fill: "rgba(244,242,238,.14)", stroke: INK2 }));
+      t.appendChild(mk("text", { x: 98, y: ty + 50, class: "vl" }, "Düzenli kreatif yenileme ve test"));
+    }
+    // aylık rapor satırı
+    const ry = y + 190;
+    t.appendChild(mk("text", { x: 98, y: ry + 8, class: "vl", fill: "currentColor" }, "Aylık rapor"));
+    for (let m = 1; m <= 6; m++) g.appendChild(mk("circle", { cx: X(m), cy: ry, r: 8, fill: "#000", stroke: "#f4f2ee", "stroke-width": 2 }));
+  });
+  // alt eksen: ay numaraları
+  const ay = 1034;
+  g.appendChild(mk("path", { d: `M98 ${ay} H982`, stroke: HAIR }));
+  for (let m = 0; m <= 6; m++) g.appendChild(mk("path", { d: `M${X(m)} ${ay-8} V${ay+8}`, stroke: HAIR }));
+  for (let m = 1; m <= 6; m++) t.appendChild(mk("text", { x: X(m), y: ay + 38, class: "ax", "text-anchor": m === 6 ? "end" : "middle" }, `${m}. ay`));
+</script>
+</body>
+</html>

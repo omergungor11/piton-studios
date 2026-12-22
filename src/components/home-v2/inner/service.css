@@ -1,0 +1,457 @@
+/* Hizmet detayı (inner/service-page.tsx): yalnız anasayfada karşılığı olmayan yerleşim. */
+
+/* Giriş: solda ad + özet + eylem, sağda hizmetin sahnesi (liste sayfasındaki çizimin aynısı, aynı tonla). */
+.hv2 .inner-service-open {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  min-height: 100svh;
+  padding-top: clamp(7rem, 16vh, 10rem);
+}
+.hv2 .inner-service-open__title {
+  max-width: 12ch;
+  overflow-wrap: break-word;
+}
+.hv2 .inner-service-open__lead {
+  max-width: 34ch;
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+  font-size: var(--type-lead);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.hv2 .inner-service-open__price {
+  margin-top: 1.5rem;
+}
+.hv2 .inner-service-open__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+  margin-top: clamp(2rem, 5vh, 3rem);
+}
+.hv2 .inner-service-open__actions .text-link {
+  margin-top: 0;
+  min-height: 2.75rem;
+}
+.hv2 .inner-service-open__scene .sv-stage {
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: var(--media-radius);
+  background: transparent;
+  box-shadow: none;
+  filter: grayscale(1) brightness(1.7) contrast(1.1);
+  mix-blend-mode: screen;
+  mask: radial-gradient(farthest-side, #000 62%, transparent);
+}
+
+/* Kapsam sayacı: home-v2-sections.css sahne listesi için yapışkanlığı kaldırıyor; sayaç burada eski yerinde durur. */
+.hv2 .inner-service-scope .services__aside {
+  position: sticky;
+  top: 22vh;
+}
+
+/* Bir bakışta:uzun açıklama + rakamsız künye + neden biz */
+.hv2 .inner-service-glance__text {
+  max-width: 40ch;
+  margin: 0;
+  font-size: var(--type-title);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+.hv2 .inner-service-glance__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: clamp(3rem, 10vh, 6rem) 0 0;
+}
+.hv2 .inner-service-glance__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-top: 1.25rem;
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-service-glance__stats dd {
+  margin: 0;
+  font-size: var(--type-title);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.hv2 .inner-service-glance__stats dt {
+  margin-top: 0.5rem;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .inner-service-glance__why {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 8rem);
+  margin-top: clamp(3rem, 10vh, 6rem);
+}
+.hv2 .inner-service-glance__why h2 {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.hv2 .inner-service-glance__why ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-service-glance__why li {
+  padding: 1rem 0;
+  border-top: var(--line) solid var(--rule);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+/* Nasıl çalışır: soldan sağa aşamalar, merkezdeki iş tek parlak düğüm */
+.hv2 .inner-service-flow__caption {
+  max-width: 44rem;
+  margin: 1.5rem 0 0;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hv2 .inner-service-flow__track {
+  display: grid;
+  grid-template-columns: repeat(var(--stages, 4), minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: clamp(3rem, 9vh, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-service-flow__stage {
+  position: relative;
+  padding-top: 1.25rem;
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-service-flow__index {
+  display: block;
+  margin-bottom: 1.25rem;
+  font-size: var(--type-label);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .inner-service-flow__stage ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-service-flow__stage li {
+  padding: 0.85rem 1rem;
+  border-radius: var(--media-radius);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font-size: var(--type-small);
+  line-height: 1.35;
+  color: rgb(250 250 250 / 0.8);
+}
+.hv2 .inner-service-flow__stage li.is-core {
+  background: linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.12));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), inset 0 1px 1px rgb(255 255 255 / 0.5), 0 0 32px -6px rgb(255 255 255 / 0.35);
+  color: #fff;
+}
+
+/* SSS: native details, kapalıyken de DOM'da */
+.hv2 .inner-service-faq .home-section__split {
+  align-items: start;
+}
+.hv2 .inner-service-faq__item {
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-service-faq__item:last-of-type {
+  border-bottom: var(--line) solid var(--rule);
+}
+.hv2 .inner-service-faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.5rem;
+  padding: 1.1rem 0;
+  font-size: var(--type-lead);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+}
+.hv2 .inner-service-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.hv2 .inner-service-faq__item summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.hv2 .inner-service-faq__mark {
+  position: relative;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+.hv2 .inner-service-faq__mark::before,
+.hv2 .inner-service-faq__mark::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1.5px solid currentColor;
+  transition: transform 0.35s var(--ease-out);
+}
+.hv2 .inner-service-faq__mark::after {
+  transform: rotate(90deg);
+}
+.hv2 .inner-service-faq__item[open] .inner-service-faq__mark::after {
+  transform: rotate(0deg);
+}
+.hv2 .inner-service-faq__item p {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hv2 .inner-service-faq__partners {
+  margin-top: 2.5rem;
+}
+.hv2 .inner-service-faq__partners .v2-services__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-service-faq__partners .v2-services__badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font-size: var(--type-small);
+}
+.hv2 .inner-service-faq__partners svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Bağlantılı: anasayfa hizmet satırlarının dili (numara, başlık, metin, ok, hover) */
+.hv2 .inner-service-related__heading {
+  max-width: 14ch;
+}
+.hv2 .inner-service-related__list {
+  list-style: none;
+  margin: clamp(2rem, 6vh, 4rem) 0 0;
+  padding: 0;
+}
+.hv2 .inner-service-related__group {
+  margin: clamp(3rem, 9vh, 5rem) 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hv2 .inner-service-related__group + .inner-service-related__list {
+  margin-top: 1.25rem;
+}
+.hv2 .inner-service-related__list li {
+  position: relative;
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-service-related__list li:last-child {
+  border-bottom: var(--line) solid var(--rule);
+}
+.hv2 .inner-service-related__list li:before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--line));
+  left: 0;
+  width: 100%;
+  border-top: var(--line) solid var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.hv2 .inner-service-related__row {
+  display: grid;
+  grid-template-columns: 3rem clamp(8rem, 13vw, 12.5rem) minmax(0, 5fr) minmax(0, 6fr) 1.5rem;
+  align-items: center;
+  gap: 1rem clamp(1rem, 2vw, 2rem);
+  padding: clamp(1.75rem, 4vh, 2.5rem) 0;
+  color: inherit;
+  text-decoration: none;
+}
+.hv2 .inner-service-related__row.is-solution {
+  grid-template-columns: 3rem minmax(0, 1fr) 1.5rem;
+}
+/* Hizmetin sahnesi: anasayfa hizmet sahnesiyle aynı işlem (gri, ekran karışımı, yumuşak kenar); üzerine gelince renk açılır. */
+.hv2 .inner-service-related__art {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--media-radius);
+  overflow: hidden;
+  filter: grayscale(1) brightness(1.5) contrast(1.1);
+  mix-blend-mode: screen;
+  mask: radial-gradient(farthest-side, #000 70%, transparent);
+  opacity: 0.7;
+  transition: filter var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+.hv2 .inner-service-related__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hv2 .inner-service-related__num {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.hv2 .inner-service-related__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--type-title);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  opacity: 0.5;
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+.hv2 .inner-service-related__text {
+  min-width: 0;
+  max-width: 30rem;
+  overflow-wrap: anywhere;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--white);
+  opacity: 0.75;
+}
+.hv2 .inner-service-related__row .text-link__arrow {
+  justify-self: end;
+  width: 1.25rem;
+  height: auto;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.hv2 .inner-service-related__row:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .hv2 .inner-service-related__list li:hover:before {
+    transform: scaleX(1);
+  }
+  .hv2 .inner-service-related__row:hover .inner-service-related__title {
+    opacity: 1;
+    transform: translateX(clamp(0.5rem, 1vw, 1.25rem));
+  }
+  .hv2 .inner-service-related__row:hover .text-link__arrow {
+    transform: translateX(0.4rem);
+  }
+  .hv2 .inner-service-related__row:hover .inner-service-related__art {
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+.hv2 .inner-service-next {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: clamp(4rem, 12vh, 7rem);
+  color: inherit;
+  text-decoration: none;
+}
+.hv2 .inner-service-next span {
+  grid-column: 1 / -1;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .inner-service-next strong {
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.hv2 .inner-service-next .text-link__arrow {
+  width: clamp(1.25rem, 2.5vw, 2.25rem);
+  height: auto;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.hv2 .inner-service-next:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .hv2 .inner-service-next:hover .text-link__arrow {
+    transform: translateX(0.4rem);
+  }
+}
+
+.hv2 .inner-service-closing__sub {
+  max-width: 36rem;
+  margin: -1rem 0 0;
+  font-size: var(--type-lead);
+  line-height: 1.35;
+  color: var(--muted);
+}
+.hv2 .inner-service-closing .inner-service-open__actions {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 899px) {
+  .hv2 .inner-service-open {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 1rem;
+    padding-top: 6rem;
+  }
+  .hv2 .inner-service-open__scene {
+    order: -1;
+    width: min(100%, 26rem);
+  }
+  .hv2 .inner-service-glance__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .hv2 .inner-service-glance__why {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .hv2 .inner-service-flow__track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .hv2 .inner-service-flow__stage {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+  .hv2 .inner-service-flow__index {
+    margin: 0.85rem 0 0;
+  }
+  .hv2 .inner-service-faq .home-section__split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .hv2 .inner-service-related__row,
+  .hv2 .inner-service-related__row.is-solution {
+    grid-template-columns: 2.25rem minmax(0, 1fr) 1.5rem;
+  }
+  .hv2 .inner-service-related__art {
+    grid-column: 2;
+    grid-row: 3;
+    width: min(100%, 16rem);
+  }
+  .hv2 .inner-service-related__text {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .hv2 .inner-service-related__row .text-link__arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

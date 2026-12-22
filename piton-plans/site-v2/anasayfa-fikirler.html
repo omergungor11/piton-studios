@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton v2 anasayfa: teşhis ve fikirler</title>
+<style>
+@font-face{font-family:Outfit;src:url(anasayfa-fikirler/f/Outfit-latin.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+20BA}
+@font-face{font-family:Outfit;src:url(anasayfa-fikirler/f/Outfit-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Inter;src:url(anasayfa-fikirler/f/Inter-latin.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+20BA}
+@font-face{font-family:Inter;src:url(anasayfa-fikirler/f/Inter-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{
+  --black:#121212; --ink:#fafafa; --muted:rgba(250,250,250,.56); --faint:rgba(250,250,250,.14);
+  --silk:#efeeeb; --silk-ink:#1a1a1a; --silk-muted:rgba(26,26,26,.58);
+  --red:#b71727; --red-soft:#e04a58; --wa:#25d366;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+  --display:"Outfit",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--black);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-soft);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.02em;margin:0}
+p{margin:0 0 .9em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+@media (min-width:900px){.wrap{padding:0 48px}}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--faint)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.top b{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.03em}
+.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav a{text-decoration:none;font-size:14px;color:var(--muted);padding:6px 10px;border-radius:99px;white-space:nowrap;transition:color .2s ease,background-color .2s ease}
+.top nav a:hover{color:var(--ink);background:var(--faint)}
+@media (max-width:640px){.top b{display:none}.top nav{margin-left:0}}
+
+/* intro */
+.intro{padding:72px 0 56px}
+.intro h1{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:1.02;max-width:14ch}
+.intro h1 span{display:block;color:var(--muted)}
+.intro .lead{max-width:62ch;margin-top:28px;font-size:1.06rem;color:rgba(250,250,250,.8)}
+.plain{margin-top:28px;max-width:68ch;padding:20px 22px;border-left:3px solid var(--red);background:rgba(250,250,250,.04);border-radius:0 var(--r) var(--r) 0}
+.plain p:last-child{margin:0}
+
+[id]{scroll-margin-top:72px}
+section.block{padding:64px 0;border-top:1px solid var(--faint)}
+.block>.wrap>h2{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.05;margin-bottom:12px}
+.block>.wrap>.sub{color:var(--muted);max-width:64ch;margin-bottom:40px}
+
+/* diagnosis */
+.dx{display:grid;gap:28px;grid-template-columns:1fr;padding:36px 0;border-top:1px solid var(--faint)}
+.dx:first-of-type{border-top:0;padding-top:8px}
+@media (min-width:900px){.dx{grid-template-columns:5fr 7fr;gap:48px}}
+.dx h3{font-size:1.6rem;line-height:1.15;margin-bottom:12px}
+.dx .k{font-family:var(--display);color:var(--red-soft);font-size:1rem;margin-bottom:6px;display:block}
+.dx p{color:rgba(250,250,250,.78)}
+.dx code{font-size:.86em;background:var(--faint);padding:1px 6px;border-radius:5px}
+.dx .ev{display:grid;gap:10px}
+.dx .ev.two{grid-template-columns:1fr 1fr}
+.dx .ev.four{grid-template-columns:repeat(4,1fr)}
+.dx figure{margin:0}
+.dx figure img{border-radius:10px;border:1px solid var(--faint);width:100%}
+.dx figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* compare slider */
+.cmp{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--faint);aspect-ratio:16/10;background:#000;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .b{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--ink);transform:translateX(-1px);pointer-events:none}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(0,0,0,.25)}
+.cmp .tag{position:absolute;bottom:10px;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.7)}
+.cmp .tl{left:10px}.cmp .tr{right:10px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font:inherit;font-size:13px;color:var(--muted);background:transparent;border:1px solid var(--faint);border-radius:99px;padding:5px 12px;cursor:pointer;transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+.pill:hover{color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--black);border-color:var(--ink)}
+
+/* ideas */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 32px}
+.group-h{font-size:1.25rem;color:var(--muted);margin:48px 0 4px;font-family:var(--display)}
+.group-h:first-of-type{margin-top:0}
+.idea{display:grid;gap:28px;grid-template-columns:1fr;padding:40px 0;border-top:1px solid var(--faint)}
+@media (min-width:980px){.idea{grid-template-columns:5fr 7fr;gap:48px}.idea.wide{grid-template-columns:1fr}}
+.idea[hidden]{display:none}
+.idea .id{font-family:var(--display);font-size:15px;color:var(--red-soft)}
+.idea h3{font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.08;margin:4px 0 14px}
+.idea .what{color:rgba(250,250,250,.84);margin-bottom:18px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;margin:0}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;color:rgba(250,250,250,.86)}
+.eff{display:inline-flex;align-items:center;gap:6px}
+.eff i{font-style:normal;font-family:var(--display);font-weight:600;font-size:12px;width:22px;height:22px;display:inline-grid;place-items:center;border-radius:6px;background:var(--faint)}
+.eff i.on{background:var(--ink);color:var(--black)}
+.demo-badge{display:inline-block;font-size:12px;border:1px solid var(--red-soft);color:var(--red-soft);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.sketch{background:#1b1b1b;border:1px solid var(--faint);border-radius:var(--r);padding:16px;align-self:start}
+.sketch svg{width:100%;height:auto;display:block}
+.sketch figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.sketch.light{background:var(--silk)}
+.sketch.light figcaption{color:var(--silk-muted)}
+
+/* demo frame */
+.demo{border-radius:var(--r);overflow:hidden;border:1px solid var(--faint);background:#0d0d0d;position:relative}
+.demo-cap{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* DEMO 1: river */
+.river{position:relative;height:440px;cursor:grab;touch-action:pan-y;background:radial-gradient(120% 90% at 50% 120%,#2a1013 0%,#121212 55%)}
+.river.drag{cursor:grabbing}
+.river canvas{position:absolute;inset:0;width:100%;height:100%}
+.river .count{position:absolute;left:20px;top:16px;font-family:var(--display);font-size:clamp(2.4rem,6vw,4.4rem);line-height:1;letter-spacing:-.04em;pointer-events:none}
+.river .count small{display:block;font-size:14px;letter-spacing:0;color:var(--muted);margin-top:6px;font-family:var(--body)}
+.river .label{position:absolute;right:20px;bottom:16px;text-align:right;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s ease-out,transform .2s var(--ease-out)}
+.river .label.on{opacity:1;transform:none}
+.river .label b{display:block;font-family:var(--display);font-weight:500;font-size:1.3rem}
+.river .label span{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.river{height:330px}}
+
+/* DEMO 2: sector picker */
+.pick{display:grid;grid-template-columns:1fr;gap:0;background:var(--black)}
+@media (min-width:760px){.pick{grid-template-columns:1.05fr 1fr}}
+.pick-stage{position:relative;min-height:330px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 70% at 50% 45%,#232323 0%,#0e0e0e 70%)}
+.orb{position:relative;width:min(300px,72vw);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.85),0 30px 80px rgba(0,0,0,.6)}
+.orb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%;opacity:0;transform:scale(1.06);transition:opacity .45s var(--ease-out),transform .6s var(--ease-out)}
+.orb img.on{opacity:1;transform:scale(1)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(60% 50% at 32% 26%,rgba(255,255,255,.32),transparent 60%),radial-gradient(90% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.75) 100%);pointer-events:none}
+.phone{position:absolute;right:8%;bottom:9%;width:78px;aspect-ratio:9/19;border-radius:14px;border:3px solid #2b2b2b;overflow:hidden;background:#000;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .3s ease-out}
+.pick-ui{padding:24px}
+.pick-ui h4{font-size:1.5rem;line-height:1.15;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips .pill{font-size:14px;padding:7px 14px}
+.pick-out dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0 0 16px}
+.pick-out dt{color:var(--muted)}
+.pick-out dd{margin:0}
+.bubble{background:#1f2c22;border-radius:12px 12px 12px 3px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:12px;max-width:42ch}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#08210f;font-weight:600;font-size:14px;border:0;border-radius:99px;padding:10px 16px;cursor:pointer;transition:transform .14s var(--ease-out)}
+.wa-btn:active{transform:scale(.97)}
+.wa-note{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* DEMO 3: line to code */
+.ltc{background:var(--silk);color:var(--silk-ink);padding:22px}
+.ltc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin-bottom:16px}
+.ltc-head h4{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.05}
+.ltc-head h4 span{color:var(--silk-muted)}
+.ltc-steps{display:flex;gap:6px;margin-left:auto}
+.ltc-steps span{font-size:13px;padding:4px 10px;border-radius:99px;color:var(--silk-muted);transition:background-color .25s ease,color .25s ease}
+.ltc-steps span.on{background:var(--silk-ink);color:var(--silk)}
+.screen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#fbfbfa;box-shadow:0 20px 50px rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.08)}
+.screen>*{position:absolute;inset:0;width:100%;height:100%}
+.screen .real{object-fit:cover;clip-path:inset(0 calc(100% - var(--real,0%)) 0 0)}
+.screen .code{background:#141414;color:#d9d9d9;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;padding:14px 18px;white-space:pre;overflow:hidden;clip-path:inset(0 calc(100% - var(--code,0%)) 0 0)}
+.screen .code .t{color:#e57b86}.screen .code .s{color:#9fd59a}.screen .code .c{color:#7a7a7a}
+.screen .wire path,.screen .wire rect,.screen .wire line,.screen .wire circle{fill:none;stroke:#1a1a1a;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.screen .wire .fillx{fill:rgba(26,26,26,.06)}
+.ltc-ctl{display:flex;align-items:center;gap:14px;margin-top:14px}
+.ltc-ctl input{flex:1;accent-color:var(--red)}
+.ltc-ctl button{font:inherit;font-size:14px;border:1px solid rgba(0,0,0,.2);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--silk-ink)}
+@media (max-width:640px){.screen .code{font-size:9px;padding:10px}}
+
+/* DEMO small: budget */
+.budget{padding:20px;background:#191919;align-self:start}
+.ruler{display:grid;gap:8px;margin:18px 0 14px;position:relative}
+.ruler .row{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px;font-size:13px;color:var(--muted);transition:color .2s ease}
+.ruler .row.on{color:var(--ink)}
+.ruler .track{position:relative;height:10px;border-radius:99px;background:rgba(250,250,250,.06)}
+.ruler .band{position:absolute;top:0;bottom:0;border-radius:99px;background:rgba(250,250,250,.2);transition:background-color .2s ease}
+.ruler .row.on .band{background:var(--red-soft)}
+.ruler .mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);margin-left:-1px;pointer-events:none}
+.budget input{width:100%;accent-color:var(--red)}
+.budget .val{font-family:var(--display);font-size:1.8rem}
+.budget .fit{font-size:14px;color:var(--muted);min-height:3em}
+
+/* recommendation */
+.order{display:grid;gap:16px;grid-template-columns:1fr;counter-reset:o}
+@media (min-width:900px){.order{grid-template-columns:repeat(3,1fr)}}
+.order li{list-style:none;padding:22px;border-radius:var(--r);background:#1b1b1b;border:1px solid var(--faint)}
+.order li .n{font-family:var(--display);font-size:3rem;line-height:1;color:var(--red-soft)}
+.order li h4{font-size:1.25rem;margin:10px 0 8px}
+.order li p{font-size:14px;color:rgba(250,250,250,.78);margin:0}
+.order{padding:0;margin:0 0 48px}
+.flows{display:grid;gap:24px;grid-template-columns:1fr}
+@media (min-width:900px){.flows{grid-template-columns:1fr 1fr}}
+.flow h4{font-size:1.1rem;color:var(--muted);margin-bottom:12px}
+.flow ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.flow li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:#1b1b1b;font-size:15px;border:1px solid transparent}
+.flow li small{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
+.flow li.cut{text-decoration:line-through;color:var(--muted);background:transparent;border-color:var(--faint)}
+.flow li.new{border-color:var(--red-soft)}
+.flow li.chg{border-color:rgba(250,250,250,.35)}
+.flow li .h{width:10px;height:10px;border-radius:50%;flex:none;background:#555}
+.flow li.new .h{background:var(--red-soft)}.flow li.chg .h{background:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin:16px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.notes{margin-top:40px;display:grid;gap:24px;grid-template-columns:1fr}
+@media (min-width:900px){.notes{grid-template-columns:1fr 1fr}}
+.notes h4{font-size:1.2rem;margin-bottom:10px}
+.notes ul{margin:0;padding-left:18px;color:rgba(250,250,250,.82)}
+.notes li{margin-bottom:6px}
+footer.end{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px solid var(--faint)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <b>piton</b>
+    <nav aria-label="Panel bölümleri">
+      <a href="#teshis">Teşhis</a>
+      <a href="#fikirler">Fikirler</a>
+      <a href="#oneri">Öneri ve akış</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <h1>Yeni anasayfa çok iyi görünüyor. <span>Ama Apekon'a benziyor ve hiçbir şey satmıyor.</span></h1>
+    <p class="lead">Bu panel <code>/tr/v2</code> anasayfasını 1440×900 ve 390×844'te baştan sona gezip Apekon ile yan yana koyarak yazıldı. Önce teşhis (her bulgu bir ekran görüntüsüne ya da koda dayanıyor), sonra üç grupta 10 fikir, en sonda sıralı öneri ve yeni bölüm akışı var. Üç fikrin canlı demosu panelin içinde çalışıyor: sürükleyin, tıklayın.</p>
+    <div class="plain">
+      <p><strong>Düz dille:</strong> Motor güzel ama sayfa, ilham aldığı sitenin bölüm bölüm aynısı. Ziyaretçi ilk on ekranda ne satın alabileceğini, kaça, kime yazacağını öğrenemiyor; WhatsApp da telefon da yok. Öneri: motoru koruyup üç bölümü Piton'a özgü hâle getirmek (sektör seçici, akan proje nehri, WhatsApp kısayolu) ve iki bölümü kısaltmak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEŞHİS ============ -->
+<section class="block" id="teshis">
+  <div class="wrap">
+    <h2>Teşhis</h2>
+    <p class="sub">Ziyaretçi gözüyle: nerede sıkılıyor, neyi anlamıyor, ne eksik. Görüntüler bugünkü dev sunucudan alındı (headless Chrome, GPU açık). Çerez kartı ilk ziyarette olduğu gibi açık.</p>
+
+    <div class="dx">
+      <div>
+        <span class="k">1 · En büyük açık</span>
+        <h3>Sayfa Apekon'un bölüm bölüm kopyası</h3>
+        <p>Altı bölümün altısı da Apekon'da aynı sırada, aynı düzende duruyor: köşede küre ve sol altta cümle, beyaz silk yüzeyde iki satırlık kaydırılmış başlık, sol tarafta büyük sayaçlı hizmet listesi, üst üste binen beyaz proje panelleri, yatay sektör/süreç şeridi, son olarak da kurucu portresinin durduğu sahne (Piton'da "68 proje"). Apekon'un başlık yapısı ("We see the business / behind the technology") Piton'da "Tasarımı çizen ekip, / kodu da yazan ekip." olarak aynen kalmış.</p>
+        <p>Bu sektörü takip eden biri (ya da Apekon'u görmüş bir müşteri) bunu bir bakışta fark eder. Motorun kendisi sorun değil; sorun, her bölümün <em>içeriğinin şekli</em> de devralınmış olması.</p>
+      </div>
+      <div>
+        <div class="cmp" id="cmp" style="--x:50%">
+          <img class="a" id="cmpA" src="anasayfa-fikirler/kanit/piton-hero.jpg" alt="Piton v2 bölümü">
+          <img class="b" id="cmpB" src="anasayfa-fikirler/kanit/apekon-hero.jpg" alt="Apekon'daki aynı bölüm">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="tag tl">Piton v2</span><span class="tag tr">apekon.com</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Karşılaştırma çizgisini kaydır">
+        </div>
+        <div class="cmp-tabs" role="group" aria-label="Bölüm seç">
+          <button class="pill" aria-pressed="true" data-k="hero">Hero</button>
+          <button class="pill" aria-pressed="false" data-k="hakkimizda">Hakkımızda</button>
+          <button class="pill" aria-pressed="false" data-k="hizmetler">Hizmetler</button>
+          <button class="pill" aria-pressed="false" data-k="projeler">Projeler</button>
+          <button class="pill" aria-pressed="false" data-k="surec">Süreç / sektörler</button>
+          <button class="pill" aria-pressed="false" data-k="kurucu">68 proje / kurucu</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dx">
+      <div>
+        <span class="k">2</span>
+        <h3>Ne satıldığı on ekran boyunca belli değil</h3>
+        <p>Hero cümlesi "Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz." Bu, her ajansın cümlesi; web sitesi, e-ticaret, fiyat ya da kime hizmet verildiği yok. Ardından gelen "Tasarım, kod ve yapay zekâ. Fikirden yayına, tek ekip." cümlesi ve kürenin dağılması masaüstünde yaklaşık 6.300 px (7 ekran) tutuyor. İlk somut hizmet adı ("AI Entegrasyonu") ~8.400 px aşağıda çıkıyor. Yerel bir taksi ya da emlak işletmesi için ilk hizmetin AI entegrasyonu olması da ters sıra: <code>sections.tsx</code> → <code>HOME_SERVICES</code> AI ile başlıyor.</p>
+      </div>
+      <div class="ev four">
+        <figure><img src="anasayfa-fikirler/kanit/d-0.jpg" alt="Ekran 1" loading="lazy"><figcaption>0 px</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/d-3.jpg" alt="Ekran 4" loading="lazy"><figcaption>2.100 px</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/d-6.jpg" alt="Ekran 7" loading="lazy"><figcaption>4.200 px</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/d-9.jpg" alt="Ekran 10" loading="lazy"><figcaption>6.300 px</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="dx">
+      <div>
+        <span class="k">3</span>
+        <h3>İletişim eşiği yüksek: WhatsApp, telefon, form ve fiyat yok</h3>
+        <p>Anasayfada iletişime giden tek yol e-posta. Header'da e-posta butonu (<code>chrome.tsx</code> 92. satır), footer'da e-postayı <em>kopyalayan</em> buton var (142. satır). Süreç bölümündeki "Projenizi konuşalım." bağlantısı <code>#footer</code>'a gidiyor, yani yine e-postaya. Sitenin hiçbir yerinde bir telefon ya da WhatsApp numarası tanımlı değil (<code>src/lib/site.ts</code>'te <code>SITE</code> yalnızca e-posta içeriyor). Menünün beşi de sayfa içi çapa; fiyatlar, projeler ve blog sayfalarına anasayfadan link yok.</p>
+        <p>KKTC ve Türkiye'deki yerel işletme sahibi telefondan WhatsApp'a basmayı bekler. Sitenin işi buysa en kısa yol hiç yok.</p>
+      </div>
+      <div class="ev two">
+        <figure><img src="anasayfa-fikirler/kanit/mobil-16.jpg" alt="Süreç sonundaki eylem çağrısı" loading="lazy"><figcaption>Tek eylem çağrısı sayfanın yaklaşık %70'inde, hedefi #footer</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/mobil-20.jpg" alt="Footer" loading="lazy"><figcaption>Footer: yalnız e-posta ve sosyal linkler</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="dx">
+      <div>
+        <span class="k">4</span>
+        <h3>68 projenin kanıtı 3 panel ve bir şablon görseli</h3>
+        <p>Projeler bölümünde 3 proje var (Nexos, Ambalaj Cini, VELAIR). Ardından gelen "68 proje" sahnesi Apekon'un kurucu portresinin yerine oturuyor ve görseli <code>/v2/images/mark_portrait.webp</code> (taslaktaki adıyla duruyor): üç telefon mockup'ı. 68 sayısı büyük yazılıyor ama 65'ini görmenin yolu yok; <code>/projeler</code>'e de link yok. Elimizde 54 projenin gerçek masaüstü ekran görüntüsü (<code>public/assets/previews/desktop</code>) duruyor ve anasayfada kullanılmıyor.</p>
+        <p>Ayrıca sayfada bir insan yok. Apekon kurucusunu gösteriyor; Piton'da muhatap tek kişiyken bu en güçlü güven malzemesi olabilirdi.</p>
+      </div>
+      <div class="ev two">
+        <figure><img src="anasayfa-fikirler/kanit/piton-kurucu.jpg" alt="68 proje sahnesi" loading="lazy"><figcaption>"68 proje": görsel 3 telefon</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/apekon-kurucu.jpg" alt="Apekon kurucu sahnesi" loading="lazy"><figcaption>Apekon'da aynı yer: kurucu</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="dx">
+      <div>
+        <span class="k">5 · Mobil</span>
+        <h3>Telefonda alanın dörtte biri çerçeveye gidiyor, ilk cümle kürenin arkasında</h3>
+        <p>390×844'te çerez kartı ve alt çubuk birlikte ekranın alt ~%27'sini kaplıyor; Hakkımızda gövde metni ve hizmet satırları bu kartın arkasına giriyor. İkinci karede hero cümlesi kürenin üstünde bulanıklaşıp okunmuyor. Hizmet listesinde etkin olmayan satırlar çok soluk (%30 civarı opaklık), kaydırırken hangisinin aktif olduğu kayboluyor. Sayfa mobilde 13.400 px, masaüstünde 18.800 px: telefonda yaklaşık 16 ekran.</p>
+        <p>Çerez kartı onaydan sonra kayboluyor, yani yalnız ilk ziyarette. Ama ilk ziyaret, tam da kararın verildiği an.</p>
+      </div>
+      <div class="ev four">
+        <figure><img src="anasayfa-fikirler/kanit/mobil-1.jpg" alt="Mobil hero" loading="lazy"><figcaption>Hero cümlesi kürenin altında</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/mobil-7.jpg" alt="Mobil hakkımızda" loading="lazy"><figcaption>Gövde metni kartın arkasında</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/mobil-9.jpg" alt="Mobil hizmetler" loading="lazy"><figcaption>Soluk hizmet satırları</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/mobil-13.jpg" alt="Mobil projeler" loading="lazy"><figcaption>Proje paneli: iyi çalışan yer</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="dx">
+      <div>
+        <span class="k">İyi çalışanlar (dokunmayın)</span>
+        <h3>Küre, üçgen geçiş ve proje yığını</h3>
+        <p>Kürenin üçgenlere dağılıp beyaz yüzeyi açtığı an sayfanın en güçlü anı; üst üste toplanan proje panelleri mobilde bile temiz (yukarıdaki son kare). Bu ikisi korunmalı. Ömer'in de beğendiği yığın davranışı aşağıdaki fikirlerde temel alındı.</p>
+      </div>
+      <div class="ev two">
+        <figure><img src="anasayfa-fikirler/kanit/d-7.jpg" alt="Üçgen geçiş" loading="lazy"><figcaption>Üçgen geçiş</figcaption></figure>
+        <figure><img src="anasayfa-fikirler/kanit/piton-projeler.jpg" alt="Proje yığını" loading="lazy"><figcaption>Proje yığını</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FİKİRLER ============ -->
+<section class="block" id="fikirler">
+  <div class="wrap">
+    <h2>Fikirler</h2>
+    <p class="sub">Üç grupta 10 fikir. Her biri bir bölümün yerini alıyor ya da bir bölümü değiştiriyor; sayfayı uzatan fikir yok. Efor: S = bir gün, M = 2–4 gün, L = bir hafta ve üstü (tek kişi için tahmin).</p>
+    <div class="filters" role="group" aria-label="Gruba göre süz">
+      <button class="pill" aria-pressed="true" data-g="all">Hepsi</button>
+      <button class="pill" aria-pressed="false" data-g="a">İmza fikirleri</button>
+      <button class="pill" aria-pressed="false" data-g="b">Bölüm güçlendirme</button>
+      <button class="pill" aria-pressed="false" data-g="c">Dönüşüm ve içerik</button>
+    </div>
+
+    <h3 class="group-h" data-gh="a">A · İmza niteliğinde</h3>
+
+    <!-- A1 -->
+    <article class="idea wide" data-g="a" id="a1">
+      <div>
+        <span class="id">A1</span><span class="demo-badge">Canlı demo</span>
+        <h3>Proje nehri: 68 projenin akan şeridi</h3>
+        <p class="what">Gerçek ekran görüntüleri kürenin çevresini saran kavisli bir film şeridi gibi akıyor. Sayfayı kaydırmak nehri hızlandırıyor, sürüklemek ileri geri çeviriyor, imleç bir projenin üstünde durunca şerit yavaşlıyor ve projenin adı ile türü çıkıyor; tıklayınca proje sayfası. Ömer'in istediği "akan proje görüntüleri" burada yaşar ve 68 sayısının kanıtı olur.</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>"68 proje" portre sahnesinin yerine (Founder bölümü). Sayaç kalır, yanındaki mockup görseli gider.</dd>
+          <dt>Neden Piton</dt><dd>Apekon'un o noktada tek bir insanı var; Piton'un elinde 54 gerçek ekran var. Bu bölüm Piton'un en büyük varlığını gösteriyor: hacim.</dd>
+          <dt>Motor</dt><dd>Showcase tuvalinin 2D çizimi (<code>visuals/product/showcase.ts</code>) + triangle <code>screen</code> reveal; nehir aynı tuvalde ya da WebGL'de doku atlası olarak. Hız <code>core/scroll</code> hızından okunur.</dd>
+          <dt>Efor</dt><dd><span class="eff"><i>S</i><i class="on">M</i><i class="on">L</i></span> 2D tuvalle M, WebGL atlasla L</dd>
+          <dt>Risk</dt><dd>54 görüntü ~3,8 MB: tek bir 2048 px'lik küçük atlasa (yaklaşık 300 KB) indirilmeli, görünür olunca yüklenmeli. Mobilde yatay sürükleme sayfa kaydırmasını kilitlememeli (<code>touch-action: pan-y</code>).</dd>
+          <dt>Malzeme</dt><dd>Yok; görüntüler hazır. İsteğe bağlı: 5–6 projenin 6 sn'lik ekran kaydı (şeritte video kareleri).</dd>
+        </dl>
+      </div>
+      <div>
+        <div class="demo river" id="river">
+          <canvas aria-hidden="true"></canvas>
+          <div class="count">68<small>proje · sürükleyin ya da sayfayı kaydırın</small></div>
+          <div class="label" id="riverLabel"><b></b><span></span></div>
+        </div>
+        <p class="demo-cap">Demo: 24 gerçek ekran görüntüsü, saf canvas 2D, her kart 40 dilimle kavise oturtuluyor. İmleç üstündeyken yavaşlar. Hareketi azalt ayarında kendiliğinden akmaz.</p>
+      </div>
+    </article>
+
+    <!-- A2 -->
+    <article class="idea wide" data-g="a" id="a2">
+      <div>
+        <span class="id">A2</span><span class="demo-badge">Canlı demo</span>
+        <h3>"İşiniz ne?" — küre içinde sizin sektörünüz</h3>
+        <p class="what">Hero'dan hemen sonra tek bir soru: işletmeniz ne? Ziyaretçi Emlak, Taksi, Otel, E-ticaret, Sağlık ya da Kurumsal'a dokunuyor; kürenin içinde o sektörde yaptığımız gerçek bir projenin ekranı beliriyor, yanında aynı sektördeki diğer işlerimizin adı, fiyatlar sayfasındaki ilgili bant ve hazır yazılmış bir WhatsApp mesajı. Tek dokunuşla konuşma başlıyor.</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>"Tasarım, kod ve yapay zekâ. Fikirden yayına, tek ekip." ara cümlesinin yerine (StudioDescription). Küre zaten orada.</dd>
+          <dt>Neden Piton</dt><dd>Piton'un müşterisi "dijital dönüşüm" arayan şirket değil, kendi işini arayan yerel işletme. Sektör sayfaları (13), fiyat bantları ve proje verisi zaten var; bu bölüm onları tek bir sorunun cevabına bağlıyor. Apekon'da karşılığı yok.</dd>
+          <dt>Motor</dt><dd>Ana oturumun kurduğu <code>data-orb-project</code> (küre içinde proje görüntüsü). Seçim, dokuyu değiştirip kürede kısa bir üçgen dalgası (<code>awk:background-wave</code>) tetikler. Veri: <code>SECTORS</code>, <code>WORKS</code>, <code>pricingPage.packages</code>.</dd>
+          <dt>Efor</dt><dd><span class="eff"><i>S</i><i class="on">M</i><i>L</i></span> küre dokusunu çalışma anında değiştirmek asıl iş</dd>
+          <dt>Risk</dt><dd>Doku değişimi her seçimde görüntü yükler; 6 sektör × 1 görüntü önceden ısıtılmalı. Mobilde çipler tek satır yatay kaydırma. Autoscroll turu bu bölümde durmalı.</dd>
+          <dt>Malzeme</dt><dd>WhatsApp numarası (zorunlu). Sektör → proje eşleşmesinin onayı (aşağıdaki demo bir öneri).</dd>
+        </dl>
+      </div>
+      <div>
+        <div class="demo pick" id="pick">
+          <div class="pick-stage">
+            <div class="orb" id="orb"></div>
+            <div class="phone"><img id="pickPhone" alt=""></div>
+          </div>
+          <div class="pick-ui">
+            <h4>İşletmeniz ne iş yapıyor?</h4>
+            <div class="chips" id="chips" role="group" aria-label="Sektör seç"></div>
+            <div class="pick-out" aria-live="polite">
+              <dl>
+                <dt>Yaptıklarımız</dt><dd id="pkWorks"></dd>
+                <dt>Fiyat bandı</dt><dd id="pkPrice"></dd>
+              </dl>
+              <div class="bubble" id="pkMsg"></div>
+              <button class="wa-btn" type="button" id="waBtn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Bu mesajla WhatsApp'ı açın</button>
+              <p class="wa-note" id="waNote">Demo: numara henüz yok, buton bir şey göndermez.</p>
+            </div>
+          </div>
+        </div>
+        <p class="demo-cap">Projeler ve bantlar repodaki gerçek veriden: <code>works.*.summary</code> ve <code>pricingPage.packages</code>. Gerçek sitede bu küre WebGL küresi olur.</p>
+      </div>
+    </article>
+
+    <!-- A3 -->
+    <article class="idea wide" data-g="a" id="a3">
+      <div>
+        <span class="id">A3</span><span class="demo-badge">Canlı demo</span>
+        <h3>Çizgiden koda: başlığın söylediğini göstermek</h3>
+        <p class="what">Hakkımızda beyaz yüzeyindeki "Tasarımı çizen ekip, kodu da yazan ekip." cümlesi kanıtsız bir iddia ve Apekon'un cümle kalıbı. Bunun yerine aynı beyaz yüzeyde bir ekran kaydırmayla üç hâlden geçiyor: önce elle çizilmiş wireframe, sonra o sayfanın kodu, sonra yayındaki gerçek site (Ambalaj Cini). Ziyaretçi "tek kişi tasarlıyor ve kodluyor" cümlesini okumak yerine görüyor.</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>Hakkımızda (beyaz silk yüzey). Başlık kısalır, gövde paragrafı tek cümleye iner.</dd>
+          <dt>Neden Piton</dt><dd>Ekip yok, tek kişi var: tasarım ile kodun aynı elden çıkması Piton'un gerçek farkı. Bunu sahneye koyan tek bölüm.</dd>
+          <dt>Motor</dt><dd>Silk yüzey + <code>bend-copy</code>; ilerleme <code>data-autoscroll-stop</code> ile pinlenmiş kaydırmadan gelir. Katmanlar SVG çizgi (<code>stroke-dashoffset</code>), metin ve <code>clip-path</code> silme: WebGL gerekmez, telefonda ucuz.</dd>
+          <dt>Efor</dt><dd><span class="eff"><i>S</i><i class="on">M</i><i>L</i></span></dd>
+          <dt>Risk</dt><dd>Düşük. Kod katmanı gerçek dosya yolu ya da fonksiyon adı göstermemeli (vaka metinleri kuralı); temsili JSX yeterli.</dd>
+          <dt>Malzeme</dt><dd>Varsa bir projenin gerçek Figma/wireframe ekranı (daha dürüst olur); yoksa çizim bizden.</dd>
+        </dl>
+      </div>
+      <div>
+        <div class="demo ltc" id="ltc">
+          <div class="ltc-head">
+            <h4>Tasarımı çizen, <span>kodu yazan, yayına alan aynı el.</span></h4>
+            <div class="ltc-steps" aria-hidden="true"><span data-s="0" class="on">Çizim</span><span data-s="1">Kod</span><span data-s="2">Yayın</span></div>
+          </div>
+          <div class="screen" id="screen" style="--code:0%;--real:0%">
+            <svg class="wire" viewBox="0 0 720 405" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="18" x2="720" y2="18"/>
+              <rect x="56" y="30" width="100" height="28" rx="4" class="fillx"/>
+              <rect x="205" y="36" width="220" height="16" rx="8"/>
+              <rect x="476" y="34" width="60" height="18" rx="3"/>
+              <circle cx="548" cy="43" r="8"/><circle cx="570" cy="43" r="8"/><circle cx="598" cy="43" r="6"/>
+              <line x1="0" y1="68" x2="720" y2="68"/>
+              <path d="M58 80h50M118 80h70M198 80h46M256 80h70M338 80h40M390 80h58M460 80h60M606 80h52"/>
+              <rect x="0" y="92" width="720" height="290" class="fillx"/>
+              <path d="M60 148h180M60 176h120M60 204h150"/>
+              <path d="M60 240h170M60 258h120"/>
+              <rect x="57" y="333" width="93" height="24" rx="12"/>
+              <rect x="270" y="130" width="420" height="230" rx="6"/>
+              <path d="M270 130L690 360M690 130L270 360"/>
+              <circle cx="120" cy="404" r="14"/><circle cx="180" cy="404" r="14"/><circle cx="240" cy="404" r="14"/><circle cx="300" cy="404" r="14"/>
+            </svg>
+            <div class="code" aria-hidden="true"><span class="c">// Anasayfa: başlık, arama, kategori şeridi ve kampanya alanı</span>
+<span class="t">&lt;Header&gt;</span>
+  <span class="t">&lt;Logo</span> href=<span class="s">"/"</span> <span class="t">/&gt;</span>
+  <span class="t">&lt;Search</span> placeholder=<span class="s">"Kağıt pipet"</span> <span class="t">/&gt;</span>
+  <span class="t">&lt;Contact</span> phone whatsapp <span class="t">/&gt;</span>
+<span class="t">&lt;/Header&gt;</span>
+<span class="t">&lt;CategoryBar</span> items={categories} <span class="t">/&gt;</span>
+<span class="t">&lt;Hero</span> slides={campaigns}<span class="t">&gt;</span>
+  <span class="t">&lt;h1&gt;</span>Her ihtiyaca uygun ambalaj.<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;p&gt;</span>Gıda, perakende ve kargo için<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;Button</span> href=<span class="s">"/urunler"</span><span class="t">&gt;</span>Ürünleri keşfet<span class="t">&lt;/Button&gt;</span>
+<span class="t">&lt;/Hero&gt;</span>
+<span class="t">&lt;CategoryCircles</span> /&gt;
+<span class="t">&lt;ProductGrid</span> sort=<span class="s">"popular"</span> <span class="t">/&gt;</span></div>
+            <img class="real" src="anasayfa-fikirler/p/ambalaj-cini.webp" alt="Ambalaj Cini yayındaki anasayfa">
+          </div>
+          <div class="ltc-ctl">
+            <button type="button" id="ltcPlay">Oynat</button>
+            <input type="range" id="ltcRange" min="0" max="1000" value="0" aria-label="Çizimden yayına ilerleme">
+          </div>
+        </div>
+        <p class="demo-cap">Gerçek sitede ilerleme sayfa kaydırmasından gelir; burada çubukla ya da Oynat ile.</p>
+      </div>
+    </article>
+
+    <h3 class="group-h" data-gh="b">B · Mevcut bölümleri güçlendirme</h3>
+
+    <!-- B1 -->
+    <article class="idea" data-g="b" id="b1">
+      <div>
+        <span class="id">B1</span>
+        <h3>Hero: somut cümle ve iki eylem</h3>
+        <p class="what">Küre ve sol alt cümle kalıyor ama cümle neyi kime yaptığımızı söylüyor ("KKTC ve Türkiye'de işletmeler için web sitesi, e-ticaret ve yapay zekâ."). Altında iki eylem: <strong>WhatsApp'tan yazın</strong> ve motorda zaten var olan <strong>Turu başlatın</strong> (autoscroll daveti şu an görünür bir butonda değil).</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>Hero (değişiklik, yeni bölüm yok)</dd>
+          <dt>Neden Piton</dt><dd>Tur, sitenin kendine ait bir oyuncağı; onu davet etmek ziyaretçiyi 60 sn'lik gösteriye sokar. Apekon'un "Take the tour"u var ama WhatsApp'ı yok.</dd>
+          <dt>Motor</dt><dd><code>scroll/autoscroll.ts</code> (<code>isAutoscrollInvite</code>), <code>chrome/triangle-button.ts</code></dd>
+          <dt>Efor</dt><dd><span class="eff"><i class="on">S</i><i>M</i><i>L</i></span></dd>
+          <dt>Risk</dt><dd>Yok denecek kadar az. Mobilde iki buton çerez kartıyla çakışmamalı.</dd>
+          <dt>Malzeme</dt><dd>WhatsApp numarası, hero cümlesinin onayı.</dd>
+        </dl>
+      </div>
+      <figure class="sketch">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Hero taslağı: sol altta cümle ve iki buton, ortada küre">
+          <rect width="400" height="240" fill="#121212"/>
+          <circle cx="250" cy="96" r="58" fill="none" stroke="#555"/><circle cx="250" cy="96" r="58" fill="url(#g1)"/>
+          <defs><radialGradient id="g1" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+          <text x="20" y="150" fill="#fafafa" font-family="Outfit" font-size="15">KKTC ve Türkiye'de işletmeler için</text>
+          <text x="20" y="170" fill="#fafafa" font-family="Outfit" font-size="15">web sitesi, e-ticaret ve yapay zekâ.</text>
+          <rect x="20" y="186" width="132" height="28" rx="14" fill="#25d366"/><text x="34" y="204" font-family="Inter" font-size="11" font-weight="600" fill="#08210f">WhatsApp'tan yazın</text>
+          <rect x="160" y="186" width="96" height="28" rx="14" fill="none" stroke="#fafafa" stroke-opacity=".5"/><text x="176" y="204" font-family="Inter" font-size="11" fill="#fafafa">Turu başlatın</text>
+          <text x="20" y="26" fill="#fafafa" font-family="Outfit" font-weight="600" font-size="14">piton</text>
+        </svg>
+        <figcaption>Cümle neyi ve kimi söylüyor; iki eylemden biri iletişim, biri gösteri.</figcaption>
+      </figure>
+    </article>
+
+    <!-- B2 -->
+    <article class="idea" data-g="b" id="b2">
+      <div>
+        <span class="id">B2</span>
+        <h3>Hizmetler: sayaç yerine sahne, satırda başlangıç bandı</h3>
+        <p class="what">Soldaki büyük "01 / 05" sayacı Apekon'un imzası. Onun yerine aktif hizmetin, sitede zaten var olan SVG sahnesi (18 hizmet sahnesi, <code>service-visuals/art</code>) dönüyor. Her satırın altında fiyat sayfasındaki bant ve hizmet sayfasına bağlantı. Sıra da yerel müşteriye göre: Web Tasarım, E-ticaret, Web Uygulama, Mobil, AI.</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>Hizmetler (değişiklik)</dd>
+          <dt>Neden Piton</dt><dd>Sahneler Piton'un kendi çizimleri; ne Apekon'da ne şablonda var. Fiyat şeffaflığı yerel KOBİ için en büyük güven sinyali.</dd>
+          <dt>Motor</dt><dd><code>sections/services.ts</code> aktif satırı zaten biliyor; sayaç DOM'u yerine sahne bileşeni. Fiyat: <code>pricingPage.packages</code>.</dd>
+          <dt>Efor</dt><dd><span class="eff"><i class="on">S</i><i class="on">M</i><i>L</i></span></dd>
+          <dt>Risk</dt><dd>Sahne SVG'leri ayrı chunk; yalnız aktif olan yüklensin. Mobilde sahne satırın üstüne küçük oturur.</dd>
+          <dt>Malzeme</dt><dd>Yok.</dd>
+        </dl>
+      </div>
+      <figure class="sketch">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Hizmet satırları taslağı: solda hizmet sahnesi, sağda satırlar ve fiyat bandı">
+          <rect width="400" height="240" fill="#121212"/>
+          <rect x="16" y="40" width="130" height="130" rx="12" fill="#1e1e1e"/>
+          <rect x="36" y="64" width="90" height="58" rx="5" fill="none" stroke="#e04a58"/><path d="M36 76h90" stroke="#e04a58"/><circle cx="60" cy="140" r="9" fill="#fafafa" opacity=".8"/><circle cx="104" cy="140" r="5" fill="#e04a58"/>
+          <g font-family="Outfit" fill="#fafafa"><text x="170" y="56" font-size="16">Web Tasarım</text></g>
+          <text x="170" y="74" font-family="Inter" font-size="10" fill="#aaa">Kurumsal site · 35.000–120.000 ₺</text>
+          <path d="M170 86h214" stroke="#333"/>
+          <text x="170" y="112" font-family="Outfit" font-size="16" fill="#666">E-ticaret</text>
+          <path d="M170 126h214" stroke="#333"/>
+          <text x="170" y="152" font-family="Outfit" font-size="16" fill="#666">Web Uygulama</text>
+          <path d="M170 166h214" stroke="#333"/>
+          <text x="170" y="192" font-family="Outfit" font-size="16" fill="#666">Mobil Uygulama</text>
+        </svg>
+        <figcaption>Sayaç gider, hizmetin kendi çizimi gelir; satırda bant.</figcaption>
+      </figure>
+    </article>
+
+    <!-- B3 -->
+    <article class="idea" data-g="b" id="b3">
+      <div>
+        <span class="id">B3</span>
+        <h3>Proje panellerinin arka yüzü: vaka kartı</h3>
+        <p class="what">Yığın davranışı aynen kalıyor. Panelin sağ üstündeki durum etiketine basınca panel yerinde döner ve arka yüzde vaka metni çıkar: sorun, ne yaptık, sonuç, kullanılan teknoloji. Üçüncü panelin ardından yığına dördüncü, koyu bir panel gelir: "68 projenin tamamı" (bağlantı /projeler, A1 nehrine geçiş).</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>Projeler (değişiklik)</dd>
+          <dt>Neden Piton</dt><dd>Vaka metinleri (<code>works.*.caseStudy</code>, 6 proje) repodan doğrulanmış ve rakamsız; anasayfada hiç görünmüyor.</dd>
+          <dt>Motor</dt><dd><code>sections/product-stack.ts</code> + <code>bend</code>; dönüş <code>rotateY</code> ile, WebGL yüzeyi ön yüzde kalır.</dd>
+          <dt>Efor</dt><dd><span class="eff"><i class="on">S</i><i class="on">M</i><i>L</i></span></dd>
+          <dt>Risk</dt><dd>Silk yüzey katmanı panelle birlikte dönmeyebilir: arka yüz düz DOM olmalı. Mobilde dokunma hedefi büyük.</dd>
+          <dt>Malzeme</dt><dd>Yok (Nexos ve Ambalaj Cini'nin vakası var; VELAIR için 3 satır gerekir).</dd>
+        </dl>
+      </div>
+      <figure class="sketch light">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Panel arka yüzü taslağı">
+          <rect width="400" height="240" fill="#efeeeb"/>
+          <rect x="30" y="34" width="340" height="180" rx="12" fill="#fff" stroke="#ddd"/>
+          <rect x="22" y="26" width="340" height="180" rx="12" fill="#fafafa" stroke="#ccc" transform="rotate(-3 192 116)"/>
+          <g transform="rotate(-3 192 116)" font-family="Inter" fill="#1a1a1a">
+            <text x="42" y="58" font-family="Outfit" font-size="17">Nexos Investment</text>
+            <text x="42" y="84" font-size="10" fill="#777">Sorun</text><rect x="100" y="76" width="220" height="7" rx="3" fill="#ddd"/>
+            <text x="42" y="108" font-size="10" fill="#777">Ne yaptık</text><rect x="100" y="100" width="240" height="7" rx="3" fill="#ddd"/><rect x="100" y="112" width="180" height="7" rx="3" fill="#ddd"/>
+            <text x="42" y="144" font-size="10" fill="#777">Sonuç</text><rect x="100" y="136" width="200" height="7" rx="3" fill="#ddd"/>
+            <g font-size="9"><rect x="42" y="164" width="52" height="18" rx="9" fill="#1a1a1a"/><text x="52" y="176" fill="#fff">Next.js</text><rect x="100" y="164" width="60" height="18" rx="9" fill="#1a1a1a"/><text x="108" y="176" fill="#fff">Supabase</text></g>
+          </g>
+        </svg>
+        <figcaption>Ön yüz aynı; arka yüzde mevcut caseStudy metni.</figcaption>
+      </figure>
+    </article>
+
+    <!-- B4 -->
+    <article class="idea" data-g="b" id="b4">
+      <div>
+        <span class="id">B4</span>
+        <h3>Muhatabınız: tek kişiyi saklamak yerine söylemek</h3>
+        <p class="what">Sayfada insan yok ve "ekip" deniyor. Footer'dan hemen önce kısa bir sahne: Ömer'in fotoğrafı (krom üçgen geçişle beliren), tek paragraf: "Teklifi veren, tasarlayan ve kodu yazan aynı kişi: Ömer Faruk Güngör. Büyük işlerde Saiber ile ortak çalışırız." Altında doğrudan WhatsApp ve e-posta.</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>Founder bölümünün ikinci yarısı ("Rakamlarla" ifadesinin yerine), footer'dan önce</dd>
+          <dt>Neden Piton</dt><dd>Yerel işletme ajansla değil kişiyle çalışmak ister; tek kişilik yapı burada zayıflık değil, avantaj. Saiber ortaklığı dürüstçe söylenir (18 projede gerçek).</dd>
+          <dt>Motor</dt><dd><code>visuals/founder-portrait.ts</code> (portre + clay hâli zaten destekleniyor), <code>data-tickle-say</code></dd>
+          <dt>Efor</dt><dd><span class="eff"><i class="on">S</i><i>M</i><i>L</i></span> fotoğraf gelince</dd>
+          <dt>Risk</dt><dd>Apekon da kurucu gösteriyor: düzen farklı olmalı (tam ekran isim yerine küçük portre + cümle + eylem).</dd>
+          <dt>Malzeme</dt><dd>Ömer'in iyi ışıklı bir portresi (zorunlu), cümlenin onayı.</dd>
+        </dl>
+      </div>
+      <figure class="sketch">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Muhatap sahnesi taslağı">
+          <rect width="400" height="240" fill="#121212"/>
+          <g fill="#2a2a2a"><path d="M40 60l40-24 40 24v80l-40 24-40-24z"/></g>
+          <circle cx="80" cy="86" r="16" fill="#555"/><path d="M52 140c4-22 52-22 56 0" fill="#555"/>
+          <text x="150" y="80" font-family="Outfit" font-size="15" fill="#fafafa">Teklifi veren, tasarlayan ve</text>
+          <text x="150" y="100" font-family="Outfit" font-size="15" fill="#fafafa">kodu yazan aynı kişi.</text>
+          <text x="150" y="124" font-family="Inter" font-size="10" fill="#999">Ömer Faruk Güngör · Lefkoşa</text>
+          <rect x="150" y="146" width="104" height="26" rx="13" fill="#25d366"/><text x="164" y="163" font-family="Inter" font-size="10" font-weight="600" fill="#08210f">WhatsApp'tan yaz</text>
+          <rect x="262" y="146" width="96" height="26" rx="13" fill="none" stroke="#666"/><text x="276" y="163" font-family="Inter" font-size="10" fill="#fafafa">E-posta gönder</text>
+        </svg>
+        <figcaption>Küçük portre, tek cümle, iki eylem.</figcaption>
+      </figure>
+    </article>
+
+    <h3 class="group-h" data-gh="c">C · Dönüşüm ve içerik</h3>
+
+    <!-- C1 -->
+    <article class="idea" data-g="c" id="c1">
+      <div>
+        <span class="id">C1</span>
+        <h3>Bölümü bilen WhatsApp kısayolu</h3>
+        <p class="what">Alt çerçevede ses ve erişilebilirlik ikonlarının yanına küçük bir WhatsApp düğmesi. Hazır mesaj o an ekranda olan bölüme göre değişir: Hizmetler'de "Web tasarım için bilgi almak istiyorum", Ambalaj Cini panelindeyken "Ambalaj Cini benzeri bir e-ticaret sitesi düşünüyorum". Ziyaretçi hiçbir şey yazmadan doğru konuyla başlar.</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>Kalıcı alt çerçeve (yeni bölüm yok)</dd>
+          <dt>Neden Piton</dt><dd>Alt çerçevede bölüm adını zaten gösteren <code>section-indicator</code> ve <code>insights</code> var; bu bilgiyi satışa bağlamak motorun kendine ait bir kullanımı.</dd>
+          <dt>Motor</dt><dd><code>chrome/section-indicator.ts</code>, <code>data-insight-name</code>, <code>conversion-tracker.tsx</code> (wa.me tıklamalarını zaten sayıyor)</dd>
+          <dt>Efor</dt><dd><span class="eff"><i class="on">S</i><i>M</i><i>L</i></span></dd>
+          <dt>Risk</dt><dd>Çerez kartıyla aynı köşe: kart açıkken düğme kartın üstünde kalmalı. Yeni üçüncü taraf script yok, hukuki metin değişmez.</dd>
+          <dt>Malzeme</dt><dd>WhatsApp numarası.</dd>
+        </dl>
+      </div>
+      <figure class="sketch">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Alt çerçevede bölüme göre mesaj değiştiren WhatsApp düğmesi">
+          <rect width="400" height="240" fill="#121212"/>
+          <rect x="40" y="40" width="320" height="120" rx="10" fill="#fafafa"/>
+          <text x="60" y="76" font-family="Outfit" font-size="16" fill="#1a1a1a">Ambalaj Cini</text>
+          <rect x="60" y="88" width="120" height="6" rx="3" fill="#ccc"/><rect x="200" y="62" width="140" height="84" rx="6" fill="#e7dfd2"/>
+          <path d="M14 214h372" stroke="#2a2a2a"/>
+          <text x="20" y="228" font-family="Inter" font-size="9" fill="#888">03 PROJELER</text>
+          <rect x="178" y="176" width="196" height="40" rx="10" fill="#1f2c22"/>
+          <text x="188" y="193" font-family="Inter" font-size="9" fill="#d8f5e0">Ambalaj Cini benzeri bir</text>
+          <text x="188" y="206" font-family="Inter" font-size="9" fill="#d8f5e0">e-ticaret sitesi düşünüyorum.</text>
+          <circle cx="352" cy="226" r="10" fill="#25d366"/><circle cx="374" cy="226" r="7" fill="none" stroke="#666"/>
+        </svg>
+        <figcaption>Ekrandaki bölüm, hazır mesajın konusu olur.</figcaption>
+      </figure>
+    </article>
+
+    <!-- C2 -->
+    <article class="idea" data-g="c" id="c2">
+      <div>
+        <span class="id">C2</span><span class="demo-badge">Küçük demo</span>
+        <h3>Bütçe cetveli (süreç bölümünün yerine)</h3>
+        <p class="what">Altı adımlık yatay süreç şeridi uzun ve Apekon'un sektör şeridiyle aynı. Yerine tek bir cetvel: 10.000 ₺'den 500.000 ₺'ye. Ziyaretçi bütçesini sürükler, cetvelde o bütçeye düşen paketler yanar, altında "bu bantta yaptığımız iş" örneği ve süreçten tek cümle ("Önce bir saatlik sohbet, sonra yazılı kapsam ve net fiyat"). Fiyat sayfasındaki bantlar birebir.</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>Süreç (Industries) bölümünün yerine; süreç 6 adımdan bir cümleye iner</dd>
+          <dt>Neden Piton</dt><dd>Fiyat bantlarını açıkça yazan ajans az; Piton'da bu veri zaten yayında. Süreçteki "Net fiyat bandı" çipinin sözünü burada tutuyoruz.</dd>
+          <dt>Motor</dt><dd>Yatay pin ve sayaç (<code>sections/industries.ts</code>) cetvel ilerlemesi olarak kalır; tur ilerlerken cetvel kendiliğinden kayar.</dd>
+          <dt>Efor</dt><dd><span class="eff"><i class="on">S</i><i class="on">M</i><i>L</i></span></dd>
+          <dt>Risk</dt><dd>Bant değişirse iki yer güncellenir; tek kaynak <code>pricingPage</code> olmalı. Fiyat yazmak bilinçli bir karar: Ömer onaylamalı.</dd>
+          <dt>Malzeme</dt><dd>Fiyatların anasayfada görünmesine onay.</dd>
+        </dl>
+      </div>
+      <div class="demo budget" id="budget">
+        <div class="val" id="bVal">60.000 ₺</div>
+        <div class="ruler" id="ruler"></div>
+        <input type="range" id="bRange" min="10000" max="500000" step="5000" value="60000" aria-label="Bütçe">
+        <p class="fit" id="bFit"></p>
+      </div>
+    </article>
+
+    <!-- C3 -->
+    <article class="idea" data-g="c" id="c3">
+      <div>
+        <span class="id">C3</span>
+        <h3>Footer'da üç alanlı form</h3>
+        <p class="what">Krom amblem ve küreli footer güzel ama yalnızca e-postayı kopyalatıyor. Amblemin altına üç alan: ad, telefon ya da e-posta, "ne yapmak istiyorsunuz" (A2'de seçilen sektör varsa önceden dolu). Gönderince amblem bir tur döner ve "Aldık. Bugün dönüyoruz." yazar. Yanında WhatsApp ve e-posta.</p>
+        <dl class="meta">
+          <dt>Yeri</dt><dd>Footer (değişiklik)</dd>
+          <dt>Neden Piton</dt><dd>Form altyapısı (<code>/api/contact</code>, Resend, otomatik yanıt) zaten çalışıyor; anasayfa v2 onu kullanmıyor. Amblem tepkisi motorun kendi anı.</dd>
+          <dt>Motor</dt><dd><code>visuals/footer-emblem.ts</code>, <code>chrome/footer-email.ts</code></dd>
+          <dt>Efor</dt><dd><span class="eff"><i class="on">S</i><i class="on">M</i><i>L</i></span></dd>
+          <dt>Risk</dt><dd>Form animasyonsuz kalmalı (motion kuralı); amblem tepkisi yalnız gönderim sonrası. "Bugün dönüyoruz" sözü gerçekten tutulabilecekse yazılır.</dd>
+          <dt>Malzeme</dt><dd>Yanıt süresi sözünün onayı.</dd>
+        </dl>
+      </div>
+      <figure class="sketch">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Footer form taslağı">
+          <rect width="400" height="240" fill="#121212"/>
+          <path d="M0 240c60-70 340-70 400 0" fill="none" stroke="#333"/><path d="M30 240c60-50 280-50 340 0" fill="none" stroke="#2a2a2a"/>
+          <rect x="180" y="20" width="12" height="54" rx="3" fill="#bbb"/><circle cx="214" cy="36" r="16" fill="#ddd"/>
+          <g font-family="Inter" font-size="10" fill="#888">
+            <rect x="60" y="96" width="130" height="30" rx="8" fill="none" stroke="#444"/><text x="72" y="115">Adınız</text>
+            <rect x="200" y="96" width="140" height="30" rx="8" fill="none" stroke="#444"/><text x="212" y="115">Telefon ya da e-posta</text>
+            <rect x="60" y="134" width="280" height="30" rx="8" fill="none" stroke="#444"/><text x="72" y="153">Emlak ofisim için ilan sitesi…</text>
+          </g>
+          <rect x="60" y="174" width="90" height="28" rx="14" fill="#fafafa"/><text x="80" y="192" font-family="Inter" font-size="10" font-weight="600" fill="#121212">Gönderin</text>
+          <text x="164" y="192" font-family="Inter" font-size="10" fill="#aaa">ya da WhatsApp · hi@pitonstudios.com</text>
+        </svg>
+        <figcaption>Amblem kalır, altına form; A2'nin seçimi buraya taşınır.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ÖNERİ ============ -->
+<section class="block" id="oneri">
+  <div class="wrap">
+    <h2>Öneri: önce bu üçü, bu sırayla</h2>
+    <p class="sub">Sıra, "en az işle en çok fark" ve "birbirine yaslanma" üzerine kurulu. Üçü de WhatsApp numarasına bağlı; numara ilk iş.</p>
+    <ol class="order">
+      <li><div class="n">1</div><h4>B1 + C1: Hero eylemleri ve bölümü bilen WhatsApp</h4><p>Bir günlük iş, en büyük açığı (iletişim eşiği) kapatır. Sonraki iki fikir bu altyapıyı kullanır: hazır mesaj üretimi, wa.me bağlantısı, dönüşüm sayımı.</p></li>
+      <li><div class="n">2</div><h4>A2: "İşiniz ne?" sektör seçici</h4><p>Ana oturumun küre içinde proje görüntüsü işinin üstüne kurulur, o iş bitince sırada. Hem özgünlüğü hem "ne satılıyor" sorusunu aynı anda çözer; Apekon'dan en çok ayrışan bölüm olur.</p></li>
+      <li><div class="n">3</div><h4>A1: Proje nehri</h4><p>"68 proje" portre sahnesinin yerine. Ömer'in istediği akan proje görüntüleri burada; 68 sayısının kanıtı. Görsel atlas hazırlığı ve mobil sürükleme testi en çok vakit alan kısım.</p></li>
+    </ol>
+
+    <div class="flows">
+      <div class="flow">
+        <h4>Bugünkü akış</h4>
+        <ol>
+          <li><span class="h"></span>Hero: küre + genel cümle<small>~3 ekran</small></li>
+          <li class="cut"><span class="h"></span>Ara cümle: "Tasarım, kod ve yapay zekâ"<small>~3 ekran</small></li>
+          <li><span class="h"></span>Hakkımızda: beyaz yüzey, iki satır başlık<small>~3 ekran</small></li>
+          <li><span class="h"></span>Hizmetler: sayaç + 5 satır<small>~3 ekran</small></li>
+          <li><span class="h"></span>Projeler: 3 panel yığını<small>~4 ekran</small></li>
+          <li class="cut"><span class="h"></span>Süreç: 6 adım yatay şerit<small>~5 ekran</small></li>
+          <li class="cut"><span class="h"></span>68 proje: mockup görseli + istatistik<small>~4 ekran</small></li>
+          <li><span class="h"></span>Footer: krom amblem, e-posta kopyala<small>~2 ekran</small></li>
+        </ol>
+      </div>
+      <div class="flow">
+        <h4>Önerilen akış</h4>
+        <ol>
+          <li class="chg"><span class="h"></span>Hero: somut cümle + WhatsApp + Tur (B1)<small>aynı</small></li>
+          <li class="new"><span class="h"></span>İşiniz ne? Küre içinde sektörünüz (A2)<small>ara cümlenin yerine</small></li>
+          <li class="chg"><span class="h"></span>Hakkımızda: çizgiden koda (A3)<small>aynı uzunluk</small></li>
+          <li class="chg"><span class="h"></span>Hizmetler: sahne + bant, yerel sıra (B2)<small>aynı</small></li>
+          <li class="chg"><span class="h"></span>Projeler: yığın + vaka arka yüzü (B3)<small>+1 panel</small></li>
+          <li class="new"><span class="h"></span>Proje nehri: 68 proje (A1)<small>portre sahnesinin yerine, daha kısa</small></li>
+          <li class="new"><span class="h"></span>Bütçe cetveli + tek cümle süreç (C2)<small>süreç şeridinin yerine, ~3 ekran kısa</small></li>
+          <li class="chg"><span class="h"></span>Muhatap + footer formu (B4, C3)<small>"Rakamlarla" yerine</small></li>
+          <li class="new"><span class="h"></span>Bölümü bilen WhatsApp (C1)<small>kalıcı alt çerçeve</small></li>
+        </ol>
+      </div>
+    </div>
+    <div class="legend"><span><i style="background:var(--red-soft)"></i>yeni</span><span><i style="background:var(--ink)"></i>değişen</span><span><i style="background:#555"></i>aynı kalan</span><span style="text-decoration:line-through">çıkan</span></div>
+
+    <div class="notes">
+      <div>
+        <h4>Ne çıkıyor (sayfa uzamasın diye)</h4>
+        <ul>
+          <li>"Tasarım, kod ve yapay zekâ. Fikirden yayına, tek ekip." ara cümlesi: aynı sözü Hakkımızda da söylüyor. Yerine A2 geliyor; küre zaten orada olduğu için ekran sayısı aynı.</li>
+          <li>Süreç şeridinin altı adımı: en uzun bölüm (masaüstünde ~5 ekran), yeni bilgi vermiyor. Tek cümle olarak C2'nin altına iniyor; adımlar /surec ya da /hakkinda'da kalabilir.</li>
+          <li>"68 proje" mockup görseli ve "(Rakamlarla)" istatistik paragrafı: sayı nehrin üstüne taşınıyor, paragraf B4'e yer açıyor.</li>
+          <li>Hizmetlerdeki büyük "01 / 05" sayacı: Apekon'un en tanınır parçası.</li>
+        </ul>
+        <p style="color:var(--muted);font-size:14px;margin-top:10px">Tahmin: masaüstünde sayfa ~21 ekrandan ~17–18'e iner. Ölçülmedi.</p>
+      </div>
+      <div>
+        <h4>Ömer'den gereken malzeme</h4>
+        <ul>
+          <li><strong>WhatsApp numarası</strong> (B1, C1, A2, B4, C3 bekliyor). En kritik tek eksik.</li>
+          <li>Kendi portre fotoğrafı (B4).</li>
+          <li>Anasayfada fiyat bandı gösterme kararı (A2, B2, C2).</li>
+          <li>Sektör → proje eşleşmesinin onayı (A2 demosundaki öneri).</li>
+          <li>İsteğe bağlı: 5–6 projenin kısa ekran kaydı (A1'de video kareleri), bir Figma/wireframe ekranı (A3).</li>
+        </ul>
+        <h4 style="margin-top:22px">Hızlı düzeltmeler (fikir değil, hata)</h4>
+        <ul>
+          <li>Mobilde çerez kartı tek satırlık şerite insin; şu an ekranın ~%27'si.</li>
+          <li>Mobil hero cümlesi kürenin arkasında bulanıklaşmasın (ikinci kare).</li>
+          <li>Hizmet listesinde pasif satır opaklığı yükselsin.</li>
+          <li>Menüye en az Projeler ve Fiyatlar sayfası bağlantısı.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="end"><div class="wrap">Hazırlanma: 2026-12-17 · Kaynak: <code>/tr/v2</code> (site-v2 dalı, dev sunucu), apekon.com · Görüntüler <code>anasayfa-fikirler/</code> altında. Demolar fikir taslağıdır, üretim kodu değildir.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- comparer ---------- */
+var cmp=document.getElementById("cmp"), A=document.getElementById("cmpA"), B=document.getElementById("cmpB");
+cmp.querySelector("input").addEventListener("input",function(e){cmp.style.setProperty("--x",e.target.value+"%")});
+document.querySelectorAll(".cmp-tabs .pill").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".cmp-tabs .pill").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");
+    A.src="anasayfa-fikirler/kanit/piton-"+b.dataset.k+".jpg";
+    B.src="anasayfa-fikirler/kanit/apekon-"+b.dataset.k+".jpg";
+  });
+});
+
+/* ---------- idea filter ---------- */
+document.querySelectorAll(".filters .pill").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".filters .pill").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true");
+    var g=b.dataset.g;
+    document.querySelectorAll(".idea").forEach(function(el){el.hidden = g!=="all" && el.dataset.g!==g});
+    document.querySelectorAll(".group-h").forEach(function(el){el.hidden = g!=="all" && el.dataset.gh!==g});
+  });
+});
+
+/* ---------- DEMO 1: river ---------- */
+(function(){
+  var P=[
+    ["nexos-investment","Nexos Investment","Web App"],["ambalaj-cini","Ambalaj Cini","E-ticaret"],["velair-experience","VELAIR","3D · Konsept"],
+    ["sammys-hotel","Sammys Hotel","Otel · Rezervasyon"],["kibris-lefkosa-taksi","Kıbrıs Lefkoşa Taksi","Web Tasarım"],["alp-sigorta","Alp Sigorta","Kurumsal Site"],
+    ["dental-health","Dental Health","Klinik Sitesi"],["aydin-transfer","Aydın Transfer","Yerel SEO"],["beton-store","Beton Store","E-ticaret"],
+    ["pampas-investment","Pampas Investment","Gayrimenkul"],["arslan-estates","Arslan Estates","Emlak"],["homes-in-mediterranean","Homes in Mediterranean","Gayrimenkul"],
+    ["radyo-juke","Radyo Juke","Canlı Yayın"],["fur-crm","FurCRM","CRM"],["kardesler-taxi","Kardeşler Taxi","Web Tasarım"],
+    ["evolve","Evolve","Konsept"],["grail","Grail","Konsept"],["apekon","Apekon","Konsept"],["coffi","Coffi","Konsept"],["maurice","Maurice","Konsept"],
+    ["horizonte","Horizonte","Konsept"],["securify","Securify","Web Tasarım"],["lithos","Lithos","Web Tasarım"],["halas-exchange","Halas Exchange","Web Tasarım"]
+  ];
+  var box=document.getElementById("river"), cv=box.querySelector("canvas"), ctx=cv.getContext("2d");
+  var lab=document.getElementById("riverLabel"), labB=lab.querySelector("b"), labS=lab.querySelector("span");
+  var imgs=P.map(function(p){var i=new Image();i.decoding="async";i.src="anasayfa-fikirler/p/"+p[0]+".webp";return i});
+  var W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1);
+  function size(){var r=box.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size(); addEventListener("resize",size);
+  var off=0, v=0, base=reduce?0:38, hover=-1, mx=-1, my=-1, drag=false, lx=0, visible=false, last=performance.now();
+  var STR=40;
+  function frame(t){
+    var dt=Math.min(.05,(t-last)/1000); last=t;
+    if(!visible){requestAnimationFrame(frame);return}
+    var target = hover>=0 ? base*0.12 : base;
+    if(!drag) v += (target - v) * Math.min(1, dt*2.2);
+    off += v*dt;
+    ctx.clearRect(0,0,W,H);
+    var cw=Math.min(380,W*(W<640?0.62:0.46)), ch=cw*9/16, gap=cw*0.08, L=P.length*(cw+gap);
+    var R=Math.max(W*0.62,420), F=R*1.25, cx=W/2, cy=H*0.56;
+    var found=-1, items=[];
+    for(var i=0;i<P.length;i++){
+      var s=((i*(cw+gap)-off)%L+L)%L; if(s>L/2) s-=L;
+      var mid=(s+cw/2)/R; if(Math.abs(mid)>1.5) continue;
+      items.push([i,s,Math.abs(mid)]);
+    }
+    items.sort(function(a,b){return b[2]-a[2]});
+    items.forEach(function(it){
+      var i=it[0], s=it[1], im=imgs[i]; if(!im.complete||!im.naturalWidth) return;
+      var sw=im.naturalWidth/STR, minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+      for(var k=0;k<STR;k++){
+        var a0=(s+k*cw/STR)/R, a1=(s+(k+1)*cw/STR)/R;
+        if(Math.abs(a0)>1.45) continue;
+        var x0=cx+R*Math.sin(a0), x1=cx+R*Math.sin(a1);
+        var z=R*(1-Math.cos((a0+a1)/2)), sc=F/(F+z);
+        var h=ch*sc, y=cy-h/2 - ((a0+a1)/2)*((a0+a1)/2)*H*0.16;
+        var dw=x1-x0; if(dw<=0) continue;
+        ctx.drawImage(im, k*sw,0,sw,im.naturalHeight, x0,y,dw+0.8,h);
+        if(x0<minX)minX=x0; if(x1>maxX)maxX=x1; if(y<minY)minY=y; if(y+h>maxY)maxY=y+h;
+      }
+      if(mx>=minX&&mx<=maxX&&my>=minY&&my<=maxY) found=i;
+    });
+    var vg=ctx.createLinearGradient(0,0,W,0);
+    vg.addColorStop(0,"rgba(18,18,18,.88)");vg.addColorStop(.3,"rgba(18,18,18,.18)");vg.addColorStop(.5,"rgba(18,18,18,0)");vg.addColorStop(.7,"rgba(18,18,18,.18)");vg.addColorStop(1,"rgba(18,18,18,.88)");
+    ctx.globalCompositeOperation="source-atop";ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation="source-over";
+    if(found!==hover){hover=found; if(found>=0){labB.textContent=P[found][1];labS.textContent=P[found][2];lab.classList.add("on")} else lab.classList.remove("on")}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(box);
+  box.addEventListener("pointermove",function(e){var r=box.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+    if(drag){var dx=e.clientX-lx;lx=e.clientX;off-=dx*1.3;v=-dx*60}});
+  box.addEventListener("pointerleave",function(){mx=my=-1;drag=false;box.classList.remove("drag")});
+  box.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;box.classList.add("drag");box.setPointerCapture(e.pointerId)});
+  box.addEventListener("pointerup",function(){drag=false;box.classList.remove("drag")});
+  box.addEventListener("pointercancel",function(){drag=false;box.classList.remove("drag")});
+  var ly=scrollY; addEventListener("scroll",function(){var d=scrollY-ly;ly=scrollY;if(visible&&!reduce) v+=d*2.2},{passive:true});
+})();
+
+/* ---------- DEMO 2: sector picker ---------- */
+(function(){
+  var S=[
+    {n:"Emlak",d:"nexos-investment",m:"nexos-investment",w:"Nexos Investment, Pampas Investment, Arslan Estates, Homes in Mediterranean",p:"Kurumsal site 35.000–120.000 ₺ · ilan sistemi gibi özel uygulama 150.000 ₺+",msg:"Merhaba, emlak ofisim için ilan ve portföy sitesi düşünüyorum. Nexos Investment'a benzer bir şey konuşabilir miyiz?"},
+    {n:"Taksi ve transfer",d:"kibris-lefkosa-taksi",m:"kibris-lefkosa-taksi",w:"Kıbrıs Lefkoşa Taksi, Kardeşler Taxi, Aydın Transfer",p:"Şablon tanıtım sitesi 10.000–30.000 ₺ · özel tasarım 35.000–120.000 ₺",msg:"Merhaba, taksi/transfer işim için telefondan hızlı rezervasyon alan bir site istiyorum."},
+    {n:"Otel",d:"sammys-hotel",m:"sammys-hotel",w:"Sammys Hotel (özel kodlanmış rezervasyon)",p:"Özel tasarım kurumsal site 35.000–120.000 ₺ · rezervasyon sistemi 150.000 ₺+",msg:"Merhaba, otelim için kendi rezervasyonunu alan bir site düşünüyorum."},
+    {n:"E-ticaret",d:"ambalaj-cini",m:"ambalaj-cini",w:"Ambalaj Cini, Beton Store",p:"E-ticaret sitesi 40.000–200.000 ₺",msg:"Merhaba, ürünlerimi online satmak istiyorum. Ambalaj Cini'ye benzer bir e-ticaret sitesi konuşabilir miyiz?"},
+    {n:"Sağlık",d:"dental-health",m:"dental-health",w:"Dental Health",p:"Özel tasarım kurumsal site 35.000–120.000 ₺",msg:"Merhaba, kliniğim için randevu alan bir web sitesi istiyorum."},
+    {n:"Kurumsal",d:"alp-sigorta",m:"alp-sigorta",w:"Alp Sigorta, Aydın Transfer",p:"Şablon 10.000–30.000 ₺ · özel tasarım 35.000–120.000 ₺",msg:"Merhaba, şirketim için kurumsal bir web sitesi düşünüyorum."}
+  ];
+  var orb=document.getElementById("orb"), ph=document.getElementById("pickPhone"), chips=document.getElementById("chips");
+  var imgs=S.map(function(s){var i=new Image();i.src="anasayfa-fikirler/p/"+s.d+".webp";i.alt="";orb.appendChild(i);return i});
+  S.forEach(function(s){var m=new Image();m.src="anasayfa-fikirler/m/"+s.m+".webp"});
+  function pick(k){
+    S.forEach(function(_,j){imgs[j].classList.toggle("on",j===k)});
+    ph.style.opacity=0; setTimeout(function(){ph.src="anasayfa-fikirler/m/"+S[k].m+".webp";ph.style.opacity=1},140);
+    document.getElementById("pkWorks").textContent=S[k].w;
+    document.getElementById("pkPrice").textContent=S[k].p;
+    document.getElementById("pkMsg").textContent=S[k].msg;
+    chips.querySelectorAll(".pill").forEach(function(b,j){b.setAttribute("aria-pressed",j===k?"true":"false")});
+  }
+  S.forEach(function(s,k){var b=document.createElement("button");b.type="button";b.className="pill";b.textContent=s.n;b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){pick(k)});chips.appendChild(b)});
+  document.getElementById("waBtn").addEventListener("click",function(){var n=document.getElementById("waNote");n.textContent="Gerçek sitede burası wa.me/<numara>?text=… adresini açar. Numara bekleniyor.";});
+  pick(3);
+})();
+
+/* ---------- DEMO 3: line to code ---------- */
+(function(){
+  var sc=document.getElementById("screen"), r=document.getElementById("ltcRange"), btn=document.getElementById("ltcPlay");
+  var steps=document.querySelectorAll(".ltc-steps span");
+  var paths=sc.querySelectorAll(".wire line,.wire rect,.wire path,.wire circle");
+  paths.forEach(function(p){var l=p.getTotalLength?p.getTotalLength():400;p.style.strokeDasharray=l;p.dataset.l=l});
+  function clamp(x){return x<0?0:x>1?1:x}
+  function ease(x){return 1-Math.pow(1-x,3)}
+  function set(t){
+    var w=ease(clamp(t/0.32)), c=ease(clamp((t-0.36)/0.26)), re=ease(clamp((t-0.68)/0.28));
+    paths.forEach(function(p,i){var d=clamp(w*1.4-i/paths.length*0.4);p.style.strokeDashoffset=(1-d)*p.dataset.l});
+    sc.style.setProperty("--code",(c*100).toFixed(2)+"%");
+    sc.style.setProperty("--real",(re*100).toFixed(2)+"%");
+    var s=t<0.36?0:t<0.68?1:2; steps.forEach(function(e,i){e.classList.toggle("on",i===s)});
+  }
+  r.addEventListener("input",function(){stop();set(r.value/1000)});
+  var raf=0;
+  function stop(){cancelAnimationFrame(raf);raf=0;btn.textContent="Oynat"}
+  btn.addEventListener("click",function(){
+    if(raf){stop();return}
+    if(reduce){r.value=1000;set(1);return}
+    var start=performance.now(), from=(+r.value>=1000)?0:+r.value/1000, dur=5200*(1-from);
+    btn.textContent="Durdur";
+    (function tick(now){var t=from+(1-from)*Math.min(1,(now-start)/dur);r.value=Math.round(t*1000);set(t);if(t<1)raf=requestAnimationFrame(tick);else{raf=0;btn.textContent="Baştan oynat"}})(start);
+  });
+  set(0);
+  if(!reduce){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){btn.click()},400)}},{threshold:.6}).observe(sc)}
+})();
+
+/* ---------- DEMO C2: budget ruler ---------- */
+(function(){
+  var B=[["Şablon tanıtım",10000,30000,"Kıbrıs Lefkoşa Taksi gibi hızlı yayına çıkan tanıtım siteleri"],["Özel kurumsal",35000,120000,"Alp Sigorta, Dental Health gibi şablonsuz kurumsal siteler"],["E-ticaret",40000,200000,"Ambalaj Cini, Beton Store"],["Web uygulaması",150000,500000,"Nexos Investment, FurCRM, Sammys Hotel rezervasyonu"],["Mobil uygulama",180000,500000,"iOS + Android, tek kod tabanı"]];
+  var MIN=10000,MAX=500000, ru=document.getElementById("ruler"), rg=document.getElementById("bRange");
+  function pct(x){return (x-MIN)/(MAX-MIN)*100}
+  var marks=[], els=B.map(function(b){var row=document.createElement("div");row.className="row";row.innerHTML="<span></span><div class=track><div class=band></div><div class=mark></div></div>";
+    row.firstChild.textContent=b[0];var band=row.querySelector(".band");band.style.left=pct(b[1])+"%";band.style.width=(pct(b[2])-pct(b[1]))+"%";marks.push(row.querySelector(".mark"));ru.appendChild(row);return row});
+  function upd(){var v=+rg.value;document.getElementById("bVal").textContent=v.toLocaleString("tr-TR")+" ₺";
+    marks.forEach(function(m){m.style.left=pct(v)+"%"});
+    var fit=[];B.forEach(function(b,i){var on=v>=b[1]&&v<=b[2];els[i].classList.toggle("on",on);if(on)fit.push(b[0]+": "+b[3])});
+    document.getElementById("bFit").textContent=fit.length?fit.join(". "):"Bu bütçe paket bantlarının arasında kalıyor; kapsamı birlikte netleştirelim.";}
+  rg.addEventListener("input",upd); upd();
+})();
+})();
+</script>
+</body>
+</html>

@@ -32,6 +32,8 @@ function messages(locale: Locale): Messages {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+const V2_DIR = path.join(process.cwd(), 'src', 'messages', 'v2');
+
 type Status = 'missing' | 'draft' | 'done';
 
 /** Zorunlu alanlarin kaci dolu? Hicbiri -> missing, hepsi -> done, arasi -> draft. */
@@ -52,6 +54,18 @@ interface Row {
   namespace: string;
   slug: string;
   status: Status;
+}
+
+/** Bir nesnedeki tum yaprak (string) yollari: { a: { b: 'x' } } -> ['a.b']. Dize ise [''] doner. */
+function leafPaths(node: unknown, prefix = ''): string[] {
+  if (typeof node === 'string') return [prefix];
+  if (!node || typeof node !== 'object') return [];
+  return Object.entries(node).flatMap(([key, value]) => leafPaths(value, prefix ? `${prefix}.${key}` : key));
+}
+
+function valueAt(node: unknown, path: string): unknown {
+  if (path === '') return node;
+  return path.split('.').reduce<unknown>((acc, key) => (acc && typeof acc === 'object' ? (acc as Record<string, unknown>)[key] : undefined), node);
 }
 
 function collect(): Row[] {
@@ -141,6 +155,36 @@ function collect(): Row[] {
         ]),
       });
     }
+    // Ana sayfa V2 (dev-only prototip): tr'deki her homeV2 bolumunun butun yapraklari diger dillerde de dolu olmali.
+    for (const section of Object.keys(tr.homeV2 ?? {})) {
+      const leaves = leafPaths(tr.homeV2[section]);
+      const filled = leaves.filter((p) => {
+        const value = valueAt(m.homeV2?.[section], p);
+        return typeof value === 'string' && value.trim().length > 0;
+      });
+      rows.push({
+        locale,
+        namespace: 'homeV2',
+        slug: section,
+        status: filled.length === 0 ? 'missing' : filled.length === leaves.length ? 'done' : 'draft',
+      });
+    }
+    // site-v2 paket metinleri (src/messages/v2/<paket>/<dil>.json): uc dilde ayni yapraklar, hepsi dolu.
+    for (const pack of fs.readdirSync(V2_DIR)) {
+      const read = (l: Locale) => JSON.parse(fs.readFileSync(path.join(V2_DIR, pack, `${l}.json`), 'utf8'));
+      const own = read(locale);
+      const leaves = [...new Set(LOCALES.flatMap((l) => leafPaths(read(l))))];
+      const filled = leaves.filter((p) => {
+        const value = valueAt(own, p);
+        return typeof value === 'string' && value.trim().length > 0;
+      });
+      rows.push({
+        locale,
+        namespace: 'v2Pages',
+        slug: pack,
+        status: filled.length === leaves.length ? 'done' : filled.length === 0 ? 'missing' : 'draft',
+      });
+    }
   }
 
   return rows;
@@ -164,7 +208,7 @@ function main() {
 
     console.log(
       `${locale}: ${byNs('works')}, ${byNs('stories')}, ${byNs('servicesList')}, ${byNs('faqItems')}, ` +
-        `${byNs('locationItems')}, ${byNs('solutionItems')}, ${byNs('caseStudy')}, ${byNs('serviceVisuals')}` +
+        `${byNs('locationItems')}, ${byNs('solutionItems')}, ${byNs('caseStudy')}, ${byNs('serviceVisuals')}, ${byNs('homeV2')}, ${byNs('v2Pages')}` +
         (bad.length ? `  → ${bad.length} SORUNLU` : '  ✓')
     );
 

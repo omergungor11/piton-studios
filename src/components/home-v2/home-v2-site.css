@@ -1,0 +1,87 @@
+/* /v2: taslak CSS'inin (home-v2.css) site içinde çalışması için gereken birkaç ek kural. */
+
+/* Taslağın <html>/<body> rolünü .hv2 üstlenir. */
+.hv2 {
+  /* Kiril aileleri -ext'ten önce: -ext değişkeni yerel yedek fontu da taşır, o Kiril'i kapar. */
+  --hv2-outfit: var(--hv2-f-outfit), var(--hv2-f-head-cyr), var(--hv2-f-outfit-ext), sans-serif;
+  --hv2-inter: var(--hv2-f-inter), var(--hv2-f-inter-cyr), var(--hv2-f-inter-ext), sans-serif;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #000;
+  color: #fafafa;
+  /* Sitenin body'sindeki cursor:none / overflow ayarları taslakta yok; imleci yalnız taslağın kuralı (geniş ekran) gizler. */
+  cursor: auto;
+  text-align: start;
+}
+
+/* Sitenin Tailwind taban katmanı (preflight) taslağın bazı öğe varsayılanlarını değiştirir. */
+.hv2 button,
+.hv2 input {
+  font: inherit;
+}
+
+/* Sitenin kendi reveal sistemi ([data-reveal=fade|rise|mask|line|words], globals.css "Hareket sistemi") taslakla aynı
+   öznitelik adlarını kullanır; taslakta bu öğeleri runtime canlandırır, site geçişleri araya girmesin. */
+.hv2 [data-reveal='fade'],
+.hv2 [data-reveal='rise'],
+.hv2 [data-reveal='line'],
+.hv2 [data-reveal='mask'] > *,
+.hv2 [data-reveal='words'] .rw-i {
+  transition: none;
+  transition-delay: 0s;
+}
+
+/* Sitenin global öğe kuralları (globals.css: h1-h3 yazı tipi/ağırlık, img/video display, a, button cursor) taslakta yok;
+   :where ile sıfır özgüllükte geri alınır, taslağın kendi sınıf kuralları üstün kalır. */
+.hv2 :where(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+.hv2 :where(img, video) {
+  display: revert;
+  max-width: revert;
+}
+.hv2 :where(button) {
+  cursor: revert;
+}
+
+/* Dar ekranda iki satıra düşen tanıtım cümlesi e-postanın üstüne binmesin. */
+@media screen and (max-width: 600px) {
+  .hv2 .footer__tagline {
+    translate: 0 -1.4em;
+  }
+  .hv2 .footer__middle {
+    translate: 0 -2.75rem;
+  }
+}
+
+/* Kaydırmayı Lenis durdurur. body'de kalan bir overflow: hidden (menü, preloader kilidi) proje kartlarının sticky yığılmasını bozar. */
+html.hv2-active body {
+  overflow: clip !important;
+}
+
+/* Site içi geçiş: yükleme ekranı yalnız siyah perde, çıkan sayfa siyaha kararır. */
+html[data-hv2-quick] .hv2 .loader__count,
+html[data-hv2-quick] .hv2 .loading-screen__logo-container {
+  opacity: 0;
+}
+.hv2.is-leaving-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  animation: hv2-leave 0.28s var(--ease-out) both;
+}
+@keyframes hv2-leave {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Kaydırma düğmesi akışta yer kaplamaz (sayfanın üstünde 30px boşluk bırakıyordu). */
+.hv2 > .scroll-down-btn {
+  position: fixed;
+}

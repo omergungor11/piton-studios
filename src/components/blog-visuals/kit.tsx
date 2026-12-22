@@ -14,6 +14,9 @@
 
 import { C, H, useArt, Lines } from '../service-visuals/kit';
 
+/** Sunucu ve tarayıcıda sin/cos son basamakta ayrışabilir; yuvarlanmazsa hydration uyarısı çıkar. */
+const rnd = (n: number) => Math.round(n * 1000) / 1000;
+
 export {
   W,
   H,
@@ -127,16 +130,16 @@ export function Clock({ cx, cy, r = 26, hand = 0.18, hot = false }: { cx: number
         return (
           <line
             key={i}
-            x1={cx + Math.cos(t) * (r - 5)}
-            y1={cy + Math.sin(t) * (r - 5)}
-            x2={cx + Math.cos(t) * (r - 2)}
-            y2={cy + Math.sin(t) * (r - 2)}
+            x1={rnd(cx + Math.cos(t) * (r - 5))}
+            y1={rnd(cy + Math.sin(t) * (r - 5))}
+            x2={rnd(cx + Math.cos(t) * (r - 2))}
+            y2={rnd(cy + Math.sin(t) * (r - 2))}
             stroke={C.faint}
             strokeWidth="1.2"
           />
         );
       })}
-      <line x1={cx} y1={cy} x2={cx + Math.cos(a) * (r - 8)} y2={cy + Math.sin(a) * (r - 8)} stroke={hot ? C.hot : C.ink} strokeWidth="1.8" strokeLinecap="round" />
+      <line x1={cx} y1={cy} x2={rnd(cx + Math.cos(a) * (r - 8))} y2={rnd(cy + Math.sin(a) * (r - 8))} stroke={hot ? C.hot : C.ink} strokeWidth="1.8" strokeLinecap="round" />
       <line x1={cx} y1={cy} x2={cx} y2={cy - r * 0.42} stroke={C.muted} strokeWidth="1.4" strokeLinecap="round" />
       <circle cx={cx} cy={cy} r="2" fill={hot ? C.hot : C.ink} />
     </g>
@@ -150,14 +153,14 @@ export function Gauge({ cx, cy, r = 54, value = 0.8 }: { cx: number; cy: number;
     const a0 = Math.PI * (1 + from);
     const a1 = Math.PI * (1 + to);
     const large = to - from > 0.5 ? 1 : 0;
-    return `M${cx + Math.cos(a0) * r},${cy + Math.sin(a0) * r} A${r},${r} 0 ${large} 1 ${cx + Math.cos(a1) * r},${cy + Math.sin(a1) * r}`;
+    return `M${rnd(cx + Math.cos(a0) * r)},${rnd(cy + Math.sin(a0) * r)} A${r},${r} 0 ${large} 1 ${rnd(cx + Math.cos(a1) * r)},${rnd(cy + Math.sin(a1) * r)}`;
   };
   const needle = Math.PI * (1 + value);
   return (
     <g fill="none" strokeLinecap="round">
       <path d={arc(0, 1)} stroke={C.faint} strokeWidth="10" />
       <path d={arc(0, value)} stroke={C.accent} strokeWidth="10" filter={`url(#${ids.glow})`} />
-      <line x1={cx} y1={cy} x2={cx + Math.cos(needle) * (r - 12)} y2={cy + Math.sin(needle) * (r - 12)} stroke={C.ink} strokeWidth="2.4" />
+      <line x1={cx} y1={cy} x2={rnd(cx + Math.cos(needle) * (r - 12))} y2={rnd(cy + Math.sin(needle) * (r - 12))} stroke={C.ink} strokeWidth="2.4" />
       <circle cx={cx} cy={cy} r="4.5" fill={C.ink} stroke={C.bg} strokeWidth="1.4" />
     </g>
   );

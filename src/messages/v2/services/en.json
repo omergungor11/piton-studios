@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "title": "From web to AI, everything at one table."
+  },
+  "list": {
+    "title": "{count} services, one team.",
+    "details": "View the service",
+    "label": "Service list"
+  },
+  "detail": {
+    "glance": "At a glance",
+    "scope": "What is included",
+    "tools": "Technology we use",
+    "works": "Work done with this service",
+    "worksLink": "View the project",
+    "next": "Next service",
+    "whyUs": "Why Piton?"
+  }
+}
+ 

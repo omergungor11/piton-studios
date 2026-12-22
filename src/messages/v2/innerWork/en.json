@@ -1,0 +1,59 @@
+{
+  "label": {
+    "project": "Project",
+    "screens": "Every screen",
+    "made": "What we built",
+    "result": "Outcome",
+    "facts": "Project facts",
+    "more": "More projects"
+  },
+  "screens1": "One site,",
+  "screens2": "every screen.",
+  "why": {
+    "client1": "What we built",
+    "client2": "for {client}.",
+    "own1": "No client brief,",
+    "own2": "our own work."
+  },
+  "made1": "From the problem",
+  "made2": "to the solution.",
+  "tech": "Technology",
+  "kind": "Type",
+  "tags": "Tags",
+  "similar": "Planning something similar?",
+  "samples": {
+    "nexos-investment": {
+      "line": "Listings, maps and investor offers in one system.",
+      "why1": "A ready-made theme wasn’t enough,",
+      "why2": "so we built the system from scratch.",
+      "whyText": "Nexos Investment manages a large number of projects and listings in Northern Cyprus. Its consultants were preparing a presentation by hand for every offer and updating listings separately in each language. What they needed was a single system shaped around their own workflow.",
+      "made1": "The system",
+      "made2": "behind the screen.",
+      "made": [
+        { "title": "Interactive map", "text": "Listings and projects are clustered on the map and open one by one as you zoom in.", "tags": ["Google Maps", "Leaflet"] },
+        { "title": "Automatic offers", "text": "A selected listing turns into a PDF or PowerPoint offer in a single step.", "tags": ["PDF", "PowerPoint"] },
+        { "title": "Five languages", "text": "Turkish, English, Russian, German and Persian content is managed from one panel.", "tags": ["TR · EN · RU", "DE · FA"] },
+        { "title": "Admin panel", "text": "Listings, projects and floor plans are arranged with drag and drop.", "tags": ["TipTap", "PostgreSQL"] },
+        { "title": "Works offline", "text": "The site installs on a phone like an app and still opens when the connection drops.", "tags": ["PWA", "Playwright"] }
+      ],
+      "result": "Automatic offers replaced hand-made presentations. Listings are updated in every language from one panel.",
+      "resultNote": "The company manages its listing data, map and investor offers from one system, under its own control."
+    },
+    "velair-experience": {
+      "line": "A private jet built in the browser that flies as you scroll.",
+      "why1": "No ready-made model,",
+      "why2": "we built the aircraft in code.",
+      "whyText": "VELAIR is our own concept work; there is no real client or aircraft maker behind it. Our goal was to combine the cloud transition, the opening cabin and the flight in a single scroll, without any purchased model or video.",
+      "made1": "One scroll,",
+      "made2": "six scenes.",
+      "made": [
+        { "title": "An aircraft made in code", "text": "The jet is not a downloaded file; its parts are generated and assembled in the browser.", "tags": ["Three.js", "Parametric model"] },
+        { "title": "One progress value", "text": "Camera, jet and clouds all move together, driven by the scroll position.", "tags": ["GSAP", "ScrollTrigger"] },
+        { "title": "Rests when idle", "text": "The scene is drawn only while you scroll, so it doesn’t strain the device while waiting.", "tags": ["React Three Fiber"] },
+        { "title": "Readable on any device", "text": "When 3D isn’t supported, images rendered from the same model take over.", "tags": ["Mobile framing", "Reduced motion"] }
+      ],
+      "result": "A live 3D experience that moves through six sections without a break.",
+      "resultNote": "Our own reference for three-dimensional storytelling and motion design."
+    }
+  }
+}

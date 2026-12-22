@@ -1,0 +1,268 @@
+/* site-v2 · 404 "Karanlıkta ara" (paket: about). Bütün seçiciler .v2 altında ve .v2-nf önekli. */
+
+.v2 .v2-nf {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--v2-bg);
+  color: var(--v2-fg);
+}
+/* Karanlıkta hafif çapraz ışık süzmesi (mock): sahneyi düz siyahtan ayırır. */
+.v2 .v2-nf::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(250, 250, 250, 0.06) 37%,
+    transparent 43%,
+    transparent 58%,
+    rgba(250, 250, 250, 0.04) 64%,
+    transparent 71%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.v2 .v2-nf__digits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.v2 .v2-nf__digits text {
+  font-family: var(--v2-font-display);
+  font-size: 620px;
+  font-weight: 700;
+  letter-spacing: -26px;
+}
+.v2 .v2-nf__digits--ghost text {
+  fill: none;
+  stroke: var(--v2-fg-faint);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+}
+.v2 .v2-nf__cover {
+  fill: var(--v2-bg);
+}
+
+/* Kürenin içi: proje duvarı yalnız rakamların içinden görünür, bağlantılar kürenin altında kalan yerde okunur. */
+.v2 .v2-nf__in {
+  position: absolute;
+  inset: 0;
+  background: var(--v2-bg);
+  clip-path: circle(0 at 60% 45%);
+}
+.v2 .v2-nf__wall {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.v2 .v2-nf__row {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: v2-nf-row 60s linear infinite;
+}
+.v2 .v2-nf__row:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 72s;
+}
+@keyframes v2-nf-row {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.v2 .v2-nf__shot {
+  display: block;
+  width: calc(17vh * 1.6);
+  height: 17vh;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 8px;
+}
+
+.v2 .v2-nf__links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .v2-nf__links li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+.v2 .v2-nf__links li:nth-child(1) { --x: 38%; --y: 15%; }
+.v2 .v2-nf__links li:nth-child(2) { --x: 9%; --y: 31%; }
+.v2 .v2-nf__links li:nth-child(3) { --x: 61%; --y: 22%; }
+.v2 .v2-nf__links li:nth-child(4) { --x: 79%; --y: 64%; }
+.v2 .v2-nf__links li:nth-child(5) { --x: 51%; --y: 79%; }
+.v2 .v2-nf__links li:nth-child(6) { --x: 17%; --y: 60%; }
+.v2 .v2-nf__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 6px;
+  color: var(--v2-fg);
+  font-family: var(--v2-font-display);
+  font-size: clamp(22px, 2.5vw, 40px);
+  letter-spacing: var(--v2-track-title);
+  text-decoration: none;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2 .v2-nf__links a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+}
+
+/* Cam küre: içte koyu kenar, sol üstte ışık. */
+.v2 .v2-nf__ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 70px rgba(0, 0, 0, 0.85),
+    inset 12px 16px 34px rgba(255, 255, 255, 0.22),
+    inset -10px -14px 30px rgba(255, 255, 255, 0.1),
+    0 0 110px rgba(255, 255, 255, 0.07);
+  will-change: transform;
+}
+
+.v2 .v2-nf__foot {
+  position: absolute;
+  inset: auto var(--v2-gutter) var(--v2-inset);
+  z-index: 2;
+  display: grid;
+  gap: 20px;
+  pointer-events: none;
+}
+.v2 .v2-nf__foot :is(a, nav) {
+  pointer-events: auto;
+}
+.v2 .v2-nf__title {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(30px, 3.5vw, 54px);
+  line-height: 1.02;
+  letter-spacing: var(--v2-track-heading);
+}
+.v2 .v2-nf__title--coarse,
+.v2 .v2-nf__title--still {
+  display: none;
+}
+.v2 .v2-nf__list {
+  display: none;
+}
+.v2 .v2-nf__list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v2 .v2-nf__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  min-height: 24px;
+  color: var(--v2-fg-muted);
+  font-size: var(--v2-t-small);
+}
+.v2 .v2-nf__bar p {
+  margin: 0;
+}
+.v2 .v2-nf__hint {
+  color: var(--v2-fg);
+  font-family: var(--v2-font-display);
+  font-size: var(--v2-t-body);
+}
+.v2 .v2-nf__hint .v2-link {
+  background-size: 100% 1px;
+  min-height: 44px;
+}
+
+/* Dokunmatik: küre tutulup sürüklenir, bağlantılar alttaki açık listede. */
+@media (pointer: coarse) {
+  .v2 .v2-nf__ball {
+    pointer-events: auto;
+    touch-action: none;
+  }
+  .v2 .v2-nf__title--fine {
+    display: none;
+  }
+  .v2 .v2-nf__title--coarse {
+    display: inline;
+  }
+  .v2 .v2-nf__list {
+    display: block;
+  }
+}
+
+@media (max-width: 699px) {
+  .v2 .v2-nf__links li:nth-child(1) { --x: 8%; --y: 17%; }
+  .v2 .v2-nf__links li:nth-child(2) { --x: 52%; --y: 15%; }
+  .v2 .v2-nf__links li:nth-child(3) { --x: 6%; --y: 31%; }
+  .v2 .v2-nf__links li:nth-child(4) { --x: 56%; --y: 29%; }
+  .v2 .v2-nf__links li:nth-child(5) { --x: 12%; --y: 44%; }
+  .v2 .v2-nf__links li:nth-child(6) { --x: 54%; --y: 43%; }
+  .v2 .v2-nf__shot {
+    width: calc(11vh * 1.6);
+    height: 11vh;
+  }
+  .v2 .v2-nf__wall {
+    justify-content: flex-start;
+    padding-top: 12vh;
+  }
+  .v2 .v2-nf__digits {
+    height: 62%;
+  }
+  .v2 .v2-nf__title {
+    font-size: 30px;
+  }
+}
+
+/* Hareket azaltma: küre yok, duvar durur, kırpma kalkar; bağlantılar ve rakamlar sabit ve tam görünür. */
+@media (prefers-reduced-motion: reduce) {
+  .v2 .v2-nf__in {
+    clip-path: none !important;
+  }
+  .v2 .v2-nf__row {
+    animation: none;
+  }
+  .v2 .v2-nf__ball {
+    display: none;
+  }
+  /* Işık yok: başlık ışığı anlatmaz, bağlantılar görüntülerin üstünde zeminle okunur. */
+  .v2 .v2-nf__title > span {
+    display: none;
+  }
+  .v2 .v2-nf__title > .v2-nf__title--still {
+    display: inline;
+  }
+  .v2 .v2-nf__links a {
+    padding: 0 14px;
+    background: rgba(10, 10, 10, 0.78);
+    text-shadow: none;
+  }
+}

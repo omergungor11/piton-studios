@@ -21,6 +21,18 @@ export const routing = defineRouting({
       en: '/projects-v2',
       ru: '/proekty-v2',
     },
+    // Ana sayfa V2 (dev-only prototip, app/[locale]/v2): tum dillerde ayni yol; sitemap/nav/llms.txt'te yok.
+    '/v2': {
+      tr: '/v2',
+      en: '/v2',
+      ru: '/v2',
+    },
+    // site-v2 parça vitrini (dev-only, app/[locale]/v2-kit): tüm dillerde aynı yol; sitemap/nav'da yok.
+    '/v2-kit': {
+      tr: '/v2-kit',
+      en: '/v2-kit',
+      ru: '/v2-kit',
+    },
     '/projects/[slug]': {
       tr: '/projeler/[slug]',
       en: '/projects/[slug]',

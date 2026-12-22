@@ -1,0 +1,21 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Hakkımızda hero · arka plan yönleri</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../../src/components/home-v2/fonts/Outfit-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Outfit;src:url(../../../src/components/home-v2/fonts/Outfit-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02AF}
+body{margin:0;background:#0b0b0b;color:#f4f2ee;font:17px/1.55 Outfit,system-ui,sans-serif}
+header{padding:56px 40px 24px;max-width:1100px}h1{font-size:64px;font-weight:400;letter-spacing:-.03em;line-height:1;margin:0 0 16px}
+header p{color:#a9a6a0;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:28px 40px 72px}
+figure{margin:0}img{width:100%;display:block;border-radius:12px;border:1px solid #2a2a2a}
+.k{color:#B71727;letter-spacing:.14em;font-size:13px;margin:16px 0 4px}h2{font-size:30px;font-weight:400;margin:0 0 8px;letter-spacing:-.02em}
+figcaption p{color:#c9c6c0;margin:0 0 6px}.n{color:#8a8782;font-size:14px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Hakkımızda · hero arka planı</h1><p>Üç yön canlı sayfaya geçici katman olarak yerleştirilip çekildi (motor, ipek zemin ve metin gerçek). Seçilen yön kodla kurulur, hareket agent'ının sayma/giriş efektleriyle birleşir.</p></header>
+<div class="grid" style="grid-template-columns:1fr;max-width:1500px"><figure><a href="ab.jpeg" target="_blank"><img src="ab.jpeg"></a><figcaption><p class="k">A + B · SEÇİLEN YÖN TASLAĞI</p><h2>Ekran duvarı + büyüme grafiği</h2><p>Sağ üstte proje ekranları soluk ve gri akar. Başlık ile metin arasında yıllara göre proje grafiği durur: yumuşak eğri, her yılın sayısı, son yıl kırmızı ve vurgulu. Sayılar portfolyodan hesaplanır, proje eklenince grafik kendiliğinden güncellenir.</p><p class="n">Kodda: grafik yazıları sitenin Outfit fontuyla çıkar (taslakta yedek font görünüyor). Hareket: açılışta eğri soldan sağa çizilir, noktalar sırayla belirir, dört rakamın saymasıyla aynı anda biter; duvar çok yavaş akar.</p></figcaption></figure></div>
+<div class="grid">
+<figure><a href="simdi.jpeg" target="_blank"><img src="simdi.jpeg"></a><figcaption><p class="k">ŞİMDİ</p><h2>Sade ipek zemin</h2><p>Başlık, metin, dört rakam. Zemin yalnız anasayfanın ipek dokusu.</p></figcaption></figure>
+<figure><a href="a.jpeg" target="_blank"><img src="a.jpeg"></a><figcaption><p class="k">A · EKRAN DUVARI</p><h2>Projeler arkada akar</h2><p>Sağ üst köşeden gerçek proje ekranları eğik sütunlarda yavaşça akar, gri ve soluk; metne doğru ipeğe karışır. Anasayfa küresindeki ve projeler galerisindeki beğenilen duvarın sakin bir kuzeni.</p><p class="n">Hareket: sütunlar sürekli, çok yavaş kayar. Risk: proje görsellerini ilk ekranda üçüncü kez görmek.</p></figcaption></figure>
+<figure><a href="b.jpeg" target="_blank"><img src="b.jpeg"></a><figcaption><p class="k">B · 68 ÇİZGİ</p><h2>Büyüme, veriden çizilmiş</h2><p>Her proje bir ince çizgi, yıl yıl dizili: 2021'de 3, 2026'da 34. En son iş kırmızı. Başlıktaki "2021'den beri" cümlesinin görsel kanıtı; tamamen portfolyodan hesaplanır, proje eklenince kendiliğinden büyür.</p><p class="n">Hareket: sayfa açılınca çizgiler soldan sağa sırayla yükselir; rakamların sayması ile aynı anda biter.</p></figcaption></figure>
+<figure><a href="c.jpeg" target="_blank"><img src="c.jpeg"></a><figcaption><p class="k">C · DEV YIL</p><h2>2021, kabartma gibi</h2><p>Kuruluş yılı dev, yalnız çizgisi olan rakamlarla başlık ile metin arasındaki boşluğu doldurur. Tipografik, en sakin seçenek.</p><p class="n">Hareket: çizgi kendini çizer (stroke açılır) ya da kaydırınca hafif parallax.</p></figcaption></figure>
+</div></body></html>

@@ -2,21 +2,17 @@ import type { ComponentProps } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/components/navigation/intent-link';
 import type { Href } from '@/lib/seo';
-import styles from './blog-pagination.module.css';
 
 type LinkHref = ComponentProps<typeof Link>['href'];
 
 type Props = {
   page: number;
   totalPages: number;
-  /** Sayfa numarasindan href uretir — blog listesi ve etiket listesi farkli rotalar kullanir. */
+  /** Sayfa numarasından href üretir; blog listesi ve konu listesi farklı rotalar kullanır. */
   hrefFor: (page: number) => Href;
 };
 
-/**
- * Gosterilecek sayfa numaralari: her zaman ilk, son, aktif ve komsulari;
- * aradaki boskuklar '…' ile isaretlenir. 7'den az sayfada hepsi listelenir.
- */
+/** Her zaman ilk, son, aktif ve komşu sayfalar; aradaki boşluklar '…' ile işaretlenir. */
 function pageWindow(page: number, total: number): (number | 'gap')[] {
   const wanted = new Set<number>([1, total, page - 1, page, page + 1]);
   if (page <= 3) [2, 3].forEach((n) => wanted.add(n));
@@ -37,48 +33,38 @@ function pageWindow(page: number, total: number): (number | 'gap')[] {
 export default async function BlogPagination({ page, totalPages, hrefFor }: Props) {
   if (totalPages <= 1) return null;
 
-  const t = await getTranslations('blog');
+  const t = await getTranslations('v2Blog');
   const items = pageWindow(page, totalPages);
-  // seo.Href parametre tipleri gevsek (Record<string, any>); Link'in kesin birlesim tipine cevriliyor.
+  // seo.Href parametre tipleri gevşek; Link'in kesin birleşim tipine çevriliyor.
   const href = (n: number) => hrefFor(n) as LinkHref;
 
   return (
-    <nav className={styles.nav} aria-label={t('pagination.label')}>
-      <ul className={styles.list}>
+    <nav className="v2-blog-pager" aria-label={t('pagination.label')}>
+      <ul className="v2-blog-pager__list">
         {page > 1 && (
-          <li className={styles.item}>
-            <Link
-              href={href(page - 1)}
-              rel="prev"
-              className={`${styles.link} ${styles.edge}`}
-              data-cursor="hover"
-            >
-              <span aria-hidden="true">←</span> <span>{t('pagination.prev')}</span>
+          <li>
+            <Link href={href(page - 1)} rel="prev" className="v2-blog-pager__link v2-blog-pager__link--edge">
+              <span aria-hidden="true">←</span> {t('pagination.prev')}
             </Link>
           </li>
         )}
 
         {items.map((item, i) =>
           item === 'gap' ? (
-            <li key={`gap-${i}`} className={styles.item}>
-              <span className={styles.gap} aria-hidden="true">
+            <li key={`gap-${i}`}>
+              <span className="v2-blog-pager__gap" aria-hidden="true">
                 …
               </span>
             </li>
           ) : item === page ? (
-            <li key={item} className={styles.item}>
-              <span className={styles.current} aria-current="page">
+            <li key={item}>
+              <span className="v2-blog-pager__current" aria-current="page">
                 {item}
               </span>
             </li>
           ) : (
-            <li key={item} className={styles.item}>
-              <Link
-                href={href(item)}
-                className={styles.link}
-                aria-label={t('pagination.goToPage', { page: item })}
-                data-cursor="hover"
-              >
+            <li key={item}>
+              <Link href={href(item)} className="v2-blog-pager__link" aria-label={t('pagination.goToPage', { page: item })}>
                 {item}
               </Link>
             </li>
@@ -86,22 +72,14 @@ export default async function BlogPagination({ page, totalPages, hrefFor }: Prop
         )}
 
         {page < totalPages && (
-          <li className={styles.item}>
-            <Link
-              href={href(page + 1)}
-              rel="next"
-              className={`${styles.link} ${styles.edge}`}
-              data-cursor="hover"
-            >
-              <span>{t('pagination.next')}</span> <span aria-hidden="true">→</span>
+          <li>
+            <Link href={href(page + 1)} rel="next" className="v2-blog-pager__link v2-blog-pager__link--edge">
+              {t('pagination.next')} <span aria-hidden="true">→</span>
             </Link>
           </li>
         )}
       </ul>
-
-      <p className={styles.status} aria-live="off">
-        {t('pagination.status', { page, total: totalPages })}
-      </p>
+      <p className="v2-blog-pager__status v2-muted">{t('pagination.status', { page, total: totalPages })}</p>
     </nav>
   );
 }

@@ -1,0 +1,14 @@
+{
+  "paket": "projeler",
+  "ozet": "Proje detayında kapaktan sonraki künye bölümü çıplak, hizasız bir blok olarak duruyordu; hizmetler listesindeki çizgili satır diline çevrildi, ilgili çözümler de okla biten satırlar oldu. Projeler sayfasındaki dizine numara ve hover okları eklendi. Görüntüsü olmayan projede künye artık büyük başlıklı, tam genişlikte tasarlanmış bir bölüm.",
+  "bulgular": [
+    { "sayfa": "/tr/projeler", "baslik": "Proje dizini satırları", "sorun": "Dizin satırları çıplak metindi: anasayfadaki hizmet listesindeki gibi numara, ok ve hover durumu yoktu.", "cozum": "Her satıra sıra numarası ve sonda hover'da kayarak beliren ok eklendi; satır aralığı ve alt çizgi anasayfa listesine yaklaştırıldı. Galeriye dokunulmadı.", "once": "01-dizin-once.jpeg", "sonra": "01-dizin-sonra.jpeg" },
+    { "sayfa": "/tr/projeler/nexos-investment", "baslik": "Künye ve ilgili çözümler", "sorun": "Müşteri, yıl, tür üç sütunda duruyordu ve sütunlar sayfanın 4/8 ızgarasına hizalı değildi; ilgili çözümler altta düzensiz uzunlukta, boşlukla ayrılmış çıplak bağlantılardı.", "cozum": "Künye, hizmet listesi gibi çizgili satırlara çevrildi (anahtar solda, değer anasayfanın liste sütunuyla aynı hizada). İlgili çözümler okla biten tam genişlik satırlar oldu.", "once": "03-nexos-kunye-once.jpeg", "sonra": "03-nexos-kunye-sonra.jpeg" },
+    { "sayfa": "/tr/projeler/boon-fresh", "baslik": "Ekran görüntüsü olmayan proje: künye", "sorun": "Görüntüsü olmayan projede künye başlıksız, tek satırlık bir şerit olarak koyu zeminde duruyor, altında büyük boş alan kalıyordu; etiketler küçük başlıksız bir satırdı.", "cozum": "Görünür büyük 'Künye' başlığı eklendi; müşteri, yıl, tür, iş birliği, etiketler ve ilgili çözümler tam genişlikte, aynı çizgili satır düzenine alındı.", "once": "05-boon-kunye-once.jpeg", "sonra": "05-boon-kunye-sonra.jpeg" }
+  ],
+  "karar_bekleyen": [
+    "VELAIR projesinde künyede 'Müşteri: VELAIR' yazıyor ama metin gerçek müşteri olmadığını söylüyor. Veri (src/lib/data.ts'te client alanı) değiştirilmedi; satırı kaldırmak mı, 'Kendi konseptimiz' mi yazmak mı karar verilmeli.",
+    "İlgili çözüm sayısı 6'ya çıkınca künye uzuyor (Nexos). İstenirse ilk 4 çözümle sınırlanabilir."
+  ],
+  "ana_oturuma": []
+}

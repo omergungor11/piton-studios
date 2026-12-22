@@ -1,0 +1,9 @@
+{
+  "caption": "PWA mı, native uygulama mı?\n\nDoğru soru hangisinin daha iyi olduğu değil, ürününüzün hangi donanım erişimine gerçekten ihtiyaç duyduğu.\n\nBluetooth, NFC, gelişmiş kamera ya da arka planda sürekli konum gerekiyorsa native. Değilse PWA ile başlayıp gerçek talep görününce native'e geçmek makul bir sıra.\n\nProjenizi anlatın: hi@pitonstudios.com",
+  "alt": [
+    "Siyah zeminde dağılan, üçgenlere ayrılan küre sağda kenardan taşıyor. Altında 'PWA mı, native uygulama mı?' başlığı.",
+    "Karar ağacı: Bluetooth, NFC, gelişmiş kamera ya da arka plan konum gerekiyor mu? Evet ise native uygulama. Hayır ise ağır grafik işleme ya da mağazada 'gerçek uygulama' olmak şart mı? Evet ise native. Hayır ise PWA ile başlayın: tek kod tabanı, mağaza onayı beklemeden güncelleme. Dolu nokta PWA, boş halka native.",
+    "'Hangi tarafa düştüğünüzü birlikte görelim.' başlığı, altında hi@pitonstudios.com ve pitonstudios.com. Altta dağılan kürenin üst kısmı.",
+    "Story: sağ üstte dağılan küre ve 'PWA mı, native uygulama mı?' başlığı."
+  ]
+}

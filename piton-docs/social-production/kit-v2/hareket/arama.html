@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hareket · Arama (satır 04)</title>
+<link rel="stylesheet" href="../satir-01-v2/base.css">
+<style>
+  html, body { background: #000; } body { display: block; padding: 0; }
+  .layer { position: absolute; inset: 0; }
+  .copy { position: absolute; left: var(--x); right: var(--x); z-index: 3; }
+  .copy p { margin-top: 26px; max-width: 30ch; }
+  #tri { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 9; }
+  .scene { will-change: transform; }
+
+  /* A: kanca */
+  #A .scene { transform-origin: 540px 672px; object-position: 50% 40%; -webkit-mask-image: linear-gradient(to bottom,#000 80%,transparent); }
+  #A .copy, #C .copy { bottom: calc(var(--bottom) + 92px); }
+  .story #A .scene { inset: 0 auto auto 0; width: 1080px; height: 1350px; object-fit: fill; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%); }
+  .story #A .copy, .story #C .copy { bottom: 520px; }
+
+  /* B: iki sütunlu karşılaştırma (1080×1350 kompozisyon, story'de dikeyde ortalanır) */
+  #B .frame { position: absolute; left: 0; top: var(--oy); width: 1080px; height: 1350px; }
+  #B .board { position: absolute; inset: 0; transform-origin: 540px 560px; }
+  #B svg { position: absolute; inset: 0; width: 1080px; height: 1350px; z-index: 2; overflow: visible; }
+  #B .card { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+  #B .bar { fill: rgba(244,242,238,.16); } #B .bar.hi { fill: rgba(244,242,238,.62); } #B .bar.ans { fill: rgba(244,242,238,.46); }
+  #B .sep { stroke: var(--hair); stroke-width: 1.5; fill: none; }
+  #B .chip { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+  #B .mk { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+  #B .you { fill: var(--red); }
+  #B .hd { position: absolute; top: 150px; z-index: 3; }
+  #B .hd.l { left: var(--x); } #B .hd.r { left: 560px; }
+  #B .cap { position: absolute; top: 926px; width: 380px; z-index: 3; color: var(--ink-2); }
+  #B .cap.l { left: 98px; } #B .cap.r { left: 560px; }
+  #B .siz { position: absolute; right: 154px; top: 689px; z-index: 3; color: var(--ink); }
+  #B .head { bottom: 156px; }
+  .story #B .frame { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 100%); }
+
+  /* C: kapanış */
+  #C .scene { transform-origin: 0 0; width: 1080px; height: 1350px; object-fit: fill; inset: 0 auto auto 0; }
+  #C .top { position: absolute; inset: 0 0 auto 0; height: 240px; background: linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,0)); z-index: 2; }
+  #C .veil-bottom { background: linear-gradient(to bottom, rgba(0,0,0,0) 38%, rgba(0,0,0,.85) 66%, #000 100%); }
+  #C .copy p { max-width: 36ch; }
+  #C .copy p b { font-weight: 400; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="post" id="stage">
+  <div class="layer" id="A">
+    <img class="scene" id="As" src="../satir-01-v2/assets/eksik-feed.jpg" alt="">
+    <div class="veil-bottom"></div>
+    <div class="copy">
+      <h1 class="t-display" id="Ah">Müşteriniz artık<br>yapay zekâya<br>da soruyor.</h1>
+      <p class="t-body dim" id="Ap">Soru aynı, cevabın geldiği yer değişti.</p>
+    </div>
+  </div>
+
+  <div class="layer" id="B">
+    <div class="frame">
+      <div class="board" id="board">
+        <svg viewBox="0 0 1080 1350" aria-hidden="true" id="svg">
+          <rect class="card" id="cardL" x="98" y="220" width="422" height="680" rx="14"/>
+          <rect class="card" id="cardR" x="560" y="220" width="422" height="680" rx="14"/>
+        </svg>
+        <span class="siz t-note" id="siz">siz</span>
+        <div class="hd l t-h3" id="hdL">Klasik arama</div><div class="hd r t-h3" id="hdR">Yapay zekâ cevabı</div>
+        <div class="cap l t-small" id="capL">Bağlantı listesi: sıra yarışı.</div>
+        <div class="cap r t-small" id="capR">Tek cevap: kaynak seçimi. Kırmızı nokta: kaynak olarak siz.</div>
+      </div>
+      <div class="copy head"><h2 class="t-h2" id="Bh">Listede yer aramak yerine,<br>cevabın kaynağı olmak.</h2></div>
+    </div>
+  </div>
+
+  <div class="layer" id="C">
+    <img class="scene" id="Cs" src="../sahne-assets/ufuk-isaret-feed.jpg" alt="">
+    <div class="veil-bottom"></div><div class="top"></div>
+    <div class="copy">
+      <h2 class="t-display" id="Ch">GEO, SEO'nun<br>yerine geçmez,<br>üstüne eklenir.</h2>
+      <p class="t-body dim" id="Cp">Sitenize birlikte bakalım · <b>hi@pitonstudios.com</b></p>
+    </div>
+  </div>
+
+  <canvas id="tri"></canvas>
+  <img class="wordmark" id="wm" src="../satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="foot" id="ft"><span class="no">04</span><span>Arama</span></div>
+  <div id="fade"></div>
+</div>
+
+<script type="module">
+  import { p, out, inOut, lerp, lines, reveal, fill, prep, draw, rise, pop, triangles } from "./motor.js";
+  const q = new URLSearchParams(location.search);
+  const W = 1080, H = +(q.get("h") || 1920), STORY = H > 1500;
+  const stage = document.getElementById("stage"); if (STORY) stage.classList.add("story");
+  stage.style.setProperty("--oy", (STORY ? 250 : 0) + "px");
+  if (STORY) stage.style.setProperty("--bottom", "400px");
+  const tri = document.getElementById("tri"); tri.width = W; tri.height = H;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+
+  // Sahne B şeması: durağan karedeki geometri birebir, ama öğe öğe kurulur
+  const NS = "http://www.w3.org/2000/svg", svg = $("#svg");
+  const el = (n, a, parent = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); parent.append(e); return e; };
+  const grow = (e) => { e.style.transformBox = "fill-box"; e.style.transformOrigin = "left center"; e.style.transform = "scaleX(0)"; return e; };
+  const SK = [[110,300,360,250],[140,260,360,300],[100,330,340,210],[130,280,360,270],[120,310,350,230],[110,290,340,260]];
+  const gL = el("g", {});
+  const rows = SK.map((r, i) => {
+    const g = el("g", { transform: `translate(0,${i * 106})` }, gL);
+    return [[252, 8, r[0], "bar"], [276, 12, r[1], "bar hi"], [304, 8, r[2], "bar"], [324, 8, r[3], "bar"]]
+      .map(([y, h, w, c]) => grow(el("rect", { class: c, x: 126, y, width: w, height: h, rx: h / 2 }, g)));
+  });
+  const ans = [366,340,366,300,352,330,220].map((w, i) => grow(el("rect", { class: "bar ans", x: 588, y: 256 + 30 * i, width: w, height: 9, rx: 4.5 })));
+  const sep = prep(el("line", { class: "sep", x1: 588, y1: 500, x2: 954, y2: 500 }));
+  const chips = [[560, "mk", 190, "bar"], [664, "you", 150, "bar hi"], [768, "mk", 210, "bar"]].map(([y, cl, w, bc]) => {
+    const rect = prep(el("rect", { class: "chip", x: 588, y, width: 366, height: 72, rx: 12 }));
+    const g = el("g", {}); const dot = el("circle", { class: cl, cx: 620, cy: y + 36, r: 9 }, g); const bar = grow(el("rect", { class: bc, x: 650, y: y + 32, width: w, height: 8, rx: 4 }, g));
+    return { rect, dot, bar, you: cl === "you" };
+  });
+  const cardL = prep($("#cardL")), cardR = prep($("#cardR"));
+
+  await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  const AhL = lines($("#Ah")), BhL = lines($("#Bh")), ChL = lines($("#Ch"));
+  const AhW = $$("#Ah .w"), BhW = $$("#Bh .w"), ChW = $$("#Ch .w");
+
+  const T = { AB: 3.3, B: 3.9, BC: 13.3, C: 13.9, END: 17.3 };
+  window.DUR = T.END;
+  const set = (e, x) => e.style.transform = `scaleX(${out(x)})`;
+  window.frame = (t) => {
+    $("#A").style.visibility = t < T.B ? "visible" : "hidden";
+    $("#B").style.visibility = t >= T.B && t < T.C ? "visible" : "hidden";
+    $("#C").style.visibility = t >= T.C ? "visible" : "hidden";
+
+    let open = 1, ox = 0.5, oy = 0.42;
+    if (t < 0.9) open = inOut(p(t, 0, 0.9));
+    else if (t >= T.AB && t < T.B) open = 1 - inOut(p(t, T.AB, T.B - T.AB));
+    else if (t >= T.B && t < T.B + 0.8) open = inOut(p(t, T.B, 0.8));
+    else if (t >= T.BC && t < T.C) { open = 1 - inOut(p(t, T.BC, T.C - T.BC)); oy = 0.5; }
+    else if (t >= T.C && t < T.C + 0.8) { open = inOut(p(t, T.C, 0.8)); oy = 0.3; }
+    triangles(tri, open, { size: 108, ox, oy });
+
+    $("#wm").style.opacity = out(p(t, 0.3, 0.8));
+    $("#ft").style.opacity = out(p(t, 0.6, 0.8));
+
+    // A · kanca
+    const a = p(t, 0, T.B);
+    $("#As").style.transform = STORY
+      ? `translateY(${lerp(-60, -90, a)}px) scale(${lerp(1.05, 1.12, a)})`
+      : `translateY(${lerp(-135, -155, a)}px) scale(${lerp(1, 1.07, a)})`;
+    reveal(AhL, t, 0.55);
+    fill(AhW, t, 1.25, { step: 0.16 });
+    rise($("#Ap"), p(t, 2.1, 0.8));
+
+    // B · karşılaştırma
+    const b = t - T.B;
+    $("#board").style.transform = `scale(${lerp(1, 1.035, p(t, T.B, T.C - T.B))})`;
+    rise($("#hdL"), p(b, 0.35, 0.7), 16);
+    draw(cardL, inOut(p(b, 0.45, 0.9)));
+    rows.forEach((r, i) => r.forEach((bar, j) => set(bar, p(b, 0.85 + i * 0.26 + j * 0.05, 0.42))));
+    rise($("#capL"), p(b, 2.7, 0.7), 12);
+    rise($("#hdR"), p(b, 2.85, 0.7), 16);
+    draw(cardR, inOut(p(b, 2.95, 0.9)));
+    ans.forEach((bar, i) => set(bar, p(b, 3.45 + i * 0.2, 0.42)));
+    draw(sep, inOut(p(b, 4.6, 0.4)));
+    chips.forEach((c, i) => {
+      const s = 4.95 + i * 0.35;
+      draw(c.rect, inOut(p(b, s, 0.5)));
+      const x = p(b, s + 0.3, 0.4);
+      if (c.you) pop(c.dot, p(b, 5.5, 0.5)); else { c.dot.style.opacity = out(x); }
+      set(c.bar, p(b, s + 0.35, 0.45));
+    });
+    const hl = 1 - 0.65 * out(p(b, 5.5, 0.6));              // kırmızı nokta gelince sol sütun kısılır
+    gL.style.opacity = hl; $("#hdL").style.opacity = hl * out(p(b, 0.35, 0.7)); $("#capL").style.opacity = hl * out(p(b, 2.7, 0.7)); cardL.style.opacity = hl * (p(b, 0.45, 0.9) > 0 ? 1 : 0);
+    $("#siz").style.opacity = out(p(b, 5.8, 0.5));
+    rise($("#capR"), p(b, 6.0, 0.7), 12);
+    reveal(BhL, t, T.B + 6.2);
+    fill(BhW, t, T.B + 6.5, { step: 0.09 });
+
+    // C · kapanış
+    const c = p(t, T.C, T.END - T.C);
+    $("#Cs").style.transform = STORY
+      ? `translate(${lerp(-758, -790, c)}px,${lerp(-960, -1010, c)}px) scale(${lerp(2.2, 2.3, c)})`
+      : `translate(${lerp(-758, -790, c)}px,${lerp(-1068, -1105, c)}px) scale(${lerp(2.2, 2.3, c)})`;
+    reveal(ChL, t, T.C + 0.45, { stagger: 0.12 });
+    fill(ChW, t, T.C + 0.8, { step: 0.15 });
+    rise($("#Cp"), p(t, T.C + 1.4, 0.8));
+    $("#fade").style.opacity = inOut(p(t, T.END - 0.7, 0.7));
+  };
+  window.frame(+(q.get("t") || 8));
+</script>
+</body>
+</html>

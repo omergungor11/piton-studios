@@ -15,9 +15,9 @@ import {
   faqJsonLd,
 } from '@/lib/seo';
 import type { Locale } from '@/lib/site';
-import FaqPageClient, { type FaqPostLink } from './page-client';
+import FaqPage, { type FaqPostLink } from '@/components/home-v2/inner/faq-page';
 
-const NAMESPACES = ['faqPage', 'faqItems', 'servicesList', 'common'] as const;
+const NAMESPACES = ['faqPage', 'faqItems', 'servicesList', 'common', 'homeV2', 'v2Inner', 'v2InnerPages'] as const;
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function FaqPage({ params }: Props) {
+export default async function Page({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
@@ -87,7 +87,7 @@ export default async function FaqPage({ params }: Props) {
           },
         ]}
       />
-      <FaqPageClient postLinks={postLinks} />
+      <FaqPage postLinks={postLinks} />
     </NextIntlClientProvider>
   );
 }

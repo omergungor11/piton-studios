@@ -24,7 +24,7 @@ const s = (
 
 export const SOLUTIONS: Solution[] = [
   s("real-estate-listing-software", "web-app", "real-estate", { workSlugs: ["nexos-investment", "emlak-sync"], faqIds: ["tech-stack", "automation-tools", "website-cost", "multilingual"], blogKeys: ["website-cost", "multilingual-site", "nextjs-vs-wordpress"] }),
-  s("transfer-booking-system", "web-app", "transportation", { workSlugs: ["jet-transfer-cyprus", "aydin-transfer", "kibris-lefkosa-taksi", "kardesler-taxi", "welcome-pickups"], faqIds: ["tech-stack", "website-cost", "mobile-responsive", "project-timeline"], blogKeys: ["fast-website", "website-cost"] }),
+  s("transfer-booking-system", "web-app", "transportation", { workSlugs: ["jet-transfer-cyprus", "kibris-lefkosa-taksi", "kardesler-taxi", "welcome-pickups"], faqIds: ["tech-stack", "website-cost", "mobile-responsive", "project-timeline"], blogKeys: ["fast-website", "website-cost"] }),
   s("hotel-booking-website", "web-design", "tourism", { workSlugs: ["sammys-hotel"], faqIds: ["multilingual", "website-cost", "seo-included", "project-timeline"], blogKeys: ["website-cost", "fast-website"] }),
   s("ecommerce-automation", "automation", "e-commerce", { workSlugs: ["ambalaj-cini", "emlak-sync"], faqIds: ["marketplace-integration", "automation-tools", "ai-automation-cost", "website-cost"], blogKeys: ["ai-automation-roi", "ecommerce-cro"] }),
   s("restaurant-google-ads", "google-ads", "restaurant", { workSlugs: ["boon-fresh", "virginia-ice-cream"], faqIds: ["google-ads-vs-seo", "website-cost", "mobile-responsive", "seo-included"], blogKeys: ["fast-website", "website-cost"] }),
@@ -43,7 +43,7 @@ export const SOLUTIONS: Solution[] = [
   s("manufacturing-erp", "erp-crm", "industry", { workSlugs: ["fur-crm", "ambalaj-cini"], faqIds: ["tech-stack", "automation-tools", "website-cost", "who-owns-the-code"], blogKeys: ["ai-automation-roi", "website-cost"] }),
   s("b2b-dealer-portal", "ecommerce", "industry", { workSlugs: ["fur-crm", "ambalaj-cini"], faqIds: ["ecommerce-platform", "payment-integration", "marketplace-integration", "website-cost"], blogKeys: ["shopify-vs-custom-ecommerce", "b2b-landing-page-lead-generation"] }),
   s("restaurant-qr-ordering", "custom-software", "restaurant", { workSlugs: ["boon-fresh", "ambalaj-cini"], faqIds: ["website-cost", "mobile-responsive", "tech-stack", "project-timeline"], blogKeys: ["fast-website", "website-cost"] }),
-  s("transfer-driver-app", "mobile-app", "transportation", { workSlugs: ["jet-transfer-cyprus", "aydin-transfer", "welcome-pickups"], faqIds: ["native-vs-pwa", "app-store-publishing", "mobile-responsive", "website-cost"], blogKeys: ["pwa-vs-native-app", "website-cost"] }),
+  s("transfer-driver-app", "mobile-app", "transportation", { workSlugs: ["jet-transfer-cyprus", "welcome-pickups"], faqIds: ["native-vs-pwa", "app-store-publishing", "mobile-responsive", "website-cost"], blogKeys: ["pwa-vs-native-app", "website-cost"] }),
   s("ecommerce-meta-ads", "meta-ads", "e-commerce", { workSlugs: ["ambalaj-cini"], faqIds: ["google-ads-vs-seo", "conversion-optimization", "website-cost", "ecommerce-platform"], blogKeys: ["ecommerce-cro", "google-ads-vs-seo"] }),
 ];
 

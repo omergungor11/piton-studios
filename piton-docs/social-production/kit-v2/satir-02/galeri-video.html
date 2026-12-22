@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Satır 02 · Kayan proje galerisi</title>
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; overflow: hidden; background: #000; color: #f4f2ee; -webkit-font-smoothing: antialiased; }
+  .rows { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; gap: 22px; }
+  .row { display: flex; gap: 22px; height: var(--rh); will-change: transform; }
+  .card { flex: none; height: var(--rh); border-radius: 12px; overflow: hidden; background: #0e0e0f; box-shadow: inset 0 0 0 1px rgba(244,242,238,.10); }
+  .card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .d { width: calc(var(--rh) * 16 / 9); } .m { width: calc(var(--rh) * .467); }
+  .lockup { position: absolute; left: var(--x); height: 50px; }
+  .cap { position: absolute; left: var(--x); right: var(--x); font: 400 28px/1.35 Inter, sans-serif; color: rgba(244,242,238,.68); }
+  .cap b { display: block; font: 300 72px/1.05 Outfit; letter-spacing: -.03em; color: #f4f2ee; margin-bottom: 14px; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style></head>
+<body>
+<div id="stage">
+  <img class="lockup" src="assets/piton-yatay-beyaz.svg" alt="piton">
+  <div class="rows" id="rows"></div>
+  <div class="cap"><b>Seçilmiş işler</b>Web siteleri, e-ticaret ve uygulamalar.</div>
+  <div id="fade"></div>
+</div>
+<script>
+  // URL: ?w=1080&h=1920  — kareler window.frame(t) ile belirlenimli çizilir.
+  const q = new URLSearchParams(location.search);
+  const W = +(q.get("w") || 1080), H = +(q.get("h") || 1920), STORY = H / W > 1.5;
+  const stage = document.getElementById("stage");
+  stage.style.cssText = `width:${W}px;height:${H}px;--x:${STORY ? 72 : 98}px;--rh:${STORY ? 228 : 270}px`;
+  // Güvenli alanlar: hikâyede üst 250 / alt 340 px arayüzün altında kalır.
+  const TOP = STORY ? 250 : 60, BOTTOM = STORY ? 340 : 60;
+  document.querySelector(".lockup").style.top = TOP + "px";
+  const cap = document.querySelector(".cap"); cap.style.bottom = BOTTOM + "px";
+
+  const POOL = ["lithos", "nexos-investment", "m:radyo-juke", "sammys-hotel", "fur-crm", "m:alp-sigorta", "velis-ltd", "halas-exchange",
+    "arslan-group", "ambalaj-cini", "mindloop", "m:nexos-investment", "dental-health", "alp-sigorta", "m:homes-in-mediterranean", "kibris-lefkosa-taksi",
+    "securify", "m:ambalaj-cini", "velair-experience", "radyo-juke", "bt-elevator", "m:sammys-hotel", "pampas-investment", "beton-store",
+    "ozge-ozler", "homes-in-mediterranean", "m:velair-experience", "pinnacle-yatirim", "gel-gez-gor", "rnv-trading", "m:fur-crm",
+    "arslan-estates", "veldara", "alert-muhendislik", "m:kibris-lefkosa-taksi", "virginia-ice-cream", "ekh-yapi", "jack-portfolio"];
+  const NROW = STORY ? 4 : 3;
+  const rowsEl = document.getElementById("rows");
+  rowsEl.style.top = (TOP + 110) + "px";
+  const rows = [];
+  for (let r = 0; r < NROW; r++) {
+    const row = document.createElement("div"); row.className = "row";
+    for (let i = 0; i < 12; i++) {
+      const k = POOL[(r * 10 + i * 3) % POOL.length], m = k.startsWith("m:"), s = m ? k.slice(2) : k;
+      row.insertAdjacentHTML("beforeend", `<div class="card ${m ? "m" : "d"}"><img src="assets/ekran/${s}${m ? "-m" : ""}.webp" alt=""></div>`);
+    }
+    rowsEl.append(row); rows.push(row);
+  }
+  const fade = document.getElementById("fade");
+  const DUR = 7, SPEED = 70; // sn, px/sn
+  const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  window.DUR = DUR;
+  window.frame = (t) => {
+    rows.forEach((row, r) => {
+      const dir = r % 2 ? 1 : -1, off = [-160, -620, -300, -820][r];
+      // Açılışta satırlar hızlı gelip yerine oturur, sonra sabit hızla akar.
+      const intro = (1 - ease(t / 1.2)) * 900 * -dir;
+      row.style.transform = `translateX(${off + dir * SPEED * t + intro}px)`;
+      row.style.opacity = ease((t - r * 0.08) / 0.6);
+    });
+    cap.style.opacity = ease((t - 0.9) / 0.6);
+    cap.style.transform = `translateY(${(1 - ease((t - 0.9) / 0.6)) * 24}px)`;
+    fade.style.opacity = ease((t - (DUR - 0.8)) / 0.8);
+  };
+  window.frame(+(q.get("t") || 2));
+</script>
+</body></html>

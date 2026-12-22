@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import JsonLd from '@/components/json-ld';
-import PageShell from '@/components/page-shell';
-import ProcessScene from '@/components/scenes/process';
+import ProcessPage from '@/components/home-v2/inner/process-page';
 import { pickMessages } from '@/lib/pick-messages';
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from '@/lib/seo';
 import type { Locale } from '@/lib/site';
@@ -22,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function ProcessPage({ params }: Props) {
+export default async function Page({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const [messages, t] = await Promise.all([
@@ -33,7 +32,7 @@ export default async function ProcessPage({ params }: Props) {
   const url = absoluteUrl(language, '/process');
 
   return (
-    <NextIntlClientProvider messages={pickMessages(messages, ['common', 'processScene'])}>
+    <NextIntlClientProvider messages={pickMessages(messages, ['common', 'processScene', 'homeV2', 'v2Inner', 'v2InnerPages'])}>
       <JsonLd data={[
         webPageJsonLd({
           url,
@@ -50,9 +49,7 @@ export default async function ProcessPage({ params }: Props) {
           '@id': `${url}#breadcrumb`,
         },
       ]} />
-      <PageShell>
-        <ProcessScene variant="page" />
-      </PageShell>
+      <ProcessPage />
     </NextIntlClientProvider>
   );
 }

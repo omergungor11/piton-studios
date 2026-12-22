@@ -1,0 +1,231 @@
+# Sosyal kit v2 · devam notu (2026-12-20)
+
+Yeni oturum buradan devam eder. Branch `site-v2`, son commit için `git log`, **push yok** (onaysız yapılmaz).
+
+## Şu anki durum
+
+Profil ızgarası 24 satır (her satır 3 kare, 1080×1350). Aşağıdaki tablo ESKİ numaralarla; satır 04'e Online satış, 21'e FurCRM girdi, güncel sıra dosyanın sonunda ve `satirlar.html` `ORDER`'da. Önizleme: `kapak/blok.html` (ızgara), `kapak/ic.html` (kapak + iç kareler).
+
+| # | Satır | Tür | Durum |
+|---|---|---|---|
+| 00 | Proje duvarı (galeri) | net ekranlar, logosuz, yazısız | onaylı |
+| 01 | Karar | konu | onaylı |
+| 02 | Karga (2026-12-20: Radyo Juke'un yerine, Ömer kırmızı satır istedi; zemin `12 92% 50%`) | proje | onay bekliyor |
+| 03 | Vaka | konu | onaylı |
+| 04 | Stüdyo (şapkalı figür) | konu | onaylı |
+| 05 | Alp Sigorta | proje | onaylı |
+| 06 | Arama | konu | onaylı |
+| 07 | Fiyat | konu | onaylı |
+| 08 | Nexos | proje | onaylı |
+| 09 | Müşteri yolu | konu | onaylı |
+| 10 | Horizonte (konsept) | proje | gözden geçirildi, onay bekliyor |
+| 11 | WhatsApp | konu | gözden geçirildi, onay bekliyor |
+| 12 | Reklam | konu | gözden geçirildi, onay bekliyor |
+| 13 | Ambalaj Cini | proje | gözden geçirildi, onay bekliyor |
+| 14 | Harita | konu | gözden geçirildi, onay bekliyor |
+| 15 | Hız | konu | gözden geçirildi, onay bekliyor |
+| 16 | Futurist (konsept) | proje | gözden geçirildi, onay bekliyor |
+
+İç kareler: 30 konu gönderisi × 2 kare = 60 kare, tek dosyadan (`kapak/ic-kareler.html`). İlk 18 gönderinin dili ikinci yazımda kabul gördü ("bunlar güzel oldu"); yeni 12 gönderi aynı kalıpta ama henüz bakılmadı.
+
+## Gözden geçirme (2026-12-20, ikinci oturum)
+
+İki sonnet ajanı (içerik, tasarım) satır 10–16'yı inceledi; bulgular ana oturumda uygulandı. Ömer'in kararları (AskUserQuestion): Reklam satırının yeni yönü tutuyor, devam; Reklam görselinde Alp Sigorta adı ve ekranı kalsın; Hız satırının sağ karesi dil yerine hız olsun.
+
+Yapılanlar:
+- **Reklam (09-2, 09-3):** baştan çizildi. Gerçek ekranla üç adım (reklam kartı, Alp Sigorta sitesi, "Telefon çaldı") ve açık renkli fiş (bütçe + yönetim ücreti).
+- **Harita (10-2, 10-3):** açık renkli harita + işletme kartı; `.k043` kopyası yerine kendi profil kartı (`.k103 .prof`).
+- **Hız (11-2, 11-3):** gerçek iPhone mockup'ları; 11-3 artık `11-3-dene` ("Kendi sitenizi şimdi deneyin"). Dil konusu satırdan çıktı, ileride ayrı satır olabilir.
+- **WhatsApp (08-2):** balon yazısı büyüdü.
+- **Zemin:** Ambalaj Cini `205 80% 42%` (site mavisi), Horizonte `196 60% 40%`.
+- **Metin:** 12 gönderinin iç kareleri ve kapak alt yazıları; kaynaksız "çoğu zaman" ifadeleri, kapağı tekrar eden listeler ve soyut kapanış başlıkları değişti. Proje satırlarında konsept olduğu cümlede yazıyor.
+
+Bu sürüm Ömer'e gösterildi ama satır satır onayı henüz gelmedi (yalnız Reklam yönü onaylı).
+
+Açık kalanlar:
+- Horizonte telefon ekranı (hero yok, yalnız "Villas / Residences") ve laptopta kırpık başlık: yeni ekran çekimi gerek (`ekran/horizonte[-m].webp`).
+- `.k083` hazır cevaplar hâlâ `.k043` kutu listesi kalıbında.
+- Kapanış kareleri hâlâ tek kalıp (başlık + cümle + küre + iletişim); metinler ayrıştı, düzen aynı.
+- Story sürümleri (`*-story.png`) yeni görsellerle kontrol edilmedi.
+
+## Proje videoları (2026-12-20, Ömer'in fikri)
+
+İstenen: **ızgaradaki proje gönderisinin aynısı, yalnız telefon ve laptop ekranında video** ("düz fotoğraf olmasın, sadece mockupta video olacak"). Yazı, zemin, cihazın yeri değişmez; cihaza ayrıca hareket verilmez.
+İlk denemede ayrı bir düzen kurup başlık ve yazı eklemiştim (`hareket/proje.html`); kaydın kendisi beğenildi ama düzen istenen değildi. O dosya kullanılmıyor.
+
+Hazır olanlar (her biri ~17 sn, 1080×1350, sessiz), `hareket/out/`: `gonderi-karga-mobil.mp4`, `gonderi-karga-masaustu.mp4`, `gonderi-horizonte-mobil.mp4`, `gonderi-horizonte-masaustu.mp4`, `gonderi-futurist-mobil.mp4`, `gonderi-futurist-masaustu.mp4`. Ömer'in bu sürüme bakışı bekleniyor.
+
+Nasıl üretilir (kit-v2 içinden, `<ad>` = proje slug'ı):
+```
+node hareket/site-kayit.mjs <ad>            # masaüstü gezisi → hareket/out/kayit-<ad>.mp4
+node hareket/site-kayit.mjs <ad> --mobil    # mobil gezisi   → hareket/out/kayit-<ad>-m.mp4
+ffmpeg -y -i hareket/out/kayit-<ad>.mp4   -vf fps=30 -q:v 3 hareket/out/kare-<ad>/%04d.jpg      # çıkan kare sayısı = n
+ffmpeg -y -i hareket/out/kayit-<ad>-m.mp4 -vf fps=30 -q:v 2 hareket/out/kare-<ad>-m/%04d.jpg
+node sahne-video.mjs "hareket/proje-kare.html?ad=<ad>&k=m&n=<n>" --w 1080 --h 1350   # telefon karesi
+node sahne-video.mjs "hareket/proje-kare.html?ad=<ad>&k=d&n=<n>" --w 1080 --h 1350   # laptop karesi
+```
+Çıktı adı adresle birlikte gelir (`proje-kare.html?ad=…-1080x1350.mp4`); `gonderi-<ad>-mobil|masaustu.mp4` diye yeniden adlandır.
+
+- `proje-kare.html` zemini `kapak/out/grup-satir-NN.png` içinden keser (satır numarası dosyadaki `SATIR` haritasında); önce ızgara render'ı güncel olmalı. Yeni proje eklerken haritaya satırını yaz.
+- Senaryo her site için ayrı: `hareket/senaryo/<ad>.mjs` (fareyi gezdir, tıkla, kaydır; çerez bildirimini gizle). Kaydırma mesafesi sayfa boyuna göre ayarlanır.
+- Kayıt GPU açık Chrome'la alınır; GPU'suz kayıtta WebGL siteler 20 kat yavaş kalıyor ve efektler bozuluyor.
+- MacBook ekran kutusu 16:10'dan dik (≈1,47): masaüstü kayıt 1440×980. **Kapaklardaki durağan ekranlar 1440×810 olduğu için yanlardan kırpılıyor** (Horizonte'deki kesik başlık); düzeltmek için ekranların 1440×980 yeniden çekilmesi gerek.
+- Mobil kayıt 500×1081 pencerede, sayfa 0,9 ölçekle çizilip 450×972'ye kırpılır (ekran yayını başsız pencerede ~994 px'ten yüksek kare vermiyor; telefon öykünmesi kareyi bozuyor).
+
+**Yeni satırlar (2026-12-21, onay bekliyor).** Izgaranın sonu: Futurist (16) → Instagram (17, `ROWS` no 12) → Jefferson (18, mor `262 70% 46%`) → Randevu (19, no 13) → Eski site (20, no 14) → Grail (21, lila `285 70% 62%`, markası kurgusal Offpath). Ömer art arda portfolyo satırı istemiyor: iki proje satırının arasına en az bir, tercihen iki konu satırı girer. Yeni satır eklerken dokunulan yerler: `kapaklar.html` (iki görsel) + `satirlar.html` (`ROWS`, `ORDER`, `BG`) + `ic-kareler.html` + `ic.html` + `blok.html` + `hareket/proje-kare.html` içindeki `SATIR` haritası (proje satır numaraları kayar; üst satırın zemini alta taştığı için o projelerin videoları yeniden render edilir). İki sonnet ajanı inceledi (metin + görsel), bulgular uygulandı: Instagram tablosu adil hâle getirildi (Instagram'ın da güçlü olduğu satır var), Randevu orta karesi WhatsApp satırını tekrar etmesin diye çakışma derdine çevrildi, "yenilemek" yerine "güncellemek / baştan yapmak" ayrımı, küçük etiketler 26 px'e çıkarıldı. Uygulanmayan bulgu: yeni görsellerin tek başına sürümlerinde (`-s1`) zemin düz siyah, eski satırlarda bulanık proje duvarı var; bakılmadı. Açık soru: Jefferson ekranlarında gerçek bir sporcunun yüzü ve adı var; Ömer'e soruldu, cevap bekleniyor.
+
+Videolar `kapak/blok.html` önizlemesine yerleştirildi (2026-12-21, Ömer onayladı): Karga, Horizonte, Futurist, Jefferson ve Grail satırlarında telefon ve laptop karesi sayfada oynar. Video dosyaları repoda değil; yoksa o kareler durağan görünür.
+
+Sıradaki: diğer proje satırları (Alp Sigorta, Nexos, Ambalaj Cini), sol yazı karesinin durağan kalıp kalmayacağı, ses ve konu kapaklarına hareket (Ömer "her yerde motion kullanabiliriz" dedi).
+
+## Dosyalar
+
+- `kapak/satirlar.html` · ızgara. `ROWS` (konu satırı metinleri), blok modunda `ORDER` + `BG` (satır sırası ve zemin türü), `layer()` zemin taşması.
+- `kapak/kapaklar.html` · kapak görselleri (`.post[data-id]` içindeki `.vis`); satirlar bunları `data-id` ile çeker.
+- `kapak/ic-kareler.html` · iç kareler; içerik `POSTS` dizisinde, üç kalıp: `L` liste, `T` iki seçenek, `S` kapanış.
+- `satir-02/proje-uclu.html` · proje satırları (`P` dizisi); `?seffaf=1` zeminsiz.
+- `satir-02/galeri.html` · proje duvarı; `?h=1350` ızgara sürümü, `?h=ek` alttaki satıra taşan devam.
+
+Render sırası (kit-v2 içinden):
+```
+node satir-02/proje-uclu-render.mjs
+node kapak/render.mjs "../satir-02/proje-uclu.html?seffaf=1"
+node kapak/render.mjs "../satir-02/galeri.html?h=1350"
+node kapak/render.mjs "../satir-02/galeri.html?h=ek"   # sonra: ffmpeg -i kapak/out/galeri-uzun.png -vf crop=3240:450:0:1350 kapak/out/galeri-ek.png
+node kapak/render.mjs                    # kapaklar
+node kapak/render.mjs satirlar.html
+node kapak/render.mjs "satirlar.html?z=blok"   # → kapak/out/grup-satir-00..23.png
+node kapak/render.mjs ic-kareler.html          # → kapak/out/ic-<id>-2|3.png
+```
+`kapak/out/` gitignore'da; çıktılar yalnız bu makinede.
+
+## Kurallar (bu oturumda netleşenler)
+
+- **Dil:** esnafla konuşur gibi. Teknik terim yok (Next.js, WordPress, Shopify, PWA, native, GEO, SEO, entegrasyon). Slogan gibi soyut başlık yok. Soru cümlesi, gündelik kelime, somut örnek.
+- **Kapak düzeni:** sayaç ve alt bilgi yok; logo yalnız sol karede; görsel karelerde alt yazı cam kutuda; proje mockup'larında "Mobil/Masaüstü" etiketi yok.
+- **Zemin:** satır türüne göre; erime tam satır sınırında başlar; satırlar taşan öğeyle bağlanır.
+- **Kullanılmayanlar:** Aydın Transfer; Kıbrıs Lefkoşa Taksi proje satırı; gerçek yüz ya da başka marka logosu taşıyan konseptler (Jefferson, Coffi, Blue, Maurice); yarım kalmış (dağılan) logo görseli; başka markanın arayüzü/logosu (ChatGPT, Google).
+- **Konsept işler** "Konsept çalışma" etiketiyle gider; galeri duvarında etiket yok, gönderi açıklamasında belirtilecek.
+- **Uydurma yok:** rakam, müşteri, sonuç. Fiyatlar sitedeki fiyat sayfasından.
+- Kit `src/`'ye dokunmaz. Commit'te Claude attribution yok. `git add -A` yok; `next-env.d.ts` bizim değil.
+
+## Ömer'in doğrulaması bekleyen cümleler
+
+- "Birkaç günde açılır." (hazır site)
+- "Bir saat ayırın, ücreti yok."
+- "Her hafta gelinen yeri görürsünüz." / "Siz beğenmeden yapımına başlamayız."
+- "FurCRM … deneyip görebilirsiniz."
+- "Büyük işlerde ortaklarımızla çalışıyoruz."
+- "Piton'da yönetim ücreti aylık 10.000 ₺."
+- "Yeni site şart olmayabilir. Bazen fotoğrafları küçültmek, gereksizleri atmak yetiyor."
+- Reklam kartındaki örnek metin: "Alp Sigorta · Bilecik / Kasko, trafik ve konut sigortası."
+
+## Açık kalan diğer işler
+
+- Story'ler ve reel açılışları eski sürümde.
+- Sitedeki "Teklifi veren, tasarlayan ve kodu yazan aynı kişi." cümlesi (kit dışı, dokunulmadı).
+- `satir-02/uclu.html` içinde Aydın Transfer duruyor (kullanılmayan eski deneme).
+- Eski iç kare dosyaları (`satir-0X/posts/*.html`) artık kullanılmıyor; silinmedi.
+
+## Yeni konu satırı adayları (2026-12-21, onay bekliyor, ızgaraya EKLENMEDİ)
+Dört konu için ajanlarla üç tur çalışıldı (8 aday → Ömer 4'ünü seçti → geliştirme → metin + görsel inceleme → düzeltme). Hepsi `aday/` altında, commit'siz.
+- Seçilen ve son hâli hazır: `aday/crm-a` (Tek program; MacBook + iPhone ürün ekranı), `aday/yazilim-b` (Özel yazılım; sağ kare video `out/satir-1080x1350.mp4`),
+  `aday/bulut-a` (Bulut; iki cihaz + yedek ekranı), `aday/otomasyon-a` (Fatura; orta kare video `out/kare-1080x1350.mp4`).
+  Her klasörde `satir.html` (kaynak), `satir.png` (3240×1350), `satir-v1/-v2.png` (önceki turlar), `NOT.md` (metinler, kaynaklar, doğrulanmayanlar).
+- Bakılacak sayfa: `aday/son.html` (dört satırın son hâli, videolar oynar). İlk tur adaylarının tamamı: `aday/karsilastir.html`. Ortak kurallar: `aday/BRIEF.md`.
+- Seçilmeyen ama beğenilen: tipografi adayları `aday/yazilim-a`, `aday/otomasyon-b` (Ömer: "başka bir yerde tekrar kullanabiliriz"). Fotoğraflı adaylar `aday/crm-b`, `aday/bulut-b` (Unsplash/Pexels, kaynaklar NOT.md'de).
+- Bulut satırında logo yok: Google ve Vercel marka kuralları pazarlama görselinde izinsiz logo kullandırmıyor; AWS sitedeki hizmet metinlerinde kullanılan sağlayıcı olarak geçmiyor. Düz yazı: "Kayıtlar Google Cloud gibi büyük altyapılarda durur." Karar Ömer'de.
+- Açık: dört satırın dördü mü girecek üçü mü; ızgaradaki yerleri; satırlar `kapak/satirlar.html` şablonunda değil kendi HTML'lerinde, ızgaraya alırken `grup-satir-NN.png` üretimi ve iç kareler (ic-kareler.html) ayrıca kurulacak; videolu karelere blok.html'deki kenar maskesi. Otomasyon faturasında KDV %20 (KKTC oranı değil, örnek).
+- Render: ajanlar `kapak/render.mjs "../aday/<ad>/satir.html"` kullandı; `kapak/out/`ta `crm-a*`, `bulut-a*`, `bulut-b*`, `satir-yazilim-b.png` gibi aday çıktıları var (ızgaranın parçası değil).
+
+### 2026-12-21 güncelleme: dört aday satır REDDEDİLDİ
+Ömer üç turdan sonra: "tasarımlar hâlâ yetersiz, çok yapay duruyor". Sorun olarak dördünü de işaretledi: uydurma (HTML ile çizilmiş) ekranlar, cam kartlar/ışıklar, düzen ve tipografi, fikir de zayıf.
+Seçtiği yön: **profesyonel hazır malzeme** (ticari lisanslı 3B görsel, fotoğraf, sahne mockup'ı; ücretli ise önce sor). `aday/` altındaki satırlar ızgaraya girmeyecek, arşiv olarak duruyor.
+Sıradaki: malzeme araştırması (`aday/malzeme-arastirma.md`), Ömer'e seçtir, TEK satırı ana oturumda yayına hazır kur, onaydan sonra çoğalt. Ajanlara tasarım ürettirip parlatma yolu denendi, işe yaramadı.
+Malzeme araştırması (sonnet ajan, 2026-12-21) zayıf kaldı: `aday/malzeme-arastirma.md`, önizlemeler `aday/malzeme/`. Doğrulanan ücretsizler: mockups-design.com (koyu iPhone/MacBook sahneleri), Pexels/Unsplash fotoğraf, 3dicons (CC0, oyuncak görünümlü, uygun değil), Poly Haven (doku/HDRI).
+Asıl gereken iki kategori okunamadı (siteler otomatik okumayı 403 ile engelledi): koyu/ciddi 3B nesne setleri (IconScout, Envato Elements) ve profesyonel arayüz kitleri (Figma Community). Fiyat ve lisansları doğrulanmadı.
+Sıradaki: bu iki kategoriye tarayıcıyla (Chrome) bakıp lisansı kaynağından okumak; ücretli abonelik (~bir ay) için Ömer'in bütçe onayı gerekiyor. Sonra tek satır ana oturumda kurulacak.
+**Tarayıcı doğrulaması yapıldı (2026-12-21, ikinci oturum):** ayrıntı `aday/malzeme-arastirma.md` sonunda. Envato Elements lisansı sosyal medyada ticari kullanıma izin veriyor (öğe başına tek proje kaydı, iş abonelik sürerken bitmeli); koyu sahne mockup'ları ve arayüz kitleri güçlü, 3B render zayıf. IconScout oyuncak görünümlü, Figma Community ücretsiz lisansı türev işi yasaklıyor: ikisi de önerilmiyor.
+Ömer'in kararı (2026-12-21): **ücretsiz yol** (mockups-design + Pexels + ekranda kendi gerçek ürünlerimiz), ilk satır **Tek program (CRM)**. Kuruldu: `aday/crm-c/` (gerçek FurCRM ekranları, onaylı proje satırı düzeni; ayrıntı `aday/crm-c/NOT.md`). Onay bekliyor; onaydan sonra ızgaraya alınır ve diğer üç konu aynı kalıpla kurulur.
+
+## FurCRM satırı ızgarada (2026-12-21, Ömer onayladı)
+- **"Tek program" satırı** eklendiğinde 20. satırdı (Randevu ile Eski site arasında); Online satış girince 21 oldu.
+- Proje satırı kalıbında bir konu satırı: `satir-02/proje-uclu.html` `P` dizisinde `fur-crm` girdisi (`ts` başlık boyutu, `alt` iki görsel karenin alt yazısı: yeni isteğe bağlı alanlar). `satirlar.html` `ORDER`'da `p:fur-crm`, zemin `30 72% 42%`.
+- Ekranlar çizim değil: FurCRM canlı demosu (fur-crm.vercel.app), Veresiye Defteri'nde açık taksit planı. `ekran/fur-crm.webp`, `ekran/fur-crm-m.webp`; yeniden çekim `node ekran/fur-crm-cek.mjs` (webp için `cwebp`; bu makinedeki ffmpeg webp yazamıyor).
+- Metin (Ömer A seçeneğini seçti; odak borç değil toplam ödeme): "Ahmet Bey ne aldı, ne ödedi? / Defteri aramayın."
+- Video: `hareket/senaryo/fur-crm.mjs` (menüden veresiye defterine girer, kaydı açar, planı gezer; kayıt ekleyen/silen düğmeye basmaz). `site-kayit.mjs` iki yeni senaryo seçeneği okur: `masaustu = [g, y]` (pencere; ekran yayını alttan 88 px kırptığı için 1100×836 → 1100×748) ve `gpu = false`. Mobil kayıtta sayfa 0,9 ölçekli olduğundan fare koordinatı da 0,9 ile çarpılır.
+- `gonderi-fur-crm-mobil|masaustu.mp4` üretildi, `blok.html`'e eklendi. Grail satırı kaydığı için videoları yeniden render edildi.
+- **Kalıp kararı:** yeni konu satırları = proje satırı düzeni + kendi canlı ürünümüzden gerçek ekran + (isteğe bağlı) gezinme videosu. Envato/IconScout alınmadı (ücretsiz yol).
+
+### FurCRM satırının iç kareleri (2026-12-21, Ömer'in kararı)
+Ajanların kurduğu Fatura ve İşinize göre satırları ayrı satır OLMADI (Ömer: "ikisi de FurCRM ile alakalı; içerikleri FurCRM'in iç sayfalarına ekleyelim, tasarım ve içerik güzeldi"). Artık satır 20'nin iç kareleri:
+- **Yalnız ilk gönderi (yazı) kaydırmalı, tüm içerik orada** (Ömer, 2026-12-21: "3 gönderi de kaydırmalı olmasın; ilk postta konuyla ilgili her şey olsun, 10 sayfaya kadar yer var"). Sıra: kapak → Fatura (yazı, telefon, laptop) → İşinize göre (yazı, telefon, laptop) = 7 kare. İki mockup gönderisi tek kare (video). Bu kural diğer satırlar için de geçerli sayılmalı: içerik ilk gönderide toplanır.
+- Üretim: `sh kapak/ic-fur-crm.sh` → `kapak/out/ic-fc-1-{2..7}.png`; önizleme `kapak/ic.html` ("Tek program satırı"). Kaynak satırlar ve ekranlar `aday/fatura-c`, `aday/yazilim-c` (repoda; ekranları `cek.mjs` yeniden çeker).
+- Bilinenler: Fatura telefonunda üst düğme sırası sağdan kesik (ürünün mobil düzeni). "Siparişe Dönüştür" düğmesine basılmadı. "Hazır programlar koltuğu bilmez" genel iddia.
+- **Yeni konu satırları için FurCRM kullanılmayacak, başka bir şey tasarlanacak** (Ömer). Kalıp (proje düzeni + gerçek ekran) beğenildi; malzeme başka ürün ya da başka fikir olmalı. Bulut satırı da açık (fotoğraf gerekirse Pexels indirmesi için sor).
+
+### Kit dışı not
+Ömer (2026-12-21): "hizmetler sayfası da elden geçirilmeli, anasayfayla benzer olma durumu var." site-v2 işi; sosyal kit bitince ele alınacak, henüz bakılmadı.
+
+### Online satış satırı ızgarada (2026-12-21, Ömer onayladı)
+- **Satır 04 = "Online satış"** (Vaka 03 ile Stüdyo 05 arasında; sonraki bütün satırlar bir kaydı). Izgara 24 satır (00–23). Güncel proje/video satırları: Karga 02, Online satış 04, Horizonte 11, Ambalaj Cini 14, Futurist 17, Jefferson 19, FurCRM 21, Grail 23 (`hareket/proje-kare.html` `SATIR`).
+- Araya satır eklemek videoları bozmaz: video dosya adında satır numarası yok ve zemin yalnız hemen alttaki satırda değişir (o da konu satırıysa yeniden render gerekmez). Dokunulan yerler: `proje-uclu.html` `P`, `satirlar.html` `ORDER`+`BG`, `proje-kare.html` `SATIR`, `ic.html` satır numaraları, `blok.html` (iki liste; numaralar elle değil betikle yeniden üretildi).
+- `P` girdisi `satis`, zemin mağazanın açık mavisi `197 80% 48%` (Ömer: "mağaza rengi açık mavi"). Ekranlar `ekran/satis.webp`, `ekran/satis-m.webp`.
+- **Ekranlar yerel sürümden**: ambalajcini.com bakım modunda ("Yakında açılıyoruz"; Vercel'de `MAINTENANCE_MODE=1`). Yerel mağaza: `cd Work-Restored/ambalajcini/websitesi && MAINTENANCE_MODE= pnpm exec next dev -p 3210` (canlı veritabanını OKUR; yalnız sayfa aç, /odeme, form, giriş, /admin yok; misafir sepeti tarayıcıda durur), sonra `node aday/satis-c/cek.mjs`. Mağaza açılınca, yayından önce ekranları yeniden çek (kargo/iade rakamları değişebilir).
+- İç kareler: yalnız ilk gönderi kaydırmalı (kapak + 6 kare): `sh kapak/ic-satis.sh` → `kapak/out/ic-st-1-{2..7}.png`. Tuval 2 "Müşteri aradığını nasıl bulacak? / Kendi bulsun.", tuval 3 "Kargo ne zaman gelir, ne kadar tutar? / Sayfada yazıyor." (`aday/satis-c/satir-2.html`, `satir-3.html`).
+- Bu satırda **video yok** (durağan ekran). İstenirse: yerel mağazayı aç, `hareket/senaryo/satis.mjs` yaz (url localhost:3210, `masaustu = [1100, 836]`), FurCRM'deki adımlar.
+- Metinlerde "canlı/yayında" yok; ödeme adımı denenmedi. Vaka satırındaki FurCRM laptop ekranı artık `ekran/fur-crm.webp`'ten (veresiye planı) geliyor.
+- Yan bilgi: Piton sitesinde Ambalaj Cini'nin canlı linki (`src/lib/data.ts` → `url`) şu an bakım sayfasına gidiyor.
+
+## SIRADAKİ İŞ (2026-12-21 kararı, temiz oturumda başlanacak)
+Ömer altı satır daha istiyor. Kalıp onaylı: proje satırı düzeni + canlı/yerel ürünümüzden GERÇEK ekran + içerik ilk gönderide (kapak + en çok 9 kare), mockup gönderileri tek kare. Örnekler: `aday/satis-c/` (üç tuval) ve FurCRM satırı. Ajanlara verilen brief'in çalışan hâli bu oturumda kullanıldı: sınırlar = yalnız kendi `aday/<ad>-c/` klasörüne yaz, git yok, indirme yok, form/ödeme/giriş yok, render'ı aç ve bak, uydurma iddia yok, zemin komşu satırlardan farklı.
+1. **Mobil** (Ömer'in fikri): zeminde akan telefon ekranı şeritleri (mobil "proje duvarı"), bir gönderide ÜÇLÜ telefon mockup'ı, bir gönderide videolu tek telefon. Gerçek mobil uygulamamız YOK (Ömer doğruladı) → ekranlar işlerimizin telefondaki site görünümü; başlık dürüst olmalı: "Uygulama mı lazım, telefonda iyi açılan site mi?" İç karelerde fark anlatılır. Yeni düzen öğesi (üçlü telefon, akan zemin) → önce tek tuval Ömer'e gösterilir.
+2. **Restoran menüsü**: 3 Monkeys Bozüyük (https://3monkeysbozuyuk.vercel.app/). Önce sitenin gerçekten yayında ve dolu olduğunu doğrula.
+3. **Bulut / yedek**: gerçek ekranla anlatılamıyor; fotoğraf (Pexels, adaylar `aday/malzeme-arastirma.md` B bölümü) ya da farklı düzen. Fotoğraf indirmeden önce Ömer'e dosyayı ve kaynağı söyleyip sor. Logo kullanma (Google/Vercel marka kuralları).
+4–5. **Yapay zekâ üzerine iki satır** (Ömer ekledi, konu ayrıntısı verilmedi): başlamadan önce hangi iki açı olduğunu sor/öner (ör. müşteriye cevap veren asistan, tekrar eden işi yapan otomasyon). Mevcut Vaka ve WhatsApp satırlarıyla çakışmasın. Gerçek malzeme: Gel Gez Gör otomasyonu (Vaka satırında var), sitedeki AI hizmet metinleri; uydurma arayüz ve başka markanın logosu/arayüzü (ChatGPT vb.) YOK.
+6. **Bir proje satırı daha** (hangisi belirtilmedi): adaylar ızgarada olmayan canlı işler (Velair 3B deneyim, Apekon, Cinetic, Favori, Daily Food, Kabizzu…); gerçek yüz/başka marka logosu taşıyanlar hariç. Ömer'e seçtir.
+Yerleşim kuralı: iki proje-görünümlü satır yan yana gelmez; araya satır eklemek videoları bozmaz (bkz. Online satış notu).
+Ayrıca bekleyenler: eski konu satırlarını "içerik ilk gönderide" kuralına çevirmek; Online satış satırına video; hizmetler sayfası (site-v2, "anasayfayla benzer").
+
+## 2026-12-21, üçüncü oturum: altı satırın ilk üçü aday olarak kuruldu (ızgaraya EKLENMEDİ)
+Ömer'in kararları (AskUserQuestion): Mobil tuvalinin yönü tutuyor ama telefonlarda **konsept işler** olsun; altıncı satırın projesi **Favori**; yapay zekâ için dört açının dördünü de işaretledi (otomasyon, sitedeki asistan, yapay zekâ aramasında görünmek, nerede işe yaramaz): iki satır mı dört satır mı, netleştirilecek.
+- **Mobil** `aday/mobil-c/satir.html` (+ `satir.png`): zeminde eğik telefon ekranı duvarı (26 iş, `W` dizisi; gerçek yüz/başka marka logosu taşıyanlar yok), ortada üçlü telefon (Apekon, Kabizzu, 31 for 31), sağda tek telefon (Velair; video olacak). Ekranlar sitenin `previews/mobile` görselleri, render sunucusu üzerinden (`/satir-02/assets/ekran/<slug>-m.webp`), dosya doğrudan açılınca görünmez. Başlık "Uygulama mı lazım, telefonda iyi açılan site mi?". Eksik: iç kareler (site ile uygulama farkı), Velair telefon videosu, ızgaraya alma.
+- **Restoran menüsü** `aday/menu-c/` (`cek.mjs` canlı siteden çeker; telefon görseline üstten 150 px `#111` boşluk): telefon = menü listesi, laptop = ana ekran, zemin vişne `342 70% 36%`. Başlık "Menünüz telefonda okunuyor mu? Okunsun." Sitede fiyat yok ("güncel fiyatlar için şubeyle iletişime geçin"), metinde fiyat iddiası yok. **Açık:** `data.ts`'te 3 Monkey `client: "Piton"` (konsept gibi kayıtlı) ama sitede gerçek telefon ve adres var; müşteri mi konsept mi, etikete göre Ömer'e sor.
+- **Favori** `satir-02/proje-uclu.html` `P` dizisine girdi (render: `kapak/out/proje-favori.png`), `ORDER`'a eklenmedi. **Açık:** ekranlarda referansın markası "TIGRIS" ve "A Loro Labs study" bandı görünüyor (başka marka kuralı); ayrıca masaüstü ekran yanlardan kırpık (1440×980 yeniden çekim gerek). Ömer'e sor: böyle mi, başka kare mi, başka proje mi.
+- Kalan: Bulut (fotoğraf için onay), yapay zekâ satırları, üç adayın iç kareleri ve ızgaraya yerleşimi.
+
+### Aynı oturum, devam: üç satır IZGARADA (27 satır, 00–26)
+- Ömer: Menü satırı tutuyor, **3 Monkey müşteri işi** (etiketsiz). Favori yerine **Kabizzu** (Favori ekranlarında referans markası TIGRIS görünüyordu; duvarlardan da çıkarıldı). Yapay zekâ: **iki satır, dört açı iç karelerde** (satır 1: tekrar eden iş + nerede işe yaramaz; satır 2: sitedeki asistan + yapay zekâ aramasında görünmek). Bulut: **Pexels fotoğrafıyla**, indirmeden önce dosya ve kaynak gösterilecek.
+- Yeni sıra (`satirlar.html` `ORDER`): Mobil 08 (Arama ile Fiyat arası), Menü 14 (WhatsApp ile Reklam arası), Kabizzu 18 (Harita ile Hız arası). Eski numaralar: 8–12 → +1, 13–15 → +2, 16–23 → +3. Proje/video satırları: Karga 02, Online satış 04, Mobil 08, Horizonte 12, Menü 14, Ambalaj Cini 16, Kabizzu 18, Futurist 20, Jefferson 22, FurCRM 24, Grail 26. Artık yan yana iki konu satırı kalmadı; yeni satır eklemek için yer açılması gerekir.
+- `proje-uclu.html` `P`: `menu` (ekranlar `ekran/menu.webp`, `ekran/menu-m.webp`), `kabizzu` (sitenin önizleme görselleri; laptop ekranı yanlardan hafif kırpık), `mobil` (yeni alan `tel: [sol, orta, sağ, tek]` → dört telefon; şu an Apekon, Karga, 31 for 31, Velair). Mobil zemini `BG` türü `mduvar` (telefon ekranı duvarı, `MW` dizisi; alt yazı bandında koyulaşma `.gm::after`).
+- `ic.html` ve `blok.html` numaraları betikle kaydırıldı; `proje-kare.html` `SATIR` güncel. Eski videolar yeniden render edilmedi (üstlerindeki satır değişmedi).
+- **Eksik:** üç yeni satırın iç kareleri (ic.html'de girdileri yok), videoları (Mobil'de Velair telefonu, Menü, Kabizzu; senaryo dosyaları yok), Bulut satırı, iki yapay zekâ satırı.
+- **Çakışma uyarısı (yapay zekâ satırları kurulmadan önce):** Vaka satırı zaten "Her gün aynı işi tekrar tekrar mı yapıyorsunuz?" + Gel Gez Gör otomasyonunu, Arama satırı "Müşteriniz artık yapay zekâya da soruyor / Yapay zekâ sizi öneriyor mu? / Siteniz yapay zekâya hazır mı?" konusunu işliyor; Karar satırında da "Uygulama şart mı, site yeter mi?" gönderisi var (Mobil ile aynı soru). Yeni satırlar bu gönderileri tekrar etmemeli: ya açı kaydırılır ya eski gönderi değişir. Ömer'e sor.
+
+### Aynı oturum, son: Bulut satırı ızgarada (28 satır, 00–27), proje duvarında Halas Exchange → Kabizzu
+- **Bulut / yedek = satır 27** (en sonda, Grail'in altında). Ömer'in seçtiği fotoğraf: Brett Sayles, pexels.com/photo/4508751 (Pexels lisansı), `aday/bulut-c/foto/pexels-4508751.jpg` (3840×2560, repoda). Yatay çevrildi, üç kareye yayılan panorama; cihaz yok. `P` girdisi `bulut` (`tel: []` = cihazsız), `BG` türü `foto` (`.gf`). Aday kaynağı `aday/bulut-c/satir.html`. Başlık "Bilgisayar bozulursa kayıtlar gider mi? Gitmesin."
+- Doğrulanacak cümleler: "Yedeği kendiliğinden alınır", "Kayıtlar korunan bir merkezde durur", "Kayıtlar böyle bir yerde durur" (temsilî fotoğraf). Fotoğraftaki ekran ve arabada küçük üretici logoları olabilir (ters çevrili, okunmuyor).
+- `satir-02/galeri.html`: ilk sırada Halas Exchange yerine Kabizzu (Ömer istedi). Duvarda Favori (TIGRIS) hâlâ iki yerde; soruldu, cevap bekleniyor. `galeri-video.html` (kullanılmıyor) eski hâlde.
+- **Yapay zekâ satırları (başlanmadı):** Ömer asistan için "bir örnek yaratabiliriz" dedi → gerçek ekran için çalışan bir asistan örneği kurulacak (ayrı küçük iş: nerede barınacak, hangi işletme verisiyle, API maliyeti; başlamadan Ömer'e plan sor). "Yapay zekâ nerede işe yaramaz" satırı yazı ağırlıklı olabilir. Vaka ve Arama satırlarıyla çakışma notu yukarıda.
+- Sıradaki: iki yapay zekâ satırı; Mobil, Menü, Bulut satırlarının iç kareleri (içerik ilk gönderide); yeni satırların videoları; Kabizzu laptop ekranının 1440×980 yeniden çekimi.
+
+### Üç yapay zekâ satırı (2026-12-21, fotoğraf onayı bekliyor)
+Ömer: Bulut satırı gibi Pexels fotoğrafı + senaryo ile **üç satır daha**; konu yapay zekâ danışmanlığı, RAG, firmaya özel model. (Önceki "iki satır + asistan örneği" planının yerine geçti.) Senaryolar onaylı, fotoğraflar Ömer'e gösterildi, **indirme onayı bekleniyor**:
+1. Danışmanlık: "Yapay zekâ işinize yarar mı? Önce bakalım." · pexels.com/photo/5721013 (ahşap masada laptop ve defter, yüz yok).
+2. Firmanızı bilen yapay zekâ: "Yapay zekâ sizin dosyalarınızı bilmiyor. Öğretelim." · pexels.com/photo/11176866 (askılı dosya sıraları).
+3. Size özel çalışan model: "Bilgileriniz dışarı çıkmasın mı? Model sizde çalışsın." · pexels.com/photo/33475244 (arşiv çekmeceleri önünde bilgisayar kasası).
+Kurulum Bulut ile aynı: `P` girdisi `tel: []`, `BG` türü `foto`, fotoğraf `aday/<ad>-c/foto/`; ızgara sonuna eklenir (fotoğraflı satırlar art arda gelmesin diye aralarına yer açmak gerekebilir). Pexels arama sayfaları curl ile 403 veriyor; Chrome ile açılıyor. İndirme adresi kalıbı: `images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=3840`. Metinler sitedeki AI Danışmanlık ve AI Entegrasyonu hizmet metinlerine dayanmalı; "model sizde çalışır" iddiasını Ömer'le doğrula (sitede yerel model hizmeti yazmıyor).
+
+### Üç yapay zekâ satırı ızgarada (2026-12-21; 31 satır, 00–30)
+Ömer ilk adaylardan yalnız laptoplu fotoğrafı beğendi; diğer ikisi için "sunucu içindeki bilgisayar" ve "küçük ölçekli sunucu kasası" istedi (Google Drive arayüzü önerisi başka marka arayüzü olduğu için kullanılmadı). Satırlar Bulut kalıbında, ızgaranın sonunda:
+- **28 Danışmanlık** `danisma` · pexels 5721013 (yatay çevrili) · "Yapay zekâ işinize yarar mı? Önce bakalım."
+- **29 Firma bilgisi (RAG)** `rag` · pexels 37605911 · "Yapay zekâ sizin dosyalarınızı bilmiyor. Öğretelim."
+- **30 Özel model** `model` · pexels 17489150 (Ömer seçti; disk yuvaları yakın plan) · "Bilgileriniz dışarı çıkmasın mı? Model sizde çalışsın."
+`BG` "foto" girdisi artık `[tür, adres, çevirme (1/-1), dikey konum, parlaklık]`. Fotoğraflar `aday/<ad>-c/foto/` (repoda, Pexels lisansı).
+Açık: dört fotoğraflı satır art arda (27–30); araya konu/proje satırı girecek şekilde yeniden sıralamak gerekebilir. Doğrulanacak cümleler: "Model sizin sunucunuza kurulur", "Veri dışarıya gönderilmez", "Sunucu sizin ofisinizde", "Sorarsınız, kaynağıyla cevaplar", "Maliyeti ve getirisi hesaplanır". Sunucu kasalarında üretici logosu küçük ama görünüyor olabilir. İç kareler yok.
+
+### Fotoğraflı satırlar ızgaraya dağıtıldı (2026-12-21, Ömer istedi)
+Dört fotoğraflı satır sondan alınıp bir proje satırının hemen altına yerleştirildi (üstündeki projenin rengi fotoğrafa taşıyor): **Danışmanlık 07** (Alp Sigorta altı), **Bulut 14** (Horizonte altı), **Firma bilgisi 21** (Kabizzu altı), **Özel model 28** (FurCRM altı). Güncel sıra `satirlar.html` `ORDER`'da; proje/video satırları: Karga 02, Online satış 04, Mobil 09, Horizonte 13, Menü 16, Ambalaj Cini 18, Kabizzu 20, Futurist 23, Jefferson 25, FurCRM 27, Grail 30. `ORDER` ve `BG` artık tek satır JSON biçiminde (betikle yeniden yazıldı). `ic.html`, `blok.html`, `proje-kare.html` `SATIR` kaydırıldı.
+Zemin geçişi: fotoğraf 3240 px genişlikte çizilir, satırın altında kendi devamı görünür ve ~350 px içinde alttaki satıra erir (`.gf i` maskesi); alt yazı bandındaki koyuluk da sınırı aşıp erir. Ömer geçişlerin ayarlanmasını istedi; bu ilk ayar, bakışı bekleniyor.
+- Mobil satırı üst geçişi (Ömer işaretledi): Arama'nın bulanık duvarı telefon duvarının ÜSTÜNE biniyordu. Artık `mduvar` satırında üstteki satırın taşması altta çizilir, telefon duvarı ilk 400 px'te saydamdan başlayıp belirir (`layer` içinde FADE değişimi, `.gm { background: none }`). Tüm ızgara yeniden render edildi, genel bakışta başka dikiş görülmedi.
+- Ömer: "9. ve 10. satırların arka planları düzenlenmeli" (Arama 08 ve Mobil 09 diye yorumlandı). Arama'nın zemini bulanık duvardan stüdyo ışığına (`["isik", "58%"]`) çevrildi; duvar üstüne duvar binmiyor. Telefon duvarının alttaki Fiyat satırına taşması kısaltıldı (1700 px'te biter). Ömer'in bakışı bekleniyor.

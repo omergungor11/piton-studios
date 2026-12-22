@@ -22,7 +22,7 @@ import SparkScene from '@/components/scenes/spark';
  */
 const CLIENTS = [
   'Velis LTD', 'BT Elevator', 'Gel Gez Gör', 'Nexos Investment',
-  'Ambalaj Cini', 'ISUZU Bursa', 'Alert Mühendislik', 'Aydin Transfer',
+  'Ambalaj Cini', 'ISUZU Bursa', 'Alert Mühendislik',
 ];
 
 const VALUE_KEYS = [0, 1, 2, 3] as const;

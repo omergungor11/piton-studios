@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "title": "Web'den yapay zekâya, her şey tek masada."
+  },
+  "list": {
+    "title": "{count} hizmet, tek ekip.",
+    "details": "Hizmeti incele",
+    "label": "Hizmet listesi"
+  },
+  "detail": {
+    "glance": "Bir bakışta",
+    "scope": "Neler dahil",
+    "tools": "Kullanılan teknolojiler",
+    "works": "Bu hizmetle yapılan işler",
+    "worksLink": "Projeyi incele",
+    "next": "Sıradaki hizmet",
+    "whyUs": "Neden Piton?"
+  }
+}
+ 

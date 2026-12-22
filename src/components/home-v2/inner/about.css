@@ -1,0 +1,499 @@
+/* Hakkımızda (inner/about-page). Seçiciler .hv2 altında, inner-about- önekli. */
+
+/* ---------- Açılış ---------- */
+.hv2 .inner-about-open {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: end;
+  margin-top: clamp(2rem, 6vh, 4rem);
+}
+.hv2 .inner-about-open__lede {
+  margin: 0;
+  font-size: var(--type-display);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.hv2 .inner-about-open__lede span {
+  display: block;
+  color: var(--muted);
+}
+.hv2 .inner-about-open__copy p {
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.55;
+}
+.hv2 .inner-about-open__copy p + p {
+  margin-top: 1.1rem;
+  color: var(--muted);
+}
+/* Ekran duvarı: sağ üstte eğik, yavaş akan proje sütunları; maske metne doğru zemine karıştırır. */
+.hv2 .inner-about-wall {
+  position: absolute;
+  z-index: 0;
+  top: -30%;
+  left: -10%;
+  width: 120%;
+  height: 160%;
+  display: flex;
+  gap: 1.1rem;
+  rotate: -8deg;
+  opacity: 0.3;
+  filter: grayscale(1) contrast(0.95);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.45) 40%, #000 70%),
+    linear-gradient(180deg, transparent 8%, #000 24%, #000 46%, transparent 62%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.45) 40%, #000 70%),
+    linear-gradient(180deg, transparent 8%, #000 24%, #000 46%, transparent 62%);
+  mask-composite: intersect;
+}
+.hv2 .inner-about-wall__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  animation: inner-about-wall calc(38s + var(--c) * 7s) linear infinite;
+}
+.hv2 .inner-about-wall__col:nth-child(even) {
+  animation-direction: reverse;
+}
+.hv2 .inner-about-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+}
+@keyframes inner-about-wall {
+  to {
+    transform: translateY(calc(-50% - 0.55rem));
+  }
+}
+
+/* Yıllara göre proje grafiği: başlık ile metin arasındaki boşlukta, yukarı doğru taşar (satır yüksekliğini büyütmez). */
+.hv2 .inner-about-chart {
+  align-self: end;
+  margin: clamp(-14rem, -22vh, -8rem) 0 0;
+  color: inherit;
+}
+.hv2 .inner-about-chart__label {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hv2 .inner-about-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hv2 .inner-about-chart__grid {
+  stroke: currentColor;
+  stroke-opacity: 0.07;
+}
+.hv2 .inner-about-chart__axis {
+  stroke: currentColor;
+  stroke-opacity: 0.18;
+}
+.hv2 .inner-about-chart__year {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  fill: currentColor;
+  fill-opacity: 0.45;
+}
+.hv2 .inner-about-chart__line {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.hv2 .inner-about-chart__point circle {
+  fill: #f6f4f0;
+  stroke: currentColor;
+  stroke-opacity: 0.6;
+  stroke-width: 1.2;
+}
+.hv2 .inner-about-chart__point text {
+  font-size: 12px;
+  fill: currentColor;
+  fill-opacity: 0.55;
+}
+.hv2 .inner-about-chart__point.is-last circle {
+  fill: #b71727;
+  stroke: #b71727;
+}
+.hv2 .inner-about-chart__point.is-last .inner-about-chart__halo {
+  fill: none;
+  stroke-opacity: 0.25;
+}
+.hv2 .inner-about-chart__point.is-last text {
+  font-size: 22px;
+  fill: #b71727;
+  fill-opacity: 1;
+}
+/* Koyu açılış: nokta içi zemin rengini alır, duvar koyu zeminde biraz daha geri çekilir. */
+.hv2 .home-about--direct:not(.surface-white) .inner-about-chart__point circle {
+  fill: #0f0f10;
+}
+.hv2 .home-about--direct:not(.surface-white) .inner-about-chart__point.is-last circle {
+  fill: #b71727;
+}
+.hv2 .home-about--direct:not(.surface-white) .inner-about-wall {
+  opacity: 0.16;
+  filter: grayscale(1) brightness(0.75) contrast(0.9);
+}
+/* Açılınca: eğri soldan sağa çizilir, alan ve noktalar sırayla gelir; rakamların saymasıyla aynı sürede biter.
+   Kurallar yalnız `.loaded` altında: JS hiç çalışmazsa grafik baştan tam görünür. */
+.hv2.loaded:not(.reduce-motion) .inner-about-chart__line {
+  stroke-dasharray: 1;
+  animation: inner-about-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+.hv2.loaded:not(.reduce-motion) .inner-about-chart__area {
+  animation: inner-about-fade 1s ease-out 1.1s both;
+}
+.hv2.loaded:not(.reduce-motion) .inner-about-chart__point {
+  animation: inner-about-fade 0.5s ease-out calc(0.6s + var(--i) * 0.2s) both;
+}
+@keyframes inner-about-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes inner-about-fade {
+  from {
+    opacity: 0;
+  }
+}
+.hv2.reduce-motion .inner-about-wall__col {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2 .inner-about-wall__col,
+  .hv2 .inner-about-chart__line,
+  .hv2 .inner-about-chart__area,
+  .hv2 .inner-about-chart__point {
+    animation: none !important;
+  }
+}
+
+.hv2 .inner-about-numbers {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: clamp(2.5rem, 8vh, 5.5rem) 0 0;
+  padding-top: 1.5rem;
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-about-numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.hv2 .inner-about-numbers dd {
+  margin: 0;
+  font-size: var(--type-display-lg);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .inner-about-numbers dt {
+  margin-top: 0.6rem;
+  font-size: var(--type-body);
+}
+
+/* ---------- Yıllar ---------- */
+.hv2 .inner-about-years__list {
+  margin: clamp(2.5rem, 8vh, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--line) solid rgba(250, 250, 250, 0.14);
+}
+.hv2 .inner-about-year {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.7fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(1.5rem, 4vh, 2.5rem) 0;
+  border-top: var(--line) solid rgba(250, 250, 250, 0.14);
+}
+.hv2 .inner-about-year__num {
+  font-size: var(--type-display);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .inner-about-year__count {
+  margin: 0 0 0.6rem;
+  font-size: var(--type-small);
+  opacity: 0.6;
+}
+.hv2 .inner-about-year__note {
+  max-width: 34ch;
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+.hv2 .inner-about-year__shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1vw, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-about-year__shots a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.hv2 .inner-about-year__shots img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+.hv2 .inner-about-year__shots span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--type-small);
+  opacity: 0.75;
+}
+.hv2 .inner-about-year__shots a:hover span,
+.hv2 .inner-about-year__shots a:focus-visible span {
+  opacity: 1;
+}
+.hv2 .inner-about-years__all {
+  display: inline-block;
+  margin-top: 2rem;
+}
+
+/* ---------- Hareket (about-motion.tsx + motorun data-reveal'ı) ---------- */
+/* Yılın üst çizgisi kaydırmayla dolar: anasayfa Süreç rayının (.about-steps__rail span) aynısı. --p yoksa (JS yok) görünmez. */
+.hv2 .inner-about-year {
+  position: relative;
+}
+.hv2 .inner-about-year::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--line));
+  left: 0;
+  right: 0;
+  border-top: var(--line) solid var(--white);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+.hv2.reduce-motion .inner-about-year::before {
+  display: none;
+}
+/* Ekran görüntüsü maskeyle açılırken (data-reveal="image": kırpma + 1.08 ölçek) çerçeveden taşmasın. */
+.hv2 .inner-about-year__shots .inner-about-year__frame {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  opacity: 1;
+}
+/* Sayaç sayarken yanındaki birim kaymasın: son değerin hane genişliği baştan ayrılır. */
+.hv2 .inner-about-areas__count [data-count] {
+  display: inline-block;
+  min-width: calc(var(--digits, 1) * (1ch - 0.04em));
+}
+
+/* ---------- Alanlar ---------- */
+.hv2 .inner-about-areas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(2.5rem, 8vh, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-about-areas__grid li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem clamp(1rem, 2vw, 2rem) 2.25rem 0;
+  border-bottom: var(--line) solid var(--rule);
+}
+.hv2 .inner-about-areas__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hv2 .inner-about-areas__top .about-icon {
+  margin: 0.25rem 0 0;
+}
+
+/* Hakkımızda ikonları (about-icons.tsx): Süreç ikonlarıyla aynı çizgi + yüzey dili */
+.hv2 .about-icon {
+  display: block;
+  flex: none;
+  width: clamp(3.25rem, 4.5vw, 4.5rem);
+  height: auto;
+  overflow: visible;
+}
+.hv2 .inner-about-promises .about-icon {
+  margin: 1.5rem 0 -0.5rem;
+}
+.hv2 .about-icon__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s var(--ease-out) calc(0.15s + var(--k) * 0.12s);
+}
+.hv2 .about-icon__facet {
+  fill: currentColor;
+  opacity: calc(0.16 - var(--k) * 0.03);
+  transition: opacity 0.5s calc(var(--k) * 0.08s);
+}
+.hv2 .is-revealed .about-icon__line,
+.hv2.reduce-motion .about-icon__line,
+html:not(.reveal-ready) .hv2 .about-icon__line {
+  stroke-dashoffset: 0;
+}
+.hv2 li:hover .about-icon__facet {
+  opacity: calc(0.4 - var(--k) * 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2 .about-icon__line {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+.hv2 .inner-about-areas__count {
+  font-size: var(--type-display);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.hv2 .inner-about-areas__grid h3 {
+  margin: 1.5rem 0 0.6rem;
+  font-size: var(--type-title);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.hv2 .inner-about-areas__grid p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+.hv2 .inner-about-areas__count small {
+  margin-left: 0.6rem;
+  font-size: var(--type-small);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* ---------- Sözler ---------- */
+.hv2 .inner-about-promises .home-section__heading span {
+  color: var(--muted);
+}
+.hv2 .inner-about-promises__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin: clamp(2.5rem, 8vh, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-about-promises__list li {
+  padding-top: 1.25rem;
+  border-top: var(--line) solid rgba(250, 250, 250, 0.14);
+}
+.hv2 .inner-about-promises__num {
+  font-size: var(--type-small);
+  opacity: 0.6;
+}
+.hv2 .inner-about-promises__list h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: var(--type-title);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.hv2 .inner-about-promises__list p {
+  max-width: 30ch;
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+/* ---------- Nerede ---------- */
+.hv2 .inner-about-where__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  margin-top: clamp(2.5rem, 8vh, 5rem);
+}
+.hv2 .inner-about-where__text {
+  max-width: 38ch;
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+.hv2 .inner-about-where__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: var(--type-small);
+  color: var(--muted);
+}
+.hv2 .inner-about-where__names {
+  margin: 0;
+  font-size: var(--type-title);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.hv2 .inner-about-where__names span {
+  display: inline-block;
+  margin-right: 1.25rem;
+}
+.hv2 .inner-about-where__names span:last-child {
+  color: var(--muted);
+}
+
+@media screen and (max-width: 899px) {
+  .hv2 .inner-about-open,
+  .hv2 .inner-about-where__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hv2 .inner-about-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hv2 .inner-about-chart {
+    margin: 0;
+    max-width: 26rem;
+  }
+  .hv2 .inner-about-wall {
+    width: 110%;
+    height: 70%;
+    top: -12%;
+    opacity: 0.22;
+  }
+  .hv2 .inner-about-year {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hv2 .inner-about-year__shots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hv2 .inner-about-areas__grid,
+  .hv2 .inner-about-promises__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

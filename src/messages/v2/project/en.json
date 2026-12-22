@@ -1,0 +1,144 @@
+{
+  "sections": {
+    "overview": "Project",
+    "screens": "Every screen",
+    "case": "Case study"
+  },
+  "lensAlt": "{title}: home page",
+  "phoneAlt": "{title}: phone view",
+  "screensTitle": "One site, every screen",
+  "screensText": "The same site on desktop and phone: the layout rearranges itself to fit the screen width.",
+  "layersTitle": "Beneath the surface",
+  "layersText": "Three technical decisions working underneath what you see on screen.",
+  "moreHighlights": "More technical decisions",
+  "prevProject": "Previous project",
+  "allProjects": "All projects",
+  "layers": {
+    "gel-gez-gor": [
+      {
+        "i": 2,
+        "title": "Social media graphics"
+      },
+      {
+        "i": 1,
+        "title": "WhatsApp notifications"
+      },
+      {
+        "i": 0,
+        "title": "Trending listing detection"
+      }
+    ],
+    "nexos-investment": [
+      {
+        "i": 0,
+        "title": "Interactive map"
+      },
+      {
+        "i": 1,
+        "title": "Automated proposal generation"
+      },
+      {
+        "i": 4,
+        "title": "PWA support"
+      }
+    ],
+    "ambalaj-cini": [
+      {
+        "i": 0,
+        "title": "Payments and shipping"
+      },
+      {
+        "i": 2,
+        "title": "Server-side pricing"
+      },
+      {
+        "i": 1,
+        "title": "Admin panel security"
+      }
+    ],
+    "odeme-takip-botu": [
+      {
+        "i": 1,
+        "title": "Telegram reminders"
+      },
+      {
+        "i": 0,
+        "title": "Installment-schedule automation"
+      },
+      {
+        "i": 2,
+        "title": "No duplicate reminders"
+      }
+    ],
+    "holly-trader": [
+      {
+        "i": 3,
+        "title": "Strategy engine"
+      },
+      {
+        "i": 0,
+        "title": "Server-side risk checks"
+      },
+      {
+        "i": 2,
+        "title": "Background queues"
+      }
+    ],
+    "fur-crm": [
+      {
+        "i": 5,
+        "title": "Summary dashboard"
+      },
+      {
+        "i": 1,
+        "title": "One document model"
+      },
+      {
+        "i": 0,
+        "title": "Furniture product variants"
+      }
+    ],
+    "velair-experience": [
+      {
+        "i": 0,
+        "title": "An aircraft built in the browser"
+      },
+      {
+        "i": 1,
+        "title": "One progress value"
+      },
+      {
+        "i": 2,
+        "title": "On-demand rendering"
+      }
+    ],
+    "kabizzu": [
+      {
+        "i": 2,
+        "title": "Horizontal room scene"
+      },
+      {
+        "i": 1,
+        "title": "Choreographed intro"
+      },
+      {
+        "i": 0,
+        "title": "No framework and no build step"
+      }
+    ],
+    "3monkeys-bozuyuk": [
+      {
+        "i": 0,
+        "title": "Six photo layers"
+      },
+      {
+        "i": 1,
+        "title": "WebGL smoke"
+      },
+      {
+        "i": 3,
+        "title": "Content without JavaScript"
+      }
+    ]
+  }
+}

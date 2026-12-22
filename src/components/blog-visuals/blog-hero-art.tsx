@@ -17,7 +17,7 @@ export default function BlogHeroArt({ artKey, label }: { artKey: string; label: 
   const Art = BLOG_ART[artKey];
 
   return (
-    <div className={`sv-stage ${styles.hero}`} data-reveal="mask" aria-hidden="true">
+    <div className={`sv-stage v2-blog-stage ${styles.hero}`} aria-hidden="true">
       <Art label={label} />
     </div>
   );

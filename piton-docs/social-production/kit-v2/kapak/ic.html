@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İç kareler · mevcut durum</title>
+<style>
+  body { margin: 0; padding: 48px 56px 96px; background: #0b0b0c; color: #f4f2ee; font: 400 16px/1.5 -apple-system, "Inter", sans-serif; }
+  h1 { font: 500 30px/1.2 "Outfit", -apple-system, sans-serif; margin: 0 0 8px; }
+  .not { color: #a8a6a1; max-width: 860px; margin: 0 0 40px; }
+  h2 { font: 500 20px/1.2 "Outfit", -apple-system, sans-serif; margin: 48px 0 16px; padding-top: 24px; border-top: 1px solid #2a2a2d; }
+  .p { display: grid; grid-template-columns: 220px repeat(3, 252px); gap: 16px; align-items: start; margin-bottom: 20px; }
+  .p > div:first-child { color: #a8a6a1; font-size: 14px; padding-top: 4px; }
+  .p > div:first-child b { display: block; color: #f4f2ee; font: 500 17px/1.3 "Outfit", -apple-system, sans-serif; margin-bottom: 6px; }
+  .p .uy { display: inline-block; margin-top: 8px; padding: 3px 9px; border-radius: 99px; border: 1px solid #c4202f; color: #f0a0a8; font-size: 12px; }
+  figure { margin: 0; }
+  figure i { display: block; width: 252px; height: 315px; border-radius: 8px; background-size: 756px 315px; background-repeat: no-repeat; }
+  figure img { display: block; width: 252px; height: 315px; border-radius: 8px; object-fit: cover; }
+  figcaption { font-size: 12px; color: #a8a6a1; margin-top: 6px; }
+  figure.yeni figcaption { color: #f4f2ee; }
+</style>
+</head>
+<body>
+<h1>Gönderiler: kapak ve iç kareler</h1>
+<p class="not">Her gönderi üç kare: solda kapak, yanında kaydırınca gelen iki iç kare. İç kareler kapaklarla aynı dilde yeniden yazıldı.</p>
+<div id="k"></div>
+<script>
+  // [ızgaradaki satır no, satır adı, iç kare klasörü, [dosya adı, yeni kapak başlığı, uyuşmazlık notu]]
+  const S = [
+    ["01", "Karar", "satir-07", [["07-1", "Hazır site mi, size özel site mi?", ""], ["07-2", "Kiralık mağaza mı, kendi mağazanız mı?", ""], ["07-3", "Uygulama şart mı, site yeter mi?", ""]]],
+    ["03", "Vaka", "satir-06", [["06-1", "Her gün aynı işi tekrar tekrar mı yapıyorsunuz?", ""], ["06-2", "Gel Gez Gör, ilandan paylaşıma otomatik.", ""], ["06-3", "FurCRM, müşteri ve cari tek ekranda.", ""]]],
+    // Online satış: yalnız ilk gönderi kaydırmalı (kapak/ic-satis.sh), mockup gönderileri tek kare
+    ["04", "Online satış", "", [["st-1", "Dükkânı kapattınız, sipariş durdu mu?", "Tüm içerik bu gönderide: kapak + 6 kare", 6], ["st-2", "Ürün sayfasında fiyat, stok ve Sepete Ekle.", "Tek kare, kaydırma yok", 0], ["st-3", "Sepette adet ve toplam tek ekranda.", "Tek kare, kaydırma yok", 0]]],
+    ["05", "Stüdyo", "satir-05", [["05-1", "Teklifi veren de, tasarlayan da aynı kişi.", ""], ["05-2", "Altı adımda fikirden yayına.", ""], ["05-4", "Karşınızda tek muhatap.", ""]]],
+    ["08", "Arama", "satir-04", [["04-1", "Müşteriniz artık yapay zekâya da soruyor.", ""], ["04-2", "Yapay zekâ sizi öneriyor mu?", ""], ["04-3", "Siteniz yapay zekâya hazır mı?", ""]]],
+    ["10", "Fiyat", "satir-03", [["03-1", "Bir site ne kadar tutar?", ""], ["03-2", "Fiyatı ne belirler?", ""], ["03-3", "Yayından sonra: aylık hizmetler.", ""]]],
+    ["12", "Müşteri yolu", "satir-01-v2", [["01-1", "Ziyaretçi geliyor, telefon çalmıyor.", ""], ["01-2", "Önce müşterinin yolu, sonra tasarım.", ""], ["01-3", "Sipariş, ödeme ve kargo tek yolda.", ""]]],
+    ["15", "WhatsApp", "", [["08-1", "Müşteri gece yazdı, cevap sabaha kaldı.", ""], ["08-2", "Siz uyurken müşteriye cevap gidiyor.", ""], ["08-3", "Aynı soruya yüz kere cevap yazmayın.", ""]]],
+    ["17", "Reklam", "", [["09-1", "Reklam veriyorum ama arayan yok.", ""], ["09-2", "Reklam getirir, site ikna eder.", ""], ["09-3", "Reklama verdiğiniz para kime gidiyor?", ""]]],
+    ["19", "Harita", "", [["10-1", "Yakınınızda arayan sizi buluyor mu?", ""], ["10-2", "Haritada görünüyor musunuz?", ""], ["10-3", "Haritadaki bilgileriniz eksiksiz mi?", ""]]],
+    ["22", "Hız", "", [["11-1", "Siteniz telefonda kaç saniyede açılıyor?", ""], ["11-2", "Site geç açılırsa müşteri bekler mi?", ""], ["11-3", "Kendi sitenizi şimdi deneyin.", ""]]],
+    ["24", "Instagram", "", [["12-1", "Instagram'ım var, site de lazım mı?", ""], ["12-2", "Profildeki bağlantı nereye gidiyor?", ""], ["12-3", "Instagram tanıtır, site işi bağlar.", ""]]],
+    ["26", "Randevu", "", [["13-1", "Randevu defteri hâlâ kâğıtta mı?", ""], ["13-2", "Aynı saate iki kişi yazılmaz.", ""], ["13-3", "Randevuyu kim hatırlatıyor?", ""]]],
+    // Tek program (FurCRM): yalnız ilk gönderi kaydırmalı, tüm içerik orada (kapak/ic-fur-crm.sh); mockup gönderileri tek kare. Dördüncü alan = iç kare sayısı (yoksa 2)
+    ["27", "Tek program", "", [["fc-1", "Ahmet Bey ne aldı, ne ödedi?", "Tüm içerik bu gönderide: kapak + 6 kare", 6], ["fc-2", "Taksit planı cebinizde.", "Tek kare (video), kaydırma yok", 0], ["fc-3", "Ne aldı, ne ödedi, ne kaldı.", "Tek kare (video), kaydırma yok", 0]]],
+    ["29", "Eski site", "", [["14-1", "Siteniz güncel mi, yoksa eskidi mi?", ""], ["14-2", "Eskidiğini ne ele verir?", ""], ["14-3", "Güncellemek mi, baştan mı?", ""]]],
+  ];
+  document.getElementById("k").innerHTML = S.map(([no, ad, dir, posts]) => `<h2>${ad} satırı</h2>` + posts.map(([f, t, uy, n = 2], j) => `
+    <div class="p"><div><b>${t}</b>Gönderi ${j + 1}${uy ? `<br><span class="uy">${uy}</span>` : ""}</div>
+      <figure class="yeni"><i style="background-image:url(out/grup-satir-${no}.png); background-position:${-252 * j}px 0"></i><figcaption>Kapak</figcaption></figure>
+      ${Array.from({ length: n }, (_, k) => `<figure><img src="out/ic-${f}-${k + 2}.png" loading="lazy" alt=""><figcaption>İç kare ${k + 1}</figcaption></figure>`).join("")}
+    </div>`).join("")).join("");
+</script>
+</body>
+</html>

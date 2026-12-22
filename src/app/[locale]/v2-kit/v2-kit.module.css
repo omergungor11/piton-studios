@@ -1,0 +1,48 @@
+/* Yalnız dev vitrini (/v2-kit) için yardımcı yerleşim; parçaların kendi stili src/styles/v2/kit.css'te. */
+.part {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 40px;
+  color: var(--v2-fg-muted);
+  font-size: 13px;
+}
+.part code {
+  color: var(--v2-red);
+  font-size: 13px;
+}
+.headingGap {
+  margin-bottom: clamp(48px, 7vw, 112px);
+  max-width: 14ch;
+}
+.svcBody p {
+  max-width: 46ch;
+  color: var(--v2-fg-muted);
+}
+.svcBody ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thumbs p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 200px));
+  gap: 16px;
+  margin-top: 48px;
+}

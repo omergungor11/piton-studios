@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piton site-v2: iç sayfa fikirleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--ink:#fafafa;--soft:rgba(250,250,250,.6);--line:rgba(250,250,250,.14);--red:#c4202f;--paper:#f7f6f4}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:400;letter-spacing:-.035em;line-height:1}
+h1{font-size:clamp(40px,6.4vw,92px);max-width:14ch}h2{font-size:clamp(32px,4.4vw,64px)}h3{font-size:30px;margin-bottom:10px}
+.w{max-width:1400px;margin:0 auto;padding:0 28px}
+header{padding:70px 0 50px}header p,.intro{color:var(--soft);max-width:66ch;margin-top:20px;font-size:18px}
+nav{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.9);border-block:1px solid var(--line)}
+nav .w{display:flex;gap:24px;overflow-x:auto;padding-block:14px}nav a{color:var(--soft);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--ink)}
+section{padding:90px 0 30px}
+.idea{margin-top:52px}.cap{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;margin-bottom:20px;align-items:end}.cap p{color:var(--soft);max-width:68ch}
+.pick{color:var(--ink);border-bottom:2px solid var(--red)}
+.stage{position:relative;aspect-ratio:16/9;background:#101010;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.ctl{display:flex;gap:16px;align-items:center;margin-top:14px;color:var(--soft);font-size:14px}.ctl input{flex:1;max-width:520px;accent-color:var(--red)}
+/* mercek */
+#lens{cursor:none}#lens .base{position:absolute;inset:0;background-size:cover;background-position:top;filter:grayscale(1) brightness(.34)}
+#lens .ball{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background-repeat:no-repeat;box-shadow:inset 0 0 50px rgba(0,0,0,.75),inset 10px 14px 30px rgba(255,255,255,.28),0 30px 80px rgba(0,0,0,.6)}
+#lens .t{position:absolute;left:3%;bottom:6%;pointer-events:none}#lens .t h3{font-size:clamp(34px,6vw,90px);margin:0}
+/* morph */
+#morph{background:var(--paper);display:grid;place-items:center}#morph .dev{position:relative;overflow:hidden;background:#111;border:8px solid #0c0c0c;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+#morph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+#morph .px{position:absolute;right:4%;bottom:6%;color:#111;font:300 clamp(40px,7vw,108px)/1 Outfit;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+/* katman */
+#xray{perspective:1500px;display:grid;place-items:center}#xray .st{position:relative;width:36%;aspect-ratio:16/9;transform-style:preserve-3d;left:-12%}
+#xray .ly{position:absolute;inset:0;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(20,20,20,.86);padding:4%;display:flex;flex-direction:column;justify-content:flex-end;font:400 clamp(11px,1.15vw,17px)/1.5 Outfit}
+#xray .ly:first-child{background-size:cover;background-position:top;border:0}
+#xray .ly b{font-weight:500;color:#fff;display:block;font-size:1.3em}
+#xray .txt{position:absolute;right:3%;top:12%;width:27%}#xray .txt h3{font-size:clamp(20px,2.3vw,34px)}#xray .txt p{color:var(--soft);font-size:clamp(12px,1.05vw,16px)}
+/* sikma */
+#squeeze{background:#000}#squeeze video{position:absolute;right:2%;top:50%;height:96%;transform:translateY(-50%);mix-blend-mode:screen}
+#squeeze h3{position:absolute;left:4%;top:50%;transform:translateY(-50%);font-size:clamp(28px,4.8vw,74px);max-width:10ch;margin:0}
+/* harita */
+#map{background:var(--paper);color:#111;aspect-ratio:auto;padding:34px}#map .yrs{display:grid;grid-template-columns:repeat(6,auto);gap:20px;align-items:end;justify-content:space-between;min-height:480px}
+#map .y{display:flex;flex-direction:column;gap:12px}#map .y>span{font:300 clamp(24px,3.2vw,48px)/1 Outfit;letter-spacing:-.04em}
+#map .g{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:6px;align-content:end}
+#map button{width:clamp(40px,5.2vw,78px);aspect-ratio:16/10;border:0;border-radius:5px;background:#d9d6d0 top/cover;cursor:pointer;filter:grayscale(1);transition:filter .2s,transform .2s}
+#map button:hover,#map button:focus-visible{filter:none;transform:scale(1.5);z-index:2;outline:2px solid var(--red)}#map .now{min-height:30px;font:400 22px Outfit;margin-bottom:22px}
+/* projeler */
+#wall{aspect-ratio:16/8}#wall .row{display:flex;gap:14px;width:max-content;margin-bottom:14px;animation:mv 70s linear infinite}#wall .row:nth-child(2){animation-direction:reverse;animation-duration:85s}
+#wall img{height:calc((min(100vw,1400px) - 56px)*.5/3 - 14px);border-radius:8px;display:block}#wall:hover .row{animation-play-state:paused}
+@keyframes mv{to{transform:translateX(-50%)}}
+.index{margin-top:26px;position:relative}.index li{list-style:none;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;font:400 clamp(24px,3.4vw,50px)/1.1 Outfit;letter-spacing:-.03em;color:var(--soft)}
+.index li:hover{color:var(--ink)}.index small{font:400 15px Inter;letter-spacing:0}#peek{position:fixed;width:340px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:40;transform:translate(24px,-50%)}
+/* 404 */
+#nf canvas{position:absolute;inset:0;width:100%;height:100%}#nf h3{position:absolute;left:4%;top:9%;font-size:clamp(30px,5vw,76px);max-width:13ch}#nf p{position:absolute;left:4%;bottom:7%;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:34px}td,th{text-align:left;vertical-align:top;padding:16px 18px 16px 0;border-top:1px solid var(--line)}th{font:400 21px Outfit;width:230px}td{color:var(--soft)}
+footer{padding:60px 0 90px;color:var(--soft)}
+@media(max-width:800px){.cap{grid-template-columns:1fr}#map .yrs{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){#wall .row{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>İç sayfalar için çalışan fikirler</h1>
+<p>Ortak dil anasayfadan geliyor: siyah ve beyaz yüzeyler, Outfit başlıklar, sayaçlı listeler. Aşağıdakiler referansta olmayan, Piton'a özgü parçalar. Hepsi gerçek proje verisiyle çalışıyor; dene, sonra seç.</p></div></header>
+<nav><div class="w"><a href="#proje">Proje detayı</a><a href="#hakkinda">Hakkımızda</a><a href="#projeler">Tüm projeler</a><a href="#s404">404</a><a href="#diger">Diğer sayfalar</a></div></nav>
+
+<section id="proje"><div class="w"><h2>Proje detayı</h2>
+<p class="intro">Üç fikir birbirini dışlamıyor. Önerim üçünü tek sayfada sıralamak: Mercek açılışta, Tek site her ekran ortada, Katmanlar ise vaka metni olan 9 projede.</p>
+
+<div class="idea"><div class="cap"><h3>A. Mercek</h3><p>Anasayfadaki küre burada bir merceğe dönüşür. Site karanlıkta durur, imleci gezdirdiğin yer büyür ve renklenir. <span class="pick">İmleci görüntünün üstünde gezdir.</span></p></div>
+<div class="stage" id="lens"><div class="base"></div><div class="ball"></div><div class="t"><h3>VELAIR</h3></div></div></div>
+
+<div class="idea"><div class="cap"><h3>B. Tek site, her ekran</h3><p>Kaydırdıkça aynı site masaüstünden telefona daralır ve genişlik canlı sayılır. Responsive işçiliği anlatmak yerine gösterir. <span class="pick">Çubuğu sürükle (sitede kaydırma yapacak).</span></p></div>
+<div class="stage" id="morph"><div class="dev"><img class="d" alt="Nexos masaüstü"><img class="m" alt="Nexos mobil"></div><div class="px"></div></div>
+<div class="ctl">Masaüstü<input type="range" min="0" max="100" value="0" id="mR" aria-label="Ekran genişliği">Telefon</div></div>
+
+<div class="idea"><div class="cap"><h3>C. Katmanlar</h3><p>Site katmanlarına ayrılır: görünen yüz, arayüz, iş mantığı, altyapı. Müşteri neye para verdiğini görür. <span class="pick">Çubuğu sürükle.</span></p></div>
+<div class="stage" id="xray"><div class="st"><div class="ly"></div>
+<div class="ly"><b>Arayüz</b>Cluster'lı harita, 5 dil, filtreleme</div><div class="ly"><b>İş mantığı</b>İlandan otomatik PDF ve PowerPoint teklif</div><div class="ly"><b>Altyapı</b>Next.js, PostgreSQL, Playwright testleri</div></div>
+<div class="txt"><h3>Nexos Investment</h3><p>Hazır temalar yetmediği için sıfırdan kurulan emlak ilan ve yönetim sistemi.</p></div></div>
+<div class="ctl">Kapalı<input type="range" min="0" max="100" value="85" id="xR" aria-label="Katman aralığı">Açık</div></div>
+</div></section>
+
+<section id="hakkinda"><div class="w"><h2>Hakkımızda</h2>
+<div class="idea"><div class="cap"><h3>A. Piton sıkıyor</h3><p>Marka görselimiz olan yılanlı küre kaydırmayla canlanır. Yılan sıktıkça cümle kısalır: fikir, gereksizi atılana kadar sıkıştırılır. <span class="pick">Çubuğu sürükle.</span></p></div>
+<div class="stage" id="squeeze"><video muted playsinline preload="auto" src="../../public/assets/brand/piton-globe-python-squeeze-v1.mp4"></video><h3></h3></div>
+<div class="ctl">Başla<input type="range" min="0" max="100" value="0" id="sR" aria-label="Sıkma">Sık</div></div>
+<div class="idea"><div class="cap"><h3>B. Yıllara göre işler</h3><p>Kendimizi anlatmak yerine işleri diziyoruz: her kare gerçek bir proje, yıllar sütun. Ekip fotoğrafı gerektirmez, yeni projeyle kendiliğinden büyür. <span class="pick">Karelerin üstüne gel.</span></p></div>
+<div class="stage" id="map"><div class="now">Bir proje seç</div><div class="yrs"></div></div></div>
+</div></section>
+
+<section id="projeler"><div class="w"><h2>Tüm projeler</h2>
+<div class="idea"><div class="cap"><h3>Akan vitrin ve dizin</h3><p>Beğendiğin akan proje görüntüleri bu sayfanın açılışı olur. Altında filtrelenebilir büyük bir dizin gelir; satırın üstüne gelince projenin görüntüsü belirir.</p></div>
+<div class="stage" id="wall"></div><ul class="index"></ul></div></div></section>
+
+<section id="s404"><div class="w"><h2>404</h2>
+<div class="idea"><div class="cap"><h3>Piton bu sayfayı yuttu</h3><p>Aranan sayfa yılanın içinde ilerleyen bir şişkinlik olarak görünür. Altta arama yerine işe yarayan bağlantılar durur.</p></div>
+<div class="stage" id="nf"><canvas></canvas><h3>Piton bu sayfayı yuttu.</h3><p>Ana sayfaya dön, projelere bak ya da bize yaz.</p></div></div></div></section>
+
+<section id="diger"><div class="w"><h2>Diğer sayfalar</h2><table>
+<tr><th>Tüm hizmetler</th><td>18 hizmet, solda sabit dev sayaç, sağda satırlar. Aktif hizmetin mevcut SVG sahnesi sayacın altında oynar.</td></tr>
+<tr><th>Hizmet detayı</th><td>Açılışta hizmetin sahnesi, beyaz yüzeyde ne aldığın, sayaçlı süreç, bu hizmetle yapılmış işler yığın kart olarak, en altta SSS.</td></tr>
+<tr><th>Blog</th><td>Liste siyah, yazı beyaz yüzeyde. Okuma sayfasında hareket yok; içindekiler solda sabit, grafikler yeni palette.</td></tr>
+<tr><th>Fiyatlar, SSS, iletişim</th><td>Mevcut içerik yeni yüzeylere taşınır. Form ve cevaplar animasyonsuz kalır.</td></tr>
+<tr><th>Sektör, çözüm, şehir</th><td>Üçü de ortak tek şablon kullanıyor; bir kez yenilenince hepsi değişir.</td></tr>
+<tr><th>Hukuki sayfalar</th><td>Beyaz okuma yüzeyi, blog yazısıyla aynı tipografi.</td></tr>
+</table></div></section>
+<footer><div class="w">piton-plans/site-v2/ic-sayfalar.html</div></footer>
+<img id="peek" alt="">
+<script>
+const W=[{"s": "grail", "t": "Grail", "k": "Web Tasarım, Mobil Uygulama Tanıtımı", "y": "2026", "d": true}, {"s": "apekon", "t": "Apekon", "k": "Web Tasarım, Dijital Ürün Stüdyosu", "y": "2026", "d": true}, {"s": "futurist", "t": "Futurist", "k": "Web Tasarım, Yapay Zeka Danışmanlığı", "y": "2026", "d": true}, {"s": "daily-food", "t": "Daily Food", "k": "Web Tasarım, Gıda İhracatı", "y": "2026", "d": true}, {"s": "maurice", "t": "Maurice", "k": "Web Tasarım, Yaratıcı Portfolyo", "y": "2026", "d": true}, {"s": "cinetic", "t": "Cinetic", "k": "Web Tasarım, Film Prodüksiyon", "y": "2026", "d": true}, {"s": "blue", "t": "Blue", "k": "Web Tasarım, LED Ekran Teknolojisi", "y": "2026", "d": true}, {"s": "jefferson", "t": "Jefferson", "k": "Web Tasarım, Sporcu Portfolyosu", "y": "2026", "d": true}, {"s": "favori", "t": "Favori", "k": "Web Tasarım, Lüks Mücevher", "y": "2026", "d": true}, {"s": "31-for-31", "t": "31 for 31", "k": "Web Tasarım, Film Arşivi", "y": "2026", "d": true}, {"s": "horizonte", "t": "Horizonte", "k": "Web Tasarım, Gayrimenkul", "y": "2026", "d": true}, {"s": "evolve", "t": "Evolve", "k": "Web Tasarım, Teknoloji Ajansı", "y": "2026", "d": true}, {"s": "coffi", "t": "Coffi", "k": "Web Tasarım, Kahve Markası", "y": "2026", "d": true}, {"s": "karga", "t": "Karga", "k": "Web Tasarım, Fotoğraf Portfolyosu", "y": "2026", "d": true}, {"s": "neuneu", "t": "Neuneu", "k": "Web Tasarım, Dijital Stüdyo", "y": "2026", "d": true}, {"s": "naiben", "t": "naiben", "k": "Web Tasarım, Yaratıcı Stüdyo", "y": "2026", "d": true}, {"s": "kabizzu", "t": "Kabizzu", "k": "Web Design, Architecture", "y": "2026", "d": true}, {"s": "fur-crm", "t": "FurCRM", "k": "Web App, SaaS", "y": "2026", "d": true}, {"s": "bt-elevator", "t": "BT Elevator", "k": "Web Design, SEO", "y": "2023", "d": true}, {"s": "gel-gez-gor", "t": "Gel Gez Gör", "k": "Automation, Content Pipeline", "y": "2026", "d": true}, {"s": "nexos-investment", "t": "Nexos Investment", "k": "Web App, Full-Stack", "y": "2026", "d": true}, {"s": "alp-sigorta", "t": "Alp Sigorta", "k": "Web Design, Insurance", "y": "2026", "d": true}, {"s": "pampas-investment", "t": "Pampas Investment", "k": "Web Design, Real Estate", "y": "2023", "d": true}, {"s": "ambalaj-cini", "t": "Ambalaj Cini", "k": "E-commerce, Web", "y": "2022", "d": true}, {"s": "velair-experience", "t": "VELAIR", "k": "Web Design, 3D Experience", "y": "2026", "d": true}, {"s": "velis-ltd", "t": "Velis LTD", "k": "Web Design, CMS", "y": "2024", "d": true}, {"s": "3monkeys-bozuyuk", "t": "3 Monkeys Bozüyük", "k": "Web Design, Restaurant", "y": "2026", "d": true}, {"s": "mindloop", "t": "Mindloop", "k": "Web Design, Personal", "y": "2026", "d": true}, {"s": "dental-health", "t": "Dental Health", "k": "Web Design, Healthcare", "y": "2026", "d": true}, {"s": "securify", "t": "Securify", "k": "Web Design, SaaS", "y": "2026", "d": true}, {"s": "arac-takip-yolo", "t": "Araç Takip Sistemi", "k": "AI / ML, Computer Vision", "y": "2025", "d": true}, {"s": "fuze-gudum-simulasyonu", "t": "Füze Güdüm Görselleştirme", "k": "Simulation, Visualization", "y": "2024", "d": true}, {"s": "lithos", "t": "Lithos", "k": "Web Design, Interactive", "y": "2026", "d": true}, {"s": "vanguard", "t": "Vanguard", "k": "Web Design, Landing Page", "y": "2026", "d": true}, {"s": "jack-portfolio", "t": "Jack — 3D Creator", "k": "Web Design, Portfolio", "y": "2026", "d": true}, {"s": "veldara", "t": "Veldara", "k": "Web Design, Developer Tool", "y": "2026", "d": true}, {"s": "radyo-juke", "t": "Radyo Juke", "k": "Web App, Entertainment", "y": "2025", "d": true}, {"s": "ozge-ozler", "t": "Özge Özler", "k": "Web Design, Personal", "y": "2021", "d": true}, {"s": "rnv-trading", "t": "RNV Trading", "k": "Web Design, Corporate", "y": "2021", "d": true}, {"s": "pinnacle-yatirim", "t": "Pinnacle Yatırım", "k": "Web Design, Real Estate", "y": "2026", "d": true}, {"s": "jet-transfer-cyprus", "t": "Jet Transfer Cyprus", "k": "Web Design, Transportation", "y": "2025", "d": false}, {"s": "boon-fresh", "t": "Boon Fresh", "k": "Web Design, E-commerce", "y": "2025", "d": false}, {"s": "halas-exchange", "t": "Halas Exchange", "k": "Web Design, Finance", "y": "2024", "d": true}, {"s": "arslan-estates", "t": "Arslan Estates", "k": "Web Design, Real Estate", "y": "2023", "d": true}, {"s": "arslan-coin-center", "t": "Arslan Coin Center", "k": "Web Design, Finance", "y": "2024", "d": true}, {"s": "arslan-group", "t": "Arslan Group", "k": "Web Design, Corporate", "y": "2021", "d": true}, {"s": "homes-in-mediterranean", "t": "Homes in Mediterranean", "k": "Web Design, Real Estate", "y": "2024", "d": true}, {"s": "sosyal-piton", "t": "Sosyal Piton", "k": "Web Design, Agency", "y": "2024", "d": false}, {"s": "kibris-lefkosa-taksi", "t": "Kıbrıs Lefkoşa Taksi", "k": "Web Design, Transportation", "y": "2023", "d": true}, {"s": "aydin-transfer", "t": "Aydın Transfer", "k": "Web Design, Transportation", "y": "2024", "d": true}, {"s": "kardesler-taxi", "t": "Kardeşler Taxi", "k": "Web Design, Transportation", "y": "2025", "d": true}, {"s": "sammys-hotel", "t": "Sammys Hotel", "k": "Web Design, Hospitality", "y": "2023", "d": true}, {"s": "all-pro-cyprus", "t": "All Pro Cyprus", "k": "Web Design, Services", "y": "2022", "d": true}, {"s": "alert-muhendislik", "t": "Alert Mühendislik", "k": "Web Design, Corporate", "y": "2022", "d": true}, {"s": "beton-store", "t": "Beton Store", "k": "Web Design, E-commerce", "y": "2024", "d": true}, {"s": "virginia-ice-cream", "t": "Virginia Ice Cream", "k": "Web Design, F&B", "y": "2023", "d": true}, {"s": "welcome-pickups", "t": "Welcome Pickups", "k": "Web Design, Transportation", "y": "2024", "d": false}, {"s": "odeme-takip-botu", "t": "Ödeme Takip Botu", "k": "Automation, Backend", "y": "2025", "d": false}, {"s": "deprem-erken-uyari", "t": "Deprem Erken Uyarı", "k": "AI / ML, Deep Learning", "y": "2025", "d": false}, {"s": "trafik-levha-okuma", "t": "Trafik Levha Okuma", "k": "AI / ML, Computer Vision", "y": "2025", "d": false}, {"s": "yuz-duygu-analizi", "t": "Yüz Duygu Analizi", "k": "AI / ML, Computer Vision", "y": "2025", "d": false}, {"s": "hava-goruntu-segmentasyonu", "t": "Hava Görüntüsü Segmentasyonu", "k": "AI / ML, Computer Vision", "y": "2025", "d": false}, {"s": "contentflow-ai", "t": "ContentFlow AI", "k": "SaaS, AI", "y": "2025", "d": false}, {"s": "social-pro", "t": "Social Pro", "k": "SaaS, Social Media", "y": "2025", "d": false}, {"s": "holly-trader", "t": "Holly Trader", "k": "Web App, Fintech", "y": "2025", "d": false}, {"s": "emlak-sync", "t": "Emlak Sync", "k": "Web App, Automation", "y": "2026", "d": false}, {"s": "dolmus-kontrol", "t": "Dolmuş Güzergah Kontrol", "k": "Automation, Data", "y": "2026", "d": false}, {"s": "ekh-yapi", "t": "EKH Yapı", "k": "Web Design, Construction", "y": "2022", "d": true}],P='../../public/assets/previews/',$=s=>document.querySelector(s),D=s=>`${P}desktop/${s}.webp`,M=s=>`${P}mobile/${s}.webp`;
+// mercek
+{const L=$('#lens'),b=$('#lens .ball'),u=`url(${D('velair-experience')})`;$('#lens .base').style.backgroundImage=u;b.style.backgroundImage=u;let x=.64,y=.42,tx=x,ty=y;const Z=1.7;
+L.onpointermove=e=>{const r=L.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height};
+(function f(){x+=(tx-x)*.12;y+=(ty-y)*.12;const w=L.clientWidth,h=L.clientHeight,d=b.offsetWidth;b.style.left=x*100+'%';b.style.top=y*100+'%';b.style.backgroundSize=`${w*Z}px auto`;b.style.backgroundPosition=`${d/2-x*w*Z}px ${d/2-y*h*Z}px`;requestAnimationFrame(f)})()}
+// morph
+{const d=$('#morph .dev');$('#morph .d').src=D('nexos-investment');$('#morph .m').src=M('nexos-investment');
+const f=()=>{const t=$('#mR').value/100,H=$('#morph').clientHeight,w0=H*.74*16/9,h0=H*.74,h1=H*.86,w1=h1*430/928;d.style.width=w0+(w1-w0)*t+'px';d.style.height=h0+(h1-h0)*t+'px';d.style.borderRadius=10+24*t+'px';$('#morph .m').style.opacity=Math.min(1,Math.max(0,(t-.45)/.3));$('#morph .px').textContent=Math.round(1440+(390-1440)*t)+' px'};
+$('#mR').oninput=f;addEventListener('resize',f);f()}
+// katman
+{const l=[...document.querySelectorAll('#xray .ly')];l[0].style.backgroundImage=`url(${D('nexos-investment')})`;
+const f=()=>{const t=$('#xR').value/100;$('#xray .st').style.transform=`rotateX(${52*t}deg) rotateZ(${-32*t}deg)`;l.forEach((e,i)=>{e.style.transform=`translateZ(${(1.5-i)*215*t-i}px)`})};$('#xR').oninput=f;f()}
+// sikma
+{const v=$('#squeeze video'),S=['Aklınızda bir fikir, bir sürü istek ve az zaman var.','Bir fikir ve bir sürü istek var.','Bir fikir var.','Yayında.'];
+const f=()=>{const t=$('#sR').value/100;if(v.duration)v.currentTime=t*(v.duration-.05);$('#squeeze h3').textContent=S[Math.min(3,Math.floor(t*4))]};$('#sR').oninput=f;v.onloadedmetadata=f;f()}
+// harita
+{const ys=[...new Set(W.map(w=>w.y))].sort();$('#map .yrs').innerHTML=ys.map(y=>{const a=W.filter(w=>w.y===y);return `<div class="y"><div class="g">${a.map(w=>`<button aria-label="${w.t}" data-t="${w.t}, ${w.k}" style="${w.d?`background-image:url(${D(w.s)})`:''}"></button>`).join('')}</div><span>${y}</span></div>`}).join('');
+$('#map').addEventListener('pointerover',e=>{if(e.target.dataset.t)$('#map .now').textContent=e.target.dataset.t})}
+// duvar + dizin
+{const a=W.filter(w=>w.d);$('#wall').innerHTML=[0,1,2].map(i=>{const r=a.filter((_,j)=>j%3===i).slice(0,11).map(w=>`<img src="${D(w.s)}" alt="">`).join('');return `<div class="row">${r}${r}</div>`}).join('');
+$('.index').innerHTML=a.slice(0,8).map(w=>`<li data-s="${w.s}">${w.t}<small>${w.k}, ${w.y}</small></li>`).join('');const p=$('#peek');
+$('.index').onpointermove=e=>{const l=e.target.closest('li');if(!l)return;const s=D(l.dataset.s);if(!p.src.endsWith(s.slice(5)))p.src=s;p.style.cssText=`opacity:1;left:${Math.min(e.clientX,innerWidth-380)}px;top:${e.clientY}px`};$('.index').onpointerleave=()=>p.style.opacity=0}
+// 404
+{const c=$('#nf canvas'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function f(t){const w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2,q=still?.45:(t/7000)%1.15-.05,N=260;
+const X=s=>w*(.04+.9*s),Y=s=>h*(.62+.09*Math.sin(s*9+(still?0:t/1400)));g.fillStyle='#8e1a25';
+for(let i=0;i<=N;i++){const s=i/N,b=Math.exp(-((s-q)**2)/.0016);g.beginPath();g.arc(X(s),Y(s),h*(.034*Math.min(1,s*5+.08)+.085*b),0,7);g.fill()}
+g.fillStyle='#8e1a25';g.beginPath();g.ellipse(X(1)+h*.02,Y(1),h*.075,h*.05,0,0,7);g.fill();g.fillStyle='#fafafa';g.beginPath();g.arc(X(1)+h*.04,Y(1)-h*.018,h*.009,0,7);g.fill();
+if(q>.06&&q<.94){const x=X(q),y=Y(q),u=h*.05;g.fillStyle='rgba(250,250,250,.92)';g.fillRect(x-u*.75,y-u,u*1.5,u*2);g.fillStyle='#8e1a25';[-.55,-.2,.15].forEach(k=>g.fillRect(x-u*.5,y+u*k,u,u*.12))}
+if(!still)requestAnimationFrame(f)})(0)}
+</script>
+</body></html>

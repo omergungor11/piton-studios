@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Proje gönderisi · mockup ekranında video</title>
+<link rel="stylesheet" href="/satir-02/cihaz.css">
+<style>
+  /* Izgaradaki proje gönderisinin aynısı; yalnız cihazın ekranı oynar (yazı, zemin, konum değişmez).
+     Zemin: kapak/out/grup-satir-<satır>.png içinden ilgili kare. Üstüne aynı cihaz aynı yere konur, ekranına kayıt kareleri gelir.
+     Kullanım: node sahne-video.mjs "hareket/proje-kare.html?ad=horizonte&k=m&n=<kare sayısı>" --w 1080 --h 1350   (k: m = telefon karesi, d = laptop karesi)
+     Kareler: hareket/out/kare-<ad>[-m]/NNNN.jpg (bkz. DEVAM.md, Proje videoları). */
+  html, body { margin: 0; background: #000; }
+  .stage { position: relative; width: 1080px; height: 1350px; overflow: hidden; background-size: 3240px 1350px; background-repeat: no-repeat; }
+  /* konumlar satir-02/proje-uclu.html'deki cihaz yerleşiminin ızgara ölçeğine (0,9375) çevrilmiş hâli */
+  .iphone, .macbook { position: absolute; transform-origin: 0 0; transform: scale(.9375); filter: none; }
+  .iphone { font-size: 4.6px; left: 324.625px; top: 234.375px; }
+  .macbook { font-size: 9.8px; left: 80.875px; top: 375px; }
+</style></head>
+<body>
+<div class="stage"></div>
+<script>
+  const SATIR = { karga: 2, satis: 4, horizonte: 13, "ambalaj-cini": 18, futurist: 23, jefferson: 25, "fur-crm": 27, grail: 30 }; // kapak/out/grup-satir-NN.png
+  const q = new URLSearchParams(location.search.replace(/\?/g, "&")), ad = q.get("ad") || "horizonte", mob = q.get("k") !== "d", n = parseInt(q.get("n"), 10);
+  const st = document.querySelector(".stage");
+  st.style.backgroundImage = `url(/kapak/out/grup-satir-${String(SATIR[ad]).padStart(2, "0")}.png)`;
+  st.style.backgroundPosition = `${mob ? -1080 : -2160}px 0`;
+  st.innerHTML = mob ? `<div class="iphone"><img id="scr" alt=""><div class="gloss"></div></div>` : `<div class="macbook"><div class="lid"><img id="scr" alt=""><div class="gloss"></div></div></div>`;
+  const scr = document.getElementById("scr"), kare = (i) => `/hareket/out/kare-${ad}${mob ? "-m" : ""}/${String(i + 1).padStart(4, "0")}.jpg`;
+  scr.src = kare(0);
+  window.DUR = n / 30;
+  window.frame = async (t) => { const s = kare(Math.min(n - 1, Math.floor(t * 30))); if (scr.getAttribute("src") !== s) { scr.src = s; await scr.decode(); } };
+</script>
+</body></html>
