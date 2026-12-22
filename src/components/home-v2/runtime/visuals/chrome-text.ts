@@ -225,7 +225,7 @@ function initChromeTextElement(s) {
     },
     X = (ue) => {
       var J;
-      if ((me(), isReducedMotion() || d.reveal < 1)) return;
+      if (isReducedMotion() || d.reveal < 1) return;
       const q = j(G(ue));
       if (!q) return;
       const $ = G(ue);
@@ -257,12 +257,6 @@ function initChromeTextElement(s) {
       }));
   };
   window.addEventListener("deviceorientation", oe);
-  let ve = !1;
-  function me() {
-    ve ||
-      typeof (typeof DeviceOrientationEvent == "undefined" ? void 0 : DeviceOrientationEvent.requestPermission) != "function" ||
-      ((ve = !0), DeviceOrientationEvent.requestPermission().catch(() => {}));
-  }
   const qe = () => {
       const ue = s.clientWidth,
         q = s.clientHeight;

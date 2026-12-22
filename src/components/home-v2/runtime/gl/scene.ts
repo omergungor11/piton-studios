@@ -210,11 +210,16 @@ const VW = 0.9,
   WW = 0.45,
   qW = 2.04,
   qT = 0.17,
-  XT = 0.34;
+  XT = 0.34,
+  /** Telefonda dağılma + beyazın açılması (ekran boyu): yazı bir iki parmak hareketinde okunur olsun. Yazının sabitlenmesiyle (statement.ts `RoTouch`) birlikte ayarlanır: aboutTo, bölümün doğal yerinden önce bitmemeli. */
+  TOUCH = { span: 1.2, wave: 0.08, about: 0.15 };
 function Eb(s) {
-  const e = (n) => VW + (n - WW) / s,
-    t = qW / s;
-  return { breakFrom: e(0), breakTo: e(0) + t, waveFrom: e(qT), waveTo: e(qT) + t, aboutFrom: e(XT), aboutTo: e(XT) + t };
+  const touch = isTouchLayout(),
+    e = (n) => VW + (n - WW) / s,
+    t = (touch ? TOUCH.span : qW) / s,
+    wave = touch ? TOUCH.wave : qT,
+    about = touch ? TOUCH.about : XT;
+  return { breakFrom: e(0), breakTo: e(0) + t, waveFrom: e(wave), waveTo: e(wave) + t, aboutFrom: e(about), aboutTo: e(about) + t };
 }
 let ag = 0;
 const XW = 0.55,
@@ -368,8 +373,8 @@ const zs = {
 };
 let ia,
   D0 = !1;
-/** Telefonda orb'un dağılma + beyaz yüzeyin açılma aralığı kısalır (başlıkta data-orb-range × bu): bölüm geçişinde boş karanlık ekran kalmasın. Masaüstü 1. */
-const MOBILE_ORB_RANGE = 0.84;
+/** Telefonda orb'un dağılma aralığı (ekran boyu), data-orb-range yerine: yazı kısa sabitlendiği için her sayfada aynı, araya boş karanlık ekran girmesin. */
+const TOUCH_ORB_RANGE = 2;
 const jT = 0.9,
   JT = 25,
   iq = 4,
@@ -380,7 +385,7 @@ function getDeviceTilt() {
   return dn;
 }
 function sq(s) {
-  s.beta == null || s.gamma == null || ((dn.beta = s.beta), (dn.gamma = s.gamma), dn.rest ?? (dn.rest = { beta: s.beta, gamma: s.gamma }));
+  s.beta == null || s.gamma == null || (QT(), (dn.beta = s.beta), (dn.gamma = s.gamma), dn.rest ?? (dn.rest = { beta: s.beta, gamma: s.gamma }));
 }
 function rq(s) {
   var i;
@@ -400,46 +405,14 @@ function rq(s) {
     (i = Dt == null ? void 0 : Dt.tilt) == null || i.call(Dt, dn.x, dn.y));
 }
 let NL = !1,
-  ax = !1,
   cg = !0,
   Cb = new $n();
-function oq() {
-  return (
-    typeof DeviceOrientationEvent < "u" &&
-    ("ondeviceorientation" in window || typeof DeviceOrientationEvent.requestPermission == "function")
-  );
-}
 function QT() {
   !ia || D0 || (ia.listen(), (NL = !0), (ia.enabled = !0), (D0 = !0), (cg = !0));
 }
-function lx() {
-  if (!ia || D0 || ax) return;
-  if (typeof DeviceOrientationEvent.requestPermission != "function") {
-    QT();
-    return;
-  }
-  ((navigator.userActivation ? navigator.userActivation.isActive : !1) && (ax = !0),
-    DeviceOrientationEvent.requestPermission()
-      .then((e) => {
-        e === "granted" && QT();
-      })
-      .catch(() => {
-        // dokunuş izin için geçerli bir "jest" sayılmadıysa (kaydırma sonu gibi) sonraki dokunuşta yeniden dene
-        ax = !1;
-      }));
-}
 function aq() {
-  if (PL && oq()) {
-    ((ia = new Q8(Je)), (ia.enabled = !1), window.addEventListener("deviceorientation", sq), lx());
-    const s = () => {
-      if (D0 || ax) {
-        (window.removeEventListener("touchend", s, !0), window.removeEventListener("click", s, !0));
-        return;
-      }
-      lx();
-    };
-    (window.addEventListener("touchend", s, !0), window.addEventListener("click", s, !0));
-  }
+  // İzin istenmez (iOS ilk dokunuşta pencere açıyor): sensör verisi kendiliğinden gelen cihazda eğim çalışır, gelmeyende 0 kalır.
+  if (PL && "ondeviceorientation" in window) ((ia = new Q8(Je)), (ia.enabled = !1), window.addEventListener("deviceorientation", sq));
 }
 function lq(s) {
   ((Em = new Tv()),
@@ -1893,7 +1866,7 @@ function Ac(from) {
       i = page.height,
       r = i > n ? t / (i - n) : 0,
       a = (Si('[data-barba="container"]').at(-1) || document).querySelector("[data-orb]"),
-      l = (parseFloat(a == null ? void 0 : a.dataset.orbRange) || 1.5) * (isTouchLayout() ? MOBILE_ORB_RANGE : 1),
+      l = isTouchLayout() ? TOUCH_ORB_RANGE : parseFloat(a == null ? void 0 : a.dataset.orbRange) || 1.5,
       c = a ? l * n : 0,
       u = c > 0 ? t / c : 0;
     if (
@@ -2361,7 +2334,6 @@ export {
   kW as setSceneConfig,
   OL as ORB_TOOLTIP_OFF,
   zs as viewport,
-  lx as requestDeviceOrientation,
   getDeviceTilt,
   lq as initSceneLoading,
   cq as initScene,

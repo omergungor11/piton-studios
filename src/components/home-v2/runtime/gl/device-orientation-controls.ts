@@ -40,21 +40,8 @@ export class DeviceOrientationControls extends EventDispatcher {
     };
     this.connect = function () {
       onScreenOrientationChangeEvent();
-      if (window.DeviceOrientationEvent !== undefined && typeof window.DeviceOrientationEvent.requestPermission == "function")
-        window.DeviceOrientationEvent.requestPermission()
-          .then(function (response) {
-            if (response === "granted") {
-              window.addEventListener("orientationchange", onScreenOrientationChangeEvent);
-              window.addEventListener("deviceorientation", onDeviceOrientationChangeEvent);
-            }
-          })
-          .catch(function (error) {
-            console.error("THREE.DeviceOrientationControls: Unable to use DeviceOrientation API:", error);
-          });
-      else {
-        window.addEventListener("orientationchange", onScreenOrientationChangeEvent);
-        window.addEventListener("deviceorientation", onDeviceOrientationChangeEvent);
-      }
+      window.addEventListener("orientationchange", onScreenOrientationChangeEvent);
+      window.addEventListener("deviceorientation", onDeviceOrientationChangeEvent);
       scope.enabled = true;
     };
     this.listen = function () {
