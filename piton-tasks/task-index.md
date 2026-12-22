@@ -257,3 +257,4 @@
 | TASK-128 | FurCRM vaka çalışması (repodan doğrulanmış, rakamsız, 3 dil) | S | COMPLETED |
 | TASK-129 | Mobil performans: site-v2 motorunda telefon kalite kademesi, zorunlu layout temizliği, tuval/görsel yükü (plan ve ölçüm: `piton-plans/site-v2/mobil-performans.md`) | L | COMPLETED |
 | TASK-130 | Footer'a WhatsApp ve telefon butonları; alt çerçevedeki WhatsApp düğmesi ve logo işareti büyütüldü (3 dil) | S | COMPLETED |
+| TASK-132 | SEO: İnşaat ERP çözüm sayfası "inşaat ERP programı" aramasına göre başlık, meta, H1 ve giriş (3 dil); menü ve iç link metni; ilgili yazı ERP mi Excel mi | S | IN_REVIEW |
