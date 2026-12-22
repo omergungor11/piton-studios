@@ -29,6 +29,7 @@ function FT() {
     t && (t.style.overflow = "clip");
     let shown = "";
     const n = s.offsetHeight,
+      content = s.querySelector(".studio-description__content"),
       f = s.querySelector(".studio-description__text"),
       i = (a) => {
         const { pin: l, after, fadeOut } = timing(),
@@ -53,9 +54,10 @@ function FT() {
       o = ScrollTrigger.create({
         trigger: s,
         start: "top top",
-        end: () => `+=${n * timing().pin}`,
+        end: () => `+=${(isTouchLayout() ? content.offsetHeight : n) * timing().pin}`,
         markers: !1,
-        pin: ".studio-description__content",
+        // Telefonda CSS sticky sabitler (home-v2.css "native-scroll"): kodla sabitleme girişte ve çıkışta zıplıyor.
+        pin: isTouchLayout() ? !1 : content,
         pinSpacing: !0,
         anticipatePin: 1,
         fastScrollEnd: !0,
@@ -66,15 +68,14 @@ function FT() {
     (r(o), (od = () => i(o.progress)), document.addEventListener("awk:motion-change", od), i(o.progress));
   }
   const e = document.querySelector(".pre-footer-spacer");
-  if (e) {
+  if (e && !isTouchLayout()) {
     const t = e.parentElement;
     t && (t.style.overflow = "clip");
     const n = e.offsetHeight;
     ScrollTrigger.create({
       trigger: e,
       start: "top top",
-      // telefonda içi boş bu duraklama yarım: footer'a inerken ölü kaydırma kalmasın (masaüstü n)
-      end: () => `+=${isTouchLayout() ? Math.round(n * 0.45) : n}`,
+      end: () => `+=${n}`,
       markers: !1,
       pin: ".pre-footer-spacer__content",
       pinSpacing: !0,

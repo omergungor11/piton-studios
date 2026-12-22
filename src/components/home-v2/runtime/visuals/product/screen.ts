@@ -87,6 +87,8 @@ void main(){
   inside*=SOURCE(q).a;
 #endif
   gl_FragColor=vec4(c,gridOn*inside*opacity);
+#elif defined(CUTOUT)
+  gl_FragColor=vec4(c,gridOn*SOURCE(q).a);
 #else
   gl_FragColor=vec4(c,gridOn);
 #endif
@@ -96,13 +98,15 @@ void main(){
 export function createCanvasScreen(s) {
   const e = s.getContext("webgl", { antialias: !1, premultipliedAlpha: !1 });
   if (!e) return null;
+  const cutout = "cutout" in s.dataset,
+    format = cutout ? e.RGBA : e.RGB;
   const t = (u, h) => {
       const d = e.createShader(u);
       if ((e.shaderSource(d, h), e.compileShader(d), !e.getShaderParameter(d, e.COMPILE_STATUS))) throw new Error(e.getShaderInfoLog(d));
       return d;
     },
     n = e.createProgram();
-  (e.attachShader(n, t(e.VERTEX_SHADER, SCREEN_VERTEX)), e.attachShader(n, t(e.FRAGMENT_SHADER, SCREEN_FRAGMENT)), e.linkProgram(n), e.useProgram(n));
+  (e.attachShader(n, t(e.VERTEX_SHADER, SCREEN_VERTEX)), e.attachShader(n, t(e.FRAGMENT_SHADER, cutout ? `#define CUTOUT\n${SCREEN_FRAGMENT}` : SCREEN_FRAGMENT)), e.linkProgram(n), e.useProgram(n));
   const i = e.createBuffer();
   (e.bindBuffer(e.ARRAY_BUFFER, i), e.bufferData(e.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), e.STATIC_DRAW));
   const r = e.getAttribLocation(n, "p");
@@ -116,7 +120,8 @@ export function createCanvasScreen(s) {
   const a = (u) => e.getUniformLocation(n, u),
     l = { resolution: a("resolution"), reveal: a("reveal") },
     c = !!s.closest(".surface-white");
-  let uploaded = !1;
+  let uploaded = !1,
+    shown = -1;
   return (
     e.uniform3fv(a("paper"), c ? WHITE_PAPER.map((u) => u / 255) : [0, 0, 0]),
     e.uniform3fv(a("ink"), c ? [0.07, 0.07, 0.07] : [1, 1, 1]),
@@ -136,7 +141,9 @@ export function createCanvasScreen(s) {
       draw(u, h, upload = !0) {
         !u.width ||
           !u.height ||
-          ((upload || !uploaded) && ((uploaded = !0), e.texImage2D(e.TEXTURE_2D, 0, e.RGB, e.RGB, e.UNSIGNED_BYTE, u)),
+          (!upload && uploaded && shown === h) ||
+          ((shown = h),
+          (upload || !uploaded) && ((uploaded = !0), e.texImage2D(e.TEXTURE_2D, 0, format, format, e.UNSIGNED_BYTE, u)),
           e.uniform2f(l.resolution, s.width, s.height),
           e.uniform1f(l.reveal, h),
           e.drawArrays(e.TRIANGLE_STRIP, 0, 4));

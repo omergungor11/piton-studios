@@ -4,6 +4,7 @@
  * sections/aboutFounder — about pin / founder stage scroll progress, founder name split, scroll-word
  * Unit: sections · Port of reference/assets/script.pretty.js L45552–45674.
  */
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { hasMoved, isFar, layoutVersion, qsaCached, scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
 import { scrollShiftOf, scrollShiftAt } from "@/components/home-v2/runtime/core/scroll";
 import { setAutoscrollStopAt, setAutoscrollStopAtRaw } from "@/components/home-v2/runtime/scroll/autoscroll";
@@ -83,7 +84,7 @@ function measureAbout() {
       const r = t.closest(".home-about"),
         o = r == null ? void 0 : r.querySelector(".about__pin"),
         style = styleOf(t, () => ({
-          sticky: !!o && getComputedStyle(o).position === "sticky",
+          sticky: !!o && !isTouchLayout() && getComputedStyle(o).position === "sticky",
           pad: r ? parseFloat(getComputedStyle(r).paddingBottom) || 0 : 0,
         }));
       let a = null;
@@ -98,7 +99,9 @@ function measureAbout() {
           b = Math.max(1, x.height - height - v);
         a = { top: x.top, range: Math.min(GE(n.length, s), l + b) };
       }
-      const c = a ? null : t.closest("[data-orb-reveal]"),
+      // Telefonda bölüm değil içindeki pin sabit durur (gl/scene holdBySticky); yazı pin kaymaya başlayınca yanar.
+      const reveal = a ? null : t.closest("[data-orb-reveal]"),
+        c = reveal && isTouchLayout() ? o : reveal,
         u = s * 0.4 + i.height,
         h = c ? i.top - c.getBoundingClientRect().top : s * 0.85,
         shift = scrollShiftOf(t),

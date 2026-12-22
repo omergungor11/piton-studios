@@ -79,7 +79,7 @@ import { STATEMENT_BLUR_PX as CL, getStatementProgress as LW } from "@/component
 import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { isLowPower } from "@/components/home-v2/runtime/core/frame";
 import { deferUntilRevealed } from "@/components/home-v2/runtime/core/tasks";
-import { scrolledWithin, viewHeight, viewWidth } from "./frame-size";
+import { steadyHeight, scrolledWithin, viewHeight, viewWidth } from "./frame-size";
 
 const ps = { targetRotationX: 0, targetRotationY: 0, lastPointerMoveTime: 0 },
   sg = { pointerIdleThreshold: 1e3, easingFactor: 0.1 },
@@ -253,16 +253,34 @@ const Mo = 30,
     const t = Math.sin(s * 127.1 + e * 311.7) * 43758.5453;
     return t - Math.floor(t);
   };
-function jW(s, e, t, n) {
+/**
+ * Telefonda bölüm kodla değil CSS `sticky` ile yerinde durur (kaydırma ayrı iş parçacığında: her karede geri itilen öğe
+ * titrer). Bölüm açılmanın başladığı yere çekilir, `.about__pin` açılma boyunca (`--reveal-room`) ekranda sabit kalır.
+ */
+function holdBySticky(sections, from, to) {
+  if (!(to > 0)) return;
+  let changed = false;
+  sections.forEach((el) => {
+    const margin = el._awkRevealRoom || 0,
+      place = el.getBoundingClientRect().top + window.scrollY - margin,
+      next = Math.round(from - place),
+      stay = Math.round(to - from);
+    if (Math.abs(next - margin) > 1) ((el._awkRevealRoom = next), (el.style.marginTop = `${next}px`), (changed = true));
+    if (el._awkRevealStay !== stay) ((el._awkRevealStay = stay), el.style.setProperty("--reveal-room", `${stay}px`), (changed = true));
+  });
+  changed && requestAnimationFrame(() => wt.refresh());
+}
+function jW(s, e, t, n, from) {
   const i = Si("[data-orb-reveal]");
   if (!i.length) return;
-  $W(i, s && e > 0 && e < 1, n);
+  const touch = isTouchLayout();
+  touch ? holdBySticky(i, s ? from : n, n) : $W(i, s && e > 0 && e < 1, n);
   const r = !s || e >= 1,
     o = s && e <= 0,
     a = viewWidth(),
     l = viewHeight();
   let c = null;
-  if (!r && !o) {
+  if (!r && !o && !touch) {
     const h = t - YT,
       d = a / 2,
       f = l / 2;
@@ -307,7 +325,8 @@ function jW(s, e, t, n) {
   }),
     i.forEach((h) => {
       let d = "";
-      if (o) d = "polygon(0 0, 0 0, 0 0)";
+      // Telefonda açılırken görünen her şey canvas'ta (yüzey + yazı kopyaları); DOM açılma bitene dek kırpılı durur.
+      if (o || (touch && u)) d = "polygon(0 0, 0 0, 0 0)";
       else if (c) {
         const p = h._awkRevealAt || h.getBoundingClientRect(),
           m = (_) => (_ - p.left).toFixed(1),
@@ -316,7 +335,7 @@ function jW(s, e, t, n) {
         d = v ? `path("${v}")` : "polygon(0 0, 0 0, 0 0)";
       }
       h._awkOrbClip !== d && ((h._awkOrbClip = d), (h.style.clipPath = d));
-      const f = o || (!!c && e < 0.5);
+      const f = o || (u && e < 0.5);
       h.hasAttribute("data-revealing") !== f && h.toggleAttribute("data-revealing", f);
     }));
 }
@@ -1075,7 +1094,7 @@ function pq() {
  * Telefonda kare bütçesi. Boştayken ~30 fps yeter; kaydırma, dokunma, kürenin geçişleri ve sayfa nesnelerinin hareketi
  * sürerken tam hız. Bütçe aşılırsa çözünürlük bir kademe düşer, geri çıkmaz.
  */
-const pace = { raf: 0, ran: 0, loaded: 0, touched: -1e9, moved: -1e9, sig: 0, sum: 0, count: 0, run: 0, runs: 0, best: 1 / 0 };
+const pace = { raf: 0, ran: 0, loaded: 0, touched: -1e9, moved: -1e9, sig: 0, sum: 0, count: 0, run: 0, runs: 0, best: 1 / 0, linked: !0 };
 /** Bu adımın 60 fps karesine oranı: kare başına sabit artışlar telefonda kare atlanınca yavaşlamasın. Masaüstünde 1. */
 let Fk = 1;
 if (isLowPower)
@@ -1093,7 +1112,8 @@ function orbBusy(s) {
 function paceFrame(s) {
   const e = s - pace.raf;
   ((pace.raf = s), !pace.loaded && hv2Root().classList.contains("loaded") && (pace.loaded = s));
-  const t = pace.loaded > 0 && (s - pace.loaded < 6e3 || scrolledWithin(300) || s - pace.touched < 400 || s - pace.moved < 300 || orbBusy(s));
+  // Kaydırırken tam hız yalnız canvas'ta sayfayla giden bir şey varken; yalnız arka plan görünüyorsa 30 fps yeter.
+  const t = pace.loaded > 0 && (s - pace.loaded < 6e3 || (pace.linked && (scrolledWithin(300) || s - pace.touched < 400)) || s - pace.moved < 300 || orbBusy(s));
   if ((e > 0 && e < 250 && watchBudget(e, t && s - pace.loaded > 3e3), !t && s - pace.ran < 28)) return !1;
   return ((Fk = Tt.clamp((s - pace.ran) * 0.06, 0.25, 3)), (pace.ran = s), !0);
 }
@@ -1667,6 +1687,7 @@ function notePageMotion(s) {
   (Math.abs(e - pace.sig) > 0.05 && (pace.moved = performance.now()), (pace.sig = e));
 }
 function Rm() {
+  pace.linked = !!(Je && Je.visible);
   if (!sa.size && !F0.size) return;
   ($L(), (ux = !1));
   let s = !1;
@@ -1685,6 +1706,7 @@ function Rm() {
     }
     i && i.w > 0 && i.h > 0 && e.push([n, i]);
   }
+  (s || e.length) && (pace.linked = !0);
   (Aq(), isLowPower && notePageMotion(e)); // sınıf yazmaları bu karenin bütün okumalarından sonra
   if (!s && !e.length) return;
   const t = ce.autoClear;
@@ -1867,7 +1889,7 @@ function Ac(from) {
       r = i > n ? t / (i - n) : 0,
       a = (Si('[data-barba="container"]').at(-1) || document).querySelector("[data-orb]"),
       l = isTouchLayout() ? TOUCH_ORB_RANGE : parseFloat(a == null ? void 0 : a.dataset.orbRange) || 1.5,
-      c = a ? l * n : 0,
+      c = a ? l * (isTouchLayout() ? steadyHeight() : n) : 0,
       u = c > 0 ? t / c : 0;
     if (
       (a && FP(a, Eb(l).breakFrom * c),
@@ -1928,7 +1950,7 @@ function Ac(from) {
       const G = Math.hypot(viewWidth() / 2, viewHeight() / 2) + 320;
       ag = k <= 0 ? 0 : k >= 1 ? 1 / 0 : k * G;
       const j = I(O.aboutFrom, O.aboutTo);
-      ((s1 = 1 - Tt.smoothstep(j, UW, 1)), jW(L, j, j <= 0 ? 0 : j * G, a ? O.aboutTo * c : 0));
+      ((s1 = 1 - Tt.smoothstep(j, UW, 1)), jW(L, j, j <= 0 ? 0 : j * G, a ? O.aboutTo * c : 0, O.aboutFrom * c));
       const W = L ? (k < 1 ? 1 : 0) : A;
       ((ja = Math.max(a ? 1 - LW() : 0, R)),
         (kr.strength = ja > 0 ? 1 : 0),

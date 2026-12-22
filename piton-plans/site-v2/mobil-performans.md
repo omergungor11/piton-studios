@@ -87,3 +87,21 @@ düğmelerde bulanıklık 10 → 5 px, hizmet satırı ve süzgeç düğmelerind
 - Yeni proje görseli eklenince `python3 scripts/make-orb-tiles.py` çalıştır.
 - Gerçek iPhone'da ölçülmedi.
 - Açık konu (bu işten önce de vardı): ara sıra React hydration uyarısı #418; eski derlemede 24 yüklemede 6, yenide 2.
+
+## Native kaydırma (2026-12-22, iPhone 11 testinden sonra)
+
+iOS'ta kaydırma ayrı iş parçacığında akar; JS'in her karede düzelttiği konum bir kare geç kalır ve titrer. Kodla `lenis.scrollTo` çağıran
+Chrome testi bunu göstermez. Ölçüm: `scrollTo` sonrası rect'i hemen ve iki kare sonra oku, fark telefonda görülecek zıplamadır.
+
+Telefonda (`isTouchLayout`) kural: kaydırmaya karşı transform yazılmaz, kaydırırken satır boyu değişmez, sayfayla giden şey sabit canvas'ta çizilmez.
+
+| Yer | Önce | Sonra |
+|---|---|---|
+| Beyaz bölümün açılması | 60 px, her adımda | sticky, 0 |
+| Hizmet satırları | 77-83 px | satırlar hep açık |
+| Kapak yazısı | 30 px | parallax yok |
+| Studio yazısının sabitlenmesi | 60 px | sticky, 0 |
+| Bölüm başları, proje görselleri | 20-25 px | yok |
+
+Kaydırma mesafeleri `steadyHeight()` (100svh) ile hesaplanır: adres çubuğu kapanınca bölümler yer değiştirmesin.
+Hâlâ sabit canvas'ta çizilenler: şapkalı figür ve footer amblemi.

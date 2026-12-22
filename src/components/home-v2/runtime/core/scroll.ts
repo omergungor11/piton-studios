@@ -6,6 +6,7 @@
  * `scrollShiftOf(el)`.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap, ScrollTrigger, Lenis } from "@/components/home-v2/runtime/core/lib";
 import { layoutVersion, qsaCached } from "@/components/home-v2/runtime/core/dom";
@@ -92,6 +93,7 @@ type Buffered = HTMLElement & {
   _awkTail?: number;
   _awkTailSize?: TailSize;
   _awkRevealHold?: number;
+  _awkRevealStay?: number;
 };
 
 /** Dar ekranda kaymayı CSS'in view() zaman çizgisi yapar; desteklemeyen tarayıcıda ve geniş ekranda okunacak bir şey yok. */
@@ -132,7 +134,7 @@ export function updateScrollBuffers() {
     cancelAnimationFrame(frame);
     frame = 0;
   }
-  const wide = window.innerWidth >= BUFFER_MIN_WIDTH && !hv2Root().classList.contains("reduce-motion");
+  const wide = window.innerWidth >= BUFFER_MIN_WIDTH && !isTouchLayout() && !hv2Root().classList.contains("reduce-motion");
   const vh = window.innerHeight;
   // Bu çağrı Lenis'in az önce yaptığı kaydırmanın içinde çalışır: konum canlı okunur, rect'lerle aynı okuma turunda.
   const y = wide ? window.scrollY : 0;
@@ -195,9 +197,16 @@ const schedule = () => {
 /** bundle `hl` — how far the element is currently shifted down by scroll buffers / reveal holds (px). */
 export function scrollShiftOf(element: Element | null): number {
   let shift = 0;
-  const animated = VIEW_TIMELINE && window.innerWidth < BUFFER_MIN_WIDTH && !hv2Root().classList.contains("reduce-motion");
+  const animated = VIEW_TIMELINE && !isTouchLayout() && window.innerWidth < BUFFER_MIN_WIDTH && !hv2Root().classList.contains("reduce-motion");
   for (let el = element as Buffered | null; el; el = el.parentElement as Buffered | null) {
     if (el._awkRevealHold) shift += el._awkRevealHold;
+    if (el._awkRevealStay) {
+      // Telefonda sticky bekleme: bölümün varış yeri açılmanın sonu; içindekiler için kalan bekleme kadar aşağısı.
+      const pin = el.querySelector(":scope > .about__pin");
+      const pad = parseFloat(getComputedStyle(el).paddingBottom) || 0;
+      const left = pin ? el.getBoundingClientRect().bottom - pad - pin.getBoundingClientRect().bottom : 0;
+      shift -= el === element ? el._awkRevealStay : Math.min(el._awkRevealStay, Math.max(0, left));
+    }
     if (el._awkBuffer) shift += el._awkBuffer;
     else if (animated && el.hasAttribute("data-scroll-buffered")) shift += parseFloat(getComputedStyle(el).translate.split(" ")[1]) || 0;
   }
@@ -207,7 +216,7 @@ export function scrollShiftOf(element: Element | null): number {
 /** bundle `ZH` — a function giving the element's buffer shift at any scroll position. */
 export function scrollShiftAt(element: Element | null): (scrollY: number) => number {
   const vh = window.innerHeight;
-  const reduced = hv2Root().classList.contains("reduce-motion");
+  const reduced = isTouchLayout() || hv2Root().classList.contains("reduce-motion");
   const smooth = (p: number) => p * p * (3 - 2 * p);
   const parts: Array<(y: number) => number> = [];
   for (let el = element as Buffered | null; el; el = el.parentElement as Buffered | null) {

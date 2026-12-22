@@ -9,6 +9,7 @@
  * Contract on the element: `data-ready`, `_awkWarm`, `_awkReveal(target)`, `_awkWake`, `_awkMotionChange`, `_awkRelease`.
  */
 /* eslint-disable */
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { frameScrollY, isLowPower } from "@/components/home-v2/runtime/core/frame";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { getRenderer, opacityOf } from "@/components/home-v2/runtime/gl/scene";
@@ -34,7 +35,8 @@ function initVisual(s) {
     r = s;
   const o = () => {
     try {
-      i = createPageScreen(s) || createCanvasScreen(s);
+      // Telefonda görsel kendi tuvalinde durur: sabit canvas'ta çizilince kaydırırken kartın gerisinde kalıyor.
+      i = isTouchLayout() ? createCanvasScreen(s) : createPageScreen(s) || createCanvasScreen(s);
     } catch {
       i = null;
     }
