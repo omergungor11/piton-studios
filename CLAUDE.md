@@ -32,6 +32,14 @@ pnpm build
 - Tasarım kararları ve iç sayfa kuralları: `piton-plans/site-v2/plan.md` ve `agent-brief-motor.md`. Tasarım işinden önce oku.
 - Müzik ve tık sesi lisans nedeniyle kapalı. Önceki canlı sürüm `canli-v1-son` etiketinde.
 
+## Bilgi nerede (işe başlamadan ilgili olanı oku)
+
+Auto-memory index'i her session'da kendiliğinden gelir, aşağıdakiler gelmez:
+- Bir özelliğin neden böyle yapıldığı, performans, font ve Saiber listesi: `piton-docs/MEMORY.md`.
+- Şehir, çözüm, SSS, hizmet görselleri, e-posta ya da fiyat bölümünde büyük değişiklik: `piton-docs/claude-md-arsiv-2026-12-22.md`
+  içindeki ilgili başlık. Oradaki menü, footer, 3B bulut, Lenis ve `SplitWords` anlatımı eski siteye aittir.
+- Özellik planları `piton-plans/`, geçmiş `piton-docs/CHANGELOG.md`.
+
 ## İçerik kuralları
 
 - **Uydurma yok:** rakam, müşteri, yorum, ofis yazılmaz. Vaka çalışmaları repolardan doğrulanır ve rakamsızdır. Projesi
@@ -55,12 +63,17 @@ pnpm build
 - **Yeni hizmet:** `data.ts` (sıra önemli) + 3 dilde `servicesList` ve `serviceVisuals` + `service-icons.tsx` + `slugs.ts` +
   `service-visuals/` içinde sahne, `flows.ts` girdisi ve `index.tsx` haritası.
 - **Yeni SSS:** `faq.ts` + 3 dilde `faqItems.<id>`.
+- **Yeni şehir / çözüm:** `locations.ts` / `solutions.ts` + 3 dilde `locationItems` / `solutionItems`.
+- **Vaka çalışması:** `works.<slug>.caseStudy` {challenge, solution, highlights[], stack[], outcome}, 3 dilde.
+- Görseller repoda, `public/assets/` altında; harici depolama yok.
 - **Sektör** sayfası o sektörün hub'ıdır; **çözüm** sayfası (hizmet × sektör) sektör metnini tekrar etmez.
 
 ## Blog (`content/blog/{tr,en,ru}/*.mdx`)
 
 - `translationKey` zorunlu, içindekiler otomatik. `faq` frontmatter'ı SSS bölümü ve FAQPage JSON-LD üretir.
 - İç linkler dil önekli ve yerel adresle yazılır (`/tr/blog/...`); öneksiz link yanlış dile düşer.
+- MDX bileşenleri: `BarChart`, `TrendChart`, `StatGrid`, `Callout`, `KeyTakeaways`, `BlogFigure` (`alt` ve `caption` zorunlu).
+- Sayfalama adresleri yalnız `src/lib/blog-links.ts`'ten üretilir.
 - `MDXRemote`'ta `blockJS: false` zorunlu, yoksa component prop'ları `undefined` gelir.
 - Yazı sahnesi eklerken `blog-visuals/index.tsx` ve `art-keys.ts` birlikte güncellenir.
 - OG görselinde `₺` glifi yok: frontmatter `description`'da "TL" yaz.
@@ -87,6 +100,9 @@ pnpm build
 - Sitede tek çerez `NEXT_LOCALE`. Yeni çerez, piksel, harici script, üçüncü taraf servis ya da e-posta sağlayıcısı
   değişikliğinde çerez + gizlilik metni (3 dil) ve `LEGAL.updated` birlikte güncellenir; zorunlu olmayan çerez onay
   banner'ı gerektirir.
+- `LEGAL_READY` (ad + adres dolu) değilse hukuki sayfalar 404 olur, form notu ve sitemap girdileri gizlenir.
+- Gelen kutusu `hi@pitonstudios.com` Zoho Mail'de (AB), gönderim Resend'de; `CONTACT_FROM_EMAIL` doğrulanmış
+  `pitonstudios.com` adresinden olmalı.
 - Form hatası sessizce yutulmaz: `RESEND_API_KEY` yoksa açık hata ve e-posta adresi gösterilir. Hız sınırı doğrulamadan
   sonra sayılır. Vercel env: `RESEND_API_KEY`, `CONTACT_NOTIFY_EMAIL`, `CONTACT_FROM_EMAIL`.
 - E-posta şablonları `src/lib/email/`, önizleme `/api/email-preview` (dev). Düz metin sürümünü ve kampanyadaki ret linkini
@@ -96,12 +112,12 @@ pnpm build
 ## Görsel sahneler (`service-visuals/`, `blog-visuals/`)
 
 Sahnede kelime ve rakam yok, yalnız `kit` renkleri. Hareket `sv-flow` / `sv-pulse` / `sv-float` ile; `sv-float`,
-`transform` niteliği olan `<g>`'ye konmaz (CSS ezer).
+`transform` niteliği olan `<g>`'ye konmaz (CSS ezer). `SERVICE_ART` ve `BLOG_ART` istemci modülüdür: sunucuda "sahnesi var mı"
+sorusu blogda `hasBlogArt()`, fiyatta `pricing-art.tsx` ile çözülür.
 
 ## Çalışma düzeni
 
 - Commit: `feat(TASK-XXX): açıklama`. Görev listesi `piton-tasks/task-index.md`; Phase 0–1'deki `NEVER_DONE` işler planlanmıyor.
 - Paralel içerik agent'ı yalnız kendi çıktı dosyasına yazar, git komutu çalıştırmaz, paket kurmaz. (Bir agent başkalarının
   işini "izinsiz" sanıp stash'ledi.) CSS bayat görünürse `.next` silinip dev server yeniden başlatılır.
-- Kod standartları `piton-config/conventions.md`, kararlar `piton-docs/MEMORY.md`, geçmiş `piton-docs/CHANGELOG.md` ve `claude-md-arsiv-2026-12-22.md`,
-  özellik planları `piton-plans/`, agent skill ayarları `docs/agents/`.
+- Kod standartları `piton-config/conventions.md`, agent skill ayarları `docs/agents/`.
