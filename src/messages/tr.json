@@ -627,7 +627,7 @@
         "finance-customer-portal": "Finans Şirketleri İçin Güvenli Müşteri Portalı",
         "hotel-maintenance-care": "Otel Siteleri İçin Sezona Dayanıklı Bakım Planı",
         "real-estate-crm": "Emlak Ofisleri için CRM",
-        "construction-erp": "İnşaat Firmaları için ERP",
+        "construction-erp": "İnşaat ERP Programı",
         "manufacturing-erp": "Üretim Firmaları için ERP",
         "b2b-dealer-portal": "Bayiler için B2B Sipariş Portalı",
         "restaurant-qr-ordering": "Restoranlar için QR Menü ve Sipariş Sistemi",
@@ -5355,10 +5355,10 @@
       "ctaText": "Lead'leriniz Excel'de kaybolmasın — emlak CRM ihtiyacınızı konuşalım."
     },
     "construction-erp": {
-      "title": "İnşaat Firmaları için ERP",
-      "metaTitle": "İnşaat Firmaları için ERP | Piton",
-      "metaDescription": "İnşaat firmaları için proje, taşeron, hakediş ve malzeme takibini tek panelde birleştiren özel ERP sistemleri geliştiriyoruz; kapsamı iş akışınıza göre kurarız.",
-      "intro": "İnşaat ERP'si, bir firmanın hangi projede hangi taşeronun çalıştığını, ilerleme yüzdesine göre kesilen hakedişi ve şantiyeye giden malzemeyi tek sistemden görmesini sağlar. Bu ölçekte inşaat sektöründe henüz bir projemiz yok; FurCRM'de kurduğumuz üretim/bayi takibini ve Ambalaj Cini'nin stok/muhasebe altyapısını inşaat iş akışına uyarlayarak kuruyoruz.",
+      "title": "İnşaat ERP Programı: Hakediş, Taşeron ve Şantiye Takibi",
+      "metaTitle": "İnşaat ERP Programı: Hakediş ve Taşeron Takibi | Piton",
+      "metaDescription": "İnşaat firmalarına özel ERP programı: proje, taşeron, hakediş ve şantiye malzeme takibi tek panelde. Kapsamı iş akışınıza göre birlikte kurarız.",
+      "intro": "İnşaat ERP programı, bir firmanın hangi projede hangi taşeronun çalıştığını, ilerleme yüzdesine göre kesilen hakedişi ve şantiyeye giden malzemeyi tek sistemden görmesini sağlar. Bu ölçekte inşaat sektöründe henüz bir projemiz yok; FurCRM'de kurduğumuz üretim/bayi takibini ve Ambalaj Cini'nin stok/muhasebe altyapısını inşaat iş akışına uyarlayarak kuruyoruz.",
       "bullets": {
         "1": "Proje bazlı görünüm — her şantiye, bütçesi, ilerlemesi ve atanan taşeronlarıyla ayrı bir kayıt olarak izlenir.",
         "2": "Taşeron yönetimi — hangi taşeronun hangi işi, hangi bedelle üstlendiği ve ne kadarının ödendiği tek ekranda.",
