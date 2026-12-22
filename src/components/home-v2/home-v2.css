@@ -4752,6 +4752,12 @@ html.hv2-active:has([data-scroll-loop]) {
 }
 
 /* gl-scene: additions/overrides to the verbatim original CSS. Keep this as close to empty as possible and explain every rule. */
+/* Telefonda footer'dan önceki boş siyah ekran yarıya iner: küre zaten footer yaklaşırken yükseliyor. Koşul config `isTouchLayout` ile aynı. */
+@media (pointer: coarse), (max-width: 768px) {
+  .hv2 .pre-footer-spacer {
+    min-height: 45svh;
+  }
+}
 
 /* gl-surfaces: additions/overrides to the verbatim original CSS. Keep this as close to empty as possible and explain every rule. */
 

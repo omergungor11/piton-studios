@@ -14,8 +14,10 @@ let od = null,
 const CL = 10,
   // Yazı bölüm ekrana girerken netleşir (ENTER), sabitlenince hemen okunur; taslakta 2.55 ekran süren sabitleme 1.05'e indi.
   ENTER = 0.6,
-  Ro = { fadeOut: 0.35, after: 0.1, pin: 1.05, pinNarrow: 1.05 },
-  Sb = () => (window.matchMedia("(max-width: 899px)").matches ? Ro.pinNarrow : Ro.pin);
+  // Telefonda daha kısa: gl/scene `TOUCH` ile birlikte ayarlanır.
+  Ro = { fadeOut: 0.35, after: 0.1, pin: 1.05 },
+  RoTouch = { fadeOut: 0.25, after: 0.05, pin: 0.65 },
+  timing = () => (isTouchLayout() ? RoTouch : Ro);
 function LW() {
   return ox;
 }
@@ -29,9 +31,9 @@ function FT() {
     const n = s.offsetHeight,
       f = s.querySelector(".studio-description__text"),
       i = (a) => {
-        const l = Sb(),
-          h = 1 - Ro.after / l,
-          d = h - Ro.fadeOut / l;
+        const { pin: l, after, fadeOut } = timing(),
+          h = 1 - after / l,
+          d = h - fadeOut / l;
         ox = Math.min(1, Math.max(0, (a - d) / (h - d)));
         if (!f) return;
         if (hv2Root().classList.contains("reduce-motion")) {
@@ -51,7 +53,7 @@ function FT() {
       o = ScrollTrigger.create({
         trigger: s,
         start: "top top",
-        end: () => `+=${n * Sb()}`,
+        end: () => `+=${n * timing().pin}`,
         markers: !1,
         pin: ".studio-description__content",
         pinSpacing: !0,
