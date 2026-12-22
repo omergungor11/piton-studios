@@ -1,5 +1,22 @@
 # Session Notes
 
+## 2026-12-22 / 23 — Mobil hız ve kaydırma (TASK-129)
+
+**Yapılanlar (canlıda, Ömer iPhone 11'de "sorunlar düzelmiş" dedi)**
+- Telefon kalite kademesi, iOS sensör izninin kaldırılması, uzun geçişlerin kısaltılması.
+- Titreme/kayma: JS ile sabitleme yerine `position: sticky`, zemin ve görseller DOM'da.
+- Hero kayması: `100dvh` yerine `100svh`. Kaybolan proje açıklaması: telefonda `data-bend` kapalı.
+- Son yayın `74c9952`; önceki canlı sürüm `4516b31`.
+
+**Yarım kalan:** yok.
+
+**Bilinen sınırlar**
+- Şapkalı figür ve footer amblemi hâlâ sabit canvas'ta çizilir, hızlı kaydırmada hafif gecikebilir.
+- "Donma" şikâyeti Mac'te hiç üretilemedi; tekrar gelirse bölüm ve iOS sürümü sorulacak.
+
+**Dikkat**
+- Mobil kaydırmada fps yetmez: zıplama, adres çubuğu ve durmadan kaydırma testleri `piton-plans/site-v2/mobil-performans.md`'de.
+
 ## 2026-12-22 / 23 — Footer, fiyatlar sayfası, SSS menüde (TASK-130, 133, 136)
 
 **Yapılanlar (üçü de canlıda, kullanıcı onayladı)**

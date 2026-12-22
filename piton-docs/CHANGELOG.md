@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Telefonda kaydırma (TASK-129)
+
+- Titreme ve kayma giderildi: bölümler telefonda `position: sticky` ile sabitlenir, kart zeminleri ve proje görselleri sayfayla birlikte kayar. Beş hizmet satırı telefonda hep açık.
+- Adres çubuğu açılıp kapanınca hero ve sayfa 80 px oynamıyor (`100dvh` yerine `100svh`).
+- Proje kartının açıklaması kaydırırken kaybolmuyor (hızla bükülme telefonda kapalı).
+- iOS hareket sensörü izni istenmiyor; uzun bölüm geçişleri kısaldı.
+
 ## 2026-12-23 — SSS menüde (TASK-136)
 
 - SSS linki üst menüye (Blog ile İletişim arası) ve footer'a eklendi, 3 dil.

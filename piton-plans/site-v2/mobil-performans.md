@@ -85,7 +85,7 @@ düğmelerde bulanıklık 10 → 5 px, hizmet satırı ve süzgeç düğmelerind
 
 - Tek tur yanıltır: aynı derleme bir dakika arayla 20,9 ve 32,9 ms verdi. Eski/yeni dönüşümlü koş, ortancaya bak.
 - Yeni proje görseli eklenince `python3 scripts/make-orb-tiles.py` çalıştır.
-- Gerçek iPhone'da ölçülmedi.
+- Gerçek iPhone'da sayısal ölçüm yok; son sürümü Ömer iPhone 11'de denedi ve onayladı (2026-12-23).
 - Açık konu (bu işten önce de vardı): ara sıra React hydration uyarısı #418; eski derlemede 24 yüklemede 6, yenide 2.
 
 ## Native kaydırma (2026-12-22, iPhone 11 testinden sonra)
@@ -108,3 +108,8 @@ Hâlâ sabit canvas'ta çizilenler: şapkalı figür ve footer amblemi.
 
 Telefonda yükseklik `dvh` ile verilmez: kapak `100dvh` iken adres çubuğu her açılıp kapandığında bütün sayfa 80 px oynuyordu, `100svh` oldu.
 Telefonda hızla bükülme (`data-bend`) kapalı: yazı canvas'ta çizilip DOM zemininin altında kalıyordu.
+
+Yayından önce koşulacak iki test daha:
+
+- **Durmadan kaydırma:** her karede 6-50 px kaydırıp yazının görünürlüğünü (`opacity`, `filter`, `clip-path`) aynı karede oku. Durup çekilen ekran görüntüsü, yalnız hareket ederken olan hatayı göstermez.
+- **Adres çubuğu:** Chrome CDP'de `Emulation.setSmallViewportHeightDifferenceOverride` (80) ile görünümü 720'den 800'e büyüt, bölümlerin belgedeki yerini karşılaştır. CSS'teki `vh` değerleri 800'e sabitlenmeli, yoksa Chrome iOS'ta olmayan bir kayma gösterir.
