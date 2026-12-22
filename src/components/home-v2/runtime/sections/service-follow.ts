@@ -26,6 +26,8 @@ export function initServiceFollow() {
   });
   root.addEventListener("pointerleave", () => (hovered = -1));
 
+  let follow = "";
+  let pos = "";
   const step = (_time: number, delta: number) => {
     const box = root.getBoundingClientRect();
     if (box.bottom < 0 || box.top > window.innerHeight || !aside.offsetWidth) return;
@@ -39,8 +41,28 @@ export function initServiceFollow() {
     y = clamp(inView, 0, box.height - height);
     index += (active - index) * k;
     if (Math.abs(active - index) < 0.001) index = active;
-    aside.style.setProperty("--follow", `${y.toFixed(1)}px`);
-    scene.style.setProperty("--pos", index.toFixed(4));
+    const nextFollow = `${y.toFixed(1)}px`;
+    const nextPos = index.toFixed(4);
+    if (nextFollow !== follow) aside.style.setProperty("--follow", (follow = nextFollow));
+    if (nextPos !== pos) scene.style.setProperty("--pos", (pos = nextPos));
   };
-  gsap.ticker.add(step);
+
+  // Liste ekranda değilken ve sahnenin gizli olduğu dar ekranda her karede ölçüm yapılmaz.
+  let near = false;
+  let running = false;
+  const sync = () => {
+    const run = near && aside.offsetWidth > 0;
+    if (run === running) return;
+    running = run;
+    if (run) gsap.ticker.add(step);
+    else gsap.ticker.remove(step);
+  };
+  new IntersectionObserver(
+    ([entry]) => {
+      near = entry.isIntersecting;
+      sync();
+    },
+    { rootMargin: "20% 0px" },
+  ).observe(root);
+  window.addEventListener("resize", sync, { passive: true });
 }

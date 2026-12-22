@@ -5,6 +5,7 @@
  */
 /* eslint-disable */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
+import { qsaCached } from "@/components/home-v2/runtime/core/dom";
 import { LETTER_ROLL_MS, LETTER_ROLL_STAGGER_MS, splitLetterRoll } from "@/components/home-v2/runtime/chrome/letter-roll";
 
 const MENU_MODE_QUERY = "(max-width: 1023px)"; // bundle `n7`
@@ -60,13 +61,14 @@ export function initHeaderNav() {
   /** `d` */
   const sync = (animate = true) => {
     if (mq.matches) {
-      html.classList.add("menu-mode");
-      html.classList.remove("nav-collapsed");
+      // add() sınıf zaten varken de öznitelik kaydı üretir (aşağıdaki MutationObserver boşuna çalışır).
+      if (!html.classList.contains("menu-mode")) html.classList.add("menu-mode");
+      if (html.classList.contains("nav-collapsed")) html.classList.remove("nav-collapsed");
       return;
     }
-    html.classList.remove("menu-mode");
+    if (html.classList.contains("menu-mode")) html.classList.remove("menu-mode");
     const bottom = list.getBoundingClientRect().bottom;
-    overCompact = [...document.querySelectorAll(COMPACT_SELECTOR)].some((el) => {
+    overCompact = qsaCached(COMPACT_SELECTOR).some((el) => {
       const r = el.getBoundingClientRect();
       return r.height > 0 && r.top < bottom && r.bottom > 0;
     });

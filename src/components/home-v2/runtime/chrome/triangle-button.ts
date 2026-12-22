@@ -5,6 +5,7 @@
  * Unit: sections · Port of reference/assets/script.pretty.js L54668–54801.
  */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
+import { scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
 import { createSheet } from "@/components/home-v2/runtime/chrome/sheet";
 
 const UX = 0.25,
@@ -80,10 +81,10 @@ function qX(s) {
       v = () => {
         if (((m = 0), !(!f || !p || !s.isConnected))) {
           if (!g()) {
-            m = requestAnimationFrame(v);
+            ((m = 1), scheduleFrameJob(v));
             return;
           }
-          ((f = !1),
+          return () => ((f = !1),
             t.sweep({ fx: 0, fy: 0.5 }, n(), GX, {
               el: a,
               done: () => {
@@ -93,10 +94,10 @@ function qX(s) {
         }
       };
     (new IntersectionObserver(([x]) => {
-      ((p = x.isIntersecting), p && f && !m && v());
+      ((p = x.isIntersecting), p && f && !m && v()?.());
     }).observe(s),
       (s._awkTriangleReveal = () => {
-        ((f = !0), p && !m && v());
+        ((f = !0), p && !m && v()?.());
       }),
       (s._awkTriangleSettle = () => {
         ((f = !1), t.endSweep(), delete s.dataset.triangleHidden);

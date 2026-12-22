@@ -6,7 +6,7 @@
  */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap } from "@/components/home-v2/runtime/core/lib";
-import { qsaCached } from "@/components/home-v2/runtime/core/dom";
+import { qsaCached, scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
 import { EASE_OUT, EASE_IN } from "@/components/home-v2/runtime/core/ease";
 import { scheduleIndustries } from "@/components/home-v2/runtime/sections/industries";
 import { scheduleAboutFounder } from "@/components/home-v2/runtime/sections/about-founder";
@@ -27,7 +27,27 @@ const cn = () => hv2Root().classList.contains("reduce-motion"),
   HG = 30,
   GG = 1.5,
   VG = 0.7;
-function Lf(s) {
+/** bundle `Lf` */
+const Lf = (s) => splitAll([s])[0];
+/** Birkaç başlığı birlikte böler: önce hepsinin DOM'u, sonra hepsinin ölçümü, tek layout yetsin. */
+function splitAll(els) {
+  const parts = els.map(splitWords);
+  const lines = parts.map(linesOf);
+  return parts.map(({ el, words, whole }, k) => {
+    el.append(whole);
+    return {
+      el,
+      lines: lines[k],
+      restore: () => {
+        (words.splice(0).forEach(([l, c]) => {
+          (c[0].before(l), c.forEach((u) => u.remove()));
+        }),
+          whole.remove());
+      },
+    };
+  });
+}
+function splitWords(s) {
   const e = [],
     t = document.createTreeWalker(s, NodeFilter.SHOW_TEXT),
     n = [];
@@ -51,25 +71,16 @@ function Lf(s) {
       }
     (e.push([l, [...c.childNodes]]), l.replaceWith(c));
   }
+  return { el: s, words: e, whole: i };
+}
+function linesOf({ el: s }) {
   const r = [];
   let o = null;
-  return (
-    s.querySelectorAll(".mask-word").forEach((l) => {
-      const c = Math.round(l.getBoundingClientRect().top);
-      ((o === null || Math.abs(c - o) > 4) && ((o = c), r.push([])), r[r.length - 1].push(l.firstChild));
-    }),
-    s.append(i),
-    {
-      el: s,
-      lines: r,
-      restore: () => {
-        (e.splice(0).forEach(([l, c]) => {
-          (c[0].before(l), c.forEach((u) => u.remove()));
-        }),
-          i.remove());
-      },
-    }
-  );
+  s.querySelectorAll(".mask-word").forEach((l) => {
+    const c = Math.round(l.getBoundingClientRect().top);
+    ((o === null || Math.abs(c - o) > 4) && ((o = c), r.push([])), r[r.length - 1].push(l.firstChild));
+  });
+  return r;
 }
 const YP = (s) => {
   const e = document.createElement("span");
@@ -143,7 +154,7 @@ function $G() {
       (cn() && jP(),
         scheduleIndustries(),
         scheduleAboutFounder(),
-        If || (If = requestAnimationFrame(JP)));
+        scheduleFrameJob(measureParallax));
     }));
 }
 function KG(s) {
@@ -170,7 +181,10 @@ function ZG(s) {
     (m = s._awkRestoreSplits) == null || m.call(s),
     (s._awkRestoreSplits = null));
   const e = (_) => !_.closest(PE),
-    t = [...s.querySelectorAll(RE)].filter(e).map(Lf),
+    groups = [...s.querySelectorAll(PE)].map((_) => [_, [..._.querySelectorAll(RE)]]),
+    heads = [...s.querySelectorAll(RE)].filter(e),
+    splits = splitAll([...heads, ...groups.flatMap((_) => _[1])]),
+    t = splits.splice(0, heads.length),
     n = [...s.querySelectorAll(KP)],
     i = [...s.querySelectorAll(CE)].filter(e),
     r = [...s.querySelectorAll(WG)],
@@ -178,9 +192,9 @@ function ZG(s) {
   o.forEach((_) => {
     ((_.dataset.triangleHidden = ""), XG(_));
   });
-  const a = [...s.querySelectorAll(PE)].map((_) => ({
+  const a = groups.map(([_, found]) => ({
     el: _,
-    splits: [..._.querySelectorAll(RE)].map(Lf),
+    splits: splits.splice(0, found.length),
     fades: [..._.querySelectorAll(CE)],
     media: [],
     timeline: null,
@@ -318,38 +332,47 @@ function $w(s) {
     }),
     na.push(s));
 }
-function QG() {
-  const s = window.innerHeight;
-  for (const e of b0) {
-    if (e.dataset.reveal !== "done" || !e.isConnected) continue;
-    const t = e.getBoundingClientRect();
-    (t.top > s || t.bottom < 0) && ((e.dataset.reveal = "reset"), $w(e));
-  }
-}
-function e9() {
-  if (cn()) {
-    jP();
-    return;
-  }
-  if ((QG(), !na.length)) return;
-  const s = window.innerHeight;
-  na = na.filter((e) => {
-    var i, r, o, a;
-    if (!e.isConnected) return !1;
+/** bundle `QG` + `e9`, okuma yarısı: bekleyen ve yeniden kurulacak bölümler, bölüm başına tek rect. */
+function measureReveals() {
+  if (cn()) return () => jP();
+  const s = window.innerHeight,
+    gone = b0.filter((e) => {
+      if (e.dataset.reveal !== "done" || !e.isConnected) return !1;
+      const t = e.getBoundingClientRect();
+      return t.top > s || t.bottom < 0;
+    }),
+    near = [],
+    spent = new Set(),
+    due = [];
+  na.forEach((e) => {
+    if (!e.isConnected) {
+      spent.add(e);
+      return;
+    }
     const t = s * (parseFloat(e.dataset.revealLine) || 0.82),
       n = e.getBoundingClientRect();
-    return (
-      n.top < s * 3 && n.bottom > -s * 2 && KG(e),
-      n.top > t || n.bottom < s - t
-        ? !0
-        : e.hasAttribute("data-revealing")
+    !e._awkEager && n.top < s * 3 && n.bottom > -s * 2 && near.push(e);
+    if (n.top > t || n.bottom < s - t) return;
+    (spent.add(e), due.push([e, e.hasAttribute("data-revealing")]));
+  });
+  if (!gone.length && !near.length && !spent.size) return;
+  return () => {
+    (near.forEach((e) => {
+      ((e._awkEager = !0), KG(e));
+    }),
+      gone.forEach((e) => {
+        ((e.dataset.reveal = "reset"), $w(e));
+      }),
+      (na = na.filter((e) => !spent.has(e))),
+      due.forEach(([e, revealing]) => {
+        var i, r, o, a;
+        revealing
           ? ((i = e._awkShowReveal || e._awkFinishReveal) == null || i(),
             (r = e._awkSettleRows) == null || r.call(e),
-            (o = e._awkSettleGroups) == null || o.call(e),
-            !1)
-          : ((a = e._awkReveal) == null || a.call(e), !1)
-    );
-  });
+            (o = e._awkSettleGroups) == null || o.call(e))
+          : (a = e._awkReveal) == null || a.call(e);
+      }));
+  };
 }
 function t9(s) {
   var t;
@@ -366,13 +389,7 @@ function n9(s) {
   }),
     (na = na.filter((e) => e.isConnected && e.dataset.reveal === "pending")));
 }
-let lb = 0;
-function cb() {
-  lb ||
-    (lb = requestAnimationFrame(() => {
-      ((lb = 0), e9());
-    }));
-}
+const cb = () => scheduleFrameJob(measureReveals);
 function i9(s = document) {
   ($G(),
     IE || ((IE = !0), window.addEventListener("scroll", cb, { passive: !0 }), window.addEventListener("resize", cb, { passive: !0 })),
@@ -383,29 +400,35 @@ function i9(s = document) {
     }),
     cb());
 }
-let DE = !1,
-  If = 0;
-function JP() {
-  if (((If = 0), cn())) {
-    document.querySelectorAll("[data-parallax]").forEach((e) => {
-      e.style.transform = "";
-    });
-    return;
-  }
-  const s = window.innerHeight / 2;
-  qsaCached("[data-parallax]").forEach((e) => {
+let DE = !1;
+/** bundle `JP`, okuma yarısı */
+function measureParallax() {
+  const items = qsaCached("[data-parallax]");
+  if (!items.length) return;
+  if (cn())
+    return () =>
+      items.forEach((e) => {
+        ((e._awkParallax = ""), (e.style.transform = ""));
+      });
+  const h = window.innerHeight,
+    moves = [];
+  items.forEach((e) => {
     const t = e.parentElement.getBoundingClientRect();
-    if (t.bottom < 0 || t.top > window.innerHeight) return;
-    const n = (t.top + t.height / 2 - s) * parseFloat(e.dataset.parallax);
-    e.style.transform = `translate3d(0, ${n.toFixed(1)}px, 0) scale(1.18)`;
+    if (t.bottom < 0 || t.top > h) return;
+    const n = (t.top + t.height / 2 - h / 2) * parseFloat(e.dataset.parallax),
+      move = `translate3d(0, ${n.toFixed(1)}px, 0) scale(1.18)`;
+    // Bölüm açılışı transform'u temizleyebilir; o zaman aynı değer yeniden yazılır.
+    (e._awkParallax !== move || !e.style.transform) && moves.push([e, move]);
   });
+  return () =>
+    moves.forEach(([e, move]) => {
+      ((e._awkParallax = move), (e.style.transform = move));
+    });
 }
 function s9() {
   if (DE) return;
   DE = !0;
-  const s = () => {
-    If || (If = requestAnimationFrame(JP));
-  };
+  const s = () => scheduleFrameJob(measureParallax);
   (window.addEventListener("scroll", s, { passive: !0 }), window.addEventListener("resize", s, { passive: !0 }), s());
 }
 

@@ -9,6 +9,7 @@
 /* eslint-disable */
 import { t as rt } from "@/components/home-v2/runtime/core/strings";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
+import { frameScrollY } from "@/components/home-v2/runtime/core/frame";
 import { cutTo } from "@/components/home-v2/runtime/scroll/navigation";
 
 /** bundle `T0` / `Yr` (L51371) */
@@ -110,14 +111,12 @@ export class AwkBackToTop {
     }
   }
   handleScroll() {
-    const y = window.scrollY;
+    const y = frameScrollY();
+    const footerBottom = document.querySelector(".footer__bottom");
+    const footerTop = footerBottom?.getBoundingClientRect().top;
     if (y > this.scrollThreshold && !this.isVisible) this.showButton();
     else if (y <= this.scrollThreshold && this.isVisible) this.hideButton();
-    const footerBottom = document.querySelector(".footer__bottom");
-    if (footerBottom) {
-      if (footerBottom.getBoundingClientRect().top - window.innerHeight < 100) this.button.classList.add("near-footer");
-      else this.button.classList.remove("near-footer");
-    }
+    if (footerTop !== undefined) this.button.classList.toggle("near-footer", footerTop - window.innerHeight < 100);
   }
   showButton() {
     this.button.classList.add("visible");

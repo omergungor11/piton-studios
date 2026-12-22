@@ -9,8 +9,9 @@ export interface RiverProject {
   href: string;
 }
 
-/** Bir kartın kavise oturtulduğu dilim sayısı. */
+/** Bir kartın kavise oturtulduğu dilim sayısı; telefonda daha az. */
 const SLICES = 40;
+const SLICES_LOW = 16;
 const FLOW = 42; // px/sn
 const DRAG_START_PX = 6;
 
@@ -32,16 +33,28 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
     const [name, kind] = tag.children as unknown as [HTMLElement, HTMLElement];
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const still = () => media.matches || !!el.closest('.hv2.reduce-motion');
-    const images: (HTMLImageElement | undefined)[] = [];
-    const imageOf = (i: number) => {
-      if (!images[i]) {
-        const image = new Image();
-        image.decoding = 'async';
-        image.src = `/v2/images/river/${items[i].slug}.webp`;
-        images[i] = image;
-      }
-      return images[i]!;
+    const low = window.matchMedia('(pointer: coarse), (max-width: 768px)').matches;
+    const slices = low ? SLICES_LOW : SLICES;
+    const images: { image: HTMLImageElement; ready: boolean }[] = [];
+    let loading = 0;
+    // Yalnız çözülmüş görsel çizilir (ilk çizimde senkron çözme donduruyor); aynı anda birkaç tane iner.
+    const load = (i: number) => {
+      if (images[i] || loading >= (low ? 2 : 4)) return;
+      const image = new Image();
+      const entry = { image, ready: false };
+      images[i] = entry;
+      loading++;
+      image.decoding = 'async';
+      image.src = `/v2/images/river/${items[i].slug}.webp`;
+      image
+        .decode()
+        .then(
+          () => (entry.ready = true),
+          () => (entry.ready = image.complete && image.naturalWidth > 0),
+        )
+        .finally(() => loading--);
     };
+    let shade: CanvasGradient | null = null;
 
     let w = 0;
     let h = 0;
@@ -55,13 +68,14 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
     const drag = { id: -1, on: false, moved: false, x: 0, start: 0 };
 
     const size = () => {
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      const ratio = Math.min(low ? 1.5 : 2, window.devicePixelRatio || 1);
       w = el.clientWidth;
       h = el.clientHeight;
       cv.width = Math.round(w * ratio);
       cv.height = Math.round(h * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = low ? 'medium' : 'high';
+      shade = null;
     };
 
     const draw = () => {
@@ -73,26 +87,30 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
       const radius = Math.max(w * 0.6, cardW * 1.5);
       const focal = radius * 1.25;
       const visible: { i: number; s: number }[] = [];
+      const next: number[] = [];
       for (let i = 0; i < items.length; i++) {
         let s = (((i * pitch - offset) % loop) + loop) % loop;
         if (s > loop / 2) s -= loop;
         const mid = Math.abs((s + cardW / 2) / radius);
-        if (mid < 2.1) imageOf(i); // sıradaki kartlar görünmeden iner
         if (mid < 1.35) visible.push({ i, s });
+        else if (mid < 2.1) next.push(i); // sıradaki kartlar görünmeden iner
       }
       visible.sort((a, b) => Math.abs(b.s + cardW / 2) - Math.abs(a.s + cardW / 2));
+      // önce görünenler (merkezden dışa), sonra sıradakiler
+      for (let v = visible.length - 1; v >= 0; v--) load(visible[v].i);
+      next.forEach(load);
       let found = -1;
       for (const { i, s } of visible) {
-        const image = imageOf(i);
-        if (!image.complete || !image.naturalWidth) continue;
-        const sw = image.naturalWidth / SLICES;
+        if (!images[i]?.ready) continue;
+        const { image } = images[i];
+        const sw = image.naturalWidth / slices;
         let left = Infinity;
         let right = -Infinity;
         let top = Infinity;
         let bottom = -Infinity;
-        for (let k = 0; k < SLICES; k++) {
-          const a0 = (s + (k * cardW) / SLICES) / radius;
-          const a1 = (s + ((k + 1) * cardW) / SLICES) / radius;
+        for (let k = 0; k < slices; k++) {
+          const a0 = (s + (k * cardW) / slices) / radius;
+          const a1 = (s + ((k + 1) * cardW) / slices) / radius;
           const mid = (a0 + a1) / 2;
           if (Math.abs(mid) > 1.4) continue;
           const x0 = w / 2 + radius * Math.sin(a0);
@@ -108,12 +126,14 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
         }
         if (mouse.x >= left && mouse.x <= right && mouse.y >= top && mouse.y <= bottom) found = i;
       }
-      const shade = ctx.createLinearGradient(0, 0, w, 0);
-      shade.addColorStop(0, 'rgba(10,10,11,.92)');
-      shade.addColorStop(0.3, 'rgba(10,10,11,.2)');
-      shade.addColorStop(0.5, 'rgba(10,10,11,0)');
-      shade.addColorStop(0.7, 'rgba(10,10,11,.2)');
-      shade.addColorStop(1, 'rgba(10,10,11,.92)');
+      if (!shade) {
+        shade = ctx.createLinearGradient(0, 0, w, 0);
+        shade.addColorStop(0, 'rgba(10,10,11,.92)');
+        shade.addColorStop(0.3, 'rgba(10,10,11,.2)');
+        shade.addColorStop(0.5, 'rgba(10,10,11,0)');
+        shade.addColorStop(0.7, 'rgba(10,10,11,.2)');
+        shade.addColorStop(1, 'rgba(10,10,11,.92)');
+      }
       ctx.globalCompositeOperation = 'source-atop';
       ctx.fillStyle = shade;
       ctx.fillRect(0, 0, w, h);
@@ -132,17 +152,17 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
       raf = requestAnimationFrame(frame);
       const dt = Math.min(0.05, (time - last) / 1000 || 0.016);
       last = time;
+      // kaydırma konumu karede bir kez, çizimden önce okunur
+      const y = window.scrollY;
+      const moved = y - scroll;
+      scroll = y;
+      if (!still() && Math.abs(moved) < 400) speed = Math.max(-1600, Math.min(1600, speed + moved * 1.8));
       const base = still() ? 0 : FLOW;
       if (!drag.on) speed += ((hover >= 0 ? base * 0.12 : base) - speed) * Math.min(1, dt * 2.2);
       if (!drag.on) offset += speed * dt;
       draw();
     };
 
-    const onScroll = () => {
-      const moved = window.scrollY - scroll;
-      scroll = window.scrollY;
-      if (!still() && Math.abs(moved) < 400) speed = Math.max(-1600, Math.min(1600, speed + moved * 1.8));
-    };
     const onMove = (event: PointerEvent) => {
       const rect = el.getBoundingClientRect();
       if (event.pointerType === 'mouse') Object.assign(mouse, { x: event.clientX - rect.left, y: event.clientY - rect.top });
@@ -192,7 +212,6 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
       { rootMargin: '20% 0px' },
     );
     view.observe(el);
-    window.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('wheel', onWheel, { passive: false });
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerdown', onDown);
@@ -204,7 +223,6 @@ export default function ProjectRiver({ items }: { items: RiverProject[] }) {
       cancelAnimationFrame(raf);
       resize.disconnect();
       view.disconnect();
-      window.removeEventListener('scroll', onScroll);
       el.removeEventListener('wheel', onWheel);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerdown', onDown);

@@ -7,6 +7,7 @@
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { ScrollTrigger } from "@/components/home-v2/runtime/core/lib";
 import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
+import { isLowPower } from "@/components/home-v2/runtime/core/frame";
 
 let od = null,
   ox = 0;
@@ -24,23 +25,25 @@ function FT() {
   if (s) {
     const t = s.parentElement;
     t && (t.style.overflow = "clip");
+    let shown = "";
     const n = s.offsetHeight,
+      f = s.querySelector(".studio-description__text"),
       i = (a) => {
         const l = Sb(),
           h = 1 - Ro.after / l,
           d = h - Ro.fadeOut / l;
         ox = Math.min(1, Math.max(0, (a - d) / (h - d)));
-        const f = s.querySelector(".studio-description__text");
         if (!f) return;
         if (hv2Root().classList.contains("reduce-motion")) {
-          ((f.style.opacity = "1"), (f.style.filter = "none"));
+          ((shown = ""), (f.style.opacity = "1"), (f.style.filter = "none"));
           return;
         }
-        const arrive = 1 - s.getBoundingClientRect().top / (window.innerHeight * ENTER),
-          p = a <= 0 ? arrive : a > d ? (h - a) / (h - d) : 1,
+        const p = a <= 0 ? 1 - s.getBoundingClientRect().top / (window.innerHeight * ENTER) : a > d ? (h - a) / (h - d) : 1,
           m = Math.min(1, Math.max(0, p)),
-          g = (1 - m) * CL;
-        ((f.style.opacity = m), (f.style.filter = `blur(${g}px)`));
+          // Telefonda blur tam piksellerle değişir: yazı her karede değil, en çok on kez yeniden çizilir.
+          g = isLowPower ? Math.round((1 - m) * CL) : (1 - m) * CL,
+          key = `${m} ${g}`;
+        key !== shown && ((shown = key), (f.style.opacity = m), (f.style.filter = isLowPower && !g ? "none" : `blur(${g}px)`));
       },
       r = (a) => {
         s.dataset.autoscrollStopAt = String(Math.round(a.start + 0.2 * (a.end - a.start)));

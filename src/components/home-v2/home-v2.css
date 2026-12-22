@@ -2560,17 +2560,22 @@ html.hv2-active:has([data-scroll-loop]) {
 .hv2 .service.is-active:before {
   transform: scaleX(1);
 }
+@property --fold-open {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .hv2 .service__fold {
   display: grid;
   grid-template-rows: 1fr;
-  height: calc(var(--open, 0) * var(--fold-h, 0px));
-  margin-top: calc(var(--open, 0) * 1.25rem);
+  height: calc(var(--fold-open) * var(--fold-h, 0px));
+  margin-top: calc(var(--fold-open) * 1.25rem);
 }
 .hv2 .service__fold > .service__body {
   min-height: 0;
   margin-top: 0;
   overflow: hidden;
-  opacity: var(--open, 0);
+  opacity: var(--fold-open);
 }
 .hv2 .service.is-active .service__title {
   opacity: 1;
@@ -4828,6 +4833,19 @@ html.hv2-active:has([data-scroll-loop]) {
   .hv2 .product-panel[style*="--tilt-x"] {
     transform: perspective(900px) rotateX(calc(var(--tilt-y, 0) * -2deg)) rotateY(calc(var(--tilt-x, 0) * 2.5deg))
       scale(calc((1 - var(--depth) * 0.04) * (1 - var(--rest) * 0.06)));
+  }
+}
+/* Telefonda kaydırma ucuz kalsın: kapak yazısı bulanıklaşmaz (core/page.ts), sabit duran düğme arkasını bulanıklaştırmaz. */
+@media (pointer: coarse), (max-width: 768px) {
+  .hv2 [data-orb] .hero__title,
+  .hv2 [data-orb] .hero__location {
+    filter: none;
+    will-change: transform, opacity;
+  }
+  .hv2 .scroll-down-btn.is-replay {
+    background-color: #0d0d0ec7;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

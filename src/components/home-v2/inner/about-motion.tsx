@@ -102,8 +102,9 @@ export default function AboutMotion() {
       frame = 0;
       if (!near || still()) return;
       const vh = window.innerHeight;
-      years.forEach((row) => {
-        const top = row.getBoundingClientRect().top;
+      const tops = years.map((row) => row.getBoundingClientRect().top);
+      years.forEach((row, i) => {
+        const top = tops[i];
         const p = Math.min(1, Math.max(0, (vh * LINE_FROM - top) / (vh * LINE_SPAN)));
         const value = p.toFixed(3);
         if (row.style.getPropertyValue('--p') !== value) row.style.setProperty('--p', value);

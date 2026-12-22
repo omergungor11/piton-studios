@@ -7,7 +7,8 @@
  */
 /* eslint-disable */
 import { LinearFilter, Mesh, ShaderMaterial, Texture, Vector2, Vector3, Vector4 } from "three";
-import { PAGE_BEND_VERTEX, addPageObject, applyDomMatrix, getBackground, getRenderer, matrixOf, opacityOf, pageBendGeometry } from "@/components/home-v2/runtime/gl/scene";
+import { isLowPower } from "@/components/home-v2/runtime/core/frame";
+import { PAGE_BEND_VERTEX, addPageObject, applyDomMatrix, getBackground, getFrameId, getRenderer, matrixOf, opacityOf, pageBendGeometry } from "@/components/home-v2/runtime/gl/scene";
 import { BACKGROUND_UNIFORMS_GLSL, BACKGROUND_UNIFORM_NAMES, SILK_SHADE_GLSL } from "@/components/home-v2/runtime/gl/surface-shader";
 import { VISUAL_DPR_CAP, WHITE_PAPER } from "./lighting";
 
@@ -115,12 +116,13 @@ export function createCanvasScreen(s) {
   const a = (u) => e.getUniformLocation(n, u),
     l = { resolution: a("resolution"), reveal: a("reveal") },
     c = !!s.closest(".surface-white");
+  let uploaded = !1;
   return (
     e.uniform3fv(a("paper"), c ? WHITE_PAPER.map((u) => u / 255) : [0, 0, 0]),
     e.uniform3fv(a("ink"), c ? [0.07, 0.07, 0.07] : [1, 1, 1]),
     {
       resize(u, h) {
-        ((s.width = Math.max(1, Math.round(u * Math.min(window.devicePixelRatio || 1, VISUAL_DPR_CAP)))),
+        ((uploaded = !1), (s.width = Math.max(1, Math.round(u * Math.min(window.devicePixelRatio || 1, VISUAL_DPR_CAP)))),
           (s.height = Math.max(1, Math.round(h * Math.min(window.devicePixelRatio || 1, VISUAL_DPR_CAP)))),
           e.viewport(0, 0, s.width, s.height));
       },
@@ -131,10 +133,10 @@ export function createCanvasScreen(s) {
         var u;
         (u = e.getExtension("WEBGL_lose_context")) == null || u.loseContext();
       },
-      draw(u, h) {
+      draw(u, h, upload = !0) {
         !u.width ||
           !u.height ||
-          (e.texImage2D(e.TEXTURE_2D, 0, e.RGB, e.RGB, e.UNSIGNED_BYTE, u),
+          ((upload || !uploaded) && ((uploaded = !0), e.texImage2D(e.TEXTURE_2D, 0, e.RGB, e.RGB, e.UNSIGNED_BYTE, u)),
           e.uniform2f(l.resolution, s.width, s.height),
           e.uniform1f(l.reveal, h),
           e.drawArrays(e.TRIANGLE_STRIP, 0, 4));
@@ -155,6 +157,14 @@ ${BACKGROUND_UNIFORMS_GLSL.replace(/\bresolution\b/g, "backgroundResolution").re
 ${SILK_SHADE_GLSL}
 void main(){`,
   ));
+
+/** Sahne tuvalinin kutusu: kare başına bir kez okunur, bütün ekranlar paylaşır. */
+let canvasBox = null,
+  canvasBoxFrame = -1;
+const rendererBox = (renderer) => {
+  if (canvasBoxFrame !== getFrameId()) ((canvasBoxFrame = getFrameId()), (canvasBox = renderer.domElement.getBoundingClientRect()));
+  return canvasBox;
+};
 
 /** bundle `aV`: the screen as a page object in the main scene */
 export function createPageScreen(s) {
@@ -200,12 +210,18 @@ export function createPageScreen(s) {
     }),
   );
   ((o.frustumCulled = !1), (o.matrixAutoUpdate = !1));
+  const panel = s.closest(".product-panel"),
+    stage = panel == null ? void 0 : panel.closest(".product-stage");
+  let radius = null; // köşe yarıçapı yalnız boyut değişince değişir
   let a = !1,
     l = "";
   const c = addPageObject(
     o,
     () => {
       if (!a || !s.isConnected) return !1;
+      // kapalı kart (CSS'te opacity 0): layout/stil okumadan çık
+      if (stage && stage.classList.contains("is-ready") && !panel.classList.contains("is-screen")) return !1;
+      if (isLowPower && panel && parseFloat(panel.style.getPropertyValue("--cover")) >= 0.99) return !1;
       const h = s.offsetWidth,
         d = s.offsetHeight,
         f = s.getBoundingClientRect();
@@ -215,11 +231,12 @@ export function createPageScreen(s) {
       if (
         (applyDomMatrix(o, matrixOf(s), h, d),
         r.size.value.set(h, d),
-        (r.radius.value = Math.min(parseFloat(getComputedStyle(s).borderTopLeftRadius) || 0, h / 2, d / 2)),
+        (radius ??= parseFloat(getComputedStyle(s).borderTopLeftRadius) || 0),
+        (r.radius.value = Math.min(radius, h / 2, d / 2)),
         (r.opacity.value = p),
         n)
       ) {
-        const m = e.domElement.getBoundingClientRect();
+        const m = rendererBox(e);
         (e.getSize(r.view.value),
           r.viewOrigin.value.set(m.left, m.top),
           (r.pxRatio.value = e.getPixelRatio()),
@@ -233,6 +250,7 @@ export function createPageScreen(s) {
     page: !0,
     resize(h, d) {
       const f = Math.min(window.devicePixelRatio || 1, VISUAL_DPR_CAP);
+      radius = null;
       r.resolution.value.set(Math.max(1, Math.round(h * f)), Math.max(1, Math.round(d * f)));
     },
     clear() {
@@ -241,7 +259,7 @@ export function createPageScreen(s) {
     release() {
       (c(), i.dispose(), o.geometry.dispose(), o.material.dispose());
     },
-    draw(h, d) {
+    draw(h, d, upload = !0) {
       if (h.isTexture) {
         ((r.source.value = h), (r.bottomUp.value = 1), (r.reveal.value = d), (a = !0));
         return;
@@ -249,7 +267,10 @@ export function createPageScreen(s) {
       if (!h.width || !h.height) return;
       ((r.source.value = i), (r.bottomUp.value = 0));
       const f = `${h.width}x${h.height}`;
-      ((i.image !== h || f !== l) && (l && i.dispose(), (i.image = h), (l = f)), (i.needsUpdate = !0), (r.reveal.value = d), (a = !0));
+      const resized = i.image !== h || f !== l;
+      resized && (l && i.dispose(), (i.image = h), (l = f));
+      (upload || resized) && (i.needsUpdate = !0);
+      ((r.reveal.value = d), (a = !0));
     },
   };
 }

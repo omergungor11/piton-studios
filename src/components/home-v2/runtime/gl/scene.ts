@@ -77,6 +77,9 @@ import { setAutoscrollStopAtRaw as FP, EDGE_ARC_SPAN as UP, getScrollFlow as vG 
 import { loopBottomProgress as AW, loopTopProgress as RW } from "@/components/home-v2/runtime/scroll/loop";
 import { STATEMENT_BLUR_PX as CL, getStatementProgress as LW } from "@/components/home-v2/runtime/sections/statement";
 import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
+import { isLowPower } from "@/components/home-v2/runtime/core/frame";
+import { deferUntilRevealed } from "@/components/home-v2/runtime/core/tasks";
+import { scrolledWithin, viewHeight, viewWidth } from "./frame-size";
 
 const ps = { targetRotationX: 0, targetRotationY: 0, lastPointerMoveTime: 0 },
   sg = { pointerIdleThreshold: 1e3, easingFactor: 0.1 },
@@ -223,13 +226,17 @@ function $W(s, e, t) {
   (s.forEach((i) => {
     const r = i._awkRevealHold || 0,
       o = i._awkRevealRoom || 0,
-      a = i.getBoundingClientRect().top - r;
+      box = i.getBoundingClientRect(),
+      a = box.top - r;
     if (t > 0) {
       const c = Math.max(0, Math.round(t - (a + window.scrollY - o)));
       Math.abs(c - o) > 1 && ((i._awkRevealRoom = c), (i.style.marginTop = c ? `${c}px` : ""), (n = !0));
     }
-    const l = e && !n ? -Math.max(0, a) : 0;
-    (Math.abs(l - r) > 0.25 || (!l && r)) && ((i._awkRevealHold = l), (i.style.translate = l ? `0 ${l.toFixed(1)}px` : ""));
+    const l = e && !n ? -Math.max(0, a) : 0,
+      moved = Math.abs(l - r) > 0.25 || (!l && r);
+    moved && ((i._awkRevealHold = l), (i.style.translate = l ? `0 ${l.toFixed(1)}px` : ""));
+    // Yazmadan sonraki yeri hesapla: jW aynı öğeyi yeniden ölçüp layout'u zorlamasın (yazılan değer 0,1 px'e yuvarlı).
+    i._awkRevealAt = n ? null : { left: box.left, top: moved ? box.top - Math.round(r * 10) / 10 + Math.round(l * 10) / 10 : box.top };
   }),
     n && requestAnimationFrame(() => wt.refresh()));
 }
@@ -247,8 +254,8 @@ function jW(s, e, t, n) {
   $W(i, s && e > 0 && e < 1, n);
   const r = !s || e >= 1,
     o = s && e <= 0,
-    a = window.innerWidth,
-    l = window.innerHeight;
+    a = viewWidth(),
+    l = viewHeight();
   let c = null;
   if (!r && !o) {
     const h = t - YT,
@@ -297,7 +304,7 @@ function jW(s, e, t, n) {
       let d = "";
       if (o) d = "polygon(0 0, 0 0, 0 0)";
       else if (c) {
-        const p = h.getBoundingClientRect(),
+        const p = h._awkRevealAt || h.getBoundingClientRect(),
           m = (_) => (_ - p.left).toFixed(1),
           g = (_) => (l - _ - p.top).toFixed(1),
           v = c.map((_) => `M${m(_.bl)} ${g(_.yb)}L${m(_.br)} ${g(_.yb)}L${m(_.tr)} ${g(_.yt)}L${m(_.tl)} ${g(_.yt)}Z`).join("");
@@ -321,7 +328,7 @@ let Ab = 0,
 const Bv = 1.6,
   eq = 1.4,
   OL = !1,
-  tq = [new np(Bv, 32)];
+  tq = [new np(Bv, isLowPower ? 24 : 32)];
 let nq = 0,
   pu;
 try {
@@ -439,7 +446,9 @@ function lq(s) {
     s.initThreeJSLoading(Em),
     (rg = (e) => s.updateAssetBytes(e)),
     (Em.onLoad = () => {
-      (rn.getInstance().switchCursorStyle("default"), dq(), Ac(), pq(), s.hide());
+      (rn.getInstance().switchCursorStyle("default"), dq(), Ac());
+      const start = () => (pq(), s.hide());
+      warm ? Promise.race([warm, new Promise((e) => setTimeout(e, 4e3))]).then(start) : start();
     }),
     (LL = new m4(Em)));
 }
@@ -451,7 +460,8 @@ function cq() {
       (Lt = new qn(75, zs.aspectRatio, 0.1, 100)),
       (Lt.position.z = 7),
       JL(),
-      (ce = new rp({ antialias: Nt.active.performance.antialias, alpha: !0, precision: Nt.active.performance.precision, canvas: pu })),
+      // Ekrana çizim her cihazda yumuşatılır (footer amblemi telefonda tırtıklı kalıyordu); telefonda kapalı olan, ara hedeflerin MSAA'sı.
+      (ce = new rp({ antialias: !0, alpha: !0, precision: Nt.active.performance.precision, canvas: pu })),
       ce.setSize(zs.width, zs.height),
       ce.setPixelRatio(Nt.active.performance.pixelRatio),
       (ce.outputColorSpace = Fn),
@@ -525,6 +535,8 @@ function cq() {
     console.error("Error in initThreeScene:", s);
   }
 }
+/** Nokta boyu cihaz pikseliyle verilir; telefonda çözünürlük düşünce tozlar irileşmesin. */
+const POINT_SCALE = isLowPower ? Math.min(window.devicePixelRatio, 1.5) / Math.min(window.devicePixelRatio, 2) : 1;
 function uq() {
   try {
     const s = Nt.active.particles.count,
@@ -563,7 +575,7 @@ function uq() {
                 vSeed = seed;
                 vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
                 // Drawn at the shader flakes' size (about 9 x 5 px); depth scaling is unchanged.
-                gl_PointSize = 0.35 * (270.0 / -mvPosition.z); // Adjust size based on distance
+                gl_PointSize = ${(0.35 * POINT_SCALE).toFixed(4)} * (270.0 / -mvPosition.z); // Adjust size based on distance
                 gl_Position = projectionMatrix * mvPosition;
                 if (lensOn > 0.5 && gl_Position.w > 0.0) {
                     vec2 at = gl_Position.xy / gl_Position.w * 0.5 + 0.5;
@@ -922,7 +934,7 @@ function dq() {
     Jo && Lt.layers.enable(rf),
     Je.add(Lr));
   const i = (r) => {
-    const o = ce.domElement.getBoundingClientRect();
+    const o = canvasRect();
     kr.point({ x: r.clientX - o.left, y: r.clientY - o.top });
   };
   (window.addEventListener("pointermove", i, { passive: !0 }),
@@ -931,7 +943,7 @@ function dq() {
     window.addEventListener(r, (o) => {
       o.pointerType === "touch" && kr.point(null);
     });
-  (aq(), fq(), requestAnimationFrame(() => Ac()));
+  (aq(), isLowPower && dl ? (warm = warmUp().catch((r) => console.warn("Shader warm-up failed:", r))) : fq(), requestAnimationFrame(() => Ac()));
 }
 /** Piton: kapaktaki [data-orb-project] görüntüsünü kürenin içine yükler (proje sayfaları). */
 let Pj = null;
@@ -941,8 +953,16 @@ function loadOrbProject() {
   if (!src) return;
   if (src.includes(",")) return loadOrbWall(src.split(","));
   const img = new Image();
-  img.onload = () => {
-    const t = new OrbTexture(img);
+  img.onload = async () => {
+    let image = img;
+    if (isLowPower) {
+      // Çözme çizim karesine kalmasın; telefondaki küreye 1024 px yeter.
+      await img.decode().catch(() => {});
+      const k = Math.min(1, 1024 / img.naturalWidth);
+      ((image = document.createElement("canvas")), (image.width = Math.round(img.naturalWidth * k)), (image.height = Math.round(img.naturalHeight * k)));
+      image.getContext("2d").drawImage(img, 0, 0, image.width, image.height);
+    }
+    const t = new OrbTexture(image);
     ((t.minFilter = OrbLinear), (t.wrapS = t.wrapT = OrbMirror), (t.generateMipmaps = !1), (t.needsUpdate = !0));
     ((Rt.uniforms.u_project.value = t), Rt.uniforms.u_projectAt.value.set(parseFloat(hero.dataset.orbFocus) || 0.5, 0.5), Rt.uniforms.u_projectFit.value.set(img.naturalHeight / img.naturalWidth, 0.7));
     Ac();
@@ -953,9 +973,10 @@ function loadOrbProject() {
 function loadOrbWall(list) {
   const rows = 4,
     cols = Math.floor(list.length / rows),
-    w = 384,
-    h = 240,
-    gap = 12,
+    k = isLowPower ? 0.5 : 1,
+    w = 384 * k,
+    h = 240 * k,
+    gap = 12 * k,
     wall = document.createElement("canvas");
   ((wall.width = cols * (w + gap)), (wall.height = rows * (h + gap)));
   const ctx = wall.getContext("2d"),
@@ -963,18 +984,61 @@ function loadOrbWall(list) {
   ((ctx.fillStyle = "#0b0b0d"), ctx.fillRect(0, 0, wall.width, wall.height));
   ((t.minFilter = OrbLinear), (t.wrapS = t.wrapT = OrbRepeat), (t.generateMipmaps = !1), (t.colorSpace = ""));
   ((Rt.uniforms.u_project.value = t), Rt.uniforms.u_projectAt.value.set(0.5, 0.5), Rt.uniforms.u_projectFit.value.set(wall.height / wall.width, 0.72), (Rt.uniforms.u_projectRows.value = rows));
-  list.slice(0, rows * cols).forEach((src, i) => {
+  const draw = async (src, i) => {
     const img = new Image();
-    img.onload = () => {
-      const x = (i % cols) * (w + gap) + gap / 2,
-        y = Math.floor(i / cols) * (h + gap) + gap / 2,
-        part = Math.min(img.naturalWidth, (img.naturalHeight * w) / h);
-      (ctx.save(), ctx.beginPath(), ctx.roundRect(x, y, w, h, 14), ctx.clip());
-      (ctx.drawImage(img, (img.naturalWidth - part) / 2, 0, part, img.naturalHeight, x, y, w, h), ctx.restore());
-      ((t.needsUpdate = !0), Ac());
-    };
     img.src = src;
-  });
+    await img.decode().catch(() => {});
+    if (!img.naturalWidth) return;
+    const x = (i % cols) * (w + gap) + gap / 2,
+      y = Math.floor(i / cols) * (h + gap) + gap / 2,
+      part = Math.min(img.naturalWidth, (img.naturalHeight * w) / h);
+    (ctx.save(), ctx.beginPath(), ctx.roundRect(x, y, w, h, 14 * k), ctx.clip());
+    (ctx.drawImage(img, (img.naturalWidth - part) / 2, 0, part, img.naturalHeight, x, y, w, h), ctx.restore());
+  };
+  // Duvar görsel görsel değil toptan yüklenir; ağ yavaşsa inenlerle bir ara yükleme yapılır.
+  const upload = () => ((t.needsUpdate = !0), ce.initTexture(t), Ac()),
+    early = setTimeout(upload, 1500),
+    full = Promise.allSettled(list.slice(0, rows * cols).map(draw)).then(() => (clearTimeout(early), upload()));
+  // Açılış ekranı kalkarken duvar dolu olsun, ama en çok 0,8 sn beklesin.
+  deferUntilRevealed(() => Promise.race([full, new Promise((r) => setTimeout(r, 800))]));
+}
+/** Telefon: programlar paralel derlenir, ilk çizim hepsi hazır olunca başlar (lq). */
+let warm = null;
+async function warmUp() {
+  const t = KL(),
+    size = ce.getDrawingBufferSize(new be()),
+    compile = (scene, camera, target, material) => {
+      (material && (t.quad.material = material), ce.setRenderTarget(target));
+      const done = ce.compileAsync(scene, camera);
+      return (ce.setRenderTarget(null), done);
+    };
+  (HL(size), GL(size));
+  // Malzemenin ekrana ve hedefe ayrı programı var, compileAsync yalnız sonuncuyu bekler: sırayla.
+  await compile(tn, Lt, null);
+  await compile(tn, Lt, t.a);
+  await Promise.all([
+    compile(og, Ri, dl),
+    compile(P0, Ri, null),
+    compile(L0, Ri, ka),
+    compile(Bf, Ri, null),
+    compile(t.quadScene, Ri, t.a, t.blur),
+    compile(t.quadScene, Ri, null, t.lay),
+  ]);
+  const hidden = [],
+    mask = Lt.layers.mask;
+  try {
+    (tn.traverse((i) => {
+      i.visible || (hidden.push(i), (i.visible = !0));
+    }),
+      Lt.layers.enableAll(),
+      cx(tn, Lt));
+  } finally {
+    ((Lt.layers.mask = mask),
+      hidden.forEach((i) => {
+        i.visible = !1;
+      }));
+  }
+  (cx(og, Ri), cx(L0, Ri), (t.quad.material = t.blur), cx(t.quadScene, Ri));
 }
 function fq() {
   if (!ce || !tn || !Lt) return;
@@ -1034,11 +1098,50 @@ let eA = !1;
 function pq() {
   eA || ((eA = !0), UL());
 }
+/**
+ * Telefonda kare bütçesi. Boştayken ~30 fps yeter; kaydırma, dokunma, kürenin geçişleri ve sayfa nesnelerinin hareketi
+ * sürerken tam hız. Bütçe aşılırsa çözünürlük bir kademe düşer, geri çıkmaz.
+ */
+const pace = { raf: 0, ran: 0, loaded: 0, touched: -1e9, moved: -1e9, sig: 0, sum: 0, count: 0, run: 0, runs: 0, best: 1 / 0 };
+/** Bu adımın 60 fps karesine oranı: kare başına sabit artışlar telefonda kare atlanınca yavaşlamasın. Masaüstünde 1. */
+let Fk = 1;
+if (isLowPower)
+  for (const s of ["pointerdown", "pointermove", "touchstart", "touchmove"])
+    window.addEventListener(
+      s,
+      () => {
+        pace.touched = performance.now();
+      },
+      { passive: !0 },
+    );
+function orbBusy(s) {
+  return !!(Zi || Zo || Cs || Rr > 0 || qr > 0 || hg.value < 1 || (Rd !== null && s - Rd < IL * 1e3 + 300) || (Je && je.isTweening(Je.scale)));
+}
+function paceFrame(s) {
+  const e = s - pace.raf;
+  ((pace.raf = s), !pace.loaded && hv2Root().classList.contains("loaded") && (pace.loaded = s));
+  const t = pace.loaded > 0 && (s - pace.loaded < 6e3 || scrolledWithin(300) || s - pace.touched < 400 || s - pace.moved < 300 || orbBusy(s));
+  if ((e > 0 && e < 250 && watchBudget(e, t && s - pace.loaded > 3e3), !t && s - pace.ran < 28)) return !1;
+  return ((Fk = Tt.clamp((s - pace.ran) * 0.06, 0.25, 3)), (pace.ran = s), !0);
+}
+function watchBudget(s, e) {
+  // rAF'ın kendisi 30 fps'e kilitliyse (iOS düşük güç modu) çözünürlük düşürmek bir şey kazandırmaz.
+  ((pace.run += s), ++pace.runs === 10 && ((pace.best = Math.min(pace.best, pace.run / 10)), (pace.run = pace.runs = 0)));
+  if (!e) return;
+  ((pace.sum += Math.min(s, 50)), pace.count++); // tek uzun takılma ortalamayı bozmasın
+  if (pace.sum < 1e3) return;
+  if (pace.sum / pace.count > 22 && pace.best < 28 && ce.getPixelRatio() > 1) {
+    const t = Math.max(1, ce.getPixelRatio() - 0.25);
+    (ce.setPixelRatio(t), jL(), (Sr.uDpr.value = t));
+  }
+  pace.sum = pace.count = 0;
+}
 function UL(s) {
+  requestAnimationFrame(UL);
+  if (document.hidden || (isLowPower && !paceFrame(s ?? performance.now()))) return;
   try {
     if (
-      (requestAnimationFrame(UL),
-      Qi.updateAudioData(Math.min(nr, 1 - k0), Rt),
+      (Qi.updateAudioData(Math.min(nr, 1 - k0), Rt),
       rq(s ?? performance.now()),
       Fq(s ?? performance.now()),
       iX(s ?? performance.now()),
@@ -1061,27 +1164,28 @@ function UL(s) {
     else
       try {
         cg = !0;
-        const e = Date.now() - ps.lastPointerMoveTime > sg.pointerIdleThreshold;
+        const e = Date.now() - ps.lastPointerMoveTime > sg.pointerIdleThreshold,
+          t = Fk === 1 ? sg.easingFactor : 1 - Math.pow(1 - sg.easingFactor, Fk);
         (Je &&
           (e
-            ? ((ps.targetRotationX = 0), (ps.targetRotationY = 0), (Je.rotation.x += 0.003), (Je.rotation.y += 0.003))
-            : ((Je.rotation.x += ps.targetRotationX * Aa), (Je.rotation.y += ps.targetRotationY * Aa)),
-          (Ab += (ps.targetRotationX * Aa - Ab) * sg.easingFactor),
-          (Rb += (ps.targetRotationY * Aa - Rb) * sg.easingFactor),
-          (Je.rotation.x += Ab),
-          (Je.rotation.y += Rb)),
-          (tn.backgroundRotation.y -= 0.001),
+            ? ((ps.targetRotationX = 0), (ps.targetRotationY = 0), (Je.rotation.x += 0.003 * Fk), (Je.rotation.y += 0.003 * Fk))
+            : ((Je.rotation.x += ps.targetRotationX * Aa * Fk), (Je.rotation.y += ps.targetRotationY * Aa * Fk)),
+          (Ab += (ps.targetRotationX * Aa - Ab) * t),
+          (Rb += (ps.targetRotationY * Aa - Rb) * t),
+          (Je.rotation.x += Ab * Fk),
+          (Je.rotation.y += Rb * Fk)),
+          (tn.backgroundRotation.y -= 0.001 * Fk),
           (tn.backgroundRotation.x -= 0),
           Rt && ((Rt.uniforms.u_rotationY.value = tn.backgroundRotation.y), (Rt.uniforms.u_rotationX.value = tn.backgroundRotation.x)));
       } catch (e) {
         console.error("Error in geometry rotation:", e);
       }
-    if (an && Nt.active.particles.enable)
+    if (an && Nt.active.particles.enable && (!isLowPower || an.visible))
       try {
         const e = an.geometry.attributes.position.array,
           t = performance.now() * Nt.active.particles.movement.speed,
-          n = ps.targetRotationY * 0.5,
-          i = ps.targetRotationX * 0.5;
+          n = ps.targetRotationY * 0.5 * Fk,
+          i = ps.targetRotationX * 0.5 * Fk;
         for (let o = 0; o < e.length; o += 3) {
           ((e[o] += n), (e[o + 1] += i));
           const a = Math.sin(t + e[o] * 0.1) * 0.005,
@@ -1089,14 +1193,14 @@ function UL(s) {
             c = Math.sin(t + e[o + 2] * 0.01) * 0.005,
             u = Nt.active.particles.movement.drift * 0.5,
             h = o * 127.1 + t * 311.7;
-          ((e[o] += a + (((Math.sin(h) * 43758.5453) % 1) - 0.5) * u),
-            (e[o + 1] += l + (((Math.sin(h + 43758.5453) * 43758.5453) % 1) - 0.5) * u),
-            (e[o + 2] += c + (((Math.sin(h + 87517.0906) * 43758.5453) % 1) - 0.5) * u),
+          ((e[o] += (a + (((Math.sin(h) * 43758.5453) % 1) - 0.5) * u) * Fk),
+            (e[o + 1] += (l + (((Math.sin(h + 43758.5453) * 43758.5453) % 1) - 0.5) * u) * Fk),
+            (e[o + 2] += (c + (((Math.sin(h + 87517.0906) * 43758.5453) % 1) - 0.5) * u) * Fk),
             Math.abs(e[o]) > Nt.active.particles.radius && (e[o] *= -0.9),
             Math.abs(e[o + 1]) > Nt.active.particles.radius && (e[o + 1] *= -0.9),
             Math.abs(e[o + 2]) > Nt.active.particles.radius && (e[o + 2] *= -0.9));
         }
-        const r = nr * 1;
+        const r = nr * Fk;
         for (let o = 0; o < e.length; o += 3) e[o + 1] += r * 0.05;
         an.geometry.attributes.position.needsUpdate = !0;
       } catch (e) {
@@ -1104,7 +1208,7 @@ function UL(s) {
       }
     Vq();
     try {
-      Rt && (Rt.uniforms.u_time.value += 0.05);
+      Rt && (Rt.uniforms.u_time.value += 0.05 * Fk);
       Rt && Rt.uniforms.u_projectRows.value && !hv2Root().classList.contains("reduce-motion") && (Rt.uniforms.u_projectFlow.value = (performance.now() / 8e4) % 1);
     } catch (e) {
       console.error("Error updating shader uniforms:", e);
@@ -1134,7 +1238,7 @@ function UL(s) {
   }
 }
 function mq() {
-  const s = window.innerHeight;
+  const s = viewHeight();
   for (const e of Si(".surface-white, .surface-grey")) {
     const t = e.getBoundingClientRect();
     if (t.top <= 0 && t.bottom >= s && gq(e) && getComputedStyle(e).clipPath === "none") return !0;
@@ -1142,8 +1246,7 @@ function mq() {
   return !1;
 }
 function gq(s) {
-  for (let e = s; e && e !== document.documentElement; e = e.parentElement) if (parseFloat(getComputedStyle(e).opacity) < 1) return !1;
-  return !0;
+  return chainOpacity(s) >= 1;
 }
 let tA = 0;
 function vq(s) {
@@ -1173,7 +1276,7 @@ function BL(s) {
   var e;
   Co
     ? (Co.width !== s.x || Co.height !== s.y) && Co.setSize(s.x, s.y)
-    : ((Co = new zn(s.x, s.y, { type: An })),
+    : ((Co = new zn(s.x, s.y, { type: An, depthBuffer: !isLowPower })),
       (Eu = new ss()),
       Eu.add(
         new Ct(
@@ -1202,6 +1305,7 @@ function BL(s) {
             (ce.setRenderTarget(Co), ce.setClearColor(0, 0), ce.clear(), ce.setClearColor(n, i), ce.setRenderTarget(null));
             const r = ce.autoClear;
             ((ce.autoClear = !1), ce.render(Eu, Ri), (ce.autoClear = r), ce.setRenderTarget(t));
+            pace.ran = 0; // ekrana döngü dışında çizildi: sıradaki kare atlanmasın
           })
           .catch(() => {}));
 }
@@ -1244,8 +1348,24 @@ function xq(s) {
     (Eu.children[0].material.uniforms.amount.value = s1),
     ce.render(Eu, Ri));
 }
+/** Kürenin ara hedefleri telefonda küçük: mercek geçişleri ve cümlenin bulanıklığı. Masaüstünde tam boy. */
+const LENS_SCALE = isLowPower ? 0.75 : 1,
+  BLUR_SCALE = isLowPower ? 0.5 : 1;
+/** Küreyi küçük hedefe çizer; üçgen ağı gl_FragCoord'dan kurulduğu için oranı da küçülür. */
+function renderOrbAt(s) {
+  const e = Sr.uDpr.value;
+  ((Sr.uDpr.value = e * s), ce.render(tn, Lt), (Sr.uDpr.value = e));
+}
 function zL() {
   if ((vq(performance.now()), bq(performance.now()), hv2Root().classList.contains("pause-3d"))) return;
+  ((Ra = new Map()), (Ca = new Map()), (Oa = new Map()));
+  try {
+    drawScene();
+  } finally {
+    Ra = Ca = Oa = null;
+  }
+}
+function drawScene() {
   if (mq()) {
     (ce.setRenderTarget(null), ce.clear(), Rm());
     return;
@@ -1261,7 +1381,7 @@ function zL() {
     (HL(e), ce.setRenderTarget(ka), ce.clear(), ce.render(L0, Ri), ce.clearDepth());
     const t = an == null ? void 0 : an.visible;
     (an && (an.visible = !1),
-      ce.render(tn, Lt),
+      renderOrbAt(LENS_SCALE),
       an && (an.visible = t),
       (bi.map.value = ka.texture),
       ce.setRenderTarget(null),
@@ -1306,9 +1426,11 @@ function rA() {
     }));
 }
 function HL(s) {
+  const e = Math.round(s.x * LENS_SCALE),
+    t = Math.round(s.y * LENS_SCALE);
   ka
-    ? (ka.width !== s.x || ka.height !== s.y) && ka.setSize(s.x, s.y)
-    : ((ka = new zn(s.x, s.y, { type: An, samples: Nt.active.performance.antialias ? 4 : 0 })),
+    ? (ka.width !== e || ka.height !== t) && ka.setSize(e, t)
+    : ((ka = new zn(e, t, { type: An, samples: Nt.active.performance.antialias ? 4 : 0 })),
       (L0 = new ss()),
       L0.add(
         new Ct(
@@ -1332,7 +1454,7 @@ function wq() {
   (ce.setRenderTarget(Ta), ce.setClearColor(0, 0), ce.clear());
   const n = an == null ? void 0 : an.visible;
   (an && (an.visible = !1),
-    ce.render(tn, Lt),
+    renderOrbAt(LENS_SCALE),
     an && (an.visible = n),
     ce.setClearColor(e, t),
     ce.setRenderTarget(null),
@@ -1340,9 +1462,11 @@ function wq() {
     ce.render(Bf, Ri));
 }
 function GL(s) {
+  const e = Math.round(s.x * LENS_SCALE),
+    t = Math.round(s.y * LENS_SCALE);
   Ta
-    ? (Ta.width !== s.x || Ta.height !== s.y) && Ta.setSize(s.x, s.y)
-    : ((Ta = new zn(s.x, s.y, { type: An, samples: Nt.active.performance.antialias ? 4 : 0 })),
+    ? (Ta.width !== e || Ta.height !== t) && Ta.setSize(e, t)
+    : ((Ta = new zn(e, t, { type: An, samples: Nt.active.performance.antialias ? 4 : 0 })),
       (Bf = new ss()),
       Bf.add(
         new Ct(
@@ -1368,11 +1492,11 @@ const Gu = new ss(),
   io = new be(),
   F0 = new Set();
 function VL(s, e, { toneMapping: t = hr } = {}) {
-  if (!(ce != null && ce.compileAsync)) return;
+  if (!(ce != null && ce.compileAsync)) return Promise.resolve();
   const n = ce.toneMapping;
   ce.toneMapping = t;
   try {
-    ce.compileAsync(s, e).catch(() => {});
+    return ce.compileAsync(s, e).catch(() => {});
   } finally {
     ce.toneMapping = n;
   }
@@ -1406,19 +1530,20 @@ let O0 = 0;
 const qL = () => O0;
 let N0 = [];
 function Tq() {
-  const s = ce.domElement.getBoundingClientRect(),
-    e = vG();
+  const s = canvasRect(),
+    e = vG(),
+    h = viewHeight();
   ((N0 = Si("[data-bend]")),
     N0.forEach((t) => {
       var c;
       const n = t.getBoundingClientRect(),
         r =
           n.bottom > 0 &&
-          n.top < window.innerHeight &&
+          n.top < h &&
           n.width > 0 &&
           ((c = t._awkBendReady) == null ? void 0 : c.call(t)) === !0 &&
           !t.querySelector(":focus-visible"),
-        o = Math.min(window.innerHeight, n.width * UP);
+        o = Math.min(h, n.width * UP);
       let a = r ? e * (parseFloat(t.dataset.bend) || 0) * o : 0;
       const l = Math.abs(a) > (t._awkBent ? Mq : Sq) || (r && t._awkCopies === !0);
       (l || (a = 0), (t._awkBent = l), (t._awkBend = l ? [n.left - s.left, n.width, a] : null));
@@ -1450,16 +1575,27 @@ function Cq() {
       e.object.renderOrder = t + 1;
     }));
 }
-function l1(s) {
-  if (getComputedStyle(s).visibility === "hidden") return 0;
-  let e = 1;
-  for (let t = s; t && t !== document.documentElement; t = t.parentElement)
-    if (((e *= parseFloat(getComputedStyle(t).opacity) || 0), e === 0)) return 0;
-  return e;
+/** Öğenin kökten çarpılmış opaklığı; bir çizim içinde her öğe bir kez okunur (Oa, zL). */
+let Oa = null;
+function chainOpacity(s) {
+  if (!s || s === document.documentElement) return 1;
+  const e = Oa == null ? void 0 : Oa.get(s);
+  if (e !== void 0) return e;
+  const t = chainOpacity(s.parentElement),
+    n = t && t * (parseFloat(getComputedStyle(s).opacity) || 0);
+  return (Oa == null || Oa.set(s, n), n);
 }
-function c1(s) {
-  const e = ce.domElement.getBoundingClientRect(),
-    t = s.getBoundingClientRect();
+function l1(s) {
+  return getComputedStyle(s).visibility === "hidden" ? 0 : chainOpacity(s);
+}
+/** Sabit konumlu tuvalin yeri: kare başına bir kez. */
+let boxAt = -1,
+  box = null;
+function canvasRect() {
+  return ((!box || boxAt !== O0) && ((boxAt = O0), (box = ce.domElement.getBoundingClientRect())), box);
+}
+function c1(s, t = s.getBoundingClientRect()) {
+  const e = canvasRect();
   return { x: t.left - e.left, y: t.top - e.top, w: t.width, h: t.height };
 }
 function zf(s) {
@@ -1513,7 +1649,7 @@ function u1(s, e) {
 let ux = !1;
 function $L() {
   if (!ux) {
-    ((ux = !0), a1 && Cq(), O0++, Tq(), (Ra = new Map()), (Ca = new Map()));
+    ((ux = !0), a1 && Cq(), O0++, Tq());
     for (const s of sa) {
       let e = !1;
       try {
@@ -1523,9 +1659,7 @@ function $L() {
       }
       ((s.object.visible = e), e && Rq(s));
     }
-    ((Ra = Ca = null),
-      Aq(),
-      ce.getSize(io),
+    (ce.getSize(io),
       (no.right !== io.x || no.bottom !== -io.y) && ((no.right = io.x), (no.bottom = -io.y), no.updateProjectionMatrix()));
   }
 }
@@ -1547,6 +1681,18 @@ function Iq() {
       n.object.visible = !1;
     }));
 }
+/** Sayfa nesneleri kaydırma olmadan da kayıyorsa (geçiş, açılan panel) DOM'la aynı hızda çizilsinler. */
+function notePageMotion(s) {
+  let e = 0;
+  for (const { object: t, bendElement: r } of sa) {
+    if (!t.visible) continue;
+    r?._awkBend?.[2] && (pace.moved = performance.now());
+    const n = t.matrix.elements;
+    e += t.matrixAutoUpdate ? t.position.x + t.position.y * 2 + t.scale.y * 3 : n[12] + n[13] * 2 + n[5] * 3;
+  }
+  for (const [, t] of s) e += t.x + t.y * 2 + t.h * 3;
+  (Math.abs(e - pace.sig) > 0.05 && (pace.moved = performance.now()), (pace.sig = e));
+}
 function Rm() {
   if (!sa.size && !F0.size) return;
   ($L(), (ux = !1));
@@ -1566,6 +1712,7 @@ function Rm() {
     }
     i && i.w > 0 && i.h > 0 && e.push([n, i]);
   }
+  (Aq(), isLowPower && notePageMotion(e)); // sınıf yazmaları bu karenin bütün okumalarından sonra
   if (!s && !e.length) return;
   const t = ce.autoClear;
   ((ce.autoClear = !1), ce.setRenderTarget(null), s && (ce.clearDepth(), ce.render(Gu, no)));
@@ -1600,18 +1747,21 @@ void main(){
 function lA() {
   if (!((Lr != null && Lr.visible) || (Fs != null && Fs.visible)) || ja <= 0) return;
   const s = (1 - ja) * CL * ce.getPixelRatio();
-  if ((Lt.layers.set(rf), ja >= 0.999)) {
+  if ((Lt.layers.set(rf), ja >= 0.999 || (isLowPower && s < 0.5))) {
     (ce.render(tn, Lt), Lt.layers.set(0));
     return;
   }
   const { a: e, b: t, blur: n, lay: i, quad: r, quadScene: o, size: a, clear: l } = KL();
-  (ce.getDrawingBufferSize(a), (e.width !== a.x || e.height !== a.y) && (e.setSize(a.x, a.y), t.setSize(a.x, a.y)));
+  ce.getDrawingBufferSize(a);
+  const h = Math.round(a.x * BLUR_SCALE),
+    d = Math.round(a.y * BLUR_SCALE);
+  (e.width !== h || e.height !== d) && (e.setSize(h, d), t.setSize(h, d));
   const c = ce.getClearAlpha();
   (ce.getClearColor(l),
     ce.setClearColor(0, 0),
     ce.setRenderTarget(e),
     ce.clear(),
-    ce.render(tn, Lt),
+    renderOrbAt(BLUR_SCALE),
     Lt.layers.set(0),
     (r.material = n),
     (n.uniforms.map.value = e.texture),
@@ -1662,7 +1812,7 @@ function KL() {
 function jL() {
   if (!Dt || !ce) return;
   if (dl) {
-    const e = Math.min(ce.getPixelRatio(), GW),
+    const e = isLowPower ? Math.min(GW, ce.getPixelRatio() / Nt.active.performance.pixelRatio) : Math.min(ce.getPixelRatio(), GW),
       t = Math.max(1, Math.round(zs.width * e)),
       n = Math.max(1, Math.round(zs.height * e));
     (dl.setSize(t, n), Dt.setSize(t, n));
@@ -1683,10 +1833,34 @@ function JL() {
     t = Math.max(0, (e - ld.offsetHeight) / 2);
   t > 0.5 ? Lt.setViewOffset(s, e, 0, t, s, e) : Lt.clearViewOffset();
 }
+/** Tuval kabıyla aynı ölçüde mi? Aynı ölçüde setSize bile tamponu siler. */
+function sameSize() {
+  const s = ce.getSize(new be());
+  return s.x === zs.width && s.y === zs.height;
+}
+let resizeTimer = 0,
+  resizeWidth = window.innerWidth;
+/**
+ * iOS adres çubuğu açılıp kapanınca yalnız innerHeight değişir, 100vh'lik tuval değişmez: yapılacak iş yok. Yön değişimi
+ * hemen uygulanır; telefonda yalnız yükseklik değiştiyse tampon ayırmak kaydırmanın bitmesini bekler.
+ */
 function Dq() {
+  if (!isLowPower || !ce) return applyResize();
+  clearTimeout(resizeTimer);
+  const s = window.innerWidth !== resizeWidth,
+    e = () => {
+      scrolledWithin(250) ? (resizeTimer = setTimeout(e, 150)) : sameSize() || applyResize();
+    };
+  resizeWidth = window.innerWidth;
+  if (s) applyResize();
+  else if (sameSize()) return;
+  resizeTimer = setTimeout(e, s ? 300 : 150);
+}
+function applyResize() {
   try {
     (Mn.resize(),
-      ce.setSize(zs.width, zs.height),
+      sameSize() || ce.setSize(zs.width, zs.height),
+      (box = null),
       (Lt.aspect = zs.aspectRatio),
       Lt.updateProjectionMatrix(),
       JL(),
@@ -1698,12 +1872,25 @@ function Dq() {
     console.error("Error in window resize:", s);
   }
 }
-function Ac() {
+/** Sayfanın ve footer'ın yüksekliği. Telefonda her scroll olayında ölçmek layout'u zorlar; yarım saniyede bir yeter. */
+const pageSize = { at: -1e9, height: 0, footer: 0 };
+function readPageSize(s) {
+  const e = performance.now();
+  if (!s && e - pageSize.at < 500) return pageSize;
+  pageSize.at = e;
+  pageSize.height = document.documentElement.scrollHeight;
+  pageSize.footer = document.querySelector(".footer__content")?.offsetHeight || 0;
+  return pageSize;
+}
+/** `from`: Lenis olayıyla gelince Lenis'in kendisi. Elle çağıranlar sayfayı az önce kaydırmış olabilir, konum tazeden okunur. */
+function Ac(from) {
   var s, e;
   try {
-    const t = window.scrollY,
-      n = window.innerHeight,
-      i = document.documentElement.scrollHeight,
+    const live = !(isLowPower && from === Mn),
+      page = readPageSize(live),
+      t = live ? window.scrollY : Mn.animatedScroll,
+      n = viewHeight(),
+      i = page.height,
       r = i > n ? t / (i - n) : 0,
       a = (Si('[data-barba="container"]').at(-1) || document).querySelector("[data-orb]"),
       l = (parseFloat(a == null ? void 0 : a.dataset.orbRange) || 1.5) * (isTouchLayout() ? MOBILE_ORB_RANGE : 1),
@@ -1718,7 +1905,7 @@ function Ac() {
       const A = a ? Tt.smoothstep(nr, 0, 1) : 0;
       Dt.setZoom(1 + IW * A);
     }
-    let h = Tt.lerp((parseFloat(a == null ? void 0 : a.dataset.orbStart) || FL) * (window.innerWidth < 768 ? 0.45 : 1), 6, nr);
+    let h = Tt.lerp((parseFloat(a == null ? void 0 : a.dataset.orbStart) || FL) * (viewWidth() < 768 ? 0.45 : 1), 6, nr);
     Je && (Je.position.z = h);
     let d = Nt.active.enableBrightness
         ? Tt.lerp(Nt.active.effects.brightnessRange[0], Nt.active.effects.brightnessRange[1], Math.sqrt(nr))
@@ -1727,17 +1914,10 @@ function Ac() {
     C0.value = d;
     const p = a ? nr : Math.min(1, Math.max(0, t / (1.5 * n)));
     Dt && Dt.setScrollLight(1 - Tt.smoothstep(t / n, 0.05, 0.8), 1 - Tt.smoothstep(p, HT, GT));
-    const m = document.documentElement.scrollHeight - (t + n);
+    const m = i - (t + n);
     ((ug = 1 - Tt.smoothstep(m / n, 0, 1.2)), (ce.domElement.style.filter = Nt.active.enableBlur ? `blur(${f}px)` : ""));
-    let g = i - (t + n),
-      v;
-    try {
-      v = document.querySelector(".footer__content");
-    } catch (A) {
-      console.error("Error querying sections:", A);
-      return;
-    }
-    let _ = v ? v.offsetHeight : 0;
+    let g = m,
+      _ = page.footer;
     ((_ *= 2), (_ = Math.min(_, Math.max(0, i - n))));
     let x = 0;
     if ((_ > 0 && g <= _ && (x = 1 - g / _), (k0 = x), !zv)) {
@@ -1754,7 +1934,7 @@ function Ac() {
     const b = Bv / eq,
       S = -0.22 * (2 * Math.tan((Lt.fov * Math.PI) / 180 / 2) * Lt.position.z) * b,
       // Dar ekranda küre başlığın üstünde durur (data-orb-lift, ekran yüksekliğinin oranı); kaydırınca ortaya iner.
-      lift = window.innerWidth < 768 && a ? parseFloat(a.dataset.orbLift) || 0 : 0,
+      lift = viewWidth() < 768 && a ? parseFloat(a.dataset.orbLift) || 0 : 0,
       T = Tt.lerp(lift * 2 * Math.tan((Lt.fov * Math.PI) / 360) * (Lt.position.z - h) * (1 - Tt.smoothstep(nr, 0, 0.3)), S, x),
       E = Lt.position.z - (Lt.position.z - 5) * b,
       w = Tt.lerp(h, E, x);
@@ -1771,8 +1951,8 @@ function Ac() {
         O = Eb(l);
       ((I0 = L ? Math.min(1, Math.max(0, ((u - BW) * l) / zW)) : 0), (kL = L && I0 >= 1 && u < Math.max(O.breakTo, O.aboutTo)));
       const k = I(O.breakFrom, O.breakTo);
-      lg = Dt ? Dt.scrubWave(I(O.waveFrom, O.waveTo), { x: window.innerWidth / 2, y: window.innerHeight / 2 }) : 0;
-      const G = Math.hypot(window.innerWidth / 2, window.innerHeight / 2) + 320;
+      lg = Dt ? Dt.scrubWave(I(O.waveFrom, O.waveTo), { x: viewWidth() / 2, y: viewHeight() / 2 }) : 0;
+      const G = Math.hypot(viewWidth() / 2, viewHeight() / 2) + 320;
       ag = k <= 0 ? 0 : k >= 1 ? 1 / 0 : k * G;
       const j = I(O.aboutFrom, O.aboutTo);
       ((s1 = 1 - Tt.smoothstep(j, UW, 1)), jW(L, j, j <= 0 ? 0 : j * G, a ? O.aboutTo * c : 0));
@@ -1997,7 +2177,7 @@ function Kq() {
   )
     return 0;
   const s = QL(),
-    e = ce.domElement.getBoundingClientRect(),
+    e = canvasRect(),
     t = s ? { x: e.left + s.x, y: e.top + s.y } : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   document.dispatchEvent(
     new CustomEvent("awk:background-wave", { detail: { x: t.x / window.innerWidth, y: t.y / window.innerHeight, reverse: !0, orb: !0 } }),
@@ -2192,6 +2372,8 @@ export {
   o1 as pageBendGeometry,
   qL as getFrameId,
   l1 as opacityOf,
+  chainOpacity,
+  canvasRect,
   c1 as rectInCanvas,
   zf as matrixOf,
   YL as applyDomMatrix,

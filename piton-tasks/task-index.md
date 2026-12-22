@@ -24,10 +24,10 @@
 | 17 | Mobil Alt Kontroller (TASK-085) | 1 | 1 | 0 | 0 | 0 |
 | 18 | Anasayfa Vurguları & Proje Etkileşimi (TASK-089..093, 096..102, 107..112, 116, 119) | 20 | 20 | 0 | 0 | 0 |
 | 19 | Proje Sırası & Görünürlük (TASK-094..095, 103, 117..118, 120..122) | 8 | 8 | 0 | 0 | 0 |
-| 20 | Performans (TASK-104..106, 113..115, 123) | 7 | 7 | 0 | 0 | 0 |
-| **Total** | | **122** | **121** | **0** | **0** | **0** |
+| 20 | Performans (TASK-104..106, 113..115, 123, 129) | 8 | 8 | 0 | 0 | 0 |
+| **Total** | | **123** | **122** | **0** | **0** | **0** |
 
-**Progress**: 123/124 (TASK-075 teklif sihirbazı kullanıcı kararıyla REVERTED)
+**Progress**: 124/125 (TASK-075 teklif sihirbazı kullanıcı kararıyla REVERTED)
 
 > ⚠️ **Phase 0-1'de yanlis COMPLETED isaretli tasklar var.** 2026-07-29'da kod tabani
 > tarandiginda su tasklarin hicbir zaman uygulanmadigi tespit edildi. Duzeltilmis
@@ -255,3 +255,4 @@
 | TASK-126 | Daily Food, Maurice, Cinetic, Blue, Jefferson, Favori, 31 for 31, Horizonte konsept projelerini portfolyonun başına ekle (Vercel deploy, önizleme, canlı link, 3 dil) | S | COMPLETED |
 | TASK-127 | Grail, Apekon ve Futurist konsept projelerini portfolyonun başına ekle (önizleme, canlı link, 3 dil) | S | COMPLETED |
 | TASK-128 | FurCRM vaka çalışması (repodan doğrulanmış, rakamsız, 3 dil) | S | COMPLETED |
+| TASK-129 | Mobil performans: site-v2 motorunda telefon kalite kademesi, zorunlu layout temizliği, tuval/görsel yükü (plan ve ölçüm: `piton-plans/site-v2/mobil-performans.md`) | L | COMPLETED |

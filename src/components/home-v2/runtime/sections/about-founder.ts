@@ -4,13 +4,12 @@
  * sections/aboutFounder — about pin / founder stage scroll progress, founder name split, scroll-word
  * Unit: sections · Port of reference/assets/script.pretty.js L45552–45674.
  */
-import { qsaCached } from "@/components/home-v2/runtime/core/dom";
+import { hasMoved, isFar, layoutVersion, qsaCached, scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
 import { scrollShiftOf, scrollShiftAt } from "@/components/home-v2/runtime/core/scroll";
 import { setAutoscrollStopAt, setAutoscrollStopAtRaw } from "@/components/home-v2/runtime/scroll/autoscroll";
 import { isReducedMotion as cn, clamp01 as Ds, splitMaskWords as Lf, readWholeText as $P, hiddenText as YP, kG, DG, OG, zG, HG, VG } from "@/components/home-v2/runtime/sections/reveal";
 
-let HE = !1,
-  Df = 0;
+let HE = !1;
 function x9(s) {
   if (s._awkWords) return s._awkWords;
   const e = document.createTreeWalker(s, NodeFilter.SHOW_TEXT),
@@ -33,63 +32,81 @@ function x9(s) {
   return (s.append(n), (s._awkWords = [...s.querySelectorAll(".scroll-word")]), s._awkWords);
 }
 const GE = (s, e) => (s / HG) * e;
-function QP() {
-  Df = 0;
+/** Hesaplanmış stilden gelen, boyut değişene kadar sabit ölçüler. */
+function styleOf(t, read) {
+  const v = layoutVersion();
+  return t._awkStyle && t._awkStyle.v === v ? t._awkStyle : (t._awkStyle = { v, ...read() });
+}
+/** bundle `QP`, okuma yarısı. Yerinden oynamayan öğe tek rect ile geçilir. */
+function measureAbout() {
   const s = window.innerHeight,
-    e = cn();
+    y = window.scrollY, // rect'lerle toplanır: Lenis aynı karede kaydırmış olabilir
+    e = cn(),
+    writes = [];
   (qsaCached(".founder__stage").forEach((t) => {
+    const a = t.getBoundingClientRect();
+    if (!hasMoved(t, a, y)) return;
     const n = t.querySelector(".founder__pin"),
-      i = t.querySelector(".founder__name");
+      i = t.querySelector(".founder__name"),
+      style = styleOf(t, () => {
+        const c = getComputedStyle(t);
+        return {
+          sticky: getComputedStyle(n).position === "sticky",
+          from: parseFloat(c.getPropertyValue("--reveal-from")) || 1.05,
+          to: parseFloat(c.getPropertyValue("--reveal-to")) || 0.4,
+        };
+      });
     let r, o;
     if (e) r = o = 1;
-    else if (getComputedStyle(n).position === "sticky") {
-      const a = t.getBoundingClientRect(),
-        l = s * VG;
-      ((r = o = Ds((l - a.top) / Math.max(1, a.height - s + l))), setAutoscrollStopAt(t, window.scrollY + a.top + a.height - s));
+    else if (style.sticky) {
+      const l = s * VG,
+        shift = scrollShiftOf(t);
+      ((r = o = Ds((l - a.top) / Math.max(1, a.height - s + l))), writes.push(() => setAutoscrollStopAt(t, y + a.top + a.height - s, shift)));
     } else {
-      const a = t.querySelector(".founder__portrait").getBoundingClientRect(),
-        l = a.top + a.height / 2,
-        c = getComputedStyle(t),
-        u = parseFloat(c.getPropertyValue("--reveal-from")) || 1.05,
-        h = parseFloat(c.getPropertyValue("--reveal-to")) || 0.4;
-      r = Ds((s * u - l) / (s * Math.max(0.1, u - h)));
+      const p = t.querySelector(".founder__portrait").getBoundingClientRect(),
+        l = p.top + p.height / 2;
+      r = Ds((s * style.from - l) / (s * Math.max(0.1, style.from - style.to)));
       const d = i == null ? void 0 : i.getBoundingClientRect();
       o = d ? Ds((s * 0.85 - d.top) / (s * 0.4)) * 0.5 : r;
     }
-    (t.style.setProperty("--p", r.toFixed(4)), i == null || i.style.setProperty("--np", o.toFixed(4)));
+    const p = r.toFixed(4),
+      np = o.toFixed(4);
+    writes.push(() => {
+      (t._awkP !== p && ((t._awkP = p), t.style.setProperty("--p", p)), i && i._awkP !== np && ((i._awkP = np), i.style.setProperty("--np", np)));
+    });
   }),
     qsaCached(".founder__statement, .about__copy > p").forEach((t) => {
       var g;
       const n = x9(t),
-        i = t.getBoundingClientRect(),
-        r = t.closest(".home-about"),
-        o = r == null ? void 0 : r.querySelector(".about__pin");
+        i = t.getBoundingClientRect();
+      if (!hasMoved(t, i, y)) return;
+      const r = t.closest(".home-about"),
+        o = r == null ? void 0 : r.querySelector(".about__pin"),
+        style = styleOf(t, () => ({
+          sticky: !!o && getComputedStyle(o).position === "sticky",
+          pad: r ? parseFloat(getComputedStyle(r).paddingBottom) || 0 : 0,
+        }));
       let a = null;
       const l = r != null && r.hasAttribute("data-orb-reveal") ? 0 : s * 0.25;
-      if (o && getComputedStyle(o).position === "sticky") {
-        const v = parseFloat(getComputedStyle(r).paddingBottom) || 0,
-          _ = `${Math.ceil(o.offsetHeight + Math.max(0, GE(n.length, s) - l) + v)}px`;
+      if (style.sticky) {
+        const v = style.pad,
+          height = o.offsetHeight,
+          _ = `${Math.ceil(height + Math.max(0, GE(n.length, s) - l) + v)}px`;
+        // Yalnız boyut değişince yazılır; aşağıdaki rect yeni yüksekliği görmeli.
         r.style.minHeight !== _ && (r.style.minHeight = _);
         const x = r.getBoundingClientRect(),
-          b = Math.max(1, x.height - o.offsetHeight - v);
+          b = Math.max(1, x.height - height - v);
         a = { top: x.top, range: Math.min(GE(n.length, s), l + b) };
       }
       const c = a ? null : t.closest("[data-orb-reveal]"),
         u = s * 0.4 + i.height,
         h = c ? i.top - c.getBoundingClientRect().top : s * 0.85,
-        d = i.top - scrollShiftOf(t);
-      if (
-        (setAutoscrollStopAt(
-          t,
-          a
-            ? window.scrollY + a.top - (l - a.range)
-            : c
-              ? window.scrollY + i.top - (h - u)
-              : window.scrollY + i.top - (s * 0.45 - i.height),
-        ),
-        !a && (g = t.parentElement) != null && g.hasAttribute("data-autoscroll-stop"))
-      ) {
-        const v = window.scrollY + i.top - scrollShiftOf(t),
+        shift = scrollShiftOf(t),
+        d = i.top - shift,
+        at = a ? y + a.top - (l - a.range) : c ? y + i.top - (h - u) : y + i.top - (s * 0.45 - i.height);
+      writes.push(() => setAutoscrollStopAt(t, at, shift));
+      if (!a && (g = t.parentElement) != null && g.hasAttribute("data-autoscroll-stop")) {
+        const v = y + i.top - shift,
           _ = scrollShiftAt(t),
           x = (T) => v - T + _(T);
         let b = v - s * 0.85,
@@ -98,17 +115,21 @@ function QP() {
           const E = (b + S) / 2;
           x(E) > s * 0.85 ? (b = E) : (S = E);
         }
-        setAutoscrollStopAtRaw(t.parentElement, S);
+        writes.push(() => setAutoscrollStopAtRaw(t.parentElement, S));
       }
-      if (!e && (i.bottom < -s || i.top > s * 2)) return;
+      if (!e && isFar(i, s)) return;
       let f = e ? 1 : Ds((h - (c ? d : i.top)) / u);
       !e && a && (f = Ds((l - a.top) / a.range));
       const p = 4,
         m = f * (n.length + p);
-      n.forEach((v, _) => {
-        v.style.setProperty("--lit", Ds((m - _) / p).toFixed(3));
-      });
+      writes.push(() =>
+        n.forEach((v, _) => {
+          const lit = Ds((m - _) / p).toFixed(3);
+          v._awkLit !== lit && ((v._awkLit = lit), v.style.setProperty("--lit", lit));
+        }),
+      );
     }));
+  return () => writes.forEach((write) => write());
 }
 function w9() {
   document.querySelectorAll(".founder__name:not([data-split])").forEach((s) => {
@@ -127,12 +148,8 @@ function w9() {
 }
 function S9() {
   w9();
-  const s = () => {
-    Df || (Df = requestAnimationFrame(QP));
-  };
+  const s = scheduleAboutFounder;
   (HE || ((HE = !0), window.addEventListener("scroll", s, { passive: !0 }), window.addEventListener("resize", s, { passive: !0 })), s());
 }
 export { S9 as initAboutFounder };
-export const scheduleAboutFounder = () => {
-  Df || (Df = requestAnimationFrame(QP));
-};
+export const scheduleAboutFounder = () => scheduleFrameJob(measureAbout);

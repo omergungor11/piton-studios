@@ -29,6 +29,12 @@ interface Tile {
   canvas: HTMLCanvasElement;
   /** Renkli görsel; yalnız kare ilk açıldığında yüklenir (duvardaki <img> önceden griye çevrilmiş sürümdür). */
   image: HTMLImageElement | null;
+  /** Renkli görsel çözüldü mü. */
+  ready: boolean;
+  /** Tam açık hâli tuvale çizildi; değişmedikçe yeniden çizilmez. */
+  done: boolean;
+  /** Duvarın gri görseli; `src` sırası gelince verilir. */
+  gray: HTMLImageElement;
   slug: string;
   shown: boolean;
   /** Sıranın kaçıncı turunda durduğu: kare yalnız sararken (n değişince) yeniden konumlanır. */
@@ -62,6 +68,9 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
         el,
         canvas: el.querySelector('canvas')!,
         image: null,
+        ready: false,
+        done: false,
+        gray: el.querySelector('img')!,
         slug: el.dataset.slug ?? '',
         shown: true,
         lap: Number.NaN,
@@ -75,6 +84,8 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
     );
     const counts = lists.map((_, row) => tiles.filter((tile) => tile.row === row).length);
 
+    const low = window.matchMedia('(pointer: coarse), (max-width: 768px)').matches;
+    let loading = 0;
     let w = 0;
     let tw = 0;
     let th = 0;
@@ -94,7 +105,10 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
       tw = tiles[0].el.offsetWidth;
       th = tiles[0].el.offsetHeight;
       gap = parseFloat(getComputedStyle(root).rowGap) || 0;
-      for (const tile of tiles) tile.lap = Number.NaN; // kare genişliği değişti: hepsi yeniden konur
+      for (const tile of tiles) {
+        tile.lap = Number.NaN; // kare genişliği değişti: hepsi yeniden konur
+        tile.done = false;
+      }
     };
 
     const activate = (tile: Tile | null, x = tw / 2, y = th / 2) => {
@@ -108,9 +122,14 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
       if (!tile) return;
       if (tile.age <= 0) tile.from = { x, y };
       if (!tile.image) {
-        tile.image = new Image();
-        tile.image.decoding = 'async';
-        tile.image.src = `/v2/images/river/${tile.slug}.webp`;
+        const image = (tile.image = new Image());
+        image.decoding = 'async';
+        image.src = `/v2/images/river/${tile.slug}.webp`;
+        // çözülmeden çizme: ilk drawImage senkron çözüp kareyi kilitler
+        image.decode().then(
+          () => (tile.ready = true),
+          () => (tile.ready = image.complete),
+        );
       }
       tile.on = true;
       tile.el.classList.add('is-on');
@@ -119,7 +138,7 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
     /** Karenin renkli hâli: üçgenler başlangıç noktasından dışarı doğru, her biri kendi anında büyür. */
     const paint = (tile: Tile) => {
       const { canvas, image, from } = tile;
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      const ratio = Math.min(low ? 1.5 : 2, window.devicePixelRatio || 1);
       const cw = Math.round(tw * ratio);
       const ch = Math.round(th * ratio);
       if (canvas.width !== cw || canvas.height !== ch) {
@@ -128,10 +147,12 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
       }
       const ctx = canvas.getContext('2d');
       if (!ctx || !image?.naturalWidth) return;
+      tile.done = false;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, tw, th);
       if (tile.on && !mouse.inside && tile.age >= longest()) {
         ctx.drawImage(image, 0, 0, tw, th);
+        tile.done = true;
         return;
       }
       const fill = new Path2D();
@@ -188,8 +209,9 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
       const dt = Math.min(0.05, deltaMs / 1000);
       const calm = still();
       const rect = root.getBoundingClientRect();
-      const moved = window.scrollY - scroll;
-      scroll = window.scrollY;
+      const y = window.scrollY;
+      const moved = y - scroll;
+      scroll = y;
       const enter = calm ? 1 : clamp((window.innerHeight - rect.top) / (window.innerHeight * 0.9));
       const apart = Math.pow(1 - enter, 2) * w * 0.35;
       if (!drag.on) {
@@ -228,6 +250,27 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
         }
       }
 
+      // Gri görseller karede en fazla bir tane ve ekrana en yakından: hepsi birden çözülünce ilk kaydırma donuyordu.
+      if (loading < (low ? 2 : 4) && rect.top < window.innerHeight * 1.2 && rect.bottom > -window.innerHeight * 0.2) {
+        let pick: Tile | undefined;
+        let best = w / 2 + step * 1.5; // görünen alan + bir kare pay
+        for (const tile of tiles) {
+          const far = Math.abs(tile.x + tw / 2 - w / 2);
+          if (far < best && !tile.gray.getAttribute('src')) {
+            pick = tile;
+            best = far;
+          }
+        }
+        if (pick) {
+          loading++;
+          pick.gray.src = `/v2/images/river-gray/${pick.slug}.webp`;
+          pick.gray
+            .decode()
+            .catch(() => {})
+            .finally(() => loading--);
+        }
+      }
+
       if (touch.matches && !focused) {
         // Dokunmatik: ekranın ortasına en yakın kare açılır.
         const row = clamp(Math.floor((window.innerHeight / 2 - rect.top) / (th + gap)), 0, ROWS - 1);
@@ -245,11 +288,14 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
       for (const tile of tiles) {
         if (!tile.on && tile.age <= 0) continue;
         // Renkli görsel inene kadar açılma başlamaz; yoksa üçgenler boş tuvalde ilerlemiş olur.
-        if (tile.on && !tile.image?.complete) continue;
+        if (tile.on && !tile.ready) continue;
         const end = longest();
         tile.age = calm ? (tile.on ? end : 0) : clamp(tile.age + (tile.on ? dt : -dt * 1.5), 0, end);
-        if (tile.age > 0) paint(tile);
-        else tile.canvas.width = 0; // belleği bırak
+        if (tile.age <= 0) {
+          tile.canvas.width = 0; // belleği bırak
+          tile.done = false;
+        } else if (!tile.shown) tile.done = false;
+        else if (!(tile.done && tile.on && tile.age >= end && !mouse.inside)) paint(tile);
       }
     };
 
@@ -369,8 +415,9 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
               <li key={item.slug}>
                 <a href={item.href} className="gallery__tile" data-slug={item.slug}>
                   {/* Önceden gri ve karartılmış (scripts/make-river-gray.mjs): CSS filtresi akan karelerde pahalı. */}
+                  {/* src efektte sırayla verilir: ilk anda bütün kareler üst üste durduğu için lazy hepsini birden indiriyordu. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/v2/images/river-gray/${item.slug}.webp`} alt="" loading="lazy" decoding="async" width={960} height={540} />
+                  <img alt="" decoding="async" width={960} height={540} />
                   <canvas aria-hidden="true" width={0} height={0}></canvas>
                   <span className="gallery__name">
                     <span>{item.title}</span>

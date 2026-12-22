@@ -6,7 +6,8 @@
 /* eslint-disable */
 import { t as rt } from "@/components/home-v2/runtime/core/strings";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
-import { onWindowLoad } from "@/components/home-v2/runtime/core/dom";
+import { onWindowLoad, qsaCached, scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
+import { frameScrollY } from "@/components/home-v2/runtime/core/frame";
 import { CSS_EASE_OUT, CSS_EASE_IN } from "@/components/home-v2/runtime/core/ease";
 import { AwkAudioPlayer } from "@/components/home-v2/runtime/chrome/player";
 import { initTriangleButtons } from "@/components/home-v2/runtime/chrome/triangle-button";
@@ -226,30 +227,25 @@ class ScrollButton {
     this.setWords(o ? this.countWords : n ? rt("scroll.restart", "Turu yeniden başlat") : t ? rt("scroll.join", "Tura katıl") : "");
   }
   updateButtonVisibility() {
-    const e = window.scrollY + window.innerHeight,
-      t = document.documentElement.scrollHeight,
-      n = e >= t - 10,
-      i = !isAutoscrolling() && n && !!document.querySelector("[data-autoscroll-invite]");
-    if (
-      (this.button.classList.toggle("is-replay", i),
-      this.button.classList.toggle("is-inviting", !isAutoscrolling() && (isAutoscrollInvite() || i)),
-      this.syncLabels(),
-      isAutoscrolling())
-    ) {
-      this.button.classList.add("visible");
-      return;
-    }
-    if (n) {
-      this.button.classList.toggle("visible", i);
-      return;
-    }
-    this.button.classList.add("visible");
+    // Sayfa geçişi scrollTo'nun hemen ardından çağırır: konum canlı okunur.
+    this.measureVisibility(window.scrollY)();
+  }
+  measureVisibility(y) {
+    const n = y + window.innerHeight >= document.documentElement.scrollHeight - 10,
+      touring = isAutoscrolling(),
+      i = !touring && n && qsaCached("[data-autoscroll-invite]").length > 0,
+      inviting = !touring && (i || isAutoscrollInvite());
+    return () => {
+      const c = this.button.classList;
+      (c.toggle("is-replay", i), c.toggle("is-inviting", inviting), this.syncLabels(), c.toggle("visible", touring || !n || i));
+    };
   }
   setupEventListeners() {
     if (!this.lenis) {
       console.warn("Lenis instance not provided to AwkScrollButton");
       return;
     }
+    const measure = () => this.measureVisibility(frameScrollY());
     (initAutoscrollListeners(this.lenis, (e) => this.button.contains(e)),
       onAutoscrollChange((e) => this.showAutoScroll(e)),
       this.button.addEventListener("click", () => this.activate()),
@@ -259,7 +255,7 @@ class ScrollButton {
       this.button.addEventListener("touchend", (e) => {
         (e.preventDefault(), this.activate());
       }),
-      this.lenis.on("scroll", () => this.updateButtonVisibility()),
+      this.lenis.on("scroll", () => scheduleFrameJob(measure)),
       window.addEventListener("resize", () => this.updateButtonVisibility()));
   }
 }

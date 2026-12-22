@@ -4,6 +4,7 @@
  * Unit: cursor-say · Port of reference/assets/script.pretty.js L7970–8344.
  */
 /* eslint-disable */
+import { frameScrollY } from "@/components/home-v2/runtime/core/frame";
 import { AwkAudioPlayer } from "@/components/home-v2/runtime/chrome/player";
 
 const vy = "awk-insights",
@@ -223,7 +224,8 @@ export class AwkInsights {
     this.count(i ? "wheel" : "trackpad");
   }
   onScroll() {
-    ((this.scrolled += Math.abs(window.scrollY - this.lastY)), (this.lastY = window.scrollY));
+    const y = frameScrollY();
+    ((this.scrolled += Math.abs(y - this.lastY)), (this.lastY = y));
   }
   onPointer(e) {
     var i, r;

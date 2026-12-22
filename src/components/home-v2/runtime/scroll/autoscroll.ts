@@ -9,6 +9,8 @@
 /* eslint-disable */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap } from "@/components/home-v2/runtime/core/lib";
+import { qsaCached } from "@/components/home-v2/runtime/core/dom";
+import { frameScrollY } from "@/components/home-v2/runtime/core/frame";
 import { scrollShiftOf } from "@/components/home-v2/runtime/core/scroll";
 import { buzz } from "@/components/home-v2/runtime/chrome/haptics";
 
@@ -80,7 +82,7 @@ const notify = () => listeners.forEach((fn) => fn(running));
 function currentPace() {
   const mid = window.innerHeight / 2;
   let found = null;
-  for (const el of document.querySelectorAll("[data-autoscroll-pace]")) {
+  for (const el of qsaCached("[data-autoscroll-pace]")) {
     const r = el.getBoundingClientRect();
     if (r.top <= mid && r.bottom >= mid) found = el;
   }
@@ -137,13 +139,13 @@ function planLeg() {
   return { stop, from: position, elapsed: 0, seconds, ease };
 }
 
-/** bundle `Mh` — pin a stop to a scroll position (minus the buffer shift) */
-export function setAutoscrollStopAt(el, y) {
+/** bundle `Mh` — pin a stop to a scroll position (minus the buffer shift; `shift`: çağıran zaten ölçtüyse) */
+export function setAutoscrollStopAt(el, y, shift = null) {
   if (el.hasAttribute("data-autoscroll-stop") || el.setAttribute("data-autoscroll-stop", ""), y === null) {
     delete el.dataset.autoscrollStopAt;
     return;
   }
-  const v = String(Math.round(y - scrollShiftOf(el)));
+  const v = String(Math.round(y - (shift ?? scrollShiftOf(el))));
   el.dataset.autoscrollStopAt !== v && (el.dataset.autoscrollStopAt = v);
 }
 /** bundle `FP` — pin a stop to a raw scroll position */
@@ -163,7 +165,6 @@ function tick(time, deltaMs) {
   if (!running) return;
   const dt = Math.min(0.05, deltaMs / 1e3);
   if (lenisRef != null && lenisRef.isStopped) return;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
   if (hold > 0) {
     if (stopping) {
       reset();
@@ -174,6 +175,7 @@ function tick(time, deltaMs) {
     position = window.scrollY;
     leg ? (leg.from = position) : (leg = planLeg());
   }
+  const max = document.documentElement.scrollHeight - window.innerHeight;
   if (leg) {
     if (stopping) {
       reset();
@@ -259,7 +261,7 @@ export const isAutoscrolling = () => running && !stopping;
 /** bundle `NP` */
 function sectionAtCentre(attr) {
   const mid = window.innerHeight / 2;
-  return [...document.querySelectorAll(`[${attr}]`)].some((el) => {
+  return qsaCached(`[${attr}]`).some((el) => {
     const r = el.getBoundingClientRect();
     return r.top <= mid && r.bottom >= mid;
   });
@@ -295,9 +297,12 @@ export const EDGE_ARC_SPAN = 0.6;
 /** bundle `Wn` */
 export const scrollFlow = { value: 0, velocity: 0, lastScroll: null, rounded: 0, flow: 0 };
 gsap.ticker.add((time, deltaMs) => {
+  const y = frameScrollY();
+  // Sayfa duruyor ve akış sönmüş: hesaplanacak bir şey yok.
+  if (y === scrollFlow.lastScroll && !scrollFlow.value && !scrollFlow.velocity && !scrollFlow.flow) return;
   const dt = Math.min(0.05, Math.max(0.001, deltaMs / 1e3)),
-    speed = scrollFlow.lastScroll === null ? 0 : (window.scrollY - scrollFlow.lastScroll) / dt;
-  scrollFlow.lastScroll = window.scrollY;
+    speed = scrollFlow.lastScroll === null ? 0 : (y - scrollFlow.lastScroll) / dt;
+  scrollFlow.lastScroll = y;
   const target = hv2Root().classList.contains("reduce-motion") ? 0 : Math.max(-1, Math.min(1, speed / FLOW_REF));
   scrollFlow.velocity += (target - scrollFlow.value) * FLOW_SPRING * dt;
   scrollFlow.velocity -= scrollFlow.velocity * Math.min(1, FLOW_DAMP * dt);

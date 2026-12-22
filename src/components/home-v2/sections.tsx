@@ -33,10 +33,11 @@ export const waLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComp
 
 export const projectHref = (locale: Locale, slug: string) => getPathname({ locale, href: { pathname: '/projects/[slug]', params: { slug } } });
 
-/** Kürenin içinde akan ekran görüntüsü duvarı (runtime/gl/scene.ts → loadOrbWall): anasayfa ve projeler sayfası. */
+/** Kürenin içinde akan ekran görüntüsü duvarı (runtime/gl/scene.ts → loadOrbWall), anasayfada.
+ * Döşemeler 384×240; yeni proje görselinden sonra `python3 scripts/make-orb-tiles.py`. */
 export const ORB_WALL = PROJECT_LIST_WORKS.filter((w) => w.previews?.desktop)
   .slice(0, 24)
-  .map((w) => `/v2/images/river/${w.slug}.webp`)
+  .map((w) => `/v2/images/river/orb/${w.slug}.webp`)
   .join(',');
 
 export async function Hero() {

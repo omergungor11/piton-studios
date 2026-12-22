@@ -63,7 +63,7 @@ export function initEventListeners() {
       }
     };
     window.addEventListener("mousemove", onPointerMove, false);
-    window.addEventListener("touchmove", onPointerMove, false);
+    window.addEventListener("touchmove", onPointerMove, { passive: true });
     window.addEventListener("touchend", onPointerRelease, false);
     window.addEventListener("mouseup", onPointerRelease, false);
     window.addEventListener("resize", onResize);

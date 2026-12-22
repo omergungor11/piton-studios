@@ -23,6 +23,7 @@
 /* eslint-disable */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap as je } from "@/components/home-v2/runtime/core/lib";
+import { frameScrollY } from "@/components/home-v2/runtime/core/frame";
 import { EASE_OUT as kn } from "@/components/home-v2/runtime/core/ease";
 import { onDomAdded as qf, matchingWithin as qx } from "@/components/home-v2/runtime/core/dom";
 
@@ -306,7 +307,7 @@ export class AwkCursor {
     requestAnimationFrame(this.tick);
     const t = Math.min(0.05, (e - (this.lastTick || e)) / 1e3);
     if (((this.lastTick = e), !this.pointer || !this.ringElement)) return;
-    (window.scrollY !== this.lastScrollY && ((this.lastScrollY = window.scrollY), (this.hoverDue = !0)),
+    (frameScrollY() !== this.lastScrollY && ((this.lastScrollY = frameScrollY()), (this.hoverDue = !0)),
       this.hoverDue && e - (this.lastHoverSync || 0) >= lk && ((this.hoverDue = !1), (this.lastHoverSync = e), this.syncHover()));
     const n = this.ring;
     (this.magnet && !this.magnet.isConnected && (this.magnet = null),

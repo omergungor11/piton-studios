@@ -6,28 +6,42 @@
  */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap } from "@/components/home-v2/runtime/core/lib";
-import { qsaCached } from "@/components/home-v2/runtime/core/dom";
+import { forgetPlaces, hasMoved, qsaCached, scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
+import { scrollShiftOf } from "@/components/home-v2/runtime/core/scroll";
 import { setAutoscrollStopAt } from "@/components/home-v2/runtime/scroll/autoscroll";
 import { isReducedMotion as cn, clamp01 as Ds, splitMaskWords as Lf, readWholeText as $P, hiddenText as YP, kG, DG, OG, zG, HG, VG } from "@/components/home-v2/runtime/sections/reveal";
 
-let VE = !1,
-  Wy = 0;
-function M9() {
-  Wy = 0;
-  const s = window.innerHeight / 2;
+let VE = !1;
+/** Satırlar; ilk seferde gövdeleri katlanır kutuya alınır. */
+function rowsOf(e) {
+  if (e._awkRows && e._awkRows.every((d) => d.isConnected)) return e._awkRows;
+  const t = [...e.querySelectorAll(".service")];
+  t.forEach((d) => {
+    const f = d.querySelector(":scope > .service__body");
+    if (f && !f.parentElement.classList.contains("service__fold")) {
+      const p = document.createElement("div");
+      ((p.className = "service__fold"), f.before(p), p.append(f));
+    }
+    d._awkFold = !!d.querySelector(".service__fold");
+  });
+  return (e._awkRows = t);
+}
+/** bundle `M9`, okuma yarısı. Liste yerinden oynamadıysa tek rect ile biter. */
+function measureServices() {
+  const s = window.innerHeight / 2,
+    y = window.scrollY, // rect'lerle toplanır: Lenis aynı karede kaydırmış olabilir
+    writes = [];
   qsaCached(".services").forEach((e) => {
-    C9(e);
-    const t = [...e.querySelectorAll(".service")];
-    if (!t.length) return;
-    if (
-      (t.forEach((d) => {
-        const f = d.querySelector(":scope > .service__body");
-        if (!f || f.parentElement.classList.contains("service__fold")) return;
-        const p = document.createElement("div");
-        ((p.className = "service__fold"), f.before(p), p.append(f));
-      }),
-      e._awkFoldWidth !== window.innerWidth)
-    ) {
+    const t = rowsOf(e),
+      moved = hasMoved(e, e.getBoundingClientRect(), y);
+    if (!moved && e._awkFoldWidth === window.innerWidth) return;
+    const enter = measureEnter(e);
+    enter && writes.push(enter);
+    if (!t.length) {
+      e._awkFoldWidth = window.innerWidth;
+      return;
+    }
+    if (e._awkFoldWidth !== window.innerWidth) {
       e._awkFoldWidth = window.innerWidth;
       const d = Math.max(
         0,
@@ -36,23 +50,28 @@ function M9() {
           return ((p = f.querySelector(".service__body")) == null ? void 0 : p.scrollHeight) || 0;
         }),
       );
+      // Yalnız genişlik değişince: aşağıdaki rect'ler yeni kat yüksekliğini görmeli.
       d && e.style.setProperty("--fold-h", `${d}px`);
+      // Sayaç dar ekranda yazılmıyordu; genişleyince yerini alsın.
+      e._awkDigits && writes.push(() => writePos(e, e._awkDigits.x));
     }
     const n = [],
       i = parseFloat(getComputedStyle(hv2Root()).fontSize) || 16,
-      r = (parseFloat(e.style.getPropertyValue("--fold-h")) || 0) + 1.25 * i;
+      r = (parseFloat(e.style.getPropertyValue("--fold-h")) || 0) + 1.25 * i,
+      shift = scrollShiftOf(e);
     let o = 0;
     t.forEach((d, f) => {
       const p = d.getBoundingClientRect(),
-        m = d.querySelector(".service__fold"),
-        g = m ? m.offsetHeight + (parseFloat(getComputedStyle(m).marginTop) || 0) : 0,
+        // Katın yüksekliği + üst boşluğu; CSS'te ikisi de --fold-open ile çarpılır (.service__fold).
+        g = d._awkFold ? (parseFloat(d._awkOpen) || 0) * r : 0,
         v = p.top - o;
       o += g;
       const _ = v + (p.height - g + r) / 2,
-        x = window.scrollY + _ - s;
+        x = y + _ - s;
       n.push(_);
-      const b = f === 0 ? e.closest("section") : null;
-      setAutoscrollStopAt(d, b ? Math.min(x, window.scrollY + b.getBoundingClientRect().top) : x);
+      const b = f === 0 ? e.closest("section") : null,
+        at = b ? Math.min(x, y + b.getBoundingClientRect().top) : x;
+      writes.push(() => setAutoscrollStopAt(d, at, shift));
     });
     const a = 2,
       l = Math.max(
@@ -63,16 +82,24 @@ function M9() {
       u = c < 0 ? t.length - 1 : c,
       h = Math.min(Math.max(e._awkActive ?? l, l), u);
     e._awkActive !== h &&
-      ((e._awkActive = h),
-      e.style.setProperty("--i", h),
-      eL(e, h, (d) => tL(e, d)),
-      A9(e),
-      t.forEach((d, f) => d.classList.toggle("is-active", f === h)),
-      e.querySelectorAll(".services__ticks span").forEach((d, f) => d.classList.toggle("is-active", f <= h)));
+      writes.push(() => {
+        ((e._awkActive = h),
+          e.style.setProperty("--i", h),
+          eL(e, h, (d) => tL(e, d)),
+          A9(e),
+          t.forEach((d, f) => d.classList.toggle("is-active", f === h)),
+          e.querySelectorAll(".services__ticks span").forEach((d, f) => d.classList.toggle("is-active", f <= h)));
+      });
   });
+  return () => writes.forEach((write) => write());
 }
 const E9 = 0.7,
   hb = 4.7 / E9;
+/** Sayacın konumu yalnız rakamlara yazılır (listeye yazmak bütün satırların stilini her karede yeniden hesaplatıyordu); sayaç gizliyse hiç. */
+function writePos(s, x) {
+  const digits = (s._awkDigitsEl ??= s.querySelector(".services__digits, .about-steps__digits"));
+  digits && window.innerWidth >= 900 && digits.style.setProperty("--pos", x.toFixed(4));
+}
 function eL(s, e, t) {
   var r;
   if (!s) return;
@@ -81,7 +108,7 @@ function eL(s, e, t) {
     ((n.target = e),
     (n.onStep = t),
     (cn() || n.x === void 0) && ((n.x = e), (n.v = 0)),
-    s.style.setProperty("--pos", n.x.toFixed(4)),
+    writePos(s, n.x),
     (r = n.onStep) == null || r.call(n, n.x),
     n.running || n.x === e)
   )
@@ -95,7 +122,7 @@ function eL(s, e, t) {
     ((n.v += c * l),
       (n.x += n.v * l),
       Math.abs(n.target - n.x) < 5e-4 && Math.abs(n.v) < 0.005 && ((n.x = n.target), (n.v = 0), (n.running = !1), gsap.ticker.remove(i)),
-      s.style.setProperty("--pos", n.x.toFixed(4)),
+      writePos(s, n.x),
       (u = n.onStep) == null || u.call(n, n.x));
   };
   gsap.ticker.add(i);
@@ -104,8 +131,12 @@ const T9 = 0.35;
 function tL(s, e) {
   ((s._awkPos = e),
     s.querySelectorAll(".service").forEach((t, n) => {
-      const i = Math.max(0, 1 - Math.abs(e - n));
-      t.style.setProperty("--open", Math.max(i, t._awkPeek || 0).toFixed(4));
+      const i = Math.max(0, 1 - Math.abs(e - n)),
+        open = Math.max(i, t._awkPeek || 0).toFixed(4);
+      if (t._awkOpen === open) return;
+      t._awkOpen = open;
+      // Kalıtılmaz (@property --fold-open): satırın kalanı yeniden hesaplanmasın diye yalnız iki öğeye yazılır.
+      t.querySelectorAll(":scope > .service__fold, :scope > .service__fold > .service__body").forEach((el) => el.style.setProperty("--fold-open", open));
     }));
 }
 function A9(s) {
@@ -135,21 +166,23 @@ function A9(s) {
 }
 const WE = 0.95,
   R9 = 0.45;
-function C9(s) {
+/** bundle `C9` — sayacın girişi; yazacak bir şey varsa yazan fonksiyonu döndürür. */
+function measureEnter(s) {
   const e = s.querySelector(".services__aside"),
     t = s.querySelector(".services__counter");
-  if (!e || !t) return;
+  if (!e || !t) return null;
   const n = window.innerHeight,
     i = e.getBoundingClientRect().top,
     r = cn() ? 1 : Math.min(1, Math.max(0, (n * WE - i) / (n * (WE - R9)))),
-    o = 1 - (1 - r) * (1 - r);
-  (t.style.setProperty("--enter", (1 - o).toFixed(4)), (e.style.opacity = o.toFixed(4)));
+    o = (1 - (1 - r) * (1 - r)).toFixed(4);
+  if (e._awkEnter === o) return null;
+  return () => {
+    ((e._awkEnter = o), t.style.setProperty("--enter", (1 - o).toFixed(4)), (e.style.opacity = o));
+  };
 }
 function P9() {
   var e;
-  const s = () => {
-    Wy || (Wy = requestAnimationFrame(M9));
-  };
+  const s = () => scheduleFrameJob(measureServices);
   (VE ||
     ((VE = !0),
     window.addEventListener("scroll", s, { passive: !0 }),
@@ -159,6 +192,7 @@ function P9() {
         (document.querySelectorAll(".services").forEach((t) => {
           t._awkFoldWidth = 0;
         }),
+          forgetPlaces(),
           s());
       })),
     s());

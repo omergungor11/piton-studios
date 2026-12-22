@@ -91,6 +91,27 @@
   outline-offset: 3px;
 }
 
+/* Telefonda camın arkasındaki tuval her karede değişir, bulanıklık da her karede yeniden hesaplanır. Ana düğmelerde
+   yarıçap küçülür; satır ve süzgeç gibi yan yana çoğalan düğmelerde blur yerine yarı saydam zemin durur. */
+@media (pointer: coarse), (max-width: 768px) {
+  .hv2 .btn-white.btn-glass,
+  .hv2 .btn-white.btn-glass:hover,
+  .hv2 .btn-white.btn-glass:active {
+    -webkit-backdrop-filter: blur(5px) saturate(1.5) brightness(1.25);
+    backdrop-filter: blur(5px) saturate(1.5) brightness(1.25);
+  }
+  .hv2 .service__more.btn-white.btn-glass,
+  .hv2 .service__more.btn-white.btn-glass:hover,
+  .hv2 .service__more.btn-white.btn-glass:active,
+  .hv2 .index__filters .btn-white.btn-glass,
+  .hv2 .index__filters .btn-white.btn-glass:hover,
+  .hv2 .index__filters .btn-white.btn-glass:active {
+    background-color: rgb(255 255 255 / 0.07);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Kürenin içindeki cümle */
 .hv2 .studio-description__text {
   max-width: 22ch;
