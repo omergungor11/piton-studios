@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Link, getPathname } from '@/i18n/navigation';
 import { MARK_LARGE } from '@/lib/brand-mark';
 import { SITE } from '@/lib/site';
-import { WHATSAPP_URL } from '@/components/v2/contact';
+import { PHONE_HREF, PHONE_LABEL, WHATSAPP_URL } from '@/components/v2/contact';
 import { SOCIAL_ICONS } from '@/components/home-v2/inner/social-icons';
 
 // /v2 prototipi: taslağın (piton-v2/solv) kabuk işaretlemesi. Sınıf adları, öznitelikler ve sıra taslakla aynı kalmalı:
@@ -109,6 +109,15 @@ export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav
   );
 }
 
+function WhatsAppIcon({ size }: { size: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M4 20l1.2-4.1A8.2 8.2 0 1 1 8.3 19z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M9.2 8.1c.3-.3.8-.2 1 .2l.6 1.3c.1.3.1.6-.1.8l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.6c.2-.2.5-.3.8-.1l1.3.6c.4.2.5.7.2 1-.6.8-1.5 1.1-2.4.8-2.3-.7-4.2-2.6-4.9-4.8-.3-.9 0-1.8.7-2.4z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export async function FrameBottom() {
   const t = await getTranslations('homeV2.frame');
   const wa = await getTranslations('homeV2.wa.default');
@@ -118,10 +127,10 @@ export async function FrameBottom() {
         <a href="#" className="page-emblem" aria-label={t('toTop')} data-tooltip-title={t('toTop')}>
           <span className="page-emblem__marks" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="page-emblem__mark--brand" src="/v2/icons/mark-white.svg" alt="" width={26} height={30} />
+            <img className="page-emblem__mark--brand" src="/v2/icons/mark-white.svg" alt="" width={42} height={42} />
             {' '}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="page-emblem__mark--founder" src="/v2/icons/star-white.svg" alt="" width={30} height={30} />
+            <img className="page-emblem__mark--founder" src="/v2/icons/star-white.svg" alt="" width={42} height={42} />
           </span>
         </a>
         <div className="frame__section" aria-hidden="true" hidden>
@@ -142,10 +151,7 @@ export async function FrameBottom() {
           <span className="frame__wa-topic" aria-hidden="true">
             <span>{wa('topic')}</span>
           </span>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <path d="M4 20l1.2-4.1A8.2 8.2 0 1 1 8.3 19z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-            <path d="M9.2 8.1c.3-.3.8-.2 1 .2l.6 1.3c.1.3.1.6-.1.8l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.6c.2-.2.5-.3.8-.1l1.3.6c.4.2.5.7.2 1-.6.8-1.5 1.1-2.4.8-2.3-.7-4.2-2.6-4.9-4.8-.3-.9 0-1.8.7-2.4z" fill="currentColor" />
-          </svg>
+          <WhatsAppIcon size={30} />
         </a>
         <div className="frame__player"></div>
         <div className="page-tools"></div>
@@ -156,6 +162,7 @@ export async function FrameBottom() {
 
 export async function Footer() {
   const t = await getTranslations('homeV2.footer');
+  const wa = await getTranslations('homeV2.wa.default');
   const common = await getTranslations('common');
   return (
     <footer className="footer" id="footer" data-autoscroll-stop="3" data-autoscroll-ease="flow" role="contentinfo" data-reveal-line="0.3">
@@ -170,6 +177,18 @@ export async function Footer() {
           <button type="button" className="footer__email" data-reveal="triangles" data-triangle-button="" data-email={SITE.email} data-tooltip-title={t('copyTip')} aria-label={t('copyAria', { email: SITE.email })}>{SITE.email}</button>
           <div className="footer__contact-status">
             <span className="footer__copied" aria-live="polite"></span>
+          </div>
+          <div className="footer__actions" data-reveal="fade">
+            <a href={`${WHATSAPP_URL}?text=${encodeURIComponent(wa('message'))}`} className="btn-white btn-glass" target="_blank" rel="noopener">
+              <WhatsAppIcon size={26} />
+              WhatsApp
+            </a>
+            <a href={PHONE_HREF} className="btn-white btn-glass" aria-label={`${t('call')}: ${PHONE_LABEL}`} data-tooltip-title={PHONE_LABEL}>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M5 4h3.6l1.7 4.4-2.2 1.6a12 12 0 0 0 5.9 5.9l1.6-2.2 4.4 1.7V19a2 2 0 0 1-2.2 2A16.2 16.2 0 0 1 3 6.2A2 2 0 0 1 5 4z" />
+              </svg>
+              {t('call')}
+            </a>
           </div>
         </div>
         <p className="footer__tagline">{t('tagline')}</p>
