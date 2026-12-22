@@ -4,6 +4,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { pickMessages } from '@/lib/pick-messages';
 import JsonLd from '@/components/json-ld';
 import { getAllPosts } from '@/lib/blog';
+import { PRICING_UPDATED } from '@/lib/pricing';
 import {
   buildPageMetadata,
   absoluteUrl,
@@ -14,8 +15,6 @@ import {
 import type { Locale } from '@/lib/site';
 import PricingPage, { type PricingPostLink } from '@/components/home-v2/inner/pricing-page';
 
-/** Bantlar guncellendiginde bu tarihi de guncelleyin — WebPage.dateModified buradan okunur. */
-const PRICING_UPDATED = '2026-09-20';
 
 const NAMESPACES = ['common', 'homeV2', 'v2Inner', 'v2InnerPages'] as const;
 
