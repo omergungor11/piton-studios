@@ -380,7 +380,7 @@ function getDeviceTilt() {
   return dn;
 }
 function sq(s) {
-  s.beta == null || s.gamma == null || ((dn.beta = s.beta), (dn.gamma = s.gamma), dn.rest ?? (dn.rest = { beta: s.beta, gamma: s.gamma }));
+  s.beta == null || s.gamma == null || (QT(), (dn.beta = s.beta), (dn.gamma = s.gamma), dn.rest ?? (dn.rest = { beta: s.beta, gamma: s.gamma }));
 }
 function rq(s) {
   var i;
@@ -400,46 +400,14 @@ function rq(s) {
     (i = Dt == null ? void 0 : Dt.tilt) == null || i.call(Dt, dn.x, dn.y));
 }
 let NL = !1,
-  ax = !1,
   cg = !0,
   Cb = new $n();
-function oq() {
-  return (
-    typeof DeviceOrientationEvent < "u" &&
-    ("ondeviceorientation" in window || typeof DeviceOrientationEvent.requestPermission == "function")
-  );
-}
 function QT() {
   !ia || D0 || (ia.listen(), (NL = !0), (ia.enabled = !0), (D0 = !0), (cg = !0));
 }
-function lx() {
-  if (!ia || D0 || ax) return;
-  if (typeof DeviceOrientationEvent.requestPermission != "function") {
-    QT();
-    return;
-  }
-  ((navigator.userActivation ? navigator.userActivation.isActive : !1) && (ax = !0),
-    DeviceOrientationEvent.requestPermission()
-      .then((e) => {
-        e === "granted" && QT();
-      })
-      .catch(() => {
-        // dokunuş izin için geçerli bir "jest" sayılmadıysa (kaydırma sonu gibi) sonraki dokunuşta yeniden dene
-        ax = !1;
-      }));
-}
 function aq() {
-  if (PL && oq()) {
-    ((ia = new Q8(Je)), (ia.enabled = !1), window.addEventListener("deviceorientation", sq), lx());
-    const s = () => {
-      if (D0 || ax) {
-        (window.removeEventListener("touchend", s, !0), window.removeEventListener("click", s, !0));
-        return;
-      }
-      lx();
-    };
-    (window.addEventListener("touchend", s, !0), window.addEventListener("click", s, !0));
-  }
+  // İzin istenmez (iOS ilk dokunuşta pencere açıyor): sensör verisi kendiliğinden gelen cihazda eğim çalışır, gelmeyende 0 kalır.
+  if (PL && "ondeviceorientation" in window) ((ia = new Q8(Je)), (ia.enabled = !1), window.addEventListener("deviceorientation", sq));
 }
 function lq(s) {
   ((Em = new Tv()),
@@ -2361,7 +2329,6 @@ export {
   kW as setSceneConfig,
   OL as ORB_TOOLTIP_OFF,
   zs as viewport,
-  lx as requestDeviceOrientation,
   getDeviceTilt,
   lq as initSceneLoading,
   cq as initScene,
