@@ -260,3 +260,4 @@
 | TASK-131 | SEO: Search Console 404 adresleri için yanlış dil slug kuralı (slugs.ts) ve açık eşleme; "/" → /tr kalıcı, middleware Link başlığındaki hatalı hreflang kapatıldı | S | COMPLETED |
 | TASK-132 | SEO: İnşaat ERP çözüm sayfası "inşaat ERP programı" aramasına göre başlık, meta, H1 ve giriş (3 dil); menü ve iç link metni; ilgili yazı ERP mi Excel mi | S | COMPLETED |
 | TASK-133 | Fiyatlar sayfası yenilendi: kapsam seçici, karşılaştırma tablosu, açılır kapsam listeleri; bütçe cetvelinde top ve çizgi hizası; menü, footer ve hizmet sayfalarından link (3 dil) | M | COMPLETED |
+| TASK-134 | SEO: Proje sayfalarından ilgili bölge (web tasarım şehir) sayfasına iç link (3 dil); KKTC meta başlığına "Kıbrıs" | S | COMPLETED |
