@@ -3362,7 +3362,7 @@
   "faqItems": {
     "what-is-piton-studios": {
       "q": "Piton nedir, ne iş yapar?",
-      "a": "Piton, 2021'de kurulmuş bağımsız bir dijital stüdyodur; web tasarımı, web uygulaması, otomasyon, yapay zeka entegrasyonu ve dijital büyüme alanlarında fikir aşamasından lansmana uçtan uca çalışır. Portfolyosunda 49 teslim edilmiş proje bulunur.",
+      "a": "Piton, 2021'de kurulmuş bağımsız bir dijital stüdyodur; web tasarımı, web uygulaması, otomasyon, yapay zeka entegrasyonu ve dijital büyüme alanlarında fikir aşamasından lansmana uçtan uca çalışır. Portfolyosunda {projectCount} proje bulunur; {clientProjectCount} tanesi müşteri işi, kalanı konsept ve stüdyo içi projelerdir.",
       "detail": [
         "Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bir yapıyla çalışır — ayrı ajanslar arasında koordinasyon kaybı olmadan, aynı ekip keşiften devreye almaya kadar sürecin tamamını yürütür.",
         "Web tasarım ve web uygulamadan e-ticarete, süreç otomasyonundan AI/ML projelerine ve SEO/GEO çalışmalarına kadar 12 hizmet alanında çalışır; hangisinin doğru çözüm olduğuna proje bazında keşif görüşmesinde karar verilir."
@@ -3377,10 +3377,18 @@
     },
     "where-are-you-located": {
       "q": "Nerede bulunuyorsunuz, hangi bölgelere hizmet veriyorsunuz?",
-      "a": "Piton Türkiye merkezli, tamamen uzaktan çalışan bağımsız bir stüdyodur. Fiziksel ofis ziyareti şart değildir; görüşmeler görüntülü toplantı ve yazılı iletişimle yürütülür, bu sayede yerel işletmelerden uluslararası müşterilere kadar coğrafi sınır gözetmeden çalışılır.",
+      "a": "Piton, Bilecik Bozüyük merkezli, tamamen uzaktan çalışan bağımsız bir stüdyodur. Ağırlıklı olarak KKTC ve Türkiye'deki işletmelere web sitesi, e-ticaret ve özel yazılım hizmeti verir; yurt dışındaki işletmelerle de aynı düzende çalışır. Fiziksel ofis ziyareti şart değildir, görüşmeler görüntülü toplantı ve yazılı iletişimle yürütülür.",
       "detail": [
         "Ekip Türkiye saat diliminde çalışır ama proje akışı buna bağlı değildir — keşif, tasarım ve geliştirme adımları zaman farkına göre planlanır, gerektiğinde erken ya da geç saatte görüşme ayarlanır.",
         "Yurt dışı müşteriler için fatura ve ödeme süreçleri uluslararası transfer ve kart ödemelerine uygun şekilde kurulur; detaylar teklif aşamasında netleştirilir."
+      ]
+    },
+    "north-cyprus": {
+      "q": "KKTC'deki işletmelerle çalışıyor musunuz?",
+      "a": "Evet. Piton, Kuzey Kıbrıs'taki işletmelerle uzaktan çalışır; portfolyoda KKTC'den gayrimenkul, ulaşım, ilan ve hizmet sektörlerinde projeler bulunur. Keşif görüşmesi, tasarım onayı ve teslim görüntülü toplantı ve yazılı iletişimle yürür. Site, KKTC'de sık ihtiyaç duyulan Türkçe, İngilizce ve Rusça dahil birden fazla dilde kurulabilir.",
+      "detail": [
+        "KKTC'deki işler arasında Pampas Investment ve Pinnacle Yatırım için gayrimenkul yatırım siteleri, Nexos Investment için çok dilli emlak platformu, Kıbrıs Lefkoşa Taksi için rezervasyonlu taksi sitesi, All Pro Cyprus için kurumsal site ve Gel Gez Gör ilan sitesi için otomasyon katmanı yer alır.",
+        "Emlak ofisleri için geliştirdiğimiz Emlak Sync paneli, ilanları KKTC emlak portallarına tek yerden yayınlar ve senkron tutar."
       ]
     },
     "team-size": {
@@ -3409,7 +3417,7 @@
     },
     "portfolio-proof": {
       "q": "Daha önce hangi işleri yaptınız, referans verebilir misiniz?",
-      "a": "Portfolyoda 49 teslim edilmiş proje yer alır — web tasarım, web uygulama, e-ticaret, AI/ML, otomasyon ve simülasyon disiplinlerinde. Nexos Investment, Ambalaj Cini ve Sammys gibi öne çıkan işler proje sayfasında case study olarak incelenebilir.",
+      "a": "Portfolyoda {projectCount} proje yer alır, {clientProjectCount} tanesi müşteri işidir — web tasarım, web uygulama, e-ticaret, AI/ML, otomasyon ve simülasyon disiplinlerinde. Nexos Investment, Ambalaj Cini ve Sammys gibi öne çıkan işler proje sayfasında case study olarak incelenebilir.",
       "detail": [
         "Her proje sayfasında müşteri, yıl, kapsam ve kullanılan teknoloji görünür; büyük vakalarda süreç ve sonuç ayrıca ayrıntılı case study olarak anlatılır.",
         "Doğrudan referans görüşmesi talep edilirse, gizlilik anlaşması kapsamındaki projeler hariç, ilgili müşteriyle bağlantı kurulması için iletişime geçilebilir."
@@ -3473,7 +3481,7 @@
     },
     "industries": {
       "q": "Hangi sektörlerde deneyiminiz var?",
-      "a": "Portfolyoda inşaat/mühendislik, emlak, turizm, finans, taşımacılık, e-ticaret, gıda/ambalaj ve SaaS/AI-ML sektörlerinden 68 proje bulunur. Öne çıkan sektör yıldan yıla talebe göre değişse de çalışma biçimi, süreç ve ekip 2021'den bu yana aynı kalmıştır.",
+      "a": "Portfolyoda inşaat/mühendislik, emlak, turizm, finans, taşımacılık, e-ticaret, gıda/ambalaj ve SaaS/AI-ML sektörlerinden {projectCount} proje bulunur. Öne çıkan sektör yıldan yıla talebe göre değişse de çalışma biçimi, süreç ve ekip 2021'den bu yana aynı kalmıştır.",
       "detail": [
         "2021-2022 döneminde kurumsal site ve marka işleri, 2022-2023'te e-ticaret ve emlak/turizm, 2024'te finans ve taşımacılık, 2025'te AI/ML ve SaaS ağırlıklı projeler öne çıktı.",
         "Sektöre özel derin mevzuat bilgisi gerektiren regüle alanlarda (sağlık, hukuk gibi) proje öncesi ek araştırma yapılır; bu durum keşif süresini biraz uzatabilir."

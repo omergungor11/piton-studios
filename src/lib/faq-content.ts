@@ -8,7 +8,24 @@
  *
  * Yapi: src/lib/faq.ts — metinler: src/messages/{tr,en,ru}.json
  */
+import { WORKS } from './data';
 import { FAQ_ITEMS } from './faq';
+
+/**
+ * Cevaplardaki sayilar elle yazilmaz, portfolyodan hesaplanir: ayni sayi SSS,
+ * JSON-LD ve llms.txt'te ayni kalsin. Yapay zeka yanitlari tutarsiz sayiyi
+ * alintilamaz ya da yanlisini alintilar.
+ *   {projectCount}        portfolyodaki tum projeler
+ *   {clientProjectCount}  musteri isleri (konsept ve studyo ici projeler haric)
+ */
+const FAQ_TOKENS: Record<string, string> = {
+  projectCount: String(WORKS.length),
+  clientProjectCount: String(WORKS.filter((work) => work.client !== 'Piton').length),
+};
+
+export function fillFaqTokens(value: string): string {
+  return value.replace(/\{(\w+)\}/g, (match, key: string) => FAQ_TOKENS[key] ?? match);
+}
 
 export interface FaqEntry {
   id: string;
@@ -18,8 +35,18 @@ export interface FaqEntry {
   list: string[];
 }
 
+/** Istemciye giden ham `faqItems` mesajlarinda da sayilar doldurulsun (HTML'de ham `{...}` kalmasin). */
+export function fillFaqTokensDeep<T>(value: T): T {
+  if (typeof value === 'string') return fillFaqTokens(value) as T;
+  if (Array.isArray(value)) return value.map(fillFaqTokensDeep) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, fillFaqTokensDeep(inner)])) as T;
+  }
+  return value;
+}
+
 function text(value: unknown): string {
-  return typeof value === 'string' ? value.trim() : '';
+  return typeof value === 'string' ? fillFaqTokens(value.trim()) : '';
 }
 
 function textList(value: unknown): string[] {

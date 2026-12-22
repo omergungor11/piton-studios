@@ -5,7 +5,7 @@ import { pickMessages } from '@/lib/pick-messages';
 import JsonLd from '@/components/json-ld';
 import { getAllPosts } from '@/lib/blog';
 import { FAQ_UPDATED } from '@/lib/faq';
-import { readFaqEntries, faqPlainAnswer } from '@/lib/faq-content';
+import { readFaqEntries, faqPlainAnswer, fillFaqTokensDeep } from '@/lib/faq-content';
 import {
   buildPageMetadata,
   absoluteUrl,
@@ -58,7 +58,7 @@ export default async function Page({ params }: Props) {
   // faqItems namespace'i ceviriler gelene kadar hic bulunmayabilir;
   // next-intl eksik namespace'i cozemedigi icin bos obje ile garantiye aliyoruz.
   const clientMessages = pickMessages(messages, NAMESPACES);
-  if (!('faqItems' in clientMessages)) clientMessages.faqItems = {};
+  clientMessages.faqItems = 'faqItems' in clientMessages ? fillFaqTokensDeep(clientMessages.faqItems) : {};
 
   return (
     <NextIntlClientProvider messages={clientMessages}>
