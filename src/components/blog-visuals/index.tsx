@@ -18,6 +18,7 @@ export const BLOG_ART: Record<BlogArtKey, ComponentType<ArtProps>> = {
   'ai-automation-roi': dynamic(() => import('./art/ai-automation-roi')),
   'ai-impact-on-web-design-and-coding': dynamic(() => import('./art/ai-impact-on-web-design-and-coding')),
   'b2b-landing-page-lead-generation': dynamic(() => import('./art/b2b-landing-page-lead-generation')),
+  'e-archive-invoice-2027': dynamic(() => import('./art/e-archive-invoice-2027')),
   'ecommerce-cro': dynamic(() => import('./art/ecommerce-cro')),
   'erp-vs-excel': dynamic(() => import('./art/erp-vs-excel')),
   'fast-website': dynamic(() => import('./art/fast-website')),
@@ -29,10 +30,14 @@ export const BLOG_ART: Record<BlogArtKey, ComponentType<ArtProps>> = {
   'seo-to-geo': dynamic(() => import('./art/seo-to-geo')),
   'shopify-vs-custom-ecommerce': dynamic(() => import('./art/shopify-vs-custom-ecommerce')),
   'site-builder-vs-professional-website': dynamic(() => import('./art/site-builder-vs-professional-website')),
+  'turkiye-accessibility-circular': dynamic(() => import('./art/turkiye-accessibility-circular')),
+  'turkiye-ecommerce-fines-2027': dynamic(() => import('./art/turkiye-ecommerce-fines-2027')),
+  'turkiye-ecommerce-review-discount-rules': dynamic(() => import('./art/turkiye-ecommerce-review-discount-rules')),
   'website-cost': dynamic(() => import('./art/website-cost')),
   'website-maintenance': dynamic(() => import('./art/website-maintenance')),
   'website-redesign-seo-migration': dynamic(() => import('./art/website-redesign-seo-migration')),
   'whatsapp-business-api': dynamic(() => import('./art/whatsapp-business-api')),
+  'whatsapp-service-message-pricing': dynamic(() => import('./art/whatsapp-service-message-pricing')),
 };
 
 /**
@@ -43,10 +48,15 @@ export const BLOG_FIGURES: Record<string, ComponentType<ArtProps>> = {
   'accessible-web-design-forms': dynamic(() => import('./art/accessible-web-design-forms-figure')),
   'ai-automation-roi': dynamic(() => import('./art/ai-automation-roi-figure')),
   'b2b-landing-page-lead-generation': dynamic(() => import('./art/b2b-landing-page-lead-generation-figure')),
+  'e-archive-invoice-2027': dynamic(() => import('./art/e-archive-invoice-2027-figure')),
   'ecommerce-cro': dynamic(() => import('./art/ecommerce-cro-figure')),
   'fast-website': dynamic(() => import('./art/fast-website-figure')),
   'multilingual-site': dynamic(() => import('./art/multilingual-site-figure')),
   'nextjs-vs-wordpress': dynamic(() => import('./art/nextjs-vs-wordpress-figure')),
+  'turkiye-accessibility-circular': dynamic(() => import('./art/turkiye-accessibility-circular-figure')),
+  'turkiye-ecommerce-fines-2027': dynamic(() => import('./art/turkiye-ecommerce-fines-2027-figure')),
+  'turkiye-ecommerce-review-discount-rules': dynamic(() => import('./art/turkiye-ecommerce-review-discount-rules-figure')),
   'website-redesign-seo-migration': dynamic(() => import('./art/website-redesign-seo-migration-figure')),
   'whatsapp-business-api': dynamic(() => import('./art/whatsapp-business-api-figure')),
+  'whatsapp-service-message-pricing': dynamic(() => import('./art/whatsapp-service-message-pricing-figure')),
 };

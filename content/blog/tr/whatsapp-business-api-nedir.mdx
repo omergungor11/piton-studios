@@ -2,6 +2,7 @@
 title: "WhatsApp Business API Nedir? İşletmeler İçin Rehber"
 description: "WhatsApp Business App ile Business Platform (API) arasındaki fark, şablon mesajlar, opt-in kuralları, fiyatlandırma modeli ve kurulum adımları."
 date: 2026-09-19
+updated: 2026-12-22
 tags: ["whatsapp", "whatsapp business api", "chatbot", "otomasyon"]
 author: "Piton"
 draft: false
@@ -29,7 +30,7 @@ faq:
   - q: "Opt-in almadan müşterilere WhatsApp mesajı gönderebilir miyim?"
     a: "Hayır. Meta'nın politikasına göre yalnızca size mesaj gönderme konusunda açıkça onay vermiş kullanıcılara mesaj gönderebilirsiniz; bu onayda işletmenizin adı ve hangi amaçla mesaj gönderileceği net şekilde belirtilmiş olmalı."
   - q: "WhatsApp API'nin fiyatlandırma modeli nasıl işliyor?"
-    a: "Meta, 1 Temmuz 2025'te fiyatlandırmayı konuşma bazlı modelden gönderilen şablon mesaj başına ücretlendirmeye geçirdi; ücret şablonun kategorisine (pazarlama, hizmet amaçlı, kimlik doğrulama) ve alıcının ülke koduna göre değişiyor. Güncel oranlar sık değiştiği için kesin rakam vermek yerine [Meta'nın resmî fiyatlandırma sayfasına](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) bakmanızı öneririz."
+    a: "Meta, 1 Temmuz 2025'te fiyatlandırmayı konuşma bazlı modelden mesaj başına ücretlendirmeye geçirdi; ücret mesajın kategorisine ve alıcının ülke koduna göre değişiyor. 1 Ekim 2026'dan beri 24 saatlik penceredeki serbest yanıtlar (servis mesajları) da ücretli; her işletme numarasının ayda ilk 1.000 servis mesajı ücretsiz. Güncel oranlar sık değiştiği için kesin rakam vermek yerine [Meta'nın resmî fiyatlandırma sayfasına](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) bakmanızı öneririz."
 ---
 
 Bir müşteri "siparişim nerede" diye WhatsApp'tan yazdığında, elle cevap veren biri mi var, yoksa
@@ -45,7 +46,7 @@ kurallarını Meta'nın kendi dokümantasyonuna dayanarak anlatıyor.
     "API üzerinden otomatik yanıt, sipariş/randevu bildirimi, CRM entegrasyonu ve kendi verinizden yanıtlayan chatbot kurulabilir.",
     "24 saatlik müşteri hizmeti penceresinin dışına çıkan her mesaj, Meta onaylı bir şablon (template) gerektirir.",
     "Kullanıcıya mesaj göndermeden önce açık, kanal belirten bir opt-in şart — bu bir öneri değil, Meta politikası.",
-    "Fiyatlandırma 1 Temmuz 2025'te konuşma bazlıdan şablon mesaj başına ücrete geçti; güncel oranlar için Meta'nın resmî sayfasına bakılmalı.",
+    "Fiyatlandırma mesaj başına; 1 Ekim 2026'dan beri 24 saatlik penceredeki serbest yanıtlar da ücretli, numara başına ayda ilk 1.000'i ücretsiz.",
   ]}
 />
 
@@ -70,7 +71,7 @@ tarafından gönderilebildiği anlamına geliyor.
 | Kriter | WhatsApp Business App | WhatsApp Business Platform (API) |
 |---|---|---|
 | Kullanım şekli | Telefondan manuel | Sisteme entegre, programatik |
-| Maliyet | Ücretsiz | Şablon mesaj başına ücretli |
+| Maliyet | Ücretsiz | Mesaj başına ücretli, ayda 1.000 servis mesajı ücretsiz |
 | Otomasyon | Sınırlı (temel karşılama/uzakta mesajı) | Tam otomasyon, kural veya AI tabanlı |
 | Ekip erişimi | Tek cihaz / kısıtlı çoklu cihaz | Sınırsız sistem entegrasyonu |
 | CRM / e-ticaret bağlantısı | Yok | Webhook ve API üzerinden doğrudan |
@@ -123,7 +124,7 @@ mesajlardır."
   items={[
     { value: "3", label: "Resmî şablon kategorisi: marketing, utility, authentication", note: "META FOR DEVELOPERS" },
     { value: "80/sn", label: "Bir telefon numarası için varsayılan gönderim limiti", note: "META FOR DEVELOPERS" },
-    { value: "72 sa", label: "Reklam/sayfa CTA'sından gelen kullanıcı için ücretsiz giriş penceresi", note: "META FOR DEVELOPERS" },
+    { value: "7 gün", label: "Tıkla-WhatsApp reklamından gelen kullanıcı için ücretsiz pencerenin azami süresi", note: "META FOR DEVELOPERS" },
   ]}
 />
 
@@ -153,13 +154,15 @@ WhatsApp Business Platform'un fiyatlandırması son yıllarda değişti ve deği
 yüzden burada kesin rakam vermek yerine modeli anlatıyoruz. [Meta'nın resmî fiyatlandırma
 sayfasına göre](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
 1 Temmuz 2025'te ücretlendirme, "konuşma bazlı fiyatlandırmadan mesaj bazlı fiyatlandırmaya" geçti —
-yani artık 24 saatlik bir konuşma penceresi için değil, **gönderilen her şablon mesaj için** ücret
-alınıyor. Ücret, şablonun kategorisine (marketing, utility, authentication) ve alıcının ülke koduna
-göre değişiyor.
+yani artık 24 saatlik bir konuşma penceresi için değil, **teslim edilen her mesaj için** ücret
+alınıyor. Ücret, mesajın kategorisine (marketing, utility, authentication, service) ve alıcının ülke
+koduna göre değişiyor.
 
-Aynı sayfaya göre bazı mesaj türleri ücretsiz: müşteri hizmeti penceresi içindeki serbest metin
-mesajları, açık pencere içinde gönderilen utility şablonları ve kullanıcının bir reklam veya sayfa
-CTA'sı üzerinden başlattığı konuşmalarda ilk 72 saat içindeki mesajlar. Fiyatlandırma modelinin kendisi
+1 Ekim 2026'dan beri müşteri hizmeti penceresi içindeki serbest metin yanıtları (servis mesajları) ve
+bu pencerede gönderilen utility şablonları da ücretli. Aynı sayfaya göre iki durum ücretsiz kalıyor: her
+işletme numarasının ayda ilk 1.000 servis mesajı ve Tıkla-WhatsApp reklamından başlayan konuşmalarda 7 güne
+kadar açık kalabilen pencere. Değişikliği ve maliyeti düşürmenin yollarını
+[WhatsApp servis mesajı ücretleri yazımızda](/tr/blog/whatsapp-servis-mesajlari-ucretli-oldu) anlattık. Fiyatlandırma modelinin kendisi
 son bir yılda birkaç kez değiştiği için, projenizin bütçesini planlarken güncel oranları doğrudan
 [Meta'nın fiyatlandırma sayfasından](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
 teyit etmenizi öneriyoruz — biz de her yeni proje kapsamında bu adımı birlikte yapıyoruz.

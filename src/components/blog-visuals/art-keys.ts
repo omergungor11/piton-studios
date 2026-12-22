@@ -12,6 +12,7 @@ export const BLOG_ART_KEYS = [
   'ai-automation-roi',
   'ai-impact-on-web-design-and-coding',
   'b2b-landing-page-lead-generation',
+  'e-archive-invoice-2027',
   'ecommerce-cro',
   'erp-vs-excel',
   'fast-website',
@@ -23,10 +24,14 @@ export const BLOG_ART_KEYS = [
   'seo-to-geo',
   'shopify-vs-custom-ecommerce',
   'site-builder-vs-professional-website',
+  'turkiye-accessibility-circular',
+  'turkiye-ecommerce-fines-2027',
+  'turkiye-ecommerce-review-discount-rules',
   'website-cost',
   'website-maintenance',
   'website-redesign-seo-migration',
   'whatsapp-business-api',
+  'whatsapp-service-message-pricing',
 ] as const;
 
 export type BlogArtKey = (typeof BLOG_ART_KEYS)[number];

@@ -2,6 +2,7 @@
 title: "What Is WhatsApp Business API? A Guide for Businesses"
 description: "WhatsApp Business App vs. Business Platform (API): the real difference, template messages, opt-in rules, pricing model and setup steps."
 date: 2026-09-19
+updated: 2026-12-22
 tags: ["whatsapp", "whatsapp business api", "chatbot", "automation"]
 author: "Piton"
 draft: false
@@ -29,7 +30,7 @@ faq:
   - q: "Can I message customers on WhatsApp without opt-in?"
     a: "No. Under Meta's policy, you may only message users who have clearly consented to receive messages from you — and that consent must name your business and state the purpose of the WhatsApp communication."
   - q: "How does WhatsApp API pricing actually work?"
-    a: "On July 1, 2025, Meta moved from conversation-based pricing to charging per delivered template message, with rates that vary by template category (marketing, utility, authentication) and the recipient's country code. Because rates change, we point to [Meta's official pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) rather than quoting a fixed number."
+    a: "On July 1, 2025, Meta moved from conversation-based pricing to charging per delivered message, with rates that vary by message category and the recipient's country code. Since October 1, 2026, free-form replies inside the 24-hour window (service messages) are charged too; the first 1,000 a month per business number are free. Because rates change, we point to [Meta's official pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) rather than quoting a fixed number."
 ---
 
 When a customer messages you on WhatsApp asking "where's my order," is a person answering, or is a
@@ -45,7 +46,7 @@ rules, based on Meta's own documentation.
     "The API enables automated replies, order/appointment notifications, CRM integration, and a chatbot that answers from your own data.",
     "Any message sent outside the 24-hour customer service window requires a Meta-approved template.",
     "You need explicit, business-named opt-in before messaging a user — this is a policy requirement, not a best practice.",
-    "Pricing shifted from conversation-based to per-template-message billing on July 1, 2025; check Meta's official page for current rates.",
+    "Pricing is per message; since October 1, 2026 free-form replies inside the 24-hour window are charged too, with the first 1,000 a month free per number.",
   ]}
 />
 
@@ -69,7 +70,7 @@ be sent by a predefined rule or an AI model, not just by a human.
 | Criterion | WhatsApp Business App | WhatsApp Business Platform (API) |
 |---|---|---|
 | How it's used | Manual, from a phone | Integrated into systems, programmatic |
-| Cost | Free | Billed per template message |
+| Cost | Free | Billed per message, 1,000 service messages a month free |
 | Automation | Limited (basic greeting/away message) | Full automation, rule- or AI-based |
 | Team access | Single device / limited multi-device | Unlimited system integration |
 | CRM / e-commerce link | None | Direct via webhooks and API |
@@ -122,7 +123,7 @@ Templates are submitted to Meta for approval in advance and fall into one of thr
   items={[
     { value: "3", label: "Official template categories: marketing, utility, authentication", note: "META FOR DEVELOPERS" },
     { value: "80/sec", label: "Default sending limit per business phone number", note: "META FOR DEVELOPERS" },
-    { value: "72 hrs", label: "Free entry-point window after a user starts a chat via an ad or page CTA", note: "META FOR DEVELOPERS" },
+    { value: "7 days", label: "Maximum free window after a user starts a chat from a Click-to-WhatsApp ad", note: "META FOR DEVELOPERS" },
   ]}
 />
 
@@ -151,12 +152,14 @@ WhatsApp Business Platform pricing has changed in recent years and keeps evolvin
 quoting a fixed number, here's how the model works. Per [Meta's official pricing
 page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing), on July
 1, 2025 billing moved "from conversation-based pricing to per-message pricing" — meaning you're no
-longer charged for a 24-hour conversation window, but **per delivered template message**. The rate
-varies by template category (marketing, utility, authentication) and the recipient's country code.
+longer charged for a 24-hour conversation window, but **per delivered message**. The rate
+varies by message category (marketing, utility, authentication, service) and the recipient's country code.
 
-The same page states several message types are free: free-form text inside an open customer service
-window, utility templates delivered within an open window, and messages sent within the first 72
-hours after a user starts a conversation via an ad or page CTA. Because the pricing model itself has
+Since October 1, 2026, free-form replies inside the customer service window (service messages) and utility
+templates sent in that window are charged as well. The same page leaves two cases free: the first 1,000
+service messages a month per business number, and a window of up to 7 days in conversations that start from a
+Click-to-WhatsApp ad. We cover the change and how to keep costs down in our
+[post on WhatsApp service message charges](/en/blog/whatsapp-service-messages-now-charged). Because the pricing model itself has
 shifted more than once in the last year, budgeting off last year's numbers can mislead — we always
 confirm current rates directly on [Meta's pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
 as part of scoping a new project.
