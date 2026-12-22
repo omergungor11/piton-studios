@@ -61,7 +61,15 @@ function splitFirst(text: string): string[] {
  * diğer projeler. Elle yazılmış metni olan projeler (innerWork.samples) onu kullanır; diğerleri `works.<slug>` alanlarından kurulur
  * ve verisi olmayan bölüm çıkmaz. Bölüm numaraları çıkan bölümlere göre ardışıktır.
  */
-export default async function WorkPage({ project, relatedSolutions = [] }: { project: Project; relatedSolutions?: RelatedSolution[] }) {
+export default async function WorkPage({
+  project,
+  relatedSolutions = [],
+  relatedLocations = [],
+}: {
+  project: Project;
+  relatedSolutions?: RelatedSolution[];
+  relatedLocations?: RelatedSolution[];
+}) {
   const locale = (await getLocale()) as Locale;
   const [t, works, stories, detail, layersT, common, inner, home, wa] = await Promise.all([
     getTranslations('v2InnerWork'),
@@ -286,7 +294,7 @@ export default async function WorkPage({ project, relatedSolutions = [] }: { pro
               <span lang={locale}>{t('tags')}</span>{` ${tags.join(' · ')}`}
             </p>
           ) : null}
-          {liveUrl || relatedSolutions.length ? (
+          {liveUrl || relatedSolutions.length || relatedLocations.length ? (
             <div className="inner-work-facts__links">
               {liveUrl ? (
                 <a href={liveUrl} className="text-link inner-work-facts__live" target="_blank" rel="noopener noreferrer">
@@ -301,6 +309,20 @@ export default async function WorkPage({ project, relatedSolutions = [] }: { pro
                       <li key={s.slug}>
                         <a href={getPathname({ locale, href: { pathname: '/solutions/[slug]', params: { slug: s.slug } } })} className="text-link">
                           {s.title} {ARROW}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
+              {relatedLocations.length ? (
+                <nav className="inner-work-facts__related" aria-label={common('relatedLocations')}>
+                  <p>{common('relatedLocations')}</p>
+                  <ul>
+                    {relatedLocations.map((l) => (
+                      <li key={l.slug}>
+                        <a href={getPathname({ locale, href: { pathname: '/locations/[slug]', params: { slug: l.slug } } })} className="text-link">
+                          {l.title} {ARROW}
                         </a>
                       </li>
                     ))}

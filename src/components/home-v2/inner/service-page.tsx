@@ -30,7 +30,7 @@ export type RelatedSolution = { slug: string; title: string };
 
 export default async function ServicePage({ service, relatedSolutions }: { service: Service; relatedSolutions: RelatedSolution[] }) {
   const locale = (await getLocale()) as Locale;
-  const [t, list, detail, v2, visuals, pricing, inner, list2, works, common, wa] = await Promise.all([
+  const [t, list, detail, v2, visuals, pricing, inner, list2, works, common, pages, wa] = await Promise.all([
     getTranslations('v2InnerService'),
     getTranslations('servicesList'),
     getTranslations('serviceDetail'),
@@ -41,6 +41,7 @@ export default async function ServicePage({ service, relatedSolutions }: { servi
     getTranslations('v2Inner.services'),
     getTranslations('works'),
     getTranslations('common'),
+    getTranslations('v2InnerPages.pricing'),
     waProps(),
   ]);
 
@@ -86,6 +87,9 @@ export default async function ServicePage({ service, relatedSolutions }: { servi
           ) : null}
           <div className="inner-service-open__actions" data-reveal="fade">
             <a href={waLink(message)} className="btn-white btn-glass" target="_blank" rel="noopener">{inner('write')}</a>
+            {PRICE_KEY[slug]?.startsWith('packages.') ? (
+              <a href={`${getPathname({ locale, href: '/pricing' })}?is=${PRICE_KEY[slug].slice('packages.'.length)}`} className="btn-white btn-glass btn-glass--quiet">{pages('estimate')}</a>
+            ) : null}
             <a href={getPathname({ locale, href: '/services' })} className="text-link inner-service-open__all" data-reveal="none">{t('all')}</a>
           </div>
         </div>

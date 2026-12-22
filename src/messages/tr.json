@@ -608,6 +608,7 @@
     "cookies": "Çerezler",
     "terms": "Kullanım Koşulları",
     "relatedSolutions": "İlgili çözümler",
+    "relatedLocations": "Bölge sayfası",
     "menu": {
       "solutions": "Çözümler",
       "solutionNames": {
@@ -4712,7 +4713,7 @@
   "locationItems": {
     "kktc": {
       "title": "KKTC Web Tasarım ve Yazılım",
-      "metaTitle": "KKTC Web Tasarım ve Yazılım Hizmetleri | Piton",
+      "metaTitle": "KKTC ve Kıbrıs Web Tasarım, Yazılım Hizmetleri | Piton",
       "metaDescription": "Kuzey Kıbrıs'taki emlak, finans, turizm ve ticaret işletmeleri için kurumsal web sitesi ve otomasyon çözümleri geliştiriyoruz; tüm süreç uzaktan yürür.",
       "intro": "Piton, Bilecik merkezli ama tamamen uzaktan çalışan bir dijital ajans olarak KKTC'deki işletmelere kurumsal web sitesi, platform ve otomasyon çözümleri sunuyor. Kuzey Kıbrıs'ta emlak yatırımı, döviz, transfer ve otelcilik sektörlerinde tamamlanmış projelerimiz ve bir ilan sitesi için kurduğumuz otomasyon var; keşif görüşmesinden teslime kadar tüm süreç online yürütülür, seyahat veya yerel ofis gerekmez.",
       "bullets": {

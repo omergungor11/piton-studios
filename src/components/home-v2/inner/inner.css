@@ -106,6 +106,8 @@
   box-shadow: 0 0 16px 1px rgb(255 255 255 / 0.55);
   pointer-events: none;
 }
+/* Girdi iki yandan yarım tutamak (--edge) taşar: tutamağın ortası her değerde çizginin tam altında. Tutamağa ve raya
+   ayrıca kenar boşluğu verme, sağa gittikçe kayar. */
 .hv2 .ruler__input {
   position: absolute;
   inset: auto calc(var(--edge) * -1) 0;
@@ -121,20 +123,17 @@
   cursor: grabbing;
 }
 .hv2 .ruler__input::-webkit-slider-runnable-track {
-  height: 1px;
-  margin-inline: var(--edge);
-  background: var(--rule);
-  overflow: visible;
+  height: 3rem;
+  background: linear-gradient(var(--rule), var(--rule)) center / calc(100% - var(--edge) * 2) 1px no-repeat;
 }
 .hv2 .ruler__input::-moz-range-track {
   height: 1px;
-  background: var(--rule);
+  background: linear-gradient(var(--rule), var(--rule)) center / calc(100% - var(--edge) * 2) 1px no-repeat;
 }
 .hv2 .ruler__input::-webkit-slider-thumb {
   appearance: none;
   width: 3rem;
   height: 3rem;
-  margin: -1.5rem calc(var(--edge) * -1) 0;
   border: 0;
   border-radius: 50%;
   background:

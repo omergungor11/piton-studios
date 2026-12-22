@@ -1,12 +1,124 @@
 {
   "pricing": {
     "packagesLabel": "Packages",
-    "packagesTitle1": "Whatever you build,",
-    "packagesTitle2": "the band is clear.",
-    "growthLabel": "Monthly",
-    "factorsLabel": "Factors",
     "faqLabel": "FAQ",
-    "faqMore": "All questions"
+    "faqMore": "All questions",
+    "headTitle": "What will your project cost?",
+    "headLead": "Pick your project and its scope, and the range narrows. The final price is written in your quote after a short call.",
+    "finder": {
+      "type": "What do you need?",
+      "delivery": "Delivery",
+      "after": "After launch",
+      "open": "and up",
+      "openNote": "Scope sets the upper limit",
+      "cta": "Get a quote for this scope",
+      "message": "Hello, I would like a quote for: {package}. {choices}. The range I saw on your site: {range}.",
+      "q": {
+        "scope": {
+          "name": "Scope",
+          "options": [
+            "Small",
+            "Medium",
+            "Large"
+          ]
+        },
+        "design": {
+          "name": "Design",
+          "options": [
+            "Simple",
+            "Original",
+            "Animated"
+          ]
+        },
+        "content": {
+          "name": "Text and images",
+          "options": [
+            "Ready",
+            "Partly",
+            "You create"
+          ]
+        },
+        "languages": {
+          "name": "Languages",
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ]
+        },
+        "integrations": {
+          "name": "Integrations",
+          "options": [
+            "None",
+            "One or two",
+            "Many"
+          ]
+        }
+      }
+    },
+    "table": {
+      "title": "Five projects, side by side.",
+      "caption": "Price, delivery and scope of each package compared",
+      "feature": "Feature",
+      "upTo": "up to {price}",
+      "cta": "Ask about this project",
+      "message": "Hello, I would like a quote for: {package}.",
+      "includes": "What’s included?",
+      "rows": {
+        "delivery": "Delivery",
+        "design": "Design",
+        "system": "Includes",
+        "languages": "Languages",
+        "seo": "SEO and release",
+        "after": "After launch"
+      },
+      "cells": {
+        "template": [
+          "2–4 weeks",
+          "Ready theme, adapted to your brand",
+          "Contact form and analytics",
+          "Depends on scope",
+          "Basic setup",
+          "1 month of support"
+        ],
+        "corporate": [
+          "4–8 weeks",
+          "Made for you, no template",
+          "Content entry and images",
+          "Multilingual option",
+          "Comprehensive, with structured data",
+          "2 months of support"
+        ],
+        "ecommerce": [
+          "6–12 weeks",
+          "Custom, built to sell",
+          "Products, cart, payment, shipping",
+          "Multilingual and multi-currency option",
+          "Basics and product data",
+          "2 months of support"
+        ],
+        "webapp": [
+          "From 8 weeks",
+          "Custom interface and database",
+          "Admin panel, roles, outside services",
+          "Depends on scope",
+          "Depends on scope",
+          "Maintenance agreement option"
+        ],
+        "mobile": [
+          "8–16 weeks",
+          "Custom interface, iOS and Android",
+          "Sign-in, notifications, camera, location",
+          "Depends on scope",
+          "App Store and Google Play release",
+          "2 months of support"
+        ]
+      }
+    },
+    "extrasLabel": "Monthly and automation",
+    "extrasTitle": "Monthly services and automation",
+    "extrasLead": "Monthly services run separately from the project fee. Automation is a one-time setup.",
+    "estimate": "Estimate your price"
   },
   "faq": {
     "jump": "Categories",
