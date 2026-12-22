@@ -158,7 +158,8 @@ function measureStacks() {
         return Math.min(r9, c);
       }),
       clips = e.panels.map((o, a) =>
-        a + 1 < i.length && o.classList.contains("has-page-surface") ? clipOf(o, e.cards[a].height, i[a + 1] - i[a], arrive[a], depth[a]) : "",
+        // Telefonda kart zemini DOM'da ve opak: üstteki alttakini kendisi örter, geç kalan kırpma yazıyı kesiyordu.
+        a + 1 < i.length && !isTouchLayout() && o.classList.contains("has-page-surface") ? clipOf(o, e.cards[a].height, i[a + 1] - i[a], arrive[a], depth[a]) : "",
       );
     writes.push(() =>
       e.panels.forEach((o, a) => {

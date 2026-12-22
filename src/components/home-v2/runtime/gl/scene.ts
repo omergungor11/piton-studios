@@ -1537,7 +1537,8 @@ function Tq() {
           ((c = t._awkBendReady) == null ? void 0 : c.call(t)) === !0 &&
           !t.querySelector(":focus-visible"),
         o = Math.min(h, n.width * UP);
-      let a = r ? e * (parseFloat(t.dataset.bend) || 0) * o : 0;
+      // Telefonda hızla bükülme yok: bükülen bölümün yazısı gizlenip canvas'ta çizilir, orada ise DOM zemininin altında kalır.
+      let a = r && !isTouchLayout() ? e * (parseFloat(t.dataset.bend) || 0) * o : 0;
       const l = Math.abs(a) > (t._awkBent ? Mq : Sq) || (r && t._awkCopies === !0);
       (l || (a = 0), (t._awkBent = l), (t._awkBend = l ? [n.left - s.left, n.width, a] : null));
     }));
