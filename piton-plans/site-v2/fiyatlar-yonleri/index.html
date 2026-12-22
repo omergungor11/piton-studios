@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiyatlar sayfası: üç yön ve plan</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../../src/components/home-v2/fonts/Outfit-latin.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:Outfit;src:url(../../../src/components/home-v2/fonts/Outfit-latin-ext.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02FF,U+20A0-20C0}
+:root{--ink:#fafafa;--mute:rgb(250 250 250/.66);--rule:rgb(250 250 250/.16);--ease:cubic-bezier(.22,1,.36,1);--edge:clamp(20px,3vw,40px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+main{overflow-x:clip}
+body{margin:0;background:#0d0d0e;color:var(--ink);font:400 1.0625rem/1.5 Outfit,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,table{margin:0;padding:0}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+ul,ol{list-style:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Plan sayfası */
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:1.5rem;align-items:center;overflow-x:auto;padding:.9rem var(--edge);background:#0d0d0ef2;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:.9375rem}
+.bar a{color:var(--mute);text-decoration:none;padding:.25rem 0}
+.bar a:hover{color:#fff}
+.bar b{font-weight:500;margin-right:auto}
+.wrap{padding:clamp(3.5rem,8vw,7rem) var(--edge)}
+.wrap h1{font-size:clamp(2.5rem,6vw,5.5rem);max-width:15ch}
+.wrap h2{font-size:clamp(2rem,3.8vw,3.5rem);max-width:20ch}
+.lead{margin-top:1.5rem;max-width:58ch;font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.45;color:var(--mute)}
+.lead strong{color:#fff;font-weight:500}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3.5rem}
+.finds li{border-top:1px solid var(--rule);padding-top:1.1rem}
+.finds h3{font-size:1.375rem;letter-spacing:-.02em;margin-bottom:.5rem;line-height:1.2}
+.finds p{color:var(--mute)}
+.shot{display:block;width:100%;height:auto;margin-top:3.5rem;border-radius:12px}
+.cap{margin-top:.75rem;color:var(--mute);font-size:.9375rem}
+
+/* Hizalama karşılaştırması */
+.fix{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);margin-top:3rem}
+.fix h3{font-size:1.25rem;letter-spacing:-.01em}
+.fix__f{position:relative;height:11rem;margin-top:1.25rem}
+.fix__line{position:absolute;top:0;bottom:1.5rem;left:calc(var(--at)*100%);width:1px;background:linear-gradient(transparent,#fff 20%);box-shadow:0 0 16px 1px rgb(255 255 255/.5);pointer-events:none}
+.fix__rail{position:absolute;inset:auto 0 1.5rem;height:1px;background:var(--rule)}
+.fix output{display:block;margin-top:.75rem;font-variant-numeric:tabular-nums;color:var(--mute)}
+
+/* Seçici: genişlik iki yandan yarım tutamak taşar, böylece tutamağın ortası her değerde çizginin tam üstünde. */
+.rng{position:absolute;inset:auto -1.5rem 0;width:calc(100% + 3rem);height:3rem;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:grab;touch-action:pan-y}
+.rng:active{cursor:grabbing}
+.rng::-webkit-slider-runnable-track{height:3rem;background:none}
+.rng::-moz-range-track{background:none}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:3rem;height:3rem;border:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgb(255 255 255/.95),transparent 22%),radial-gradient(circle,#17171a 45%,#4b4d54 68%,#fff 71%,transparent 73%)}
+.rng::-moz-range-thumb{width:3rem;height:3rem;border:1px solid #fff;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,#17171a 24%,#4b4d54)}
+.rng:focus-visible{border-radius:2rem}
+/* Sitedeki bugünkü hatalı hâl */
+.rng.old::-webkit-slider-runnable-track{height:1px;margin-inline:1.5rem}
+.rng.old::-webkit-slider-thumb{margin:-1.5rem -1.5rem 0}
+
+/* Yön başlığı */
+.dir{padding:clamp(3.5rem,7vw,6rem) var(--edge) 2rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem 4rem;align-items:end}
+.dir h2{font-size:clamp(2.25rem,4.6vw,4.25rem)}
+.dir p{color:var(--mute);max-width:56ch}
+.dir__side{display:grid;gap:1.25rem;justify-items:start}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2rem;padding:3px}
+.seg button{border:0;background:none;border-radius:2rem;padding:.55rem 1.1rem;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fafafa;color:#121212}
+.pros{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;padding:2rem var(--edge) 0}
+.pros dt{font-weight:500;margin-bottom:.35rem}
+.pros dd{color:var(--mute)}
+
+/* Sahne: sitenin gerçek zemini */
+.stage{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;background:#0b0b0c url(zemin.jpg) center/cover;margin-inline:auto;transition:width .5s var(--ease)}
+.stage.is-phone{width:390px;max-width:100%;border-radius:20px}
+.in{padding:clamp(4.5rem,9cqw,8rem) clamp(20px,2.8cqw,40px) clamp(3rem,5cqw,5rem)}
+.stage h3{font-size:clamp(2.35rem,5.4cqw,5.75rem)}
+.glass{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:0 1.875rem;border:0;border-radius:2rem;cursor:pointer;font-size:1.125rem;white-space:nowrap;background:radial-gradient(5.5rem 3.25rem at 20% 0,rgb(255 255 255/.34),transparent 72%),linear-gradient(180deg,rgb(255 255 255/.17),rgb(255 255 255/.05) 46%,rgb(255 255 255/.11));backdrop-filter:blur(10px) saturate(1.7) brightness(1.25);box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 0 0 1px rgb(255 255 255/.28)}
+.glass:active{scale:.97}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+
+/* A · Bütçe ekseni */
+.a__val{width:max-content;margin:clamp(1.75rem,4cqw,3.5rem) 0 1rem calc(var(--at)*100%);transform:translateX(calc(var(--at)*-100%));font-size:clamp(2.75rem,7.6cqw,7.5rem);line-height:1}
+.a__field{position:relative;padding-bottom:5.25rem}
+.a__band{position:relative;height:clamp(2.9rem,4.6cqw,4rem);border-top:1px solid var(--rule)}
+.a__pill{position:absolute;inset:.45rem calc((1 - var(--to))*100%) .45rem calc(var(--from)*100%);border-radius:2rem;background:rgb(255 255 255/.07);box-shadow:inset 0 0 0 1px rgb(255 255 255/.22);transition:background .35s var(--ease),box-shadow .35s var(--ease)}
+.a__band.open .a__pill{mask:linear-gradient(90deg,#000 45%,transparent)}
+.a__band.hit .a__pill{background:radial-gradient(9rem 4rem at calc((var(--at) - var(--from))/(var(--to) - var(--from))*100%) 50%,#fff,rgb(255 255 255/.34) 75%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.8)}
+.a__name{position:absolute;top:50%;translate:0 -50%;white-space:nowrap;color:var(--mute);transition:color .35s}
+.a__band.r .a__name{right:calc((1 - var(--from))*100% + .9rem)}
+.a__band.l .a__name{left:calc(var(--to)*100% + .9rem)}
+.a__band.hit .a__name,.a__band.under .a__name{color:#fff}
+.a__line{position:absolute;top:0;bottom:1.5rem;left:calc(var(--at)*100%);width:1px;background:#fff;box-shadow:0 0 18px 1px rgb(255 255 255/.6);pointer-events:none}
+.a__rail{position:absolute;inset:auto 0 1.5rem;height:1px;background:rgb(255 255 255/.35)}
+.a__tick{position:absolute;bottom:3.1rem;left:calc(var(--p)*100%);translate:-50% 0;font-size:.875rem;color:var(--mute)}
+.a__out{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end;margin-top:2rem}
+.a__out span{display:block}.a__out b{font-weight:400;color:var(--mute);white-space:nowrap}
+.a__out p{font-size:clamp(1.375rem,2.4cqw,2.25rem);line-height:1.25;letter-spacing:-.02em;min-height:2.5em}
+
+/* B · Kapsam seçici */
+.b__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,6cqw,7rem);margin-top:clamp(2rem,4cqw,4rem);align-items:start}
+.b__types{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.pick{border:1px solid rgb(255 255 255/.28);background:none;border-radius:2rem;min-height:2.75rem;padding:.4rem 1.1rem;cursor:pointer;transition:background .25s,color .25s}
+.pick:hover{border-color:#fff}
+.pick[aria-pressed=true]{background:#fafafa;border-color:#fafafa;color:#121212}
+.b__q{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--rule)}
+.b__q legend,.b__q>span{padding:0}
+.b__opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.b__opts .pick{border-color:transparent;padding-inline:.6rem;line-height:1.15;font-size:1rem;color:var(--mute)}
+.b__opts .pick:hover{color:#fff}
+.b__opts .pick[aria-pressed=true]{background:rgb(255 255 255/.17);border-color:rgb(255 255 255/.55);color:#fff}
+.b__res{position:sticky;top:5rem}
+.b__res>p:first-child{color:var(--mute)}
+.b__price{margin:.4rem 0 1.5rem;font-size:clamp(2.6rem,5.7cqw,5.75rem);line-height:.98}
+.b__price span{display:block;white-space:nowrap}
+.b__bar{position:relative;height:1.5rem;border-radius:1rem;box-shadow:inset 0 0 0 1px rgb(255 255 255/.28);background:rgb(255 255 255/.06);overflow:hidden}
+.b__bar i{position:absolute;inset:0;border-radius:1rem;background:linear-gradient(#fff,rgb(255 255 255/.72));transform-origin:0 50%;left:var(--l);right:var(--r);transition:left .5s var(--ease),right .5s var(--ease)}
+.b__bar.open i{mask:linear-gradient(90deg,#000 20%,transparent)}
+.b__ends{display:flex;justify-content:space-between;margin:.5rem 0 1.5rem;font-size:.9375rem;color:var(--mute)}
+.b__facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem;margin-bottom:1.75rem}
+.b__facts dt{color:var(--mute)}
+.b__msg{margin-top:1.25rem;font-size:.9375rem;color:var(--mute);max-width:46ch}
+
+/* C · Karşılaştırma */
+.c__scroll{margin-top:clamp(2rem,4.5cqw,4.5rem)}
+.c table{width:100%;border-collapse:collapse;table-layout:fixed}
+.c col:first-child{width:11%}
+.c th,.c td{text-align:left;vertical-align:top;font-weight:400;padding:1.05rem 1.1rem;border-top:1px solid var(--rule);transition:background .3s,color .3s;line-height:1.35}
+.c thead th{border-top:0;padding-bottom:1.6rem}
+.c tbody th{color:var(--mute);padding-left:0}
+.c td{color:rgb(250 250 250/.82)}
+.c__h{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-size:clamp(1.05rem,1.45cqw,1.4rem);line-height:1.15;letter-spacing:-.02em;min-height:2.4em;display:flex;align-items:flex-end}
+.c__p{display:block;font-size:clamp(1.6rem,2.75cqw,2.9rem);line-height:1;margin-top:1rem;white-space:nowrap}
+.c__p small{display:block;font-size:.42em;letter-spacing:0;margin-top:.45em;color:var(--mute)}
+.c .on{background:rgb(255 255 255/.1);color:#fff}
+.c thead .on{border-radius:16px 16px 0 0}
+.c tbody tr:last-child .on{border-radius:0 0 16px 16px}
+.c__chips{display:none;gap:.5rem;flex-wrap:wrap;margin-top:1.75rem}
+.c__foot{display:flex;justify-content:space-between;align-items:center;gap:2rem;margin-top:2.25rem}
+.c__foot p{color:var(--mute);max-width:52ch}
+
+@container (max-width:760px){
+  .a__out,.b__grid{grid-template-columns:minmax(0,1fr)}
+  .a__name{font-size:.875rem}
+  .a__band{height:3.9rem}
+  .a__pill{inset-block:1.75rem .5rem}
+  .a__band .a__name,.a__band.r .a__name,.a__band.l .a__name{left:0;right:auto;top:.35rem;translate:none}
+  .a__band.end .a__name{left:auto!important;right:0!important}
+  .b__grid{gap:0}
+  .b__grid>div,.b__res{display:contents}
+  #bqs{order:3;margin-top:1.75rem}
+  .b__facts,.b__res .glass,.b__msg{order:4}
+  .b__facts{margin-top:1.75rem}
+  .b__types,#bname,.b__price,.b__bar,.b__ends{order:1}
+  .b__ends{margin-bottom:0}
+  .b__q{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .b__opts .pick{font-size:.9375rem;border-color:rgb(255 255 255/.16)}
+  .c__chips{display:flex}
+  .c table,.c tbody,.c thead,.c tr{display:block}
+  .c colgroup,.c thead th:first-child,.c thead th:not(.on),.c td:not(.on){display:none}
+  .c tr{display:grid;grid-template-columns:7.5rem minmax(0,1fr)}
+  .c thead tr{display:block}
+  .c .on{background:none;border-radius:0!important}
+  .c thead th{padding-inline:0}
+  .c__h{min-height:0;font-size:1.375rem}
+  .c__p{font-size:2.6rem}
+  .c__foot{flex-direction:column;align-items:flex-start}
+}
+
+/* Akış, plan, kararlar */
+.flow{margin-top:3rem;border-top:1px solid var(--rule)}
+.flow li{display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,1.6fr) 9rem;gap:1.5rem;padding:1.15rem 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.flow span:first-child,.flow p{color:var(--mute)}
+.flow h3{font-size:1.3125rem;letter-spacing:-.02em;line-height:1.2}
+.flow em{font-style:normal;justify-self:end}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3rem}
+.menu h3{font-size:1.25rem;letter-spacing:-.01em;margin-bottom:.9rem}
+.menu li{padding:.25rem 0;color:var(--mute)}
+.menu li b{color:#fff;font-weight:500}
+.menu li b::after{content:"yeni";color:#121212;background:#fafafa;border-radius:1rem;padding:.05rem .5rem;font-size:.8125rem;margin-left:.5rem}
+@media (max-width:820px){.finds,.fix,.dir,.pros,.menu{grid-template-columns:minmax(0,1fr)}.flow li{grid-template-columns:2rem minmax(0,1fr)}.flow p,.flow em{grid-column:2;justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Bölümler"><b>Piton · Fiyatlar</b><a href="#bugun">Bugün</a><a href="#hata">Seçici hatası</a><a href="#a">A · Bütçe</a><a href="#b">B · Kapsam</a><a href="#c">C · Tablo</a><a href="#oneri">Öneri</a><a href="#plan">Plan</a></nav>
+
+<main>
+<section class="wrap" id="bugun">
+  <h1>Fiyatlar sayfası için üç yön</h1>
+  <p class="lead">Amaç: müşteri bize yazmadan önce <strong>kendi işinin aşağı yukarı ne tutacağını</strong> görebilsin. Aşağıdaki üç ekran da çalışıyor, tıklayıp çekebilirsin. Fiyatlar, teslim süreleri ve kapsam sitedeki gerçek bilgiler.</p>
+  <ul class="finds">
+    <li><h3>Sayfa var ama gizli</h3><p>Fiyatlar sayfası yayında, fakat yeni menüde ve footer’da linki yok. Ziyaretçi onu ancak Google’dan bulur.</p></li>
+    <li><h3>Seçici kayıyor</h3><p>Tutamak ile çizgi yalnız en solda üst üste. Sağa çektikçe ara açılıyor, en sağda 48 piksel oluyor.</p></li>
+    <li><h3>Soruya cevap vermiyor</h3><p>550.000 ₺ seçince beş paketin beşi de yanıyor. “Benim işim ne tutar?” sorusu açıkta kalıyor.</p></li>
+  </ul>
+  <img class="shot" src="bugun.jpg" width="1440" height="900" alt="Fiyatlar sayfasının bugünkü ilk ekranı: başlık ve bölüm linkleri, hiç fiyat yok">
+  <p class="cap">Bugünkü ilk ekran. Fiyat sayfası, ama ilk ekranda tek bir fiyat yok.</p>
+</section>
+
+<section class="wrap" id="hata">
+  <h2>Seçici hatası ve düzeltmesi</h2>
+  <p class="lead">İkisi aynı değere bağlı. Birini sağa çek, soldakinde topun çizgiden nasıl ayrıldığını gör. Hangi yön seçilirse seçilsin bu düzelecek.</p>
+  <div class="fix" id="fix">
+    <div><h3>Bugün sitede</h3><div class="fix__f"><span class="fix__line"></span><span class="fix__rail"></span><input class="rng old" type="range" min="0" max="400" value="300" aria-label="Bugünkü seçici"></div><output></output></div>
+    <div><h3>Düzeltilmiş</h3><div class="fix__f"><span class="fix__line"></span><span class="fix__rail"></span><input class="rng" type="range" min="0" max="400" value="300" aria-label="Düzeltilmiş seçici"></div><output></output></div>
+  </div>
+</section>
+
+<section id="a">
+  <div class="dir"><h2>A · Bütçeni çek</h2><div class="dir__side"><p>Sayfanın tamamı tek bir fiyat ekseni. Müşteri bütçesini çeker, ışık o bütçenin düştüğü bantlarda yanar ve bandın neresinde olduğunu söyler.</p><div class="seg" data-for="sa"><button aria-pressed="true">Masaüstü</button><button aria-pressed="false">Telefon</button></div></div></div>
+  <div class="stage" id="sa"><div class="in a">
+    <h3>Bütçeniz neye yeter?</h3>
+    <p class="a__val num" id="aval" aria-hidden="true"></p>
+    <div class="a__field"><div id="abands"></div><span class="a__line"></span><span class="a__rail"></span><div id="aticks" aria-hidden="true"></div><input class="rng" id="ain" type="range" min="0" max="400" value="214" aria-label="Bütçeniz"></div>
+    <div class="a__out"><p id="aout" aria-live="polite"></p><button class="glass" type="button">Bu bütçeyle teklif alın</button></div>
+  </div></div>
+  <dl class="pros"><div><dt>Güçlü yanı</dt><dd>Bütün fiyatlar tek bakışta. Bugünkü seçicinin olgun hâli, en akılda kalan ekran.</dd></div><div><dt>Zayıf yanı</dt><dd>Müşterinin önce bir bütçesi olmalı. “Ne tutar?” diye gelen kişi tersten başlar.</dd></div><div><dt>İş yükü</dt><dd>En az. Var olan parça büyütülüp düzeltilir.</dd></div></dl>
+</section>
+
+<section id="b">
+  <div class="dir"><h2>B · İşini seç, fiyatın daralsın</h2><div class="dir__side"><p>Müşteri ne yaptıracağını seçer, birkaç soruyu yanıtlar. Geniş bant onun işine göre daralır. Teklif butonu seçimleri WhatsApp mesajına yazar.</p><div class="seg" data-for="sb"><button aria-pressed="true">Masaüstü</button><button aria-pressed="false">Telefon</button></div></div></div>
+  <div class="stage" id="sb"><div class="in b">
+    <h3>İşiniz ne tutar?</h3>
+    <div class="b__grid">
+      <div><div class="b__types" id="btypes" role="group" aria-label="Ne yaptıracaksınız?"></div><div id="bqs"></div></div>
+      <div class="b__res">
+        <p id="bname"></p><p class="b__price num" id="bprice" aria-live="polite"></p>
+        <div class="b__bar" id="bbar" aria-hidden="true"><i></i></div><p class="b__ends num" id="bends"></p>
+        <dl class="b__facts"><dt>Teslim</dt><dd id="btime"></dd><dt>Yayın sonrası</dt><dd id="bsup"></dd></dl>
+        <button class="glass" type="button">Bu kapsamla teklif alın</button>
+        <p class="b__msg" id="bmsg"></p>
+      </div>
+    </div>
+  </div></div>
+  <dl class="pros"><div><dt>Güçlü yanı</dt><dd>Fiyatı gerçekten öngördüren tek yön. Sana gelen mesaj da kapsamıyla gelir, ilk görüşme kısalır.</dd></div><div><dt>Zayıf yanı</dt><dd>Hesabın doğru olması gerekir. Buradaki ağırlıklar taslak: her soru fiyatı eşit etkiliyor. Gerçeğini senden almam lazım.</dd></div><div><dt>İş yükü</dt><dd>En çok. Hesap, üç dil ve iki para birimi.</dd></div></dl>
+</section>
+
+<section id="c">
+  <div class="dir"><h2>C · Hepsini yan yana koy</h2><div class="dir__side"><p>Beş paket tek tabloda: fiyat, süre, tasarım, dil, destek. Sütuna gelince öne çıkar. Telefonda paket seçilir, tek sütun kalır.</p><div class="seg" data-for="sc"><button aria-pressed="true">Masaüstü</button><button aria-pressed="false">Telefon</button></div></div></div>
+  <div class="stage" id="sc"><div class="in c">
+    <h3>Beş iş, beş fiyat bandı.</h3>
+    <div class="c__chips" id="cchips" role="group" aria-label="Paket"></div>
+    <div class="c__scroll" id="ctable"></div>
+    <div class="c__foot"><p>Rakamlar başlangıç bandıdır. Kesin fiyat, kapsamı birlikte netleştirdikten sonra teklifte yazar.</p><button class="glass" type="button" id="cbtn"></button></div>
+  </div></div>
+  <dl class="pros"><div><dt>Güçlü yanı</dt><dd>Oynamadan okunur. Google ve yapay zekâ aramaları için en iyi biçim, ekran görüntüsü alıp ortağına atmaya uygun.</dd></div><div><dt>Zayıf yanı</dt><dd>Bant geniş kalır: 35.000 mi 120.000 mi sorusu yanıtsız.</dd></div><div><dt>İş yükü</dt><dd>Orta. Bilgilerin çoğu hazır, tabloya göre kısaltılacak.</dd></div></dl>
+</section>
+
+<section class="wrap" id="oneri">
+  <h2>Önerim: B açsın, C tamamlasın</h2>
+  <p class="lead">Müşteri önce kendi işinin fiyatını bulur, sonra isterse hepsini karşılaştırır. Düzeltilmiş bütçe seçicisi de “bütçem belli” diyenler için kısa bir bölüm olarak kalır. Bugünkü uzun paket listesi kalkar, <strong>içindeki bilgi tabloya taşınır</strong>.</p>
+  <ol class="flow">
+    <li><span>1</span><h3>İşiniz ne tutar?</h3><p>Açılış ve kapsam seçici aynı ekranda, koyu zemin</p><em>B</em></li>
+    <li><span>2</span><h3>Beş iş yan yana</h3><p>Karşılaştırma tablosu, “neler dahil” listeleri satırda açılır</p><em>C</em></li>
+    <li><span>3</span><h3>Bütçem belli</h3><p>Hizası düzeltilmiş seçici, yalnız bütçenin düştüğü bantlar yanar</p><em>A, kısa</em></li>
+    <li><span>4</span><h3>Aylık hizmetler ve otomasyon</h3><p>SEO &amp; GEO 7.000 ₺, Google Ads 10.000 ₺, Meta 10.000 ₺, AI otomasyon kurulumu ~70.000 ₺</p><em>sade</em></li>
+    <li><span>5</span><h3>Sık sorulanlar</h3><p>Ödeme planı ve fiyata neyin dahil olduğu</p><em>aynı kalır</em></li>
+    <li><span>6</span><h3>Teklif alın</h3><p>Kapanış ve cam buton</p><em>aynı kalır</em></li>
+  </ol>
+</section>
+
+<section class="wrap" id="plan">
+  <h2>Sayfaya nereden gelinecek</h2>
+  <div class="menu">
+    <div><h3>Üst menü</h3><ul><li>Hakkımızda</li><li>Hizmetler</li><li><b>Fiyatlar</b></li><li>Projeler</li><li>Blog</li><li>İletişim</li></ul></div>
+    <div><h3>Footer</h3><ul><li><b>Fiyatlar</b></li><li>Kullanım koşulları</li><li>Gizlilik</li><li>Çerezler</li></ul></div>
+    <div><h3>Hizmet detayları</h3><ul><li>Fiyat bandı yazan her yerde</li><li><b>Fiyatınızı hesaplayın</b></li><li>Açılınca o iş seçili gelir</li></ul></div>
+  </div>
+  <h2 style="margin-top:clamp(4rem,8vw,7rem)">Adım adım</h2>
+  <ol class="flow">
+    <li><span>1</span><h3>Seçici hizası</h3><p>Masaüstü ve telefonda beş konumda ölçülür, sapma 0–1 piksel olmalı</p><em>hemen</em></li>
+    <li><span>2</span><h3>Menü, footer ve hizmet linkleri</h3><p>Üç dilde görünür, dar ekranda menü taşmaz</p><em>hemen</em></li>
+    <li><span>3</span><h3>Açılış ekranı</h3><p>Seçilen yön sitenin motorunda. Burada durup sana gösteririm</p><em>onayın</em></li>
+    <li><span>4</span><h3>Hesap kuralları</h3><p>Hangi seçim fiyatı ne kadar etkiler. Taslağı ben yazarım, sen düzeltirsin</p><em>onayın</em></li>
+    <li><span>5</span><h3>Kalan bölümler ve üç dil</h3><p>Tablo, aylık hizmetler; İngilizce ve Rusçada euro</p><em>sonra</em></li>
+    <li><span>6</span><h3>Kontrol ve yayın</h3><p>Telefon, klavye, hız ve arama kontrolleri; canlıya çıkış ayrı onayla</p><em>onayın</em></li>
+  </ol>
+</section>
+</main>
+
+<script>
+const P=[
+ {k:'t',n:'Şablon tanıtım sitesi',min:10000,max:30000,time:'2–4 hafta',sup:'1 ay destek',des:'Hazır tema, markanıza uyarlanır',seo:'Temel kurulum',lang:'Kapsama göre',sys:'İletişim formu ve analitik',q:['k','i','d']},
+ {k:'k',n:'Özel tasarım kurumsal site',min:35000,max:120000,time:'4–8 hafta',sup:'2 ay destek',des:'Size özel, şablonsuz',seo:'Kapsamlı, yapılandırılmış veriyle',lang:'Çok dil seçeneği',sys:'İçerik girişi dahil',q:['k','t','i','d','e']},
+ {k:'e',n:'E-ticaret sitesi',min:40000,max:200000,time:'6–12 hafta',sup:'2 ay destek',des:'Satışa odaklı, özel',seo:'Temel ve ürün verisi',lang:'Çok dil ve para birimi seçeneği',sys:'Ürün, sepet, ödeme, kargo',q:['k','t','i','d','e']},
+ {k:'w',n:'Özel web uygulaması',min:150000,time:'8 hafta ve üzeri',sup:'Bakım anlaşması seçeneği',des:'Özel arayüz ve veritabanı',seo:'Kapsama göre',lang:'Kapsama göre',sys:'Panel, yetkiler, dış servisler',q:['k','t','d','e']},
+ {k:'m',n:'Mobil uygulama',min:180000,max:500000,time:'8–16 hafta',sup:'2 ay destek',des:'Özel arayüz, iOS ve Android',seo:'App Store ve Google Play yayını',lang:'Kapsama göre',sys:'Giriş, bildirim, kamera, konum',q:['k','t','d','e']}];
+const Q={k:['Kapsam',['Küçük','Orta','Geniş']],t:['Tasarım',['Sade','Özgün','Animasyonlu']],i:['Metin ve görsel',['Hazır','Kısmen','Siz üretin']],d:['Dil',['Tek dil','İki dil','Üç dil']],e:['Bağlantılar',['Yok','Bir iki tane','Çok sayıda']]};
+const $=s=>document.querySelector(s),nf=n=>new Intl.NumberFormat('tr').format(n),tl=n=>nf(n)+' ₺',band=p=>p.max?`${nf(p.min)}–${tl(p.max)}`:tl(p.min)+'+';
+
+/* Hizalama */
+const fix=$('#fix'),fi=[...fix.querySelectorAll('input')];
+const setFix=v=>{fix.style.setProperty('--at',v/400);fi.forEach(i=>i.value=v);const o=fix.querySelectorAll('output');o[0].textContent=`Top ile çizgi arası: ${Math.round(48*v/400)} piksel`;o[1].textContent='Top ile çizgi arası: 0 piksel'};
+fi.forEach(i=>i.oninput=()=>setFix(+i.value));setFix(300);
+
+/* A */
+const lo=8000,hi=550000,at=v=>Math.log(v/lo)/Math.log(hi/lo),A=$('.a');
+$('#abands').innerHTML=P.map(p=>{const f=at(p.min),t=p.max?at(p.max):1;return `<div class="a__band ${p.max?'':'open'} ${f>.45?'r':'l'} ${f>.6?'end':''}" style="--from:${f};--to:${t}"><span class="a__pill"></span><span class="a__name">${p.n}</span></div>`}).join('');
+$('#aticks').innerHTML=[[10000,'10 bin'],[30000,'30 bin'],[100000,'100 bin'],[300000,'300 bin']].map(([v,l])=>`<span class="a__tick" style="--p:${at(v)}">${l}</span>`).join('');
+const setA=()=>{const s=+$('#ain').value,raw=lo*(hi/lo)**(s/400),u=5*10**(Math.floor(Math.log10(raw))-1),v=Math.round(raw/u)*u;
+ A.style.setProperty('--at',s/400);$('#aval').textContent=tl(v);$('#ain').setAttribute('aria-valuetext',tl(v));
+ const hit=[];document.querySelectorAll('.a__band').forEach((e,i)=>{const p=P[i],h=v>=p.min&&v<=(p.max||1e9);e.classList.toggle('hit',h);e.classList.toggle('under',!h&&v>p.min);if(h)hit.push(p)});
+ const pos=p=>{if(!p.max)return 'başlangıç için yeterli';const r=(v-p.min)/(p.max-p.min);return r<.34?'bandın başında':r<.67?'bandın ortasında':'bandın sonunda'};
+ const next=P.find(p=>p.min>v);
+ $('#aout').innerHTML=hit.length?hit.map(p=>`<span>${p.n}: <b>${pos(p)}</b></span>`).join(''):next?`Sıradaki iş ${tl(next.min)}’dan başlıyor: ${next.n.toLocaleLowerCase('tr')}.`:'Bu bütçe bütün bantların üstünde.'};
+$('#ain').oninput=setA;setA();
+
+/* B */
+let cur=1,ans={k:1,t:1,i:0,d:0,e:0};
+const pick=(l,on,d)=>`<button type="button" class="pick" aria-pressed="${on}" ${d}>${l}</button>`;
+const setB=()=>{const p=P[cur];
+ $('#btypes').innerHTML=P.map((x,i)=>pick(x.n,i===cur,`data-t="${i}"`)).join('');
+ $('#bqs').innerHTML=p.q.map(k=>`<div class="b__q" role="group" aria-label="${Q[k][0]}"><span>${Q[k][0]}</span><div class="b__opts">${Q[k][1].map((l,i)=>pick(l,ans[k]===i,`data-q="${k}" data-v="${i}"`)).join('')}</div></div>`).join('');
+ $('#bname').textContent=p.n;$('#btime').textContent=p.time;$('#bsup').textContent=p.sup;
+ let shown;
+ if(p.max){const w=.34,r=p.q.reduce((s,k)=>s+ans[k],0)/(p.q.length*2),l=r*(1-w),u=p.max>50000?5000:1000,rd=x=>Math.round((p.min+x*(p.max-p.min))/u)*u,a=rd(l),b=rd(l+w);
+  $('#bprice').innerHTML=`<span>${nf(a)}–</span><span>${tl(b)}</span>`;shown=`${nf(a)}–${tl(b)}`;
+  $('#bbar').style.cssText=`--l:${l*100}%;--r:${(1-l-w)*100}%`;$('#bbar').className='b__bar';$('#bends').innerHTML=`<span>${tl(p.min)}</span><span>${tl(p.max)}</span>`}
+ else{$('#bprice').innerHTML=`<span>${tl(p.min)}</span><span>ve üzeri</span>`;shown=tl(p.min)+' ve üzeri';$('#bbar').style.cssText='--l:0%;--r:0%';$('#bbar').className='b__bar open';$('#bends').innerHTML='<span>Üst sınırı kapsam belirler</span>'}
+ $('#bmsg').textContent=`Gidecek mesaj: “Merhaba, ${p.n.toLocaleLowerCase('tr')} için teklif almak istiyorum. ${p.q.map(k=>`${Q[k][0]}: ${Q[k][1][ans[k]].toLocaleLowerCase('tr')}`).join(', ')}. Sitede gördüğüm aralık ${shown}.”`};
+$('.b').onclick=e=>{const b=e.target.closest('[data-t],[data-q]');if(!b)return;const sel=b.dataset.t?`[data-t="${b.dataset.t}"]`:`[data-q="${b.dataset.q}"][data-v="${b.dataset.v}"]`;if(b.dataset.t)cur=+b.dataset.t;else ans[b.dataset.q]=+b.dataset.v;setB();$(sel).focus({preventScroll:true})};setB();
+
+/* C */
+const rows=[['Teslim','time'],['Tasarım','des'],['Dahil olanlar','sys'],['Dil','lang'],['SEO ve yayın','seo'],['Yayın sonrası','sup']];
+$('#ctable').innerHTML=`<table><caption class="sr">Paketlerin karşılaştırması</caption><colgroup><col>${P.map(()=>'<col>').join('')}</colgroup><thead><tr><th><span class="sr">Özellik</span></th>${P.map((p,i)=>`<th scope="col" data-c="${i}"><button type="button" class="c__h">${p.n}</button><span class="c__p num">${tl(p.min)}<small>${p.max?tl(p.max)+'’ya kadar':'ve üzeri'}</small></span></th>`).join('')}</tr></thead><tbody>${rows.map(([l,k])=>`<tr><th scope="row">${l}</th>${P.map((p,i)=>`<td data-c="${i}">${p[k]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const setC=i=>{document.querySelectorAll('.c [data-c]').forEach(e=>e.classList.toggle('on',+e.dataset.c===i));$('#cchips').innerHTML=P.map((p,j)=>pick(p.n,i===j,`data-p="${j}"`)).join('');$('#cbtn').textContent=`${P[i].n} için yazın`};
+$('#ctable').onpointerover=$('#ctable').onclick=e=>{const c=e.target.closest('[data-c]');if(c)setC(+c.dataset.c)};
+$('#ctable').onfocusin=e=>{const c=e.target.closest('[data-c]');if(c)setC(+c.dataset.c)};
+$('#cchips').onclick=e=>{const b=e.target.closest('[data-p]');if(b){setC(+b.dataset.p);$(`[data-p="${b.dataset.p}"]`).focus({preventScroll:true})}};setC(1);
+
+document.querySelectorAll('.seg').forEach(s=>{const b=[...s.children];b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));$('#'+s.dataset.for).classList.toggle('is-phone',i===1)})});
+</script>
+</body>
+</html>

@@ -50,10 +50,11 @@ export async function LoadingScreen() {
 
 /** `nav`: iç sayfalar kendi bağlantılarını verir; verilmezse anasayfanın menüsü (bölüm anchor'ı değil, iç sayfalar). */
 export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav?: ReadonlyArray<readonly [string, string]> }) {
-  const [t, locale] = await Promise.all([getTranslations('homeV2.header'), getLocale()]);
+  const [t, common, locale] = await Promise.all([getTranslations('homeV2.header'), getTranslations('common'), getLocale()]);
   const nav: ReadonlyArray<readonly [string, string]> = pageNav ?? [
     [getPathname({ locale, href: '/about' }), t('about')],
     [getPathname({ locale, href: '/services' }), t('services')],
+    [getPathname({ locale, href: '/pricing' }), common('pricing')],
     [getPathname({ locale, href: '/projects' }), t('projects')],
     [getPathname({ locale, href: '/blog' }), t('blog')],
     [getPathname({ locale, href: '/contact' }), t('contact')],
@@ -205,6 +206,9 @@ export async function Footer() {
             </li>
           </ul>
           <ul className="footer__quick-links" data-reveal="fade">
+            <li>
+              <Link href="/pricing" className="footer__link">{common('pricing')}</Link>
+            </li>
             <li>
               <Link href="/terms" className="footer__link">{common('terms')}</Link>
             </li>

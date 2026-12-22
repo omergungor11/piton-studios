@@ -1,12 +1,124 @@
 {
   "pricing": {
     "packagesLabel": "Paketler",
-    "packagesTitle1": "Ne yaptıracaksanız,",
-    "packagesTitle2": "bandı belli.",
-    "growthLabel": "Aylık",
-    "factorsLabel": "Kalemler",
     "faqLabel": "SSS",
-    "faqMore": "Tüm sorular"
+    "faqMore": "Tüm sorular",
+    "headTitle": "İşiniz ne tutar?",
+    "headLead": "İşinizi ve kapsamını seçin, fiyat aralığı daralsın. Kesin fiyat, ön görüşmeden sonra teklifte yazar.",
+    "finder": {
+      "type": "Ne yaptıracaksınız?",
+      "delivery": "Teslim",
+      "after": "Yayın sonrası",
+      "open": "ve üzeri",
+      "openNote": "Üst sınırı kapsam belirler",
+      "cta": "Bu kapsamla teklif alın",
+      "message": "Merhaba, {package} için teklif almak istiyorum. {choices}. Sitede gördüğüm aralık: {range}.",
+      "q": {
+        "scope": {
+          "name": "Kapsam",
+          "options": [
+            "Küçük",
+            "Orta",
+            "Geniş"
+          ]
+        },
+        "design": {
+          "name": "Tasarım",
+          "options": [
+            "Sade",
+            "Özgün",
+            "Animasyonlu"
+          ]
+        },
+        "content": {
+          "name": "Metin ve görsel",
+          "options": [
+            "Hazır",
+            "Kısmen",
+            "Siz üretin"
+          ]
+        },
+        "languages": {
+          "name": "Dil",
+          "options": [
+            "Tek dil",
+            "İki dil",
+            "Üç dil"
+          ]
+        },
+        "integrations": {
+          "name": "Bağlantılar",
+          "options": [
+            "Yok",
+            "Bir iki tane",
+            "Çok sayıda"
+          ]
+        }
+      }
+    },
+    "table": {
+      "title": "Beş iş, yan yana.",
+      "caption": "Paketlerin fiyat, süre ve kapsam karşılaştırması",
+      "feature": "Özellik",
+      "upTo": "{price}’ya kadar",
+      "cta": "Bu iş için yazın",
+      "message": "Merhaba, {package} için teklif almak istiyorum.",
+      "includes": "Neler dahil?",
+      "rows": {
+        "delivery": "Teslim",
+        "design": "Tasarım",
+        "system": "Dahil olanlar",
+        "languages": "Dil",
+        "seo": "SEO ve yayın",
+        "after": "Yayın sonrası"
+      },
+      "cells": {
+        "template": [
+          "2–4 hafta",
+          "Hazır tema, markanıza uyarlanır",
+          "İletişim formu ve analitik",
+          "Kapsama göre",
+          "Temel kurulum",
+          "1 ay destek"
+        ],
+        "corporate": [
+          "4–8 hafta",
+          "Size özel, şablonsuz",
+          "İçerik girişi ve görseller",
+          "Çok dil seçeneği",
+          "Kapsamlı, yapılandırılmış veriyle",
+          "2 ay destek"
+        ],
+        "ecommerce": [
+          "6–12 hafta",
+          "Satışa odaklı, özel",
+          "Ürün, sepet, ödeme, kargo",
+          "Çok dil ve para birimi seçeneği",
+          "Temel ve ürün verisi",
+          "2 ay destek"
+        ],
+        "webapp": [
+          "8 hafta ve üzeri",
+          "Özel arayüz ve veritabanı",
+          "Panel, yetkiler, dış servisler",
+          "Kapsama göre",
+          "Kapsama göre",
+          "Bakım anlaşması seçeneği"
+        ],
+        "mobile": [
+          "8–16 hafta",
+          "Özel arayüz, iOS ve Android",
+          "Giriş, bildirim, kamera, konum",
+          "Kapsama göre",
+          "App Store ve Google Play yayını",
+          "2 ay destek"
+        ]
+      }
+    },
+    "extrasLabel": "Aylık ve otomasyon",
+    "extrasTitle": "Aylık hizmetler ve otomasyon",
+    "extrasLead": "Aylık hizmetler proje bedelinden bağımsız çalışır. Otomasyon ise tek seferlik bir kurulumdur.",
+    "estimate": "Fiyatınızı hesaplayın"
   },
   "faq": {
     "jump": "Kategoriler",
