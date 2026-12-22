@@ -4,6 +4,7 @@
  * sections/services — services list: active row, folds, counter, ticks
  * Unit: sections · Port of reference/assets/script.pretty.js L45675–45885.
  */
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap } from "@/components/home-v2/runtime/core/lib";
 import { forgetPlaces, hasMoved, qsaCached, scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
@@ -22,7 +23,8 @@ function rowsOf(e) {
       const p = document.createElement("div");
       ((p.className = "service__fold"), f.before(p), p.append(f));
     }
-    d._awkFold = !!d.querySelector(".service__fold");
+    // Telefonda bütün satırlar açık durur (home-v2.css "native-scroll"): kaydırırken boyu değişen satır sayfayı zıplatıyor.
+    d._awkFold = !isTouchLayout() && !!d.querySelector(".service__fold");
   });
   return (e._awkRows = t);
 }
@@ -57,7 +59,7 @@ function measureServices() {
     }
     const n = [],
       i = parseFloat(getComputedStyle(hv2Root()).fontSize) || 16,
-      r = (parseFloat(e.style.getPropertyValue("--fold-h")) || 0) + 1.25 * i,
+      r = isTouchLayout() ? 0 : (parseFloat(e.style.getPropertyValue("--fold-h")) || 0) + 1.25 * i,
       shift = scrollShiftOf(e);
     let o = 0;
     t.forEach((d, f) => {
@@ -129,6 +131,7 @@ function eL(s, e, t) {
 }
 const T9 = 0.35;
 function tL(s, e) {
+  if (isTouchLayout()) return;
   ((s._awkPos = e),
     s.querySelectorAll(".service").forEach((t, n) => {
       const i = Math.max(0, 1 - Math.abs(e - n)),

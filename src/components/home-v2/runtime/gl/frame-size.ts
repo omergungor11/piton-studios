@@ -25,6 +25,20 @@ window.addEventListener(
 export const viewWidth = () => width;
 export const viewHeight = () => height;
 
+/** 100svh, px. Adres çubuğu açılıp kapanınca değişmez: kaydırma mesafeleri buna bağlanır, yoksa bölümler kaydırırken yer değiştirir. */
+let steady = 0;
+let steadyWidth = -1;
+export function steadyHeight() {
+  if (steadyWidth === width) return steady;
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;top:0;visibility:hidden;pointer-events:none;height:100vh;height:100svh";
+  document.body.append(probe);
+  steady = probe.offsetHeight || height;
+  probe.remove();
+  steadyWidth = width;
+  return steady;
+}
+
 /** Son `ms` içinde sayfa kaydı mı? */
 export const scrolledWithin = (ms: number) => performance.now() - scrolledAt < ms;
 

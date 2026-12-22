@@ -4,6 +4,7 @@
  * sections/reveal — awkAnimations.js: reduce-motion flags, mask words, reveal system, parallax
  * Unit: sections · Port of reference/assets/script.pretty.js L44841–45237.
  */
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap } from "@/components/home-v2/runtime/core/lib";
 import { qsaCached, scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
@@ -411,11 +412,13 @@ function measureParallax() {
         ((e._awkParallax = ""), (e.style.transform = ""));
       });
   const h = window.innerHeight,
+    touch = isTouchLayout(),
     moves = [];
   items.forEach((e) => {
     const t = e.parentElement.getBoundingClientRect();
     if (t.bottom < 0 || t.top > h) return;
-    const n = (t.top + t.height / 2 - h / 2) * parseFloat(e.dataset.parallax),
+    // Telefonda görsel sabit durur: kaydırmaya karşı kodla oynatılan öğe titriyor.
+    const n = touch ? 0 : (t.top + t.height / 2 - h / 2) * parseFloat(e.dataset.parallax),
       move = `translate3d(0, ${n.toFixed(1)}px, 0) scale(1.18)`;
     // Bölüm açılışı transform'u temizleyebilir; o zaman aynı değer yeniden yazılır.
     (e._awkParallax !== move || !e.style.transform) && moves.push([e, move]);

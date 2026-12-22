@@ -5,6 +5,7 @@
  * lives outside WebGL: the frame's inset, the hero copy drifting away, the player's motion.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap } from "@/components/home-v2/runtime/core/lib";
 import { layoutVersion, qsaCached } from "@/components/home-v2/runtime/core/dom";
@@ -164,7 +165,8 @@ export function updateFrame(_scene?: unknown, progress?: number) {
   }
   const heroContent = first("[data-orb].hero--statement .hero__content");
   if (heroContent) {
-    const drift = narrow.matches && !hv2Root().classList.contains("reduce-motion") ? Math.min(y, vh * 1.5) * HERO_DRIFT : 0;
+    // Telefonda yok: kodla geri itilen yazı native kaydırmada titriyor.
+    const drift = narrow.matches && !isTouchLayout() && !hv2Root().classList.contains("reduce-motion") ? Math.min(y, vh * 1.5) * HERO_DRIFT : 0;
     put(heroContent, "translate", drift ? `0px ${round(drift, 10)}px` : "");
   }
   paintStack();

@@ -22,6 +22,7 @@ import {
 } from "three";
 import { gsap as je } from "@/components/home-v2/runtime/core/lib";
 import { qsaCached as Si } from "@/components/home-v2/runtime/core/dom";
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { frameScrollY, isLowPower } from "@/components/home-v2/runtime/core/frame";
 import { viewHeight, viewWidth } from "./frame-size";
 import { CURSOR_FIELD_GLSL as zw } from "./triangle-grid";
@@ -589,6 +590,8 @@ ${qw}`,
       r,
       () => {
         if (!s.isConnected) return (queueMicrotask(l), !1);
+        // Telefonda zemin DOM'dadır (home-v2.css "native-scroll"); canvas yalnız sabit duran açılmayı çizer.
+        if (isTouchLayout() && !s._awkOrbReveal) return !1;
         const u = s.offsetWidth,
           h = s.offsetHeight,
           d = s.getBoundingClientRect();
@@ -629,7 +632,8 @@ function LG(s = document) {
   });
 }
 function IG() {
-  if (AE) return;
+  // Telefonda beyaz bölümlerin zemini CSS'te kalır: sabit canvas'taki zemin kaydırırken yazının gerisinde kalıyor.
+  if (AE || isTouchLayout()) return;
   AE = !0;
   const s = (c) => Math.round(chainOpacity(c) * 1e3) / 1e3,
     e = new Float32Array(is * 4),
