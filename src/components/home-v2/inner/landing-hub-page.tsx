@@ -121,7 +121,7 @@ export default async function LandingHubPage({ kind }: { kind: LandingKind }) {
       />
 
       {sectorMap ? (
-        <section className="home-section home-about home-about--direct surface-white inner-sectors" data-surface-layer="silk" data-bend="0" id="about" data-section-label={page('eyebrow')} {...wa('default')}>
+        <section className="home-section home-about home-about--direct inner-sectors" data-bend="0" id="about" data-section-label={page('eyebrow')} {...wa('default')}>
           <div className="about__pin about__pin--stage">
             {sectorMap}
             <p className="inner-sectors__note">{page('subtitle')}</p>

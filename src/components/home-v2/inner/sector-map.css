@@ -1,6 +1,8 @@
 /* Sektörler sayfası: bağlantı şeması (inner/sector-map.tsx). Seçiciler .hv2 .sector-map altında. */
 .hv2 .sector-map {
-  --red: #d81f26;
+  /* Yazı ve çizgi koyu zeminde okunur; kart dolgusu beyaz yazı taşıdığı için daha koyu. */
+  --red: #ff4d52;
+  --red-fill: #c4202f;
   /* 19 satır tek ekrana sığar: üstte başlık + panel, altta çerçeve düğmeleri. Sektör sayısı değişirse 19'u güncelle. */
   --row: clamp(23px, calc((100svh - 20.75rem) / 19), 38px);
 }
@@ -51,7 +53,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 12px;
-  background: #e9e9e9;
+  background: #1d1d1d;
 }
 .hv2 .sector-map__frame {
   position: absolute;
@@ -72,7 +74,7 @@
   width: 100%;
   height: 100%;
   padding: 1.1rem;
-  background: var(--red);
+  background: var(--red-fill);
   color: #fff;
   font-size: 1.1rem;
   line-height: 1.25;
@@ -93,8 +95,8 @@
 }
 .hv2 .sector-map__diagram path {
   fill: none;
-  stroke: #121212;
-  stroke-opacity: 0.1;
+  stroke: #fafafa;
+  stroke-opacity: 0.13;
   stroke-width: 1.3;
 }
 .hv2 .sector-map__diagram path.is-on {
@@ -130,14 +132,14 @@
   transition: color 0.25s;
 }
 .hv2 .sector-map__row.is-on {
-  color: #121212;
+  color: #fafafa;
 }
 .hv2 .sector-map__row.is-main {
   color: var(--red);
 }
 .hv2 .sector-map a:focus-visible,
 .hv2 .sector-map button:focus-visible {
-  outline: 2px solid #121212;
+  outline: 2px solid #fafafa;
   outline-offset: 3px;
 }
 .hv2 .sector-map__phone {

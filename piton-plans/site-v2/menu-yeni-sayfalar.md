@@ -2,7 +2,7 @@
 
 Sıra Ömer onaylı, her biri ayrı yayınlanır.
 
-1. **Sektörler (TASK-137): yapıldı.** Yön B1, bağlantı şeması. Taslak: `sektorler-yonleri/b2-ag.html#v1`.
+1. **Sektörler (TASK-137): yapıldı.** Yön B1, bağlantı şeması. Taslak: `sektorler-yonleri/b2-ag.html#v1`. Zemin koyu: taslaktaki beyaz zemini Ömer "çok patlıyor" diye geri çevirdi.
 2. **Konseptler / Lab (TASK-138).** Konsept projelerin sergisi. Menüde değil; Projeler'den ve footer'dan ulaşılır. Önce tasarım yönleri gösterilir.
 3. **Ücretsiz site kontrolü (TASK-139).** Menüde. İki aşama birlikte: kendi hızlı kontrolümüz (HTTPS, başlık, açıklama, WhatsApp/telefon linki) hemen, Google PageSpeed puanları ardından gelir. Kota dolarsa sayfa kendi kontrolüyle çalışmaya devam eder.
    - Anahtarsız PageSpeed isteği 429 döndü (günlük sınır 0): Google API anahtarı gerekir, Ömer açar. Anahtarlı kotanın ücretsiz sınırı doğrulanmadı.
