@@ -3397,7 +3397,7 @@
     },
     "where-are-you-located": {
       "q": "Nerede bulunuyorsunuz, hangi bölgelere hizmet veriyorsunuz?",
-      "a": "Piton, Bilecik Bozüyük merkezli bağımsız bir stüdyodur. Ağırlıklı olarak KKTC ve Türkiye'deki işletmelere web sitesi, e-ticaret ve özel yazılım hizmeti verir; yurt dışındaki işletmelerle de aynı düzende çalışır. Süreç uzaktan yürür, görüntülü toplantı ve yazılı iletişimle ilerler; Türkiye ve KKTC'deki müşterilerle gerektiğinde yüz yüze de görüşülür.",
+      "a": "Piton, Eskişehir merkezli bağımsız bir stüdyodur. Ağırlıklı olarak KKTC ve Türkiye'deki işletmelere web sitesi, e-ticaret ve özel yazılım hizmeti verir; yurt dışındaki işletmelerle de aynı düzende çalışır. Süreç uzaktan yürür, görüntülü toplantı ve yazılı iletişimle ilerler; Türkiye ve KKTC'deki müşterilerle gerektiğinde yüz yüze de görüşülür.",
       "detail": [
         "Ekip Türkiye saat diliminde çalışır ama proje akışı buna bağlı değildir — keşif, tasarım ve geliştirme adımları zaman farkına göre planlanır, gerektiğinde erken ya da geç saatte görüşme ayarlanır.",
         "Yurt dışı müşteriler için fatura ve ödeme süreçleri uluslararası transfer ve kart ödemelerine uygun şekilde kurulur; detaylar teklif aşamasında netleştirilir."
@@ -4026,7 +4026,7 @@
     },
     "remote-work": {
       "q": "Uzaktan mı çalışıyorsunuz, yüz yüze görüşme mümkün mü?",
-      "a": "Süreç uzaktan yürüyor: stüdyo Bilecik Bozüyük merkezli ve iş video görüşme, yazılı iletişim ve haftalık önizleme üzerinden ilerliyor. Türkiye ve KKTC'deki müşterilerle gerektiğinde yüz yüze görüşme yapılıyor; diğer ülkelerdeki müşterilerle tüm süreç online yürüyor. Hangi görüşmenin yüz yüze olacağı keşif aşamasında birlikte kararlaştırılır.",
+      "a": "Süreç uzaktan yürüyor: stüdyo Eskişehir merkezli ve iş video görüşme, yazılı iletişim ve haftalık önizleme üzerinden ilerliyor. Türkiye ve KKTC'deki müşterilerle gerektiğinde yüz yüze görüşme yapılıyor; diğer ülkelerdeki müşterilerle tüm süreç online yürüyor. Hangi görüşmenin yüz yüze olacağı keşif aşamasında birlikte kararlaştırılır.",
       "detail": [
         "Geliştirme aşamasında her hafta çalışan bir sürüm önizleme adresinde canlı olarak yayınlanır; sizden istenen şey haftada bir kısa bir bakış atmak, uzun bir toplantı zincirine katılmak ya da sürekli statü sormak değil, sürecin kendisi zaten önizleme adresinde açıkça görünür.",
         "Lansman sonrasında da bu ritim aynen devam ediyor: ayda bir kısa bir değerlendirme görüşmesiyle metrikleri birlikte gözden geçiriyoruz, uzaktan çalışma modeli iletişim sıklığını ya da kalitesini hiçbir şekilde azaltmıyor, sadece biçimini ve o an tercih edilen kanalını değiştiriyor."
@@ -4859,7 +4859,7 @@
   "locationsPage": {
     "eyebrow": "Bölgeler",
     "title": "Hizmet verdiğimiz şehirler",
-    "subtitle": "Bozüyük merkezli ekibimizle KKTC ve Türkiye genelinde uzaktan çalışıyoruz. Şehrinizi seçin; oradaki işlerimizi ve size nasıl yardımcı olabileceğimizi görün.",
+    "subtitle": "Eskişehir merkezli ekibimizle KKTC ve Türkiye genelinde uzaktan çalışıyoruz. Şehrinizi seçin; oradaki işlerimizi ve size nasıl yardımcı olabileceğimizi görün.",
     "metaTitle": "Şehirlere Göre Web Tasarım ve Yazılım | Piton",
     "metaDescription": "KKTC, Lefkoşa, İstanbul, İzmir, Antalya, Bursa ve daha fazlası: şehrinizdeki işletmeler için web tasarım, yazılım, SEO ve reklam hizmetlerimizi inceleyin.",
     "cyprus": "Kuzey Kıbrıs",
@@ -4903,7 +4903,7 @@
       "title": "KKTC Web Tasarım ve Yazılım",
       "metaTitle": "KKTC ve Kıbrıs Web Tasarım, Yazılım Hizmetleri | Piton",
       "metaDescription": "Kuzey Kıbrıs'taki emlak, finans, turizm ve ticaret işletmeleri için kurumsal web sitesi ve otomasyon geliştiriyoruz; gerektiğinde yüz yüze görüşürüz.",
-      "intro": "Piton, Bilecik merkezli, uzaktan çalışan ve gerektiğinde yüz yüze görüşen bir dijital ajans olarak KKTC'deki işletmelere kurumsal web sitesi, platform ve otomasyon çözümleri sunuyor. Kuzey Kıbrıs'ta emlak yatırımı, döviz, transfer ve otelcilik sektörlerinde tamamlanmış projelerimiz ve bir ilan sitesi için kurduğumuz otomasyon var; keşif görüşmesinden teslime kadar süreç online yürütülür, seyahat veya yerel ofis gerekmez; gerektiğinde yüz yüze de görüşülür.",
+      "intro": "Piton, Eskişehir merkezli, uzaktan çalışan ve gerektiğinde yüz yüze görüşen bir dijital ajans olarak KKTC'deki işletmelere kurumsal web sitesi, platform ve otomasyon çözümleri sunuyor. Kuzey Kıbrıs'ta emlak yatırımı, döviz, transfer ve otelcilik sektörlerinde tamamlanmış projelerimiz ve bir ilan sitesi için kurduğumuz otomasyon var; keşif görüşmesinden teslime kadar süreç online yürütülür, seyahat veya yerel ofis gerekmez; gerektiğinde yüz yüze de görüşülür.",
       "bullets": {
         "1": "Kurumsal web sitesi, platform ve otomasyon — Sammys Hotel'de olduğu gibi rezervasyon odaklı sitelerden, Gel Gez Gör ilan sitesi için kurduğumuz trend ve sosyal medya otomasyonuna kadar.",
         "2": "Çok dilli yapı (Türkçe, İngilizce, Rusça) — adadaki yerli halk, İngiliz ve Rus yatırımcı/turist karışımına aynı sitede kendi dillerinde hitap etmenizi sağlıyoruz.",
@@ -4946,20 +4946,20 @@
       "detail": {
         "1": "Lefkoşa, KKTC'nin başkenti olduğu için hem yerel işletme yoğunluğu hem de kurumsal/profesyonel hizmet talebi diğer şehirlere göre daha yüksek. Kıbrıs Lefkoşa Taksi projesinde bunu doğrudan yaşadık: online taksi çağırma, rota hesaplama ve fiyat bilgisi veren bir site kurup, yerel SEO çalışmasıyla 'lefkoşa taksi' ve 'kıbrıs taksi' gibi aramalarda üst sıralara çıkardık. Mobil öncelikli tasarım, hareket halindeki kullanıcının siteyi telefonundan rahatça kullanabilmesini sağladı.",
         "2": "Lefkoşa'ya özgü bu projenin yanında, KKTC genelinde tamamladığımız Arslan Group (emlak, finans ve ticaret kollarını tek çatıda toplayan holding sitesi), Arslan Coin Center (kripto alım-satım platformu) ve All Pro Cyprus (çok hizmetli kurumsal site) gibi projeler başkentteki ve adadaki farklı sektörlerin kurumsal ihtiyacını nasıl karşıladığımızı gösteriyor. Bu projelerin ortak noktası: güven veren tasarım, çok dilli yapı ve net bir iletişim/rezervasyon akışı.",
-        "3": "Süreç uzaktan yürütülüyor — Bilecik merkezli olmamız Lefkoşa'daki bir işletmeyle çalışmamıza engel değil; keşif görüşmesi, tasarım onayı ve teslim online yapılıyor, gerektiğinde yüz yüze de görüşüyoruz. Yerel SEO ile aramalarda görünür olduktan sonra, isterseniz Google Ads ile ücretli arama trafiğini de aynı sayfalara yönlendirerek başkentteki rekabette görünürlüğünüzü hızlandırabiliriz."
+        "3": "Süreç uzaktan yürütülüyor — Eskişehir merkezli olmamız Lefkoşa'daki bir işletmeyle çalışmamıza engel değil; keşif görüşmesi, tasarım onayı ve teslim online yapılıyor, gerektiğinde yüz yüze de görüşüyoruz. Yerel SEO ile aramalarda görünür olduktan sonra, isterseniz Google Ads ile ücretli arama trafiğini de aynı sayfalara yönlendirerek başkentteki rekabette görünürlüğünüzü hızlandırabiliriz."
       }
     },
     "bilecik": {
       "title": "Bilecik Web Tasarım ve Yazılım",
       "metaTitle": "Bilecik Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Bozüyük merkezli ajans olarak Bilecik'teki işletmelere web sitesi, e-ticaret ve otomasyon kuruyoruz — Ambalaj Cini ve Dolmuş projelerimiz buradan çıktı.",
-      "intro": "Piton'un merkezi Bozüyük, Bilecik'te — bu sayfadaki diğer şehirlerin aksine buradaki işletmelerle uzaktan değil, bölgeyi bilerek çalışıyoruz. Bilecik merkezli Ambalaj Cini için ödeme entegrasyonlu bir e-ticaret sitesi kurduk; Bozüyük Dolmuşçular Derneği için güzergah takip uygulaması ve bu deneyimden doğan Dolmuş Güzergah Kontrol otomasyon ürünümüz de yine buradan çıktı.",
+      "metaDescription": "Komşu il Eskişehir'den Bilecik'teki işletmelere web sitesi, e-ticaret ve otomasyon kuruyoruz — Ambalaj Cini ve Dolmuş projelerimiz burada.",
+      "intro": "Piton komşu il Eskişehir'de; Bilecik, bölgeyi tanıyarak çalıştığımız ve birden fazla projemizin bulunduğu bir il. Bilecik merkezli Ambalaj Cini için ödeme entegrasyonlu bir e-ticaret sitesi kurduk; Bozüyük Dolmuşçular Derneği için güzergah takip uygulaması ve bu deneyimden doğan Dolmuş Güzergah Kontrol otomasyon ürünümüz de yine buradan çıktı.",
       "bullets": {
         "1": "E-ticaret altyapısı — Ambalaj Cini'nde kurduğumuz gibi ödeme entegrasyonu, ürün ve stok yönetimini kapsayan online satış siteleri.",
         "2": "Kurumsal web sitesi — Bilecik ve Bozüyük'teki üretim, ticaret ve hizmet işletmeleri için görünürlüğü ve güveni artıran tasarım.",
         "3": "Süreç otomasyonu — Dolmuş Güzergah Kontrol'de yaptığımız gibi elle yapılan tekrarlayan işleri (veri işleme, raporlama) yazılıma taşıyoruz.",
         "4": "Yerel SEO — bölgedeki aramalarda bulunabilmeniz için sayfa yapısını ve içeriği arama motorlarına göre kuruyoruz.",
-        "5": "Yüz yüze görüşme imkânı — merkezimiz burada olduğu için gerektiğinde uzaktan değil, yerinde de bir araya gelebiliyoruz."
+        "5": "Yüz yüze görüşme imkânı — komşu il Eskişehir'de olduğumuz için gerektiğinde uzaktan değil, yerinde de bir araya gelebiliyoruz."
       },
       "painTitle": "Bilecik'teki işletmelerin web sitelerinde sık karşılaştığımız sorunlar",
       "painPoints": {
@@ -4969,22 +4969,22 @@
       },
       "ctaText": "Bilecik ve Bozüyük'teki işletmeniz için buluşup projeyi konuşalım.",
       "detail": {
-        "1": "Bilecik sayfası, listedeki diğer şehirlerden farklı bir yerde duruyor: Piton'un adresi burada, Bozüyük'te. Yani bölgedeki bir işletmeyle çalışırken uzaktan çalışma anlatmıyoruz, doğrudan buradan hizmet veriyoruz — gerektiğinde yerinde görüşme de mümkün. Bu, özellikle ilk kez web sitesi yaptıracak veya online satışa geçecek işletmeler için süreci daha somut hale getiriyor.",
+        "1": "Bilecik, Piton'un bulunduğu Eskişehir'in komşu ili ve birden fazla projemizin çıktığı yer. Süreç varsayılan olarak online yürüyor; bölgedeki bir işletmeyle gerektiğinde yerinde görüşmek de kolay. Bu, özellikle ilk kez web sitesi yaptıracak veya online satışa geçecek işletmeler için süreci daha somut hale getiriyor.",
         "2": "Ambalaj Cini projesi bunun net bir örneği: Bilecik merkezli bu firma için ödeme entegrasyonu, ürün yönetimi ve stok takibini kapsayan bir e-ticaret altyapısı kurduk, 2022'den bu yana aktif olarak hizmet veriyor. Bozüyük Dolmuşçular Derneği için geliştirdiğimiz güzergah takip uygulaması ise farklı bir ihtiyacı gösteriyor: toplu taşımada kullanıcıların güzergahı görüp seyahat planlaması yapabildiği bir web uygulaması. Bu projeden edindiğimiz deneyimle, dolmuş hatlarının zamanında çalışıp çalışmadığını GPS verisinden otomatik rapora döken Dolmuş Güzergah Kontrol ürününü kendi bünyemizde geliştirdik.",
-        "3": "Bölgedeki bir işletme için önerimiz genellikle şu sırayla ilerliyor: önce net ve hızlı yüklenen bir kurumsal site veya e-ticaret altyapısı, ardından yerel SEO ile aranabilirlik, sonra da varsa tekrarlayan operasyonel işlerin otomasyonu. Merkezimiz burada olduğu için bu süreci adım adım, ihtiyaç çıktıkça birlikte şekillendirebiliyoruz."
+        "3": "Bölgedeki bir işletme için önerimiz genellikle şu sırayla ilerliyor: önce net ve hızlı yüklenen bir kurumsal site veya e-ticaret altyapısı, ardından yerel SEO ile aranabilirlik, sonra da varsa tekrarlayan operasyonel işlerin otomasyonu. Bölgeye yakın olduğumuz için bu süreci adım adım, ihtiyaç çıktıkça birlikte şekillendirebiliyoruz."
       }
     },
     "eskisehir": {
       "title": "Eskişehir Web Tasarım ve Yazılım",
       "metaTitle": "Eskişehir Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Eskişehir'deki işletmeler için çok dilli kurumsal web sitesi ve SEO çözümleri geliştiriyoruz. BT Elevator projemiz burada; komşu Bilecik'ten kolay ulaşırız.",
-      "intro": "Eskişehir merkezli BT Elevator için çok dilli, SEO optimizasyonlu bir kurumsal web sitesi geliştirdik — teknik SEO, schema markup ve performans çalışmasıyla arama motorlarında görünürlüğü artırdık. Merkezimiz komşu il Bilecik'te olduğu için Eskişehir'deki işletmelere hem uzaktan hem gerektiğinde yerinde destek verebiliyoruz.",
+      "metaDescription": "Eskişehir'deki işletmeler için çok dilli kurumsal web sitesi ve SEO çözümleri geliştiriyoruz. BT Elevator projemiz burada; Piton da Eskişehir'de.",
+      "intro": "Eskişehir merkezli BT Elevator için çok dilli, SEO optimizasyonlu bir kurumsal web sitesi geliştirdik — teknik SEO, schema markup ve performans çalışmasıyla arama motorlarında görünürlüğü artırdık. Piton Eskişehir merkezli olduğu için buradaki işletmelere hem uzaktan hem gerektiğinde yerinde destek verebiliyoruz.",
       "bullets": {
         "1": "Çok dilli kurumsal web sitesi — BT Elevator'da yaptığımız gibi, sanayi ve ihracat odaklı firmaların yurt dışı müşteriye de hitap etmesini sağlıyoruz.",
         "2": "Teknik SEO ve schema markup — arama motorlarının sitenizi doğru okuyup üst sıralara taşıması için altyapıyı baştan kuruyoruz.",
         "3": "Performans optimizasyonu — hızlı yüklenen sayfalarla hem kullanıcı deneyimini hem arama sıralamasını iyileştiriyoruz.",
         "4": "Google Ads ile yerel görünürlük — organik SEO'nun yanında ücretli aramada da Eskişehir'deki hedef müşteriye ulaşmanızı sağlıyoruz.",
-        "5": "Kolay ulaşılabilirlik — komşu ilde olmamız sayesinde gerektiğinde yüz yüze görüşme de mümkün, süreç tamamen uzaktan çalışmak zorunda kalmıyor."
+        "5": "Kolay ulaşılabilirlik — Eskişehir'de olmamız sayesinde gerektiğinde yüz yüze görüşme de mümkün, süreç tamamen uzaktan çalışmak zorunda kalmıyor."
       },
       "painTitle": "Eskişehir'deki işletmelerin web sitelerinde sık karşılaştığımız sorunlar",
       "painPoints": {
@@ -4995,14 +4995,14 @@
       "ctaText": "Eskişehir'deki işletmeniz için web projesini konuşmak üzere bize yazın.",
       "detail": {
         "1": "Eskişehir'de tamamladığımız BT Elevator projesi, sanayi/üretim ağırlıklı bir şehirde çok dilli kurumsal web sitesinin nasıl fark yarattığını gösteriyor. Asansör firması için kurduğumuz sitede çok dilli yapı, teknik SEO ve modern tasarımı bir araya getirdik; teknik SEO çalışmaları, schema markup ve performans optimizasyonuyla arama motorlarında üst sıralarda yer almayı hedefledik.",
-        "2": "Eskişehir, Bilecik'in komşu ili olduğu için merkezimize yakın; bu da hem hızlı iletişim hem gerektiğinde yerinde bir görüşme imkânı demek. Süreç yine de varsayılan olarak online yürüyor — keşif görüşmesi, tasarım onayı ve içerik teslimi uzaktan yapılıyor, yerinde görüşme yalnızca ihtiyaç duyulduğunda ek bir seçenek.",
+        "2": "Piton Eskişehir merkezli; bu da hem hızlı iletişim hem gerektiğinde yerinde bir görüşme imkânı demek. Süreç yine de varsayılan olarak online yürüyor — keşif görüşmesi, tasarım onayı ve içerik teslimi uzaktan yapılıyor, yerinde görüşme yalnızca ihtiyaç duyulduğunda ek bir seçenek.",
         "3": "Sanayi, ihracat veya üretim odaklı bir Eskişehir işletmesi için önerimiz, önce güven veren ve doğru dillerde hazırlanmış bir kurumsal site, ardından teknik SEO ile arama görünürlüğü kurmak. Rekabetin yoğun olduğu sektörlerde bu ikisi birlikte, telefonla gelen talebi de artıran bir bulunabilirlik sağlıyor."
       }
     },
     "bursa": {
       "title": "Bursa Web Tasarım ve Yazılım",
       "metaTitle": "Bursa Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Bursa'daki işletmeler için kurumsal web sitesi ve e-ticaret geliştiriyoruz. Komşu il Bilecik'teki ekibimiz hızlı çalışır, gerektiğinde yüz yüze görüşür.",
+      "metaDescription": "Bursa'daki işletmeler için kurumsal web sitesi ve e-ticaret geliştiriyoruz. Komşu il Eskişehir'deki ekibimiz hızlı çalışır, gerektiğinde yüz yüze görüşür.",
       "intro": "Bursa'da henüz tamamladığımız bir portföy projesi yok; işletmelere uzaktan hizmet veriyoruz — keşif görüşmesinden teslime kadar süreç online yürür, gerektiğinde yüz yüze de görüşülür. Komşu il Bilecik'teki Ambalaj Cini için kurduğumuz e-ticaret altyapısı ve Eskişehir'deki BT Elevator için yaptığımız çok dilli kurumsal site, Bursa'nın sanayi ve ticaret ağırlıklı yapısına benzer işletmelere nasıl yaklaştığımızı gösteren referanslarımız.",
       "bullets": {
         "1": "Kurumsal web sitesi — Bursa'nın sanayi, tekstil ve otomotiv yan sanayi ağırlıklı işletme yapısına uygun, güven veren kurumsal tasarım.",
@@ -5019,7 +5019,7 @@
       },
       "ctaText": "Bursa'daki işletmeniz için web projesini konuşmak üzere bize yazın; süreç uzaktan işler, gerektiğinde yüz yüze görüşürüz.",
       "detail": {
-        "1": "Bursa için elimizde henüz doğrudan bir referans projesi yok ve bunu olduğu gibi söylüyoruz — ama bu, hizmet veremeyeceğimiz anlamına gelmiyor. Piton zaten uzaktan çalışan bir ajans; merkezimiz komşu il Bilecik'te olduğu için Bursa'daki bir işletmeyle çalışmak, iletişim hızı ve süreç açısından uzak bir şehirle çalışmaktan farklı değil.",
+        "1": "Bursa için elimizde henüz doğrudan bir referans projesi yok ve bunu olduğu gibi söylüyoruz — ama bu, hizmet veremeyeceğimiz anlamına gelmiyor. Piton zaten uzaktan çalışan bir ajans; merkezimiz komşu il Eskişehir'de olduğu için Bursa'daki bir işletmeyle çalışmak, iletişim hızı ve süreç açısından uzak bir şehirle çalışmaktan farklı değil.",
         "2": "Bursa'nın sanayi, tekstil ve otomotiv yan sanayi ağırlıklı yapısına en yakın referanslarımız komşu illerden geliyor: Bilecik'teki Ambalaj Cini için kurduğumuz, ödeme entegrasyonu ve stok yönetimi içeren e-ticaret sitesi; Eskişehir'deki BT Elevator için geliştirdiğimiz çok dilli, teknik SEO odaklı kurumsal site. İkisi de üretim/ticaret ağırlıklı işletmelerin ihtiyacına yakın örnekler.",
         "3": "Bursa'daki bir işletme için önerimiz genelde şu sırayla ilerliyor: önce net ve hızlı yüklenen bir kurumsal site veya e-ticaret altyapısı, ardından yerel SEO ile aranabilirlik. Süreç boyunca tüm görüşmeler online yapılır; bu hem maliyeti hem de proje süresini kısaltan bir çalışma şekli."
       }
@@ -5028,7 +5028,7 @@
       "title": "İstanbul Web Tasarım ve Yazılım",
       "metaTitle": "İstanbul Web Tasarım ve Yazılım | Piton",
       "metaDescription": "İstanbul'daki işletmeler için kurumsal web sitesi, e-ticaret ve özel yazılım geliştiriyoruz. Ekip uzaktan çalışır; görüşme, tasarım ve teslim online yürür.",
-      "intro": "İstanbul'daki işletmenize kurumsal web sitesi, e-ticaret altyapısı veya özel yazılım kurarız. Ofisimiz Bilecik'te olsa da süreç online yürür: kickoff görüşmesi, tasarım onayı, revizyon turları ve teslim uzaktan tamamlanır — İstanbul'un yoğun trafiğinde saha ziyaretine gerek kalmadan proje ilerler ve takvim aksamaz.",
+      "intro": "İstanbul'daki işletmenize kurumsal web sitesi, e-ticaret altyapısı veya özel yazılım kurarız. Eskişehir merkezli olsak da süreç online yürür: kickoff görüşmesi, tasarım onayı, revizyon turları ve teslim uzaktan tamamlanır — İstanbul'un yoğun trafiğinde saha ziyaretine gerek kalmadan proje ilerler ve takvim aksamaz.",
       "bullets": {
         "1": "Kurumsaldan SaaS ürününe kadar geniş yelpazede: holding siteleri, CRM/ERP panelleri ve e-ticaret platformları kurduk.",
         "2": "Next.js ve PostgreSQL ile hazır temanın yetmediği projelerde sıfırdan özel yazılım geliştiriyoruz.",
@@ -5045,7 +5045,7 @@
       "ctaText": "İstanbul'daki projenizi anlatın, 24 saat içinde somut bir yol haritasıyla dönelim.",
       "detail": {
         "1": "İstanbul, Türkiye'nin en yoğun rekabetli dijital pazarı — kurumsal hizmetten e-ticarete hemen her sektörde onlarca rakip aynı aramada aynı anda yer alıyor. Bu ortamda fark yaratan şey şablon bir site değil, markanın kendi diline, iş modeline ve büyüklüğüne oturan bir dijital yapı kurmak. Nexos Investment için hazır temaların ihtiyacı karşılamadığı yerde Next.js ve PostgreSQL ile sıfırdan geliştirdiğimiz, harita entegrasyonlu ve çok dilli emlak ilan yönetim sistemi; FurCRM ile mobilya üreticilerine kurduğumuz cari, üretim ve bayi takip paneli bu yaklaşımın somut örnekleri: iş süreci şablon üzerinden değil, gerçek operasyonel ihtiyaçtan tasarlanıyor, büyüdükçe genişleyebiliyor ve İstanbul ölçeğindeki bir işletmenin karmaşık süreçlerini tek panelde toplayabiliyor.",
-        "2": "Çalışma şeklimiz İstanbul'daki müşteriler için özellikle pratik: merkez ofisimiz Bilecik'te, ekip uzaktan çalışıyor ve gerektiğinde yüz yüze görüşüyor. Bu, saha ziyareti beklemeden hızlı ilerleyen bir süreç anlamına geliyor — kickoff görüşmesi, tasarım onayı, revizyon turları ve nihai teslim video görüşme ve yazılı bilgilendirmeyle yürüyor. Arslan Group gibi emlak, finans ve ticareti tek çatıda toplayan çok kollu holding yapıları ve Alp Sigorta gibi hizmet kataloğu geniş kurumsal projelerde bu uzaktan çalışma modeli, İstanbul içi trafik kaybı, randevu koordinasyonu ve saha bekleme süresi olmadan işliyor; taraflar zamanı verimli kullanıyor ve proje ilerleyişi yazılı olarak her aşamada takip edilebiliyor.",
+        "2": "Çalışma şeklimiz İstanbul'daki müşteriler için özellikle pratik: Eskişehir merkezliyiz, ekip uzaktan çalışıyor ve gerektiğinde yüz yüze görüşüyor. Bu, saha ziyareti beklemeden hızlı ilerleyen bir süreç anlamına geliyor — kickoff görüşmesi, tasarım onayı, revizyon turları ve nihai teslim video görüşme ve yazılı bilgilendirmeyle yürüyor. Arslan Group gibi emlak, finans ve ticareti tek çatıda toplayan çok kollu holding yapıları ve Alp Sigorta gibi hizmet kataloğu geniş kurumsal projelerde bu uzaktan çalışma modeli, İstanbul içi trafik kaybı, randevu koordinasyonu ve saha bekleme süresi olmadan işliyor; taraflar zamanı verimli kullanıyor ve proje ilerleyişi yazılı olarak her aşamada takip edilebiliyor.",
         "3": "Sonuç tarafında İstanbul'daki işletmeler için iki şey öne çıkıyor: dijital görünürlük ve operasyonel verim. SEO ve GEO çalışmasıyla yüksek hacimli aramalarda ve yapay zekâ destekli arama araçlarında yer almak bir öncelik; otomasyon ile de stok, sipariş veya cari takibi gibi tekrarlayan işleri sisteme devretmek diğer öncelik. Ambalaj Cini'nde kurduğumuz ödeme entegrasyonlu e-ticaret altyapısı, manuel sipariş takibinin nasıl sistematik ve izlenebilir hale geldiğinin somut bir örneği; benzer bir yapıyı İstanbul'daki işletmenizin ölçeğine, sektörüne ve büyüme hedefine göre uyarlayarak, ölçülebilir sonuçlar veren, raporlanabilir bir sistem olarak kuruyor ve teslim sonrası da destek veriyoruz."
       }
     },
@@ -5053,7 +5053,7 @@
       "title": "Kütahya Web Tasarım ve Yazılım",
       "metaTitle": "Kütahya Web Tasarım ve Yazılım | Piton",
       "metaDescription": "Kütahya'daki imalat, ticaret ve zanaat işletmeleri için kurumsal web sitesi ve SEO hizmeti sunuyoruz. Süreç online yürür, gerektiğinde yüz yüze görüşülür.",
-      "intro": "Kütahya'daki imalat, ticaret ve zanaat işletmelerine kurumsal web sitesi ve SEO hizmeti sunuyoruz. Ofisimiz Bilecik'te; süreç online yürür, saha ziyareti gerekmez; gerektiğinde yüz yüze de görüşülür. Kütahya'nın çini ve porselen mirasıyla özdeşleşen ürün kataloğunu, yıllara dayanan sektör tecrübesini yansıtacak şekilde dijitalde doğru sergilemeyi hedefleriz.",
+      "intro": "Kütahya'daki imalat, ticaret ve zanaat işletmelerine kurumsal web sitesi ve SEO hizmeti sunuyoruz. Eskişehir merkezliyiz; süreç online yürür, saha ziyareti gerekmez; gerektiğinde yüz yüze de görüşülür. Kütahya'nın çini ve porselen mirasıyla özdeşleşen ürün kataloğunu, yıllara dayanan sektör tecrübesini yansıtacak şekilde dijitalde doğru sergilemeyi hedefleriz.",
       "bullets": {
         "1": "Ürün kataloğu ve kurumsal kimlik odaklı web siteleri: imalat ve ticaret firmalarının 25+ yıllık deneyimini dijitale taşıdık.",
         "2": "Çok dilli yapı ile yurt dışına satış yapan üretici ve ihracatçı firmalara uluslararası müşteriye ulaşma imkanı sunarız.",
@@ -5071,14 +5071,14 @@
       "detail": {
         "1": "Kütahya ekonomisinin belkemiğini çini ve porselen üretiminin köklü mirasının yanı sıra bölgedeki imalat ve ticaret firmaları oluşturuyor; bu firmaların çoğu için web sitesi hâlâ bir katalog değil, dolduramadığı bir ilan panosu işlevi görüyor. Oysa Velis LTD için yaptığımız gibi, 25 yılı aşkın sektör tecrübesini ürün kataloğu, çok dilli yapı ve SEO ile birleştiren bir kurumsal site, firmayı yerel bir atölyeden dijitalde bulunabilir, güven veren bir tedarikçiye dönüştürüyor. Kütahya'daki üretici ve toptancı firmalar için de aynı yaklaşımı uyguluyoruz: ürün, üretim kapasitesi ve referansları net, aranabilir ve güncellenebilir bir yapıda sunmak, uzun vadede marka değerini korumak önceliğimiz.",
         "2": "İmalat ve ticaret sektöründe alıcı kararını genellikle fiyat teklifi almadan önce dijitalde araştırarak veriyor; bu noktada Bilecik'teki Ambalaj Cini için kurduğumuz ödeme entegrasyonlu e-ticaret altyapısı örneğinde olduğu gibi, ürün kataloğunu ve sipariş sürecini dijitalleştirmek doğrudan satışa ve stok takibine dönüşüyor. Eskişehir merkezli BT Elevator için yaptığımız çok dilli kurumsal site ve teknik SEO çalışması da bölgesel bir üreticinin dijitalde nasıl kurumsal, aranabilir bir kimlik kazandığının Kütahya'ya coğrafi olarak yakın başka bir örneği; benzer üretim ölçeğindeki firmalar için aynı disiplinle çalışıyor, ihracat hedefleyen firmalarda çok dilli içeriği ve schema işaretlemesini proje başında planlıyoruz.",
-        "3": "Kütahya'daki bir işletme için pratik fark şurada: ofisimiz Bilecik'te olduğu için bölgesel bağlamı ve KOBİ ölçeğindeki işletmelerin bütçe ve zaman kısıtlarını biliyoruz, ama hizmetin tamamı uzaktan yürüyor — görüşme, tasarım onayı, içerik toplama ve teslim online tamamlanır. Yerel SEO çalışmasıyla il adı ve sektör kelimesini birlikte içeren aramalarda görünürlük kazandırmak, projelerimizin merkezinde yer alır; bu, saha ziyareti gerektirmeden, uzaktan yürüyen bir süreçte de ölçülebilir ve kalıcı bir sonuç anlamına gelir. Proje teslim edildikten sonra da içerik güncelleme, yeni ürün ekleme ve teknik destek talepleri aynı uzaktan çalışma disipliniyle devam eder."
+        "3": "Kütahya'daki bir işletme için pratik fark şurada: komşu il Eskişehir'de olduğumuz için bölgesel bağlamı ve KOBİ ölçeğindeki işletmelerin bütçe ve zaman kısıtlarını biliyoruz, ama hizmetin tamamı uzaktan yürüyor — görüşme, tasarım onayı, içerik toplama ve teslim online tamamlanır. Yerel SEO çalışmasıyla il adı ve sektör kelimesini birlikte içeren aramalarda görünürlük kazandırmak, projelerimizin merkezinde yer alır; bu, saha ziyareti gerektirmeden, uzaktan yürüyen bir süreçte de ölçülebilir ve kalıcı bir sonuç anlamına gelir. Proje teslim edildikten sonra da içerik güncelleme, yeni ürün ekleme ve teknik destek talepleri aynı uzaktan çalışma disipliniyle devam eder."
       }
     },
     "antalya": {
       "title": "Antalya Web Tasarım ve Yazılım",
       "metaTitle": "Antalya Web Tasarım ve Yazılım | Piton",
       "metaDescription": "Antalya'daki otel, transfer ve turizm işletmeleri için çok dilli web sitesi ve online rezervasyon çözümleri geliştiriyoruz. Ekip uzaktan çalışır.",
-      "intro": "Antalya'daki otel, transfer ve turizm işletmelerine çok dilli web sitesi ve online rezervasyon altyapısı kuruyoruz. Ofisimiz Bilecik'te; süreç uzaktan yürür, gerektiğinde yüz yüze görüşülür. Turizm sektöründe yabancı misafire kendi dilinde ulaşmak, sezon yoğunluğunda rezervasyonun kaçırılmamasının ve talebin doğru kanaldan, doğru zamanda gelmesinin ilk şartıdır.",
+      "intro": "Antalya'daki otel, transfer ve turizm işletmelerine çok dilli web sitesi ve online rezervasyon altyapısı kuruyoruz. Eskişehir merkezliyiz; süreç uzaktan yürür, gerektiğinde yüz yüze görüşülür. Turizm sektöründe yabancı misafire kendi dilinde ulaşmak, sezon yoğunluğunda rezervasyonun kaçırılmamasının ve talebin doğru kanaldan, doğru zamanda gelmesinin ilk şartıdır.",
       "bullets": {
         "1": "Çok dilli yapı ile İngilizce, Rusça ve diğer dillerde uluslararası misafire doğrudan ulaşırsınız.",
         "2": "Online rezervasyon ve fiyat hesaplama araçlarıyla misafir telefon etmeden talebini iletebilir.",
@@ -5103,7 +5103,7 @@
       "title": "İzmit Web Tasarım ve Yazılım",
       "metaTitle": "İzmit Web Tasarım ve Yazılım | Piton",
       "metaDescription": "İzmit ve Kocaeli'deki mühendislik, inşaat ve ticaret firmaları için kurumsal web sitesi ve e-ticaret geliştiriyoruz. Ekip uzaktan çalışır, süreç online yürür.",
-      "intro": "İzmit ve Kocaeli sanayi bölgesindeki mühendislik, inşaat ve ticaret firmalarına kurumsal web sitesi ve e-ticaret altyapısı kuruyoruz. Ofisimiz Bilecik'te; süreç online yürür, gerektiğinde yüz yüze görüşülür. Sanayi bölgesinin B2B ağırlıklı yapısına uygun, referans ve proje portföyünü öne çıkaran, güven veren kurumsal siteler tasarlarız.",
+      "intro": "İzmit ve Kocaeli sanayi bölgesindeki mühendislik, inşaat ve ticaret firmalarına kurumsal web sitesi ve e-ticaret altyapısı kuruyoruz. Eskişehir merkezliyiz; süreç online yürür, gerektiğinde yüz yüze görüşülür. Sanayi bölgesinin B2B ağırlıklı yapısına uygun, referans ve proje portföyünü öne çıkaran, güven veren kurumsal siteler tasarlarız.",
       "bullets": {
         "1": "Mühendislik ve inşaat firmaları için proje portföyü ve referans odaklı kurumsal siteler tasarlarız.",
         "2": "Yapı malzemesi ve sanayi ürünleri satan firmalar için e-ticaret altyapısı kurarız.",
@@ -5128,7 +5128,7 @@
       "title": "İzmir Web Tasarım ve Yazılım",
       "metaTitle": "İzmir Web Tasarım ve Yazılım | Piton",
       "metaDescription": "İzmir'deki e-ticaret, gıda ve hizmet işletmeleri için web tasarım, e-ticaret ve SEO çözümleri sunuyoruz. Süreç online yürür, gerektiğinde yüz yüze görüşülür.",
-      "intro": "İzmir'deki e-ticaret, gıda ve hizmet işletmelerine web tasarım, e-ticaret altyapısı ve SEO hizmeti sunuyoruz. Ofisimiz Bilecik'te; süreç online yürür, saha ziyareti gerekmez; gerektiğinde yüz yüze de görüşülür. Şehrin çeşitli ekonomik yapısına uygun olarak hem markalaşmayı hem de sipariş ve randevu akışını dijitalleştiren siteler tasarlarız.",
+      "intro": "İzmir'deki e-ticaret, gıda ve hizmet işletmelerine web tasarım, e-ticaret altyapısı ve SEO hizmeti sunuyoruz. Eskişehir merkezliyiz; süreç online yürür, saha ziyareti gerekmez; gerektiğinde yüz yüze de görüşülür. Şehrin çeşitli ekonomik yapısına uygun olarak hem markalaşmayı hem de sipariş ve randevu akışını dijitalleştiren siteler tasarlarız.",
       "bullets": {
         "1": "Gıda ve perakende işletmeleri için sipariş yönetimi içeren e-ticaret altyapısı kurarız.",
         "2": "Marka kimliğini öne çıkaran şık, mobil öncelikli tasarımlarla müşteri deneyimini güçlendiririz.",

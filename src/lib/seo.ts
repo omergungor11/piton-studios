@@ -145,12 +145,11 @@ export function organizationJsonLd(): JsonLdObject {
     // Her alan sitede zaten yazan bilgiyle ayni olmali (SSS where-are-you-located,
     // north-cyprus; bolge sayfalari). Adres il/ilce duzeyinde: ofis iddiasi yok.
     description:
-      'Independent digital studio founded in 2021 and based in Bozüyük, Turkey. Builds websites, e-commerce stores, custom web applications and automation for businesses in North Cyprus (TRNC) and Turkey. Works remotely, with in-person meetings available in Turkey and North Cyprus.',
+      'Independent digital studio founded in 2021 and based in Eskişehir, Turkey. Builds websites, e-commerce stores, custom web applications and automation for businesses in North Cyprus (TRNC) and Turkey. Works remotely, with in-person meetings available in Turkey and North Cyprus.',
     foundingDate: '2021',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Bozüyük',
-      addressRegion: 'Bilecik',
+      addressLocality: 'Eskişehir',
       addressCountry: 'TR',
     },
     areaServed: [
