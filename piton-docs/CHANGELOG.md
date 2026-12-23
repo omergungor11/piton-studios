@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-12-23 — Sektörler sayfası (TASK-137)
+## 2026-12-23 — Sektörler sayfası (TASK-140, commit'lerde TASK-137)
 
-- Liste yerine bağlantı şeması: solda 19 sektör, sağda hizmetler; seçilen sektörün çizgileri yanar, sağ üstte sorun cümlesi ve proje ekranı değişir. Telefonda açılır liste. Yönler: `piton-plans/site-v2/sektorler-yonleri/` (B1 seçildi).
+- Liste yerine koyu zeminde bağlantı şeması: solda 19 sektör, sağda hizmetler; seçilen sektörün çizgileri yanar, sağ üstte sorun cümlesi ve proje ekranı değişir. Telefonda açılır liste. Yönler: `piton-plans/site-v2/sektorler-yonleri/` (B1 seçildi).
 - 6 yeni sektör, 3 dilde: Sigorta, Lojistik ve Filo, Hizmet Firmaları, Medya ve Eğlence, Araç Kiralama, Hukuk Büroları. İşi olmayan ikisinde (Araç Kiralama, Hukuk) bu açıkça yazılır.
 - Hukuk sayfası TBB Reklam Yasağı Yönetmeliği'nin güncel metnine göre yazıldı (mevzuat.gov.tr, md. 7/d ve 7/e): bu sektörde reklam ve arama sıralaması hizmeti önerilmez.
 - Portfolyoya Marisland ve Tradeium eklendi; Tradeium Finans'ta, Marisland Medya ve Eğlence'de.

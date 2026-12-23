@@ -31,7 +31,7 @@ const MESSAGES = trMessages as unknown as {
 
 const INTRO =
   'Piton (eski adiyla Piton Studios), 2021 yilinda kurulmus, Bilecik Bozuyuk merkezli bagimsiz bir dijital studyodur. ' +
-  'Tamamen uzaktan calisir; agirlikli olarak KKTC (Kuzey Kibris) ve Turkiye\'deki isletmelere hizmet verir. ' +
+  'Agirlikli olarak KKTC (Kuzey Kibris) ve Turkiye\'deki isletmelere hizmet verir; surec uzaktan yurur, Turkiye ve KKTC\'deki musterilerle gerektiginde yuz yuze gorusulur. ' +
   'Web tasarimi ve gelistirme, ozel web uygulamalari ve yazilim (ERP/CRM dahil), e-ticaret, mobil/PWA, SEO ve GEO, ' +
   'Google Ads, yapay zeka entegrasyonu, is sureci otomasyonu ve bulut altyapisi hizmetleri verir. ' +
   'Kullanilan ana teknolojiler: Next.js, React, TypeScript, Node.js, Vercel. ' +
@@ -40,7 +40,7 @@ const INTRO =
 /** Turkce bilmeyen model ve kullanicilar icin ayni ozetin Ingilizcesi. */
 const INTRO_EN =
   'Piton (formerly Piton Studios) is an independent digital studio founded in 2021 and based in Bozuyuk, Turkey. ' +
-  'It works fully remotely, mainly for businesses in North Cyprus (TRNC) and Turkey, building websites, ' +
+  'It works remotely (in-person meetings possible in Turkey and North Cyprus), mainly for businesses in North Cyprus (TRNC) and Turkey, building websites, ' +
   'e-commerce stores, custom web applications and software (including ERP/CRM), automation and AI integrations. ' +
   'English pages: ';
 
