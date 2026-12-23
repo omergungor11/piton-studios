@@ -1,6 +1,6 @@
 {
   "metaTitle": "Ücretsiz Site Kontrolü: Sitenizin Eksiklerini Görün",
-  "metaDescription": "Adresinizi yazın: güvenli bağlantı, arama başlığı, paylaşım görseli, WhatsApp ve telefon linki ile telefondaki açılış süresi yaklaşık bir dakikada kontrol edilir.",
+  "metaDescription": "Adresinizi yazın: güvenli bağlantı, arama başlığı, paylaşım görseli, WhatsApp ve telefon linki ile telefondaki açılış süresi ücretsiz kontrol edilir.",
   "label": "Site kontrolü",
   "title": "Sitenizin eksikleri nerede?",
   "field": "Sitenizin adresi",
@@ -9,7 +9,7 @@
   "note": "Ücretsiz, kayıt yok. Yazdığınız adres ölçüm için Google'a gönderilir.",
   "privacy": "Gizlilik",
   "checking": "Siteniz açılıyor…",
-  "measuring": "İlk sonuçlar hazır. Google şimdi hızı ölçüyor, yarım dakikayı bulabilir.",
+  "measuring": "İlk sonuçlar hazır. Google şimdi hızı ölçüyor: sade sitelerde 10 saniye, hareketli sitelerde birkaç dakika sürebilir.",
   "summary": "{count, plural, =0 {Baktığımız noktalarda eksik çıkmadı.} other {# eksik bulduk.}}",
   "picture": "{host} sitesinin ekran görüntüsü",
   "ask": "Bu eksikleri konuşalım",

@@ -1,7 +1,8 @@
 import type { GoogleResponse, GoogleStrategy } from './types';
 
 const ENDPOINT = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
-const TIMEOUT_MS = 85_000;
+/** Sade site 6-9 sn, 3B ya da animasyonlu site 1 dakikanın üstünde ölçülüyor (canlıda, 2026-12-23). */
+const TIMEOUT_MS = 170_000;
 /** Vercel işlev yanıtı 4,5 MB ile sınırlı; tam sayfa görüntüsü bunu aşarsa küçük ilk ekran görüntüsü kullanılır. */
 const MAX_IMAGE_CHARS = 3_500_000;
 
@@ -39,11 +40,11 @@ export async function runGoogle(url: URL, strategy: GoogleStrategy): Promise<Goo
   const failure = lighthouse?.runtimeError?.code;
   if (!lighthouse || (failure && failure !== 'NO_ERROR')) return { ok: false, error: 'failed' };
 
-  if (strategy === 'desktop') {
-    const full = lighthouse.fullPageScreenshot?.screenshot?.data ?? lighthouse.audits?.['full-page-screenshot']?.details?.screenshot?.data;
-    const image = full && full.length < MAX_IMAGE_CHARS ? full : lighthouse.audits?.['final-screenshot']?.details?.data;
-    return image?.startsWith('data:image/') ? { ok: true, strategy, image } : { ok: false, error: 'failed' };
-  }
+  const full = lighthouse.fullPageScreenshot?.screenshot?.data ?? lighthouse.audits?.['full-page-screenshot']?.details?.screenshot?.data;
+  const shot = full && full.length < MAX_IMAGE_CHARS ? full : lighthouse.audits?.['final-screenshot']?.details?.data;
+  const image = shot?.startsWith('data:image/') ? shot : null;
+  if (strategy === 'desktop') return image ? { ok: true, strategy, image } : { ok: false, error: 'failed' };
+
   const score = (name: string) => {
     const value = lighthouse.categories?.[name]?.score;
     return typeof value === 'number' ? Math.round(value * 100) : null;
@@ -52,6 +53,7 @@ export async function runGoogle(url: URL, strategy: GoogleStrategy): Promise<Goo
   return {
     ok: true,
     strategy,
+    image,
     scores: {
       performance: score('performance'),
       accessibility: score('accessibility'),

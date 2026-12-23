@@ -4,6 +4,7 @@
 
 - `/tr/site-kontrolu` (en, ru): ziyaretçi adresini yazar. Kendi sunucumuz güvenli bağlantı, başlık, açıklama, paylaşım görseli, WhatsApp, telefon linki ve site haritasına bakar; Google PageSpeed puanları, telefonda açılış süresini ve ekran görüntüsünü verir. Görüntü gelince üçgenler siteyi griden renge tarar.
 - Kod: `src/lib/site-check/` (güvenli bağlantı `fetch-public.ts`, ayrıştırma `analyze.ts`, Google `google.ts`), `/api/site-check` ve `/api/site-check/google`, sayfa `home-v2/inner/site-check*.tsx` + `scan-canvas.tsx`. Test: `pnpm test:site-check`.
+- Google sade siteyi 6–9 sn'de, animasyonlu siteyi 1 dakikanın üstünde ölçüyor: sınır 170 sn, her sonuç geldiği anda gösterilir, masaüstü görüntüsü gelmezse telefon ölçümünün görüntüsü kullanılır.
 - `PAGESPEED_API_KEY` yoksa ya da kota doluysa sayfa kendi kontrolümüzle çalışmaya devam eder.
 - Menüye ve footer'a eklendi (telefon menüsü 9 satır). Gizlilik metni güncellendi (3 dil).
 

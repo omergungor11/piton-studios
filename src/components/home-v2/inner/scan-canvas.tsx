@@ -12,6 +12,8 @@ const COLS = Math.ceil((WIDTH / SIDE) * 2) + 1;
 const SCAN_MS = 4200;
 /** Tarama çizgisinin dağınıklığı: üçgenler bu kadar piksel içinde rastgele sırayla açılır. */
 const SPREAD = 260;
+/** Telefon görüntüsünde bir sütunun gösterdiği sayfa yüksekliği (px). */
+const PHONE_SCREEN = 860;
 
 const noise = (a: number, b: number) => Math.abs((Math.sin(a * 127.1 + b * 311.7) * 43758.5453) % 1);
 
@@ -75,10 +77,25 @@ export default function ScanCanvas({ busy, image, label, calm }: { busy: boolean
     const picture = new Image();
     picture.onload = () => {
       if (!alive) return;
-      // Tam sayfa görüntüsünün yalnız ilk ekranı kullanılır; dar görüntü de kareyi doldurur.
-      const height = Math.min(picture.naturalHeight, (picture.naturalWidth * HEIGHT) / WIDTH);
-      const width = (height * WIDTH) / HEIGHT;
-      const draw = (to: CanvasRenderingContext2D) => to.drawImage(picture, (picture.naturalWidth - width) / 2, 0, width, height, 0, 0, WIDTH, HEIGHT);
+      const { naturalWidth: w, naturalHeight: h } = picture;
+      const draw = (to: CanvasRenderingContext2D) => {
+        if (w < 800 && h > w * 2) {
+          // Telefon görüntüsü büyütülmez: sayfanın art arda üç ekranı yan yana durur.
+          const column = (HEIGHT * w) / PHONE_SCREEN;
+          const gap = (WIDTH - column * 3) / 4;
+          to.fillStyle = '#161616';
+          to.fillRect(0, 0, WIDTH, HEIGHT);
+          for (let i = 0; i < 3; i++) {
+            const part = Math.min(PHONE_SCREEN, h - i * PHONE_SCREEN);
+            if (part > 0) to.drawImage(picture, 0, i * PHONE_SCREEN, w, part, gap + i * (column + gap), 0, column, (part * HEIGHT) / PHONE_SCREEN);
+          }
+          return;
+        }
+        // Tam sayfa görüntüsünün yalnız ilk ekranı kullanılır.
+        const height = Math.min(h, (w * HEIGHT) / WIDTH);
+        const width = (height * WIDTH) / HEIGHT;
+        to.drawImage(picture, (w - width) / 2, 0, width, height, 0, 0, WIDTH, HEIGHT);
+      };
       if (calm) return draw(x);
 
       const grey = document.createElement('canvas');

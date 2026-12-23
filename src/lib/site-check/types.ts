@@ -26,7 +26,7 @@ export interface GoogleScores {
 }
 export type GoogleStrategy = 'mobile' | 'desktop';
 export type GoogleResponse =
-  | { ok: true; strategy: 'mobile'; scores: GoogleScores }
+  | { ok: true; strategy: 'mobile'; scores: GoogleScores; /** Telefon genişliğinde; yalnız masaüstü görüntüsü gelmezse kullanılır. */ image: string | null }
   | { ok: true; strategy: 'desktop'; image: string }
   | { ok: false; error: 'invalid' | 'rateLimit' | 'quota' | 'notConfigured' | 'failed' };
 

@@ -1,6 +1,6 @@
 {
   "metaTitle": "Free Website Check: See What Your Site Is Missing",
-  "metaDescription": "Type your address and we check the secure connection, search title, share image, WhatsApp and phone links, and mobile loading time in about a minute.",
+  "metaDescription": "Type your address and we check the secure connection, search title, share image, WhatsApp and phone links, and mobile loading time for free.",
   "label": "Site check",
   "title": "What is your site missing?",
   "field": "Your website address",
@@ -9,7 +9,7 @@
   "note": "Free, no sign-up. The address you type is sent to Google for measurement.",
   "privacy": "Privacy",
   "checking": "Opening your site…",
-  "measuring": "First results are in. Google is now measuring speed, which can take half a minute.",
+  "measuring": "First results are in. Google is now measuring speed: 10 seconds for a simple site, up to a few minutes for an animated one.",
   "summary": "{count, plural, =0 {Nothing missing in the points we checked.} one {We found # gap.} other {We found # gaps.}}",
   "picture": "Screenshot of {host}",
   "ask": "Let’s talk about these",

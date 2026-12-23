@@ -21,9 +21,11 @@ interface Run {
   /** `undefined`: sürüyor, `null`: alınamadı. */
   scores: GoogleScores | null | undefined;
   image: string | null | undefined;
+  /** Telefon ölçümünün görüntüsü: masaüstü ölçümü başarısızsa sahnede bu gösterilir. */
+  phoneImage: string | null;
   quota: boolean;
 }
-const EMPTY: Run = { facts: null, scores: undefined, image: undefined, quota: false };
+const EMPTY: Run = { facts: null, scores: undefined, image: undefined, phoneImage: null, quota: false };
 
 const simple = (value: boolean | null): Finding => (value === null ? { state: 'unknown', text: 'unknown' } : value ? { state: 'ok', text: 'ok' } : { state: 'bad', text: 'bad' });
 const length = (count: number, [min, max]: readonly [number, number]): Finding => {
@@ -65,8 +67,9 @@ export default function SiteCheck({ privacyHref }: { privacyHref?: string }) {
 
   useEffect(() => () => current.current?.abort(), []);
 
-  const { facts, scores, image } = run;
-  const measuring = Boolean(facts) && (scores === undefined || image === undefined);
+  const { facts, scores } = run;
+  const image = run.image === null ? run.phoneImage : run.image;
+  const measuring = Boolean(facts) && (scores === undefined || run.image === undefined);
   const busy = checking || measuring;
   const findings = CHECK_KEYS.map((key) => ({ key, result: finding(key, run) }));
   const missing = findings.filter(({ result }) => result?.state === 'bad');
@@ -103,7 +106,7 @@ export default function SiteCheck({ privacyHref }: { privacyHref?: string }) {
       setRun((before) => ({
         ...before,
         quota: before.quota || Boolean(google && !google.ok && (google.error === 'quota' || google.error === 'rateLimit')),
-        ...(strategy === 'mobile' ? { scores: google?.ok && google.strategy === 'mobile' ? google.scores : null } : { image: google?.ok && google.strategy === 'desktop' ? google.image : null }),
+        ...(strategy === 'mobile' ? { scores: google?.ok && google.strategy === 'mobile' ? google.scores : null, phoneImage: google?.ok && google.strategy === 'mobile' ? google.image : null } : { image: google?.ok && google.strategy === 'desktop' ? google.image : null }),
       }));
     };
     void measure('mobile');
@@ -149,7 +152,7 @@ export default function SiteCheck({ privacyHref }: { privacyHref?: string }) {
           ))}
         </ul>
 
-        {done && facts ? (
+        {facts ? (
           <div className="site-check__result">
             {scores ? (
               <dl className="site-check__scores">
@@ -163,7 +166,7 @@ export default function SiteCheck({ privacyHref }: { privacyHref?: string }) {
                 )}
                 <p>{t('scores.note')}</p>
               </dl>
-            ) : (
+            ) : scores === undefined ? null : (
               <p className="site-check__note">{t(run.quota ? 'googleQuota' : 'googleFailed')}</p>
             )}
             <a href={`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`} className="btn-white btn-glass" target="_blank" rel="noopener">{t(missing.length ? 'ask' : 'askClean')}</a>

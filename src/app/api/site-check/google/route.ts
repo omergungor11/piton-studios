@@ -6,7 +6,7 @@ import type { GoogleResponse } from '@/lib/site-check/types';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-export const maxDuration = 90;
+export const maxDuration = 180;
 
 // Her kontrol iki ölçüm ister: telefon (puanlar) ve masaüstü (ekran görüntüsü).
 const limited = createLimit(20);
