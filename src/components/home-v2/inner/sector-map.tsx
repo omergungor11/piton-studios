@@ -113,7 +113,14 @@ export default function SectorMap({ sectors, services, copy }: { sectors: MapSec
   useEffect(() => {
     if (shotCount < 2 || !box.current?.offsetHeight) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || box.current.closest('.reduce-motion')) return;
-    const timer = window.setInterval(() => setTurn((n) => n + 1), ROTATE_MS);
+    // Açılış ekranı sürerken dönmez: ilk proje ziyaretçi sayfayı gördükten sonra en az bir tur ekranda kalır.
+    const root = box.current.closest('.hv2');
+    let seen = false;
+    const timer = window.setInterval(() => {
+      if (root?.matches('.loading, .intro-pending')) return;
+      if (seen) setTurn((n) => n + 1);
+      seen = true;
+    }, ROTATE_MS);
     return () => window.clearInterval(timer);
   }, [pick, shotCount]);
 
