@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { drawBlueprint, FINISHED } from './blueprint';
 
 const WIDTH = 1440;
 const HEIGHT = 900;
@@ -32,7 +33,7 @@ function eachTriangle(run: (row: number, col: number) => void) {
   for (let row = 0; row < ROWS; row++) for (let col = -1; col < COLS; col++) run(row, col);
 }
 
-/** `idle`: durgun örgü. `busy`: ölçüm sürerken üçgenler sırayla yanar. `image` gelince site griden renge taranır. */
+/** `idle`: durgun örgü. `busy`: ölçüm sürerken kalem site planı çizer. `image` gelince plan donar, üçgenler onu gerçek siteye çevirir. */
 export default function ScanCanvas({ busy, image, label, calm }: { busy: boolean; image: string | null; label: string; calm: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -44,35 +45,31 @@ export default function ScanCanvas({ busy, image, label, calm }: { busy: boolean
     // Küçük ekranda tuval sıkışır; çizgi bir ekran pikselinin altına inerse kırık görünür.
     const pixel = WIDTH / ((canvas.current?.clientWidth || WIDTH) * window.devicePixelRatio);
 
-    const mesh = (time: number) => {
-      x.fillStyle = '#161616';
-      x.fillRect(0, 0, WIDTH, HEIGHT);
-      if (time) {
-        const line = ((time / 2600) % 1) * (HEIGHT + SPREAD * 2) - SPREAD;
-        eachTriangle((row, col) => {
-          const near = 1 - Math.abs(row * ROW + noise(row, col) * SPREAD - line) / SPREAD;
-          if (near <= 0) return;
-          x.fillStyle = `rgba(250,250,250,${near * 0.16})`;
-          x.beginPath();
-          triangle(x, row, col);
-          x.fill();
-        });
-      }
-      x.strokeStyle = 'rgba(250,250,250,.09)';
-      x.lineWidth = Math.max(1.5, pixel * 1.2);
-      x.beginPath();
-      eachTriangle((row, col) => triangle(x, row, col));
-      x.stroke();
-    };
-
     if (!image) {
+      const paper = document.createElement('canvas');
+      paper.width = WIDTH;
+      paper.height = HEIGHT;
+      const m = paper.getContext('2d');
+      if (!m) return;
+      m.fillStyle = '#161616';
+      m.fillRect(0, 0, WIDTH, HEIGHT);
+      m.strokeStyle = 'rgba(250,250,250,.09)';
+      m.lineWidth = Math.max(1.5, pixel * 1.2);
+      m.beginPath();
+      eachTriangle((row, col) => triangle(m, row, col));
+      m.stroke();
+      x.drawImage(paper, 0, 0);
+      if (!busy) return;
+
+      const thin = Math.max(1.4, pixel);
+      if (calm) return drawBlueprint(x, FINISHED, thin);
       const start = performance.now();
       const loop = (now: number) => {
-        mesh(now - start + 1);
+        x.drawImage(paper, 0, 0);
+        drawBlueprint(x, Math.max(0, now - start), thin);
         frame = requestAnimationFrame(loop);
       };
-      if (busy && !calm) frame = requestAnimationFrame(loop);
-      else mesh(0);
+      frame = requestAnimationFrame(loop);
       return () => cancelAnimationFrame(frame);
     }
 
@@ -101,26 +98,18 @@ export default function ScanCanvas({ busy, image, label, calm }: { busy: boolean
       };
       if (calm) return draw(x);
 
-      const grey = document.createElement('canvas');
-      grey.width = WIDTH;
-      grey.height = HEIGHT;
-      const g = grey.getContext('2d');
-      if (!g) return draw(x);
-      draw(g);
-      // `ctx.filter` Safari'de yok; doygunluk katmanla alınır, üstüne koyuluk serilir.
-      g.globalCompositeOperation = 'saturation';
-      g.fillStyle = '#000';
-      g.fillRect(0, 0, WIDTH, HEIGHT);
-      g.globalCompositeOperation = 'source-over';
-      g.fillStyle = 'rgba(8,8,8,.6)';
-      g.fillRect(0, 0, WIDTH, HEIGHT);
+      // Tuvalde kalan son plan karesi: tarama bunun üstünden iner.
+      const plan = document.createElement('canvas');
+      plan.width = WIDTH;
+      plan.height = HEIGHT;
+      plan.getContext('2d')?.drawImage(x.canvas, 0, 0);
 
       const start = performance.now();
       const scan = (now: number) => {
         const progress = Math.min(1, Math.max(0, now - start) / SCAN_MS);
         const line = progress * (HEIGHT + SPREAD);
         if (progress === 1) return draw(x);
-        x.drawImage(grey, 0, 0);
+        x.drawImage(plan, 0, 0);
         x.save();
         x.beginPath();
         eachTriangle((row, col) => {
