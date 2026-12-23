@@ -14,6 +14,8 @@ const SCAN_MS = 4200;
 const SPREAD = 260;
 /** Telefon görüntüsünde bir sütunun gösterdiği sayfa yüksekliği (px). */
 const PHONE_SCREEN = 860;
+/** Google'ın masaüstü görüntüsünde kalan kaydırma çubuğunun genişliği (px). */
+const SCROLLBAR = 16;
 
 const noise = (a: number, b: number) => Math.abs((Math.sin(a * 127.1 + b * 311.7) * 43758.5453) % 1);
 
@@ -91,10 +93,11 @@ export default function ScanCanvas({ busy, image, label, calm }: { busy: boolean
           }
           return;
         }
-        // Tam sayfa görüntüsünün yalnız ilk ekranı kullanılır.
-        const height = Math.min(h, (w * HEIGHT) / WIDTH);
+        // Tam sayfa görüntüsünün yalnız ilk ekranı kullanılır; sağdaki kaydırma çubuğu dışarıda kalır.
+        const inner = w >= 1000 ? w - SCROLLBAR : w;
+        const height = Math.min(h, (inner * HEIGHT) / WIDTH);
         const width = (height * WIDTH) / HEIGHT;
-        to.drawImage(picture, (w - width) / 2, 0, width, height, 0, 0, WIDTH, HEIGHT);
+        to.drawImage(picture, (inner - width) / 2, 0, width, height, 0, 0, WIDTH, HEIGHT);
       };
       if (calm) return draw(x);
 
