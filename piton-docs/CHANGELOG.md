@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-23 — Konseptler sayfası (TASK-138)
+
+- `/tr/konseptler` (en, ru): 19 konsept, koyu zeminde. 16'sı sayfanın içindeki pencerede canlı çalışır, yalnız düğmeye basınca yüklenir. Horizonte (açılışı 30 sn'yi geçiyor), Coffi (videoları dış sunucuda) ve Blue (pencerede açılmayı engelliyor) yeni sekmede açılır. Telefonda hepsi yeni sekmede.
+- İkinci bölüm tekniklerin bir işletmeye ne kazandırdığını anlatır. Projeler dizininden ve footer'dan link verildi.
+- Gizlilik ve çerez metinleri güncellendi (3 dil).
+
+## 2026-12-23 — Üst katman linkleri örtüyordu (TASK-140)
+
+- Dikey menünün görünmez katmanı ekranın üst 278 pikselini kaplıyordu: Sektörler'de "Sektör sayfası" linki, dar ekranda Projeler'deki bazı kareler fareyle tıklanamıyordu. Artık yalnız logo, menü linkleri ve menü düğmesi tıklama alır.
+
 ## 2026-12-23 — Sektörler sayfası (TASK-140, commit'lerde TASK-137)
 
 - Liste yerine koyu zeminde bağlantı şeması: solda 19 sektör, sağda hizmetler; seçilen sektörün çizgileri yanar, sağ üstte sorun cümlesi ve proje ekranı değişir. Telefonda açılır liste. Yönler: `piton-plans/site-v2/sektorler-yonleri/` (B1 seçildi).

@@ -52,6 +52,11 @@ export const routing = defineRouting({
       en: '/services/[slug]',
       ru: '/uslugi/[slug]',
     },
+    '/concepts': {
+      tr: '/konseptler',
+      en: '/concepts',
+      ru: '/kontsepty',
+    },
     '/pricing': {
       tr: '/fiyatlandirma',
       en: '/pricing',

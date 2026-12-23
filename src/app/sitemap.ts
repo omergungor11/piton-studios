@@ -80,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries('/', { changeFrequency: 'weekly', priority: 1 }),
     ...entries('/projects', { changeFrequency: 'weekly', priority: 0.9 }),
     ...entries('/services', { changeFrequency: 'monthly', priority: 0.9 }),
+    ...entries('/concepts', { changeFrequency: 'monthly', priority: 0.6 }),
     ...entries('/blog', { changeFrequency: 'weekly', priority: 0.8, lastModified: blogUpdated }),
     ...entries('/faq', { changeFrequency: 'monthly', priority: 0.8 }),
     ...entries('/pricing', {

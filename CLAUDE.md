@@ -69,6 +69,8 @@ Auto-memory index'i her session'da kendiliğinden gelir, aşağıdakiler gelmez:
   `service-visuals/` içinde sahne, `flows.ts` girdisi ve `index.tsx` haritası.
 - **Yeni SSS:** `faq.ts` + 3 dilde `faqItems.<id>`.
 - **Yeni şehir / çözüm:** `locations.ts` / `solutions.ts` + 3 dilde `locationItems` / `solutionItems`.
+- **Yeni konsept:** `concepts.ts` + 3 dilde `v2/innerConcepts` → `items.<slug>`. `live: true` yapmadan önce sitenin bağlandığı
+  sunucuları ölç; yeni bir dış sunucu varsa gizlilik metnine ekle ya da `live: false` bırak (yeni sekmede açılır).
 - **Vaka çalışması:** `works.<slug>.caseStudy` {challenge, solution, highlights[], stack[], outcome}, 3 dilde.
 - Görseller repoda, `public/assets/` altında; harici depolama yok.
 - **Sektör** sayfası o sektörün hub'ıdır; **çözüm** sayfası (hizmet × sektör) sektör metnini tekrar etmez.

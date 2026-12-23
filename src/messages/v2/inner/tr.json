@@ -50,7 +50,8 @@
     "filter": "Alana göre filtrele",
     "allAreas": "Hepsi",
     "shown": "{count} proje gösteriliyor",
-    "end": "Sıradaki sizin projeniz olsun."
+    "end": "Sıradaki sizin projeniz olsun.",
+    "concepts": "Konseptleri sayfadan çıkmadan deneyin"
   },
   "about": {
     "location": "KKTC ve Türkiye",

@@ -50,7 +50,8 @@
     "filter": "Filter by field",
     "allAreas": "All",
     "shown": "Showing {count} projects",
-    "end": "Let the next one be yours."
+    "end": "Let the next one be yours.",
+    "concepts": "Try the concepts without leaving the page"
   },
   "about": {
     "location": "Northern Cyprus and Türkiye",

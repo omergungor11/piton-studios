@@ -212,6 +212,9 @@ export async function Footer() {
               <Link href="/sectors" className="footer__link">{common('sectors')}</Link>
             </li>
             <li>
+              <Link href="/concepts" className="footer__link">{common('concepts')}</Link>
+            </li>
+            <li>
               <Link href="/pricing" className="footer__link">{common('pricing')}</Link>
             </li>
             <li>

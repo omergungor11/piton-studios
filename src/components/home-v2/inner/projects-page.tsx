@@ -1,8 +1,9 @@
+import { getPathname } from '@/i18n/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/config';
 import { PROJECT_LIST_WORKS } from '@/lib/project-list';
 import { AREA_KEYS, isInArea } from '@/lib/studio-stats';
-import { projectHref, waProps } from '../sections';
+import { ARROW, projectHref, waProps } from '../sections';
 import ProjectGallery from './project-gallery';
 import ProjectIndex, { type IndexRow } from './project-index';
 import { Closing, InnerShell, Label, Opening } from './shell';
@@ -43,6 +44,7 @@ export default async function ProjectsPage() {
       <section className="home-section inner-index" id="index" data-nav-compact="" {...wa('projects')}>
         <Label n={2}>{t('index')}</Label>
         <h2 className="home-section__heading">{t('indexTitle', { count: rows.length })}</h2>
+        <p className="inner-index__concepts"><a href={getPathname({ locale, href: '/concepts' })} className="text-link" data-reveal="none">{t('concepts')} {ARROW}</a></p>
         <ProjectIndex
           rows={rows}
           areas={AREA_KEYS.map((key) => ({ key, label: areas(`${key}.label`), count: rows.filter((row) => row.areas.includes(key)).length }))}
