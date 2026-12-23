@@ -29,6 +29,7 @@ pnpm build
   `<a href>`. `id`, `data-reveal`, `data-surface-*` kullanımını mevcut sayfalardan aynen al.
 - Metinler: anasayfa `messages/*.json` → `homeV2`; iç sayfalar `src/messages/v2/<paket>/<dil>.json` → `v2<Paket>`.
 - Üst menü iki yerde ayrı yazılı: anasayfa `chrome.tsx`, iç sayfalar `inner/shell.tsx`; link eklerken ikisini de değiştir.
+  Projeler'in alt öğesi (Konseptler) yalnız `chrome.tsx`'te, ikisi için ortak.
   Telefon menüsünün satır yüksekliği `home-v2-site.css`'te 8 satıra göre hesaplanır, satır sayısı değişirse güncelle.
 - Telefonda (`isTouchLayout()`) kaydırmaya bağlı transform, pin, `data-bend` ve `dvh` yükseklik kullanma; `position: sticky`,
   `svh` ve DOM zemini kullan. iOS'ta gerisi titrer. Neden ve ölçüm: `piton-plans/site-v2/mobil-performans.md`.

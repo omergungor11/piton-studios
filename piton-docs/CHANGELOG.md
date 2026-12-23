@@ -5,6 +5,7 @@
 - `/tr/konseptler` (en, ru): 19 konsept, koyu zeminde. 16'sı sayfanın içindeki pencerede canlı çalışır, yalnız düğmeye basınca yüklenir. Horizonte (açılışı 30 sn'yi geçiyor), Coffi (videoları dış sunucuda) ve Blue (pencerede açılmayı engelliyor) yeni sekmede açılır. Telefonda hepsi yeni sekmede.
 - İkinci bölüm tekniklerin bir işletmeye ne kazandırdığını anlatır. Projeler dizininden ve footer'dan link verildi.
 - Gizlilik ve çerez metinleri güncellendi (3 dil).
+- Menüde Projeler'in alt öğesi oldu (masaüstünde altında, telefonda aynı satırın sağında). Katlanmış menüde "Menü"ye basınca Projeler'e gitme hatası düzeldi.
 
 ## 2026-12-23 — Üst katman linkleri örtüyordu (TASK-140)
 

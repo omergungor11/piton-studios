@@ -61,6 +61,8 @@ export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav
     [getPathname({ locale, href: '/faq' }), common('faq')],
     [getPathname({ locale, href: '/contact' }), t('contact')],
   ];
+  // Projeler'in alt öğesi; iki menüde de (anasayfa ve iç sayfalar) aynı yerden gelir.
+  const projectsHref = getPathname({ locale, href: '/projects' });
   return (
     <header className="header">
       <div className="header__container">
@@ -88,6 +90,13 @@ export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav
             {nav.map(([href, label]) => (
               <li key={href} className="header__nav-item" data-surface-own="">
                 <a href={href} className="header__nav-link" data-letter-roll="" data-cut="">{label}</a>
+                {href === projectsHref ? (
+                  <ul className="header__nav-sub">
+                    <li>
+                      <a href={getPathname({ locale, href: '/concepts' })} className="header__nav-link header__nav-link--sub" data-letter-roll="" data-cut="">{common('concepts')}</a>
+                    </li>
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ul>
