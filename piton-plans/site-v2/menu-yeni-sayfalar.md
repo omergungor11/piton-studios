@@ -11,6 +11,17 @@ Sıra Ömer onaylı, her biri ayrı yayınlanır.
    - Ziyaretçinin verdiği adres sunucudan çekilir: iç ağ adresleri engellenmeli (SSRF), hız sınırı olmalı.
    - Gizlilik metni (3 dil) ve `LEGAL.updated` birlikte güncellenir. Telefon menüsü 9 satıra çıkar.
 
+   **Durum (2026-12-23): canlıda** (`9ff8759`). Beklerken kalem site planı çizer (`inner/blueprint.ts`), görüntü gelince plan siteye dönüşür.
+   - Canlı ölçüm süreleri: sade site 5–10 sn; 3 Monkeys'te puanlar 13–77 sn, masaüstü görüntüsü 35–145 sn, bir denemede 170 sn'de de gelmedi. Süre aynı sitede bile çok değişiyor.
+   - Önizleme adresi Vercel girişi istiyor, lokalde anahtar yok: gerçek Google yanıtı yalnız canlıda denenebildi.
+
+   Açık konular (Ömer "şimdilik gerek yok" dedi, sormadan yapma):
+   - Masaüstü görüntüsü geç kalırsa hazır olan telefon görüntüsüne erken geçmek; yedek görünümde boş telefon ekranlarını gizlemek.
+
+   Araştırılmadı:
+   - pitonstudios.com 170 sn'de ölçülemiyor. Tahmin: sürekli çalışan 3B sahne; doğrulanmadı.
+   - React #418 uyarısı bazı canlı açılışlarda çıkıyor, sayfa çalışıyor.
+
 ## Sektör eklerken
 
 - `sectors.ts` + `slugs.ts` + 3 dilde `sectorItems.<slug>` (`short` = şemadaki kısa ad).
