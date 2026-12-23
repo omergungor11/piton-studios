@@ -10,7 +10,7 @@ import { routing } from '@/i18n/routing';
  * Anasayfanın motorunu (runtime) kullanan iç sayfalar; yeni sayfa taşındıkça buraya eklenir.
  * STATIC tam eşleşir; UNDER o şablonun altındaki bütün yolları kapsar (detay, sayfalama, etiket).
  */
-const STATIC = ['/services', '/projects', '/about', '/blog', '/pricing', '/faq', '/contact', '/process', '/sectors', '/solutions', '/locations', '/concepts', '/privacy', '/cookies', '/terms'] as const;
+const STATIC = ['/services', '/projects', '/about', '/blog', '/pricing', '/faq', '/contact', '/process', '/sectors', '/solutions', '/locations', '/concepts', '/site-check', '/privacy', '/cookies', '/terms'] as const;
 const UNDER = ['/services/[slug]', '/projects/[slug]', '/blog/[slug]', '/sectors/[slug]', '/solutions/[slug]', '/locations/[slug]'] as const;
 const ENGINE_PAGES = new Set(locales.flatMap((locale) => STATIC.map((href) => getPathname({ locale, href }))));
 const ENGINE_PREFIXES = locales.flatMap((locale) =>

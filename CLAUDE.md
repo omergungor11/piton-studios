@@ -30,7 +30,7 @@ pnpm build
 - Metinler: anasayfa `messages/*.json` → `homeV2`; iç sayfalar `src/messages/v2/<paket>/<dil>.json` → `v2<Paket>`.
 - Üst menü iki yerde ayrı yazılı: anasayfa `chrome.tsx`, iç sayfalar `inner/shell.tsx`; link eklerken ikisini de değiştir.
   Projeler'in alt öğesi (Konseptler) yalnız `chrome.tsx`'te, ikisi için ortak.
-  Telefon menüsünün satır yüksekliği `home-v2-site.css`'te 8 satıra göre hesaplanır, satır sayısı değişirse güncelle.
+  Telefon menüsünün satır yüksekliği `home-v2-site.css`'te 9 satıra göre hesaplanır, satır sayısı değişirse güncelle.
 - Telefonda (`isTouchLayout()`) kaydırmaya bağlı transform, pin, `data-bend` ve `dvh` yükseklik kullanma; `position: sticky`,
   `svh` ve DOM zemini kullan. iOS'ta gerisi titrer. Neden ve ölçüm: `piton-plans/site-v2/mobil-performans.md`.
 - `home-v2.css`'te "Verbatim: do not edit" bölümleri var; düzeltmeler `home-v2-site.css`'e yazılır.
@@ -107,6 +107,8 @@ Auto-memory index'i her session'da kendiliğinden gelir, aşağıdakiler gelmez:
 ## Hukuk, form ve e-posta
 
 - Hukuki metinler `content/legal/{tr,en,ru}/*.mdx`; Türkçe esastır. Veri sorumlusu, adres ve tarih yalnız `src/lib/legal.ts`'te.
+- Site kontrolü (`src/lib/site-check/`) ziyaretçinin yazdığı adresi sunucudan açar: bu istekler yalnız `fetchPublic` ile yapılır
+  (iç ağ koruması), yazılan adres loglanmaz. Değişiklikten sonra `pnpm test:site-check`.
 - Sitede tek çerez `NEXT_LOCALE`. Yeni çerez, piksel, harici script, üçüncü taraf servis ya da e-posta sağlayıcısı
   değişikliğinde çerez + gizlilik metni (3 dil) ve `LEGAL.updated` birlikte güncellenir; zorunlu olmayan çerez onay
   banner'ı gerektirir.
@@ -114,7 +116,7 @@ Auto-memory index'i her session'da kendiliğinden gelir, aşağıdakiler gelmez:
 - Gelen kutusu `hi@pitonstudios.com` Zoho Mail'de (AB), gönderim Resend'de; `CONTACT_FROM_EMAIL` doğrulanmış
   `pitonstudios.com` adresinden olmalı.
 - Form hatası sessizce yutulmaz: `RESEND_API_KEY` yoksa açık hata ve e-posta adresi gösterilir. Hız sınırı doğrulamadan
-  sonra sayılır. Vercel env: `RESEND_API_KEY`, `CONTACT_NOTIFY_EMAIL`, `CONTACT_FROM_EMAIL`.
+  sonra sayılır. Vercel env: `RESEND_API_KEY`, `CONTACT_NOTIFY_EMAIL`, `CONTACT_FROM_EMAIL`, `PAGESPEED_API_KEY`.
 - E-posta şablonları `src/lib/email/`, önizleme `/api/email-preview` (dev). Düz metin sürümünü ve kampanyadaki ret linkini
   kaldırma: 6563 sayılı Kanun ve İYS gereği zorunlu.
 - `conversion-tracker.tsx` `wa.me`, `tel:`, `mailto:` linklerini kendisi yakalar; olaylara kişisel veri yazılmaz.

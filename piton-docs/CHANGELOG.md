@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Ücretsiz site kontrolü (TASK-139)
+
+- `/tr/site-kontrolu` (en, ru): ziyaretçi adresini yazar. Kendi sunucumuz güvenli bağlantı, başlık, açıklama, paylaşım görseli, WhatsApp, telefon linki ve site haritasına bakar; Google PageSpeed puanları, telefonda açılış süresini ve ekran görüntüsünü verir. Görüntü gelince üçgenler siteyi griden renge tarar.
+- Kod: `src/lib/site-check/` (güvenli bağlantı `fetch-public.ts`, ayrıştırma `analyze.ts`, Google `google.ts`), `/api/site-check` ve `/api/site-check/google`, sayfa `home-v2/inner/site-check*.tsx` + `scan-canvas.tsx`. Test: `pnpm test:site-check`.
+- `PAGESPEED_API_KEY` yoksa ya da kota doluysa sayfa kendi kontrolümüzle çalışmaya devam eder.
+- Menüye ve footer'a eklendi (telefon menüsü 9 satır). Gizlilik metni güncellendi (3 dil).
+
 ## 2026-12-23 — Konseptler sayfası (TASK-138)
 
 - `/tr/konseptler` (en, ru): 19 konsept, koyu zeminde. 16'sı sayfanın içindeki pencerede canlı çalışır, yalnız düğmeye basınca yüklenir. Horizonte (açılışı 30 sn'yi geçiyor), Coffi (videoları dış sunucuda) ve Blue (pencerede açılmayı engelliyor) yeni sekmede açılır. Telefonda hepsi yeni sekmede.

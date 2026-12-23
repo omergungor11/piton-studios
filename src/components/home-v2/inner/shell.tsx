@@ -49,6 +49,7 @@ export async function InnerShell({ page, children }: { page: string; children: R
             [getPathname({ locale, href: '/services' }), nav('services')],
             [getPathname({ locale, href: '/sectors' }), common('sectors')],
             [getPathname({ locale, href: '/pricing' }), t('nav.pricing')],
+            [getPathname({ locale, href: '/site-check' }), common('siteCheck')],
             [getPathname({ locale, href: '/about' }), nav('about')],
             [getPathname({ locale, href: '/blog' }), t('nav.blog')],
             [getPathname({ locale, href: '/faq' }), common('faq')],

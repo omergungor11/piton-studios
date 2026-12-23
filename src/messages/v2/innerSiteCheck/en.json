@@ -1,0 +1,111 @@
+{
+  "metaTitle": "Free Website Check: See What Your Site Is Missing",
+  "metaDescription": "Type your address and we check the secure connection, search title, share image, WhatsApp and phone links, and mobile loading time in about a minute.",
+  "label": "Site check",
+  "title": "What is your site missing?",
+  "field": "Your website address",
+  "placeholder": "yourbusiness.com",
+  "submit": "Check",
+  "note": "Free, no sign-up. The address you type is sent to Google for measurement.",
+  "privacy": "Privacy",
+  "checking": "Opening your site…",
+  "measuring": "First results are in. Google is now measuring speed, which can take half a minute.",
+  "summary": "{count, plural, =0 {Nothing missing in the points we checked.} one {We found # gap.} other {We found # gaps.}}",
+  "picture": "Screenshot of {host}",
+  "ask": "Let’s talk about these",
+  "askClean": "Write to us",
+  "waMissing": "Hello, I ran the site check for {host}. What came up: {list}. I would like to talk about these.",
+  "waClean": "Hello, I ran the site check for {host} and nothing was missing. I would like to talk about my site.",
+  "googleQuota": "Google’s measurement limit is full right now. The results above stand; try again later for speed.",
+  "googleFailed": "Google could not measure this site. The results above stand; try again later for speed.",
+  "errors": {
+    "invalid": "We could not read that address. Example: yourbusiness.com",
+    "notFound": "We could not find a site at this address. Check the spelling.",
+    "blocked": "The site blocks automated visits, so we could not look at it.",
+    "unreachable": "The site is not opening right now. Check the address and try again.",
+    "certificate": "There is a problem with your site’s security certificate: visitors may be seeing a warning screen. Fix this first.",
+    "timeout": "The site took too long to respond. Try again in a while.",
+    "notHtml": "This address is not a web page. Type your home page.",
+    "rateLimit": "Too many checks in a short time. Try again in ten minutes.",
+    "failed": "The check could not be completed. Try again."
+  },
+  "scores": {
+    "performance": "Speed",
+    "accessibility": "Accessibility",
+    "bestPractices": "Technical quality",
+    "seo": "Search readiness",
+    "note": "Google’s mobile measurement, out of 100"
+  },
+  "checks": {
+    "https": {
+      "name": "Secure connection",
+      "ok": "The site opens securely",
+      "bad": "The site does not open securely",
+      "unknown": "Could not tell if the connection is secure",
+      "fix": "A security certificate is installed and the old address redirects to the secure one.",
+      "why": "Without a certificate the browser labels the site “not secure”. Visitors may leave before filling in a form."
+    },
+    "title": {
+      "name": "Search title",
+      "ok": "Search title in place, {count} characters",
+      "none": "No search title written",
+      "short": "Search title is short, {count} characters",
+      "long": "Search title is long, {count} characters",
+      "fix": "A title under 60 characters that says what you do and where.",
+      "why": "This is the blue line people click in Google. If it does not say what you do, they pick another result."
+    },
+    "description": {
+      "name": "Search description",
+      "ok": "Description in place, {count} characters",
+      "none": "No search description written",
+      "short": "Description is short, {count} characters",
+      "long": "Description is long, {count} characters",
+      "fix": "One or two sentences under 160 characters about what you offer.",
+      "why": "This is the text under the title in search results. If it is missing, Google may pick any piece of the page."
+    },
+    "share": {
+      "name": "Share image",
+      "ok": "An image shows when shared",
+      "bad": "No image shows when shared",
+      "unknown": "Could not tell if there is a share image",
+      "fix": "A cover image is added that appears when the link is shared.",
+      "why": "This is the picture next to your link on WhatsApp or Instagram. Without it, only a bare address shows."
+    },
+    "whatsapp": {
+      "name": "WhatsApp link",
+      "ok": "There is a WhatsApp link",
+      "bad": "We found no WhatsApp link",
+      "unknown": "The page code does not show if there is a WhatsApp link",
+      "fix": "A WhatsApp button on every page that opens with a ready message.",
+      "why": "Customers can write without saving your number. A chat that starts with one tap is easier than a form."
+    },
+    "phone": {
+      "name": "Phone link",
+      "ok": "Tapping the number calls you",
+      "bad": "We found no number that calls when tapped",
+      "unknown": "The page code does not show if there is a phone link",
+      "fix": "The number becomes a link that calls when tapped.",
+      "why": "Visitors on a phone do not copy numbers; they tap and call."
+    },
+    "sitemap": {
+      "name": "Sitemap",
+      "ok": "There is a sitemap",
+      "bad": "We found no sitemap",
+      "unknown": "Could not check the sitemap",
+      "fix": "A file is added that tells search engines about all your pages.",
+      "why": "It tells Google which pages you have and makes new ones easier to find."
+    },
+    "speed": {
+      "name": "Loading time on a phone",
+      "wait": "Measuring loading time on a phone",
+      "ok": "Opens in {seconds, number} seconds on a phone",
+      "bad": "Opens in {seconds, number} seconds on a phone",
+      "unknown": "Loading time could not be measured",
+      "fix": "Images get smaller and code the first screen does not need loads later. The target is 2.5 seconds.",
+      "why": "Google measures when the main content appears on a slow mobile connection. Under 2.5 seconds counts as good."
+    }
+  },
+  "whyLabel": "What we look at",
+  "whyTitle": "Eight points, each one reaches a customer.",
+  "end": "Let’s close the gaps together."
+}
