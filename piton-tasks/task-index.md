@@ -269,3 +269,4 @@
 | TASK-139 | Ücretsiz site kontrolü: kendi hızlı kontrolümüz + PageSpeed puanları, menü linki, gizlilik metni (3 dil); Google API anahtarı gerekir | L | PENDING |
 | TASK-140 | Sektörler sayfası bağlantı şeması olarak yeniden kuruldu, menüye ve footer'a eklendi; 6 yeni sektör (13 → 19) ve iki proje (Marisland, Tradeium), 3 dil (commit'lerde TASK-137) | L | COMPLETED |
 | TASK-141 | GEO: konum her yerde Eskişehir — SSS, bölge sayfaları, Organization JSON-LD ve llms.txt (3 dil); ofis iddiası yok | S | COMPLETED |
+| TASK-142 | Hukuki sayfalarda veri sorumlusu konumu yalnız il (Eskişehir); yazılı başvuru için posta adresi e-postayla iletilir (3 dil) | S | COMPLETED |
