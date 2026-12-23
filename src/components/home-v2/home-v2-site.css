@@ -86,6 +86,17 @@ html[data-hv2-quick] .hv2 .loading-screen__logo-container {
   position: fixed;
 }
 
+/* Üst katman ekranı boydan boya kaplar; dikey menü boyunca altındaki linkler tıklanamıyordu. Yalnız logo, menü linkleri ve
+   menü düğmesi tıklama alır (katlanmış masaüstü menüsünün düğmesini home-v2.css açar). */
+.hv2 .header {
+  pointer-events: none;
+}
+.hv2 .header__logo,
+.hv2.menu-mode .header__menu-toggle,
+.hv2:not(.nav-collapsed) .header__nav-link {
+  pointer-events: auto;
+}
+
 /* Telefon menüsü 8 satır: kısa ekranda satırlar küçülür, son satır alttaki e-posta ve sosyal linklere binmez.
    17rem = üst çerçeve + alttaki linkler + listenin 2rem kayması. Satır sayısı değişirse 8'i güncelle. */
 .hv2.menu-mode .header__nav-list {
