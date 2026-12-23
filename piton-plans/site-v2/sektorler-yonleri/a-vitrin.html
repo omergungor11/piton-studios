@@ -1,0 +1,26 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A · Vitrin</title><link rel="stylesheet" href="ortak.css">
+<style>
+.giris{padding:clamp(32px,7vh,80px) var(--pad) clamp(32px,6vh,64px);display:grid;grid-template-columns:7fr 4fr;gap:32px;align-items:end}
+.sahne{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,88px);padding:0 var(--pad) 18vh}
+.liste{list-style:none;margin:0;padding:0}
+.liste a{display:block;padding:.16em 0;font-size:clamp(1.9rem,3.5vw,3.7rem);line-height:1.1;letter-spacing:-.04em;color:var(--muted);transition:color .35s}
+.liste .on a{color:var(--ink);opacity:1}
+.kare{position:sticky;top:24px;align-self:start}
+.ekran{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#1c1c1c}
+.ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;clip-path:polygon(0 100%,0 100%,0 100%);transition:clip-path .8s var(--out)}
+.ekran img.on{clip-path:polygon(0 -110%,0 100%,210% 100%)}
+.ekran .bos{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.1em;padding:clamp(20px,3vw,44px);background:var(--red);font-size:clamp(1.5rem,2.7vw,2.8rem);line-height:1.12;letter-spacing:-.035em}
+.bilgi{display:grid;grid-template-columns:1fr auto;gap:24px;margin-top:20px;align-items:start}.bilgi p{margin:0;max-width:36rem;min-height:4.7em}.bilgi span{color:var(--muted)}
+.mini{display:none}
+@media(max-width:860px){.giris,.sahne{grid-template-columns:minmax(0,1fr)}.kare{display:none}.liste li{padding:0 0 36px}.liste a{opacity:1;color:var(--ink);font-size:2.1rem}.mini{display:block;margin-top:10px;font-size:1rem;line-height:1.5;letter-spacing:0;color:var(--muted)}.mini .ekran{margin-bottom:12px}.mini img{clip-path:none}}
+</style>
+<header class="ust"><b>Piton</b><nav><span>Projeler</span><span>Hizmetler</span><span class="on">Sektörler</span><span>Fiyatlar</span></nav></header>
+<section class="giris"><h1>Sektörünüzü tanıyan bir stüdyo</h1><p class="alt">Sektörünüzü seçin; hangi hizmetin hangi sorunu çözdüğünü ve o alandaki işlerimizi görün.</p></section>
+<section class="sahne"><ul class="liste" id="l"></ul><div class="kare"><div class="ekran" id="e"></div><div class="bilgi"><p id="p"></p><span id="n"></span></div></div></section>
+<script src="veri.js"></script><script>
+const G=s=>`../../../public/v2/images/river/${s}.webp`,ilk=x=>x.isler.find(i=>i.img);
+const gor=x=>{const i=ilk(x);return i?`<img alt="${i.ad} sitesinin ekran görüntüsü" src="${G(i.slug)}">`:`<div class="bos">${x.hizmet.slice(0,4).map(h=>`<span>${HIZMET[h]}</span>`).join('')}</div>`};
+l.innerHTML=SEKTOR.map((x,i)=>`<li data-i="${i}"><a href="#${x.slug}">${x.ad}<span class="mini"><span class="ekran" style="display:block">${gor(x)}</span>${x.sorun[0]}</span></a></li>`).join('');
+let z=1;function sec(i){const x=SEKTOR[i];[...l.children].forEach((c,j)=>c.classList.toggle('on',i==j));const d=document.createElement('div');d.innerHTML=gor(x);const n=d.firstChild;n.style.zIndex=++z;e.append(n);n.getBoundingClientRect();n.classList.add('on');while(e.children.length>3)e.firstChild.remove();p.textContent=x.sorun[0];const w=ilk(x);document.getElementById('n').textContent=w?w.ad:'Kullandığımız hizmetler'}
+let son=-1;const git=t=>{const c=t.closest('li');if(c&&son!=c.dataset.i)sec(son=+c.dataset.i)};l.addEventListener('pointerover',v=>git(v.target));l.addEventListener('focusin',v=>git(v.target));l.addEventListener('click',v=>v.preventDefault());sec(son=1);
+</script></html>

@@ -54,6 +54,7 @@ export async function Header({ homeHref, nav: pageNav }: { homeHref: string; nav
   const nav: ReadonlyArray<readonly [string, string]> = pageNav ?? [
     [getPathname({ locale, href: '/about' }), t('about')],
     [getPathname({ locale, href: '/services' }), t('services')],
+    [getPathname({ locale, href: '/sectors' }), common('sectors')],
     [getPathname({ locale, href: '/pricing' }), common('pricing')],
     [getPathname({ locale, href: '/projects' }), t('projects')],
     [getPathname({ locale, href: '/blog' }), t('blog')],
@@ -207,6 +208,9 @@ export async function Footer() {
             </li>
           </ul>
           <ul className="footer__quick-links" data-reveal="fade">
+            <li>
+              <Link href="/sectors" className="footer__link">{common('sectors')}</Link>
+            </li>
             <li>
               <Link href="/pricing" className="footer__link">{common('pricing')}</Link>
             </li>

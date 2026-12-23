@@ -20,5 +20,13 @@
     "sector": "{count} sektör",
     "solution": "{count} çözüm",
     "location": "{count} şehir"
+  },
+  "sectorMap": {
+    "mapTitle": "Sektörünüze hangi hizmetler gerekiyor?",
+    "sectorPage": "Sektör sayfası",
+    "servicePage": "Hizmet sayfası",
+    "serviceIn": "Bu hizmeti {count} sektörde öneriyoruz.",
+    "sectorsList": "Sektörler",
+    "servicesList": "Önerdiğimiz hizmetler"
   }
 }

@@ -1469,6 +1469,24 @@
         "outcome": "Sonuç, canlıda yayınlanan dört sayfalık bir konsept site: güçlü bir hero, ürünü katman katman anlatan bir scroll sahnesi ve menüye doğrudan erişim. Restoran, kafe ve yerel işletmeler için hafif ama akılda kalan siteler kurma yaklaşımımızı gösteriyor. Sahne ve menü görselleri temsilîdir ve bu konsept için yapay zekâ ile üretildi; marka ve logo ilgili sahibine aittir."
       },
       "kind": "Web Tasarım · Restoran"
+    },
+    "marisland": {
+      "title": "Marisland",
+      "kind": "Web Uygulaması · İnteraktif 3D",
+      "summary": "Tarayıcıda çalışan, tamamı kodla üretilen yaşayan bir 3D takımada.",
+      "body": [
+        "Marisland, three.js ile kurduğumuz ve tarayıcıda açılan yedi adalık bir dünya. Araziden yapılara, dokulardan canlılara kadar her şey kodla üretiliyor; hazır 3D model ya da görsel kullanılmıyor. Uzaktan bakınca adaların silüeti görünüyor, yakınlaştıkça köyler, tekneler, köylüler, koyunlar ve sahildeki yengeçler ortaya çıkıyor.",
+        "Gündüz geceye dönüyor, hava değişiyor, akşam fenerler tek tek yanıyor. Ziyaretçi zamanı ve havayı değiştirebiliyor, araziyi fırçayla şekillendirip yaptığı adayı bir linkle paylaşabiliyor. Görüntü kalitesi cihaza göre kendini ayarlıyor, telefonda dokunarak geziliyor. Kendi ürünümüz olarak geliştirdiğimiz Marisland, herkese açık bir demo olarak yayında."
+      ]
+    },
+    "tradeium": {
+      "title": "Tradeium",
+      "kind": "Masaüstü Uygulaması · Finans",
+      "summary": "Canlı piyasa verisi, teknik göstergeler ve yapay zekâ analistlerini tek ekranda toplayan işlem araştırma terminali.",
+      "body": [
+        "Tradeium, kendi kullanımımız için geliştirdiğimiz masaüstü işlem araştırma terminali. Rust ile yazılan arka plan servisi borsadan canlı fiyat akışını alıyor, eksik veriyi kendisi tamamlıyor, teknik göstergeleri hesaplıyor ve sinyalleri işaretliyor. Masaüstü arayüzünde grafikler, izleme listesi ve çalışan servislerin durumu yan yana duruyor.",
+        "Yapay zekâ analistleri piyasayı yorumluyor, ama hiçbir yorum doğrudan emre dönüşmüyor: her plan önce kuralları sabit bir risk denetiminden geçiyor, tek düğmeyle her şey durdurulabiliyor. Sistem sanal parayla çalışıyor ve geliştirmesi sürüyor. Bir yatırım tavsiyesi ya da satışta olan bir ürün değil; canlı veri, risk kuralı ve yapay zekâyı aynı üründe birleştirme çalışmamız."
+      ]
     }
   },
   "areas": {
@@ -4312,13 +4330,14 @@
   },
   "sectorItems": {
     "finance": {
+      "short": "Finans",
       "title": "Finans Sektörüne Dijital Çözümler",
       "metaTitle": "Finans Sektörüne Dijital Çözümler | Piton",
       "metaDescription": "Döviz büroları, kripto merkezleri ve finans şirketleri için canlı veri entegrasyonlu siteler, ödeme takip otomasyonu ve veri raporlama — uçtan uca çözümler.",
-      "intro": "Finans sektöründe dijital ihtiyaç güven ve güncellik üzerine kuruludur: canlı kur veya piyasa verisi gösteren bir site, ödeme ve vade takibini otomatikleştiren bir sistem ve verinin doğru toplanıp raporlandığı bir altyapı birlikte çalışır. Halas Exchange ve Arslan Coin Center için kurduğumuz canlı veri entegrasyonlu siteleri, kendi ürünlerimiz Ödeme Takip Botu ve Holly Trader'daki otomasyon ve veri işleme deneyimimizle birleştiriyoruz.",
+      "intro": "Finans sektöründe dijital ihtiyaç güven ve güncellik üzerine kuruludur: canlı kur veya piyasa verisi gösteren bir site, ödeme ve vade takibini otomatikleştiren bir sistem ve verinin doğru toplanıp raporlandığı bir altyapı birlikte çalışır. Halas Exchange ve Arslan Coin Center için kurduğumuz canlı veri entegrasyonlu siteleri, kendi ürünlerimiz Ödeme Takip Botu, Holly Trader ve Tradeium'daki otomasyon ve veri işleme deneyimimizle birleştiriyoruz.",
       "bullets": {
         "1": "Web Tasarım — Halas Exchange ve Arslan Coin Center'da olduğu gibi canlı kur bilgisi ve şube bilgileriyle güven veren, çok dilli finans siteleri kurarız.",
-        "2": "Web Uygulama / Canlı Veri — Holly Trader prototipimizde kurduğumuz piyasa verisi toplama, işleme ve raporlama akışını sitenize veya panelinize taşırız.",
+        "2": "Web Uygulama / Canlı Veri — Holly Trader ve Tradeium'da kurduğumuz piyasa verisi toplama, işleme ve raporlama akışını sitenize veya panelinize taşırız.",
         "3": "Otomasyon — kendi ürünümüz Ödeme Takip Botu'nda yaptığımız gibi, taksitli ödeme, vade ve tahsilat takibini otomatik hatırlatmaya bağlarız.",
         "4": "WhatsApp & Chatbot — güncel kur veya hizmet sorularını otomatik yanıtlayan bir WhatsApp akışı kurarız.",
         "5": "SEO & Veri Güvenliği — çok dilli içerik ve yerel SEO ile hem yerli hem yabancı müşteriye ulaşırken, veri saklama ve KVKK/GDPR uyumuna baştan dikkat ederiz."
@@ -4332,11 +4351,12 @@
       "ctaText": "Finans siteniz veya otomasyon ihtiyacınız için bize yazın — birlikte planlayalım.",
       "detail": {
         "1": "Finans sektöründe web sitesi, güvenin ilk test edildiği yerdir; insanlar parasını emanet edeceği işletmeyi önce internette tartar. Canlı veriyi şeffaf kurumsal bilgiyle birleştiren bir site, 'güncel fiyat için arayın' ekranından çıkıp müşterinin gün içinde tekrar tekrar başvurduğu bir araca dönüşür — bu dönüşüm, ziyaretçiyi telefon trafiğine düşmeden doğrudan müşteriye çevirir. Bunun yanında ödeme ve vade takibi gibi tekrarlayan işler de otomasyonla sistematik hale getirilebilir: geciken bir tahsilat elle tutulan bir tabloda gözden kaçarken, otomatik hatırlatan bir sistemde kaçmaz. Site ve otomasyon birlikte kurulduğunda finans işletmesi hem dışarıya güven verir hem içeride zaman kazanır.",
-        "2": "Halas Exchange'de canlı kur bilgisini şube lokasyonları ve kurumsal içerikle tek deneyimde birleştirdik; Arslan Coin Center'da kripto alım-satım hizmetini şeffaflık vurgusuyla sunan bir site teslim ettik. Kendi tarafımızda Holly Trader prototipiyle piyasa verisi toplama, işleme ve raporlama akışlarını uçtan uca kurduk; Ödeme Takip Botu ile taksitli ödeme, çek ve elden ödemelerin vadesini izleyip Telegram üzerinden otomatik hatırlatma gönderen, ödenmiş kayıtlar için finansal bütünlük koruması da içeren bir iç aracı Node.js ve Express üzerinde geliştirdik — canlı veri ve otomasyon gerektiren finans projelerine bu deneyimle giriyoruz.",
+        "2": "Halas Exchange'de canlı kur bilgisini şube lokasyonları ve kurumsal içerikle tek deneyimde birleştirdik; Arslan Coin Center'da kripto alım-satım hizmetini şeffaflık vurgusuyla sunan bir site teslim ettik. Kendi tarafımızda Holly Trader prototipiyle piyasa verisi toplama, işleme ve raporlama akışlarını uçtan uca kurduk; Tradeium'da canlı fiyat akışını, teknik göstergeleri ve yapay zekâ analistlerini sabit risk kurallarıyla birlikte tek masaüstü ekranında topladık, sistem sanal parayla çalışıyor ve geliştirmesi sürüyor; Ödeme Takip Botu ile taksitli ödeme, çek ve elden ödemelerin vadesini izleyip Telegram üzerinden otomatik hatırlatma gönderen, ödenmiş kayıtlar için finansal bütünlük koruması da içeren bir iç aracı Node.js ve Express üzerinde geliştirdik — canlı veri ve otomasyon gerektiren finans projelerine bu deneyimle giriyoruz.",
         "3": "Sonuç çerçevesi netlik, bulunabilirlik ve güvenlik üzerine kurulur. Türkçe, İngilizce ve Rusça içerik yerli ve yabancı müşteriyi aynı anda karşılar; yerel SEO klasik aramada, GEO ise yapay zekâ destekli aramada görünürlük getirir. Güncel kur veya hizmet sorularını otomatik yanıtlayan bir WhatsApp akışı, ziyaretçiyi telefon trafiğine düşmeden doğrudan bilgilendirir. Otomasyonla devralınan ödeme/vade takibi ekibin zamanını serbest bırakırken, veri saklama ve KVKK/GDPR uyumu projeye baştan dahil edilir; sonuç, hem müşteriye güven veren hem ekibin arka planda daha az elle iş yaptığı bir sistemdir."
       }
     },
     "e-commerce": {
+      "short": "E-Ticaret",
       "title": "E-Ticaret Sektörüne Dijital Çözümler",
       "metaTitle": "E-Ticaret Sektörüne Dijital Çözümler | Piton",
       "metaDescription": "Ödeme entegrasyonu, stok/kargo otomasyonu, Google & Meta reklam yönetimi ve SEO — Ambalaj Cini'nde %30 büyüme sağladığımız yaklaşımla çözümler kuruyoruz.",
@@ -4362,6 +4382,7 @@
       }
     },
     "corporate": {
+      "short": "Kurumsal",
       "title": "Kurumsal Şirketler için Dijital Çözümler",
       "metaTitle": "Kurumsal Şirketler için Dijital Çözümler | Piton",
       "metaDescription": "Kurumsal web sitesinden özel yazılıma, ERP/CRM'den otomasyona: şirketinizin ihtiyaç duyduğu dijital çözümleri tek çatı altında tasarlıyor, kuruyoruz.",
@@ -4387,6 +4408,7 @@
       }
     },
     "real-estate": {
+      "short": "Emlak",
       "title": "Emlak Sektörüne Dijital Çözümler",
       "metaTitle": "Emlak Sektörüne Dijital Çözümler | Piton",
       "metaDescription": "Emlak ofisleri ve yatırım şirketleri için özel ilan yönetim sistemi, çoklu portal senkronizasyonu, kurumsal site ve SEO — uçtan uca dijital çözümler kuruyoruz.",
@@ -4412,6 +4434,7 @@
       }
     },
     "transportation": {
+      "short": "Ulaşım ve Transfer",
       "title": "Ulaşım ve Transfer Sektörüne Dijital Çözümler",
       "metaTitle": "Ulaşım Sektörüne Dijital Çözümler | Piton",
       "metaDescription": "Taksi ve transfer firmaları için rezervasyon formlu siteler, WhatsApp entegrasyonu, güzergah otomasyonu ve yerel SEO — uçtan uca dijital çözümler kuruyoruz.",
@@ -4437,6 +4460,7 @@
       }
     },
     "restaurant": {
+      "short": "Restoran ve Kafe",
       "title": "Restoran ve Kafeler için Dijital Çözümler",
       "metaTitle": "Restoran ve Kafeler için Dijital Çözümler | Piton",
       "metaDescription": "Restoran ve kafeler için yalnızca site değil; online sipariş, otomasyon, WhatsApp rezervasyonu ve yerel SEO'yu kapsayan uçtan uca dijital çözümler kuruyoruz.",
@@ -4462,6 +4486,7 @@
       }
     },
     "tourism": {
+      "short": "Turizm ve Otel",
       "title": "Turizm ve Otelcilik için Dijital Çözümler",
       "metaTitle": "Turizm ve Otelcilik için Dijital Çözümler | Piton",
       "metaDescription": "Otel, tur ve transfer işletmeleri için tanıtım sitesinden rezervasyona, WhatsApp entegrasyonundan çok dilli SEO'ya kadar dijital çözümler kuruyoruz.",
@@ -4487,6 +4512,7 @@
       }
     },
     "health": {
+      "short": "Sağlık ve Klinik",
       "title": "Sağlık ve Klinikler için Dijital Çözümler",
       "metaTitle": "Sağlık ve Klinikler için Dijital Çözümler | Piton",
       "metaDescription": "Klinikler ve sağlık kuruluşları için randevu akışından WhatsApp hatırlatmalarına, otomasyondan çok dilli SEO'ya kadar güven veren dijital çözümler tasarlıyoruz.",
@@ -4512,6 +4538,7 @@
       }
     },
     "construction": {
+      "short": "İnşaat ve Mimarlık",
       "title": "İnşaat ve Mimarlık için Dijital Çözümler",
       "metaTitle": "İnşaat ve Mimarlık için Dijital Çözümler | Piton",
       "metaDescription": "İnşaat firmaları ve mimarlık ofisleri için proje galerisinden e-ticarete, ERP & CRM'den yerel SEO'ya kadar kurumsal güven veren dijital çözümler kuruyoruz.",
@@ -4537,6 +4564,7 @@
       }
     },
     "education": {
+      "short": "Eğitim",
       "title": "Eğitim Kurumları için Dijital Çözümler",
       "metaTitle": "Eğitim Kurumları için Dijital Çözümler | Piton",
       "metaDescription": "Kurs merkezleri, özel okullar ve eğitim kurumları için online başvuru sistemi, otomasyon, WhatsApp bildirimleri, yapay zekâ asistanı ve SEO sunuyoruz.",
@@ -4562,6 +4590,7 @@
       }
     },
     "beauty": {
+      "short": "Güzellik ve Kuaför",
       "title": "Güzellik ve Kuaför Salonları için Dijital Çözümler",
       "metaTitle": "Güzellik Salonları için Dijital Çözümler | Piton",
       "metaDescription": "Güzellik salonları, kuaförler ve spa merkezleri için randevu odaklı site, WhatsApp'tan otomatik randevu, hatırlatma otomasyonu ve yerel SEO sunuyoruz.",
@@ -4587,6 +4616,7 @@
       }
     },
     "engineering": {
+      "short": "Mühendislik",
       "title": "Mühendislik Firmaları için Dijital Çözümler",
       "metaTitle": "Mühendislik Firmaları için Dijital Çözümler | Piton",
       "metaDescription": "Mühendislik ve teknik danışmanlık firmaları için kurumsal site, özel yazılım, otomasyon, yapay zekâ asistanı ve SEO içeren uçtan uca dijital çözümler sunuyoruz.",
@@ -4612,6 +4642,7 @@
       }
     },
     "industry": {
+      "short": "Sanayi ve Üretim",
       "title": "Sanayi ve Üretim Firmaları için Dijital Çözümler",
       "metaTitle": "Sanayi Firmaları için Dijital Çözümler | Piton",
       "metaDescription": "Fabrikalar, üreticiler ve endüstriyel tedarikçiler için kurumsal site, ERP & CRM, bayi portalı, otomasyon ve SEO içeren uçtan uca dijital çözümler sunuyoruz.",
@@ -4634,6 +4665,162 @@
         "1": "Sanayi ve üretim firmalarında dijitalleşme genelde iki koldan aksıyor: dışa dönük tarafta site ürün kataloğunu ve üretim kapasitesini B2B alıcıya doğru anlatmıyor, içe dönük tarafta ise cari, stok ve üretim verisi farklı Excel dosyalarında ve farklı kişilerde dağınık kalıyor. Bu iki tarafı ayrı ayrı değil birlikte kurmak gerekiyor: bayi ve alıcı sitede aradığı bilgiyi bulmalı, sipariş verdiğinde de o veri elle yeniden girilmeden doğrudan stok ve üretim planınıza düşmeli. FurCRM'de mobilya üreticileri için, Ambalaj Cini'nde ambalaj tedarikçisi için tam olarak bu birleşimi kurduk; ikisi de portföyümüzün en somut, en uzun süredir aktif çalışan örnekleri arasında.",
         "2": "Yaklaşımımız, kurumsal siteyi arka plandaki sisteme bağlamaktır. FurCRM'de ürün & varyant yönetimi, cari & finans takibi, teklif–sipariş–fatura akışı ve bayi yönetimini tek panelde birleştirdik; üretim takip paneli, raporlama ekranı ve personel & performans modülleriyle bir mobilya üreticisinin operasyonunun tamamını kapsadık. Ambalaj Cini'nde ise storefront'u stok, sevkiyat, faturalama ve muhasebeyi kapsayan tam bir back-office'e bağladık — 2022'den bu yana aktif olarak çalışıyor. BT Elevator'da olduğu gibi, kurumsal tarafta çok dilli yapı ve teknik SEO ile B2B alıcıya ve uluslararası ortağa kendi dilinde ulaşır, ihtiyaç büyüdükçe yeni modülleri aynı sisteme adım adım ekleriz.",
         "3": "Doğru kurulmuş bir sanayi altyapısından beklentiniz, üretimden bayiye tek bir veri akışı olmalı: bayi sitede veya portalda sipariş verir, veri doğrudan stok ve üretim planına düşer, hiçbir bilgi iki kez elle girilmez. Otomasyon sipariş, stok ve sevkiyat bildirimlerini devralırken, kurumsal site de B2B alıcının teklif almadan önce ihtiyaç duyduğu güveni ilk bakışta kurar. Sonuç, hem dışarıya profesyonel görünen hem içeride Excel'e ve dağınık tablolara bağımlılığı azaltan, firmanız büyüdükçe yeni bayi ve yeni ürün hattıyla birlikte genişleyebilen bir sistemdir."
+      }
+    },
+    "insurance": {
+      "short": "Sigorta",
+      "title": "Sigorta Acenteleri için Dijital Çözümler",
+      "metaTitle": "Sigorta Acenteleri için Dijital Çözümler | Piton",
+      "metaDescription": "Sigorta acenteleri için teklif formlu web sitesi, WhatsApp'tan teklif akışı, poliçe yenileme hatırlatması ve müşteri takibi: hepsi tek ekipten.",
+      "intro": "Sigorta acentesinde site iki iş yapmalı: ürünleri anlaşılır anlatmak ve teklif talebini kaçırmadan size ulaştırmak. Alp Sigorta için hizmet kataloğu, teklif formu ve bilgilendirme sayfaları olan bir kurumsal site kurduk. Aynı yaklaşımı WhatsApp'tan teklif akışı, yenileme hatırlatması ve müşteri takibiyle genişletiyoruz.",
+      "bullets": {
+        "1": "Web Tasarım — Alp Sigorta'da yaptığımız gibi her sigorta ürününü ayrı ve anlaşılır bir sayfada anlatır, teklif formunu o sayfanın içine koyarız.",
+        "2": "WhatsApp & Chatbot — müşteri hangi sigortayı istediğini seçer, gerekli bilgileri yazar; talep eksiksiz biçimde temsilcinize düşer.",
+        "3": "Otomasyon — poliçe bitiş tarihine göre hatırlatma hazırlanır; yenilemeler kişisel hafızaya ya da takvim notuna bağlı kalmaz.",
+        "4": "ERP & CRM — müşteri, poliçe, teklif ve görüşme geçmişi tek ekranda toplanır; dosyayı kim devralırsa devralsın geçmişi görür.",
+        "5": "SEO & GEO — ürün sayfaları ve sık sorulan sorular, insanların gerçekten aradığı sorulara cevap verecek biçimde kurulur."
+      },
+      "painTitle": "Sigorta acentelerinde en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Teklif isteyen müşteri formu bulamıyor; telefonla da ulaşamayınca başka acenteye yazıyor.",
+        "2": "Poliçe bitiş tarihleri Excel'de ya da ajandada takip ediliyor; gözden kaçan yenileme müşteri kaybına dönüşüyor.",
+        "3": "Sitede ürün adları var ama neyi kapsadığı anlatılmıyor; aynı sorular her gün telefonda yeniden cevaplanıyor."
+      },
+      "ctaText": "Teklif taleplerinizi tek yerde toplayalım; acentenizin bugün nasıl çalıştığını bize yazın.",
+      "detail": {
+        "1": "Sigorta, müşterinin karşılaştırarak karar verdiği bir alan. Ziyaretçi aynı anda birkaç acenteye bakıyor ve çoğu zaman ilk net cevabı verenle devam ediyor. Bu yüzden siteyi bir tanıtım broşürü gibi değil, teklif talebini başlatan bir araç gibi kurguluyoruz: kısa anlatım, görünür bir teklif adımı ve talebin doğru kişiye hemen ulaşması.",
+        "2": "Alp Sigorta için sigorta hizmetlerini sergileyen kurumsal bir site geliştirdik; hizmet kataloğu, teklif formu ve müşteri bilgilendirme sayfaları aynı yapının içinde. Hatırlatma tarafında da deneyimimiz var: kendi ürünümüz Ödeme Takip Botu, yaklaşan vadeleri izleyip Telegram üzerinden otomatik hatırlatma gönderiyor. Poliçe yenileme takibi aynı mantıkla çalışan bir iştir.",
+        "3": "Müşteri bilgisi topladığınız her adımda yalnız gerekeni isteriz: formda gereksiz kimlik bilgisi sorulmaz, aydınlatma metni görünür yerde durur, verinin nerede tutulduğu baştan konuşulur. Sonuçta ekip aynı bilgiyi iki kez yazmaz, müşteri ne istediğini anlatmak için telefonda beklemez, yenilemeler de zamanı gelince önünüze düşer."
+      }
+    },
+    "logistics": {
+      "short": "Lojistik ve Filo",
+      "title": "Lojistik ve Filo Firmaları için Dijital Çözümler",
+      "metaTitle": "Lojistik ve Filo için Dijital Çözümler | Piton",
+      "metaDescription": "Lojistik ve filo firmaları için GPS verisinden otomatik rapor, güzergâh kontrolü, operasyon paneli ve müşteri bilgilendirme çözümleri geliştiriyoruz.",
+      "intro": "Filoda veri çoğu zaman zaten var: araç takip sistemi her hareketi kaydediyor, ama o kayıt rapora dönüşmüyor. Dolmuş Güzergah Kontrol projemizde GPS takip programından alınan Excel verisini hat bazında kontrol raporuna çeviren bir sistem kurduk. Aynı yaklaşımı lojistik, servis ve dağıtım filolarına uyarlıyoruz.",
+      "bullets": {
+        "1": "Otomasyon — takip programından gelen veri okunur, kurallarınıza göre kontrol edilir ve rapor kendiliğinden hazırlanır.",
+        "2": "Veri Mühendisliği — farklı cihaz ve dosyalardan gelen kayıtlar tek düzende toplanır; geçmişe dönük sorulara cevap verilebilir.",
+        "3": "Özel Yazılım — sefer, araç, sürücü ve teslimat akışınız hazır pakete sığmıyorsa işleyişinize göre bir operasyon sistemi yazarız.",
+        "4": "Web Uygulama — planlamacı, saha ve yönetim aynı ekrana kendi yetkisiyle bakar; durum telefonla sorulmaz.",
+        "5": "Web Tasarım — hizmet bölgelerinizi, araç tiplerinizi ve teklif sürecinizi anlatan, talebi doğrudan ekibe ileten bir site kurarız."
+      },
+      "painTitle": "Lojistik ve filo tarafında en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Araç takip verisi var ama kimse okumuyor; güzergâh kontrolü elle, Excel üzerinden yapılıyor.",
+        "2": "Sefer planı mesaj gruplarında dolaşıyor; son hâlin hangisi olduğu ancak sorarak anlaşılıyor.",
+        "3": "Müşteri yükünün nerede olduğunu öğrenmek için arıyor, ofis de aynı bilgi için sürücüyü arıyor."
+      },
+      "ctaText": "Elinizdeki takip verisini işe yarar bir rapora çevirelim; bugün nasıl kontrol ettiğinizi bize yazın.",
+      "detail": {
+        "1": "Filo yönetiminde asıl kayıp çoğu zaman araçta değil, bilginin elden ele geçmesinde. Takip programı kaydediyor, biri dosyayı indiriyor, bir başkası satır satır bakıyor, sonuç da mesajla iletiliyor. İlk işimiz bu zincirin hangi halkasının her gün tekrarlandığını bulmak ve oradan başlamak oluyor.",
+        "2": "Dolmuş Güzergah Kontrol projesinde şehirdeki hatların zamanında çalışıp çalışmadığını denetleyen bir web uygulaması geliştirdik. GPS programından alınan Excel verisi işleniyor ve hat bazında kontrol raporu üretiliyor; elle saatler süren kontrol dakikalara iniyor. Mevcut takip cihazlarınızı değiştirmeden, onların verdiği dosyayla başlayabilmek bu yaklaşımın en pratik yanı.",
+        "3": "Küçük bir raporla başlayıp işe yaradığını gördükçe büyütmeyi öneriyoruz. İlk adımda tek bir rapor otomatikleşir, ardından sefer planı, sürücü bildirimi ya da müşteri bilgilendirmesi eklenir. Böylece ekip alıştığı düzeni bir günde bırakmak zorunda kalmaz, siz de her adımın karşılığını görerek ilerlersiniz."
+      }
+    },
+    "service-companies": {
+      "short": "Hizmet Firmaları",
+      "title": "Hizmet Firmaları için Dijital Çözümler",
+      "metaTitle": "Hizmet Firmaları için Dijital Çözümler | Piton",
+      "metaDescription": "Temizlik, bakım, tadilat ve teknik hizmet firmaları için hizmet sayfaları, WhatsApp'tan iş talebi, randevu takibi ve yerel arama görünürlüğü sunuyoruz.",
+      "intro": "Birden fazla hizmet veren firmalarda en büyük sorun, ne yaptığını bir bakışta anlatamamak. All Pro Cyprus için hizmet detaylarını, referansları ve iletişimi çok dilli bir sitede topladık. Temizlik, bakım, tadilat ve teknik hizmet firmaları için aynı düzeni iş talebi, planlama ve yerel aramayla birlikte kuruyoruz.",
+      "bullets": {
+        "1": "Web Tasarım — All Pro Cyprus'ta olduğu gibi her hizmet kendi sayfasını alır; kapsamı, süreci ve iletişim adımı net yazılır.",
+        "2": "WhatsApp & Chatbot — müşteri hizmeti seçer, konumunu ve fotoğrafını gönderir; ekip keşfe gitmeden işi anlar.",
+        "3": "Otomasyon — gelen talep listeye düşer, ekibe atanır, müşteriye randevu hatırlatması gider.",
+        "4": "SEO & GEO — hizmet ve bölge birlikte anlatılır; çevrenizde arayan kişi doğru sayfaya iner.",
+        "5": "Google Ads — acil ihtiyacı olan ve o an arayan kişiye, yalnız hizmet verdiğiniz bölgede görünen kampanyalar kurarız."
+      },
+      "painTitle": "Hizmet firmalarında en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Hangi işleri yaptığınız sitede tek tek yazmıyor; müşteri aradığı hizmeti bulamadan çıkıyor.",
+        "2": "Talepler telefon, WhatsApp ve sosyal medyadan ayrı ayrı geliyor; yoğun günde biri mutlaka unutuluyor.",
+        "3": "Fiyat vermek için her seferinde aynı sorular soruluyor; işin ne olduğu ancak yerine gidince anlaşılıyor."
+      },
+      "ctaText": "Hizmetlerinizi ve gelen talepleri düzene sokalım; en çok hangi işi yaptığınızı bize yazın.",
+      "detail": {
+        "1": "Hizmet firması seçen kişi genelde acelesi olan kişidir. Üç şeye bakar: bu işi yapıyor musunuz, benim bölgeme geliyor musunuz, size nasıl ulaşırım. Siteyi bu üç sorunun cevabı ilk ekranda duracak biçimde kuruyoruz. Uzun tanıtım yazıları yerine kısa hizmet sayfaları ve tek dokunuşla ulaşılan bir iletişim adımı koyuyoruz.",
+        "2": "All Pro Cyprus, birden fazla hizmet alanı olan bir firma. Kurduğumuz site hizmet detaylarını, referansları ve iletişim bilgilerini bir arada sunuyor; çok dilli yapısıyla hem yerli hem yabancı müşteriye sesleniyor. Hizmet sayısı arttıkça sayfaların karışmaması için yapıyı baştan yeni hizmet eklenebilecek şekilde planlıyoruz.",
+        "3": "Site tek başına yeterli değil; gelen talebin takip edilmesi de gerekir. İhtiyaca göre basit bir talep listesiyle başlar, ekip atama, randevu ve hatırlatmayı sonradan ekleriz. Bu sayede hangi işin beklediği, hangisinin tamamlandığı ofisteki herkes için görünür olur ve müşteri aynı bilgiyi ikinci kez anlatmaz."
+      }
+    },
+    "media": {
+      "short": "Medya ve Eğlence",
+      "title": "Medya ve Eğlence için Dijital Çözümler",
+      "metaTitle": "Medya ve Eğlence için Dijital Çözümler | Piton",
+      "metaDescription": "Radyo, yayıncı, etkinlik ve oyun ekipleri için canlı yayın entegrasyonu, içerik platformu ve tarayıcıda çalışan etkileşimli 3D deneyimler geliştiriyoruz.",
+      "intro": "Medya ve eğlencede site, içeriğin kendisi kadar iyi olmak zorunda: yayın kesilmemeli, sayfa oyalanmadan açılmalı, ziyaretçinin dönmek için bir nedeni olmalı. Radyo Juke için özel kodlanmış canlı yayın akışı kurduk; kendi ürünümüz Marisland ile tarayıcıda gezilen yaşayan bir 3D dünya geliştirdik.",
+      "bullets": {
+        "1": "Web Uygulama — Radyo Juke'ta olduğu gibi canlı yayın, program rehberi ve dinleyici etkileşimi tek platformda çalışır.",
+        "2": "Etkileşimli 3D — Marisland'de kullandığımız teknikle, uygulama indirmeden tarayıcıda gezilen sahneler ve küçük oyunlar kurarız.",
+        "3": "Web Tasarım — sanatçı, program, etkinlik ve bölüm sayfaları içerik eklendikçe dağılmayan bir düzende tasarlanır.",
+        "4": "SEO & GEO — program ve bölüm sayfaları aramada tek tek bulunabilir; içerik yalnız sosyal medya akışında kaybolmaz.",
+        "5": "Bakım & Destek — yayın saatinde sorun çıkmaması için izleme, güncelleme ve hızlı müdahale düzeni kurarız."
+      },
+      "painTitle": "Medya ve eğlence tarafında en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Yayın sosyal medyada dağınık duruyor; izleyicinin her gün döneceği tek bir adres yok.",
+        "2": "Hazır yayın eklentisi sayfayı yavaşlatıyor, telefonda da sorunsuz çalışmıyor.",
+        "3": "Kampanya ya da lansman sayfası bir kez bakılıp geçiliyor; ziyaretçiyi içeride tutacak bir şey yok."
+      },
+      "ctaText": "Yayınınızı ya da fikrinizi ziyaretçinin döneceği bir yere taşıyalım; ne anlatmak istediğinizi bize yazın.",
+      "detail": {
+        "1": "Bu alanda iki ayrı ihtiyaç görüyoruz. İlki süreklilik: radyo, podcast ve yayın platformlarında ziyaretçi her gün gelir ve sistemin her gün çalışması gerekir. İkincisi etki: lansman, sergi ya da oyun gibi işlerde ziyaretçi bir kez gelir ve aklında kalması gerekir. Projeye hangisine ihtiyacınız olduğunu konuşarak başlıyoruz.",
+        "2": "Radyo Juke'ta canlı yayın akışını hazır bir çözümle değil, özel entegrasyonla kurduk; program rehberi ve dinleyici etkileşimi aynı platformda, telefonda ve bilgisayarda çalışıyor. Marisland ise kendi ürünümüz: yedi ada, canlılar, hava ve gece gündüz döngüsü tamamen kodla üretiliyor. Ziyaretçi araziyi kendisi şekillendirip adasını linkle paylaşabiliyor.",
+        "3": "Etkileyici bir sahne telefonda takılıyorsa işe yaramaz. Bu yüzden görüntü kalitesini cihaza göre ayarlıyor, ağır parçaları sonradan yüklüyor, 3D açılmasa da içeriğin okunabildiğinden emin oluyoruz. Yayın tarafında da aynı titizlik geçerli: önce kesintisiz çalışan sade bir yapı, sonra üstüne eklenen etkileşim."
+      }
+    },
+    "car-rental": {
+      "short": "Araç Kiralama",
+      "title": "Araç Kiralama Firmaları için Dijital Çözümler",
+      "metaTitle": "Araç Kiralama için Dijital Çözümler | Piton",
+      "metaDescription": "Araç kiralama firmaları için çok dilli site, online rezervasyon, müsaitlik takibi ve WhatsApp'tan talep akışı: havalimanından teslime tek düzen.",
+      "intro": "Araç kiralamada müşteri tarih, araç ve fiyatı aynı anda görmek ister. Bu üçünü tek ekranda toplayan, birkaç dilde çalışan rezervasyon siteleri kuruyoruz. Araç kiralama alanında henüz tamamlanmış bir projemiz yok; ama online rezervasyon ve fiyat hesaplama deneyimimizi Jet Transfer Cyprus'ta aynı turist kitlesi için kullandık.",
+      "bullets": {
+        "1": "Web Uygulama — müşteri tarih ve teslim yerini seçer, uygun araçları ve toplam tutarı görür, talebini gönderir.",
+        "2": "Web Tasarım — araç sınıfları, dahil olanlar, depozito ve sigorta koşulları gizlenmeden, okunur biçimde anlatılır.",
+        "3": "WhatsApp & Chatbot — site dışından gelen talepler de aynı bilgilerle toplanır, eksik tarih ya da uçuş bilgisi kalmaz.",
+        "4": "Google Ads — varış noktası ve tarih arayan kişiye, kendi dilinde görünen kampanyalar kurarız.",
+        "5": "SEO & GEO — havalimanı, şehir ve araç sınıfı aramalarına cevap veren, her dilde ayrı yazılmış sayfalar hazırlarız."
+      },
+      "painTitle": "Araç kiralamada en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Araç müsaitliği telefonla soruluyor; mesai dışında gelen talep cevapsız kalıyor.",
+        "2": "Aynı araç iki kişiye söz veriliyor, çünkü takvim bir defterde ya da tek kişinin telefonunda duruyor.",
+        "3": "Site tek dilli ve koşullar belirsiz; yabancı müşteri emin olamadığı için büyük platforma dönüyor."
+      },
+      "ctaText": "Rezervasyonu telefondan siteye taşıyalım; kaç aracınız olduğunu ve bugün nasıl takip ettiğinizi bize yazın.",
+      "detail": {
+        "1": "Araç kiralama alanında yayında bir referansımız olmadığını açıkça söylüyoruz. Buna en yakın işimiz Jet Transfer Cyprus: havalimanı transferi için online rezervasyon, fiyat hesaplama, WhatsApp bağlantısı ve çok dilli yapı kurduk. Tarih, konum, araç ve fiyat akışı kiralamada da aynı; üstüne müsaitlik takvimi ve teslim iade adımları ekleniyor.",
+        "2": "Başlarken bütün filoyu sisteme taşımak gerekmez. İlk sürümde araç sınıfları, tarih seçimi ve talep formu yeterlidir; onayı siz verirsiniz. Düzen oturunca gerçek zamanlı müsaitlik, ön ödeme ve teslim formu eklenir. Böylece çalışan bir siteye kısa sürede kavuşur, karmaşık kısımları gerçek kullanıma bakarak kurarsınız.",
+        "3": "Yabancı müşteri için güven, ayrıntıda saklı. Depozito, yakıt kuralı, yaş sınırı ve sigorta kapsamı baştan yazılıysa kişi sormadan karar verebilir. Bu bilgileri her dilde aynı netlikte sunuyor, rezervasyon sonrası teslim noktasını ve iletişim numarasını tek mesajda topluyoruz."
+      }
+    },
+    "law": {
+      "short": "Hukuk Büroları",
+      "title": "Hukuk Büroları için Dijital Çözümler",
+      "metaTitle": "Hukuk Büroları için Dijital Çözümler | Piton",
+      "metaDescription": "Hukuk büroları için reklam yasağı kurallarını gözeten sade web sitesi, dosya ve süre takibi, belge otomasyonu ve düzenli bakım çözümleri sunuyoruz.",
+      "intro": "Hukuk bürosunun sitesi diğer işletmelerinkine benzemez: Türkiye'de Reklam Yasağı Yönetmeliği hangi bilginin yer alabileceğini sınırlıyor. Bu sınırları gözeten sade bir site ve büro içindeki dosya, süre ve belge işini kolaylaştıran sistemler kuruyoruz. Hukuk alanında henüz tamamlanmış bir projemiz yok; bunu baştan söylüyoruz.",
+      "bullets": {
+        "1": "Web Tasarım — avukatlar, iletişim bilgileri, bildikleri diller ve çalışma alanları sade biçimde yer alır; referans listesi ve övgü içeren ifade kullanılmaz.",
+        "2": "Özel Yazılım — dosya, taraf, duruşma ve görev kayıtları büronuzun düzenine göre tek yerde toplanır.",
+        "3": "Otomasyon — yaklaşan süre ve duruşmalar için hatırlatma hazırlanır, sık kullanılan belgeler şablondan doldurulur.",
+        "4": "Yetki ve gizlilik — her dosyayı kimin görebileceği baştan belirlenir, erişimler kayıt altında tutulur.",
+        "5": "Bakım & Destek — güncelleme, yedek ve güvenlik takibi düzenli yapılır; büronun bununla uğraşması gerekmez."
+      },
+      "painTitle": "Hukuk bürolarında en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Çalışma alanları sitede anlatılmıyor; danışan doğru büroya geldiğinden emin olamıyor.",
+        "2": "Süre ve duruşma takibi kişisel ajandalarda duruyor; dosyayı devralan kişi geçmişi tek tek soruyor.",
+        "3": "Site başka işletmeler için hazırlanmış bir şablondan çıkmış; müvekkil yorumu ve slogan gibi kurala takılabilecek bölümler taşıyor."
+      },
+      "ctaText": "Büronuza uygun, kuralları gözeten bir düzen kuralım; bugün en çok neyin zaman aldığını bize yazın.",
+      "detail": {
+        "1": "Türkiye Barolar Birliği Reklam Yasağı Yönetmeliği, avukatların çevrimiçi reklam vermesini, arama motorunda öne çıkmaya yönelik yöntemleri ve sitede müvekkil bilgisi paylaşılmasını yasaklıyor. Bu yüzden hukuk bürolarına reklam ya da arama sıralaması hizmeti önermiyoruz. Yayından önce sayfaları kendi baronuzun görüşüyle kontrol etmenizi de tavsiye ederiz.",
+        "2": "Hukuk alanında bir referansımız yok, ama takip ve hatırlatma sistemlerinde deneyimliyiz. Kendi ürünümüz Ödeme Takip Botu yaklaşan vadeleri izliyor, otomatik hatırlatma gönderiyor ve tamamlanmış kayıtların yanlışlıkla değişmesini engelliyor. Süre ve duruşma takibinde de aynı titizlik gerekir; hatırlatma, avukatın kendi kontrolünün yerine geçmez, onu destekler.",
+        "3": "Büro sistemlerinde en önemli konu gizlilik. Verinin nerede duracağını, kimin hangi dosyayı açabileceğini ve yedeğin nasıl alınacağını ilk görüşmede konuşuyoruz. Tek bir ihtiyaçla başlamayı öneriyoruz: önce süre takibi ya da belge şablonu, ekip alıştıktan sonra dosya yönetimi."
       }
     }
   },

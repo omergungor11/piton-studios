@@ -1494,6 +1494,26 @@
         "outcome": "The result is a live four-page concept site: a strong hero, a scroll scene that explains the product layer by layer, and direct access to the menu. It shows our approach to building lightweight but memorable websites for restaurants, cafés and local businesses. Scene and menu imagery is representative and was generated with AI for this concept; the brand and logo belong to their respective owner."
       },
       "kind": "Web Design · Restaurant"
+    },
+    "marisland": {
+      "title": "Marisland",
+      "kind": "Web App · Interactive 3D",
+      "summary": "A living 3D archipelago in the browser, generated entirely in code.",
+      "body": [
+        "Marisland is a world of seven islands we built with three.js that opens right in the browser. Everything from terrain and buildings to textures and creatures is generated in code, with no ready-made 3D models or images. From afar you see the silhouettes of the islands; as you zoom in, villages, boats, villagers, sheep and crabs on the beach come into view.",
+        "Day turns to night, the weather changes and lanterns light up one by one in the evening. Visitors can change the time and weather, shape the terrain with a brush and share their island with a link. Visual quality adapts to the device, and on phones the world is explored by touch. Built as our own product, Marisland is live as a public demo."
+      ],
+      "role": "Product / Development"
+    },
+    "tradeium": {
+      "title": "Tradeium",
+      "kind": "Desktop App · Finance",
+      "summary": "A trading research terminal that brings live market data, technical indicators and AI analysts onto one screen.",
+      "body": [
+        "Tradeium is a desktop trading research terminal we are building for our own use. A background service written in Rust takes the live price feed from the exchange, fills gaps in the data by itself, calculates technical indicators and marks signals. In the desktop interface, charts, the watchlist and the status of running services sit side by side.",
+        "AI analysts comment on the market, but no comment turns directly into an order: every plan first passes a risk check with fixed rules, and a single button stops everything. The system runs on virtual money and is still in development. It is not investment advice or a product for sale; it is our work on combining live data, risk rules and AI in one product."
+      ],
+      "role": "Product / Development"
     }
   },
   "areas": {
@@ -4337,13 +4357,14 @@
   },
   "sectorItems": {
     "finance": {
+      "short": "Finance",
       "title": "Digital Solutions for Finance",
       "metaTitle": "Digital Solutions for Finance | Piton",
       "metaDescription": "Live-data websites, payment-tracking automation and data reporting for exchange offices, crypto centers and finance companies — end-to-end solutions.",
-      "intro": "In finance, digital needs are built on trust and up-to-date information: a site showing live rates, a system that automates payment tracking, and infrastructure that reports data correctly all work together. We combine the live-data sites built for Halas Exchange and Arslan Coin Center with the automation experience behind our own products, Ödeme Takip Botu and Holly Trader.",
+      "intro": "In finance, digital needs are built on trust and up-to-date information: a site showing live rates, a system that automates payment tracking, and infrastructure that reports data correctly all work together. We combine the live-data sites built for Halas Exchange and Arslan Coin Center with the automation experience behind our own products, Ödeme Takip Botu, Holly Trader and Tradeium.",
       "bullets": {
         "1": "Web Design — trust-building, multilingual finance sites with live rate information and branch details, as we built for Halas Exchange and Arslan Coin Center.",
-        "2": "Web App / Live Data — bringing the market-data collection, processing and reporting flow we built for our Holly Trader prototype into your site or panel.",
+        "2": "Web App / Live Data — bringing the market-data collection, processing and reporting flow we built for Holly Trader and Tradeium into your site or panel.",
         "3": "Automation — tying installment, due-date and collection tracking to automatic reminders, as we built for our own Ödeme Takip Botu.",
         "4": "WhatsApp & Chatbot — a WhatsApp flow that automatically answers current-rate or service questions.",
         "5": "SEO & Data Compliance — multilingual content and local SEO to reach local and foreign customers alike, with data storage and KVKK/GDPR compliance considered from the start."
@@ -4357,11 +4378,12 @@
       "ctaText": "Tell us about your finance site or automation need — let's plan it together.",
       "detail": {
         "1": "In finance, the website is where trust is tested first; people size up a business before entrusting it with their money. A site that pairs live data with transparent corporate information stops being a 'call for the current price' screen and becomes a tool customers return to throughout the day — turning visitors into customers without routing them through phone calls first. Alongside that, recurring work like payment and due-date tracking can be made systematic through automation: an overdue collection that slips through a manual spreadsheet doesn't slip through an automatic reminder.",
-        "2": "For Halas Exchange we combined live rate information with branch locations and corporate content in one experience; for Arslan Coin Center we delivered a site that presents crypto trading with an emphasis on transparency. On our own side, we built the market-data collection, processing and reporting flow end to end for our Holly Trader prototype, and developed Ödeme Takip Botu, an internal tool that tracks installment, check and cash payment due dates and sends automatic Telegram reminders — experience we bring into finance projects that need live data and automation.",
+        "2": "For Halas Exchange we combined live rate information with branch locations and corporate content in one experience; for Arslan Coin Center we delivered a site that presents crypto trading with an emphasis on transparency. On our own side, we built the market-data collection, processing and reporting flow end to end for our Holly Trader prototype; in Tradeium we brought the live price feed, technical indicators and AI analysts onto one desktop screen under fixed risk rules, running on virtual money and still in development; and we developed Ödeme Takip Botu, an internal tool that tracks installment, check and cash payment due dates and sends automatic Telegram reminders — experience we bring into finance projects that need live data and automation.",
         "3": "The outcome framework rests on clarity, findability and security. Turkish, English and Russian content reaches local and foreign customers at once; local SEO drives classic search visibility while GEO does the same for AI-driven search. A WhatsApp flow that automatically answers rate or service questions keeps visitors informed without a phone call. Automated payment and due-date tracking frees up the team's time, and data storage and KVKK/GDPR compliance are built into the project from day one — the result is a system that builds customer trust while cutting the manual work behind the scenes."
       }
     },
     "e-commerce": {
+      "short": "E-Commerce",
       "title": "Digital Solutions for E-Commerce",
       "metaTitle": "Digital Solutions for E-Commerce | Piton",
       "metaDescription": "Payment integration, stock and shipping automation, Google & Meta ad management and SEO — the approach that drove 30% growth for Ambalaj Cini.",
@@ -4387,6 +4409,7 @@
       }
     },
     "corporate": {
+      "short": "Corporate",
       "title": "Digital Solutions for Corporate Businesses",
       "metaTitle": "Digital Solutions for Corporate Businesses | Piton",
       "metaDescription": "From a corporate website to custom software, ERP/CRM and automation — we design and build every digital system a growing company needs, under one roof.",
@@ -4412,6 +4435,7 @@
       }
     },
     "real-estate": {
+      "short": "Real Estate",
       "title": "Digital Solutions for Real Estate",
       "metaTitle": "Digital Solutions for Real Estate | Piton",
       "metaDescription": "Custom listing platforms, multi-portal sync, corporate sites and SEO for real estate agencies and investment firms — end-to-end digital solutions.",
@@ -4437,6 +4461,7 @@
       }
     },
     "transportation": {
+      "short": "Transport & Transfer",
       "title": "Digital Solutions for Transportation",
       "metaTitle": "Digital Solutions for Transportation | Piton",
       "metaDescription": "Booking-ready websites, WhatsApp integration, route automation and local SEO for taxi and transfer companies — end-to-end digital solutions, delivered.",
@@ -4462,6 +4487,7 @@
       }
     },
     "restaurant": {
+      "short": "Restaurants & Cafes",
       "title": "Digital Solutions for Restaurants & Cafés",
       "metaTitle": "Digital Solutions for Restaurants & Cafés | Piton",
       "metaDescription": "We build the full digital toolkit for restaurants and cafés — online ordering, automation, WhatsApp reservations and local SEO, not just a website.",
@@ -4487,6 +4513,7 @@
       }
     },
     "tourism": {
+      "short": "Tourism & Hotels",
       "title": "Digital Solutions for Tourism & Hospitality",
       "metaTitle": "Digital Solutions for Tourism & Hospitality | Piton",
       "metaDescription": "From gallery-led hotel sites to WhatsApp-integrated transfer bookings and multilingual SEO, we build the full digital stack for tourism businesses.",
@@ -4512,6 +4539,7 @@
       }
     },
     "health": {
+      "short": "Health & Clinics",
       "title": "Digital Solutions for Healthcare & Clinics",
       "metaTitle": "Digital Solutions for Healthcare & Clinics | Piton",
       "metaDescription": "For clinics and healthcare providers we design trust-building sites, appointment flows, WhatsApp reminders and multilingual SEO — not just a homepage.",
@@ -4537,6 +4565,7 @@
       }
     },
     "construction": {
+      "short": "Construction",
       "title": "Digital Solutions for Construction & Architecture",
       "metaTitle": "Digital Solutions for Construction Firms | Piton",
       "metaDescription": "From project galleries to e-commerce, ERP & CRM and local SEO, we build trust-focused digital solutions for construction firms and architecture studios.",
@@ -4562,6 +4591,7 @@
       }
     },
     "education": {
+      "short": "Education",
       "title": "Digital Solutions for Education Providers",
       "metaTitle": "Digital Solutions for Education Providers | Piton",
       "metaDescription": "We build online application systems, automation, WhatsApp notifications, an AI assistant and SEO for schools, course centers and training providers.",
@@ -4587,6 +4617,7 @@
       }
     },
     "beauty": {
+      "short": "Beauty & Hair",
       "title": "Digital Solutions for Beauty Salons",
       "metaTitle": "Digital Solutions for Beauty Salons | Piton",
       "metaDescription": "We build appointment-focused websites, WhatsApp booking automation, no-show reminders and local SEO for beauty salons, hairdressers and spas.",
@@ -4612,6 +4643,7 @@
       }
     },
     "engineering": {
+      "short": "Engineering",
       "title": "Digital Solutions for Engineering Firms",
       "metaTitle": "Digital Solutions for Engineering Firms | Piton",
       "metaDescription": "We build end-to-end digital solutions for engineering and technical consultancy firms: corporate sites, custom software, automation, AI assistants and SEO.",
@@ -4637,6 +4669,7 @@
       }
     },
     "industry": {
+      "short": "Manufacturing",
       "title": "Digital Solutions for Industry & Manufacturing",
       "metaTitle": "Industry & Manufacturing Solutions | Piton",
       "metaDescription": "We build corporate sites, ERP & CRM, B2B dealer portals, automation and SEO for factories, producers and industrial suppliers — end-to-end digital solutions.",
@@ -4659,6 +4692,162 @@
         "1": "Digitization in industrial and manufacturing firms usually breaks down on two fronts: on the outward-facing side, the site doesn't explain the product catalog and production capacity to B2B buyers; on the inward-facing side, accounts, stock and production data stay scattered across different spreadsheets. These two sides need to be built together, not separately: a dealer or buyer should find what they need on the site, and once they place an order, that data should flow straight into your stock and production plan. We built exactly this combination for furniture manufacturers with FurCRM and for a packaging supplier with Ambalaj Cini.",
         "2": "Our approach is to connect the corporate site to the system behind it. In FurCRM we brought product & variant management, accounts & finance tracking, the quote-order-invoice flow and dealer management together in one panel, covering a furniture manufacturer's entire operation with production tracking and reporting modules. In Ambalaj Cini we connected the storefront to a full back-office covering stock, shipping, invoicing and accounting — it's been running since 2022. As with BT Elevator, on the corporate side we use a multilingual structure and technical SEO to reach B2B buyers and international partners in their own language.",
         "3": "What you should expect from a well-built industrial foundation is a single data flow from production to dealer: a dealer orders on the site or portal, the data flows straight into stock and production planning, and nothing gets entered twice. Automation takes over order, stock and shipment notifications, while the corporate site builds the trust a B2B buyer needs before requesting a quote — at a glance, before the first call. The result is a system that looks professional to the outside world, cuts your dependency on spreadsheets and scattered tables on the inside, and can grow with new dealers and product lines as your company does."
+      }
+    },
+    "insurance": {
+      "short": "Insurance",
+      "title": "Digital Solutions for Insurance Agencies",
+      "metaTitle": "Digital Solutions for Insurance Agencies | Piton",
+      "metaDescription": "Websites with quote forms, WhatsApp quote requests, policy renewal reminders and client tracking for insurance agencies, all from one team.",
+      "intro": "An insurance agency's website has two jobs: explain the products clearly and get every quote request to you. For Alp Sigorta we built a corporate site with a service catalog, a quote form and information pages. We extend the same approach with quote requests over WhatsApp, renewal reminders and client tracking.",
+      "bullets": {
+        "1": "Web Design — as we did for Alp Sigorta, each insurance product gets its own clear page, with the quote form right inside it.",
+        "2": "WhatsApp & Chatbot — the client picks the type of insurance and enters the details needed; a complete request reaches your agent.",
+        "3": "Automation — reminders are prepared from policy end dates, so renewals no longer depend on memory or a calendar note.",
+        "4": "ERP & CRM — clients, policies, quotes and conversation history sit on one screen; whoever takes over a file can see its past.",
+        "5": "SEO & GEO — product pages and frequently asked questions are built to answer what people actually search for."
+      },
+      "painTitle": "The most common problems we see at insurance agencies",
+      "painPoints": {
+        "1": "Clients who want a quote can't find the form, and when nobody answers the phone they write to another agency.",
+        "2": "Policy end dates are tracked in Excel or a diary; a missed renewal turns into a lost client.",
+        "3": "The site lists product names but not what they cover, so the same questions are answered by phone every day."
+      },
+      "ctaText": "Let's bring your quote requests into one place; tell us how your agency works today.",
+      "detail": {
+        "1": "Insurance is something people compare before deciding. A visitor looks at several agencies at once and usually continues with the first one that gives a clear answer. That is why we treat the site as a tool that starts a quote request, not as a brochure: short explanations, a visible quote step, and a request that reaches the right person straight away.",
+        "2": "For Alp Sigorta we developed a corporate site that presents its insurance services, with the service catalog, quote form and client information pages in one structure. We also have experience with reminders: our own product, Ödeme Takip Botu, watches upcoming due dates and sends automatic reminders over Telegram. Tracking policy renewals follows the same logic.",
+        "3": "Wherever you collect client information, we ask only for what is needed: no unnecessary ID details in the form, a privacy notice in plain sight, and an early conversation about where the data is kept. Your team doesn't type the same information twice, clients don't wait on the phone to explain what they need, and renewals come up when they are due."
+      }
+    },
+    "logistics": {
+      "short": "Logistics & Fleet",
+      "title": "Digital Solutions for Logistics and Fleets",
+      "metaTitle": "Digital Solutions for Logistics and Fleets | Piton",
+      "metaDescription": "Automatic reports from GPS data, route control, operations panels and customer updates for logistics companies and vehicle fleets.",
+      "intro": "In a fleet the data usually exists already: the tracking system records every movement, but the record never becomes a report. In our Minibus Route Control project we built a system that turns Excel data from a GPS program into per-line control reports. We adapt the same approach to logistics, shuttle and delivery fleets.",
+      "bullets": {
+        "1": "Automation — data from your tracking program is read, checked against your rules and turned into a report by itself.",
+        "2": "Data Engineering — records from different devices and files are collected in one format, so questions about the past can be answered.",
+        "3": "Custom Software — if your trips, vehicles, drivers and deliveries don't fit an off-the-shelf package, we write an operations system around the way you work.",
+        "4": "Web App — planners, field staff and management look at the same screen, each with their own access; nobody has to call to ask for status.",
+        "5": "Web Design — a site that explains your service areas, vehicle types and quote process, and sends requests straight to your team."
+      },
+      "painTitle": "The most common problems we see in logistics and fleets",
+      "painPoints": {
+        "1": "The vehicle tracking data is there but nobody reads it; route checks are done by hand in Excel.",
+        "2": "The trip plan travels through message groups, and you only find out which version is final by asking.",
+        "3": "Customers call to find out where their load is, and the office calls the driver for the same answer."
+      },
+      "ctaText": "Let's turn the tracking data you already have into a useful report; tell us how you check it today.",
+      "detail": {
+        "1": "In fleet management the real loss is often not in the vehicle but in information passing from hand to hand. The tracking program records, someone downloads the file, someone else goes through it line by line, and the result is sent as a message. Our first job is to find which link in that chain repeats every day, and to start there.",
+        "2": "In the Minibus Route Control project we developed a web app that checks whether a city's lines run on time. Excel data from the GPS program is processed and a control report is produced for each line, turning hours of manual checking into minutes. The most practical part of this approach is that you can start with the file your current devices already produce, without replacing them.",
+        "3": "We suggest starting with one small report and growing it as it proves useful. The first step automates a single report; trip planning, driver notifications or customer updates come later. The team doesn't have to give up its routine in one day, and you see what each step brings before moving on."
+      }
+    },
+    "service-companies": {
+      "short": "Service Companies",
+      "title": "Digital Solutions for Service Companies",
+      "metaTitle": "Digital Solutions for Service Companies | Piton",
+      "metaDescription": "Service pages, job requests over WhatsApp, appointment tracking and local search visibility for cleaning, maintenance, renovation and technical service firms.",
+      "intro": "For companies that offer several services, the biggest problem is showing at a glance what they do. For All Pro Cyprus we brought service details, references and contact information together on a multilingual site. We build the same order for cleaning, maintenance, renovation and technical service firms, together with job requests, planning and local search.",
+      "bullets": {
+        "1": "Web Design — as with All Pro Cyprus, each service gets its own page with a clear scope, process and contact step.",
+        "2": "WhatsApp & Chatbot — the client picks a service and sends a location and a photo; your team understands the job before visiting.",
+        "3": "Automation — incoming requests land in a list, are assigned to the team, and the client gets an appointment reminder.",
+        "4": "SEO & GEO — services and areas are explained together, so people searching nearby land on the right page.",
+        "5": "Google Ads — campaigns that appear only in the area you serve, to people who need help and are searching right now."
+      },
+      "painTitle": "The most common problems we see at service companies",
+      "painPoints": {
+        "1": "The site doesn't list the jobs you do one by one, so clients leave without finding the service they need.",
+        "2": "Requests arrive separately by phone, WhatsApp and social media; on a busy day one of them is always forgotten.",
+        "3": "The same questions are asked every time a price is needed, and the real job only becomes clear on site."
+      },
+      "ctaText": "Let's put your services and incoming requests in order; tell us which job you do most.",
+      "detail": {
+        "1": "People choosing a service company are usually in a hurry. They check three things: do you do this job, do you come to my area, and how do I reach you. We build the site so that the answers are on the first screen. Instead of long introductions there are short service pages and a contact step one tap away.",
+        "2": "All Pro Cyprus is a company with several lines of service. The site we built presents service details, references and contact information together, and its multilingual structure speaks to both local and international clients. We plan the structure so that new services can be added later without the pages becoming confusing.",
+        "3": "A site alone is not enough; the requests it brings also need to be followed up. Depending on your needs we start with a simple request list and add team assignment, appointments and reminders later. Everyone in the office can see which job is waiting and which one is done, and the client doesn't have to explain the same thing twice."
+      }
+    },
+    "media": {
+      "short": "Media & Entertainment",
+      "title": "Digital Solutions for Media and Entertainment",
+      "metaTitle": "Digital Solutions for Media & Entertainment | Piton",
+      "metaDescription": "Live streaming integration, content platforms and interactive 3D experiences in the browser for radio stations, publishers, events and game teams.",
+      "intro": "In media and entertainment the site has to be as good as the content itself: the stream must not drop, the page must open quickly, and visitors need a reason to come back. We built a custom-coded live stream for Radyo Juke, and with our own product Marisland we created a living 3D world you explore in the browser.",
+      "bullets": {
+        "1": "Web App — as with Radyo Juke, the live stream, program guide and listener interaction run on one platform.",
+        "2": "Interactive 3D — using the technique behind Marisland, we build scenes and small games that run in the browser with nothing to download.",
+        "3": "Web Design — artist, program, event and episode pages follow a layout that stays tidy as content grows.",
+        "4": "SEO & GEO — each program and episode page can be found in search, so content doesn't disappear in a social media feed.",
+        "5": "Maintenance & Support — monitoring, updates and quick response, so nothing goes wrong at broadcast time."
+      },
+      "painTitle": "The most common problems we see in media and entertainment",
+      "painPoints": {
+        "1": "The content is scattered across social media; there is no single address for the audience to return to every day.",
+        "2": "An off-the-shelf streaming plugin slows the page down and doesn't run properly on phones.",
+        "3": "A campaign or launch page is seen once and forgotten; nothing on it makes the visitor stay."
+      },
+      "ctaText": "Let's move your broadcast or idea to a place visitors return to; tell us what you want to say.",
+      "detail": {
+        "1": "We see two separate needs in this field. The first is continuity: on radio, podcast and streaming platforms visitors come every day, and the system has to work every day. The second is impact: for a launch, an exhibition or a game, visitors come once and it has to stay in their mind. We start a project by talking about which one you need.",
+        "2": "For Radyo Juke we built the live stream with a custom integration rather than an off-the-shelf solution; the program guide and listener interaction run on the same platform, on phones and computers. Marisland is our own product: seven islands, their creatures, the weather and the day and night cycle are generated entirely in code. Visitors can shape the terrain themselves and share their island with a link.",
+        "3": "An impressive scene is no use if it stutters on a phone. So we adapt visual quality to the device, load heavy parts later and make sure the content can be read even if 3D doesn't start. The same care applies to broadcasting: first a simple structure that runs without interruption, then interaction on top."
+      }
+    },
+    "car-rental": {
+      "short": "Car Rental",
+      "title": "Digital Solutions for Car Rental Companies",
+      "metaTitle": "Digital Solutions for Car Rental Companies | Piton",
+      "metaDescription": "Multilingual websites, online booking, availability tracking and WhatsApp requests for car rental companies, from the airport to the return.",
+      "intro": "In car rental, clients want to see the date, the car and the price at the same time. We build booking sites that bring all three onto one screen in several languages. We don't have a completed car rental project yet, but we used our online booking and price calculation experience for the same tourist audience on Jet Transfer Cyprus.",
+      "bullets": {
+        "1": "Web App — the client picks dates and a pick-up point, sees the available cars and the total price, and sends a request.",
+        "2": "Web Design — car classes, what is included, the deposit and insurance terms are explained openly and legibly.",
+        "3": "WhatsApp & Chatbot — requests from outside the site are collected with the same details, so no date or flight number is missing.",
+        "4": "Google Ads — campaigns shown in their own language to people searching by destination and date.",
+        "5": "SEO & GEO — pages written separately in each language that answer searches by airport, city and car class."
+      },
+      "painTitle": "The most common problems we see in car rental",
+      "painPoints": {
+        "1": "Availability is asked by phone, and requests that arrive after hours go unanswered.",
+        "2": "The same car is promised to two people because the calendar lives in a notebook or on one person's phone.",
+        "3": "The site is in one language and the terms are vague, so foreign clients go back to a big platform to be safe."
+      },
+      "ctaText": "Let's move bookings from the phone to your site; tell us how many cars you have and how you track them today.",
+      "detail": {
+        "1": "We say plainly that we have no live reference in car rental. Our closest work is Jet Transfer Cyprus: we built online booking, price calculation, a WhatsApp connection and a multilingual structure for airport transfers. The flow of date, location, vehicle and price is the same in rental; an availability calendar and pick-up and return steps are added on top.",
+        "2": "You don't have to move the whole fleet into a system on day one. In the first version, car classes, date selection and a request form are enough, and you give the approval yourself. Once that settles, live availability, prepayment and a handover form are added. You get a working site quickly and build the complex parts by looking at real use.",
+        "3": "For a foreign client, trust is in the details. If the deposit, fuel policy, age limit and insurance cover are written down from the start, people can decide without asking. We present this information with the same clarity in every language, and after booking we put the pick-up point and contact number into a single message."
+      }
+    },
+    "law": {
+      "short": "Law Firms",
+      "title": "Digital Solutions for Law Firms",
+      "metaTitle": "Digital Solutions for Law Firms | Piton",
+      "metaDescription": "Plain websites that respect lawyer advertising rules, case and deadline tracking, document automation and regular maintenance for law firms.",
+      "intro": "A law firm's website is not like other business sites: in Türkiye, the regulation banning lawyer advertising limits what it may contain. We build plain sites that respect those limits, and systems that make case, deadline and document work easier inside the office. We don't have a completed project for a law firm yet, and we say so from the start.",
+      "bullets": {
+        "1": "Web Design — lawyers, contact details, languages and areas of practice are presented plainly, with no client list and no self-praise.",
+        "2": "Custom Software — cases, parties, hearings and tasks are kept in one place, arranged the way your office works.",
+        "3": "Automation — reminders are prepared for upcoming deadlines and hearings, and frequently used documents are filled in from templates.",
+        "4": "Access and confidentiality — who can see each case is decided from the start, and access is logged.",
+        "5": "Maintenance & Support — updates, backups and security checks are done regularly, so the office doesn't have to deal with them."
+      },
+      "painTitle": "The most common problems we see at law firms",
+      "painPoints": {
+        "1": "Areas of practice aren't explained on the site, so people can't be sure they have come to the right office.",
+        "2": "Deadlines and hearings live in personal diaries, and whoever takes over a case has to ask about its history piece by piece.",
+        "3": "The site came from a template made for other businesses, with sections such as client reviews and slogans that may break the rules."
+      },
+      "ctaText": "Let's set up something that suits your office and respects the rules; tell us what takes the most time today.",
+      "detail": {
+        "1": "The Union of Turkish Bar Associations' regulation on the advertising ban prohibits lawyers from advertising online, from using methods meant to rank higher in search engines, and from sharing client information on their sites. For that reason we don't offer advertising or search ranking services to law firms in Türkiye. We also recommend checking the pages with your own bar association before publishing.",
+        "2": "We have no reference in the legal field, but we are experienced in tracking and reminder systems. Our own product, Ödeme Takip Botu, watches upcoming due dates, sends automatic reminders and prevents completed records from being changed by mistake. Tracking deadlines and hearings needs the same care; a reminder supports the lawyer's own check, it doesn't replace it.",
+        "3": "Confidentiality is the most important issue in office systems. In the first meeting we talk about where the data will be kept, who can open which case and how backups are made. We suggest starting with a single need: deadline tracking or document templates first, and case management once the team is used to it."
       }
     }
   },

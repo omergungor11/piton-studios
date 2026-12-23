@@ -1,0 +1,29 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B · Bağlantı şeması</title><link rel="stylesheet" href="ortak.css">
+<style>
+.giris{padding:clamp(28px,5vh,56px) var(--pad) clamp(28px,5vh,56px);display:grid;grid-template-columns:7fr 4fr;gap:32px;align-items:end}.giris h1{font-size:clamp(2.4rem,4.6vw,4.8rem)}
+.sema{position:relative;display:grid;grid-template-columns:auto 1fr auto;padding:0 var(--pad) 48px}
+.sema ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
+.sema button{display:block;min-height:44px;font-size:clamp(1.15rem,1.75vw,1.75rem);line-height:1.1;letter-spacing:-.025em;transition:opacity .3s,color .3s}
+#h{text-align:right}#h button{width:100%;text-align:right}
+.secili button{opacity:.28}.secili button.on{opacity:1}.secili #s button.on{color:var(--red)}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}path{fill:none;stroke:var(--ink);stroke-opacity:.17;stroke-width:1.5;transition:stroke-opacity .3s}
+.secili path{stroke-opacity:.05}path.on{stroke:var(--red);stroke-opacity:1!important;stroke-width:2.5;stroke-dasharray:1;animation:ciz .8s var(--out)}@keyframes ciz{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.sonuc{border-top:2px solid var(--rule);margin:0 var(--pad);padding:32px 0 14vh;display:grid;grid-template-columns:4fr 7fr;gap:clamp(24px,5vw,80px)}
+.sonuc h2{font-weight:400;font-size:clamp(1.8rem,3vw,3.2rem);letter-spacing:-.04em;line-height:1.05;margin:0 0 14px}.sonuc p{margin:0 0 22px;color:var(--muted)}
+.isler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:start}.isler img{aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;width:100%}.isler span{display:block;margin-top:8px}
+@media(max-width:860px){.giris,.sonuc{grid-template-columns:minmax(0,1fr)}.sema button{font-size:.98rem;max-width:38vw}#h button{max-width:none;width:36vw}.isler{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><body class="acik">
+<header class="ust"><b>Piton</b><nav><span>Projeler</span><span>Hizmetler</span><span class="on">Sektörler</span><span>Fiyatlar</span></nav></header>
+<section class="giris"><h1>Sektörünüze hangi hizmetler gerekiyor?</h1><p class="alt">Bir sektöre dokunun; birlikte çalışan hizmetler ve o alandaki işlerimiz görünsün. Hizmetten başlayıp sektöre de gidebilirsiniz.</p></section>
+<section class="sema" id="m"><svg id="v" aria-hidden="true"></svg><ul id="s"></ul><div></div><ul id="h"></ul></section>
+<section class="sonuc"><div><h2 id="t"></h2><p id="p"></p><a class="cam" href="#">Sektör sayfasını aç</a></div><div class="isler" id="w"></div></section>
+<script src="veri.js"></script><script>
+const HK=Object.keys(HIZMET);let sec={t:'s',k:'real-estate'};
+s.innerHTML=SEKTOR.map(x=>`<li><button data-t="s" data-k="${x.slug}">${x.ad}</button></li>`).join('');h.innerHTML=HK.map(k=>`<li><button data-t="h" data-k="${k}">${HIZMET[k]}</button></li>`).join('');
+const B=(t,k)=>m.querySelector(`button[data-t="${t}"][data-k="${k}"]`);
+function ciz(){const r=m.getBoundingClientRect();v.innerHTML='';for(const x of SEKTOR)for(const k of x.hizmet){const a=B('s',x.slug).getBoundingClientRect(),b=B('h',k).getBoundingClientRect(),R=document.createRange();R.selectNodeContents(B('s',x.slug));const q=document.createRange();q.selectNodeContents(B('h',k));const x1=R.getBoundingClientRect().right-r.left+12,x2=q.getBoundingClientRect().left-r.left-12,y1=a.top-r.top+Math.min(a.height,R.getBoundingClientRect().height)/2,y2=b.top-r.top+Math.min(b.height,q.getBoundingClientRect().height)/2,c=(x2-x1)*.5,p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${x1} ${y1}C${x1+c} ${y1} ${x2-c} ${y2} ${x2} ${y2}`);p.setAttribute('pathLength',1);p.dataset.s=x.slug;p.dataset.h=k;v.append(p)}goster()}
+function goster(){m.classList.add('secili');m.querySelectorAll('path').forEach(p=>p.classList.toggle('on',p.dataset[sec.t]==sec.k));m.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==sec.t?b.dataset.k==sec.k:!!v.querySelector(`path.on[data-${b.dataset.t}="${b.dataset.k}"]`)));
+if(sec.t=='s'){const x=SEKTOR.find(x=>x.slug==sec.k),i=x.isler.filter(i=>i.img).slice(0,3);t.textContent=x.ad;p.textContent=x.sorun[0];w.innerHTML=i.length?i.map(i=>`<div><img alt="" src="../../../public/v2/images/river/${i.slug}.webp"><span>${i.ad}</span></div>`).join(''):`<p style="grid-column:1/-1;font-size:1.3rem;color:var(--ink)">${x.cozum.join('<br>')}</p>`}}
+m.addEventListener('click',e=>{const b=e.target.closest('button');if(b){sec={t:b.dataset.t,k:b.dataset.k};goster()}});m.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&e.pointerType=='mouse'&&b.dataset.k!=sec.k){sec={t:b.dataset.t,k:b.dataset.k};goster()}});
+document.fonts.ready.then(ciz);addEventListener('resize',ciz);
+</script></html>

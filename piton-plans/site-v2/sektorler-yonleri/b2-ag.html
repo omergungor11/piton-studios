@@ -1,0 +1,48 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B · Bağlantı şeması, görselli</title><link rel="stylesheet" href="ortak.css">
+<style>
+body{--sat:clamp(25px,calc((100svh - 336px)/19),40px)}
+.ust{padding-block:18px}
+.giris{height:218px;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start}
+.giris h1{font-size:clamp(2.2rem,4vw,4.2rem);max-width:12ch;padding-top:14px}
+.panel{display:grid;grid-template-columns:290px 310px;gap:24px;align-items:start}
+.panel .m h2{font-weight:400;font-size:1.65rem;line-height:1.1;letter-spacing:-.03em;margin:0 0 8px}.panel .m p{margin:0 0 10px;color:var(--muted);font-size:1rem;line-height:1.42}.panel .m a{border-bottom:1px solid;padding-bottom:2px}
+.ekran{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#e9e9e9}
+.ekran>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;clip-path:polygon(0 100%,0 100%,0 100%);transition:clip-path .7s var(--out)}.ekran>.on{clip-path:polygon(0 -110%,0 100%,210% 100%)}
+.bos{background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;font-size:1.2rem;line-height:1.2;letter-spacing:-.02em}
+.sema{position:relative;display:flex;justify-content:space-between;margin:0 var(--pad);height:calc(var(--sat)*19);isolation:isolate}
+.sema ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.sema button{height:var(--sat);white-space:nowrap;font-size:clamp(1rem,calc(var(--sat)*.62),1.4rem);line-height:1;letter-spacing:-.02em;transition:color .25s;color:var(--muted)}
+#h button{width:100%;text-align:right}.sema button.on{color:var(--ink)}#s button.on.ana,#h button.on.ana{color:var(--red)}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}path{fill:none;stroke:var(--ink);stroke-opacity:.09;stroke-width:1.3}path.on{stroke:var(--red);stroke-opacity:1;stroke-width:2.5;stroke-dasharray:1;animation:ciz .7s var(--out)}@keyframes ciz{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.arka{position:absolute;inset:0;z-index:0;display:none}
+.arka .k{position:absolute;aspect-ratio:16/10;border-radius:14px;overflow:hidden;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .7s var(--out)}.arka .k.on{opacity:1;transform:none}.arka img{width:100%;height:100%;object-fit:cover;object-position:top}
+.arka .k:nth-child(3n+1){left:25%;top:20%;width:40%}.arka .k:nth-child(3n+2){left:55%;top:2%;width:24%}.arka .k:nth-child(3n){left:51%;top:64%;width:22%}
+.v2 .arka{display:block}.v2 .panel{grid-template-columns:340px}.v2 .panel .ekran{display:none}.v2 path:not(.on){stroke-opacity:.06}
+.sec{position:fixed;left:50%;top:6px;translate:-50%;z-index:9;display:flex;background:#121212;color:#fff;border-radius:99px;padding:4px}.sec button{min-height:44px;padding:0 18px;border-radius:99px}.sec .on{background:#fff;color:#121212}
+.tel{display:none}
+@media(max-width:860px){.giris{height:auto;display:block;padding-bottom:24px}.panel,.sema,.sec{display:none}.tel{display:block;list-style:none;margin:0;padding:0 var(--pad) 120px}
+.tel>li{border-top:2px solid var(--rule)}.tel>li>button{width:100%;min-height:56px;font-size:1.5rem;letter-spacing:-.03em}.tel .ac{display:none;padding-bottom:28px}.tel .on .ac{display:block}.tel .on>button{color:var(--red)}
+.tel p{margin:16px 0;color:var(--muted)}.dal{list-style:none;margin:0 0 20px 6px;padding:0;border-left:2px solid var(--red)}.dal li{position:relative;padding:7px 0 7px 34px;font-size:1.1rem}.dal li::before{content:"";position:absolute;left:-2px;top:0;width:26px;height:50%;border:solid var(--red);border-width:0 0 2px 2px;border-bottom-left-radius:14px}.dal li:last-child{margin-bottom:0}.dal li:last-child::after{content:"";position:absolute;left:-2px;top:calc(50% - 12px);bottom:0;width:2px;background:var(--bg)}.dal li:last-child::before{z-index:1}}
+</style><body class="acik">
+<header class="ust"><b>Piton</b><nav><span>Projeler</span><span>Hizmetler</span><span class="on">Sektörler</span><span>Fiyatlar</span></nav></header>
+<section class="giris"><h1>Sektörünüze hangi hizmetler gerekiyor?</h1><div class="panel"><div class="m" id="mt" aria-live="polite"></div><div class="ekran" id="e"></div></div></section>
+<section class="sema" id="m"><div class="arka" id="a"></div><svg id="v" aria-hidden="true"></svg><ul id="s"></ul><ul id="h"></ul></section><ul class="tel" id="tel"></ul>
+<div class="sec" id="y"><button data-v="v1">B1 · Sağ üstte</button><button data-v="v2">B2 · Arkada</button></div>
+<script src="veri.js"></script><script>
+const G=s=>`../../../public/v2/images/river/${s}.webp`,W=x=>x.isler.filter(i=>i.img).slice(0,3),HK=Object.keys(HIZMET),bul=k=>SEKTOR.find(x=>x.slug==k);
+SEKTOR.forEach(x=>W(x).forEach(i=>{new Image().src=G(i.slug)}));
+s.innerHTML=SEKTOR.map(x=>`<li><button data-t="s" data-k="${x.slug}">${x.ad}</button></li>`).join('');h.innerHTML=HK.map(k=>`<li><button data-t="h" data-k="${k}">${HIZMET[k]}</button></li>`).join('');
+const bos=x=>`<div class="bos">${(x.cozum.length?x.cozum:x.hizmet.slice(0,3).map(k=>HIZMET[k])).map(t=>`<span>${t}</span>`).join('')}</div>`;
+let sec={t:'s',k:'real-estate'},tur;
+function kare(x,n){const i=W(x)[n],d=document.createElement('div');d.innerHTML=i?`<img alt="${i.ad}" src="${G(i.slug)}">`:bos(x);const c=d.firstChild;e.append(c);c.getBoundingClientRect();c.classList.add('on');while(e.children.length>3)e.firstChild.remove()}
+function goster(){m.querySelectorAll('path').forEach(p=>p.classList.toggle('on',p.dataset[sec.t]==sec.k));m.querySelectorAll('button').forEach(b=>{const ana=b.dataset.t==sec.t&&b.dataset.k==sec.k;b.classList.toggle('ana',ana);b.classList.toggle('on',ana||(b.dataset.t!=sec.t&&!!v.querySelector(`path.on[data-${b.dataset.t}="${b.dataset.k}"]`)))});clearInterval(tur);
+if(sec.t=='s'){const x=bul(sec.k),i=W(x);mt.innerHTML=`<h2>${x.ad}</h2><p>${x.sorun[0]}</p><a href="#">Sektör sayfası</a>`;let n=0;kare(x,0);if(i.length>1)tur=setInterval(()=>kare(x,n=(n+1)%i.length),2600);
+a.innerHTML=i.map(j=>`<div class="k"><img alt="" src="${G(j.slug)}"></div>`).join('');a.getBoundingClientRect();[...a.children].forEach((c,j)=>{c.style.transitionDelay=j*70+'ms';c.classList.add('on')})}
+else{const l=SEKTOR.filter(x=>x.hizmet.includes(sec.k)),i=l.flatMap(W).filter((q,n,A)=>A.findIndex(z=>z.slug==q.slug)==n).slice(0,3);mt.innerHTML=`<h2>${HIZMET[sec.k]}</h2><p>${l.length} sektörde bu hizmeti öneriyoruz.</p><a href="#">Hizmet sayfası</a>`}}
+function ciz(){if(!m.offsetHeight)return;const r=m.getBoundingClientRect(),kn=(b,y)=>{const R=document.createRange();R.selectNodeContents(b);const q=R.getBoundingClientRect(),z=b.getBoundingClientRect();return[(y?q.right+12:q.left-12)-r.left,z.top+z.height/2-r.top]};v.innerHTML='';for(const x of SEKTOR)for(const k of x.hizmet){const[x1,y1]=kn(s.querySelector(`[data-k="${x.slug}"]`),1),[x2,y2]=kn(h.querySelector(`[data-k="${k}"]`),0),c=(x2-x1)/2,p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${x1} ${y1}C${x1+c} ${y1} ${x2-c} ${y2} ${x2} ${y2}`);p.setAttribute('pathLength',1);p.dataset.s=x.slug;p.dataset.h=k;v.append(p)}goster()}
+const git=q=>{const b=q.target.closest('button');if(b&&b.dataset.k!=sec.k){sec={t:b.dataset.t,k:b.dataset.k};goster()}};['pointerover','focusin','click'].forEach(t=>m.addEventListener(t,git));
+tel.innerHTML=SEKTOR.map(x=>`<li><button aria-expanded="false">${x.ad}</button><div class="ac"><div class="ekran">${W(x)[0]?`<img class="on" loading="lazy" alt="${W(x)[0].ad}" src="${G(W(x)[0].slug)}">`:bos(x).replace('bos','bos on')}</div><p>${x.sorun[0]}</p><ul class="dal">${x.hizmet.map(k=>`<li>${HIZMET[k]}</li>`).join('')}</ul><a class="cam" href="#">Sektör sayfası</a></div></li>`).join('');
+const ac=l=>{const o=l.classList.contains('on');[...tel.children].forEach(c=>{c.classList.toggle('on',c==l&&!o);c.firstChild.setAttribute('aria-expanded',c==l&&!o)})};tel.addEventListener('click',q=>{const b=q.target.closest('button');if(b)ac(b.parentNode)});ac(tel.children[1]);
+const yon=k=>{document.body.classList.toggle('v2',k=='v2');[...y.children].forEach(b=>b.classList.toggle('on',b.dataset.v==k));ciz()};y.addEventListener('click',q=>{const b=q.target.closest('button');if(b)yon(b.dataset.v)});
+document.addEventListener('click',q=>{if(q.target.closest('a'))q.preventDefault()});document.fonts.ready.then(()=>yon(location.hash=='#v2'?'v2':'v1'));addEventListener('resize',ciz);
+</script></html>

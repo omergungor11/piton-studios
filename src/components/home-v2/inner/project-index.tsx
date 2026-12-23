@@ -11,6 +11,8 @@ export interface IndexRow {
   year: string;
   href: string;
   image?: string;
+  /** Telefon ekranı var mı; masaüstü uygulamalarında yok. */
+  phone: boolean;
   areas: string[];
 }
 
@@ -131,10 +133,12 @@ export default function ProjectIndex({ rows, areas, copy }: { rows: IndexRow[]; 
               <span className="index__year">{row.year}</span>
               <span className="index__arrow" aria-hidden="true"><svg className="text-link__arrow" viewBox="0 0 16 16" width="14" height="14"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></span>
               {/* Mobilde: telefon içinde proje ekranı (scripts/make-phone-thumbs.py). Masaüstünde gizli, gizliyken tembel görsel yüklenmez. */}
-              <span className="index__phone" aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/v2/images/phone/${row.slug}.webp`} alt="" width={280} height={578} loading="lazy" decoding="async" />
-              </span>
+              {row.phone ? (
+                <span className="index__phone" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/v2/images/phone/${row.slug}.webp`} alt="" width={280} height={578} loading="lazy" decoding="async" />
+                </span>
+              ) : null}
             </a>
           </li>
         ))}

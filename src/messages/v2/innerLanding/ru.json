@@ -20,5 +20,13 @@
     "sector": "Отраслей: {count}",
     "solution": "Решений: {count}",
     "location": "Городов: {count}"
+  },
+  "sectorMap": {
+    "mapTitle": "Какие услуги нужны вашей отрасли?",
+    "sectorPage": "Страница отрасли",
+    "servicePage": "Страница услуги",
+    "serviceIn": "Отраслей, где мы рекомендуем эту услугу: {count}.",
+    "sectorsList": "Отрасли",
+    "servicesList": "Рекомендуемые услуги"
   }
 }

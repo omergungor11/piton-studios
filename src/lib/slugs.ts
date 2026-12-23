@@ -64,6 +64,12 @@ export const SLUGS: Record<SlugKind, SlugMap> = {
     industry: { tr: "sanayi", en: "industry-manufacturing", ru: "promyshlennost" },
     education: { tr: "egitim", en: "education", ru: "obrazovanie" },
     beauty: { tr: "guzellik-ve-kuafor", en: "beauty", ru: "krasota" },
+    insurance: { tr: "sigorta", en: "insurance", ru: "strakhovanie" },
+    logistics: { tr: "lojistik-ve-filo", en: "logistics-fleet", ru: "logistika-i-avtopark" },
+    "service-companies": { tr: "hizmet-firmalari", en: "service-companies", ru: "servisnye-kompanii" },
+    media: { tr: "medya-ve-eglence", en: "media-entertainment", ru: "media-i-razvlecheniya" },
+    "car-rental": { tr: "arac-kiralama", en: "car-rental", ru: "prokat-avto" },
+    law: { tr: "hukuk-burolari", en: "law-firms", ru: "yuridicheskie-firmy" },
   },
   solutions: {
     "real-estate-listing-software": { tr: "emlak-ilan-yazilimi", en: "real-estate-listing-software", ru: "po-dlya-obyavleniy-nedvizhimosti" },

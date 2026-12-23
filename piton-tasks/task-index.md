@@ -264,3 +264,6 @@
 | TASK-134 | SEO: Proje sayfalarından ilgili bölge (web tasarım şehir) sayfasına iç link (3 dil); KKTC meta başlığına "Kıbrıs" | S | COMPLETED |
 | TASK-135 | GEO: kimlik bilgisi tutarlılığı (SSS proje sayıları portfolyodan hesaplanır), konum/KKTC cevabı ve yeni KKTC SSS'i (3 dil), Organization JSON-LD (adres, hizmet bölgesi, kuruluş yılı), llms.txt bölgeler ve İngilizce özet | S | COMPLETED |
 | TASK-136 | SSS sayfası menüye ve footer'a eklendi (3 dil); telefon menüsü kısa ekrana sığıyor, son satır kesilmiyor | S | COMPLETED |
+| TASK-137 | Sektörler sayfası bağlantı şeması olarak yeniden kuruldu, menüye ve footer'a eklendi; 6 yeni sektör (13 → 19) ve iki proje (Marisland, Tradeium), 3 dil | L | COMPLETED |
+| TASK-138 | Konseptler (Lab) sergi sayfası; Projeler'den ve footer'dan ulaşılır, önce tasarım yönleri gösterilir | M | PENDING |
+| TASK-139 | Ücretsiz site kontrolü: kendi hızlı kontrolümüz + PageSpeed puanları, menü linki, gizlilik metni (3 dil); Google API anahtarı gerekir | L | PENDING |

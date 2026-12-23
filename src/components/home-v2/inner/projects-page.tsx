@@ -23,6 +23,7 @@ export default async function ProjectsPage() {
     year: work.year,
     href: projectHref(locale, work.slug),
     image: work.previews?.desktop,
+    phone: Boolean(work.previews?.mobile),
     areas: AREA_KEYS.filter((key) => isInArea(work, key)),
   }));
 

@@ -86,10 +86,10 @@ html[data-hv2-quick] .hv2 .loading-screen__logo-container {
   position: fixed;
 }
 
-/* Telefon menüsü 7 satır: kısa ekranda satırlar küçülür, son satır alttaki e-posta ve sosyal linklere binmez.
-   17rem = üst çerçeve + alttaki linkler + listenin 2rem kayması. Satır sayısı değişirse 7'yi güncelle. */
+/* Telefon menüsü 8 satır: kısa ekranda satırlar küçülür, son satır alttaki e-posta ve sosyal linklere binmez.
+   17rem = üst çerçeve + alttaki linkler + listenin 2rem kayması. Satır sayısı değişirse 8'i güncelle. */
 .hv2.menu-mode .header__nav-list {
-  --menu-row: calc((100dvh - 17rem) / 7);
+  --menu-row: calc((100dvh - 17rem) / 8);
   /* Yuvarlak köşe son satırın numarasını ve çizgisini kesiyordu. */
   border-radius: 0;
 }
@@ -105,9 +105,15 @@ html[data-hv2-quick] .hv2 .loading-screen__logo-container {
 .hv2.menu-mode .header__nav--active .header__nav-item:nth-child(7):after {
   transition-delay: calc(0.91s * var(--menu-pace));
 }
+.hv2.menu-mode .header__nav--active .header__nav-item:nth-child(8):after {
+  transition-delay: calc(0.97s * var(--menu-pace));
+}
 .hv2.menu-mode .header__nav--active .header__nav-item:nth-child(6) .header__nav-link {
   transition-delay: calc(0.95s * var(--menu-pace)), 0s, 0s;
 }
 .hv2.menu-mode .header__nav--active .header__nav-item:nth-child(7) .header__nav-link {
   transition-delay: calc(1.01s * var(--menu-pace)), 0s, 0s;
+}
+.hv2.menu-mode .header__nav--active .header__nav-item:nth-child(8) .header__nav-link {
+  transition-delay: calc(1.07s * var(--menu-pace)), 0s, 0s;
 }
