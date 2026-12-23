@@ -1,0 +1,22 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A · Tarama</title><link rel="stylesheet" href="../sektorler-yonleri/ortak.css"><link rel="stylesheet" href="kontrol.css">
+<style>
+main{padding:6px var(--pad) 60px}.bas{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:30px 56px;align-items:end;margin-bottom:34px}
+.sahne{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,350px);gap:0 64px}canvas{width:100%;height:auto;display:block;border-radius:14px;align-self:start}svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}svg path{fill:none;stroke:rgba(250,250,250,.4);stroke-width:1.2}svg path.x{stroke:#ff4d52;stroke-width:2}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px}li{opacity:0;transition:opacity .4s;line-height:1.25}li.v{opacity:1}li b{display:block;font-weight:400}li.x b{color:#ff6b6f}li small{display:block;color:var(--muted);font-size:.95rem;line-height:1.35;margin-top:2px}
+.puan{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:26px;min-height:44px}.puan b{font-weight:400;font-size:1.7rem;margin-right:8px}
+@media(max-width:860px){.bas{grid-template-columns:minmax(0,1fr)}.sahne{display:block}svg{display:none}ul{margin-top:20px}}</style><body><header class="ust"><b>Piton</b><nav><span>Projeler</span><span>Hizmetler</span><span class="on">Site kontrolü</span><span>Fiyatlar</span></nav></header>
+<main><div class="bas"><h1>Sitenizin eksikleri nerede?</h1><div><form><input aria-label="Sitenizin adresi" placeholder="isletmeniz.com" autocomplete="off" spellcheck="false"><button>Kontrol et</button></form><p id="uyari" role="status"></p><div id="ornek"></div></div></div><section class="sahne" id="s"><canvas id="c" width="1440" height="1500"></canvas><ul id="l"></ul><svg id="g" aria-hidden="true"></svg></section><div class="puan" id="p"></div></main>
+<script src="veri.js"></script><script>
+const c=$('#c'),x=c.getContext('2d'),SIDE=72,H=SIDE*.866;let no=0;
+const yukle=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
+function ucgen(sat,sut){const X=sut*SIDE/2,Y=sat*H,u=(sat+sut)%2;x.moveTo(X,u?Y:Y+H);x.lineTo(X+SIDE,u?Y:Y+H);x.lineTo(X+SIDE/2,u?Y+H:Y)}
+async function calistir(v,k){const ben=++no,K=kontrol(v),im=await yukle(`medya/${k}-masa.jpg`);c.height=900;const gri=document.createElement('canvas');gri.width=1440;gri.height=900;const gx=gri.getContext('2d');gx.filter='grayscale(1) brightness(.38)';gx.drawImage(im,0,0,1440,900);
+$('#p').innerHTML='';$('#l').innerHTML=K.map(q=>`<li class="${q.ok?'':'x'}"><b>${q.s}</b>${q.ok?'':`<small>${q.c}</small>`}</li>`).join('');$('#g').innerHTML='';
+const t0=performance.now(),sure=AZ?1:4200,li=[...$('#l').children],sirali=K.map((q,i)=>i);let sonra=0;
+(function kare(t){if(ben!=no)return;const p=Math.min(1,(t-t0)/sure),y=p*(900+260);x.drawImage(gri,0,0);x.save();x.beginPath();for(let r=0;r*H<900;r++)for(let s=-1;s<42;s++){const g=(Math.sin(r*127.1+s*311.7)*43758.5)%1;if(r*H+Math.abs(g)*220<y)ucgen(r,s)}x.clip();x.drawImage(im,0,0,1440,900);x.restore();
+if(p<1){x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=2;x.beginPath();for(let s=-1;s<42;s++){const r=Math.floor(y/H);if(Math.abs(Math.sin(s*9.7+r))>.55)ucgen(r,s)}x.stroke()}
+while(sonra<K.length&&p>=(sonra+1)/K.length*.98){goster(sirali[sonra]);sonra++}if(p<1)requestAnimationFrame(kare);else puan(v)})(t0);
+function goster(i){li[i].classList.add('v');ciz(i)}
+function ciz(i){const q=K[i],S=$('#s').getBoundingClientRect(),C=c.getBoundingClientRect(),L=li[i].getBoundingClientRect(),a=C.right-S.left,b=[L.left-S.left-12,L.top-S.top+12];$('#g').insertAdjacentHTML('beforeend',`<path class="${q.ok?'':'x'}" d="M${a} ${b[1]}H${b[0]}"/>`)}
+function puan(v){$('#p').innerHTML=PUAN.map(([k,a])=>`<span><b>${v.puan[k]}</b>${a}</span>`).join('')+'<span class="not">100 üzerinden, telefon ölçümü</span>'}}
+form(calistir);calistir(V.monkeys,'monkeys');addEventListener('resize',()=>{$('#g').innerHTML=''});</script></html>
