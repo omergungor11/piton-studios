@@ -132,4 +132,6 @@ sorusu blogda `hasBlogArt()`, fiyatta `pricing-art.tsx` ile çözülür.
 - Commit: `feat(TASK-XXX): açıklama`. Görev listesi `piton-tasks/task-index.md`; Phase 0–1'deki `NEVER_DONE` işler planlanmıyor.
 - Paralel içerik agent'ı yalnız kendi çıktı dosyasına yazar, git komutu çalıştırmaz, paket kurmaz. (Bir agent başkalarının
   işini "izinsiz" sanıp stash'ledi.) CSS bayat görünürse `.next` silinip dev server yeniden başlatılır.
+- Dış servise bağlı özellikte süre sınırı lokal tahminle değil, yayından önce en ağır gerçek örnekle ölçülerek konur. Önizleme
+  Vercel girişi ister: gerçek anahtarlı denemeyi Ömer'den iste.
 - Kod standartları `piton-config/conventions.md`, agent skill ayarları `docs/agents/`.
