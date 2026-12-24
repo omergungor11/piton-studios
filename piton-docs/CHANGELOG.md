@@ -1,5 +1,55 @@
 # Changelog
 
+## 2026-12-23 — Ücretsiz site kontrolü (TASK-139)
+
+- `/tr/site-kontrolu` (en, ru): ziyaretçi adresini yazar. Kendi sunucumuz güvenli bağlantı, başlık, açıklama, paylaşım görseli, WhatsApp, telefon linki ve site haritasına bakar; Google PageSpeed puanları, telefonda açılış süresini ve ekran görüntüsünü verir. Görüntü beklenirken bir kalem site planı çizer (`blueprint.ts`, üç düzen sırayla); görüntü gelince plan donar, üçgenler onu gerçek siteye çevirir.
+- Kod: `src/lib/site-check/` (güvenli bağlantı `fetch-public.ts`, ayrıştırma `analyze.ts`, Google `google.ts`), `/api/site-check` ve `/api/site-check/google`, sayfa `home-v2/inner/site-check*.tsx` + `scan-canvas.tsx`. Test: `pnpm test:site-check`.
+- Google sade siteyi 6–9 sn'de, animasyonlu siteyi 1 dakikanın üstünde ölçüyor: sınır 170 sn, her sonuç geldiği anda gösterilir, masaüstü görüntüsü gelmezse telefon ölçümünün görüntüsü kullanılır.
+- Bilinen sınır: pitonstudios.com'un kendisi 170 sn'de de ölçülemiyor (canlıda denendi); sayfa yalnız kendi kontrolümüzün sonuçlarını gösterir.
+- `PAGESPEED_API_KEY` yoksa ya da kota doluysa sayfa kendi kontrolümüzle çalışmaya devam eder.
+- Menüye ve footer'a eklendi (telefon menüsü 9 satır). Gizlilik metni güncellendi (3 dil).
+
+## 2026-12-23 — Konseptler sayfası (TASK-138)
+
+- `/tr/konseptler` (en, ru): 19 konsept, koyu zeminde. 16'sı sayfanın içindeki pencerede canlı çalışır, yalnız düğmeye basınca yüklenir. Horizonte (açılışı 30 sn'yi geçiyor), Coffi (videoları dış sunucuda) ve Blue (pencerede açılmayı engelliyor) yeni sekmede açılır. Telefonda hepsi yeni sekmede.
+- İkinci bölüm tekniklerin bir işletmeye ne kazandırdığını anlatır. Projeler dizininden ve footer'dan link verildi.
+- Gizlilik ve çerez metinleri güncellendi (3 dil).
+- Menüde Projeler'in alt öğesi oldu (masaüstünde altında, telefonda aynı satırın sağında). Katlanmış menüde "Menü"ye basınca Projeler'e gitme hatası düzeldi.
+
+## 2026-12-23 — Üst katman linkleri örtüyordu (TASK-140)
+
+- Dikey menünün görünmez katmanı ekranın üst 278 pikselini kaplıyordu: Sektörler'de "Sektör sayfası" linki, dar ekranda Projeler'deki bazı kareler fareyle tıklanamıyordu. Artık yalnız logo, menü linkleri ve menü düğmesi tıklama alır.
+
+## 2026-12-23 — Sektörler sayfası (TASK-140, commit'lerde TASK-137)
+
+- Liste yerine koyu zeminde bağlantı şeması: solda 19 sektör, sağda hizmetler; seçilen sektörün çizgileri yanar, sağ üstte sorun cümlesi ve proje ekranı değişir. Telefonda açılır liste. Yönler: `piton-plans/site-v2/sektorler-yonleri/` (B1 seçildi).
+- 6 yeni sektör, 3 dilde: Sigorta, Lojistik ve Filo, Hizmet Firmaları, Medya ve Eğlence, Araç Kiralama, Hukuk Büroları. İşi olmayan ikisinde (Araç Kiralama, Hukuk) bu açıkça yazılır.
+- Hukuk sayfası TBB Reklam Yasağı Yönetmeliği'nin güncel metnine göre yazıldı (mevzuat.gov.tr, md. 7/d ve 7/e): bu sektörde reklam ve arama sıralaması hizmeti önerilmez.
+- Portfolyoya Marisland ve Tradeium eklendi; Tradeium Finans'ta, Marisland Medya ve Eğlence'de.
+- Sektörler menüye (Hizmetler ile Fiyatlar arası) ve footer'a eklendi; telefon menüsü 8 satır.
+
+## 2026-12-23 — Telefonda kaydırma (TASK-129)
+
+- Titreme ve kayma giderildi: bölümler telefonda `position: sticky` ile sabitlenir, kart zeminleri ve proje görselleri sayfayla birlikte kayar. Beş hizmet satırı telefonda hep açık.
+- Adres çubuğu açılıp kapanınca hero ve sayfa 80 px oynamıyor (`100dvh` yerine `100svh`).
+- Proje kartının açıklaması kaydırırken kaybolmuyor (hızla bükülme telefonda kapalı).
+- iOS hareket sensörü izni istenmiyor; uzun bölüm geçişleri kısaldı.
+
+## 2026-12-23 — SSS menüde (TASK-136)
+
+- SSS linki üst menüye (Blog ile İletişim arası) ve footer'a eklendi, 3 dil.
+- Telefon menüsü 7 satır oldu: satırlar kısa ekranda küçülür, alttaki e-posta ve sosyal linklere binmez. Listenin yuvarlak köşesi son satırı kesiyordu, düzeldi.
+
+## 2026-12-22 — Fiyatlar sayfası (TASK-133)
+
+- Sayfa yeniden kuruldu: kapsam seçici ("İşiniz ne tutar?"), beş paketlik karşılaştırma tablosu, açılır kapsam listeleri, bütçe seçici, aylık hizmetler ve otomasyon. Fiyat bantları değişmedi. Yönler: `piton-plans/site-v2/fiyatlar-yonleri/`.
+- Bütçe seçicide top çizgiden 48 piksele kadar kayıyordu, düzeldi. Yalnız bütçenin aralığına düştüğü işler yanar.
+- Fiyatlar menüye ve footer'a, "Fiyatınızı hesaplayın" dört hizmet sayfasına eklendi. Commit'lerde numara TASK-131 geçer.
+
+## 2026-12-22 — Footer iletişim butonları (TASK-130)
+
+- Footer'da e-postanın altına WhatsApp ve telefon butonları; alt çerçevedeki WhatsApp düğmesi ve logo büyütüldü.
+
 ## 2026-12-15 — Üç yeni konsept proje (TASK-127)
 
 - WORKS başına eklendi: Grail (#01, grail-app.com hareket çalışması; kurgusal Offpath uygulaması, marka ve içerik özgün), Apekon (#02, apekon.com), Futurist (#03, Futurist-IQ). Diğer projeler 04–68 olarak yeniden numaralandı.

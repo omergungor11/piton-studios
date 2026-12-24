@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Profil ve kapak: karşılaştırma</title>
+<style>
+  body { margin: 0; background: #18191a; color: #e4e6eb; font: 15px/1.5 -apple-system, system-ui, sans-serif; padding: 32px 40px 80px; }
+  h1 { font-size: 24px; margin: 0 0 6px; } h2 { font-size: 19px; margin: 44px 0 12px; }
+  p.n { color: #b0b3b8; margin: 0 0 18px; max-width: 900px; }
+  .row { display: flex; gap: 36px; align-items: flex-start; flex-wrap: wrap; }
+  /* Facebook sayfa başlığı yaklaşık görünümü (masaüstü): kapak 820×312, profil yuvarlağı sol altta taşar */
+  .fb { width: 820px; background: #242526; border-radius: 10px; overflow: hidden; }
+  .fb .cov { width: 820px; height: 312px; background-size: cover; background-position: center; }
+  .fb .bar { position: relative; height: 96px; }
+  .fb .pp { position: absolute; left: 28px; top: -64px; width: 168px; height: 168px; border-radius: 50%; border: 4px solid #242526; background: #000 center / cover; }
+  .fb .nm { position: absolute; left: 212px; top: 16px; font-size: 26px; font-weight: 700; }
+  .fb .nm small { display: block; font-size: 14px; font-weight: 400; color: #b0b3b8; }
+  /* Mobil: kapak 16:9'a yakın kırpılır, profil ortada */
+  .mob { width: 300px; background: #242526; border-radius: 18px; overflow: hidden; }
+  .mob .cov { width: 300px; height: 169px; background-size: auto 100%; background-position: center; }
+  .mob .bar { position: relative; height: 120px; text-align: center; }
+  .mob .pp { position: absolute; left: 50%; top: -54px; transform: translateX(-50%); width: 108px; height: 108px; border-radius: 50%; border: 3px solid #242526; background: #000 center / cover; }
+  .mob .nm { padding-top: 62px; font-weight: 700; font-size: 18px; }
+  .tag { display: inline-block; background: #3a3b3c; border-radius: 6px; padding: 2px 10px; font-weight: 600; margin-bottom: 10px; }
+  .pps { display: flex; gap: 28px; }
+  .pps figure { margin: 0; text-align: center; }
+  .pps .c { width: 180px; height: 180px; border-radius: 50%; background: #000 center / cover; }
+  .pps .s { width: 40px; height: 40px; border-radius: 50%; background: #000 center / cover; margin: 10px auto 0; }
+</style>
+</head>
+<body>
+  <h1>Profil fotoğrafı ve kapak</h1>
+  <p class="n">Profil fotoğrafı Instagram ve Facebook'ta aynı olur. Kapak yalnız Facebook'ta var (Instagram'da kapak yok). Facebook kapağı 1640×624; telefonda kenarlardan kırpılır, o yüzden her şey ortada duruyor.</p>
+
+  <h2>1 · Profil fotoğrafı (logo paketinden, hazır)</h2>
+  <div class="pps">
+    <figure><div class="c" style="background-image:url(instagram-profil-1080.png)"></div><div class="s" style="background-image:url(instagram-profil-1080.png)"></div><figcaption>Kangal p (önerilen)</figcaption></figure>
+    <figure><div class="c" style="background-image:url(instagram-profil-pullu-1080.png)"></div><div class="s" style="background-image:url(instagram-profil-pullu-1080.png)"></div><figcaption>Kangal p · pullu</figcaption></figure>
+    <figure><div class="c" style="background-image:url(yedek-instagram-profil-1080.png)"></div><div class="s" style="background-image:url(yedek-instagram-profil-1080.png)"></div><figcaption>Yedek: Kangal</figcaption></figure>
+  </div>
+
+  <script>
+    const K = [["a", "A · Duvar", "Izgaradaki bulanık proje duvarı, ortada yatay logo ve üç hizmet. Sakin, ızgarayla aynı dil."],
+               ["b", "B · Stüdyo", "Krom 3B işaret ışık altında, solda iki tonlu başlık. En marka odaklısı; ızgaradaki başlık stiliyle aynı."],
+               ["c", "C · Ekran şeridi", "Gerçek proje ekranları eğik bir şerit hâlinde, ortada logo. En çok iş gösteren; en kalabalığı."]];
+    for (const [k, t, d] of K) {
+      document.write(`<h2>${t}</h2><p class="n">${d}</p><div class="row">
+        <div><span class="tag">Masaüstü</span><div class="fb"><div class="cov" style="background-image:url(../../kapak/out/fb-kapak-${k}.png)"></div>
+          <div class="bar"><div class="pp" style="background-image:url(instagram-profil-1080.png)"></div><div class="nm">Piton Studios<small>Dijital ajans</small></div></div></div></div>
+        <div><span class="tag">Telefon</span><div class="mob"><div class="cov" style="background-image:url(../../kapak/out/fb-kapak-${k}.png)"></div>
+          <div class="bar"><div class="pp" style="background-image:url(instagram-profil-1080.png)"></div><div class="nm">Piton Studios</div></div></div></div></div>`);
+    }
+  </script>
+</body>
+</html>

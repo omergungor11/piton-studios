@@ -24,10 +24,11 @@
 | 17 | Mobil Alt Kontroller (TASK-085) | 1 | 1 | 0 | 0 | 0 |
 | 18 | Anasayfa Vurguları & Proje Etkileşimi (TASK-089..093, 096..102, 107..112, 116, 119) | 20 | 20 | 0 | 0 | 0 |
 | 19 | Proje Sırası & Görünürlük (TASK-094..095, 103, 117..118, 120..122) | 8 | 8 | 0 | 0 | 0 |
-| 20 | Performans (TASK-104..106, 113..115, 123) | 7 | 7 | 0 | 0 | 0 |
-| **Total** | | **122** | **121** | **0** | **0** | **0** |
+| 20 | Performans (TASK-104..106, 113..115, 123, 129) | 8 | 8 | 0 | 0 | 0 |
+| 21 | site-v2 sonrası: Fiyatlar, Menü/Footer, SEO/GEO (TASK-130..136) | 7 | 7 | 0 | 0 | 0 |
+| **Total** | | **130** | **129** | **0** | **0** | **0** |
 
-**Progress**: 123/124 (TASK-075 teklif sihirbazı kullanıcı kararıyla REVERTED)
+**Progress**: 131/132 (TASK-075 teklif sihirbazı kullanıcı kararıyla REVERTED)
 
 > ⚠️ **Phase 0-1'de yanlis COMPLETED isaretli tasklar var.** 2026-07-29'da kod tabani
 > tarandiginda su tasklarin hicbir zaman uygulanmadigi tespit edildi. Duzeltilmis
@@ -255,3 +256,18 @@
 | TASK-126 | Daily Food, Maurice, Cinetic, Blue, Jefferson, Favori, 31 for 31, Horizonte konsept projelerini portfolyonun başına ekle (Vercel deploy, önizleme, canlı link, 3 dil) | S | COMPLETED |
 | TASK-127 | Grail, Apekon ve Futurist konsept projelerini portfolyonun başına ekle (önizleme, canlı link, 3 dil) | S | COMPLETED |
 | TASK-128 | FurCRM vaka çalışması (repodan doğrulanmış, rakamsız, 3 dil) | S | COMPLETED |
+| TASK-129 | Mobil performans: site-v2 motorunda telefon kalite kademesi, zorunlu layout temizliği, tuval/görsel yükü (plan ve ölçüm: `piton-plans/site-v2/mobil-performans.md`) | L | COMPLETED |
+| TASK-130 | Footer'a WhatsApp ve telefon butonları; alt çerçevedeki WhatsApp düğmesi ve logo işareti büyütüldü (3 dil) | S | COMPLETED |
+| TASK-131 | SEO: Search Console 404 adresleri için yanlış dil slug kuralı (slugs.ts) ve açık eşleme; "/" → /tr kalıcı, middleware Link başlığındaki hatalı hreflang kapatıldı | S | COMPLETED |
+| TASK-132 | SEO: İnşaat ERP çözüm sayfası "inşaat ERP programı" aramasına göre başlık, meta, H1 ve giriş (3 dil); menü ve iç link metni; ilgili yazı ERP mi Excel mi | S | COMPLETED |
+| TASK-133 | Fiyatlar sayfası yenilendi: kapsam seçici, karşılaştırma tablosu, açılır kapsam listeleri; bütçe cetvelinde top ve çizgi hizası; menü, footer ve hizmet sayfalarından link (3 dil) | M | COMPLETED |
+| TASK-134 | SEO: Proje sayfalarından ilgili bölge (web tasarım şehir) sayfasına iç link (3 dil); KKTC meta başlığına "Kıbrıs" | S | COMPLETED |
+| TASK-135 | GEO: kimlik bilgisi tutarlılığı (SSS proje sayıları portfolyodan hesaplanır), konum/KKTC cevabı ve yeni KKTC SSS'i (3 dil), Organization JSON-LD (adres, hizmet bölgesi, kuruluş yılı), llms.txt bölgeler ve İngilizce özet | S | COMPLETED |
+| TASK-136 | SSS sayfası menüye ve footer'a eklendi (3 dil); telefon menüsü kısa ekrana sığıyor, son satır kesilmiyor | S | COMPLETED |
+| TASK-137 | GEO: çalışma biçimi tutarlılığı — SSS, 10 bölge sayfası, Hakkımızda, Organization JSON-LD ve llms.txt "tamamen uzaktan" yerine Türkiye ve KKTC'de gerektiğinde yüz yüze görüşme (3 dil) | S | COMPLETED |
+| TASK-138 | Konseptler sayfası: 16 site sayfanın içindeki pencerede canlı çalışır, 3'ü yeni sekmede açılır; Projeler'den ve footer'dan ulaşılır, gizlilik ve çerez metni güncellendi (3 dil) | M | COMPLETED |
+| TASK-139 | Ücretsiz site kontrolü: kendi hızlı kontrolümüz + PageSpeed puanları, menü linki, gizlilik metni (3 dil); canlıda | L | COMPLETED |
+| TASK-140 | Sektörler sayfası bağlantı şeması olarak yeniden kuruldu, menüye ve footer'a eklendi; 6 yeni sektör (13 → 19) ve iki proje (Marisland, Tradeium), 3 dil (commit'lerde TASK-137) | L | COMPLETED |
+| TASK-141 | GEO: konum her yerde Eskişehir — SSS, bölge sayfaları, Organization JSON-LD ve llms.txt (3 dil); ofis iddiası yok | S | COMPLETED |
+| TASK-142 | Hukuki sayfalarda veri sorumlusu konumu yalnız il (Eskişehir); yazılı başvuru için posta adresi e-postayla iletilir (3 dil) | S | COMPLETED |
+| TASK-143 | Gel Gez Gör önizleme görsellerinden (masaüstü, mobil, telefon, galeri, gri, küre) Google Translate çubuğu temizlendi | XS | COMPLETED |

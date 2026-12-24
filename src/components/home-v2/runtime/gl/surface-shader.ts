@@ -21,6 +21,10 @@ import {
   OneMinusSrcAlphaFactor as rs,
 } from "three";
 import { gsap as je } from "@/components/home-v2/runtime/core/lib";
+import { qsaCached as Si } from "@/components/home-v2/runtime/core/dom";
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
+import { frameScrollY, isLowPower } from "@/components/home-v2/runtime/core/frame";
+import { viewHeight, viewWidth } from "./frame-size";
 import { CURSOR_FIELD_GLSL as zw } from "./triangle-grid";
 import { BACKGROUND_SHADER_PATCHES as eg } from "./background-waves";
 import { EDGE_ARC_SPAN as UP, scrollFlow as Wn } from "@/components/home-v2/runtime/scroll/autoscroll";
@@ -35,13 +39,15 @@ import {
   applyDomMatrix as YL,
   matrixOf as zf,
   getCursorUniform as f1,
+  chainOpacity,
+  canvasRect,
 } from "@/components/home-v2/runtime/gl/scene";
 
 // bundle `Vw` (L44210), `Pf`, `is`, `Gy`, `BP` (TRIANGLE_ARRIVAL), `_G` … `SG`, `Ww`, `HP`, `Ch`, `ab` (L44219–44343)
 function Vw(s, e) {
   const t = s.dataset;
   if (t.edgeArc === void 0) return [0, 0];
-  const n = Math.min(window.innerHeight, e * UP),
+  const n = Math.min(viewHeight(), e * UP),
     i = (parseFloat(t.edgeArc) || 0) * n,
     r = t.edgeArcBottom !== void 0 ? (parseFloat(t.edgeArcBottom) || 0) * n : i,
     o = (a) => Math.round(a * 10) / 10;
@@ -382,9 +388,13 @@ function VP() {
   if (!e) return null;
   ln = { canvas: s, gl: e, u: null, width: 0, height: 0, ratio: 1, clock: 0 };
   const t = () => {
-    const i = s.getBoundingClientRect();
-    ((ln.width = i.width || window.innerWidth),
-      (ln.height = i.height || window.innerHeight),
+    const i = s.getBoundingClientRect(),
+      r = i.width || window.innerWidth,
+      o = i.height || window.innerHeight;
+    // iOS adres çubuğu yalnız yüksekliği oynatır: yeten tampon yeniden ayrılmasın.
+    if (isLowPower && r === ln.width && o <= ln.height) return;
+    ((ln.width = r),
+      (ln.height = o),
       (ln.ratio = Math.min(window.devicePixelRatio || 1, zP)),
       (s.width = Math.round(ln.width * ln.ratio)),
       (s.height = Math.round(ln.height * ln.ratio)),
@@ -418,7 +428,7 @@ function WP(s, e, t, n, i = null) {
   var f;
   const { gl: r, u: o, width: a, height: l, ratio: c, clock: u } = ln,
     h = (f = Ic()) == null ? void 0 : f.uniforms,
-    d = h ? h.time.value : n ? 0 : u + window.scrollY * bG;
+    d = h ? h.time.value : n ? 0 : u + frameScrollY() * bG;
   (r.uniform2f(o.view, a, l),
     r.uniform2f(o.viewOrigin, 0, 0),
     r.uniform1f(o.pxRatio, c),
@@ -437,7 +447,7 @@ function CG(s, e) {
   const { host: t, canvas: n, ctx: i, kind: r } = s;
   if (!n.clientWidth || getComputedStyle(t).visibility === "hidden") return !1;
   const o = n.getBoundingClientRect();
-  if (o.bottom <= 0 || o.top >= window.innerHeight || !o.width || !o.height) return !1;
+  if (o.bottom <= 0 || o.top >= viewHeight() || !o.width || !o.height) return !1;
   const a = Math.min(window.devicePixelRatio || 1, zP),
     l = Math.round(n.clientWidth * a),
     c = Math.round(n.clientHeight * a);
@@ -508,9 +518,16 @@ function PG(s, e, t, n) {
     ap(a, () => {
       const u = s();
       if (!u) return !1;
-      const h = i.domElement.getBoundingClientRect();
-      (i.getSize(l),
-        u1(a, { x: 0, y: 0, w: l.x, h: l.y }),
+      const h = canvasRect();
+      let [f, p, m, g] = [1 / 0, 1 / 0, -1 / 0, -1 / 0];
+      for (let d = 0; d < is; d++)
+        t[d] < 0 ||
+          ((f = Math.min(f, e[d * 4])), (p = Math.min(p, e[d * 4 + 1])), (m = Math.max(m, e[d * 4 + 2])), (g = Math.max(g, e[d * 4 + 3])));
+      i.getSize(l);
+      // Yalnız yüzeylerin kapladığı alan çizilir (shader dışarıda zaten boş döner); 2 px kenar yumuşatmanın payı.
+      const v = Math.max(0, f - h.left - 2),
+        _ = Math.max(0, p - h.top - 2);
+      (u1(a, { x: v, y: _, w: Math.max(1, Math.min(l.x, m - h.left + 2) - v), h: Math.max(1, Math.min(l.y, g - h.top + 2) - _) }),
         o.view.value.copy(l),
         o.viewOrigin.value.set(h.left, h.top),
         (o.pxRatio.value = i.getPixelRatio()),
@@ -573,15 +590,17 @@ ${qw}`,
       r,
       () => {
         if (!s.isConnected) return (queueMicrotask(l), !1);
+        // Telefonda zemin DOM'dadır (home-v2.css "native-scroll"); canvas yalnız sabit duran açılmayı çizer.
+        if (isTouchLayout() && !s._awkOrbReveal) return !1;
         const u = s.offsetWidth,
           h = s.offsetHeight,
           d = s.getBoundingClientRect();
-        if (!u || !h || d.bottom <= 0 || d.top >= window.innerHeight) return !1;
+        if (!u || !h || d.bottom <= 0 || d.top >= viewHeight()) return !1;
         const f = l1(s);
         if (!f) return !1;
         const p = getComputedStyle(s);
         YL(r, zf(s), u, h);
-        const m = t.domElement.getBoundingClientRect();
+        const m = canvasRect();
         (t.getSize(o),
           i.view.value.copy(o),
           i.viewOrigin.value.set(m.left, m.top),
@@ -613,17 +632,10 @@ function LG(s = document) {
   });
 }
 function IG() {
-  if (AE) return;
+  // Telefonda beyaz bölümlerin zemini CSS'te kalır: sabit canvas'taki zemin kaydırırken yazının gerisinde kalıyor.
+  if (AE || isTouchLayout()) return;
   AE = !0;
-  const s = (c) => {
-      let u = 1;
-      for (
-        let h = c;
-        h && h !== document.documentElement && ((u *= parseFloat(getComputedStyle(h).opacity) || 0), u !== 0);
-        h = h.parentElement
-      );
-      return Math.round(u * 1e3) / 1e3;
-    },
+  const s = (c) => Math.round(chainOpacity(c) * 1e3) / 1e3,
     e = new Float32Array(is * 4),
     t = new Float32Array(is),
     n = new Float32Array(is * 3);
@@ -631,8 +643,8 @@ function IG() {
   const r = () => {
     (t.fill(-1), n.fill(0), (i = 0));
     let c = null;
-    const u = window.innerHeight;
-    for (const h of document.querySelectorAll("[data-surface-shader]")) {
+    const u = viewHeight();
+    for (const h of Si("[data-surface-shader]")) {
       if (i === is) break;
       const d = Pf[h.dataset.surfaceShader];
       if (d === void 0) continue;

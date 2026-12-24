@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent as ReactFocusEvent, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { SERVICE_ART } from '@/components/service-visuals';
@@ -83,6 +83,8 @@ export default function ServicesSchema({ label, nodes, copy, wa }: { label: Reac
     let frame = 0;
     let mask = 0;
     let lastWide: boolean | null = null;
+    let parked = false;
+    let drawn: string[] = [];
 
     const isWide = () => window.innerWidth >= WIDE_MIN && !motionStill(root);
 
@@ -154,37 +156,49 @@ export default function ServicesSchema({ label, nodes, copy, wa }: { label: Reac
         return svg.appendChild(path(d, 'is-branch'));
       });
       geo = { wide: w, width, height, start, end, keys, offset: 0 };
+      drawn = [];
+      parked = false;
       update();
     };
 
     const update = () => {
       frame = 0;
-      if (!geo || !spine) return;
+      // Bölüm uzaktayken bir kez son hâli çizilir, sonra yaklaşana kadar ölçülmez.
+      if (!geo || !spine || parked) return;
+      parked = !near;
       const still = motionStill(root);
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const rect = map.getBoundingClientRect();
+      const slotTops = near && !geo.wide ? slots.map((slot, i) => (mask & (1 << i) ? 0 : slot.getBoundingClientRect().top)) : [];
       let reach: number;
+      let dash: number;
+      let move = '';
       if (geo.wide) {
         const range = Math.max(1, map.offsetHeight - vh);
         const progress = clamp(-rect.top / range);
         const offx = progress * Math.max(0, geo.width - vw);
-        line.style.transform = `translate3d(${(-offx).toFixed(1)}px, 0, 0)`;
+        move = `translate3d(${(-offx).toFixed(1)}px, 0, 0)`;
         geo.offset = offx;
         // Uç noktası sonda ekranın sağ kenarına kayar: kaydırma bitince son düğümler de yanar, çizgi tamamlanır.
         reach = offx + vw * (LEAD_X + (1 - LEAD_X) * progress * progress);
-        spine.style.strokeDashoffset = String(1 - clamp((reach - geo.start) / (geo.end - geo.start)));
+        dash = 1 - clamp((reach - geo.start) / (geo.end - geo.start));
       } else {
-        line.style.transform = '';
         geo.offset = 0;
         reach = vh * LEAD_Y - line.getBoundingClientRect().top;
-        spine.style.strokeDashoffset = still ? '0' : String(1 - clamp(reach / geo.height));
+        dash = still ? 0 : 1 - clamp(reach / geo.height);
       }
+      const dashTo = (path: SVGPathElement, i: number, value: number) => {
+        const next = value.toFixed(4);
+        if (drawn[i] !== next) path.style.strokeDashoffset = drawn[i] = next;
+      };
+      if (line.style.transform !== move) line.style.transform = move;
+      dashTo(spine, geo.keys.length, dash);
       const span = geo.wide ? SPAN_X : SPAN_Y;
       let lead = 0;
       geo.keys.forEach((key, i) => {
         const p = still ? 1 : clamp((reach - key) / span);
-        branches[i].style.strokeDashoffset = String(1 - p);
+        dashTo(branches[i], i, 1 - p);
         slots[i].classList.toggle('is-on', p > 0.35);
         if (p > 0.35) lead = i;
       });
@@ -200,18 +214,23 @@ export default function ServicesSchema({ label, nodes, copy, wa }: { label: Reac
 
       // Sahneler yakına gelince yüklenir (yatayda kaydırılan sahne görünüm alanıyla ölçülemez).
       let next = mask;
+      let waiting = false;
       if (near)
         slots.forEach((slot, i) => {
           if (next & (1 << i)) return;
           const close = geo!.wide
             ? slot.offsetLeft - geo!.offset < vw * 1.6 && rect.top < vh * 1.5
-            : slot.getBoundingClientRect().top < vh * 1.6;
-          if (close) next |= 1 << i;
+            : slotTops[i] < vh * 1.6;
+          if (!close) return;
+          // Dikey şemada karede bir sahne: hepsi birden eklenince (~1300 SVG parçası) ilk kaydırma takılıyordu.
+          if (geo!.wide || next === mask) next |= 1 << i;
+          else waiting = true;
         });
       if (next !== mask) {
         mask = next;
-        setLoaded(next);
+        startTransition(() => setLoaded(next));
       }
+      if (waiting) schedule();
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -236,6 +255,7 @@ export default function ServicesSchema({ label, nodes, copy, wa }: { label: Reac
     const watch = new IntersectionObserver(
       ([entry]) => {
         near = entry.isIntersecting;
+        parked = false;
         schedule();
       },
       { rootMargin: '60% 0px' },

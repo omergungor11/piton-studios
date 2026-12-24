@@ -1,0 +1,15 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "../../node_modules/playwright-core/index.mjs";
+const ROOT = resolve(fileURLToPath(import.meta.url), "../../..");
+const T = { ".html":"text/html", ".css":"text/css", ".woff2":"font/woff2", ".svg":"image/svg+xml", ".png":"image/png" };
+const s = createServer(async (q, r) => { try { const p = resolve(ROOT, "." + decodeURIComponent(new URL(q.url, "http://x").pathname)); const d = await readFile(p); r.writeHead(200, { "content-type": T[extname(p)] || "application/octet-stream" }); r.end(d); } catch { r.writeHead(404); r.end(); } });
+await new Promise((r) => s.listen(0, "127.0.0.1", r));
+const b = await chromium.launch({ channel: "chrome" });
+const pg = await b.newPage({ viewport: { width: 1200, height: 2200 } });
+await pg.goto(`http://127.0.0.1:${s.address().port}/aday/bulut-b/ekran.html`, { waitUntil: "networkidle" });
+await pg.evaluate(() => document.fonts.ready);
+await (await pg.$("#scr")).screenshot({ path: resolve(ROOT, "aday/bulut-b/ekran.png") });
+await b.close(); s.close();

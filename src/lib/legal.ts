@@ -11,14 +11,15 @@ export const LEGAL = {
   /** Kayitli sirket yok: veri sorumlusu gercek kisi olarak yazilir. */
   controllerName: 'Ömer Faruk Güngör',
   tradeName: SITE.name,
-  address: '4 Eylül Mah. 889. Sk. Karaca Apt. A Blok, Bozüyük / Bilecik, Türkiye',
+  /** Yalniz il: acik adres yayinlanmaz; posta adresi talep edilene e-postayla iletilir. */
+  address: 'Eskişehir, Türkiye',
   email: SITE.email,
   /** Iletisim formu bildirimlerinin ve dogrudan e-postalarin dustugu kutu (Zoho Mail, AB veri merkezi). */
   inbox: 'hi@pitonstudios.com',
   /** Is iliskisine donusmeyen form mesajlarinin saklanma suresi. */
   retentionYears: 2,
   /** Metinlerde "son guncelleme" olarak gosterilir; metin degisince guncelleyin. */
-  updated: '2026-10-02',
+  updated: '2026-12-23',
 } as const;
 
 export const LEGAL_READY = Boolean(LEGAL.controllerName.trim() && LEGAL.address.trim());

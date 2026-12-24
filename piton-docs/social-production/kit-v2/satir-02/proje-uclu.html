@@ -33,16 +33,19 @@
   /* Görsel karelerde isteğe bağlı alt yazı (p.alt): düz yazı, kutu yok */
   .alt { position: absolute; bottom: 84px; width: 1080px; text-align: center; font: 300 43px/1.2 Outfit; letter-spacing: -.02em; }
   .alt span { color: rgba(244,242,238,.5); }
+  /* Fotoğraflı satırların 2. ve 3. karesi (foto-sema.js): şema. Fotoğrafı koyulaştıran katman ızgarada (satirlar.html .fdim), kare aralarında dikiş olmasın diye satır boyu tek parça. */
+  .fk { position: absolute; top: 0; width: 1080px; height: 1440px; }
 
   /* Orta: telefon, ekran 430 px (kaynak boyutu, büyütme yok) */
   .stage .iphone { position: absolute; font-size: 4.6px; left: 1390px; top: 250px; }
   /* Sağ: MacBook, ekran 805 px (1440 px kaynak küçülür) */
-  .stage .macbook { position: absolute; font-size: 9.8px; left: 2210px; top: 400px; }
+  .stage .macbook { position: absolute; font-size: 10.535px; left: 2173.8px; top: 394.6px; }
   /* Dört telefonlu satır (p.tel): orta karede üçlü, ortadaki önde; sağ karede tek */
   .stage .iphone.t0 { font-size: 3.5px; left: 1100px; top: 410px; } .stage .iphone.t1 { font-size: 4.3px; left: 1405px; top: 280px; z-index: 2; }
   .stage .iphone.t2 { font-size: 3.5px; left: 1790px; top: 410px; } .stage .iphone.t3 { left: 2470px; }
 </style></head>
 <body><div id="all"></div>
+<script src="foto-sema.js"></script>
 <script>
   const I = { // 24×24 çizgi ikonlar
     map: '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.4 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>',
@@ -136,6 +139,20 @@
       sum: "Yapay zekâ sizin makinenizde çalışır. <span>Müşteri bilgisi, teklif, sözleşme içeride kalır.</span>",
       feat: [["box", "Model sizin sunucunuza kurulur", ""], ["doc", "Veri dışarıya gönderilmez", ""], ["chat", "Ekibiniz her zamanki gibi sorar", ""]],
       tel: [], alt: ["Sunucu <span>sizin ofisinizde.</span>", "Veri <span>içeride kalır.</span>"] },
+    // 2026-12-21 yeni konu satırları (beyin fırtınasından Ömer seçti). sahip/yzsite: cihazsız, 2. ve 3. kare foto-sema.js; dil: Nexos'un canlı beş dil ekranı (aday/dil-c).
+    { slug: "dil", sektor: "Çok dil", kind: "Yabancı müşteri", ttl: "Rus müşteri sitenizi<br>okuyabiliyor mu? <span>Okusun.</span>", ts: 92,
+      sum: "Nexos'un sitesi beş dilde açılır. <span>Menü, arama, düğmeler, sayfa adresi o dilde.</span>",
+      feat: [["lang", "Türkçe, İngilizce, Rusça, Almanca, Farsça", ""], ["search", "Google her dili ayrı bulur", ""], ["doc", "Adres de çevrilir", "/nedvizhimost"]],
+      tel: ["nexos-dil-en", "nexos-dil-ru", "nexos-dil-de", "nexos-dil-fa"],
+      alt: ["Aynı site, <span>beş dilde.</span>", "Farsçada sayfa <span>sağdan sola döner.</span>"] },
+    { slug: "sahip", sektor: "Sahiplik", kind: "Siteniz kimin adına?", ttl: "Siteyi yapan kayboldu.<br>Şifreler kimde? <span>Bugün sorun.</span>", ts: 92,
+      sum: "Alan adı, sunucu, kod, e-posta. <span>Hepsinin kimin adına kayıtlı olduğunu yazılı bilin.</span>",
+      feat: [["doc", "Alan adı kimin adına kayıtlı", ""], ["box", "Sunucu hesabı kimde", ""], ["code", "Kodun bir kopyası sizde mi", ""]],
+      tel: [] },
+    { slug: "yzsite", sektor: "Yapay zekâ ve site", kind: "Yapay zekâ site yapıyor mu?", ttl: "Yapay zekâ site yapıyor.<br>Size ne gerek var? <span>Dürüst cevap.</span>", ts: 92,
+      sum: "Yapay zekâ işi hızlandırır, biz de kullanırız. <span>Ama müşterinizi, ne sattığınızı ve sonrasını o bilmez.</span>",
+      feat: [["code", "Taslağı hızlı çıkarır", ""], ["kisi", "Müşterinizi tanımaz", ""], ["doc", "Yasal metin ve bakım yine biri ister", ""]],
+      tel: [] },
   ];
   document.getElementById("all").innerHTML = P.map((p) => `
   <div class="stage" data-id="proje-${p.slug}">
@@ -146,8 +163,9 @@
       <div class="feat">${p.feat.map(([i, a, b]) => `<div><svg viewBox="0 0 24 24">${I[i]}</svg>${a}<small>${b}</small></div>`).join("")}</div></div>
     <div class="url"><i></i>pitonstudios.com</div>
     ${p.tel ? p.tel.map((s, i) => `<div class="iphone t${i}"><img src="assets/ekran/${s}-m.webp" alt=""><div class="gloss"></div></div>`).join("") : `<div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
-    <div class="macbook"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>`}
-    ${(p.alt || []).map((t, i) => `<div class="alt" style="left:${(i + 1) * 1080}px">${t}</div>`).join("")}
+    <div class="macbook m2"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>`}
+    ${FOTO_SEMA[p.slug] ? FOTO_SEMA[p.slug].map((f, i) => `<div class="fk" style="left:${(i + 1) * 1080}px">${f()}</div>`).join("")
+      : (p.alt || []).map((t, i) => `<div class="alt" style="left:${(i + 1) * 1080}px">${t}</div>`).join("")}
   </div>`).join("");
   // ?seffaf=1: kendi zemini olmadan çizer; dokuzluk blok zemini üstüne bindirmek için (kapak/satirlar.html?z=blok)
   if (new URLSearchParams(location.search).has("seffaf")) document.head.insertAdjacentHTML("beforeend", "<style>html, body, .stage { background: transparent !important } .stage .bg, .stage .shade { display: none }</style>");

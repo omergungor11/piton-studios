@@ -1,0 +1,14 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Hizmet satırı zeminleri</title>
+<style>body{margin:0;background:#0c0c0d;color:#f4f2ee;font:400 16px/1.5 -apple-system,Inter,sans-serif}.w{padding:36px 24px 80px}
+h1{font-weight:300;font-size:36px;margin:0 0 6px}p{color:rgba(244,242,238,.68);margin:0 0 18px;max-width:90ch}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.g h2{font-weight:400;font-size:22px;margin:0 0 4px}.g p{font-size:14px;min-height:64px}
+img{width:100%;display:block;margin-bottom:6px}</style></head><body><div class="w">
+<h1>Hizmet satırı zeminleri</h1><p>Altı hizmet satırı, ızgaradaki yerlerindeki gibi (komşu satırın taşan zemini dahil). Satır sırası: Site, Satış, Yönetim, Büyüme, Yapay zekâ, Altyapı.</p>
+<div class="g">
+<div><h2>Şu an · yalnız renk</h2><p>Her satırda aynı iki ışık lekesi, yalnız ton değişiyor.</p><div id="a"></div></div>
+<div><h2>1 · Izgaranın zemin aileleri</h2><p>Site: bulanık site duvarı · Satış: telefon şeritleri · Yönetim: stüdyo ışığı · Büyüme ve Yapay zekâ: küre · Altyapı: site duvarı. Renk kayboluyor; Satış ve Yapay zekâda zemin yazı ve grafikle yarışıyor.</p><div id="b"></div></div>
+<div><h2>2 · Hizmete özgü doku</h2><p>Site ve Satış: gerçek ekran duvarı (1 ile aynı) · Yönetim: plan ızgarası · Büyüme: radar halkaları · Yapay zekâ: nokta alanı · Altyapı: bağlantı ağı. Satır rengi korunur.</p><div id="c"></div></div>
+</div></div><script>
+const N=[6,12,18,24,30,36].map(n=>String(n).padStart(2,"0"));
+[["a",""],["b","-hz1"],["c","-hz2"]].forEach(([id,s])=>document.getElementById(id).innerHTML=N.map(n=>`<img src="out/grup-satir-${n}${s}.png">`).join(""));
+</script></body></html>

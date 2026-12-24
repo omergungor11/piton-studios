@@ -9,6 +9,8 @@
  * Contract on the element: `data-ready`, `_awkWarm`, `_awkReveal(target)`, `_awkWake`, `_awkMotionChange`, `_awkRelease`.
  */
 /* eslint-disable */
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
+import { frameScrollY, isLowPower } from "@/components/home-v2/runtime/core/frame";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { getRenderer, opacityOf } from "@/components/home-v2/runtime/gl/scene";
 import { isReducedMotion } from "@/components/home-v2/runtime/sections/reveal";
@@ -20,6 +22,8 @@ import { createCanvasScreen, createPageScreen } from "./product/screen";
 const REVEAL_SECONDS = 2.2,
   REVEAL_RATE = 3,
   REVEAL_MAX_SECONDS = 1.4;
+/** Telefonda çizim + texture yükleme aralığı (ms): ~30 fps. */
+const LOW_POWER_STEP = 30;
 
 /** bundle `iL` (L46940) */
 function initVisual(s) {
@@ -31,7 +35,8 @@ function initVisual(s) {
     r = s;
   const o = () => {
     try {
-      i = createPageScreen(s) || createCanvasScreen(s);
+      // Telefonda görsel kendi tuvalinde durur: sabit canvas'ta çizilince kaydırırken kartın gerisinde kalıyor.
+      i = isTouchLayout() ? createCanvasScreen(s) : createPageScreen(s) || createCanvasScreen(s);
     } catch {
       i = null;
     }
@@ -57,19 +62,22 @@ function initVisual(s) {
     v = Math.random() * 10, // the visual's clock
     _ = isReducedMotion() ? 1 : 0, // reveal
     x = !1, // the reveal is scrubbed (by the products stack)
-    b = 0; // its target
+    b = 0, // its target
+    shown = 0; // son çizim anı
   const S = () => (x ? _ : 1 - Math.pow(1 - _, 2));
   s._awkReveal = (ee) => {
     ((x = !0), (b = isReducedMotion() ? 1 : ee), isReducedMotion() && (_ = 1));
   };
   const T = () => f >= 0.25 || (x && f > 0),
     E = (ee) => {
-      !a || !h || !d || (a.render(v, u, h, d, ee || 1), i && i.draw(a.output || r, S()));
+      if (!a || !h || !d) return;
+      const changed = a.render(v, u, h, d, ee || 1) !== false;
+      i && i.draw(a.output || r, S(), changed);
     },
     w = () => {
       ((h = s.clientWidth),
         (d = s.clientHeight),
-        !(!h || !d) && (i == null || i.resize(h, d), a && (a.resize(h, d), (p || (f >= 0.25 && isReducedMotion())) && E(0))));
+        !(!h || !d) && ((shown = 0), i == null || i.resize(h, d), a && (a.resize(h, d), (p || (f >= 0.25 && isReducedMotion())) && E(0))));
     };
   function A(ee) {
     var U;
@@ -88,14 +96,20 @@ function initVisual(s) {
       return;
     }
     if (((v += X), x)) {
-      if (!hv2Root().classList.contains("loading") && opacityOf(s) > 0.5 && a.ready !== !1) {
+      // hedefe varıldıysa stil okumaya gerek yok
+      if (_ !== b && !hv2Root().classList.contains("loading") && a.ready !== !1 && opacityOf(s) > 0.5) {
         const oe = (b - _) * (1 - Math.exp(-X * REVEAL_RATE)),
           ve = X / REVEAL_MAX_SECONDS;
         _ += Math.max(-ve, Math.min(ve, oe));
       }
       Math.abs(b - _) < 0.001 && (_ = b);
     } else _ < 1 && !hv2Root().classList.contains("loading") && (_ = Math.min(1, _ + X / REVEAL_SECONDS));
-    (E(X), (m = requestAnimationFrame(A)));
+    if (!isLowPower) E(X);
+    else if (ee - shown >= LOW_POWER_STEP) {
+      const dt = Math.min(0.05, (ee - shown) / 1e3);
+      ((shown = ee), E(dt));
+    } else a && h && d && i && i.draw(a.output || r, S(), !1); // açılış her karede akar, yükleme yok
+    m = requestAnimationFrame(A);
   }
   const R = () => !t.closest(".product-stage") || t.classList.contains("is-screen"),
     L = () => {
@@ -104,7 +118,7 @@ function initVisual(s) {
           (I(), (_ = 1), E(1));
           return;
         }
-        p || ((p = !0), (g = performance.now()), (m = requestAnimationFrame(A)));
+        p || ((p = !0), (shown = 0), (g = performance.now()), (m = requestAnimationFrame(A)));
       }
     },
     I = () => {
@@ -120,8 +134,8 @@ function initVisual(s) {
     (s._awkMotionChange = () => {
       isReducedMotion() ? (I(), (_ = 1), T() && L()) : T() ? L() : f === 0 && ((_ = 0), i == null || i.clear());
     }));
-  const O = (ee) => {
-      const X = s.getBoundingClientRect();
+  const O = (ee, box) => {
+      const X = box || s.getBoundingClientRect();
       ((u = {
         x: Math.min(1, Math.max(0, (ee.clientX - X.left) / X.width)) * h,
         y: Math.min(1, Math.max(0, (ee.clientY - X.top) / X.height)) * d,
@@ -143,9 +157,9 @@ function initVisual(s) {
   // görsel parmağı izler (tarayıcı kaydırmayı devralınca pointer olayları kesilir, dokunma olayları sürer). passive: kaydırma engellenmez.
   const FG = (ee) => {
       const X = ee.touches[0];
-      if (!X || !f) return;
+      if (!X || !f || (!p && !isReducedMotion())) return;
       const Y = s.getBoundingClientRect();
-      X.clientX >= Y.left && X.clientX <= Y.right && X.clientY >= Y.top && X.clientY <= Y.bottom ? O({ clientX: X.clientX, clientY: X.clientY }) : u && k();
+      X.clientX >= Y.left && X.clientX <= Y.right && X.clientY >= Y.top && X.clientY <= Y.bottom ? O({ clientX: X.clientX, clientY: X.clientY }, Y) : u && k();
     },
     FE = () => u && k();
   (window.addEventListener("touchstart", FG, { passive: !0 }),
@@ -200,13 +214,22 @@ export function releaseVisuals(s?: ParentNode | null): void {
 /** bundle `sL`: warm the page's visuals one by one in idle time */
 function warmVisuals() {
   const s = [...document.querySelectorAll("canvas[data-visual][data-ready]")].filter((n) => n._awkWarm && n.isConnected),
-    e = window.requestIdleCallback || ((n) => setTimeout(() => n({ timeRemaining: () => 16 }), 200)),
-    t = () => {
-      var i;
-      const n = s.shift();
-      n && ((i = n._awkWarm) == null || i.call(n), e(t, { timeout: 2e3 }));
-    };
-  e(t, { timeout: 2e3 });
+    e = window.requestIdleCallback || ((n) => setTimeout(() => n({ timeRemaining: () => 16 }), 200));
+  let y = frameScrollY();
+  const t = () => {
+    var i;
+    // telefonda kaydırma sürerken hazırlık bekler (shader derleme kareyi düşürür)
+    if (isLowPower && y !== frameScrollY()) return ((y = frameScrollY()), void setTimeout(() => e(t), 250));
+    const n = s.shift();
+    if (!n) return;
+    const visual = (i = n._awkWarm) == null ? void 0 : i.call(n);
+    // sıradaki, bunun görselleri inip çözüldükten sonra
+    Promise.resolve(visual == null ? void 0 : visual.loaded).then(() => e(t, { timeout: 2e3 }));
+  };
+  const start = () => e(t, { timeout: 2e3 });
+  // Telefonda kartların görselleri (~450 KB) ilk kaydırmaya kadar inmez; sayfa açılışıyla yarışmasın.
+  if (isLowPower && !y) window.addEventListener("scroll", start, { passive: !0, once: !0 });
+  else start();
 }
 
 /** bundle `QE`, `eT` */

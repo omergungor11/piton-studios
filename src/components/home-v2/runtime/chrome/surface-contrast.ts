@@ -5,7 +5,7 @@
  */
 /* eslint-disable */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
-import { onDomAdded } from "@/components/home-v2/runtime/core/dom";
+import { onDomAdded, qsaCached, scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
 import { LENS_BEND } from "@/components/home-v2/runtime/gl/lens";
 import { TRIANGLE_REVEAL_EDGE_PX } from "@/components/home-v2/runtime/gl/surface-shader";
 
@@ -18,7 +18,6 @@ const DARK_ISLAND = "[data-surface-dark], .awk-sheet"; // bundle `u7`
 let overDark = false; // bundle `_I`
 const LIGHT_ISLAND = "[data-surface-light]"; // bundle `h7`
 let overLight = false; // bundle `bI`
-let frame = 0; // bundle `vx`
 
 /** bundle `d7` */
 const hits = (rects, y) => rects.some((r) => r.top <= y && r.bottom >= y);
@@ -45,10 +44,9 @@ function revealed(surface, y, x = null) {
   return Math.hypot(dx, dy) < reveal.reach - REVEAL_MARGIN_PX - TRIANGLE_REVEAL_EDGE_PX * EDGE_SHARE;
 }
 
-/** bundle `p7` */
+/** bundle `p7`, okuma yarısı */
 function measure() {
-  frame = 0;
-  const surfaces = [...document.querySelectorAll(".surface-white")];
+  const surfaces = qsaCached(".surface-white");
   const rects = surfaces.map((el) => el.getBoundingClientRect());
   const isLight = (y, x = null) => {
     let found = -1;
@@ -59,24 +57,30 @@ function measure() {
       ? false
       : !hits([...surfaces[found].querySelectorAll("[data-surface-dark]")].map((el) => el.getBoundingClientRect()), y);
   };
-  document.querySelectorAll("[data-surface-own]").forEach((el) => {
+  const owners = qsaCached("[data-surface-own]");
+  const own = owners.map((el) => {
     const r = el.getBoundingClientRect();
-    if (!r.width && !r.height) return;
-    const value = isLight(r.top + r.height / 2, r.left + r.width / 2) ? "light" : "dark";
-    if (el.dataset.surface !== value) el.dataset.surface = value;
+    if (!r.width && !r.height) return null;
+    return isLight(r.top + r.height / 2, r.left + r.width / 2) ? "light" : "dark";
   });
-  const cls = hv2Root().classList;
-  cls.toggle("surface-top-light", isLight(TOP_PROBE_PX));
-  cls.toggle("surface-bottom-light", isLight(window.innerHeight - BOTTOM_PROBE_PX));
-  cls.toggle(
-    "surface-cursor-light",
-    cursorY !== null && (overLight || (!overDark && rects.some((r, i) => r.top <= cursorY && r.bottom >= cursorY && revealed(surfaces[i], cursorY, cursorX)))),
-  );
+  const top = isLight(TOP_PROBE_PX);
+  const bottom = isLight(window.innerHeight - BOTTOM_PROBE_PX);
+  const cursor =
+    cursorY !== null && (overLight || (!overDark && rects.some((r, i) => r.top <= cursorY && r.bottom >= cursorY && revealed(surfaces[i], cursorY, cursorX))));
+  return () => {
+    own.forEach((value, i) => {
+      if (value && owners[i].dataset.surface !== value) owners[i].dataset.surface = value;
+    });
+    const cls = hv2Root().classList;
+    cls.toggle("surface-top-light", top);
+    cls.toggle("surface-bottom-light", bottom);
+    cls.toggle("surface-cursor-light", cursor);
+  };
 }
 
 /** bundle `dd` */
 function schedule() {
-  frame ||= requestAnimationFrame(measure);
+  scheduleFrameJob(measure);
 }
 
 let wired = false; // bundle `kA`

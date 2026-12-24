@@ -6,9 +6,9 @@
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  min-height: 40px;
+  min-height: 44px;
   color: inherit;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   line-height: 1.2;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -28,6 +28,56 @@
 .hv2 .frame__wa:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+
+/* Sol alttaki işaret (taslakta 32 × 30) */
+.hv2 .page-emblem,
+.hv2 .page-emblem__marks,
+.hv2 .page-emblem img {
+  width: 42px;
+}
+.hv2 .page-emblem__marks,
+.hv2 .page-emblem img {
+  height: 42px;
+}
+
+/* Footer: e-postanın altında WhatsApp ve telefon. Üstteki boşluk, e-postanın hover çerçevesine ve ipucuna yer bırakır. */
+.hv2 .footer__actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 4rem;
+}
+.hv2 .footer__actions .btn-glass {
+  gap: 0.625rem;
+}
+.hv2 .footer__actions svg {
+  flex: none;
+}
+@media screen and (min-width: 768px) {
+  .hv2 .footer__contact {
+    margin-bottom: 0;
+  }
+}
+@media screen and (max-width: 767px) {
+  .hv2 .footer__content {
+    grid-template-rows: 1fr var(--footer-links) auto auto var(--footer-links) 1fr;
+  }
+  .hv2 .footer__actions {
+    grid-row: 4;
+    margin-top: 1.5rem;
+  }
+  .hv2 .footer__actions .btn-white.btn-glass {
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    font-size: 1rem;
+  }
+  .hv2 .footer__social-links {
+    grid-row: 5;
+  }
+  .hv2 .footer__contact-status {
+    grid-row: 6;
+  }
 }
 
 /* Sıvı cam düğmeler; ışığı runtime/chrome/glass-button.ts gezdirir */
@@ -89,6 +139,27 @@
 .hv2 .btn-glass:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+
+/* Telefonda camın arkasındaki tuval her karede değişir, bulanıklık da her karede yeniden hesaplanır. Ana düğmelerde
+   yarıçap küçülür; satır ve süzgeç gibi yan yana çoğalan düğmelerde blur yerine yarı saydam zemin durur. */
+@media (pointer: coarse), (max-width: 768px) {
+  .hv2 .btn-white.btn-glass,
+  .hv2 .btn-white.btn-glass:hover,
+  .hv2 .btn-white.btn-glass:active {
+    -webkit-backdrop-filter: blur(5px) saturate(1.5) brightness(1.25);
+    backdrop-filter: blur(5px) saturate(1.5) brightness(1.25);
+  }
+  .hv2 .service__more.btn-white.btn-glass,
+  .hv2 .service__more.btn-white.btn-glass:hover,
+  .hv2 .service__more.btn-white.btn-glass:active,
+  .hv2 .index__filters .btn-white.btn-glass,
+  .hv2 .index__filters .btn-white.btn-glass:hover,
+  .hv2 .index__filters .btn-white.btn-glass:active {
+    background-color: rgb(255 255 255 / 0.07);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* Kürenin içindeki cümle */
@@ -333,7 +404,7 @@
   }
   .hv2 .frame__wa {
     justify-content: center;
-    width: 40px;
+    width: 44px;
   }
   .hv2 .service__more {
     justify-self: start;

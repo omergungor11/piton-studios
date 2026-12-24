@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Hizmetlerimiz satırları (A · Vitrin)</title>
+<link rel="stylesheet" href="../../satir-02/cihaz.css">
+<script src="ikonlar-ph.js"></script>
+<script src="buyume-yon.js"></script>
+<script src="yz-yon.js"></script>
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../satir-02/assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #2a2a2c; }
+  /* Hizmetlerimiz serisi: 6 satır × 3 kare = 18 hizmet, her kare tek hizmet ve tek başına bir gönderi.
+     Düzen A · Vitrin (Ömer seçti, 2026-12-21; B Kadraj ve C Künye denemeleri hizmet-B/C.png). Her karede başlığın yanında Phosphor ikonu (ikonlar-ph.js, MIT); üst etiket ve çizgi kaldırıldı (Ömer, 2026-12-21).
+     İkon stili ?ikon=A (iki ton) | B (renkli simge karesi) | C (kalın) | hepsi (karşılaştırma).
+     Ekranlar çizim değil: sitenin proje önizlemeleri ve kit-v2/ekran/ çekimleri (render sunucusu /satir-02/assets/ekran/ yolunu bağlar). */
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #060607; color: #f4f2ee;
+    -webkit-font-smoothing: antialiased; margin-bottom: 8px; }
+  /* Zemin satır boyunca tek parça (Ömer: üç kare bir satır, zemin satıra göre). Izgaradaki "proje" renk zemininin aynısı
+     (kapak/satirlar.html .gp b); --x1/--x2 satır sırasına göre aynalanır, alt alta aynı ışık gelmesin. */
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(ellipse 1500px 900px at var(--x1) 620px, hsl(var(--h) / .8), transparent 72%),
+      radial-gradient(ellipse 1500px 900px at var(--x2) 1350px, hsl(var(--h) / .5), transparent 72%), #070708; }
+  .sq { position: absolute; top: 0; width: 1080px; height: 1350px; overflow: hidden; }
+  .lk { position: absolute; left: 98px; top: 64px; height: 46px; }
+  .hd { display: flex; align-items: center; gap: 30px; }
+  .name { font: 300 88px/1 Outfit; letter-spacing: -.045em; white-space: nowrap; }
+  .ik { flex: none; display: grid; place-items: center; }
+  .ik svg { display: block; fill: #f4f2ee; }
+  .iA .ik svg { width: 104px; height: 104px; } .iA .ik svg [opacity] { fill: hsl(var(--h) / 1); filter: brightness(1.7) saturate(1.2); opacity: .75; }
+  .iB .ik { width: 112px; height: 112px; border-radius: 30px; background: linear-gradient(150deg, hsl(var(--h) / 1) 0%, hsl(from hsl(var(--h)) h s calc(l - 14)) 100%);
+    box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22); } .iB .ik svg { width: 62px; height: 62px; }
+  .iC .ik svg { width: 96px; height: 96px; }
+  .i3 .ik img { width: 150px; height: 150px; margin: -24px -14px -24px -22px; display: block; }
+  .desc { font: 300 40px/1.22 Outfit; letter-spacing: -.02em; margin-top: 26px; }
+  .desc span { display: block; color: rgba(244,242,238,.46); }
+  .on { font: 400 30px Inter; color: rgba(244,242,238,.62); margin-top: 26px; }
+
+  /* A · Vitrin */
+  .A .txt { position: absolute; left: 98px; top: 180px; width: 884px; }
+  /* platform logoları (lg: seramik karo, Phosphor / Simple Icons; markalar sahiplerine ait) + adları; program türleri (ch); başlık yanı etiket (pill) */
+  .plg { position: absolute; left: 92px; top: 500px; width: 890px; display: flex; align-items: center; gap: 4px; }
+  .plg img { width: 92px; height: 92px; flex: none; margin: -4px; }
+  .plg span { margin-left: 22px; font: 400 26px/1.3 Inter; color: rgba(244,242,238,.62); }
+  .prg { position: absolute; left: 98px; top: 505px; width: 884px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .prg span { font: 300 30px/1 Outfit; letter-spacing: -.01em; padding: 12px 22px; border-radius: 99px; border: 1.5px solid rgba(244,242,238,.2); background: rgba(244,242,238,.04); }
+  .pill { font: 500 30px/1 Inter; letter-spacing: .02em; padding: 10px 18px; border-radius: 14px; border: 2px solid currentColor; color: hsl(from hsl(var(--h)) h s calc(l + 22)); flex: none; }
+  .A .macbook { position: absolute; font-size: 9.4px; left: 70px; top: 640px; }
+  .A .iphone { position: absolute; font-size: 5.2px; left: 268px; top: 620px; }
+  /* masaüstü + mobil birlikte (kind "ikisi"): laptop sola, telefon sağ önde */
+  .A .ikisi .macbook { left: 20px; } .A .ikisi .iphone { font-size: 2.7px; left: 760px; top: 760px; z-index: 2; }
+  /* şema kareleri (kind "sema"): ekran yerine grafik; ?sema=saat|metin */
+  .sema { position: absolute; inset: 0; pointer-events: none; }
+  .sema svg { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+  .tr { position: absolute; left: 98px; right: 98px; top: 640px; }
+  .tr .ln { display: grid; grid-template-columns: 120px 1fr; column-gap: 28px; padding: 34px 0; border-top: 1px solid rgba(244,242,238,.14); }
+  .tr .t { font: 400 28px/1.6 Inter; color: rgba(244,242,238,.5); font-variant-numeric: tabular-nums; }
+  .tr .w { font: 500 26px/1 Inter; letter-spacing: .02em; color: hsl(from hsl(var(--h)) h s calc(l + 22)); margin-bottom: 14px; }
+  .tr .m { font: 300 48px/1.18 Outfit; letter-spacing: -.025em; }
+  .tr .ln.a .m { color: #f4f2ee; } .tr .ln.c .m { color: rgba(244,242,238,.72); }
+  .tr .big { position: absolute; right: -40px; top: -150px; font: 200 300px/1 Outfit; letter-spacing: -.06em; color: rgba(244,242,238,.045); font-variant-numeric: tabular-nums; }
+  /* telefon ekranına HTML (img yerine .scr): iPhone ekran geometrisi ve maskesi */
+  .iphone > .scr { position: absolute; left: 3.537%; top: 1.158%; width: 93.403%; height: 97.823%; overflow: hidden;
+    -webkit-mask: url(../../satir-02/mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat;
+            mask: url(../../satir-02/mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat; }
+  .scr > .in { position: absolute; left: 0; top: 0; width: 393px; height: 852px; transform-origin: 0 0; }
+  /* WhatsApp sohbet ekranı (koyu tema, örnek konuşma) */
+  .wa { background: #0b141a; color: #e9edef; font: 400 16px/1.3 Inter; }
+  .wa .sb { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 34px; font: 600 16px Inter; }
+  .wa .sb i { display: inline-block; width: 26px; height: 12px; border: 1.5px solid #e9edef; border-radius: 4px; position: relative; }
+  .wa .sb i::after { content: ""; position: absolute; inset: 1.5px; right: 6px; background: #e9edef; border-radius: 1.5px; }
+  .wa .hd2 { display: flex; align-items: center; gap: 10px; padding: 6px 14px 12px; border-bottom: 1px solid #1f2c33; }
+  .wa .bk { font: 300 34px/1 Inter; color: #e9edef; margin-right: 2px; }
+  .wa .av { width: 38px; height: 38px; border-radius: 50%; background: #6b5b95; display: grid; place-items: center; font: 600 16px Inter; }
+  .wa .nm { font: 600 17px Inter; } .wa .st { font: 400 12.5px Inter; color: #8696a0; margin-top: 2px; }
+  .wa .ch { padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .wa .dt { align-self: center; background: #182229; color: #8696a0; font: 500 12.5px Inter; padding: 5px 10px; border-radius: 8px; margin: 4px 0 8px; }
+  .wa .b { max-width: 76%; padding: 7px 9px 6px 10px; border-radius: 9px; font-size: 16px; }
+  .wa .b small { float: right; font: 400 11px Inter; color: rgba(233,237,239,.6); margin: 8px 0 -4px 10px; }
+  .wa .b small em { font-style: normal; color: #53bdeb; margin-left: 3px; letter-spacing: -2px; }
+  .wa .i { align-self: flex-start; background: #202c33; border-top-left-radius: 2px; }
+  .wa .o { align-self: flex-end; background: #005c4b; border-top-right-radius: 2px; }
+  .wa .gap { height: 6px; }
+  /* açılış ekranı (yelpaze): marka rengi + logo */
+  .spl { display: grid; place-items: center; }
+  .spl img { display: block; }
+  .yelpaze .iphone { position: absolute; transform-origin: 50% 230%; }
+  /* fotoğraf karesi (kind "foto", Pexels): yazının altından başlar, üstü ve altı zemine erir
+     (alt kenar sert kalırsa ızgarada alttaki satıra taşan zeminle basamak oluşur) */
+  .ph { position: absolute; left: 0; top: 430px; width: 1080px; height: 920px; object-fit: cover; display: block; filter: brightness(.9);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 72%, transparent 100%); }
+  /* grafik kareleri (kind "graf"): kendi kutularımız + seramik karo ikonlar; cam/bulanıklık/parlama yok */
+  .gr { position: absolute; inset: 0; }
+  .gr svg.ln2 { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+  .bx { position: absolute; border-radius: 30px; background: rgba(244,242,238,.045); border: 1.5px solid rgba(244,242,238,.14);
+    display: flex; align-items: center; gap: 14px; padding: 0 24px 0 10px; font: 300 36px/1 Outfit; letter-spacing: -.02em; box-sizing: border-box; }
+  .bx img { width: 104px; height: 104px; margin: -10px -12px -10px -8px; flex: none; }
+  .bx.col { flex-direction: column; justify-content: center; gap: 0; padding: 30px; text-align: center; }
+  .bx .k { font: 400 28px Inter; color: rgba(244,242,238,.55); letter-spacing: 0; margin-top: 12px; }
+  .hue { color: hsl(from hsl(var(--h)) h s calc(l + 18)); }
+  .gun { display: flex; gap: 12px; margin-top: 34px; }
+  .gun span { width: 40px; height: 40px; border-radius: 50%; background: hsl(from hsl(var(--h)) h s calc(l + 6) / .9); display: grid; place-items: center; font: 600 26px Inter; color: #070708; }
+  .bars { display: flex; align-items: flex-end; gap: 22px; height: 230px; padding: 0 6px; border-bottom: 1.5px solid rgba(244,242,238,.2); }
+  .bars i { flex: 1; border-radius: 10px 10px 0 0; background: hsl(from hsl(var(--h)) h s calc(l + 10)); }
+  .chk { padding: 0 34px; flex-direction: column; align-items: stretch; gap: 0; }
+  .chk .r { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(244,242,238,.12); }
+  .chk .r:first-of-type { border-top: 0; }
+  .chk .r b { flex: 1; font-weight: 300; }
+  .chk .r svg { width: 52px; height: 52px; fill: hsl(from hsl(var(--h)) h s calc(l + 18)); flex: none; }
+  /* fotoğraf yeri (seçilene kadar) */
+  .bos { position: absolute; left: 98px; right: 98px; top: 620px; bottom: -40px; border: 2px dashed rgba(244,242,238,.25); border-radius: 28px;
+    display: grid; place-items: center; font: 400 30px Inter; color: rgba(244,242,238,.5); }
+</style></head>
+<body><div id="all"></div>
+<script>
+  const I = {
+    img: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',
+    lang: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    kisi: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+    wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',
+    grid: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+  };
+  // Satır başına üç hizmet. Metinler sitedeki hizmet açıklamalarından, esnaf diliyle; rakam yok. feat ileride iç kareler için.
+  const R = [
+    { id: "site", h: "2 82% 50%", S: [ // canlı kırmızı (Ömer seçti; turuncu ve mavi değil)
+      { name: "Web tasarım", desc: "İşinizi ilk bakışta anlatan bir siteniz olur. <span>Müşteriniz her cihazda rahat gezer.</span>",
+        on: "Ekranda: BT Elevator", kind: "ikisi", slug: "bt-elevator", ik: "web-design",
+        feat: [["img", "Fotoğraf, metin ve iletişim tek yerde"], ["lang", "Türkçe, İngilizce, Rusça"], ["search", "Aramada bulunacak şekilde kurulur"]] },
+      { name: "Web uygulaması", desc: "Programınıza şifreyle, kurulumsuz girersiniz. <span>Ekibiniz aynı kayda her yerden bakar.</span>",
+        on: "Ekranda: FurCRM, sipariş ve fatura listesi", kind: "mac", slug: "fur-crm-teklif", ik: "web-app",
+        feat: [["doc", "Kayıtlar tek yerde, herkes aynısını görür"], ["key", "Kim neyi görecek, siz belirlersiniz"], ["kisi", "Ekranlar sizin işinize göre"]] },
+      { name: "Telefona kurulan site", desc: "Siteniz telefonda uygulama gibi açılır. <span>Müşteriniz mağazaya gitmeden ana ekranına ekler.</span>",
+        on: "Ekranda: Nexos Investment", pill: "PWA", kind: "tel", slug: "nexos-pwa", ik: "progressive-web-app",
+        feat: [["grid", "Ana ekranda kendi simgesi"], ["wifi", "Bağlantı zayıfken de açılır"], ["phone", "Tek site, her telefonda"]] },
+    ] },
+    { id: "satis", h: "272 55% 52%", S: [ // mor (öneri; mavi/kırmızı/turuncu değil)
+      { name: "E-ticaret", desc: "Kendi markanızla internetten satarsınız. <span>Ödemeyi ve kargoyu tek panelden izlersiniz.</span>",
+        on: "Ekranda: Ambalaj Cini", kind: "ikisi", slug: "ambalaj-cini", ik: "ecommerce" },
+      { name: "Mobil uygulama", desc: "Müşterileriniz uygulamanızı mağazadan indirir. <span>Tek uygulama, iki mağazada yayınlanır.</span>",
+        on: "Ekranlarda: örnek uygulama ikonları", lg: [["x-app-store-logo", "x-google-play-logo"], "App Store ve Google Play"], kind: "yelpaze", ik: "mobile-app" },
+      { name: "WhatsApp asistanı", desc: "Sık gelen sorular sizin bilgilerinizle cevaplanır. <span>Asistan bilmediği soruyu size aktarır.</span>",
+        on: "Örnek konuşma", kind: "wa", ik: "whatsapp-chatbot" },
+    ] },
+    { id: "yonetim", h: "158 62% 40%", S: [ // zümrüt (öneri)
+      { name: "Müşteri ve stok", desc: "Ürünü, stoğu ve müşteriyi tek programda tutarsınız. <span>Stok azalınca program sizi uyarır.</span>",
+        on: "Ekranda: FurCRM, ürün ve stok", kind: "mac", slug: "fur-crm-stok", ik: "erp-crm" },
+      { name: "Size özel program", desc: "Hazır programa sığmayan işiniz için yazarız. <span>Program sizin çalışma şeklinize uyar.</span>",
+        on: "Örnek: mobilya atölyesi", ch: ["CRM", "ERP", "SaaS", "PaaS", "B2B portal", "Yönetim paneli", "Rezervasyon", "Stok ve üretim"], kind: "graf", g: "ozel", ik: "custom-software" },
+      { name: "Otomasyon", desc: "Her gün elle yaptığınız işi bir kez kurarız. <span>Sonra kendi kendine döner, siz uğraşmazsınız.</span>",
+        on: "Örnek akış", kind: "graf", g: "oto", ik: "automation" },
+    ] },
+    { id: "yz", h: "40 85% 50%", S: [ // altın. 2026-12-21: fotoğraflar yerine B · Şema grafikleri (yz-yon.js, Ömer istedi); foto alanı eski hâl için duruyor
+      { name: "Yapay zekâ danışmanlığı", desc: "Yapay zekâ işinize yarar mı, önce bakarız. <span>Yaramayacaksa bunu da söyleriz.</span>",
+        on: "Örnek: bir dükkânın işleri", kind: "graf", g: "Y-d", foto: "12351698", ik: "ai-consulting" },
+      { name: "Programınıza yapay zekâ", desc: "Kullandığınız programa yapay zekâ ekleriz. <span>Kendi bilgilerinizle cevap verir.</span>",
+        on: "Örnek akış", kind: "graf", g: "Y-p", foto: "5926370", ik: "ai-integration" },
+      { name: "Ekibinize eğitim", desc: "Kurduğumuz sistemi ekibinize uygulamalı öğretiriz. <span>Sonrasında işi kendiniz yürütürsünüz.</span>",
+        on: "Eğitim adımları", kind: "graf", g: "Y-e", foto: "8102680", ik: "how-to-do" },
+    ] },
+    { id: "buyume", h: "328 72% 52%", S: [ // pembe. Ömer B · Şema yönünü seçti (2026-12-21, buyume-yon.js); L eski yazı kare hâli
+      { name: "Google reklamları", desc: "Sizi arayan kişiye tam o anda görünürsünüz. <span>Bütçeyi siz belirlersiniz.</span>",
+        on: "Örnek arama", lg: [["x-si-googleads"], "Google Ads"], kind: "graf", g: "B-g", ik: "google-ads",
+        L: [["", "Aranan", "Lefkoşa'da çiçekçi", "c"], ["", "Görünen", "Sizin dükkânınız, haritası ve telefonuyla.", "a"]] },
+      { name: "Sosyal medya reklamı", desc: "Instagram'da doğru kişiye görünürsünüz. <span>Bölgeye, yaşa ve ilgiye göre.</span>",
+        on: "Örnek reklam", lg: [["x-meta-logo", "x-facebook-logo", "x-instagram-logo", "x-tiktok-logo", "x-youtube-logo"], "Meta (Facebook, Instagram),<br>TikTok ve YouTube"], kind: "graf", g: "B-s", ik: "meta-ads",
+        L: [["", "Kime", "Girne'de oturan, 25–45 yaş, kahve seven.", "c"], ["", "Ne zaman", "Akşam, telefona en çok bakılan saatte.", "c"], ["", "Ne görür", "Sizin kampanyanızı.", "a"]] },
+      { name: "Aramada görünmek", desc: "Sizi arayanlar Google'da bulsun. <span>Siteniz yapay zekâ cevaplarına da hazırlanır.</span>",
+        on: "Örnek soru", lg: [["x-si-googlesearchconsole", "x-si-googletagmanager", "x-si-googleanalytics"], "Search Console, Tag Manager<br>ve Analytics"], kind: "graf", g: "B-a", ik: "seo-geo",
+        L: [["", "Soru", "Bilecik'te kasko nereden yapılır?", "c"], ["", "Hedef", "Sizin adınız.", "a"]] },
+    ] },
+    { id: "altyapi", h: "186 70% 40%", S: [ // camgöbeği (öneri)
+      { name: "Bulut ve yedek", desc: "Kayıtlarınız düzenli olarak yedeklenir. <span>Bilgisayar bozulsa da kayıtlarınıza ulaşırsınız.</span>",
+        on: "", kind: "graf", g: "yedek", ik: "cloud-ecosystem" },
+      { name: "Rakamlarınız tek raporda", desc: "Satış, stok ve reklamı tek yerde görürsünüz. <span>Hangi işin ne getirdiğine birlikte bakarız.</span>",
+        on: "", kind: "graf", g: "rapor", ik: "data-engineering" },
+      { name: "Sitenize bakıyoruz", desc: "Güncellemeyi, yedeği ve onarımı biz yaparız. <span>Sorun olunca bir mesaj atmanız yeter.</span>",
+        on: "", kind: "graf", g: "bakim", ik: "maintenance-support" },
+    ] },
+  ];
+  const SEMA = new URLSearchParams(location.search).get("sema") || "saat";
+  // Saat kadranı: 24 saat, gece (22–07) vurgulu, örnek soru noktaları. Merkez kare altında, kadran alttan taşar.
+  const saat = () => {
+    const cx = 540, cy = 1230, R = 560, a = (h) => (h / 24) * 2 * Math.PI - Math.PI / 2, P = (h, r) => [cx + r * Math.cos(a(h)), cy + r * Math.sin(a(h))];
+    const arc = (h0, h1, r) => { const [x0, y0] = P(h0, r), [x1, y1] = P(h1, r); return `M${x0} ${y0} A${r} ${r} 0 ${((h1 - h0 + 24) % 24) > 12 ? 1 : 0} 1 ${x1} ${y1}`; };
+    let t = ""; for (let i = 0; i < 96; i++) { const h = i / 4, M = i % 4 === 0, [x0, y0] = P(h, R - (M ? 34 : 16)), [x1, y1] = P(h, R); t += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="rgba(244,242,238,${M ? .55 : .2})" stroke-width="${M ? 3 : 2}"/>`; }
+    const lab = [[0, "00"], [6, "06"], [18, "18"], [3, "03"], [21, "21"]].map(([h, s]) => { const [x, y] = P(h, R - 78); return `<text x="${x}" y="${y + 10}" text-anchor="middle" font-family="Inter" font-size="28" fill="rgba(244,242,238,.6)">${s}</text>`; }).join("");
+    const msg = [17.3, 18.9, 20.2, 21.6, 23.1, 0.7, 2.23, 4.8, 6.4].map((h) => { const [x, y] = P(h, R + 36); return `<circle cx="${x}" cy="${y}" r="9" fill="#f4f2ee"/>`; }).join("");
+    return `<svg viewBox="0 0 1080 1350"><path d="${arc(22, 7, R + 36)}" fill="none" stroke="hsl(from hsl(var(--h)) h s calc(l + 12))" stroke-width="44" stroke-linecap="round" opacity=".55"/>
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(244,242,238,.16)" stroke-width="2"/>${t}${lab}${msg}
+      <text x="${cx}" y="${cy - 250}" text-anchor="middle" font-family="Outfit" font-weight="300" font-size="66" letter-spacing="-2" fill="#f4f2ee">Gece de cevap verir</text>
+      <text x="${cx}" y="${cy - 196}" text-anchor="middle" font-family="Inter" font-size="28" fill="rgba(244,242,238,.55)">Noktalar: bir günde gelen sorular (örnek)</text></svg>`;
+  };
+  // Konuşma metni: baloncuk ve ekran yok, yazıyla örnek konuşma
+  const metinL = (s) => `<div class="tr"><div class="big">${s.big || ""}</div>${s.L.map(([t, w, m, c]) => `<div class="ln ${c}"${t ? "" : ' style="grid-template-columns: 1fr"'}>${t ? `<div class="t">${t}</div>` : ""}<div><div class="w">${w}</div><div class="m">${m}</div></div></div>`).join("")}</div>`;
+  // iPhone içine HTML ekran: F = iPhone font-size (px); iç tuval 393×852 ölçeklenir
+  const tel = (F, html, cls = "", st = "", bg = "") => `<div class="iphone" style="font-size:${F}px;${st}"><div class="scr"><div class="in ${cls}" style="transform:scale(${(F * 93.403) / 393});${bg ? "background:" + bg : ""}">${html}</div></div><div class="gloss"></div></div>`;
+  const wa = () => `<div class="sb"><span>02:14</span><i></i></div>
+    <div class="hd2"><span class="bk">‹</span><div class="av">ÖK</div><div><div class="nm">Örnek Kafe</div><div class="st">işletme hesabı</div></div></div>
+    <div class="ch"><div class="dt">Bugün</div>
+      <div class="b i">Merhaba, yarın kaçta açıksınız?<small>02:14</small></div><div class="gap"></div>
+      <div class="b o">Merhaba! Yarın sabah 9'da açığız. Konumumuzu aşağıya bırakıyorum.<small>02:14<em>✓✓</em></small></div>
+      <div class="b o">Aradığınız ürün de stokta var.<small>02:14<em>✓✓</em></small></div><div class="gap"></div>
+      <div class="b i">Süper, yarın gelirim. Teşekkürler!<small>02:15</small></div>
+      <div class="b o">Görüşmek üzere!<small>02:15<em>✓✓</em></small></div></div>`;
+  // Yelpaze: müşteri logoları değil, sitedeki Kangal p'nin dilinde örnek uygulama işaretleri (Ömer, 2026-12-21):
+  // tek parça çizgi, bir ucu incelir, kıvrılarak biter. Kalınlık profili tp() ile çizilir.
+  const NS = "http://www.w3.org/2000/svg", TMP = document.createElementNS(NS, "svg"); TMP.style.cssText = "position:absolute;width:0;height:0"; document.body.append(TMP);
+  const tp = (d, w0, w1, n = 160) => { // d boyunca w0 → w1 kalınlıkta dolu biçim + kalın uçta yuvarlak kapak
+    const P = document.createElementNS(NS, "path"); P.setAttribute("d", d); TMP.append(P); const L = P.getTotalLength();
+    const pt = [...Array(n + 1)].map((_, i) => P.getPointAtLength((L * i) / n)), A = [], B = [], XS = [], YS = [];
+    pt.forEach((q, i) => { const a = pt[Math.max(i - 1, 0)], b = pt[Math.min(i + 1, n)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
+      const t = i / n, w = (w0 + (w1 - w0) * (w1 > w0 ? Math.pow(t, .45) : 1 - Math.pow(1 - t, .45))) / 2; A.push(`${q.x - (dy / l) * w} ${q.y + (dx / l) * w}`); B.unshift(`${q.x + (dy / l) * w} ${q.y - (dx / l) * w}`);
+      XS.push(q.x - w, q.x + w); YS.push(q.y - w, q.y + w); });
+    const e = w1 > w0 ? pt[n] : pt[0]; P.remove();
+    const x0 = Math.min(...XS), x1 = Math.max(...XS), y0 = Math.min(...YS), y1 = Math.max(...YS), m = Math.max(x1 - x0, y1 - y0) * 1.12;
+    tp.kutu = `${(x0 + x1) / 2 - m / 2} ${(y0 + y1) / 2 - m / 2} ${m} ${m}`; // işaret sınır kutusuna göre ortalanır (logo kuralı)
+    return `<path d="M${A.join("L")}L${B.join("L")}Z"/><circle cx="${e.x}" cy="${e.y}" r="${Math.max(w0, w1) / 2}"/>`; };
+  // Üç farklı tip (Ömer: "birbirinden farklı olsunlar tip olarak"): incelen çizgi (Kangal p dili), dolu geometrik biçim, eşit kalınlıkta iç içe çizgi.
+  const dalga = tp("M10 66 C28 66 36 58 42 46 C50 30 70 24 82 34 C92 43 88 60 74 62 C64 63 60 54 66 48 C69 45 74 46 75 50", 2.5, 12);
+  const SPL = [
+    ["#1f4fa0", `<svg viewBox="${tp.kutu}" width="250" height="250" fill="#f4f2ee">${dalga}</svg>`],
+    ["#f2e6d0", `<svg viewBox="12 20 76 70" width="240" height="221" fill="#c2562e"><path d="M22 58 A28 28 0 0 1 78 58 Z"/><rect x="16" y="64" width="68" height="7.5" rx="3.75"/><rect x="28" y="77" width="44" height="7.5" rx="3.75"/></svg>`],
+    ["#121212", `<svg viewBox="10 22 80 56" width="250" height="175" fill="none" stroke-linecap="round"><circle cx="39" cy="50" r="20" stroke="#c8f169" stroke-width="9"/><circle cx="61" cy="50" r="20" stroke="#c8f169" stroke-width="9"/>
+      <path d="M50 33.3 A20 20 0 0 1 50 66.7 A20 20 0 0 1 50 33.3 Z" fill="#c8f169"/></svg>`], // iki halka, kesişimi dolu
+  ];
+  const yelpaze = () => `<div class="yelpaze">${SPL.map(([bg, h], i) => { const d = i - 1; return tel(3.2, h, "spl", `left:${540 - 160}px;top:640px;transform:rotate(${d * 14}deg);z-index:${5 - Math.abs(d)}`, bg); }).join("")}</div>`;
+  const metin = () => `<div class="tr"><div class="big">02:14</div>
+    <div class="ln a"><div class="t">02:14</div><div><div class="w">Müşteri</div><div class="m">Yarın kaçta açıksınız?</div></div></div>
+    <div class="ln b"><div class="t">02:14</div><div><div class="w">Asistan</div><div class="m">Sabah 9'da. Konumu da gönderiyorum.</div></div></div>
+    <div class="ln c"><div class="t">02:15</div><div><div class="w">Müşteri</div><div class="m">Tamam, gelirim.</div></div></div></div>`;
+  const E = (s, m) => `/satir-02/assets/ekran/${s}${m ? "-m" : ""}.webp`;
+  const M2 = new URLSearchParams(location.search).get("mac") !== "eski"; // yeni MacBook (MockupHive M8763); ?mac=eski eskisi
+  const IKK = (k) => `<img src="ik3/ik3-karo-${k}.png" alt="">`;
+  const CIZ = (d) => `<svg class="ln2" viewBox="0 0 1080 1350" fill="none" stroke="rgba(244,242,238,.28)" stroke-width="3" stroke-linecap="round">${d}</svg>`;
+  const OK = `<svg viewBox="0 0 256 256">${PH["x-check-circle"].fill}</svg>`;
+  const GRAF = {
+    yedek: () => CIZ([680, 840, 1000].map((y) => `<path d="M470 ${y} C540 ${y} 540 900 610 900"/><circle cx="470" cy="${y}" r="7" fill="rgba(244,242,238,.5)" stroke="none"/>`).join("") + '<circle cx="610" cy="900" r="8" fill="#f4f2ee" stroke="none"/>')
+      + [["x-desktop", "Bilgisayar", 620], ["x-device-mobile", "Telefon", 780], ["x-browsers", "Siteniz", 940]].map(([k, t, y]) => `<div class="bx" style="left:98px;top:${y}px;width:372px;height:120px">${IKK(k)}${t}</div>`).join("")
+      + `<div class="bx col" style="left:610px;top:640px;width:372px;height:520px">${IKK("x-cloud-arrow-up").replace("<img", '<img style="width:190px;height:190px;margin:-30px 0 -16px"')}<div style="font-size:52px">Yedek</div><div class="k">Düzenli, kendiliğinden</div><div class="gun">${"PSÇPCCP".split("").map((g) => `<span>${g}</span>`).join("")}</div></div>`,
+    rapor: () => CIZ([223, 540, 857].map((x) => `<path d="M${x} 720 C${x} 790 540 770 540 850"/><circle cx="${x}" cy="720" r="7" fill="rgba(244,242,238,.5)" stroke="none"/>`).join("") + '<circle cx="540" cy="850" r="8" fill="#f4f2ee" stroke="none"/>')
+      + [["x-storefront", "Satış", 98], ["x-package", "Stok", 415], ["x-megaphone", "Reklam", 732]].map(([k, t, x]) => `<div class="bx" style="left:${x}px;top:600px;width:250px;height:120px">${IKK(k)}${t}</div>`).join("")
+      + `<div class="bx col" style="left:98px;top:850px;width:884px;height:440px;align-items:stretch;text-align:left;justify-content:flex-start;padding:26px 40px 40px">
+          <div style="display:flex;align-items:center;gap:14px">${IKK("x-chart-bar")}<span style="font-size:44px;flex:1">Tek rapor</span><span class="k" style="margin:0">Tek ekranda</span></div>
+          <div class="bars" style="margin-top:34px">${[42, 58, 50, 72, 64, 88, 80].map((h) => `<i style="height:${h}%"></i>`).join("")}</div></div>`,
+    // Size özel program: işin adımları (2×2) → tek program kutusu
+    ozel: () => CIZ([[290, 880], [790, 880], [290, 1030], [790, 1030]].map(([x, y]) => `<path d="M${x} ${y + 50} C${x} ${y + 120} 540 ${1090} 540 1150"/>`).filter((_, i) => i > 1).join("")
+        + '<path d="M480 820 L600 820"/><path d="M480 970 L600 970"/><path d="M290 880 C290 920 790 880 790 920" opacity=".0"/><circle cx="540" cy="1150" r="8" fill="#f4f2ee" stroke="none"/>')
+      + [["x-ruler", "Ölçü", 98, 760], ["x-swatches", "Kumaş", 600, 760], ["x-hammer", "Üretim", 98, 910], ["x-truck", "Teslim", 600, 910]].map(([k, t, x, y]) => `<div class="bx" style="left:${x}px;top:${y}px;width:382px;height:120px">${IKK(k)}${t}</div>`).join("")
+      + `<div style="position:absolute;left:98px;top:694px;font:400 28px Inter;color:rgba(244,242,238,.55)">Sizin işinizin adımları</div>`
+      + `<div class="bx" style="left:98px;top:1150px;width:884px;height:150px;gap:18px">${IKK("x-puzzle-piece").replace("<img", '<img style="width:130px;height:130px"')}<div><div style="font-size:44px">Size özel program</div><div class="k" style="margin-top:8px">Her adım programda, sizin sıranızla</div></div></div>`,
+    // Otomasyon: tek tetik → üç iş, kendiliğinden
+    oto: () => CIZ('<path d="M170 760 L170 1220"/>' + [930, 1075, 1220].map((y) => `<path d="M170 ${y - 60} C170 ${y} 200 ${y} 250 ${y}"/>`).join("") + '<circle cx="170" cy="760" r="8" fill="#f4f2ee" stroke="none"/>')
+      + `<div class="bx" style="left:98px;top:640px;width:884px;height:130px">${IKK("x-storefront")}<span style="flex:1;font-size:42px">Sipariş geldi</span><span class="k hue" style="margin:0;display:flex;align-items:center;gap:6px"><svg viewBox="0 0 256 256" width="34" height="34" style="fill:currentColor">${PH["x-lightning"].fill}</svg>Kendiliğinden</span></div>`
+      + [["x-file-plus", "Kayıt açılır", 870], ["x-receipt", "Fatura hazırlanır", 1015], ["x-paper-plane-tilt", "Müşteriye mesaj gider", 1160]].map(([k, t, y]) => `<div class="bx" style="left:250px;top:${y}px;width:732px;height:120px">${IKK(k)}<b style="flex:1;font-weight:300">${t}</b>${OK.replace("<svg", '<svg style="width:48px;height:48px;fill:hsl(from hsl(var(--h)) h s calc(l + 18))"')}</div>`).join(""),
+    bakim: () => `<div class="bx chk" style="left:98px;top:600px;width:884px;height:690px;justify-content:center">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0 20px"><span style="font-size:44px">Bu ayın bakımı</span><span class="k" style="margin:0">Siteniz</span></div>
+        ${[["x-arrows-clockwise", "Güncellemeler yapıldı"], ["x-cloud-arrow-up", "Yedek alındı"], ["x-shield-check", "Güvenlik kontrol edildi"], ["x-heartbeat", "Site izleniyor"]].map(([k, t]) => `<div class="r">${IKK(k)}<b>${t}</b>${OK}</div>`).join("")}</div>`,
+  };
+  // ?by=A|B|C: Büyüme satırının anlatım yönü denemesi (buyume-yon.js); yalnız o satır çizilir, data-id hizmet-buyume-<yön>
+  Object.assign(GRAF, window.BY_GRAF({ IKK, CIZ }), window.YZ_GRAF({ IKK, CIZ }));
+  const BY = new URLSearchParams(location.search).get("by");
+  if (BY) { const b = R.find((r) => r.id === "buyume"); R.splice(0, R.length, { ...b, id: "buyume-" + BY, S: b.S.map((s, i) => ({ ...s, kind: "graf", g: BY + "-" + "gsa"[i] })) }); }
+  const dev = (s) => s.kind === "graf" ? `<div class="gr">${GRAF[s.g]()}</div>` : s.kind === "foto" ? `<img class="ph" src="foto/pexels-${s.foto}.jpg" style="object-position:${s.pos || "center"}" alt="">` : s.kind === "metin" ? metinL(s) : s.kind === "wa" ? tel(5.2, wa(), "wa") : s.kind === "yelpaze" ? yelpaze() : s.kind === "sema" ? `<div class="sema">${SEMA === "metin" ? metin() : saat()}</div>` : s.kind === "bos" ? `<div class="bos">Pexels fotoğrafı seçilecek</div>` : s.kind === "ikisi" ? `<div class="ikisi">${dev({ ...s, kind: "mac" })}${dev({ ...s, kind: "tel" })}</div>` : s.kind === "tel"
+    ? `<div class="iphone"><img src="${E(s.slug, 1)}" alt=""><div class="gloss"></div></div>`
+    : `<div class="macbook${M2 ? " m2" : ""}"><div class="lid"><img src="${E(s.slug)}" alt=""><div class="gloss"></div></div></div>`;
+  const head = (i) => `${i === 0 ? '<img class="lk" src="../../satir-02/assets/piton-yatay-beyaz.svg" alt="piton">' : ""}`;
+  const q = new URLSearchParams(location.search).get("ikon") || "karo"; // Ömer seramik karo 3B ikonu seçti (2026-12-21)
+  const W = { A: "duotone", B: "fill", C: "bold" };
+  // 3B ikonlar: ikon-3b.html render'ı (ik3/ik3-<malzeme>-<slug>.png); ?ikon=krom|renk|seramik
+  const M3 = ["krom", "renk", "seramik", "karo", "pirinc", "siyahkaro"];
+  // Zemin tonu denemesi: ?z=<ad> (satırın h değerini ezer); karşılaştırma ?ikon=yeni (üç yeni ikon) veya ?z=hepsi
+  const Z = { marka: "354 78% 42%", bordo: "346 72% 34%", canli: "2 82% 50%" }, zq = new URLSearchParams(location.search).get("z");
+  const ik = (s, y) => M3.includes(y) ? `<div class="ik"><img src="ik3/ik3-${y}-${s.ik}.png" alt=""></div>` : `<div class="ik"><svg viewBox="0 0 256 256">${PH[s.ik][W[y]]}</svg></div>`;
+  document.getElementById("all").innerHTML = (q === "hepsi" ? ["A", "B", "C"] : q === "3b" ? M3.slice(0, 3) : q === "yeni" ? M3.slice(3) : [q]).flatMap((y) => (zq === "hepsi" ? Object.keys(Z) : [zq]).map((z) => [y, z])).map(([y, z]) => R.map((r, ri) => `
+  <div class="stage A i${M3.includes(y) ? "3" : y}" data-id="hizmet-${r.id}${["hepsi", "3b", "yeni"].includes(q) ? "-" + y : ""}${zq === "hepsi" ? "-" + z : ""}" style="--h: ${Z[z] || r.h}; --x1: ${ri % 2 ? 38 : 62}%; --x2: ${ri % 2 ? 70 : 30}%">
+    <div class="bg"></div>
+    ${r.S.map((s, i) => `<div class="sq" style="left:${i * 1080}px">${head(i)}<div class="txt"><div class="hd">${ik(s, y)}<div class="name">${s.name}</div>${s.pill ? `<span class="pill">${s.pill}</span>` : ""}</div><div class="desc">${s.desc}</div><div class="on">${s.kind === "sema" && SEMA === "metin" ? "Örnek konuşma" : s.on}</div></div>${s.lg ? `<div class="plg">${s.lg[0].map((k) => `<img src="ik3/ik3-karo-${k}.png" alt="">`).join("")}<span>${s.lg[1]}</span></div>` : ""}${s.ch ? `<div class="prg">${s.ch.map((t) => `<span>${t}</span>`).join("")}</div>` : ""}${dev(s)}</div>`).join("")}
+  </div>`).join("")).join("");
+  // Uzun hizmet adı kareye sığmazsa yazıyı küçült (ikon dahil 884 px)
+  document.fonts.ready.then(() => { document.querySelectorAll(".name").forEach((n) => { let f = 88; while (n.parentElement.scrollWidth > 884 && f > 60) n.style.fontSize = --f + "px"; }); });
+  // ?seffaf=1: zeminsiz çizer; ızgarada (kapak/satirlar.html?z=blok, "h:" satırı) zemin "hizmet" katmanından gelir
+  if (new URLSearchParams(location.search).has("seffaf")) document.head.insertAdjacentHTML("beforeend", "<style>html, body, .stage { background: transparent !important } .stage .bg { display: none }</style>");
+</script></body></html>

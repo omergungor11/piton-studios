@@ -9,7 +9,9 @@
  */
 /* eslint-disable */
 import { Vector3 as B, Vector4 as Bt, Mesh as Ct, ShaderMaterial as un, CanvasTexture as Zf, LinearFilter as Zt } from "three";
+import { isLowPower } from "@/components/home-v2/runtime/core/frame";
 import { TRIANGLE_ARRIVAL_GLSL as BP } from "./surface-shader";
+import { breathe, viewHeight } from "./frame-size";
 import {
   getRenderer as mr,
   addPageObject as ap,
@@ -18,6 +20,8 @@ import {
   PAGE_BEND_VERTEX as r1,
   getFrameId as qL,
   getCursorUniform as f1,
+  chainOpacity,
+  canvasRect,
 } from "@/components/home-v2/runtime/gl/scene";
 
 // bundle `WV` … `QV`, `hT` (L48160–48426), `e6` (L48427)
@@ -134,6 +138,8 @@ function vb(s, e, t, n) {
   const i = t.kind === "fill",
     r = n ? new Zf(n) : null;
   r && ((r.generateMipmaps = !1), (r.minFilter = Zt));
+  // Yükleme burada, parça parça: yoksa bölüm ilk büküldüğünde hepsi aynı karede yüklenir.
+  r && isLowPower && mr().initTexture(r);
   const o = {
       map: { value: r },
       tint: { value: new Bt() },
@@ -166,10 +172,13 @@ function vb(s, e, t, n) {
     () => {
       if (!s.isConnected) return (h && queueMicrotask(h), !1);
       if (!s._awkBent || !t.el.isConnected || t.el.closest("[data-triangle-hidden]")) return !1;
-      const f = QV(s),
-        p = t.el.getBoundingClientRect();
+      const p = t.el.getBoundingClientRect();
       if (!p.width || !p.height) return !1;
-      const m = f.opacity * hL(t.el, e);
+      // Ekranda değilse stil okunmaz; bükülme ve harf payı kadar kenar bırakılır.
+      const G = p.height * 0.5 + Math.abs((s._awkBend && s._awkBend[2]) || 0);
+      if (p.bottom + G <= 0 || p.top - G >= viewHeight()) return !1;
+      const f = QV(s),
+        m = f.opacity * hL(t.el, e);
       if (!m) return !1;
       const g = getComputedStyle(t.el),
         [v, _, x, b] = lL(i ? g.backgroundColor : g.color);
@@ -219,10 +228,8 @@ function QV(s) {
   var i;
   const e = qL();
   if (((i = s._awkCopyFrame) == null ? void 0 : i.at) === e) return s._awkCopyFrame;
-  const t = mr().domElement.getBoundingClientRect();
-  let n = 1;
-  for (let r = s; r && r !== document.documentElement; r = r.parentElement) n *= parseFloat(getComputedStyle(r).opacity) || 0;
-  return ((s._awkCopyFrame = { at: e, origin: { x: t.left, y: t.top }, opacity: n }), s._awkCopyFrame);
+  const t = canvasRect();
+  return ((s._awkCopyFrame = { at: e, origin: { x: t.left, y: t.top }, opacity: chainOpacity(s) }), s._awkCopyFrame);
 }
 function hT(s) {
   if (s._awkBendReady) return;
@@ -247,8 +254,15 @@ function hT(s) {
         ),
         !!s.isConnected)
       ) {
+        let y = performance.now();
         for (const [_, x] of p)
           for (const b of x) {
+            // Harf harf ölçüm uzun sürer: telefonda 8 ms'de bir tarayıcıya sıra ver.
+            if (isLowPower && performance.now() - y > 8) {
+              await breathe();
+              if (!s.isConnected) return f.forEach((S) => S());
+              y = performance.now();
+            }
             const S = b.el.getBoundingClientRect();
             if (b.kind === "fill") {
               f.push(vb(s, _, b, null));

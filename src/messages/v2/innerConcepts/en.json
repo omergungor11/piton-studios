@@ -1,0 +1,115 @@
+{
+  "metaTitle": "Concept Websites: Try Them on the Page",
+  "metaDescription": "Piton's concept sites: 3D scenes, pages that tell a story as you scroll, short quizzes and games. You can try most of them live without leaving this page.",
+  "label": "Concepts",
+  "title": "Don't watch. Try.",
+  "note": "These are independent experiments, not client work. Most of them start from a real website.",
+  "run": "Run it here",
+  "tab": "Open the site",
+  "newTab": "Open in new tab",
+  "close": "Close",
+  "loading": "Loading",
+  "project": "See the project",
+  "prev": "Previous concept",
+  "next": "Next concept",
+  "list": "All concepts",
+  "usesLabel": "What it is for",
+  "usesTitle": "Which one suits your site?",
+  "end": "Let's talk about the one you like, for your own site.",
+  "uses": {
+    "product": {
+      "title": "A product you can turn",
+      "text": "Customers see the product from every side. For packaging, jewellery or machinery, where detail matters, it says more than a photo."
+    },
+    "story": {
+      "title": "A page that explains as you scroll",
+      "text": "It shows a building, a recipe or a process step by step, in order, without a long text to read."
+    },
+    "quiz": {
+      "title": "A short quiz",
+      "text": "A few questions lead visitors to the right product or service, and you learn early what they are looking for."
+    },
+    "play": {
+      "title": "A scene to play with",
+      "text": "It gives visitors something to do on a launch or campaign page. People remember what they tried, not what they looked at."
+    }
+  },
+  "items": {
+    "marisland": {
+      "try": "Shape the terrain with a brush",
+      "what": "Islands, textures and creatures are generated entirely in code"
+    },
+    "grail": {
+      "try": "Drag the bronze owl",
+      "what": "A 3D card deck and statistics that scatter with physics"
+    },
+    "favori": {
+      "try": "Grab the stone and turn it",
+      "what": "Particles that change from a tiger into a ring"
+    },
+    "31-for-31": {
+      "try": "Pick a tape from the shelf",
+      "what": "A 3D cassette shelf and a VHS player"
+    },
+    "daily-food": {
+      "try": "Grab the package and turn it",
+      "what": "Scroll-driven video scenes and 3D products"
+    },
+    "karga": {
+      "try": "Change the page and watch the blinds turn",
+      "what": "A blinds opening and photos that move as you scroll"
+    },
+    "apekon": {
+      "try": "Drag the sphere",
+      "what": "A scene that reacts to sound, and a guided tour"
+    },
+    "3monkeys-bozuyuk": {
+      "try": "Scroll and watch the burger stack up",
+      "what": "Real-time smoke and a scroll-driven scene"
+    },
+    "coffi": {
+      "try": "Take the coffee quiz",
+      "what": "A short quiz, animations and a video opening"
+    },
+    "jefferson": {
+      "try": "Drag the galleries",
+      "what": "A career told as you scroll"
+    },
+    "horizonte": {
+      "try": "Scroll and move through the building",
+      "what": "A scroll-driven image sequence and an interactive site plan"
+    },
+    "evolve": {
+      "try": "Answer the diagnosis questions",
+      "what": "A 3D sphere and a scroll-driven method scene"
+    },
+    "kabizzu": {
+      "try": "Scroll from one space to the next",
+      "what": "Layered photos and a horizontal walk through the rooms"
+    },
+    "cinetic": {
+      "try": "Drag the gallery",
+      "what": "An opening film and films that change as you scroll"
+    },
+    "maurice": {
+      "try": "Touch the koi",
+      "what": "Liquid typography and a waveform music player"
+    },
+    "futurist": {
+      "try": "Scroll and let the particles flow",
+      "what": "A particle background and section transitions"
+    },
+    "neuneu": {
+      "try": "Scroll through the process scene",
+      "what": "Large typography and portfolio scenes"
+    },
+    "naiben": {
+      "try": "Scroll and watch the headlines move",
+      "what": "Moving typography and video backgrounds"
+    },
+    "blue": {
+      "try": "Scroll and open the panels",
+      "what": "Scroll-driven panel transitions"
+    }
+  }
+}

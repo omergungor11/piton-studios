@@ -2560,17 +2560,22 @@ html.hv2-active:has([data-scroll-loop]) {
 .hv2 .service.is-active:before {
   transform: scaleX(1);
 }
+@property --fold-open {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .hv2 .service__fold {
   display: grid;
   grid-template-rows: 1fr;
-  height: calc(var(--open, 0) * var(--fold-h, 0px));
-  margin-top: calc(var(--open, 0) * 1.25rem);
+  height: calc(var(--fold-open) * var(--fold-h, 0px));
+  margin-top: calc(var(--fold-open) * 1.25rem);
 }
 .hv2 .service__fold > .service__body {
   min-height: 0;
   margin-top: 0;
   overflow: hidden;
-  opacity: var(--open, 0);
+  opacity: var(--fold-open);
 }
 .hv2 .service.is-active .service__title {
   opacity: 1;
@@ -4747,6 +4752,12 @@ html.hv2-active:has([data-scroll-loop]) {
 }
 
 /* gl-scene: additions/overrides to the verbatim original CSS. Keep this as close to empty as possible and explain every rule. */
+/* Telefonda footer'dan önceki boş siyah ekran yarıya iner: küre zaten footer yaklaşırken yükseliyor. Koşul config `isTouchLayout` ile aynı. */
+@media (pointer: coarse), (max-width: 768px) {
+  .hv2 .pre-footer-spacer {
+    min-height: 45svh;
+  }
+}
 
 /* gl-surfaces: additions/overrides to the verbatim original CSS. Keep this as close to empty as possible and explain every rule. */
 
@@ -4830,8 +4841,71 @@ html.hv2-active:has([data-scroll-loop]) {
       scale(calc((1 - var(--depth) * 0.04) * (1 - var(--rest) * 0.06)));
   }
 }
+/* Telefonda kaydırma ucuz kalsın: kapak yazısı bulanıklaşmaz (core/page.ts), sabit duran düğme arkasını bulanıklaştırmaz. */
+@media (pointer: coarse), (max-width: 768px) {
+  .hv2 [data-orb] .hero__title,
+  .hv2 [data-orb] .hero__location {
+    filter: none;
+    will-change: transform, opacity;
+  }
+  .hv2 .scroll-down-btn.is-replay {
+    background-color: #0d0d0ec7;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hv2 .product-panel[style*="--tilt-x"] {
     transform: scale(calc((1 - var(--depth) * 0.04) * (1 - var(--rest) * 0.06)));
+  }
+}
+
+/*
+ * native-scroll: telefonda kaydırma tarayıcının ayrı iş parçacığında akar; kodun her karede düzelttiği konum bir kare
+ * geç kalır ve titrer. Burada sabitleme `sticky`, zeminler DOM'da, satırlar sabit boyda. Koşul config `isTouchLayout`.
+ */
+@media (pointer: coarse), (max-width: 768px) {
+  /* 100dvh adres çubuğuyla uzayıp kısalır: alta yaslı kapak yazısı kaydırırken aşağı yukarı oynuyordu. */
+  .hv2 .hero,
+  .hv2 .studio-hero {
+    height: 100svh;
+  }
+  .hv2 .studio-description {
+    display: block;
+    overflow: clip;
+    /* 100svh + statement.ts `RoTouch.pin` */
+    height: 165vh;
+    height: 165svh;
+  }
+  .hv2 .studio-description__content {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+  }
+  .hv2 .home-about[data-orb-reveal] > .about__pin.about__pin {
+    position: sticky;
+    top: 0;
+  }
+  .hv2 [data-orb-reveal]::after {
+    content: "";
+    display: block;
+    height: var(--reveal-room, 0px);
+  }
+  .hv2 .product-panel.has-page-surface,
+  .hv2 .surface-white.has-page-surface {
+    background: #fbfbfa;
+  }
+  .hv2:not(.reduce-motion) [data-scroll-buffered],
+  .hv2:not(.reduce-motion) [data-scroll-tail] {
+    animation: none;
+  }
+  .hv2 .service__fold {
+    height: auto;
+    margin-top: 1.25rem;
+  }
+  .hv2 .service__fold > .service__body,
+  .hv2 .service .service__title {
+    opacity: 1;
   }
 }

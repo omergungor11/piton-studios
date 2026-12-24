@@ -1,0 +1,111 @@
+{
+  "metaTitle": "Ücretsiz Site Kontrolü: Sitenizin Eksiklerini Görün",
+  "metaDescription": "Adresinizi yazın: güvenli bağlantı, arama başlığı, paylaşım görseli, WhatsApp ve telefon linki ile telefondaki açılış süresi ücretsiz kontrol edilir.",
+  "label": "Site kontrolü",
+  "title": "Sitenizin eksikleri nerede?",
+  "field": "Sitenizin adresi",
+  "placeholder": "isletmeniz.com",
+  "submit": "Kontrol et",
+  "note": "Ücretsiz, kayıt yok. Yazdığınız adres ölçüm için Google'a gönderilir.",
+  "privacy": "Gizlilik",
+  "checking": "Siteniz açılıyor…",
+  "measuring": "İlk sonuçlar hazır. Google şimdi hızı ölçüyor: sade sitelerde 10 saniye, hareketli sitelerde birkaç dakika sürebilir.",
+  "summary": "{count, plural, =0 {Baktığımız noktalarda eksik çıkmadı.} other {# eksik bulduk.}}",
+  "picture": "{host} sitesinin ekran görüntüsü",
+  "ask": "Bu eksikleri konuşalım",
+  "askClean": "Bize yazın",
+  "waMissing": "Merhaba, {host} için site kontrolü yaptım. Eksik çıkanlar: {list}. Bunları konuşmak istiyorum.",
+  "waClean": "Merhaba, {host} için site kontrolü yaptım, eksik çıkmadı. Sitem hakkında konuşmak istiyorum.",
+  "googleQuota": "Google ölçümünün sınırı şu an dolu. Yukarıdaki sonuçlar geçerli, hız için biraz sonra yeniden deneyin.",
+  "googleFailed": "Google bu siteyi ölçemedi. Yukarıdaki sonuçlar geçerli, hız için biraz sonra yeniden deneyin.",
+  "errors": {
+    "invalid": "Bu adresi okuyamadık. Örnek: isletmeniz.com",
+    "notFound": "Bu adreste bir site bulamadık. Yazımı kontrol edin.",
+    "blocked": "Site otomatik ziyaretleri engelliyor, bu yüzden bakamadık.",
+    "unreachable": "Site şu an açılmıyor. Adresi kontrol edip yeniden deneyin.",
+    "certificate": "Sitenizin güvenlik sertifikasında sorun var: ziyaretçiler uyarı ekranı görüyor olabilir. Önce bu düzeltilmeli.",
+    "timeout": "Site çok geç yanıt verdi. Biraz sonra yeniden deneyin.",
+    "notHtml": "Bu adres bir web sayfası değil. Sitenizin ana sayfasını yazın.",
+    "rateLimit": "Kısa sürede çok fazla kontrol yaptınız. On dakika sonra yeniden deneyin.",
+    "failed": "Kontrol tamamlanamadı. Yeniden deneyin."
+  },
+  "scores": {
+    "performance": "Hız",
+    "accessibility": "Erişilebilirlik",
+    "bestPractices": "Teknik kalite",
+    "seo": "Arama uyumu",
+    "note": "Google'ın telefon ölçümü, 100 üzerinden"
+  },
+  "checks": {
+    "https": {
+      "name": "Güvenli bağlantı",
+      "ok": "Site güvenli açılıyor",
+      "bad": "Site güvenli açılmıyor",
+      "unknown": "Güvenli bağlantı anlaşılamadı",
+      "fix": "Güvenlik sertifikası kurulur, eski adres güvenli olana yönlenir.",
+      "why": "Sertifikası olmayan sitede tarayıcı “güvenli değil” yazar. Ziyaretçi formu doldurmadan çıkabilir."
+    },
+    "title": {
+      "name": "Arama başlığı",
+      "ok": "Arama başlığı yerinde, {count} karakter",
+      "none": "Arama başlığı yazılmamış",
+      "short": "Arama başlığı kısa, {count} karakter",
+      "long": "Arama başlığı uzun, {count} karakter",
+      "fix": "İşinizi ve şehrinizi söyleyen, 60 karakteri geçmeyen bir başlık yazılır.",
+      "why": "Google sonucunda tıklanan mavi satır budur. İşinizi söylemiyorsa sizi arayan kişi başka sonuca gider."
+    },
+    "description": {
+      "name": "Arama açıklaması",
+      "ok": "Açıklama yerinde, {count} karakter",
+      "none": "Arama açıklaması yazılmamış",
+      "short": "Açıklama kısa, {count} karakter",
+      "long": "Açıklama uzun, {count} karakter",
+      "fix": "Ne sunduğunuzu anlatan, 160 karakteri geçmeyen bir iki cümle yazılır.",
+      "why": "Arama sonucunda başlığın altındaki metindir. Yazılmazsa Google sayfadan rastgele bir parça seçebilir."
+    },
+    "share": {
+      "name": "Paylaşım görseli",
+      "ok": "Paylaşınca görsel çıkıyor",
+      "bad": "Paylaşınca görsel çıkmıyor",
+      "unknown": "Paylaşım görseli anlaşılamadı",
+      "fix": "Link paylaşıldığında görünecek bir kapak görseli eklenir.",
+      "why": "Linkiniz WhatsApp'ta ya da Instagram'da paylaşıldığında yanında çıkan görseldir. Yoksa çıplak bir adres görünür."
+    },
+    "whatsapp": {
+      "name": "WhatsApp linki",
+      "ok": "WhatsApp linki var",
+      "bad": "WhatsApp linki bulamadık",
+      "unknown": "WhatsApp linki sayfa kodundan anlaşılmıyor",
+      "fix": "Her sayfada görünen, hazır mesajla açılan bir WhatsApp düğmesi eklenir.",
+      "why": "Müşteri numarayı kaydetmeden yazabilir. Tek dokunuşla başlayan konuşma, doldurulacak formdan kolaydır."
+    },
+    "phone": {
+      "name": "Telefon linki",
+      "ok": "Numaraya dokununca arıyor",
+      "bad": "Dokununca arayan bir numara bulamadık",
+      "unknown": "Telefon linki sayfa kodundan anlaşılmıyor",
+      "fix": "Numara, dokununca arayan bir linke çevrilir.",
+      "why": "Telefondan giren ziyaretçi numarayı kopyalamakla uğraşmaz, dokunup arar."
+    },
+    "sitemap": {
+      "name": "Site haritası",
+      "ok": "Site haritası var",
+      "bad": "Site haritası bulamadık",
+      "unknown": "Site haritasına bakılamadı",
+      "fix": "Arama motorlarına bütün sayfaları bildiren harita dosyası eklenir.",
+      "why": "Google'a hangi sayfalarınız olduğunu söyler. Yeni sayfaların bulunmasını kolaylaştırır."
+    },
+    "speed": {
+      "name": "Telefonda açılış süresi",
+      "wait": "Telefonda açılış süresi ölçülüyor",
+      "ok": "Telefonda {seconds, number} saniyede açılıyor",
+      "bad": "Telefonda {seconds, number} saniyede açılıyor",
+      "unknown": "Açılış süresi ölçülemedi",
+      "fix": "Görseller küçültülür, ilk ekranda gerekmeyen kod sonraya bırakılır. Hedef 2,5 saniye.",
+      "why": "Google, yavaş bir mobil bağlantıda ana içeriğin ne zaman göründüğünü ölçer. 2,5 saniyenin altı iyi sayılır."
+    }
+  },
+  "whyLabel": "Neye bakıyoruz",
+  "whyTitle": "Sekiz nokta, hepsi müşteriye dokunur.",
+  "end": "Eksikleri birlikte kapatalım."
+}

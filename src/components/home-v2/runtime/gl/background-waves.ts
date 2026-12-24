@@ -9,7 +9,9 @@
  */
 /* eslint-disable */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
+import { frameScrollY } from "@/components/home-v2/runtime/core/frame";
 import { CURSOR_FIELD_GLSL as zw } from "./triangle-grid";
+import { viewHeight, viewWidth } from "./frame-size";
 
 // bundle `pH` (L42735) … `SH`, `MH` (L42762), `eg` (L42766, the scene's background fragment shader: pH with the
 // patches applied), `EH`, `tl`, `TH`, `AH` … `kH`
@@ -32,7 +34,7 @@ const pH = `precision highp float;varying vec2 vUv;uniform vec2 resolution;unifo
   hE = (s) =>
     [...document.querySelectorAll(s)].some((e) => {
       const t = e.getBoundingClientRect();
-      return t.height > 0 && t.bottom > 0 && t.top < window.innerHeight;
+      return t.height > 0 && t.bottom > 0 && t.top < viewHeight();
     }),
   bH = () => hE('[data-background-waves="random"]') && !hE('[data-background-waves="off"]'),
   yH = 1.12,
@@ -286,9 +288,9 @@ function DH(s) {
       scrubWave(fe, ge) {
         const Oe = n.triWave.value[Ma];
         if (fe <= 0 || fe >= 1 || hv2Root().classList.contains("reduce-motion")) return ((Oe.z = -1), fe >= 1 ? 1 / 0 : 0);
-        const ue = Math.hypot(Math.max(ge.x, window.innerWidth - ge.x), Math.max(ge.y, window.innerHeight - ge.y)) + tf + wu * 2;
+        const ue = Math.hypot(Math.max(ge.x, viewWidth() - ge.x), Math.max(ge.y, viewHeight() - ge.y)) + tf + wu * 2;
         return (
-          Oe.set(ge.x, window.innerHeight - ge.y, (fe * ue) / bc),
+          Oe.set(ge.x, viewHeight() - ge.y, (fe * ue) / bc),
           (n.triWaveStrength.value[Ma] = 1),
           (n.triWaveLine.value[Ma] = 1),
           fe * ue
@@ -352,7 +354,7 @@ function DH(s) {
         o.sinceRing += ge;
         const ut = F > 0.3;
         ((o.wasHit = ut), (l += ge));
-        const Y = Math.hypot(window.innerWidth, window.innerHeight) + tf + wu * 2;
+        const Y = Math.hypot(viewWidth(), viewHeight()) + tf + wu * 2;
         if (
           (n.triWave.value.slice(0, Ma).forEach((Z, de) => {
             (Z.z >= 0 && (Z.z += ge * Q[de]), Z.z * bc > Y && (Z.z = -1));
@@ -366,23 +368,25 @@ function DH(s) {
         else if (c <= 0) {
           c = uE();
           const Z = n.triWave.value.slice(0, Ma).findIndex((de) => de.z < 0);
-          Z >= 0 && he(Z, me ?? { x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight }, 0.7 + Math.random() * 0.3);
+          Z >= 0 && he(Z, me ?? { x: Math.random() * viewWidth(), y: Math.random() * viewHeight() }, 0.7 + Math.random() * 0.3);
         }
         const ct = Math.hypot(t.x - e.x, t.y - e.y);
         ((i.interaction.value += (Math.min(1, ct * 9) - i.interaction.value) * (1 - Math.exp(-ge * 7))),
           (n.cursorOn.value += ((me ? 1 : 0) - n.cursorOn.value) * (1 - Math.exp(-ge * 4))));
         const Xe = 1 - Math.exp(-ge * 3.2);
         if (((e.x += (t.x - e.x) * Xe), (e.y += (t.y - e.y) * Xe), R)) {
-          const Z = window.scrollY - X;
-          ((X = window.scrollY),
+          // Sayfa geçişinde konum aynı karede sıçrar; burada tazesi gerekir.
+          const at = window.scrollY,
+            Z = at - X;
+          ((X = at),
             L ? ((ee += Z), (G = W + U(ee))) : (G += Z),
             I && ((L = !1), (I = !1)),
             (j += (G - j) * (1 - Math.exp(-ge * kH))));
           const de = sb * sb * (j - O) - 2 * sb * k;
           ((k += de * ge),
             (O += k * ge),
-            !L && Math.abs(G - O) < 0.5 && Math.abs(j - G) < 0.5 && Math.abs(k) < 1 && ((R = !1), (w = window.scrollY), (A = O - w)));
-        } else ((w += (window.scrollY - w) * (1 - Math.exp(-ge * IH))), (O = w + A));
+            !L && Math.abs(G - O) < 0.5 && Math.abs(j - G) < 0.5 && Math.abs(k) < 1 && ((R = !1), (w = at), (A = O - w)));
+        } else ((w += (frameScrollY() - w) * (1 - Math.exp(-ge * IH))), (O = w + A));
         const z = Math.min(1, (fe - r) / AH),
           P = z < 0.5 ? 4 * z ** 3 : 1 - Math.pow(-2 * z + 2, 3) / 2;
         p === null && (p = O);

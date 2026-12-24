@@ -608,6 +608,7 @@
     "cookies": "Çerezler",
     "terms": "Kullanım Koşulları",
     "relatedSolutions": "İlgili çözümler",
+    "relatedLocations": "Bölge sayfası",
     "menu": {
       "solutions": "Çözümler",
       "solutionNames": {
@@ -627,7 +628,7 @@
         "finance-customer-portal": "Finans Şirketleri İçin Güvenli Müşteri Portalı",
         "hotel-maintenance-care": "Otel Siteleri İçin Sezona Dayanıklı Bakım Planı",
         "real-estate-crm": "Emlak Ofisleri için CRM",
-        "construction-erp": "İnşaat Firmaları için ERP",
+        "construction-erp": "İnşaat ERP Programı",
         "manufacturing-erp": "Üretim Firmaları için ERP",
         "b2b-dealer-portal": "Bayiler için B2B Sipariş Portalı",
         "restaurant-qr-ordering": "Restoranlar için QR Menü ve Sipariş Sistemi",
@@ -658,7 +659,9 @@
       "featuredSolutions": "Öne çıkan çözümler",
       "allSolutions": "Tüm çözümler",
       "allSectors": "Sektörler"
-    }
+    },
+    "concepts": "Konseptler",
+    "siteCheck": "Site kontrolü"
   },
   "works": {
     "grail": {
@@ -1468,6 +1471,24 @@
         "outcome": "Sonuç, canlıda yayınlanan dört sayfalık bir konsept site: güçlü bir hero, ürünü katman katman anlatan bir scroll sahnesi ve menüye doğrudan erişim. Restoran, kafe ve yerel işletmeler için hafif ama akılda kalan siteler kurma yaklaşımımızı gösteriyor. Sahne ve menü görselleri temsilîdir ve bu konsept için yapay zekâ ile üretildi; marka ve logo ilgili sahibine aittir."
       },
       "kind": "Web Tasarım · Restoran"
+    },
+    "marisland": {
+      "title": "Marisland",
+      "kind": "Web Uygulaması · İnteraktif 3D",
+      "summary": "Tarayıcıda çalışan, tamamı kodla üretilen yaşayan bir 3D takımada.",
+      "body": [
+        "Marisland, three.js ile kurduğumuz ve tarayıcıda açılan yedi adalık bir dünya. Araziden yapılara, dokulardan canlılara kadar her şey kodla üretiliyor; hazır 3D model ya da görsel kullanılmıyor. Uzaktan bakınca adaların silüeti görünüyor, yakınlaştıkça köyler, tekneler, köylüler, koyunlar ve sahildeki yengeçler ortaya çıkıyor.",
+        "Gündüz geceye dönüyor, hava değişiyor, akşam fenerler tek tek yanıyor. Ziyaretçi zamanı ve havayı değiştirebiliyor, araziyi fırçayla şekillendirip yaptığı adayı bir linkle paylaşabiliyor. Görüntü kalitesi cihaza göre kendini ayarlıyor, telefonda dokunarak geziliyor. Kendi ürünümüz olarak geliştirdiğimiz Marisland, herkese açık bir demo olarak yayında."
+      ]
+    },
+    "tradeium": {
+      "title": "Tradeium",
+      "kind": "Masaüstü Uygulaması · Finans",
+      "summary": "Canlı piyasa verisi, teknik göstergeler ve yapay zekâ analistlerini tek ekranda toplayan işlem araştırma terminali.",
+      "body": [
+        "Tradeium, kendi kullanımımız için geliştirdiğimiz masaüstü işlem araştırma terminali. Rust ile yazılan arka plan servisi borsadan canlı fiyat akışını alıyor, eksik veriyi kendisi tamamlıyor, teknik göstergeleri hesaplıyor ve sinyalleri işaretliyor. Masaüstü arayüzünde grafikler, izleme listesi ve çalışan servislerin durumu yan yana duruyor.",
+        "Yapay zekâ analistleri piyasayı yorumluyor, ama hiçbir yorum doğrudan emre dönüşmüyor: her plan önce kuralları sabit bir risk denetiminden geçiyor, tek düğmeyle her şey durdurulabiliyor. Sistem sanal parayla çalışıyor ve geliştirmesi sürüyor. Bir yatırım tavsiyesi ya da satışta olan bir ürün değil; canlı veri, risk kuralı ve yapay zekâyı aynı üründe birleştirme çalışmamız."
+      ]
     }
   },
   "areas": {
@@ -3362,7 +3383,7 @@
   "faqItems": {
     "what-is-piton-studios": {
       "q": "Piton nedir, ne iş yapar?",
-      "a": "Piton, 2021'de kurulmuş bağımsız bir dijital stüdyodur; web tasarımı, web uygulaması, otomasyon, yapay zeka entegrasyonu ve dijital büyüme alanlarında fikir aşamasından lansmana uçtan uca çalışır. Portfolyosunda 49 teslim edilmiş proje bulunur.",
+      "a": "Piton, 2021'de kurulmuş bağımsız bir dijital stüdyodur; web tasarımı, web uygulaması, otomasyon, yapay zeka entegrasyonu ve dijital büyüme alanlarında fikir aşamasından lansmana uçtan uca çalışır. Portfolyosunda {projectCount} proje bulunur; {clientProjectCount} tanesi müşteri işi, kalanı konsept ve stüdyo içi projelerdir.",
       "detail": [
         "Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bir yapıyla çalışır — ayrı ajanslar arasında koordinasyon kaybı olmadan, aynı ekip keşiften devreye almaya kadar sürecin tamamını yürütür.",
         "Web tasarım ve web uygulamadan e-ticarete, süreç otomasyonundan AI/ML projelerine ve SEO/GEO çalışmalarına kadar 12 hizmet alanında çalışır; hangisinin doğru çözüm olduğuna proje bazında keşif görüşmesinde karar verilir."
@@ -3377,10 +3398,18 @@
     },
     "where-are-you-located": {
       "q": "Nerede bulunuyorsunuz, hangi bölgelere hizmet veriyorsunuz?",
-      "a": "Piton Türkiye merkezli, tamamen uzaktan çalışan bağımsız bir stüdyodur. Fiziksel ofis ziyareti şart değildir; görüşmeler görüntülü toplantı ve yazılı iletişimle yürütülür, bu sayede yerel işletmelerden uluslararası müşterilere kadar coğrafi sınır gözetmeden çalışılır.",
+      "a": "Piton, Eskişehir merkezli bağımsız bir stüdyodur. Ağırlıklı olarak KKTC ve Türkiye'deki işletmelere web sitesi, e-ticaret ve özel yazılım hizmeti verir; yurt dışındaki işletmelerle de aynı düzende çalışır. Süreç uzaktan yürür, görüntülü toplantı ve yazılı iletişimle ilerler; Türkiye ve KKTC'deki müşterilerle gerektiğinde yüz yüze de görüşülür.",
       "detail": [
         "Ekip Türkiye saat diliminde çalışır ama proje akışı buna bağlı değildir — keşif, tasarım ve geliştirme adımları zaman farkına göre planlanır, gerektiğinde erken ya da geç saatte görüşme ayarlanır.",
         "Yurt dışı müşteriler için fatura ve ödeme süreçleri uluslararası transfer ve kart ödemelerine uygun şekilde kurulur; detaylar teklif aşamasında netleştirilir."
+      ]
+    },
+    "north-cyprus": {
+      "q": "KKTC'deki işletmelerle çalışıyor musunuz?",
+      "a": "Evet. Piton, Kuzey Kıbrıs'taki işletmelerle uzaktan çalışır; portfolyoda KKTC'den gayrimenkul, ulaşım, ilan ve hizmet sektörlerinde projeler bulunur. Keşif görüşmesi, tasarım onayı ve teslim görüntülü toplantı ve yazılı iletişimle yürür. Site, KKTC'de sık ihtiyaç duyulan Türkçe, İngilizce ve Rusça dahil birden fazla dilde kurulabilir.",
+      "detail": [
+        "KKTC'deki işler arasında Pampas Investment ve Pinnacle Yatırım için gayrimenkul yatırım siteleri, Nexos Investment için çok dilli emlak platformu, Kıbrıs Lefkoşa Taksi için rezervasyonlu taksi sitesi, All Pro Cyprus için kurumsal site ve Gel Gez Gör ilan sitesi için otomasyon katmanı yer alır.",
+        "Emlak ofisleri için geliştirdiğimiz Emlak Sync paneli, ilanları KKTC emlak portallarına tek yerden yayınlar ve senkron tutar."
       ]
     },
     "team-size": {
@@ -3409,7 +3438,7 @@
     },
     "portfolio-proof": {
       "q": "Daha önce hangi işleri yaptınız, referans verebilir misiniz?",
-      "a": "Portfolyoda 49 teslim edilmiş proje yer alır — web tasarım, web uygulama, e-ticaret, AI/ML, otomasyon ve simülasyon disiplinlerinde. Nexos Investment, Ambalaj Cini ve Sammys gibi öne çıkan işler proje sayfasında case study olarak incelenebilir.",
+      "a": "Portfolyoda {projectCount} proje yer alır, {clientProjectCount} tanesi müşteri işidir — web tasarım, web uygulama, e-ticaret, AI/ML, otomasyon ve simülasyon disiplinlerinde. Nexos Investment, Ambalaj Cini ve Sammys gibi öne çıkan işler proje sayfasında case study olarak incelenebilir.",
       "detail": [
         "Her proje sayfasında müşteri, yıl, kapsam ve kullanılan teknoloji görünür; büyük vakalarda süreç ve sonuç ayrıca ayrıntılı case study olarak anlatılır.",
         "Doğrudan referans görüşmesi talep edilirse, gizlilik anlaşması kapsamındaki projeler hariç, ilgili müşteriyle bağlantı kurulması için iletişime geçilebilir."
@@ -3473,7 +3502,7 @@
     },
     "industries": {
       "q": "Hangi sektörlerde deneyiminiz var?",
-      "a": "Portfolyoda inşaat/mühendislik, emlak, turizm, finans, taşımacılık, e-ticaret, gıda/ambalaj ve SaaS/AI-ML sektörlerinden 68 proje bulunur. Öne çıkan sektör yıldan yıla talebe göre değişse de çalışma biçimi, süreç ve ekip 2021'den bu yana aynı kalmıştır.",
+      "a": "Portfolyoda inşaat/mühendislik, emlak, turizm, finans, taşımacılık, e-ticaret, gıda/ambalaj ve SaaS/AI-ML sektörlerinden {projectCount} proje bulunur. Öne çıkan sektör yıldan yıla talebe göre değişse de çalışma biçimi, süreç ve ekip 2021'den bu yana aynı kalmıştır.",
       "detail": [
         "2021-2022 döneminde kurumsal site ve marka işleri, 2022-2023'te e-ticaret ve emlak/turizm, 2024'te finans ve taşımacılık, 2025'te AI/ML ve SaaS ağırlıklı projeler öne çıktı.",
         "Sektöre özel derin mevzuat bilgisi gerektiren regüle alanlarda (sağlık, hukuk gibi) proje öncesi ek araştırma yapılır; bu durum keşif süresini biraz uzatabilir."
@@ -3998,7 +4027,7 @@
     },
     "remote-work": {
       "q": "Uzaktan mı çalışıyorsunuz, yüz yüze görüşme mümkün mü?",
-      "a": "Tamamen uzaktan çalışıyoruz — stüdyo Türkiye merkezli ve tüm süreç video görüşme, yazılı iletişim ve haftalık önizleme üzerinden düzenli biçimde yürütülüyor. Yüz yüze görüşme talep üzerine ve konum uygun olduğunda ayrıca değerlendirilebilir, ancak bu bizim standart, varsayılan çalışma modelimiz değil.",
+      "a": "Süreç uzaktan yürüyor: stüdyo Eskişehir merkezli ve iş video görüşme, yazılı iletişim ve haftalık önizleme üzerinden ilerliyor. Türkiye ve KKTC'deki müşterilerle gerektiğinde yüz yüze görüşme yapılıyor; diğer ülkelerdeki müşterilerle tüm süreç online yürüyor. Hangi görüşmenin yüz yüze olacağı keşif aşamasında birlikte kararlaştırılır.",
       "detail": [
         "Geliştirme aşamasında her hafta çalışan bir sürüm önizleme adresinde canlı olarak yayınlanır; sizden istenen şey haftada bir kısa bir bakış atmak, uzun bir toplantı zincirine katılmak ya da sürekli statü sormak değil, sürecin kendisi zaten önizleme adresinde açıkça görünür.",
         "Lansman sonrasında da bu ritim aynen devam ediyor: ayda bir kısa bir değerlendirme görüşmesiyle metrikleri birlikte gözden geçiriyoruz, uzaktan çalışma modeli iletişim sıklığını ya da kalitesini hiçbir şekilde azaltmıyor, sadece biçimini ve o an tercih edilen kanalını değiştiriyor."
@@ -4303,13 +4332,14 @@
   },
   "sectorItems": {
     "finance": {
+      "short": "Finans",
       "title": "Finans Sektörüne Dijital Çözümler",
       "metaTitle": "Finans Sektörüne Dijital Çözümler | Piton",
       "metaDescription": "Döviz büroları, kripto merkezleri ve finans şirketleri için canlı veri entegrasyonlu siteler, ödeme takip otomasyonu ve veri raporlama — uçtan uca çözümler.",
-      "intro": "Finans sektöründe dijital ihtiyaç güven ve güncellik üzerine kuruludur: canlı kur veya piyasa verisi gösteren bir site, ödeme ve vade takibini otomatikleştiren bir sistem ve verinin doğru toplanıp raporlandığı bir altyapı birlikte çalışır. Halas Exchange ve Arslan Coin Center için kurduğumuz canlı veri entegrasyonlu siteleri, kendi ürünlerimiz Ödeme Takip Botu ve Holly Trader'daki otomasyon ve veri işleme deneyimimizle birleştiriyoruz.",
+      "intro": "Finans sektöründe dijital ihtiyaç güven ve güncellik üzerine kuruludur: canlı kur veya piyasa verisi gösteren bir site, ödeme ve vade takibini otomatikleştiren bir sistem ve verinin doğru toplanıp raporlandığı bir altyapı birlikte çalışır. Halas Exchange ve Arslan Coin Center için kurduğumuz canlı veri entegrasyonlu siteleri, kendi ürünlerimiz Ödeme Takip Botu, Holly Trader ve Tradeium'daki otomasyon ve veri işleme deneyimimizle birleştiriyoruz.",
       "bullets": {
         "1": "Web Tasarım — Halas Exchange ve Arslan Coin Center'da olduğu gibi canlı kur bilgisi ve şube bilgileriyle güven veren, çok dilli finans siteleri kurarız.",
-        "2": "Web Uygulama / Canlı Veri — Holly Trader prototipimizde kurduğumuz piyasa verisi toplama, işleme ve raporlama akışını sitenize veya panelinize taşırız.",
+        "2": "Web Uygulama / Canlı Veri — Holly Trader ve Tradeium'da kurduğumuz piyasa verisi toplama, işleme ve raporlama akışını sitenize veya panelinize taşırız.",
         "3": "Otomasyon — kendi ürünümüz Ödeme Takip Botu'nda yaptığımız gibi, taksitli ödeme, vade ve tahsilat takibini otomatik hatırlatmaya bağlarız.",
         "4": "WhatsApp & Chatbot — güncel kur veya hizmet sorularını otomatik yanıtlayan bir WhatsApp akışı kurarız.",
         "5": "SEO & Veri Güvenliği — çok dilli içerik ve yerel SEO ile hem yerli hem yabancı müşteriye ulaşırken, veri saklama ve KVKK/GDPR uyumuna baştan dikkat ederiz."
@@ -4323,11 +4353,12 @@
       "ctaText": "Finans siteniz veya otomasyon ihtiyacınız için bize yazın — birlikte planlayalım.",
       "detail": {
         "1": "Finans sektöründe web sitesi, güvenin ilk test edildiği yerdir; insanlar parasını emanet edeceği işletmeyi önce internette tartar. Canlı veriyi şeffaf kurumsal bilgiyle birleştiren bir site, 'güncel fiyat için arayın' ekranından çıkıp müşterinin gün içinde tekrar tekrar başvurduğu bir araca dönüşür — bu dönüşüm, ziyaretçiyi telefon trafiğine düşmeden doğrudan müşteriye çevirir. Bunun yanında ödeme ve vade takibi gibi tekrarlayan işler de otomasyonla sistematik hale getirilebilir: geciken bir tahsilat elle tutulan bir tabloda gözden kaçarken, otomatik hatırlatan bir sistemde kaçmaz. Site ve otomasyon birlikte kurulduğunda finans işletmesi hem dışarıya güven verir hem içeride zaman kazanır.",
-        "2": "Halas Exchange'de canlı kur bilgisini şube lokasyonları ve kurumsal içerikle tek deneyimde birleştirdik; Arslan Coin Center'da kripto alım-satım hizmetini şeffaflık vurgusuyla sunan bir site teslim ettik. Kendi tarafımızda Holly Trader prototipiyle piyasa verisi toplama, işleme ve raporlama akışlarını uçtan uca kurduk; Ödeme Takip Botu ile taksitli ödeme, çek ve elden ödemelerin vadesini izleyip Telegram üzerinden otomatik hatırlatma gönderen, ödenmiş kayıtlar için finansal bütünlük koruması da içeren bir iç aracı Node.js ve Express üzerinde geliştirdik — canlı veri ve otomasyon gerektiren finans projelerine bu deneyimle giriyoruz.",
+        "2": "Halas Exchange'de canlı kur bilgisini şube lokasyonları ve kurumsal içerikle tek deneyimde birleştirdik; Arslan Coin Center'da kripto alım-satım hizmetini şeffaflık vurgusuyla sunan bir site teslim ettik. Kendi tarafımızda Holly Trader prototipiyle piyasa verisi toplama, işleme ve raporlama akışlarını uçtan uca kurduk; Tradeium'da canlı fiyat akışını, teknik göstergeleri ve yapay zekâ analistlerini sabit risk kurallarıyla birlikte tek masaüstü ekranında topladık, sistem sanal parayla çalışıyor ve geliştirmesi sürüyor; Ödeme Takip Botu ile taksitli ödeme, çek ve elden ödemelerin vadesini izleyip Telegram üzerinden otomatik hatırlatma gönderen, ödenmiş kayıtlar için finansal bütünlük koruması da içeren bir iç aracı Node.js ve Express üzerinde geliştirdik — canlı veri ve otomasyon gerektiren finans projelerine bu deneyimle giriyoruz.",
         "3": "Sonuç çerçevesi netlik, bulunabilirlik ve güvenlik üzerine kurulur. Türkçe, İngilizce ve Rusça içerik yerli ve yabancı müşteriyi aynı anda karşılar; yerel SEO klasik aramada, GEO ise yapay zekâ destekli aramada görünürlük getirir. Güncel kur veya hizmet sorularını otomatik yanıtlayan bir WhatsApp akışı, ziyaretçiyi telefon trafiğine düşmeden doğrudan bilgilendirir. Otomasyonla devralınan ödeme/vade takibi ekibin zamanını serbest bırakırken, veri saklama ve KVKK/GDPR uyumu projeye baştan dahil edilir; sonuç, hem müşteriye güven veren hem ekibin arka planda daha az elle iş yaptığı bir sistemdir."
       }
     },
     "e-commerce": {
+      "short": "E-Ticaret",
       "title": "E-Ticaret Sektörüne Dijital Çözümler",
       "metaTitle": "E-Ticaret Sektörüne Dijital Çözümler | Piton",
       "metaDescription": "Ödeme entegrasyonu, stok/kargo otomasyonu, Google & Meta reklam yönetimi ve SEO — Ambalaj Cini'nde %30 büyüme sağladığımız yaklaşımla çözümler kuruyoruz.",
@@ -4353,6 +4384,7 @@
       }
     },
     "corporate": {
+      "short": "Kurumsal",
       "title": "Kurumsal Şirketler için Dijital Çözümler",
       "metaTitle": "Kurumsal Şirketler için Dijital Çözümler | Piton",
       "metaDescription": "Kurumsal web sitesinden özel yazılıma, ERP/CRM'den otomasyona: şirketinizin ihtiyaç duyduğu dijital çözümleri tek çatı altında tasarlıyor, kuruyoruz.",
@@ -4378,6 +4410,7 @@
       }
     },
     "real-estate": {
+      "short": "Emlak",
       "title": "Emlak Sektörüne Dijital Çözümler",
       "metaTitle": "Emlak Sektörüne Dijital Çözümler | Piton",
       "metaDescription": "Emlak ofisleri ve yatırım şirketleri için özel ilan yönetim sistemi, çoklu portal senkronizasyonu, kurumsal site ve SEO — uçtan uca dijital çözümler kuruyoruz.",
@@ -4403,6 +4436,7 @@
       }
     },
     "transportation": {
+      "short": "Ulaşım ve Transfer",
       "title": "Ulaşım ve Transfer Sektörüne Dijital Çözümler",
       "metaTitle": "Ulaşım Sektörüne Dijital Çözümler | Piton",
       "metaDescription": "Taksi ve transfer firmaları için rezervasyon formlu siteler, WhatsApp entegrasyonu, güzergah otomasyonu ve yerel SEO — uçtan uca dijital çözümler kuruyoruz.",
@@ -4428,6 +4462,7 @@
       }
     },
     "restaurant": {
+      "short": "Restoran ve Kafe",
       "title": "Restoran ve Kafeler için Dijital Çözümler",
       "metaTitle": "Restoran ve Kafeler için Dijital Çözümler | Piton",
       "metaDescription": "Restoran ve kafeler için yalnızca site değil; online sipariş, otomasyon, WhatsApp rezervasyonu ve yerel SEO'yu kapsayan uçtan uca dijital çözümler kuruyoruz.",
@@ -4453,6 +4488,7 @@
       }
     },
     "tourism": {
+      "short": "Turizm ve Otel",
       "title": "Turizm ve Otelcilik için Dijital Çözümler",
       "metaTitle": "Turizm ve Otelcilik için Dijital Çözümler | Piton",
       "metaDescription": "Otel, tur ve transfer işletmeleri için tanıtım sitesinden rezervasyona, WhatsApp entegrasyonundan çok dilli SEO'ya kadar dijital çözümler kuruyoruz.",
@@ -4478,6 +4514,7 @@
       }
     },
     "health": {
+      "short": "Sağlık ve Klinik",
       "title": "Sağlık ve Klinikler için Dijital Çözümler",
       "metaTitle": "Sağlık ve Klinikler için Dijital Çözümler | Piton",
       "metaDescription": "Klinikler ve sağlık kuruluşları için randevu akışından WhatsApp hatırlatmalarına, otomasyondan çok dilli SEO'ya kadar güven veren dijital çözümler tasarlıyoruz.",
@@ -4503,6 +4540,7 @@
       }
     },
     "construction": {
+      "short": "İnşaat ve Mimarlık",
       "title": "İnşaat ve Mimarlık için Dijital Çözümler",
       "metaTitle": "İnşaat ve Mimarlık için Dijital Çözümler | Piton",
       "metaDescription": "İnşaat firmaları ve mimarlık ofisleri için proje galerisinden e-ticarete, ERP & CRM'den yerel SEO'ya kadar kurumsal güven veren dijital çözümler kuruyoruz.",
@@ -4528,6 +4566,7 @@
       }
     },
     "education": {
+      "short": "Eğitim",
       "title": "Eğitim Kurumları için Dijital Çözümler",
       "metaTitle": "Eğitim Kurumları için Dijital Çözümler | Piton",
       "metaDescription": "Kurs merkezleri, özel okullar ve eğitim kurumları için online başvuru sistemi, otomasyon, WhatsApp bildirimleri, yapay zekâ asistanı ve SEO sunuyoruz.",
@@ -4553,6 +4592,7 @@
       }
     },
     "beauty": {
+      "short": "Güzellik ve Kuaför",
       "title": "Güzellik ve Kuaför Salonları için Dijital Çözümler",
       "metaTitle": "Güzellik Salonları için Dijital Çözümler | Piton",
       "metaDescription": "Güzellik salonları, kuaförler ve spa merkezleri için randevu odaklı site, WhatsApp'tan otomatik randevu, hatırlatma otomasyonu ve yerel SEO sunuyoruz.",
@@ -4578,6 +4618,7 @@
       }
     },
     "engineering": {
+      "short": "Mühendislik",
       "title": "Mühendislik Firmaları için Dijital Çözümler",
       "metaTitle": "Mühendislik Firmaları için Dijital Çözümler | Piton",
       "metaDescription": "Mühendislik ve teknik danışmanlık firmaları için kurumsal site, özel yazılım, otomasyon, yapay zekâ asistanı ve SEO içeren uçtan uca dijital çözümler sunuyoruz.",
@@ -4603,6 +4644,7 @@
       }
     },
     "industry": {
+      "short": "Sanayi ve Üretim",
       "title": "Sanayi ve Üretim Firmaları için Dijital Çözümler",
       "metaTitle": "Sanayi Firmaları için Dijital Çözümler | Piton",
       "metaDescription": "Fabrikalar, üreticiler ve endüstriyel tedarikçiler için kurumsal site, ERP & CRM, bayi portalı, otomasyon ve SEO içeren uçtan uca dijital çözümler sunuyoruz.",
@@ -4625,6 +4667,162 @@
         "1": "Sanayi ve üretim firmalarında dijitalleşme genelde iki koldan aksıyor: dışa dönük tarafta site ürün kataloğunu ve üretim kapasitesini B2B alıcıya doğru anlatmıyor, içe dönük tarafta ise cari, stok ve üretim verisi farklı Excel dosyalarında ve farklı kişilerde dağınık kalıyor. Bu iki tarafı ayrı ayrı değil birlikte kurmak gerekiyor: bayi ve alıcı sitede aradığı bilgiyi bulmalı, sipariş verdiğinde de o veri elle yeniden girilmeden doğrudan stok ve üretim planınıza düşmeli. FurCRM'de mobilya üreticileri için, Ambalaj Cini'nde ambalaj tedarikçisi için tam olarak bu birleşimi kurduk; ikisi de portföyümüzün en somut, en uzun süredir aktif çalışan örnekleri arasında.",
         "2": "Yaklaşımımız, kurumsal siteyi arka plandaki sisteme bağlamaktır. FurCRM'de ürün & varyant yönetimi, cari & finans takibi, teklif–sipariş–fatura akışı ve bayi yönetimini tek panelde birleştirdik; üretim takip paneli, raporlama ekranı ve personel & performans modülleriyle bir mobilya üreticisinin operasyonunun tamamını kapsadık. Ambalaj Cini'nde ise storefront'u stok, sevkiyat, faturalama ve muhasebeyi kapsayan tam bir back-office'e bağladık — 2022'den bu yana aktif olarak çalışıyor. BT Elevator'da olduğu gibi, kurumsal tarafta çok dilli yapı ve teknik SEO ile B2B alıcıya ve uluslararası ortağa kendi dilinde ulaşır, ihtiyaç büyüdükçe yeni modülleri aynı sisteme adım adım ekleriz.",
         "3": "Doğru kurulmuş bir sanayi altyapısından beklentiniz, üretimden bayiye tek bir veri akışı olmalı: bayi sitede veya portalda sipariş verir, veri doğrudan stok ve üretim planına düşer, hiçbir bilgi iki kez elle girilmez. Otomasyon sipariş, stok ve sevkiyat bildirimlerini devralırken, kurumsal site de B2B alıcının teklif almadan önce ihtiyaç duyduğu güveni ilk bakışta kurar. Sonuç, hem dışarıya profesyonel görünen hem içeride Excel'e ve dağınık tablolara bağımlılığı azaltan, firmanız büyüdükçe yeni bayi ve yeni ürün hattıyla birlikte genişleyebilen bir sistemdir."
+      }
+    },
+    "insurance": {
+      "short": "Sigorta",
+      "title": "Sigorta Acenteleri için Dijital Çözümler",
+      "metaTitle": "Sigorta Acenteleri için Dijital Çözümler | Piton",
+      "metaDescription": "Sigorta acenteleri için teklif formlu web sitesi, WhatsApp'tan teklif akışı, poliçe yenileme hatırlatması ve müşteri takibi: hepsi tek ekipten.",
+      "intro": "Sigorta acentesinde site iki iş yapmalı: ürünleri anlaşılır anlatmak ve teklif talebini kaçırmadan size ulaştırmak. Alp Sigorta için hizmet kataloğu, teklif formu ve bilgilendirme sayfaları olan bir kurumsal site kurduk. Aynı yaklaşımı WhatsApp'tan teklif akışı, yenileme hatırlatması ve müşteri takibiyle genişletiyoruz.",
+      "bullets": {
+        "1": "Web Tasarım — Alp Sigorta'da yaptığımız gibi her sigorta ürününü ayrı ve anlaşılır bir sayfada anlatır, teklif formunu o sayfanın içine koyarız.",
+        "2": "WhatsApp & Chatbot — müşteri hangi sigortayı istediğini seçer, gerekli bilgileri yazar; talep eksiksiz biçimde temsilcinize düşer.",
+        "3": "Otomasyon — poliçe bitiş tarihine göre hatırlatma hazırlanır; yenilemeler kişisel hafızaya ya da takvim notuna bağlı kalmaz.",
+        "4": "ERP & CRM — müşteri, poliçe, teklif ve görüşme geçmişi tek ekranda toplanır; dosyayı kim devralırsa devralsın geçmişi görür.",
+        "5": "SEO & GEO — ürün sayfaları ve sık sorulan sorular, insanların gerçekten aradığı sorulara cevap verecek biçimde kurulur."
+      },
+      "painTitle": "Sigorta acentelerinde en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Teklif isteyen müşteri formu bulamıyor; telefonla da ulaşamayınca başka acenteye yazıyor.",
+        "2": "Poliçe bitiş tarihleri Excel'de ya da ajandada takip ediliyor; gözden kaçan yenileme müşteri kaybına dönüşüyor.",
+        "3": "Sitede ürün adları var ama neyi kapsadığı anlatılmıyor; aynı sorular her gün telefonda yeniden cevaplanıyor."
+      },
+      "ctaText": "Teklif taleplerinizi tek yerde toplayalım; acentenizin bugün nasıl çalıştığını bize yazın.",
+      "detail": {
+        "1": "Sigorta, müşterinin karşılaştırarak karar verdiği bir alan. Ziyaretçi aynı anda birkaç acenteye bakıyor ve çoğu zaman ilk net cevabı verenle devam ediyor. Bu yüzden siteyi bir tanıtım broşürü gibi değil, teklif talebini başlatan bir araç gibi kurguluyoruz: kısa anlatım, görünür bir teklif adımı ve talebin doğru kişiye hemen ulaşması.",
+        "2": "Alp Sigorta için sigorta hizmetlerini sergileyen kurumsal bir site geliştirdik; hizmet kataloğu, teklif formu ve müşteri bilgilendirme sayfaları aynı yapının içinde. Hatırlatma tarafında da deneyimimiz var: kendi ürünümüz Ödeme Takip Botu, yaklaşan vadeleri izleyip Telegram üzerinden otomatik hatırlatma gönderiyor. Poliçe yenileme takibi aynı mantıkla çalışan bir iştir.",
+        "3": "Müşteri bilgisi topladığınız her adımda yalnız gerekeni isteriz: formda gereksiz kimlik bilgisi sorulmaz, aydınlatma metni görünür yerde durur, verinin nerede tutulduğu baştan konuşulur. Sonuçta ekip aynı bilgiyi iki kez yazmaz, müşteri ne istediğini anlatmak için telefonda beklemez, yenilemeler de zamanı gelince önünüze düşer."
+      }
+    },
+    "logistics": {
+      "short": "Lojistik ve Filo",
+      "title": "Lojistik ve Filo Firmaları için Dijital Çözümler",
+      "metaTitle": "Lojistik ve Filo için Dijital Çözümler | Piton",
+      "metaDescription": "Lojistik ve filo firmaları için GPS verisinden otomatik rapor, güzergâh kontrolü, operasyon paneli ve müşteri bilgilendirme çözümleri geliştiriyoruz.",
+      "intro": "Filoda veri çoğu zaman zaten var: araç takip sistemi her hareketi kaydediyor, ama o kayıt rapora dönüşmüyor. Dolmuş Güzergah Kontrol projemizde GPS takip programından alınan Excel verisini hat bazında kontrol raporuna çeviren bir sistem kurduk. Aynı yaklaşımı lojistik, servis ve dağıtım filolarına uyarlıyoruz.",
+      "bullets": {
+        "1": "Otomasyon — takip programından gelen veri okunur, kurallarınıza göre kontrol edilir ve rapor kendiliğinden hazırlanır.",
+        "2": "Veri Mühendisliği — farklı cihaz ve dosyalardan gelen kayıtlar tek düzende toplanır; geçmişe dönük sorulara cevap verilebilir.",
+        "3": "Özel Yazılım — sefer, araç, sürücü ve teslimat akışınız hazır pakete sığmıyorsa işleyişinize göre bir operasyon sistemi yazarız.",
+        "4": "Web Uygulama — planlamacı, saha ve yönetim aynı ekrana kendi yetkisiyle bakar; durum telefonla sorulmaz.",
+        "5": "Web Tasarım — hizmet bölgelerinizi, araç tiplerinizi ve teklif sürecinizi anlatan, talebi doğrudan ekibe ileten bir site kurarız."
+      },
+      "painTitle": "Lojistik ve filo tarafında en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Araç takip verisi var ama kimse okumuyor; güzergâh kontrolü elle, Excel üzerinden yapılıyor.",
+        "2": "Sefer planı mesaj gruplarında dolaşıyor; son hâlin hangisi olduğu ancak sorarak anlaşılıyor.",
+        "3": "Müşteri yükünün nerede olduğunu öğrenmek için arıyor, ofis de aynı bilgi için sürücüyü arıyor."
+      },
+      "ctaText": "Elinizdeki takip verisini işe yarar bir rapora çevirelim; bugün nasıl kontrol ettiğinizi bize yazın.",
+      "detail": {
+        "1": "Filo yönetiminde asıl kayıp çoğu zaman araçta değil, bilginin elden ele geçmesinde. Takip programı kaydediyor, biri dosyayı indiriyor, bir başkası satır satır bakıyor, sonuç da mesajla iletiliyor. İlk işimiz bu zincirin hangi halkasının her gün tekrarlandığını bulmak ve oradan başlamak oluyor.",
+        "2": "Dolmuş Güzergah Kontrol projesinde şehirdeki hatların zamanında çalışıp çalışmadığını denetleyen bir web uygulaması geliştirdik. GPS programından alınan Excel verisi işleniyor ve hat bazında kontrol raporu üretiliyor; elle saatler süren kontrol dakikalara iniyor. Mevcut takip cihazlarınızı değiştirmeden, onların verdiği dosyayla başlayabilmek bu yaklaşımın en pratik yanı.",
+        "3": "Küçük bir raporla başlayıp işe yaradığını gördükçe büyütmeyi öneriyoruz. İlk adımda tek bir rapor otomatikleşir, ardından sefer planı, sürücü bildirimi ya da müşteri bilgilendirmesi eklenir. Böylece ekip alıştığı düzeni bir günde bırakmak zorunda kalmaz, siz de her adımın karşılığını görerek ilerlersiniz."
+      }
+    },
+    "service-companies": {
+      "short": "Hizmet Firmaları",
+      "title": "Hizmet Firmaları için Dijital Çözümler",
+      "metaTitle": "Hizmet Firmaları için Dijital Çözümler | Piton",
+      "metaDescription": "Temizlik, bakım, tadilat ve teknik hizmet firmaları için hizmet sayfaları, WhatsApp'tan iş talebi, randevu takibi ve yerel arama görünürlüğü sunuyoruz.",
+      "intro": "Birden fazla hizmet veren firmalarda en büyük sorun, ne yaptığını bir bakışta anlatamamak. All Pro Cyprus için hizmet detaylarını, referansları ve iletişimi çok dilli bir sitede topladık. Temizlik, bakım, tadilat ve teknik hizmet firmaları için aynı düzeni iş talebi, planlama ve yerel aramayla birlikte kuruyoruz.",
+      "bullets": {
+        "1": "Web Tasarım — All Pro Cyprus'ta olduğu gibi her hizmet kendi sayfasını alır; kapsamı, süreci ve iletişim adımı net yazılır.",
+        "2": "WhatsApp & Chatbot — müşteri hizmeti seçer, konumunu ve fotoğrafını gönderir; ekip keşfe gitmeden işi anlar.",
+        "3": "Otomasyon — gelen talep listeye düşer, ekibe atanır, müşteriye randevu hatırlatması gider.",
+        "4": "SEO & GEO — hizmet ve bölge birlikte anlatılır; çevrenizde arayan kişi doğru sayfaya iner.",
+        "5": "Google Ads — acil ihtiyacı olan ve o an arayan kişiye, yalnız hizmet verdiğiniz bölgede görünen kampanyalar kurarız."
+      },
+      "painTitle": "Hizmet firmalarında en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Hangi işleri yaptığınız sitede tek tek yazmıyor; müşteri aradığı hizmeti bulamadan çıkıyor.",
+        "2": "Talepler telefon, WhatsApp ve sosyal medyadan ayrı ayrı geliyor; yoğun günde biri mutlaka unutuluyor.",
+        "3": "Fiyat vermek için her seferinde aynı sorular soruluyor; işin ne olduğu ancak yerine gidince anlaşılıyor."
+      },
+      "ctaText": "Hizmetlerinizi ve gelen talepleri düzene sokalım; en çok hangi işi yaptığınızı bize yazın.",
+      "detail": {
+        "1": "Hizmet firması seçen kişi genelde acelesi olan kişidir. Üç şeye bakar: bu işi yapıyor musunuz, benim bölgeme geliyor musunuz, size nasıl ulaşırım. Siteyi bu üç sorunun cevabı ilk ekranda duracak biçimde kuruyoruz. Uzun tanıtım yazıları yerine kısa hizmet sayfaları ve tek dokunuşla ulaşılan bir iletişim adımı koyuyoruz.",
+        "2": "All Pro Cyprus, birden fazla hizmet alanı olan bir firma. Kurduğumuz site hizmet detaylarını, referansları ve iletişim bilgilerini bir arada sunuyor; çok dilli yapısıyla hem yerli hem yabancı müşteriye sesleniyor. Hizmet sayısı arttıkça sayfaların karışmaması için yapıyı baştan yeni hizmet eklenebilecek şekilde planlıyoruz.",
+        "3": "Site tek başına yeterli değil; gelen talebin takip edilmesi de gerekir. İhtiyaca göre basit bir talep listesiyle başlar, ekip atama, randevu ve hatırlatmayı sonradan ekleriz. Bu sayede hangi işin beklediği, hangisinin tamamlandığı ofisteki herkes için görünür olur ve müşteri aynı bilgiyi ikinci kez anlatmaz."
+      }
+    },
+    "media": {
+      "short": "Medya ve Eğlence",
+      "title": "Medya ve Eğlence için Dijital Çözümler",
+      "metaTitle": "Medya ve Eğlence için Dijital Çözümler | Piton",
+      "metaDescription": "Radyo, yayıncı, etkinlik ve oyun ekipleri için canlı yayın entegrasyonu, içerik platformu ve tarayıcıda çalışan etkileşimli 3D deneyimler geliştiriyoruz.",
+      "intro": "Medya ve eğlencede site, içeriğin kendisi kadar iyi olmak zorunda: yayın kesilmemeli, sayfa oyalanmadan açılmalı, ziyaretçinin dönmek için bir nedeni olmalı. Radyo Juke için özel kodlanmış canlı yayın akışı kurduk; kendi ürünümüz Marisland ile tarayıcıda gezilen yaşayan bir 3D dünya geliştirdik.",
+      "bullets": {
+        "1": "Web Uygulama — Radyo Juke'ta olduğu gibi canlı yayın, program rehberi ve dinleyici etkileşimi tek platformda çalışır.",
+        "2": "Etkileşimli 3D — Marisland'de kullandığımız teknikle, uygulama indirmeden tarayıcıda gezilen sahneler ve küçük oyunlar kurarız.",
+        "3": "Web Tasarım — sanatçı, program, etkinlik ve bölüm sayfaları içerik eklendikçe dağılmayan bir düzende tasarlanır.",
+        "4": "SEO & GEO — program ve bölüm sayfaları aramada tek tek bulunabilir; içerik yalnız sosyal medya akışında kaybolmaz.",
+        "5": "Bakım & Destek — yayın saatinde sorun çıkmaması için izleme, güncelleme ve hızlı müdahale düzeni kurarız."
+      },
+      "painTitle": "Medya ve eğlence tarafında en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Yayın sosyal medyada dağınık duruyor; izleyicinin her gün döneceği tek bir adres yok.",
+        "2": "Hazır yayın eklentisi sayfayı yavaşlatıyor, telefonda da sorunsuz çalışmıyor.",
+        "3": "Kampanya ya da lansman sayfası bir kez bakılıp geçiliyor; ziyaretçiyi içeride tutacak bir şey yok."
+      },
+      "ctaText": "Yayınınızı ya da fikrinizi ziyaretçinin döneceği bir yere taşıyalım; ne anlatmak istediğinizi bize yazın.",
+      "detail": {
+        "1": "Bu alanda iki ayrı ihtiyaç görüyoruz. İlki süreklilik: radyo, podcast ve yayın platformlarında ziyaretçi her gün gelir ve sistemin her gün çalışması gerekir. İkincisi etki: lansman, sergi ya da oyun gibi işlerde ziyaretçi bir kez gelir ve aklında kalması gerekir. Projeye hangisine ihtiyacınız olduğunu konuşarak başlıyoruz.",
+        "2": "Radyo Juke'ta canlı yayın akışını hazır bir çözümle değil, özel entegrasyonla kurduk; program rehberi ve dinleyici etkileşimi aynı platformda, telefonda ve bilgisayarda çalışıyor. Marisland ise kendi ürünümüz: yedi ada, canlılar, hava ve gece gündüz döngüsü tamamen kodla üretiliyor. Ziyaretçi araziyi kendisi şekillendirip adasını linkle paylaşabiliyor.",
+        "3": "Etkileyici bir sahne telefonda takılıyorsa işe yaramaz. Bu yüzden görüntü kalitesini cihaza göre ayarlıyor, ağır parçaları sonradan yüklüyor, 3D açılmasa da içeriğin okunabildiğinden emin oluyoruz. Yayın tarafında da aynı titizlik geçerli: önce kesintisiz çalışan sade bir yapı, sonra üstüne eklenen etkileşim."
+      }
+    },
+    "car-rental": {
+      "short": "Araç Kiralama",
+      "title": "Araç Kiralama Firmaları için Dijital Çözümler",
+      "metaTitle": "Araç Kiralama için Dijital Çözümler | Piton",
+      "metaDescription": "Araç kiralama firmaları için çok dilli site, online rezervasyon, müsaitlik takibi ve WhatsApp'tan talep akışı: havalimanından teslime tek düzen.",
+      "intro": "Araç kiralamada müşteri tarih, araç ve fiyatı aynı anda görmek ister. Bu üçünü tek ekranda toplayan, birkaç dilde çalışan rezervasyon siteleri kuruyoruz. Araç kiralama alanında henüz tamamlanmış bir projemiz yok; ama online rezervasyon ve fiyat hesaplama deneyimimizi Jet Transfer Cyprus'ta aynı turist kitlesi için kullandık.",
+      "bullets": {
+        "1": "Web Uygulama — müşteri tarih ve teslim yerini seçer, uygun araçları ve toplam tutarı görür, talebini gönderir.",
+        "2": "Web Tasarım — araç sınıfları, dahil olanlar, depozito ve sigorta koşulları gizlenmeden, okunur biçimde anlatılır.",
+        "3": "WhatsApp & Chatbot — site dışından gelen talepler de aynı bilgilerle toplanır, eksik tarih ya da uçuş bilgisi kalmaz.",
+        "4": "Google Ads — varış noktası ve tarih arayan kişiye, kendi dilinde görünen kampanyalar kurarız.",
+        "5": "SEO & GEO — havalimanı, şehir ve araç sınıfı aramalarına cevap veren, her dilde ayrı yazılmış sayfalar hazırlarız."
+      },
+      "painTitle": "Araç kiralamada en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Araç müsaitliği telefonla soruluyor; mesai dışında gelen talep cevapsız kalıyor.",
+        "2": "Aynı araç iki kişiye söz veriliyor, çünkü takvim bir defterde ya da tek kişinin telefonunda duruyor.",
+        "3": "Site tek dilli ve koşullar belirsiz; yabancı müşteri emin olamadığı için büyük platforma dönüyor."
+      },
+      "ctaText": "Rezervasyonu telefondan siteye taşıyalım; kaç aracınız olduğunu ve bugün nasıl takip ettiğinizi bize yazın.",
+      "detail": {
+        "1": "Araç kiralama alanında yayında bir referansımız olmadığını açıkça söylüyoruz. Buna en yakın işimiz Jet Transfer Cyprus: havalimanı transferi için online rezervasyon, fiyat hesaplama, WhatsApp bağlantısı ve çok dilli yapı kurduk. Tarih, konum, araç ve fiyat akışı kiralamada da aynı; üstüne müsaitlik takvimi ve teslim iade adımları ekleniyor.",
+        "2": "Başlarken bütün filoyu sisteme taşımak gerekmez. İlk sürümde araç sınıfları, tarih seçimi ve talep formu yeterlidir; onayı siz verirsiniz. Düzen oturunca gerçek zamanlı müsaitlik, ön ödeme ve teslim formu eklenir. Böylece çalışan bir siteye kısa sürede kavuşur, karmaşık kısımları gerçek kullanıma bakarak kurarsınız.",
+        "3": "Yabancı müşteri için güven, ayrıntıda saklı. Depozito, yakıt kuralı, yaş sınırı ve sigorta kapsamı baştan yazılıysa kişi sormadan karar verebilir. Bu bilgileri her dilde aynı netlikte sunuyor, rezervasyon sonrası teslim noktasını ve iletişim numarasını tek mesajda topluyoruz."
+      }
+    },
+    "law": {
+      "short": "Hukuk Büroları",
+      "title": "Hukuk Büroları için Dijital Çözümler",
+      "metaTitle": "Hukuk Büroları için Dijital Çözümler | Piton",
+      "metaDescription": "Hukuk büroları için reklam yasağı kurallarını gözeten sade web sitesi, dosya ve süre takibi, belge otomasyonu ve düzenli bakım çözümleri sunuyoruz.",
+      "intro": "Hukuk bürosunun sitesi diğer işletmelerinkine benzemez: Türkiye'de Reklam Yasağı Yönetmeliği hangi bilginin yer alabileceğini sınırlıyor. Bu sınırları gözeten sade bir site ve büro içindeki dosya, süre ve belge işini kolaylaştıran sistemler kuruyoruz. Hukuk alanında henüz tamamlanmış bir projemiz yok; bunu baştan söylüyoruz.",
+      "bullets": {
+        "1": "Web Tasarım — avukatlar, iletişim bilgileri, bildikleri diller ve çalışma alanları sade biçimde yer alır; referans listesi ve övgü içeren ifade kullanılmaz.",
+        "2": "Özel Yazılım — dosya, taraf, duruşma ve görev kayıtları büronuzun düzenine göre tek yerde toplanır.",
+        "3": "Otomasyon — yaklaşan süre ve duruşmalar için hatırlatma hazırlanır, sık kullanılan belgeler şablondan doldurulur.",
+        "4": "Yetki ve gizlilik — her dosyayı kimin görebileceği baştan belirlenir, erişimler kayıt altında tutulur.",
+        "5": "Bakım & Destek — güncelleme, yedek ve güvenlik takibi düzenli yapılır; büronun bununla uğraşması gerekmez."
+      },
+      "painTitle": "Hukuk bürolarında en sık gördüğümüz sorunlar",
+      "painPoints": {
+        "1": "Çalışma alanları sitede anlatılmıyor; danışan doğru büroya geldiğinden emin olamıyor.",
+        "2": "Süre ve duruşma takibi kişisel ajandalarda duruyor; dosyayı devralan kişi geçmişi tek tek soruyor.",
+        "3": "Site başka işletmeler için hazırlanmış bir şablondan çıkmış; müvekkil yorumu ve slogan gibi kurala takılabilecek bölümler taşıyor."
+      },
+      "ctaText": "Büronuza uygun, kuralları gözeten bir düzen kuralım; bugün en çok neyin zaman aldığını bize yazın.",
+      "detail": {
+        "1": "Türkiye Barolar Birliği Reklam Yasağı Yönetmeliği, avukatların çevrimiçi reklam vermesini, arama motorunda öne çıkmaya yönelik yöntemleri ve sitede müvekkil bilgisi paylaşılmasını yasaklıyor. Bu yüzden hukuk bürolarına reklam ya da arama sıralaması hizmeti önermiyoruz. Yayından önce sayfaları kendi baronuzun görüşüyle kontrol etmenizi de tavsiye ederiz.",
+        "2": "Hukuk alanında bir referansımız yok, ama takip ve hatırlatma sistemlerinde deneyimliyiz. Kendi ürünümüz Ödeme Takip Botu yaklaşan vadeleri izliyor, otomatik hatırlatma gönderiyor ve tamamlanmış kayıtların yanlışlıkla değişmesini engelliyor. Süre ve duruşma takibinde de aynı titizlik gerekir; hatırlatma, avukatın kendi kontrolünün yerine geçmez, onu destekler.",
+        "3": "Büro sistemlerinde en önemli konu gizlilik. Verinin nerede duracağını, kimin hangi dosyayı açabileceğini ve yedeğin nasıl alınacağını ilk görüşmede konuşuyoruz. Tek bir ihtiyaçla başlamayı öneriyoruz: önce süre takibi ya da belge şablonu, ekip alıştıktan sonra dosya yönetimi."
       }
     }
   },
@@ -4662,7 +4860,7 @@
   "locationsPage": {
     "eyebrow": "Bölgeler",
     "title": "Hizmet verdiğimiz şehirler",
-    "subtitle": "Bozüyük merkezli ekibimizle KKTC ve Türkiye genelinde uzaktan çalışıyoruz. Şehrinizi seçin; oradaki işlerimizi ve size nasıl yardımcı olabileceğimizi görün.",
+    "subtitle": "Eskişehir merkezli ekibimizle KKTC ve Türkiye genelinde uzaktan çalışıyoruz. Şehrinizi seçin; oradaki işlerimizi ve size nasıl yardımcı olabileceğimizi görün.",
     "metaTitle": "Şehirlere Göre Web Tasarım ve Yazılım | Piton",
     "metaDescription": "KKTC, Lefkoşa, İstanbul, İzmir, Antalya, Bursa ve daha fazlası: şehrinizdeki işletmeler için web tasarım, yazılım, SEO ve reklam hizmetlerimizi inceleyin.",
     "cyprus": "Kuzey Kıbrıs",
@@ -4704,9 +4902,9 @@
   "locationItems": {
     "kktc": {
       "title": "KKTC Web Tasarım ve Yazılım",
-      "metaTitle": "KKTC Web Tasarım ve Yazılım Hizmetleri | Piton",
-      "metaDescription": "Kuzey Kıbrıs'taki emlak, finans, turizm ve ticaret işletmeleri için kurumsal web sitesi ve otomasyon çözümleri geliştiriyoruz; tüm süreç uzaktan yürür.",
-      "intro": "Piton, Bilecik merkezli ama tamamen uzaktan çalışan bir dijital ajans olarak KKTC'deki işletmelere kurumsal web sitesi, platform ve otomasyon çözümleri sunuyor. Kuzey Kıbrıs'ta emlak yatırımı, döviz, transfer ve otelcilik sektörlerinde tamamlanmış projelerimiz ve bir ilan sitesi için kurduğumuz otomasyon var; keşif görüşmesinden teslime kadar tüm süreç online yürütülür, seyahat veya yerel ofis gerekmez.",
+      "metaTitle": "KKTC ve Kıbrıs Web Tasarım, Yazılım Hizmetleri | Piton",
+      "metaDescription": "Kuzey Kıbrıs'taki emlak, finans, turizm ve ticaret işletmeleri için kurumsal web sitesi ve otomasyon geliştiriyoruz; gerektiğinde yüz yüze görüşürüz.",
+      "intro": "Piton, Eskişehir merkezli, uzaktan çalışan ve gerektiğinde yüz yüze görüşen bir dijital ajans olarak KKTC'deki işletmelere kurumsal web sitesi, platform ve otomasyon çözümleri sunuyor. Kuzey Kıbrıs'ta emlak yatırımı, döviz, transfer ve otelcilik sektörlerinde tamamlanmış projelerimiz ve bir ilan sitesi için kurduğumuz otomasyon var; keşif görüşmesinden teslime kadar süreç online yürütülür, seyahat veya yerel ofis gerekmez; gerektiğinde yüz yüze de görüşülür.",
       "bullets": {
         "1": "Kurumsal web sitesi, platform ve otomasyon — Sammys Hotel'de olduğu gibi rezervasyon odaklı sitelerden, Gel Gez Gör ilan sitesi için kurduğumuz trend ve sosyal medya otomasyonuna kadar.",
         "2": "Çok dilli yapı (Türkçe, İngilizce, Rusça) — adadaki yerli halk, İngiliz ve Rus yatırımcı/turist karışımına aynı sitede kendi dillerinde hitap etmenizi sağlıyoruz.",
@@ -4722,7 +4920,7 @@
       },
       "ctaText": "KKTC'deki işletmeniz için web projesini konuşmak üzere bize yazın; tüm süreci uzaktan birlikte yürütelim.",
       "detail": {
-        "1": "KKTC pazarı kendine has bir karışıma sahip: yerli işletmeler, İngiliz ve Rus yatırımcılar, sezonluk turistler aynı anda aynı siteye bakıyor. Bu yüzden ada için kurduğumuz siteler baştan çok dilli tasarlanıyor; Türkçe içerik yerli müşteriyi, İngilizce ve Rusça içerik ise yabancı yatırımcı ve turisti aynı deneyimde karşılıyor. Piton KKTC'de fiziksel bir ofis bulundurmuyor — bu bilinçli bir tercih; süreç tamamen online yürüdüğü için adada nerede olursanız olun aynı hızda hizmet alıyorsunuz.",
+        "1": "KKTC pazarı kendine has bir karışıma sahip: yerli işletmeler, İngiliz ve Rus yatırımcılar, sezonluk turistler aynı anda aynı siteye bakıyor. Bu yüzden ada için kurduğumuz siteler baştan çok dilli tasarlanıyor; Türkçe içerik yerli müşteriyi, İngilizce ve Rusça içerik ise yabancı yatırımcı ve turisti aynı deneyimde karşılıyor. Piton KKTC'de fiziksel bir ofis bulundurmuyor — süreç online yürüdüğü için adada nerede olursanız olun aynı hızda hizmet alıyorsunuz; gerektiğinde yüz yüze de görüşüyoruz.",
         "2": "Adadaki tamamlanmış projelerimiz farklı sektörlere yayılıyor: Pampas Investment ve Pinnacle Yatırım ile gayrimenkul yatırım şirketlerine kurumsal ve güven veren siteler tasarladık; Halas Exchange ile canlı kur bilgili bir döviz platformu, Jet Transfer Cyprus ile havalimanı/VIP transfer rezervasyon sitesi, Sammys Hotel ile otelcilik sektöründe bir rezervasyon deneyimi geliştirdik. Mevcut bir ilan sitesi olan Gel Gez Gör için ise trend ilanları tespit edip ilan sahiplerine WhatsApp'tan bildiren ve sosyal medya paylaşımlarını üreten bir otomasyon kurduk. Bu çeşitlilik, adadaki farklı sektörlerin ihtiyacını bildiğimiz anlamına geliyor.",
         "3": "Teknik tarafta site hızını ve arama görünürlüğünü aynı önemde tutuyoruz. Klasik SEO ile 'KKTC' ve ilçe bazlı aramalarda bulunabilirken, GEO çalışmasıyla yapay zekâ destekli arama sonuçlarında da görünür oluyorsunuz. Emlak Sync gibi kendi ürünümüzle KKTC'ye özgü portal entegrasyonları (HangiEv, 101evler) kurma deneyimimiz var; benzer bir tekrarlayan iş yükünüz varsa bunu da otomasyonla çözebiliyoruz."
       }
@@ -4730,8 +4928,8 @@
     "lefkosa": {
       "title": "Lefkoşa Web Tasarım ve Yazılım",
       "metaTitle": "Lefkoşa Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Lefkoşa'daki işletmeler için kurumsal web sitesi, yerel SEO ve dijital reklam çözümleri kuruyoruz. Kıbrıs Lefkoşa Taksi projemiz dahil, tüm süreç uzaktan yürür.",
-      "intro": "Lefkoşa'da doğrudan tamamladığımız Kıbrıs Lefkoşa Taksi projesinde online rezervasyon, rota hesaplama ve 'lefkoşa taksi' gibi yerel aramalarda üst sıralarda yer almayı sağlayan bir SEO kurulumu yaptık. KKTC genelinde tamamladığımız holding, finans ve hizmet sektörü projeleriyle birlikte, başkentteki işletmelerin ihtiyacını tanıyoruz; süreç baştan sona online yürür.",
+      "metaDescription": "Lefkoşa'daki işletmeler için kurumsal web sitesi, yerel SEO ve dijital reklam kuruyoruz; Kıbrıs Lefkoşa Taksi projemiz dahil. Gerektiğinde yüz yüze görüşürüz.",
+      "intro": "Lefkoşa'da doğrudan tamamladığımız Kıbrıs Lefkoşa Taksi projesinde online rezervasyon, rota hesaplama ve 'lefkoşa taksi' gibi yerel aramalarda üst sıralarda yer almayı sağlayan bir SEO kurulumu yaptık. KKTC genelinde tamamladığımız holding, finans ve hizmet sektörü projeleriyle birlikte, başkentteki işletmelerin ihtiyacını tanıyoruz; süreç online yürür, gerektiğinde yüz yüze görüşülür.",
       "bullets": {
         "1": "Yerel SEO odaklı kurumsal site — Kıbrıs Lefkoşa Taksi'de yaptığımız gibi 'lefkoşa' ve hizmet adı geçen aramalarda bulunabilir sayfa yapıları kuruyoruz.",
         "2": "Başkentteki rekabete uygun kurumsal kimlik — Arslan Group gibi çok kollu şirketlere veya All Pro Cyprus gibi hizmet firmalarına yakışan profesyonel, güven veren tasarım.",
@@ -4749,20 +4947,20 @@
       "detail": {
         "1": "Lefkoşa, KKTC'nin başkenti olduğu için hem yerel işletme yoğunluğu hem de kurumsal/profesyonel hizmet talebi diğer şehirlere göre daha yüksek. Kıbrıs Lefkoşa Taksi projesinde bunu doğrudan yaşadık: online taksi çağırma, rota hesaplama ve fiyat bilgisi veren bir site kurup, yerel SEO çalışmasıyla 'lefkoşa taksi' ve 'kıbrıs taksi' gibi aramalarda üst sıralara çıkardık. Mobil öncelikli tasarım, hareket halindeki kullanıcının siteyi telefonundan rahatça kullanabilmesini sağladı.",
         "2": "Lefkoşa'ya özgü bu projenin yanında, KKTC genelinde tamamladığımız Arslan Group (emlak, finans ve ticaret kollarını tek çatıda toplayan holding sitesi), Arslan Coin Center (kripto alım-satım platformu) ve All Pro Cyprus (çok hizmetli kurumsal site) gibi projeler başkentteki ve adadaki farklı sektörlerin kurumsal ihtiyacını nasıl karşıladığımızı gösteriyor. Bu projelerin ortak noktası: güven veren tasarım, çok dilli yapı ve net bir iletişim/rezervasyon akışı.",
-        "3": "Süreç tamamen uzaktan yürütülüyor — Bilecik merkezli olmamız Lefkoşa'daki bir işletmeyle çalışmamıza engel değil, keşif görüşmesi, tasarım onayı ve teslim online yapılıyor. Yerel SEO ile aramalarda görünür olduktan sonra, isterseniz Google Ads ile ücretli arama trafiğini de aynı sayfalara yönlendirerek başkentteki rekabette görünürlüğünüzü hızlandırabiliriz."
+        "3": "Süreç uzaktan yürütülüyor — Eskişehir merkezli olmamız Lefkoşa'daki bir işletmeyle çalışmamıza engel değil; keşif görüşmesi, tasarım onayı ve teslim online yapılıyor, gerektiğinde yüz yüze de görüşüyoruz. Yerel SEO ile aramalarda görünür olduktan sonra, isterseniz Google Ads ile ücretli arama trafiğini de aynı sayfalara yönlendirerek başkentteki rekabette görünürlüğünüzü hızlandırabiliriz."
       }
     },
     "bilecik": {
       "title": "Bilecik Web Tasarım ve Yazılım",
       "metaTitle": "Bilecik Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Bozüyük merkezli ajans olarak Bilecik'teki işletmelere web sitesi, e-ticaret ve otomasyon kuruyoruz — Ambalaj Cini ve Dolmuş projelerimiz buradan çıktı.",
-      "intro": "Piton'un merkezi Bozüyük, Bilecik'te — bu sayfadaki diğer şehirlerin aksine buradaki işletmelerle uzaktan değil, bölgeyi bilerek çalışıyoruz. Bilecik merkezli Ambalaj Cini için ödeme entegrasyonlu bir e-ticaret sitesi kurduk; Bozüyük Dolmuşçular Derneği için güzergah takip uygulaması ve bu deneyimden doğan Dolmuş Güzergah Kontrol otomasyon ürünümüz de yine buradan çıktı.",
+      "metaDescription": "Komşu il Eskişehir'den Bilecik'teki işletmelere web sitesi, e-ticaret ve otomasyon kuruyoruz — Ambalaj Cini ve Dolmuş projelerimiz burada.",
+      "intro": "Piton komşu il Eskişehir'de; Bilecik, bölgeyi tanıyarak çalıştığımız ve birden fazla projemizin bulunduğu bir il. Bilecik merkezli Ambalaj Cini için ödeme entegrasyonlu bir e-ticaret sitesi kurduk; Bozüyük Dolmuşçular Derneği için güzergah takip uygulaması ve bu deneyimden doğan Dolmuş Güzergah Kontrol otomasyon ürünümüz de yine buradan çıktı.",
       "bullets": {
         "1": "E-ticaret altyapısı — Ambalaj Cini'nde kurduğumuz gibi ödeme entegrasyonu, ürün ve stok yönetimini kapsayan online satış siteleri.",
         "2": "Kurumsal web sitesi — Bilecik ve Bozüyük'teki üretim, ticaret ve hizmet işletmeleri için görünürlüğü ve güveni artıran tasarım.",
         "3": "Süreç otomasyonu — Dolmuş Güzergah Kontrol'de yaptığımız gibi elle yapılan tekrarlayan işleri (veri işleme, raporlama) yazılıma taşıyoruz.",
         "4": "Yerel SEO — bölgedeki aramalarda bulunabilmeniz için sayfa yapısını ve içeriği arama motorlarına göre kuruyoruz.",
-        "5": "Yüz yüze görüşme imkânı — merkezimiz burada olduğu için gerektiğinde uzaktan değil, yerinde de bir araya gelebiliyoruz."
+        "5": "Yüz yüze görüşme imkânı — komşu il Eskişehir'de olduğumuz için gerektiğinde uzaktan değil, yerinde de bir araya gelebiliyoruz."
       },
       "painTitle": "Bilecik'teki işletmelerin web sitelerinde sık karşılaştığımız sorunlar",
       "painPoints": {
@@ -4772,22 +4970,22 @@
       },
       "ctaText": "Bilecik ve Bozüyük'teki işletmeniz için buluşup projeyi konuşalım.",
       "detail": {
-        "1": "Bilecik sayfası, listedeki diğer şehirlerden farklı bir yerde duruyor: Piton'un adresi burada, Bozüyük'te. Yani bölgedeki bir işletmeyle çalışırken uzaktan çalışma anlatmıyoruz, doğrudan buradan hizmet veriyoruz — gerektiğinde yerinde görüşme de mümkün. Bu, özellikle ilk kez web sitesi yaptıracak veya online satışa geçecek işletmeler için süreci daha somut hale getiriyor.",
+        "1": "Bilecik, Piton'un bulunduğu Eskişehir'in komşu ili ve birden fazla projemizin çıktığı yer. Süreç varsayılan olarak online yürüyor; bölgedeki bir işletmeyle gerektiğinde yerinde görüşmek de kolay. Bu, özellikle ilk kez web sitesi yaptıracak veya online satışa geçecek işletmeler için süreci daha somut hale getiriyor.",
         "2": "Ambalaj Cini projesi bunun net bir örneği: Bilecik merkezli bu firma için ödeme entegrasyonu, ürün yönetimi ve stok takibini kapsayan bir e-ticaret altyapısı kurduk, 2022'den bu yana aktif olarak hizmet veriyor. Bozüyük Dolmuşçular Derneği için geliştirdiğimiz güzergah takip uygulaması ise farklı bir ihtiyacı gösteriyor: toplu taşımada kullanıcıların güzergahı görüp seyahat planlaması yapabildiği bir web uygulaması. Bu projeden edindiğimiz deneyimle, dolmuş hatlarının zamanında çalışıp çalışmadığını GPS verisinden otomatik rapora döken Dolmuş Güzergah Kontrol ürününü kendi bünyemizde geliştirdik.",
-        "3": "Bölgedeki bir işletme için önerimiz genellikle şu sırayla ilerliyor: önce net ve hızlı yüklenen bir kurumsal site veya e-ticaret altyapısı, ardından yerel SEO ile aranabilirlik, sonra da varsa tekrarlayan operasyonel işlerin otomasyonu. Merkezimiz burada olduğu için bu süreci adım adım, ihtiyaç çıktıkça birlikte şekillendirebiliyoruz."
+        "3": "Bölgedeki bir işletme için önerimiz genellikle şu sırayla ilerliyor: önce net ve hızlı yüklenen bir kurumsal site veya e-ticaret altyapısı, ardından yerel SEO ile aranabilirlik, sonra da varsa tekrarlayan operasyonel işlerin otomasyonu. Bölgeye yakın olduğumuz için bu süreci adım adım, ihtiyaç çıktıkça birlikte şekillendirebiliyoruz."
       }
     },
     "eskisehir": {
       "title": "Eskişehir Web Tasarım ve Yazılım",
       "metaTitle": "Eskişehir Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Eskişehir'deki işletmeler için çok dilli kurumsal web sitesi ve SEO çözümleri geliştiriyoruz. BT Elevator projemiz burada; komşu Bilecik'ten kolay ulaşırız.",
-      "intro": "Eskişehir merkezli BT Elevator için çok dilli, SEO optimizasyonlu bir kurumsal web sitesi geliştirdik — teknik SEO, schema markup ve performans çalışmasıyla arama motorlarında görünürlüğü artırdık. Merkezimiz komşu il Bilecik'te olduğu için Eskişehir'deki işletmelere hem uzaktan hem gerektiğinde yerinde destek verebiliyoruz.",
+      "metaDescription": "Eskişehir'deki işletmeler için çok dilli kurumsal web sitesi ve SEO çözümleri geliştiriyoruz. BT Elevator projemiz burada; Piton da Eskişehir'de.",
+      "intro": "Eskişehir merkezli BT Elevator için çok dilli, SEO optimizasyonlu bir kurumsal web sitesi geliştirdik — teknik SEO, schema markup ve performans çalışmasıyla arama motorlarında görünürlüğü artırdık. Piton Eskişehir merkezli olduğu için buradaki işletmelere hem uzaktan hem gerektiğinde yerinde destek verebiliyoruz.",
       "bullets": {
         "1": "Çok dilli kurumsal web sitesi — BT Elevator'da yaptığımız gibi, sanayi ve ihracat odaklı firmaların yurt dışı müşteriye de hitap etmesini sağlıyoruz.",
         "2": "Teknik SEO ve schema markup — arama motorlarının sitenizi doğru okuyup üst sıralara taşıması için altyapıyı baştan kuruyoruz.",
         "3": "Performans optimizasyonu — hızlı yüklenen sayfalarla hem kullanıcı deneyimini hem arama sıralamasını iyileştiriyoruz.",
         "4": "Google Ads ile yerel görünürlük — organik SEO'nun yanında ücretli aramada da Eskişehir'deki hedef müşteriye ulaşmanızı sağlıyoruz.",
-        "5": "Kolay ulaşılabilirlik — komşu ilde olmamız sayesinde gerektiğinde yüz yüze görüşme de mümkün, süreç tamamen uzaktan çalışmak zorunda kalmıyor."
+        "5": "Kolay ulaşılabilirlik — Eskişehir'de olmamız sayesinde gerektiğinde yüz yüze görüşme de mümkün, süreç tamamen uzaktan çalışmak zorunda kalmıyor."
       },
       "painTitle": "Eskişehir'deki işletmelerin web sitelerinde sık karşılaştığımız sorunlar",
       "painPoints": {
@@ -4798,15 +4996,15 @@
       "ctaText": "Eskişehir'deki işletmeniz için web projesini konuşmak üzere bize yazın.",
       "detail": {
         "1": "Eskişehir'de tamamladığımız BT Elevator projesi, sanayi/üretim ağırlıklı bir şehirde çok dilli kurumsal web sitesinin nasıl fark yarattığını gösteriyor. Asansör firması için kurduğumuz sitede çok dilli yapı, teknik SEO ve modern tasarımı bir araya getirdik; teknik SEO çalışmaları, schema markup ve performans optimizasyonuyla arama motorlarında üst sıralarda yer almayı hedefledik.",
-        "2": "Eskişehir, Bilecik'in komşu ili olduğu için merkezimize yakın; bu da hem hızlı iletişim hem gerektiğinde yerinde bir görüşme imkânı demek. Süreç yine de varsayılan olarak online yürüyor — keşif görüşmesi, tasarım onayı ve içerik teslimi uzaktan yapılıyor, yerinde görüşme yalnızca ihtiyaç duyulduğunda ek bir seçenek.",
+        "2": "Piton Eskişehir merkezli; bu da hem hızlı iletişim hem gerektiğinde yerinde bir görüşme imkânı demek. Süreç yine de varsayılan olarak online yürüyor — keşif görüşmesi, tasarım onayı ve içerik teslimi uzaktan yapılıyor, yerinde görüşme yalnızca ihtiyaç duyulduğunda ek bir seçenek.",
         "3": "Sanayi, ihracat veya üretim odaklı bir Eskişehir işletmesi için önerimiz, önce güven veren ve doğru dillerde hazırlanmış bir kurumsal site, ardından teknik SEO ile arama görünürlüğü kurmak. Rekabetin yoğun olduğu sektörlerde bu ikisi birlikte, telefonla gelen talebi de artıran bir bulunabilirlik sağlıyor."
       }
     },
     "bursa": {
       "title": "Bursa Web Tasarım ve Yazılım",
       "metaTitle": "Bursa Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Bursa'daki işletmeler için kurumsal web sitesi ve e-ticaret çözümleri geliştiriyoruz. Bilecik merkezli ekibimiz, komşu ile tamamen uzaktan hızlı hizmet veriyor.",
-      "intro": "Bursa'da henüz tamamladığımız bir portföy projesi yok; işletmelere tamamen uzaktan hizmet veriyoruz — keşif görüşmesinden teslime kadar süreç online yürür. Komşu il Bilecik'teki Ambalaj Cini için kurduğumuz e-ticaret altyapısı ve Eskişehir'deki BT Elevator için yaptığımız çok dilli kurumsal site, Bursa'nın sanayi ve ticaret ağırlıklı yapısına benzer işletmelere nasıl yaklaştığımızı gösteren referanslarımız.",
+      "metaDescription": "Bursa'daki işletmeler için kurumsal web sitesi ve e-ticaret geliştiriyoruz. Komşu il Eskişehir'deki ekibimiz hızlı çalışır, gerektiğinde yüz yüze görüşür.",
+      "intro": "Bursa'da henüz tamamladığımız bir portföy projesi yok; işletmelere uzaktan hizmet veriyoruz — keşif görüşmesinden teslime kadar süreç online yürür, gerektiğinde yüz yüze de görüşülür. Komşu il Bilecik'teki Ambalaj Cini için kurduğumuz e-ticaret altyapısı ve Eskişehir'deki BT Elevator için yaptığımız çok dilli kurumsal site, Bursa'nın sanayi ve ticaret ağırlıklı yapısına benzer işletmelere nasıl yaklaştığımızı gösteren referanslarımız.",
       "bullets": {
         "1": "Kurumsal web sitesi — Bursa'nın sanayi, tekstil ve otomotiv yan sanayi ağırlıklı işletme yapısına uygun, güven veren kurumsal tasarım.",
         "2": "E-ticaret altyapısı — Ambalaj Cini'nde kurduğumuz gibi ödeme entegrasyonu, ürün ve stok yönetimi içeren online satış siteleri.",
@@ -4820,9 +5018,9 @@
         "2": "Online satışa geçmek isteyen ticaret firmaları ödeme ve stok yönetimini nasıl kuracağını bilmediği için adımı erteliyor.",
         "3": "Yerel rakiplerin çoğu SEO'ya hiç yatırım yapmadığından, küçük bir SEO çalışması bile aramalarda öne çıkmak için yeterli olabiliyorken bu fırsat değerlendirilmiyor."
       },
-      "ctaText": "Bursa'daki işletmeniz için web projesini konuşmak üzere bize yazın; süreç tamamen uzaktan işler.",
+      "ctaText": "Bursa'daki işletmeniz için web projesini konuşmak üzere bize yazın; süreç uzaktan işler, gerektiğinde yüz yüze görüşürüz.",
       "detail": {
-        "1": "Bursa için elimizde henüz doğrudan bir referans projesi yok ve bunu olduğu gibi söylüyoruz — ama bu, hizmet veremeyeceğimiz anlamına gelmiyor. Piton zaten uzaktan çalışan bir ajans; merkezimiz komşu il Bilecik'te olduğu için Bursa'daki bir işletmeyle çalışmak, iletişim hızı ve süreç açısından uzak bir şehirle çalışmaktan farklı değil.",
+        "1": "Bursa için elimizde henüz doğrudan bir referans projesi yok ve bunu olduğu gibi söylüyoruz — ama bu, hizmet veremeyeceğimiz anlamına gelmiyor. Piton zaten uzaktan çalışan bir ajans; merkezimiz komşu il Eskişehir'de olduğu için Bursa'daki bir işletmeyle çalışmak, iletişim hızı ve süreç açısından uzak bir şehirle çalışmaktan farklı değil.",
         "2": "Bursa'nın sanayi, tekstil ve otomotiv yan sanayi ağırlıklı yapısına en yakın referanslarımız komşu illerden geliyor: Bilecik'teki Ambalaj Cini için kurduğumuz, ödeme entegrasyonu ve stok yönetimi içeren e-ticaret sitesi; Eskişehir'deki BT Elevator için geliştirdiğimiz çok dilli, teknik SEO odaklı kurumsal site. İkisi de üretim/ticaret ağırlıklı işletmelerin ihtiyacına yakın örnekler.",
         "3": "Bursa'daki bir işletme için önerimiz genelde şu sırayla ilerliyor: önce net ve hızlı yüklenen bir kurumsal site veya e-ticaret altyapısı, ardından yerel SEO ile aranabilirlik. Süreç boyunca tüm görüşmeler online yapılır; bu hem maliyeti hem de proje süresini kısaltan bir çalışma şekli."
       }
@@ -4831,11 +5029,11 @@
       "title": "İstanbul Web Tasarım ve Yazılım",
       "metaTitle": "İstanbul Web Tasarım ve Yazılım | Piton",
       "metaDescription": "İstanbul'daki işletmeler için kurumsal web sitesi, e-ticaret ve özel yazılım geliştiriyoruz. Ekip uzaktan çalışır; görüşme, tasarım ve teslim online yürür.",
-      "intro": "İstanbul'daki işletmenize kurumsal web sitesi, e-ticaret altyapısı veya özel yazılım kurarız. Ofisimiz Bilecik'te olsa da tüm süreç online yürür: kickoff görüşmesi, tasarım onayı, revizyon turları ve teslim uzaktan tamamlanır — İstanbul'un yoğun trafiğinde saha ziyaretine gerek kalmadan proje ilerler ve takvim aksamaz.",
+      "intro": "İstanbul'daki işletmenize kurumsal web sitesi, e-ticaret altyapısı veya özel yazılım kurarız. Eskişehir merkezli olsak da süreç online yürür: kickoff görüşmesi, tasarım onayı, revizyon turları ve teslim uzaktan tamamlanır — İstanbul'un yoğun trafiğinde saha ziyaretine gerek kalmadan proje ilerler ve takvim aksamaz.",
       "bullets": {
         "1": "Kurumsaldan SaaS ürününe kadar geniş yelpazede: holding siteleri, CRM/ERP panelleri ve e-ticaret platformları kurduk.",
         "2": "Next.js ve PostgreSQL ile hazır temanın yetmediği projelerde sıfırdan özel yazılım geliştiriyoruz.",
-        "3": "Görüşmeler, revizyon turları ve teslim tamamen online — İstanbul içi seyahate gerek kalmadan proje ilerler.",
+        "3": "Görüşmeler, revizyon turları ve teslim online — İstanbul içi seyahate gerek kalmadan proje ilerler; gerektiğinde yüz yüze de görüşülür.",
         "4": "SEO ve GEO çalışmasıyla İstanbul'un yüksek rekabetli arama hacminde görünürlük hedefleriz.",
         "5": "Otomasyon ve entegrasyonlarla tekrarlayan operasyonel işleri (stok, sipariş, cari takip) sisteme bağlarız."
       },
@@ -4848,21 +5046,21 @@
       "ctaText": "İstanbul'daki projenizi anlatın, 24 saat içinde somut bir yol haritasıyla dönelim.",
       "detail": {
         "1": "İstanbul, Türkiye'nin en yoğun rekabetli dijital pazarı — kurumsal hizmetten e-ticarete hemen her sektörde onlarca rakip aynı aramada aynı anda yer alıyor. Bu ortamda fark yaratan şey şablon bir site değil, markanın kendi diline, iş modeline ve büyüklüğüne oturan bir dijital yapı kurmak. Nexos Investment için hazır temaların ihtiyacı karşılamadığı yerde Next.js ve PostgreSQL ile sıfırdan geliştirdiğimiz, harita entegrasyonlu ve çok dilli emlak ilan yönetim sistemi; FurCRM ile mobilya üreticilerine kurduğumuz cari, üretim ve bayi takip paneli bu yaklaşımın somut örnekleri: iş süreci şablon üzerinden değil, gerçek operasyonel ihtiyaçtan tasarlanıyor, büyüdükçe genişleyebiliyor ve İstanbul ölçeğindeki bir işletmenin karmaşık süreçlerini tek panelde toplayabiliyor.",
-        "2": "Çalışma şeklimiz İstanbul'daki müşteriler için özellikle pratik: merkez ofisimiz Bilecik'te, ekip tamamen uzaktan çalışıyor. Bu, saha ziyareti beklemeden hızlı ilerleyen bir süreç anlamına geliyor — kickoff görüşmesi, tasarım onayı, revizyon turları ve nihai teslim video görüşme ve yazılı bilgilendirmeyle yürüyor. Arslan Group gibi emlak, finans ve ticareti tek çatıda toplayan çok kollu holding yapıları ve Alp Sigorta gibi hizmet kataloğu geniş kurumsal projelerde bu uzaktan çalışma modeli, İstanbul içi trafik kaybı, randevu koordinasyonu ve saha bekleme süresi olmadan işliyor; taraflar zamanı verimli kullanıyor ve proje ilerleyişi yazılı olarak her aşamada takip edilebiliyor.",
+        "2": "Çalışma şeklimiz İstanbul'daki müşteriler için özellikle pratik: Eskişehir merkezliyiz, ekip uzaktan çalışıyor ve gerektiğinde yüz yüze görüşüyor. Bu, saha ziyareti beklemeden hızlı ilerleyen bir süreç anlamına geliyor — kickoff görüşmesi, tasarım onayı, revizyon turları ve nihai teslim video görüşme ve yazılı bilgilendirmeyle yürüyor. Arslan Group gibi emlak, finans ve ticareti tek çatıda toplayan çok kollu holding yapıları ve Alp Sigorta gibi hizmet kataloğu geniş kurumsal projelerde bu uzaktan çalışma modeli, İstanbul içi trafik kaybı, randevu koordinasyonu ve saha bekleme süresi olmadan işliyor; taraflar zamanı verimli kullanıyor ve proje ilerleyişi yazılı olarak her aşamada takip edilebiliyor.",
         "3": "Sonuç tarafında İstanbul'daki işletmeler için iki şey öne çıkıyor: dijital görünürlük ve operasyonel verim. SEO ve GEO çalışmasıyla yüksek hacimli aramalarda ve yapay zekâ destekli arama araçlarında yer almak bir öncelik; otomasyon ile de stok, sipariş veya cari takibi gibi tekrarlayan işleri sisteme devretmek diğer öncelik. Ambalaj Cini'nde kurduğumuz ödeme entegrasyonlu e-ticaret altyapısı, manuel sipariş takibinin nasıl sistematik ve izlenebilir hale geldiğinin somut bir örneği; benzer bir yapıyı İstanbul'daki işletmenizin ölçeğine, sektörüne ve büyüme hedefine göre uyarlayarak, ölçülebilir sonuçlar veren, raporlanabilir bir sistem olarak kuruyor ve teslim sonrası da destek veriyoruz."
       }
     },
     "kutahya": {
       "title": "Kütahya Web Tasarım ve Yazılım",
       "metaTitle": "Kütahya Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Kütahya'daki imalat, ticaret ve zanaat işletmeleri için kurumsal web sitesi ve SEO hizmeti sunuyoruz. Ekip tamamen uzaktan çalışır, tüm süreç online yürür.",
-      "intro": "Kütahya'daki imalat, ticaret ve zanaat işletmelerine kurumsal web sitesi ve SEO hizmeti sunuyoruz. Ofisimiz Bilecik'te; tüm süreç online yürür, saha ziyareti gerekmez. Kütahya'nın çini ve porselen mirasıyla özdeşleşen ürün kataloğunu, yıllara dayanan sektör tecrübesini yansıtacak şekilde dijitalde doğru sergilemeyi hedefleriz.",
+      "metaDescription": "Kütahya'daki imalat, ticaret ve zanaat işletmeleri için kurumsal web sitesi ve SEO hizmeti sunuyoruz. Süreç online yürür, gerektiğinde yüz yüze görüşülür.",
+      "intro": "Kütahya'daki imalat, ticaret ve zanaat işletmelerine kurumsal web sitesi ve SEO hizmeti sunuyoruz. Eskişehir merkezliyiz; süreç online yürür, saha ziyareti gerekmez; gerektiğinde yüz yüze de görüşülür. Kütahya'nın çini ve porselen mirasıyla özdeşleşen ürün kataloğunu, yıllara dayanan sektör tecrübesini yansıtacak şekilde dijitalde doğru sergilemeyi hedefleriz.",
       "bullets": {
         "1": "Ürün kataloğu ve kurumsal kimlik odaklı web siteleri: imalat ve ticaret firmalarının 25+ yıllık deneyimini dijitale taşıdık.",
         "2": "Çok dilli yapı ile yurt dışına satış yapan üretici ve ihracatçı firmalara uluslararası müşteriye ulaşma imkanı sunarız.",
         "3": "Yerel SEO ile 'Kütahya' ve sektör adını birlikte içeren aramalarda görünürlük kazandırırız.",
         "4": "E-ticaret altyapısıyla ödeme, stok ve sipariş yönetimini tek panelde topluyoruz.",
-        "5": "Tüm süreç uzaktan yürüdüğü için Kütahya dışından hizmet almak proje takvimini uzatmaz."
+        "5": "Süreç uzaktan yürüdüğü için Kütahya dışından hizmet almak proje takvimini uzatmaz."
       },
       "painTitle": "Kütahya'daki imalat ve ticaret işletmelerinin web'de sık karşılaştığı sorunlar",
       "painPoints": {
@@ -4874,14 +5072,14 @@
       "detail": {
         "1": "Kütahya ekonomisinin belkemiğini çini ve porselen üretiminin köklü mirasının yanı sıra bölgedeki imalat ve ticaret firmaları oluşturuyor; bu firmaların çoğu için web sitesi hâlâ bir katalog değil, dolduramadığı bir ilan panosu işlevi görüyor. Oysa Velis LTD için yaptığımız gibi, 25 yılı aşkın sektör tecrübesini ürün kataloğu, çok dilli yapı ve SEO ile birleştiren bir kurumsal site, firmayı yerel bir atölyeden dijitalde bulunabilir, güven veren bir tedarikçiye dönüştürüyor. Kütahya'daki üretici ve toptancı firmalar için de aynı yaklaşımı uyguluyoruz: ürün, üretim kapasitesi ve referansları net, aranabilir ve güncellenebilir bir yapıda sunmak, uzun vadede marka değerini korumak önceliğimiz.",
         "2": "İmalat ve ticaret sektöründe alıcı kararını genellikle fiyat teklifi almadan önce dijitalde araştırarak veriyor; bu noktada Bilecik'teki Ambalaj Cini için kurduğumuz ödeme entegrasyonlu e-ticaret altyapısı örneğinde olduğu gibi, ürün kataloğunu ve sipariş sürecini dijitalleştirmek doğrudan satışa ve stok takibine dönüşüyor. Eskişehir merkezli BT Elevator için yaptığımız çok dilli kurumsal site ve teknik SEO çalışması da bölgesel bir üreticinin dijitalde nasıl kurumsal, aranabilir bir kimlik kazandığının Kütahya'ya coğrafi olarak yakın başka bir örneği; benzer üretim ölçeğindeki firmalar için aynı disiplinle çalışıyor, ihracat hedefleyen firmalarda çok dilli içeriği ve schema işaretlemesini proje başında planlıyoruz.",
-        "3": "Kütahya'daki bir işletme için pratik fark şurada: ofisimiz Bilecik'te olduğu için bölgesel bağlamı ve KOBİ ölçeğindeki işletmelerin bütçe ve zaman kısıtlarını biliyoruz, ama hizmetin tamamı uzaktan yürüyor — görüşme, tasarım onayı, içerik toplama ve teslim online tamamlanır. Yerel SEO çalışmasıyla il adı ve sektör kelimesini birlikte içeren aramalarda görünürlük kazandırmak, projelerimizin merkezinde yer alır; bu, saha ziyareti gerektirmeden, uzaktan yürüyen bir süreçte de ölçülebilir ve kalıcı bir sonuç anlamına gelir. Proje teslim edildikten sonra da içerik güncelleme, yeni ürün ekleme ve teknik destek talepleri aynı uzaktan çalışma disipliniyle devam eder."
+        "3": "Kütahya'daki bir işletme için pratik fark şurada: komşu il Eskişehir'de olduğumuz için bölgesel bağlamı ve KOBİ ölçeğindeki işletmelerin bütçe ve zaman kısıtlarını biliyoruz, ama hizmetin tamamı uzaktan yürüyor — görüşme, tasarım onayı, içerik toplama ve teslim online tamamlanır. Yerel SEO çalışmasıyla il adı ve sektör kelimesini birlikte içeren aramalarda görünürlük kazandırmak, projelerimizin merkezinde yer alır; bu, saha ziyareti gerektirmeden, uzaktan yürüyen bir süreçte de ölçülebilir ve kalıcı bir sonuç anlamına gelir. Proje teslim edildikten sonra da içerik güncelleme, yeni ürün ekleme ve teknik destek talepleri aynı uzaktan çalışma disipliniyle devam eder."
       }
     },
     "antalya": {
       "title": "Antalya Web Tasarım ve Yazılım",
       "metaTitle": "Antalya Web Tasarım ve Yazılım | Piton",
       "metaDescription": "Antalya'daki otel, transfer ve turizm işletmeleri için çok dilli web sitesi ve online rezervasyon çözümleri geliştiriyoruz. Ekip uzaktan çalışır.",
-      "intro": "Antalya'daki otel, transfer ve turizm işletmelerine çok dilli web sitesi ve online rezervasyon altyapısı kuruyoruz. Ofisimiz Bilecik'te; süreç tamamen uzaktan yürür. Turizm sektöründe yabancı misafire kendi dilinde ulaşmak, sezon yoğunluğunda rezervasyonun kaçırılmamasının ve talebin doğru kanaldan, doğru zamanda gelmesinin ilk şartıdır.",
+      "intro": "Antalya'daki otel, transfer ve turizm işletmelerine çok dilli web sitesi ve online rezervasyon altyapısı kuruyoruz. Eskişehir merkezliyiz; süreç uzaktan yürür, gerektiğinde yüz yüze görüşülür. Turizm sektöründe yabancı misafire kendi dilinde ulaşmak, sezon yoğunluğunda rezervasyonun kaçırılmamasının ve talebin doğru kanaldan, doğru zamanda gelmesinin ilk şartıdır.",
       "bullets": {
         "1": "Çok dilli yapı ile İngilizce, Rusça ve diğer dillerde uluslararası misafire doğrudan ulaşırsınız.",
         "2": "Online rezervasyon ve fiyat hesaplama araçlarıyla misafir telefon etmeden talebini iletebilir.",
@@ -4899,20 +5097,20 @@
       "detail": {
         "1": "Antalya, Türkiye'nin turizm merkezi olarak yıl boyu yerli ve özellikle yabancı misafir ağırlıyor; bu misafir profili web sitesinden beklentiyi de kökten değiştiriyor. Sammys Hotel için kurduğumuz oda rezervasyonu ve fotoğraf galerisi odaklı site, misafir deneyimini ilk temastan itibaren sıcak ve davetkâr kılmayı hedefliyordu — çok dilli yapı ve online rezervasyon entegrasyonu ile uluslararası misafire doğrudan, aracısız ulaşan bir yapı kurduk. Antalya'daki otel ve pansiyon işletmeleri için de aynı önceliklerle çalışıyoruz: galeri, oda ve hizmet detayı, rezervasyon akışı net ve hızlı olmalı; misafir siteye girdiği ilk dakikada güven duymalı ve rezervasyona kadar tereddüt etmemeli.",
         "2": "Transfer ve ulaşım tarafında Welcome Pickups ve Jet Transfer Cyprus için geliştirdiğimiz siteler, havalimanı transferi arayan misafirin ihtiyacını doğrudan karşılıyor: online rezervasyon sistemi, rota bilgisi, fiyat hesaplama aracı ve WhatsApp entegrasyonu bir arada çalışıyor. Antalya'nın yoğun havalimanı trafiği ve sezonluk misafir yoğunluğu düşünüldüğünde, bu tür bir sistemin telefon trafiğini azaltıp talebi dijitale taşıması, işletmeye doğrudan operasyonel rahatlık ve daha az kaçan talep sağlıyor; sezon dışında da rezervasyon akışı kesintisiz sürüyor ve şoför ya da resepsiyon ekibi her taleple tek tek telefonda uğraşmak zorunda kalmıyor, zamanını asıl işine ayırabiliyor.",
-        "3": "Görünürlük tarafında turizm sektöründe rekabet mevsimsel ve yoğun; bu yüzden hem klasik SEO hem de yapay zekâ destekli aramalara (GEO) uygun net, yapılandırılmış içerik önemli hale geliyor. Antalya'daki bir otel veya transfer firması için hedefimiz, misafirin arama yaptığı her kanalda — Google, harita uygulaması veya bir AI asistanı — bulunabilir olmak. Hizmet tamamen uzaktan yürüdüğü için sezon öncesi hazırlık süreci, saha ziyareti beklemeden hızlıca ve zamanında ilerliyor; yoğun sezon başlamadan önce site ve rezervasyon altyapısı hazır oluyor, ekip yaz ayı yoğunluğunda tekrar dijital işlerle uğraşmak zorunda kalmıyor ve tüm dikkatini misafir ağırlamaya verebiliyor."
+        "3": "Görünürlük tarafında turizm sektöründe rekabet mevsimsel ve yoğun; bu yüzden hem klasik SEO hem de yapay zekâ destekli aramalara (GEO) uygun net, yapılandırılmış içerik önemli hale geliyor. Antalya'daki bir otel veya transfer firması için hedefimiz, misafirin arama yaptığı her kanalda — Google, harita uygulaması veya bir AI asistanı — bulunabilir olmak. Hizmet uzaktan yürüdüğü için sezon öncesi hazırlık süreci, saha ziyareti beklemeden hızlıca ve zamanında ilerliyor; yoğun sezon başlamadan önce site ve rezervasyon altyapısı hazır oluyor, ekip yaz ayı yoğunluğunda tekrar dijital işlerle uğraşmak zorunda kalmıyor ve tüm dikkatini misafir ağırlamaya verebiliyor."
       }
     },
     "izmit": {
       "title": "İzmit Web Tasarım ve Yazılım",
       "metaTitle": "İzmit Web Tasarım ve Yazılım | Piton",
       "metaDescription": "İzmit ve Kocaeli'deki mühendislik, inşaat ve ticaret firmaları için kurumsal web sitesi ve e-ticaret geliştiriyoruz. Ekip uzaktan çalışır, süreç online yürür.",
-      "intro": "İzmit ve Kocaeli sanayi bölgesindeki mühendislik, inşaat ve ticaret firmalarına kurumsal web sitesi ve e-ticaret altyapısı kuruyoruz. Ofisimiz Bilecik'te; süreç tamamen online yürür. Sanayi bölgesinin B2B ağırlıklı yapısına uygun, referans ve proje portföyünü öne çıkaran, güven veren kurumsal siteler tasarlarız.",
+      "intro": "İzmit ve Kocaeli sanayi bölgesindeki mühendislik, inşaat ve ticaret firmalarına kurumsal web sitesi ve e-ticaret altyapısı kuruyoruz. Eskişehir merkezliyiz; süreç online yürür, gerektiğinde yüz yüze görüşülür. Sanayi bölgesinin B2B ağırlıklı yapısına uygun, referans ve proje portföyünü öne çıkaran, güven veren kurumsal siteler tasarlarız.",
       "bullets": {
         "1": "Mühendislik ve inşaat firmaları için proje portföyü ve referans odaklı kurumsal siteler tasarlarız.",
         "2": "Yapı malzemesi ve sanayi ürünleri satan firmalar için e-ticaret altyapısı kurarız.",
         "3": "Uluslararası ticaret yapan firmalara çok dilli yapı ile global müşteriye ulaşma imkanı sunarız.",
         "4": "Yerel SEO ile 'İzmit' veya 'Kocaeli' ve sektör adını birlikte içeren aramalarda görünürlük kazandırırız.",
-        "5": "Tüm süreç uzaktan yürüdüğü için sanayi bölgesindeki yoğun iş temposunu bölmeden ilerleriz."
+        "5": "Süreç uzaktan yürüdüğü için sanayi bölgesindeki yoğun iş temposunu bölmeden ilerleriz."
       },
       "painTitle": "İzmit'teki sanayi ve ticaret firmalarının web'de sık karşılaştığı sorunlar",
       "painPoints": {
@@ -4924,14 +5122,14 @@
       "detail": {
         "1": "İzmit ve genel olarak Kocaeli, Türkiye'nin önde gelen sanayi bölgelerinden biri; buradaki firmaların büyük kısmı B2B çalışıyor ve karar süreci fiyat kadar geçmiş iş deneyimine ve güvene de dayanıyor. Alert Mühendislik için kurduğumuz proje portföyü ve hizmet detaylı kurumsal site, bu tür bir ihtiyacı nasıl karşıladığımızın bir örneği — tamamlanan işler ve referanslar potansiyel müşteriye ilk temasta somut güven veriyor. EKH Yapı örneğinde olduğu gibi, devam eden ve tamamlanan inşaat projelerinin galerisini ve iletişim formlarını öne çıkaran bir yapı da kurduk; bu yaklaşım sanayi bölgesindeki mühendislik ve müteahhitlik firmaları için doğrudan uygulanabilir bir modeldir.",
         "2": "Ticaret tarafında RNV Trading için geliştirdiğimiz ithalat-ihracat odaklı kurumsal site, çok dilli yapı ve ürün kataloğuyla global iş ortaklarına profesyonel bir imaj sunuyor; İzmit'teki dış ticaret yapan firmalar için de benzer bir çok dilli yapı kurulabilir. Katalog ağırlıklı sanayi ürünlerinde ise Beton Store örneğinde olduğu gibi, ürün yönetimi ve sipariş akışını e-ticaret altyapısına taşımak, teklif sürecini hızlandırıyor, telefon trafiğini azaltıyor ve stok bilgisini güncel tutmayı kolaylaştırıyor; bu da satış ekibinin zamanını mevcut siparişi telefonda takip etmek yerine yeni müşteriye ve yeni ihaleye ayırmasını sağlıyor, elle veri girişinden kaynaklı hataya yer bırakmıyor.",
-        "3": "İzmit'teki bir mühendislik, inşaat veya ticaret firması için hedef, arama yapan potansiyel müşteriye hem yerel hem de sektörel bağlamda ulaşmak — 'İzmit' veya 'Kocaeli' ile sektör adını birlikte içeren aramalarda görünür olmak bunun ilk adımı. Hizmet tamamen uzaktan yürüdüğü için sanayi bölgesindeki yoğun iş temposu proje takvimini hiç etkilemiyor; görüşme, revizyon ve onaylar tamamen online ilerliyor ve firma üretim veya saha işine odaklanmaya devam edebiliyor. Teslim sonrası içerik güncellemesi, yeni tamamlanan proje ekleme, referans güncelleme ve teknik destek talepleri de aynı uzaktan çalışma disipliniyle, düzenli ve yazılı bir takip üzerinden sürdürülüyor."
+        "3": "İzmit'teki bir mühendislik, inşaat veya ticaret firması için hedef, arama yapan potansiyel müşteriye hem yerel hem de sektörel bağlamda ulaşmak — 'İzmit' veya 'Kocaeli' ile sektör adını birlikte içeren aramalarda görünür olmak bunun ilk adımı. Hizmet uzaktan yürüdüğü için sanayi bölgesindeki yoğun iş temposu proje takvimini hiç etkilemiyor; görüşme, revizyon ve onaylar online ilerliyor ve firma üretim veya saha işine odaklanmaya devam edebiliyor. Teslim sonrası içerik güncellemesi, yeni tamamlanan proje ekleme, referans güncelleme ve teknik destek talepleri de aynı uzaktan çalışma disipliniyle, düzenli ve yazılı bir takip üzerinden sürdürülüyor."
       }
     },
     "izmir": {
       "title": "İzmir Web Tasarım ve Yazılım",
       "metaTitle": "İzmir Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "İzmir'deki e-ticaret, gıda ve hizmet işletmeleri için web tasarım, e-ticaret ve SEO çözümleri sunuyoruz. Ekip tamamen uzaktan çalışır, tüm süreç online yürür.",
-      "intro": "İzmir'deki e-ticaret, gıda ve hizmet işletmelerine web tasarım, e-ticaret altyapısı ve SEO hizmeti sunuyoruz. Ofisimiz Bilecik'te; tüm süreç online yürür, saha ziyareti gerekmez. Şehrin çeşitli ekonomik yapısına uygun olarak hem markalaşmayı hem de sipariş ve randevu akışını dijitalleştiren siteler tasarlarız.",
+      "metaDescription": "İzmir'deki e-ticaret, gıda ve hizmet işletmeleri için web tasarım, e-ticaret ve SEO çözümleri sunuyoruz. Süreç online yürür, gerektiğinde yüz yüze görüşülür.",
+      "intro": "İzmir'deki e-ticaret, gıda ve hizmet işletmelerine web tasarım, e-ticaret altyapısı ve SEO hizmeti sunuyoruz. Eskişehir merkezliyiz; süreç online yürür, saha ziyareti gerekmez; gerektiğinde yüz yüze de görüşülür. Şehrin çeşitli ekonomik yapısına uygun olarak hem markalaşmayı hem de sipariş ve randevu akışını dijitalleştiren siteler tasarlarız.",
       "bullets": {
         "1": "Gıda ve perakende işletmeleri için sipariş yönetimi içeren e-ticaret altyapısı kurarız.",
         "2": "Marka kimliğini öne çıkaran şık, mobil öncelikli tasarımlarla müşteri deneyimini güçlendiririz.",
@@ -4949,7 +5147,7 @@
       "detail": {
         "1": "İzmir'in ekonomik yapısı e-ticaretten gıdaya, hizmet sektöründen sağlığa kadar geniş bir yelpazeye yayılıyor; bu çeşitlilik web sitesi ihtiyacını da işletmeden işletmeye farklılaştırıyor. Boon Fresh için kurduğumuz taze gıda ve market teslimat platformu, ürün kataloğu ve sipariş takibini tek yapıda birleştiriyor — İzmir'deki gıda perakendecileri için de benzer, mobil uyumlu ve teslimat süresini net gösteren bir sipariş akışı kurulabilir. Virginia Ice Cream'de ise markanın enerjik ve eğlenceli kimliğini yansıtan görsel bir tasarımla şube bilgisi ve menü kataloğunu öne çıkardık; İzmir'deki F&B markaları için de aynı görsel disiplini ve marka tutarlılığını sitenin her sayfasında uyguluyoruz.",
         "2": "E-ticaret tarafında Ambalaj Cini için geliştirdiğimiz ödeme entegrasyonlu online satış platformu, stok takibi ve ürün yönetimini merkezi bir sisteme taşıyarak manuel süreç kaynaklı hataları büyük ölçüde azaltıyor. Hizmet sektöründe ise Dental Health için tasarladığımız randevu ve hizmet tanıtımı odaklı site, hasta güvenini oluşturan temiz ve net bir dijital kimlik örneği; İzmir'deki klinik, stüdyo veya danışmanlık işletmeleri için de aynı yaklaşım doğrudan geçerli; hizmet açıklaması ve iletişim adımı sitede tek tıkla ulaşılabilir olmalı, randevu formu karmaşık ve uzun olmamalı, güven veren müşteri referansı ve gerçek yorum alanı da hiçbir zaman eksik kalmamalı.",
-        "3": "İzmir'deki bir işletme için hedef, hem yerel aramada hem de kendi sektöründeki rekabette görünür olmak. Yerel SEO ile ilçe veya mahalle bazlı aramalarda kalıcı görünürlük, Google Ads ile de hızlı sonuç gereken dönemlerde — sezon açılışı, kampanya, yeni ürün lansmanı — anlık görünürlük sağlıyoruz. Hizmet tamamen uzaktan yürüdüğü için İzmir'deki işletmenizle süreç boyunca video görüşme ve yazılı bilgilendirmeyle iletişim kuruyoruz; bu, saha ziyareti beklemeden hızlı ilerleyen ve her aşaması yazılı olarak takip edilebilen bir proje takvimi anlamına geliyor, teslim sonrasında da destek talepleri her zaman aynı özenli ve şeffaf disiplinle sürüyor."
+        "3": "İzmir'deki bir işletme için hedef, hem yerel aramada hem de kendi sektöründeki rekabette görünür olmak. Yerel SEO ile ilçe veya mahalle bazlı aramalarda kalıcı görünürlük, Google Ads ile de hızlı sonuç gereken dönemlerde — sezon açılışı, kampanya, yeni ürün lansmanı — anlık görünürlük sağlıyoruz. Hizmet uzaktan yürüdüğü için İzmir'deki işletmenizle süreç boyunca video görüşme ve yazılı bilgilendirmeyle iletişim kuruyoruz; bu, saha ziyareti beklemeden hızlı ilerleyen ve her aşaması yazılı olarak takip edilebilen bir proje takvimi anlamına geliyor, teslim sonrasında da destek talepleri her zaman aynı özenli ve şeffaf disiplinle sürüyor."
       }
     }
   },
@@ -5355,10 +5553,10 @@
       "ctaText": "Lead'leriniz Excel'de kaybolmasın — emlak CRM ihtiyacınızı konuşalım."
     },
     "construction-erp": {
-      "title": "İnşaat Firmaları için ERP",
-      "metaTitle": "İnşaat Firmaları için ERP | Piton",
-      "metaDescription": "İnşaat firmaları için proje, taşeron, hakediş ve malzeme takibini tek panelde birleştiren özel ERP sistemleri geliştiriyoruz; kapsamı iş akışınıza göre kurarız.",
-      "intro": "İnşaat ERP'si, bir firmanın hangi projede hangi taşeronun çalıştığını, ilerleme yüzdesine göre kesilen hakedişi ve şantiyeye giden malzemeyi tek sistemden görmesini sağlar. Bu ölçekte inşaat sektöründe henüz bir projemiz yok; FurCRM'de kurduğumuz üretim/bayi takibini ve Ambalaj Cini'nin stok/muhasebe altyapısını inşaat iş akışına uyarlayarak kuruyoruz.",
+      "title": "İnşaat ERP Programı: Hakediş, Taşeron ve Şantiye Takibi",
+      "metaTitle": "İnşaat ERP Programı: Hakediş ve Taşeron Takibi | Piton",
+      "metaDescription": "İnşaat firmalarına özel ERP programı: proje, taşeron, hakediş ve şantiye malzeme takibi tek panelde. Kapsamı iş akışınıza göre birlikte kurarız.",
+      "intro": "İnşaat ERP programı, bir firmanın hangi projede hangi taşeronun çalıştığını, ilerleme yüzdesine göre kesilen hakedişi ve şantiyeye giden malzemeyi tek sistemden görmesini sağlar. Bu ölçekte inşaat sektöründe henüz bir projemiz yok; FurCRM'de kurduğumuz üretim/bayi takibini ve Ambalaj Cini'nin stok/muhasebe altyapısını inşaat iş akışına uyarlayarak kuruyoruz.",
       "bullets": {
         "1": "Proje bazlı görünüm — her şantiye, bütçesi, ilerlemesi ve atanan taşeronlarıyla ayrı bir kayıt olarak izlenir.",
         "2": "Taşeron yönetimi — hangi taşeronun hangi işi, hangi bedelle üstlendiği ve ne kadarının ödendiği tek ekranda.",
@@ -5805,7 +6003,7 @@
       "about": "Hakkımızda",
       "services": "Hizmetler",
       "projects": "Projeler",
-      "process": "Süreç",
+      "blog": "Blog",
       "contact": "İletişim",
       "menu": "Menü",
       "menuToggle": "Menüyü aç/kapat",
@@ -5911,6 +6109,7 @@
       "emblemAlt": "Piton işareti",
       "copyTip": "E-posta adresini kopyala",
       "copyAria": "E-posta adresini kopyala: {email}",
+      "call": "Telefon edin",
       "tagline": "Tasarım, kod ve yapay zekâ ile dijital stüdyo."
     },
     "rt": {

@@ -141,6 +141,39 @@ export function organizationJsonLd(): JsonLdObject {
     url: SITE_URL,
     logo: SITE.logo,
     email: SITE.email,
+    // GEO: yapay zeka yanitlari "kim, nerede, kime, ne" sorularini bu dugumden okur.
+    // Her alan sitede zaten yazan bilgiyle ayni olmali (SSS where-are-you-located,
+    // north-cyprus; bolge sayfalari). Adres il/ilce duzeyinde: ofis iddiasi yok.
+    description:
+      'Independent digital studio founded in 2021 and based in Eskişehir, Turkey. Builds websites, e-commerce stores, custom web applications and automation for businesses in North Cyprus (TRNC) and Turkey. Works remotely, with in-person meetings available in Turkey and North Cyprus.',
+    foundingDate: '2021',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Eskişehir',
+      addressCountry: 'TR',
+    },
+    areaServed: [
+      { '@type': 'Country', name: 'Türkiye' },
+      { '@type': 'Place', name: 'Northern Cyprus (TRNC)' },
+    ],
+    knowsAbout: [
+      'Web design',
+      'Web development',
+      'E-commerce',
+      'Custom software',
+      'ERP',
+      'Process automation',
+      'AI integration',
+      'SEO',
+      'Generative engine optimization',
+      'Next.js',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: SITE.email,
+      availableLanguage: ['tr', 'en', 'ru'],
+    },
     sameAs: [...SITE.social],
   };
 }

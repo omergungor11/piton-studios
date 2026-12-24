@@ -2,7 +2,7 @@
  * Sektorel landing sayfalarinin veri katmani.
  *
  * Metinler burada DEGIL — `messages/*.json` icindeki `sectorItems.{slug}` altinda durur
- * (anahtar sozlesmesi: title, metaTitle, metaDescription, intro, bullets.1..5,
+ * (anahtar sozlesmesi: short (hub semasindaki kisa ad), title, metaTitle, metaDescription, intro, bullets.1..5,
  * painTitle, painPoints.1..3, ctaText). Bu dosya yalnizca yapiyi tutar:
  * hangi sektor hangi projelere, hizmetlere, SSS sorularina ve blog yazilarina baglanir.
  */
@@ -53,7 +53,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "finance",
     icon: "◈",
-    workSlugs: ["halas-exchange", "arslan-coin-center", "holly-trader", "odeme-takip-botu"],
+    workSlugs: ["halas-exchange", "arslan-coin-center", "tradeium", "holly-trader", "odeme-takip-botu"],
     serviceSlugs: ["web-design", "web-app", "automation", "data-engineering", "whatsapp-chatbot", "seo-geo"],
     faqIds: ["kvkk-gdpr", "data-storage-location", "tech-stack", "website-cost", "automation-tools"],
     blogSlugs: ["ai-automation-roi", "website-cost"],
@@ -129,6 +129,54 @@ export const SECTORS: Sector[] = [
     serviceSlugs: ["web-design", "whatsapp-chatbot", "automation", "seo-geo", "meta-ads", "google-ads"],
     faqIds: ["website-cost", "mobile-responsive", "chatbot-on-site", "automation-tools", "seo-included"],
     blogSlugs: ["website-cost", "fast-website", "google-ads-vs-seo"],
+  },
+  {
+    slug: "insurance",
+    icon: "☂",
+    workSlugs: ["alp-sigorta"],
+    serviceSlugs: ["web-design", "whatsapp-chatbot", "automation", "erp-crm", "seo-geo"],
+    faqIds: ["kvkk-gdpr", "website-cost", "chatbot-on-site", "automation-tools", "data-storage-location"],
+    blogSlugs: ["website-cost", "ai-automation-roi", "whatsapp-business-api"],
+  },
+  {
+    slug: "logistics",
+    icon: "⇄",
+    workSlugs: ["dolmus-kontrol"],
+    serviceSlugs: ["automation", "data-engineering", "custom-software", "web-app", "web-design"],
+    faqIds: ["automation-tools", "ai-roi", "tech-stack", "project-timeline", "data-storage-location"],
+    blogSlugs: ["ai-automation-roi", "erp-vs-excel", "project-process"],
+  },
+  {
+    slug: "service-companies",
+    icon: "✦",
+    workSlugs: ["all-pro-cyprus"],
+    serviceSlugs: ["web-design", "whatsapp-chatbot", "automation", "seo-geo", "google-ads"],
+    faqIds: ["website-cost", "small-projects", "chatbot-on-site", "google-ads-vs-seo", "seo-timeline"],
+    blogSlugs: ["website-cost", "google-ads-vs-seo", "whatsapp-business-api"],
+  },
+  {
+    slug: "media",
+    icon: "▶",
+    workSlugs: ["radyo-juke", "marisland"],
+    serviceSlugs: ["web-app", "web-design", "seo-geo", "maintenance-support"],
+    faqIds: ["performance", "mobile-responsive", "hosting-and-deployment", "website-cost", "after-launch-support"],
+    blogSlugs: ["fast-website", "pwa-vs-native-app", "website-cost"],
+  },
+  {
+    slug: "car-rental",
+    icon: "⚿",
+    workSlugs: [],
+    serviceSlugs: ["web-app", "web-design", "whatsapp-chatbot", "google-ads", "seo-geo"],
+    faqIds: ["website-cost", "multilingual", "payment-integration", "google-ads-vs-seo", "mobile-responsive"],
+    blogSlugs: ["multilingual-site", "google-ads-vs-seo", "website-cost"],
+  },
+  {
+    slug: "law",
+    icon: "§",
+    workSlugs: [],
+    serviceSlugs: ["web-design", "custom-software", "automation", "maintenance-support"],
+    faqIds: ["kvkk-gdpr", "data-storage-location", "contract-and-nda", "cms-and-editing", "after-launch-support"],
+    blogSlugs: ["website-maintenance", "accessible-web-design-forms", "project-process"],
   },
 ];
 

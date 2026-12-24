@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Marka · İşaret (yazısız): sade, krom, pullu</title>
+<style>
+  /* HTTP ister (kök: kit-v2), render.mjs ile açılır. Zemin ızgarada satirlar.html'den gelir. */
+  html, body { margin: 0; background: transparent; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; }
+  .k { position: absolute; top: 0; width: 1080px; height: 1350px; }
+  img { position: absolute; display: block; }
+</style></head>
+<body><div class="stage" data-id="isaret"></div>
+<script type="module">
+  // Üç hâl aynı yükseklikte ve ortada: görünen alan (alpha kutusu) ölçülüp hizalanır.
+  const H = 1010, SRC = ["/__logo/svg/piton-kangal-p-beyaz.svg", "/aday/marka-c/gorsel/isaret-krom-on.png", "/aday/marka-c/gorsel/isaret-pullu.png"];
+  const stage = document.querySelector(".stage");
+  for (const [n, src] of SRC.entries()) {
+    const im = new Image(); im.src = src; await im.decode();
+    const N = 900, c = Object.assign(document.createElement("canvas"), { width: N, height: N }), x = c.getContext("2d");
+    x.drawImage(im, 0, 0, N, N);
+    const a = x.getImageData(0, 0, N, N).data; let l = N, t = N, r = 0, b = 0;
+    for (let i = 3, p = 0; i < a.length; i += 4, p++) if (a[i] > 20) { const X = p % N, Y = (p / N) | 0; l = Math.min(l, X); r = Math.max(r, X); t = Math.min(t, Y); b = Math.max(b, Y); }
+    const s = H / (b - t) , k = document.createElement("div"); k.className = "k"; k.style.left = n * 1080 + "px";
+    im.style.cssText = `width:${N * s}px;height:${N * s}px;left:${540 - (l + r) / 2 * s}px;top:${675 - (t + b) / 2 * s}px`;
+    k.append(im); stage.append(k);
+  }
+  document.body.dataset.ready = 1;
+</script></body></html>

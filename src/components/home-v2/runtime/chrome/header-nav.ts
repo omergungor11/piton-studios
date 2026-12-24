@@ -5,6 +5,7 @@
  */
 /* eslint-disable */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
+import { qsaCached } from "@/components/home-v2/runtime/core/dom";
 import { LETTER_ROLL_MS, LETTER_ROLL_STAGGER_MS, splitLetterRoll } from "@/components/home-v2/runtime/chrome/letter-roll";
 
 const MENU_MODE_QUERY = "(max-width: 1023px)"; // bundle `n7`
@@ -12,6 +13,7 @@ const COMPACT_SELECTOR = "[data-nav-compact]"; // bundle `i7`
 const FOLD_STEP_MS = 70; // bundle `s7`
 const COLLAPSE_HOLD_MS = 350; // bundle `r7`
 const HOT_ZONE_PX = 24; // bundle `Dm`
+const GHOST_CLICK_MS = 600; // sonradan eklendi: aşağıdaki tıklama korumasına bak
 /** bundle `kb` */
 const rollMs = (el) => LETTER_ROLL_MS + Math.max(0, el.querySelectorAll(".letter-roll__char").length - 1) * LETTER_ROLL_STAGGER_MS;
 
@@ -30,6 +32,7 @@ export function initHeaderNav() {
   let revealed = false; // `l`
   let hideTimer = 0; // `c`
   let foldTimer = 0; // `u`
+  let revealedAt = -Infinity;
 
   /** `h` */
   const setCollapsed = (collapsed, animate) => {
@@ -60,13 +63,14 @@ export function initHeaderNav() {
   /** `d` */
   const sync = (animate = true) => {
     if (mq.matches) {
-      html.classList.add("menu-mode");
-      html.classList.remove("nav-collapsed");
+      // add() sınıf zaten varken de öznitelik kaydı üretir (aşağıdaki MutationObserver boşuna çalışır).
+      if (!html.classList.contains("menu-mode")) html.classList.add("menu-mode");
+      if (html.classList.contains("nav-collapsed")) html.classList.remove("nav-collapsed");
       return;
     }
-    html.classList.remove("menu-mode");
+    if (html.classList.contains("menu-mode")) html.classList.remove("menu-mode");
     const bottom = list.getBoundingClientRect().bottom;
-    overCompact = [...document.querySelectorAll(COMPACT_SELECTOR)].some((el) => {
+    overCompact = qsaCached(COMPACT_SELECTOR).some((el) => {
       const r = el.getBoundingClientRect();
       return r.height > 0 && r.top < bottom && r.bottom > 0;
     });
@@ -77,6 +81,7 @@ export function initHeaderNav() {
     clearTimeout(hideTimer);
     if (!revealed) {
       revealed = true;
+      revealedAt = performance.now();
       sync();
     }
   };
@@ -112,6 +117,18 @@ export function initHeaderNav() {
   toggle.addEventListener("click", () => {
     if (!mq.matches) reveal();
   });
+  // Fare düğmeye gelince menü açılır ve ilk link düğmenin yerine geçer: "Menü"ye basan kişi o linke gitmesin.
+  list.addEventListener(
+    "click",
+    (event) => {
+      if (mq.matches || event.detail === 0 || performance.now() - revealedAt > GHOST_CLICK_MS) return;
+      const r = toggle.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) return;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    true,
+  );
   document.addEventListener("pointerdown", (event) => {
     if (revealed && !mq.matches && !toggle.contains(event.target) && !list.contains(event.target)) {
       revealed = false;

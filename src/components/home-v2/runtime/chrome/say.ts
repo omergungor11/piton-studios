@@ -6,6 +6,7 @@
 /* eslint-disable */
 import { t as rt } from "@/components/home-v2/runtime/core/strings";
 import { qsaCached as Si } from "@/components/home-v2/runtime/core/dom";
+import { frameScrollY } from "@/components/home-v2/runtime/core/frame";
 import { AwkCursor } from "@/components/home-v2/runtime/chrome/cursor";
 
 const Lk = 10,
@@ -216,8 +217,9 @@ export class AwkSay {
       const r = performance.now(),
         o = (r - t) / 1e3;
       if (o <= 0) return;
-      const a = Math.abs(window.scrollY - e) / o;
-      if (((e = window.scrollY), (t = r), (n += (a - n) * Math.min(1, o * 12)), n < Nk)) return;
+      const y = frameScrollY(),
+        a = Math.abs(y - e) / o;
+      if (((e = y), (t = r), (n += (a - n) * Math.min(1, o * 12)), n < Nk)) return;
       const l = window.innerHeight / 2;
       Si("[data-speed-say]").forEach((c) => {
         const u = c.getBoundingClientRect();

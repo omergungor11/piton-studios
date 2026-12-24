@@ -35,6 +35,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
+import { isLowPower } from "@/components/home-v2/runtime/core/frame";
 import { getRenderer, onFrame, precompile, rectInCanvas } from "@/components/home-v2/runtime/gl/scene";
 import { loadGlbModel } from "@/components/home-v2/runtime/gl/triangle-grid";
 import { ModelReveal, easeInOutQuad } from "@/components/home-v2/runtime/gl/view-helpers";
@@ -108,6 +109,9 @@ export class ChromeScene extends Scene {
   }
 }
 
+/** PMREM küp kenarı: 1024 yaklaşık 100 MB doku demek, telefonda 256. Kullanan: visuals/footer-emblem */
+export const CHROME_ENV_SIZE = isLowPower ? 256 : 1024;
+
 /** bundle `au` */
 function emissive(s) {
   return new MeshLambertMaterial({ color: 0, emissive: 16777215, emissiveIntensity: s });
@@ -160,7 +164,7 @@ function initChromeTextElement(s) {
     (t.setClearColor(0, 0),
       (t.outputColorSpace = SRGBColorSpace),
       (t.toneMapping = ACESFilmicToneMapping),
-      t.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)),
+      t.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 1.5 : 2)),
       s.append(i));
   }
   const r = new PerspectiveCamera(31, 1, 0.1, 100);
@@ -170,7 +174,7 @@ function initChromeTextElement(s) {
     l = new ChromeScene(),
     c = new Mesh(new BoxGeometry(7, 0.08, 5), new MeshBasicMaterial({ color: new Color(2, 2, 2), toneMapped: !1 }));
   (c.position.set(0, 7, 1), l.add(c));
-  const u = a.fromScene(l, 0.009, 0.1, 100, { size: 1024 });
+  const u = a.fromScene(l, 0.009, 0.1, 100, { size: CHROME_ENV_SIZE });
   (l.dispose(), a.dispose());
   const h = new MeshPhysicalMaterial({ color: 13619666, roughness: 0, metalness: 1, envMap: u.texture, envMapIntensity: 1, transparent: !0 }),
     d = new ModelReveal(h),
@@ -221,7 +225,7 @@ function initChromeTextElement(s) {
     },
     X = (ue) => {
       var J;
-      if ((me(), isReducedMotion() || d.reveal < 1)) return;
+      if (isReducedMotion() || d.reveal < 1) return;
       const q = j(G(ue));
       if (!q) return;
       const $ = G(ue);
@@ -253,12 +257,6 @@ function initChromeTextElement(s) {
       }));
   };
   window.addEventListener("deviceorientation", oe);
-  let ve = !1;
-  function me() {
-    ve ||
-      typeof (typeof DeviceOrientationEvent == "undefined" ? void 0 : DeviceOrientationEvent.requestPermission) != "function" ||
-      ((ve = !0), DeviceOrientationEvent.requestPermission().catch(() => {}));
-  }
   const qe = () => {
       const ue = s.clientWidth,
         q = s.clientHeight;
@@ -310,9 +308,9 @@ function initChromeTextElement(s) {
     we = n
       ? onFrame({
           area: () => {
-            if (!w || !p.length || !s.isConnected || ((Q = he(s)), Q <= 0)) return null;
+            if (!w || !p.length || !s.isConnected) return null;
             const ue = rectInCanvas(s);
-            return ue.y + ue.h > 0 && ue.y < window.innerHeight ? ue : null;
+            return ue.y + ue.h > 0 && ue.y < window.innerHeight && ((Q = he(s)), Q > 0) ? ue : null;
           },
           draw: (ue, q) => {
             d.uniforms.uOrigin.value.set(q.x, q.y);

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Aday crm-a v2 · CRM / ERP · gerçekçi ürün ekranları</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<link rel="stylesheet" href="/satir-02/cihaz.css">
+<style>
+  body { display: block; padding: 0; margin: 0; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #060607; }
+  /* satıra özgü ışık: bakır/amber sıcaklık solda ve ortada, soğuk petrol yeşili sağda; kareler arası dikiş yok */
+  .stage .lights { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 1200px 900px at 380px 1180px, rgba(214,120,40,.36), transparent 70%),
+      radial-gradient(ellipse 1500px 900px at 1620px 420px, rgba(220,140,60,.22), transparent 70%),
+      radial-gradient(ellipse 1400px 1000px at 2650px 560px, rgba(24,150,140,.24), transparent 70%),
+      radial-gradient(ellipse 1800px 500px at 1620px 1350px, rgba(160,70,30,.22), transparent 70%); }
+  .stage .grid { position: absolute; inset: 0; opacity: .5;
+    background-image: linear-gradient(rgba(244,242,238,.035) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(244,242,238,.035) 1.5px, transparent 1.5px);
+    background-size: 90px 90px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 55% 45%, #000, transparent 85%); mask-image: radial-gradient(ellipse 60% 70% at 55% 45%, #000, transparent 85%); }
+  .stage .ruled { position: absolute; left: 0; top: 640px; width: 1080px; height: 710px; opacity: .9;
+    background-image: linear-gradient(rgba(232,170,100,.15) 2px, transparent 2px); background-size: 100% 62px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 55%, #000); mask-image: linear-gradient(180deg, transparent, #000 55%, #000); }
+  .stage .ruled::after { content: ""; position: absolute; left: 118px; top: 0; bottom: 0; width: 2px; background: rgba(196,32,47,.38); }
+  .stage .post { position: absolute; top: 0; background: none; }
+  .t1 { left: 0; } .t2 { left: 1080px; } .t3 { left: 2160px; }
+  .post .copy { position: absolute; left: var(--x); right: var(--x); z-index: 6; }
+
+  /* kapak */
+  .lead .big { font: 300 108px/1.0 Outfit; letter-spacing: -0.05em; }
+  .lead .copy { top: 250px; }
+  .lead .copy p { margin-top: 44px; max-width: 25ch; font: 400 36px/1.38 Inter; color: var(--ink-2); }
+  .lead .rule { position: absolute; left: var(--x); top: 196px; display: flex; align-items: center; gap: 14px; font: 400 24px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .lead .rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .lead .next { position: absolute; left: var(--x); bottom: var(--bottom); display: flex; align-items: center; gap: 22px; font: 400 30px/1 Outfit; letter-spacing: -0.01em; }
+  .lead .next svg { width: 150px; height: 24px; }
+
+  /* görsel kareler: başlık kutusu */
+  .post:not(.lead) .copy { left: calc(var(--x) - 36px); right: auto; bottom: var(--bottom); max-width: calc(100% - 2 * var(--x) + 72px); padding: 30px 38px 34px; border-radius: 30px; background: rgba(16,16,18,.5);
+    -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); white-space: nowrap; }
+  .post:not(.lead) .copy h2 { font: 300 64px/1.02 Outfit; letter-spacing: -0.04em; }
+
+  .col { position: absolute; left: 584px; top: 130px; width: 424px; height: 980px; z-index: 4; display: flex; flex-direction: column; justify-content: space-between; }
+  .col .gl { position: relative; }
+  .col .gl .li { height: 74px; }
+  /* yüzen cam kartlar */
+  .gl { position: absolute; z-index: 4; border-radius: 30px; padding: 28px 34px 30px; background: rgba(18,18,20,.66);
+    -webkit-backdrop-filter: blur(28px) saturate(1.3); backdrop-filter: blur(28px) saturate(1.3);
+    border: 1.5px solid rgba(244,242,238,.16); box-shadow: 0 1.5px 0 rgba(255,255,255,.07) inset, 0 40px 90px rgba(0,0,0,.6); }
+  .gl small { display: flex; align-items: center; gap: 12px; font: 400 26px/1 Outfit; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .gl small::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--dot, #e8a13a); }
+  .gl .n { display: block; margin-top: 16px; font: 300 88px/1 Outfit; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gl .n i { font-style: normal; font-size: 52px; color: var(--ink-2); margin-right: 6px; letter-spacing: -0.02em; }
+  .gl .s { display: block; margin-top: 12px; font: 400 27px/1.25 Inter; color: var(--ink-2); }
+  .gl .li { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; border-top: 1.5px solid rgba(244,242,238,.1); font: 400 27px/1 Outfit; letter-spacing: -0.01em; white-space: nowrap; }
+  .gl .li:first-of-type { margin-top: 20px; }
+  .gl .li b { font: 500 27px/1 Outfit; font-variant-numeric: tabular-nums; color: #ff8d7a; }
+  .gl .li em { font-style: normal; color: var(--ink-2); font: 400 24px/1 Inter; }
+
+  /* ── MacBook ekranı: gerçek HTML (mantıksal 760×471, ölçek 1.276; en küçük yazı 21 → ~26,5 px) ── */
+  .macbook .lid > .scr { position: absolute; left: 8.960%; top: 3.712%; width: 82.178%; height: 74.891%; overflow: hidden; background: #f4f5f7;
+    clip-path: polygon(.542% 0, 99.398% 0, 100% 100%, 0 100%); }
+  .macbook .lid > .scr > .ui { position: absolute; left: 0; top: 0; width: 657px; height: 407px; transform-origin: 0 0; transform: scale(var(--k)); }
+  .ui, .ui * { box-sizing: border-box; margin: 0; padding: 0; }
+  .ui { font: 400 21px/1.25 Inter; color: #111827; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+  .ui svg { stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ui .tb { position: absolute; left: 0; right: 0; top: 0; height: 48px; background: #fff; border-bottom: 1px solid #e6e8ec; display: flex; align-items: center; gap: 12px; padding: 0 18px; }
+  .ui .logo { width: 32px; height: 32px; border-radius: 9px; background: #0f766e; color: #fff; display: grid; place-items: center; font: 700 17px Outfit; }
+  .ui .tb b { font: 600 22px Outfit; letter-spacing: -0.01em; }
+  .ui .tb .r { margin-left: auto; display: flex; align-items: center; gap: 10px; font: 500 21px Inter; color: #6b7280; }
+  .ui .av { width: 34px; height: 34px; border-radius: 50%; background: #fde2c4; color: #9a4a08; display: grid; place-items: center; font: 600 14px Inter; }
+  .ui .sb { position: absolute; left: 0; top: 48px; bottom: 0; width: 62px; background: #fff; border-right: 1px solid #e6e8ec; padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .ui .sb a { position: relative; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #6b7280; }
+  .ui .sb a svg { width: 26px; height: 26px; }
+  .ui .sb a.on { background: #e6f4f1; color: #0f766e; }
+  .ui .sb a em { position: absolute; right: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #dc2626; border: 2px solid #fff; }
+  .ui .mn { position: absolute; left: 62px; right: 0; top: 48px; bottom: 0; padding: 10px 20px 0; }
+  .ui .hd { display: flex; align-items: center; height: 40px; }
+  .ui .hd h3 { font: 600 38px Outfit; letter-spacing: -0.03em; }
+  .ui .hd .bt { margin-left: auto; height: 40px; padding: 0 16px; border-radius: 11px; background: #0f766e; color: #fff; display: flex; align-items: center; gap: 8px; font: 600 21px Inter; }
+  .ui .hd .bt svg { width: 20px; height: 20px; stroke-width: 2.4; }
+  .ui .st { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 10px; }
+  .ui .cd { background: #fff; border: 1px solid #e6e8ec; border-radius: 14px; }
+  .ui .st .cd { height: 122px; padding: 11px 14px; }
+  .ui .st .cd small { font: 500 21px Inter; color: #6b7280; }
+  .ui .st .cd b { display: block; margin-top: 4px; font: 600 44px/1.05 Outfit; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .ui .st .cd p { font: 500 21px Inter; color: #6b7280; margin-top: 2px; }
+  .ui .tbl { margin-top: 10px; padding: 2px 14px 0; overflow: hidden; height: 150px; }
+  .ui .rw { display: flex; align-items: center; height: 48px; border-bottom: 1px solid #eef0f3; gap: 12px; font: 600 23px Inter; white-space: nowrap; }
+  .ui .rw:last-child { border-bottom: 0; }
+  .ui .rw .am { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .ui .ch { display: inline-block; font: 600 20.8px Inter; padding: 4px 8px; border-radius: 99px; width: 150px; text-align: center; }
+  .ui .ch.a { background: #fef3c7; color: #92400e; } .ui .ch.b { background: #dbeafe; color: #1d4ed8; } .ui .ch.g { background: #dcfce7; color: #15803d; }
+
+  .macbook.bigmac { font-size: 10.1px; position: absolute; left: 35px; top: 150px; z-index: 2; }
+  .macbook.bigmac .lid { --k: 1.2634; }
+
+  /* ── iPhone ekranı: gerçek HTML (mantıksal 390×843, ölçek 1.1975; en küçük yazı 22 → ~26 px) ── */
+  .iphone > .scr { position: absolute; left: 3.537%; top: 1.158%; width: 93.403%; height: 97.823%; overflow: hidden; background: #f4f5f7;
+    -webkit-mask: url(/satir-02/mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat; mask: url(/satir-02/mockup/iphone-ekran-maske.png) 53.62% 53.19% / 107.062% 102.225% no-repeat; }
+  .iphone > .scr > .ui { position: absolute; left: 0; top: 0; width: 370px; height: 801px; transform-origin: 0 0; transform: scale(var(--k)); background: #f4f5f7; font-size: 22px; }
+  .ph .sbar { height: 44px; padding: 16px 30px 0; font: 600 17px Inter; }
+  .ph .nav { height: 44px; display: flex; align-items: center; padding: 0 16px; gap: 4px; color: #0f766e; font: 500 22px Inter; }
+  .ph .nav svg { width: 22px; height: 22px; }
+  .ph .who { margin: 6px 14px 0; padding: 16px; background: #fff; border: 1px solid #e6e8ec; border-radius: 18px; }
+  .ph .who .id { display: flex; align-items: center; gap: 12px; }
+  .ph .who .id .p { width: 52px; height: 52px; border-radius: 50%; background: #fde2c4; color: #9a4a08; display: grid; place-items: center; font: 600 19px Outfit; flex: none; }
+  .ph .who .id b { display: block; font: 600 25px/1.1 Outfit; letter-spacing: -0.02em; } .ph .who .id span { font: 500 22px Inter; color: #6b7280; }
+  .ph .bal { margin-top: 14px; padding: 14px 16px 16px; border-radius: 14px; background: #fef2f2; border: 1px solid #fecaca; }
+  .ph .bal small { font: 600 22px Inter; color: #991b1b; }
+  .ph .bal b { display: block; font: 600 66px/1.05 Outfit; letter-spacing: -0.04em; color: #b91c1c; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .ph .bal p { font: 600 22px Inter; color: #b91c1c; margin-top: 4px; }
+  .ph .act { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin: 14px 14px 0; }
+  .ph .act div { height: 58px; border-radius: 14px; background: #fff; border: 1px solid #d9dde3; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 23px Inter; color: #374151; }
+  .ph .act div svg { width: 24px; height: 24px; }
+  .ph .act div.main { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .ph .hh { margin: 18px 18px 2px; font: 600 22px Inter; color: #6b7280; }
+  .ph .hr { display: flex; align-items: center; margin: 0 18px; height: 64px; border-bottom: 1px solid #eceef1; font: 500 22px Inter; gap: 10px; }
+  .ph .hr:last-of-type { border-bottom: 0; }
+  .ph .hr i { width: 12px; height: 12px; border-radius: 50%; background: #e8a13a; flex: none; } .ph .hr i.g { background: #16a34a; }
+  .ph .hr span { color: #6b7280; width: 82px; flex: none; white-space: nowrap; }
+  .ph .hr b { font: 600 22px Inter; }
+  .ph .hr .am { margin-left: auto; font: 600 23px Inter; font-variant-numeric: tabular-nums; } .ph .hr .am.g { color: #15803d; }
+  .ph .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: #fff; border-top: 1px solid #e6e8ec; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; color: #9ca3af; }
+  .ph .tabbar div { position: relative; width: 64px; height: 44px; display: grid; place-items: center; border-radius: 12px; } .ph .tabbar div.on { color: #0f766e; background: #e6f4f1; }
+  .ph .tabbar svg { width: 28px; height: 28px; }
+  .iphone.bigph { position: absolute; z-index: 2; font-size: 4.75px; left: 52px; top: 130px; }
+  .iphone.bigph > .scr { --k: 1.1975; }
+</style>
+</head>
+<body>
+<div class="stage" data-id="crm-a">
+  <div class="lights"></div><div class="grid"></div><div class="ruled"></div>
+
+  <!-- ═══ SOL · kapak ═══ -->
+  <div class="post lead t1" data-id="crm-a-1">
+    <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <span class="rule">Tek program</span>
+    <div class="copy"><h1 class="big">Müşteri, stok ve cari<br><span class="later">ayrı defterlerde mi?</span></h1>
+      <p>Cari, yani alacak-verecek hesabı. Hepsi tek programda dursa, bir müşterinin borcuna tek bakışta ulaşırsınız.</p></div>
+    <div class="next">Kaydırın<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg></div>
+  </div>
+
+  <!-- ═══ ORTA · bilgisayarda tek ekran ═══ -->
+  <div class="post t2" data-id="crm-a-2">
+    <div class="macbook bigmac"><div class="lid">
+      <div class="scr"><div class="ui">
+        <div class="tb"><div class="logo">Ö</div><b>Örnek Mobilya</b><div class="r"><span>22 Aralık</span><div class="av">AK</div></div></div>
+        <div class="sb" id="sb1"></div>
+        <div class="mn">
+          <div class="hd"><h3>Bugün</h3><div class="bt"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sipariş</div></div>
+          <div class="st">
+            <div class="cd"><small>Tahsil edilecek</small><b>₺186.400</b><p>12 müşteriden</p></div>
+            <div class="cd"><small>Bugünkü sipariş</small><b>14</b><p>dünden 3 fazla</p></div>
+          </div>
+          <div class="cd tbl">
+            <div class="rw"><span>Doğu Bayi</span><span class="am">₺24.900</span><span class="ch b">Hazırlanıyor</span></div>
+            <div class="rw"><span>Güneş Bayi</span><span class="am">₺11.350</span><span class="ch a">Yolda</span></div>
+            <div class="rw"><span>Ayşe K.</span><span class="am">₺8.750</span><span class="ch g">Teslim edildi</span></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="gloss"></div>
+    </div></div>
+    <div class="gl" style="left:72px; top:872px; width:456px; --dot:#16a34a"><small>Bugün tahsil edilen</small><span class="n"><i>₺</i>42.750</span><span class="s">5 ödeme kasaya girdi</span></div>
+    <div class="gl" style="left:552px; top:872px; width:456px; --dot:#e8a13a"><small>Azalan stok</small><span class="n">7<i style="margin-left:14px">ürün</i></span><span class="s">Bitmeden uyarı verir</span></div>
+    <div class="copy"><h2>Üç defter yerine <span class="later">tek program.</span></h2></div>
+  </div>
+
+  <!-- ═══ SAĞ · telefonda tek müşteri ═══ -->
+  <div class="post t3" data-id="crm-a-3">
+    <div class="iphone bigph ph"><div class="scr"><div class="ui">
+      <div class="sbar"><span>9:41</span></div>
+      <div class="nav"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Müşteriler</div>
+      <div class="who"><div class="id"><div class="p">ÖD</div><div><b>Örnek Dekor Ltd.</b><span>Bayi · Lefkoşa</span></div></div>
+        <div class="bal"><small>Güncel borç</small><b>₺18.450</b><p>Vadesi 12 gün geçti</p></div></div>
+      <div class="act"><div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg>Ara</div><div class="main"><svg viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M12 5v14M5 12h14"/></svg>Tahsilat al</div></div>
+      <div class="hh">Son hareketler</div>
+      <div class="hr"><i class="g"></i><span>04 Ara</span><b>Tahsilat</b><div class="am g">−₺15.000</div></div>
+      <div class="hr"><i></i><span>27 Kas</span><b>Sipariş</b><div class="am">+₺33.450</div></div>
+      <div class="hr"><i class="g"></i><span>13 Kas</span><b>Tahsilat</b><div class="am g">−₺9.800</div></div>
+      <div class="hr"><i></i><span>02 Kas</span><b>Sipariş</b><div class="am">+₺9.800</div></div>
+      <div class="tabbar"><div><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></div><div class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></div><div><svg viewBox="0 0 24 24"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/></svg></div><div><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16"/></svg></div></div>
+    </div></div><div class="gloss"></div></div>
+    <div class="col"><div class="gl" style="--dot:#ff6b57"><small>Vadesi geçen</small><span class="n"><i>₺</i>63.200</span><span class="s">3 müşteriden</span></div>
+    <div class="gl" style="--dot:#e8a13a"><small>Bugün aranacak</small>
+      <div class="li"><span>Örnek Dekor Ltd.</span><b>₺18.450</b></div>
+      <div class="li"><span>Kuzey Bayi</span><b>₺21.300</b></div>
+      <div class="li"><span>Mert T.</span><b>₺23.450</b></div></div>
+    <div class="gl" style="--dot:#4aa3ff"><small>Vadesi gelmedi</small><span class="n"><i>₺</i>123.200</span><span class="s">9 müşteri, süresi var</span></div></div>
+    <div class="copy"><h2>Borcu ne kadar? <span class="later">Cepten bakın.</span></h2></div>
+  </div>
+</div>
+<script>
+  const IC = {
+    bugun: '<path d="M4 11l8-7 8 7v9H4z"/>', mus: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>', sip: '<path d="M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8"/>',
+    stok: '<path d="M3 9l9-5 9 5v10H3zM8 19v-6h8v6"/>', cari: '<path d="M4 6h16v12H4zM4 10h16M8 15h3"/>', rapor: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+  };
+  const items = [["bugun"], ["mus"], ["sip"], ["stok"], ["cari", 1], ["rapor"]];
+  document.getElementById("sb1").innerHTML = items.map((x, i) => `<a class="${i ? "" : "on"}"><svg viewBox="0 0 24 24">${IC[x[0]]}</svg>${x[1] ? "<em></em>" : ""}</a>`).join("");
+</script>
+</body>
+</html>

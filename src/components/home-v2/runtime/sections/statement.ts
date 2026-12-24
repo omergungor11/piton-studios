@@ -7,14 +7,17 @@
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { ScrollTrigger } from "@/components/home-v2/runtime/core/lib";
 import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
+import { isLowPower } from "@/components/home-v2/runtime/core/frame";
 
 let od = null,
   ox = 0;
 const CL = 10,
   // Yazı bölüm ekrana girerken netleşir (ENTER), sabitlenince hemen okunur; taslakta 2.55 ekran süren sabitleme 1.05'e indi.
   ENTER = 0.6,
-  Ro = { fadeOut: 0.35, after: 0.1, pin: 1.05, pinNarrow: 1.05 },
-  Sb = () => (window.matchMedia("(max-width: 899px)").matches ? Ro.pinNarrow : Ro.pin);
+  // Telefonda daha kısa: gl/scene `TOUCH` ile birlikte ayarlanır.
+  Ro = { fadeOut: 0.35, after: 0.1, pin: 1.05 },
+  RoTouch = { fadeOut: 0.25, after: 0.05, pin: 0.65 },
+  timing = () => (isTouchLayout() ? RoTouch : Ro);
 function LW() {
   return ox;
 }
@@ -24,23 +27,26 @@ function FT() {
   if (s) {
     const t = s.parentElement;
     t && (t.style.overflow = "clip");
+    let shown = "";
     const n = s.offsetHeight,
+      content = s.querySelector(".studio-description__content"),
+      f = s.querySelector(".studio-description__text"),
       i = (a) => {
-        const l = Sb(),
-          h = 1 - Ro.after / l,
-          d = h - Ro.fadeOut / l;
+        const { pin: l, after, fadeOut } = timing(),
+          h = 1 - after / l,
+          d = h - fadeOut / l;
         ox = Math.min(1, Math.max(0, (a - d) / (h - d)));
-        const f = s.querySelector(".studio-description__text");
         if (!f) return;
         if (hv2Root().classList.contains("reduce-motion")) {
-          ((f.style.opacity = "1"), (f.style.filter = "none"));
+          ((shown = ""), (f.style.opacity = "1"), (f.style.filter = "none"));
           return;
         }
-        const arrive = 1 - s.getBoundingClientRect().top / (window.innerHeight * ENTER),
-          p = a <= 0 ? arrive : a > d ? (h - a) / (h - d) : 1,
+        const p = a <= 0 ? 1 - s.getBoundingClientRect().top / (window.innerHeight * ENTER) : a > d ? (h - a) / (h - d) : 1,
           m = Math.min(1, Math.max(0, p)),
-          g = (1 - m) * CL;
-        ((f.style.opacity = m), (f.style.filter = `blur(${g}px)`));
+          // Telefonda blur tam piksellerle değişir: yazı her karede değil, en çok on kez yeniden çizilir.
+          g = isLowPower ? Math.round((1 - m) * CL) : (1 - m) * CL,
+          key = `${m} ${g}`;
+        key !== shown && ((shown = key), (f.style.opacity = m), (f.style.filter = isLowPower && !g ? "none" : `blur(${g}px)`));
       },
       r = (a) => {
         s.dataset.autoscrollStopAt = String(Math.round(a.start + 0.2 * (a.end - a.start)));
@@ -48,9 +54,10 @@ function FT() {
       o = ScrollTrigger.create({
         trigger: s,
         start: "top top",
-        end: () => `+=${n * Sb()}`,
+        end: () => `+=${(isTouchLayout() ? content.offsetHeight : n) * timing().pin}`,
         markers: !1,
-        pin: ".studio-description__content",
+        // Telefonda CSS sticky sabitler (home-v2.css "native-scroll"): kodla sabitleme girişte ve çıkışta zıplıyor.
+        pin: isTouchLayout() ? !1 : content,
         pinSpacing: !0,
         anticipatePin: 1,
         fastScrollEnd: !0,
@@ -61,15 +68,14 @@ function FT() {
     (r(o), (od = () => i(o.progress)), document.addEventListener("awk:motion-change", od), i(o.progress));
   }
   const e = document.querySelector(".pre-footer-spacer");
-  if (e) {
+  if (e && !isTouchLayout()) {
     const t = e.parentElement;
     t && (t.style.overflow = "clip");
     const n = e.offsetHeight;
     ScrollTrigger.create({
       trigger: e,
       start: "top top",
-      // telefonda içi boş bu duraklama yarım: footer'a inerken ölü kaydırma kalmasın (masaüstü n)
-      end: () => `+=${isTouchLayout() ? Math.round(n * 0.45) : n}`,
+      end: () => `+=${n}`,
       markers: !1,
       pin: ".pre-footer-spacer__content",
       pinSpacing: !0,

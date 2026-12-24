@@ -1,0 +1,115 @@
+{
+  "metaTitle": "Konsept Web Siteleri: Sayfadan Çıkmadan Deneyin",
+  "metaDescription": "Piton'un konsept siteleri: 3B sahneler, kaydırdıkça anlatan sayfalar, kısa testler ve oyunlar. Çoğunu bu sayfadan çıkmadan, canlı deneyebilirsiniz.",
+  "label": "Konseptler",
+  "title": "İzlemeyin, deneyin.",
+  "note": "Bunlar müşteri işi değil, bağımsız denemeler. Çoğu gerçek bir siteden yola çıkar.",
+  "run": "Burada çalıştır",
+  "tab": "Siteyi aç",
+  "newTab": "Yeni sekmede aç",
+  "close": "Kapat",
+  "loading": "Yükleniyor",
+  "project": "Projeyi inceleyin",
+  "prev": "Önceki konsept",
+  "next": "Sonraki konsept",
+  "list": "Bütün konseptler",
+  "usesLabel": "Ne işe yarar",
+  "usesTitle": "Hangisi sizin sitenize uyar?",
+  "end": "Beğendiğinizi kendi siteniz için konuşalım.",
+  "uses": {
+    "product": {
+      "title": "Elde çevrilen ürün",
+      "text": "Müşteri ürünü her açıdan görür. Ambalaj, takı ya da makine gibi ayrıntısı önemli ürünlerde fotoğraftan fazlasını anlatır."
+    },
+    "story": {
+      "title": "Kaydırdıkça anlatan sayfa",
+      "text": "Bir binayı, bir tarifi ya da bir süreci adım adım gösterir. Uzun metin okutmadan sırasıyla anlatır."
+    },
+    "quiz": {
+      "title": "Kısa test",
+      "text": "Birkaç soruyla ziyaretçiyi doğru ürüne ya da hizmete götürür. Siz de ne aradığını baştan öğrenirsiniz."
+    },
+    "play": {
+      "title": "Oynanan sahne",
+      "text": "Lansman ve kampanya sayfasında ziyaretçiye yapacak bir şey verir. Baktığı değil, denediği şeyi hatırlar."
+    }
+  },
+  "items": {
+    "marisland": {
+      "try": "Araziyi fırçayla şekillendirin",
+      "what": "Adalar, dokular ve canlılar tamamen kodla üretiliyor"
+    },
+    "grail": {
+      "try": "Bronz baykuşu sürükleyin",
+      "what": "3B kart destesi ve fizikle dağılan istatistikler"
+    },
+    "favori": {
+      "try": "Taşı tutup çevirin",
+      "what": "Kaplandan yüzüğe dönüşen parçacıklar"
+    },
+    "31-for-31": {
+      "try": "Raftan bir kaset seçin",
+      "what": "3B kaset rafı ve VHS oynatıcı"
+    },
+    "daily-food": {
+      "try": "Ambalajı tutup çevirin",
+      "what": "Kaydırmaya bağlı video sahneleri ve 3B ürünler"
+    },
+    "karga": {
+      "try": "Sayfa değiştirin, panjur dönsün",
+      "what": "Panjurlu açılış ve kaydırmaya bağlı fotoğraflar"
+    },
+    "apekon": {
+      "try": "Küreyi sürükleyin",
+      "what": "Sese tepki veren sahne ve rehberli tur"
+    },
+    "3monkeys-bozuyuk": {
+      "try": "Kaydırın, burger katman katman birleşsin",
+      "what": "Gerçek zamanlı duman ve kaydırmaya bağlı sahne"
+    },
+    "coffi": {
+      "try": "Kahve testini çözün",
+      "what": "Kısa test, animasyonlar ve video açılış"
+    },
+    "jefferson": {
+      "try": "Galerileri sürükleyin",
+      "what": "Kaydırdıkça anlatılan bir kariyer"
+    },
+    "horizonte": {
+      "try": "Kaydırın, bina kare kare ilerlesin",
+      "what": "Kaydırmaya bağlı kare dizisi ve etkileşimli genel plan"
+    },
+    "evolve": {
+      "try": "Tanı akışını yanıtlayın",
+      "what": "3B küre ve kaydırmaya bağlı yöntem sahnesi"
+    },
+    "kabizzu": {
+      "try": "Kaydırın, mekândan mekâna geçin",
+      "what": "Katmanlı fotoğraflar ve yatay mekân geçişi"
+    },
+    "cinetic": {
+      "try": "Galeriyi sürükleyin",
+      "what": "Giriş filmi ve kaydırmayla geçen filmler"
+    },
+    "maurice": {
+      "try": "Koi balıklarına dokunun",
+      "what": "Sıvı tipografi ve dalga biçimli müzik oynatıcı"
+    },
+    "futurist": {
+      "try": "Kaydırın, parçacıklar aksın",
+      "what": "Parçacıklı zemin ve bölüm geçişleri"
+    },
+    "neuneu": {
+      "try": "Süreç sahnesinde kaydırın",
+      "what": "Büyük tipografi ve portfolyo sahneleri"
+    },
+    "naiben": {
+      "try": "Kaydırın, başlıklar hareketlensin",
+      "what": "Hareketli tipografi ve video zeminler"
+    },
+    "blue": {
+      "try": "Kaydırın, paneller açılsın",
+      "what": "Kaydırmaya bağlı panel geçişleri"
+    }
+  }
+}

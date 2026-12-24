@@ -30,12 +30,13 @@ import {
   ACESFilmicToneMapping,
 } from "three";
 import { onDomAdded } from "@/components/home-v2/runtime/core/dom";
+import { isLowPower } from "@/components/home-v2/runtime/core/frame";
 import { deferUntilRevealed } from "@/components/home-v2/runtime/core/tasks";
 import { CSS_EASE_IN } from "@/components/home-v2/runtime/core/ease";
 import { getRenderer, onFrame, rectInCanvas, precompile } from "@/components/home-v2/runtime/gl/scene";
 import { loadMarkModel } from "@/components/home-v2/runtime/gl/brand-mark";
 import { ModelReveal } from "@/components/home-v2/runtime/gl/view-helpers";
-import { ChromeScene } from "@/components/home-v2/runtime/visuals/chrome-text";
+import { ChromeScene, CHROME_ENV_SIZE } from "@/components/home-v2/runtime/visuals/chrome-text";
 
 /** bundle `D6` — idle wait before building once the page is revealed. */
 const IDLE_WAIT = 3e3;
@@ -170,12 +171,13 @@ export class AwkFooterEmblem {
             this.slot !== slot ||
             slot.hidden ||
             !this.rig ||
-            (!this.visible && this.entrance <= 0) ||
-            ((this.fade = parseFloat(getComputedStyle(slot).opacity) || 0), this.fade <= 0)
+            (!this.visible && this.entrance <= 0)
           )
             return null;
           const rect = rectInCanvas(slot);
-          return rect.y + rect.h > 0 && rect.y < window.innerHeight ? rect : null;
+          if (rect.y + rect.h <= 0 || rect.y >= window.innerHeight) return null;
+          this.fade = parseFloat(getComputedStyle(slot).opacity) || 0;
+          return this.fade > 0 ? rect : null;
         },
         draw: (gl, origin) => {
           this.effects.uniforms.uOrigin.value.set(origin.x, origin.y);
@@ -197,7 +199,7 @@ export class AwkFooterEmblem {
       renderer.outputColorSpace = SRGBColorSpace;
       renderer.toneMapping = ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 1.5 : 2));
     }
     this.renderer = renderer;
     this.camera = new PerspectiveCamera(31, 1, 0.1, 100);
@@ -208,7 +210,7 @@ export class AwkFooterEmblem {
       softbox = new Mesh(new BoxGeometry(7, 0.08, 5), new MeshBasicMaterial({ color: new Color(2, 2, 2), toneMapped: false }));
     softbox.position.set(0, 7, 1);
     studio.add(softbox);
-    this.studioTarget = pmrem.fromScene(studio, 0.009, 0.1, 100, { size: 1024 });
+    this.studioTarget = pmrem.fromScene(studio, 0.009, 0.1, 100, { size: CHROME_ENV_SIZE });
     studio.dispose();
     pmrem.dispose();
     this.material = new MeshPhysicalMaterial({
@@ -239,20 +241,21 @@ export class AwkFooterEmblem {
     this.last = performance.now();
     this.onPress = (e) => this.press(e);
     window.addEventListener("pointerdown", this.onPress);
-    this.onResize = () => this.resize();
+    let width = window.innerWidth;
+    this.onResize = () => {
+      // iOS adres çubuğu: ölçü genişliğe bağlı, yeri görünürken her karede tick() verir.
+      if (isLowPower && window.innerWidth === width) return;
+      width = window.innerWidth;
+      this.resize();
+    };
     window.addEventListener("resize", this.onResize);
     // The observer can miss the footer when a long jump lands at the page end: re-observe near the bottom.
     this.onScroll = () => {
-      if (
-        this.visible ||
-        this.frame ||
-        this.recheck ||
-        !this.host ||
-        document.documentElement.scrollHeight - window.innerHeight - window.scrollY > window.innerHeight * 2
-      )
-        return;
+      if (this.visible || this.frame || this.recheck || !this.host) return;
+      // Sayfa boyu scroll olayında değil burada okunur: kaydırırken layout'u zorlamasın.
       this.recheck = setTimeout(() => {
         this.recheck = 0;
+        if (document.documentElement.scrollHeight - window.innerHeight - window.scrollY > window.innerHeight * 2) return;
         if (this.host && !this.visible && !this.frame) this.observe(this.host);
       }, 150);
     };
@@ -278,9 +281,13 @@ export class AwkFooterEmblem {
         this.rig.rotation.z = 0.065;
         this.rig.add(model);
         this.scene.add(this.rig);
-        if (this.removeView) precompile(this.scene, this.camera, { toneMapping: ACESFilmicToneMapping });
+        // Derleme bitmeden çizilirse ilk kare onu bekler.
+        return this.removeView && precompile(this.scene, this.camera, { toneMapping: ACESFilmicToneMapping });
+      })
+      .then(() => {
+        if (this.slot !== slot) return;
         slot.hidden = false;
-        host.classList.add("footer__middle--chrome");
+        this.host.classList.add("footer__middle--chrome");
         this.resize();
         this.sync();
       })
@@ -329,15 +336,24 @@ export class AwkFooterEmblem {
     this.sync();
   }
 
+  /** The frame's layout reads, all before its first style write. */
+  measure() {
+    return {
+      image: (this.host.querySelector("img") || this.host).getBoundingClientRect(),
+      rowTop: (this.host.closest(".footer__row") || this.host).getBoundingClientRect().top,
+      toEnd: Math.max(0, document.documentElement.scrollHeight - window.innerHeight - window.scrollY),
+      slot: this.slot.getBoundingClientRect(),
+    };
+  }
+
   /** Sizes and places the fixed slot over the footer image, as it will sit when the page is scrolled to the end. */
-  place() {
-    const rect = (this.host.querySelector("img") || this.host).getBoundingClientRect(),
-      toEnd = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - window.scrollY),
-      size = Math.max(1, Math.round(rect.width * SLOT_SCALE));
-    this.slot.style.width = `${size}px`;
-    this.slot.style.height = `${size}px`;
-    this.slot.style.left = `${(rect.left + (rect.width - size) / 2).toFixed(2)}px`;
-    this.slot.style.top = `${(rect.top - toEnd + (rect.height - size) / 2).toFixed(2)}px`;
+  place({ image: rect, toEnd } = this.measure()) {
+    const size = Math.max(1, Math.round(rect.width * SLOT_SCALE)),
+      left = (rect.left + (rect.width - size) / 2).toFixed(2),
+      top = (rect.top - toEnd + (rect.height - size) / 2).toFixed(2);
+    this.box = { left: parseFloat(left), top: parseFloat(top), width: size, height: size };
+    for (const [name, value] of [["width", size], ["height", size], ["left", left], ["top", top]])
+      if (this.slot.style[name] !== `${parseFloat(value)}px`) this.slot.style[name] = `${value}px`;
     return size;
   }
 
@@ -381,6 +397,7 @@ export class AwkFooterEmblem {
     if (this.frozen) return;
     const dt = Math.min((now - this.last) / 1e3, 0.05);
     this.last = now;
+    const layout = this.measure();
     const follow = 1 - Math.exp(-dt * 3.2);
     this.pointer.x += (this.target.x - this.pointer.x) * follow;
     this.pointer.y += (this.target.y - this.pointer.y) * follow;
@@ -391,10 +408,10 @@ export class AwkFooterEmblem {
       Math.sin(this.reflectionTime * 0.075) * MathUtils.degToRad(18) + (this.pointer.x - 0.5) * ENV_TILT_Y,
       0,
     );
-    this.updateProximity(dt);
-    this.place();
+    this.updateProximity(dt, layout.slot);
+    this.place(layout);
     this.updatePush(dt);
-    this.updateEntrance(dt);
+    this.updateEntrance(dt, layout);
     this.updateTilt(dt);
     this.updateRig();
     this.updateEffects(now, dt);
@@ -402,9 +419,8 @@ export class AwkFooterEmblem {
     if ((this.visible || this.entrance > 0) && !document.hidden) this.frame = requestAnimationFrame((t) => this.tick(t));
   }
 
-  updateProximity(dt) {
-    const rect = this.slot.getBoundingClientRect(),
-      half = Math.max((rect.width / SLOT_SCALE) * 0.5, 1),
+  updateProximity(dt, rect) {
+    const half = Math.max((rect.width / SLOT_SCALE) * 0.5, 1),
       dx = (this.pointer.x * window.innerWidth - (rect.left + rect.width * 0.5)) / half,
       dy = ((1 - this.pointer.y) * window.innerHeight - (rect.top + rect.height * 0.5)) / half,
       d = MathUtils.clamp(Math.hypot(dx, dy) / PROXIMITY_REACH, 0, 1),
@@ -451,11 +467,9 @@ export class AwkFooterEmblem {
     }
   }
 
-  updateEntrance(dt) {
-    const row = this.host.closest(".footer__row") || this.host,
-      vh = window.innerHeight,
-      toEnd = Math.max(0, document.documentElement.scrollHeight - vh - window.scrollY),
-      start = toEnd - row.getBoundingClientRect().top + vh * (1 + ENTRANCE_START_SCREENS),
+  updateEntrance(dt, { rowTop, toEnd }) {
+    const vh = window.innerHeight,
+      start = toEnd - rowTop + vh * (1 + ENTRANCE_START_SCREENS),
       end = vh * ENTRANCE_END_SCREENS,
       goal = start <= end ? 1 : MathUtils.clamp((start - toEnd) / (start - end), 0, 1);
     this.entrance += (goal - this.entrance) * (1 - Math.exp(-dt * ENTRANCE_FOLLOW));
@@ -482,12 +496,14 @@ export class AwkFooterEmblem {
       ENTRANCE_YAW * (1 - easeTurn) + this.tilt.y + floatYaw + this.pushOffset.y,
       ENTRANCE_ROLL * (1 - easeTurn) + floatRoll,
     );
-    const rect = this.slot.getBoundingClientRect(),
-      centreY = parseFloat(this.slot.style.top) + rect.height * 0.5,
+    const rect = this.box,
+      centreY = rect.top + rect.height * 0.5,
       rise = window.innerHeight - centreY + (rect.height * 0.5) / SLOT_SCALE,
       shiftX = window.innerWidth * ENTRANCE_SHIFT_X * (1 - easeShift),
       shiftY = rise * (1 - easeCubic);
     this.slot.style.transform = e < 1 ? `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0)` : "";
+    // Slotun yeni yeri hesapla bilinir; yeniden ölçmek layout'u zorlardı.
+    if (e < 1) this.box = { ...rect, left: rect.left + shiftX, top: rect.top + shiftY };
     this.entranceComplete = e > 0.97;
   }
 
@@ -495,14 +511,14 @@ export class AwkFooterEmblem {
     const goal = MathUtils.clamp(this.entrance / REVEAL_AT, 0, 1),
       step = MathUtils.clamp(goal - this.effects.reveal, -dt / (REVEAL_SECONDS * 0.4), dt / REVEAL_SECONDS);
     this.effects.reveal = this.entrance <= 0 ? 0 : MathUtils.clamp(this.effects.reveal + step, 0, 1);
-    const rect = this.slot.getBoundingClientRect(),
+    const rect = this.box,
       point = this.client && { x: this.client.x - rect.left, y: this.client.y - rect.top };
     if (!point != !this.onCanvas || (point && Math.hypot(point.x - this.onCanvas.x, point.y - this.onCanvas.y) > 0.5)) {
       this.onCanvas = point;
       this.effects.point(point);
     }
     this.scene.updateMatrixWorld();
-    const size = parseFloat(this.slot.style.width) || 1;
+    const size = this.box.width;
     this.effects.update({
       now,
       camera: this.camera,

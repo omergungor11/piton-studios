@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Yayından önce · doğrulanacak cümleler</title>
+<style>
+  body { margin: 0; background: #0e0e10; color: #eceae6; font: 15px/1.45 -apple-system, system-ui, sans-serif; }
+  .w { max-width: 980px; margin: 0 auto; padding: 32px 24px 120px; }
+  h1 { font-weight: 600; font-size: 26px; margin: 0 0 6px; } h2 { font-size: 17px; margin: 36px 0 10px; color: #bbb; font-weight: 600; }
+  p.lead { color: #9a9894; margin: 0 0 20px; }
+  .it { border: 1px solid #2a2a2e; border-radius: 12px; padding: 14px 16px; margin: 10px 0; background: #151518; }
+  .it.ok { border-color: #2f6b45; } .it.ch { border-color: #8a6a1f; } .it.rm { border-color: #7a2a30; }
+  .q { font-size: 17px; font-weight: 500; } .q small { color: #8d8b87; font-weight: 400; margin-left: 6px; }
+  .yer { color: #8d8b87; font-size: 13px; margin: 4px 0 10px; } .yer b { color: #c9c6c0; font-weight: 500; }
+  .not { color: #d8b45a; font-size: 13px; margin: -4px 0 10px; }
+  .op { display: flex; gap: 8px; flex-wrap: wrap; }
+  .op label { border: 1px solid #333; border-radius: 8px; padding: 6px 12px; cursor: pointer; user-select: none; }
+  .op input { display: none; } .op input:checked + span { color: #fff; font-weight: 600; }
+  .op label:has(input:checked) { background: #26262b; border-color: #666; }
+  textarea { display: none; width: 100%; box-sizing: border-box; margin-top: 10px; background: #0e0e10; color: #eceae6; border: 1px solid #444; border-radius: 8px; padding: 8px; font: inherit; min-height: 54px; }
+  .it.ch textarea, .it.ek textarea { display: block; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #18181bee; border-top: 1px solid #2a2a2e; padding: 12px 24px; display: flex; gap: 16px; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+  button { background: #f4f2ee; color: #000; border: 0; border-radius: 8px; padding: 10px 18px; font: 600 15px system-ui; cursor: pointer; }
+  #say { color: #9a9894; }
+</style></head>
+<body><div class="w">
+<h1>Yayından önce: doğrulanacak cümleler</h1>
+<p class="lead">Her cümle için seç: <b>Doğru</b> (aynen kalır), <b>Değiştir</b> (yeni hâlini yaz), <b>Çıkar</b>. İstersen not da yazabilirsin. Bitince alttaki <b>Sonucu kopyala</b> düğmesine bas ve sohbete yapıştır. Seçimler bu tarayıcıda saklanır, sayfayı kapatsan da kaybolmaz.</p>
+<div id="list"></div>
+</div>
+<div class="bar"><span id="say"></span><button id="kop">Sonucu kopyala</button></div>
+<script>
+// [id, cümle, yer (yeni ızgara satır no · satır · kare), not]
+const C = [
+  ["Gruplar", "Konu satırlarının iç kareleri"],
+  ["k1", "Hazır site: Birkaç günde açılır.", "01 Karar · 1. gönderi iç kare (hazır site mi, özel site mi)"],
+  ["k2", "FurCRM bizim kendi ürünümüz, deneyip görebilirsiniz.", "03 Vaka · FurCRM gönderisi, kapanış karesi", "Canlı demo herkese açık mı?"],
+  ["k3", "Büyük işlerde ortaklarımızla çalışıyoruz. Siz yine aynı kişiyle konuşursunuz.", "06 Stüdyo · iç kare"],
+  ["k4", "Siz beğenmeden yapımına başlamayız.", "06 Stüdyo · \"Sizinle nasıl çalışıyoruz\" karesi"],
+  ["k5", "Her hafta gelinen yeri görürsünüz.", "06 Stüdyo · \"Sonra ne oluyor\" karesi"],
+  ["k6", "Bir saat ayırın, ücreti yok.", "06 Stüdyo · kapanış karesi", "Ücretsiz ilk görüşme gerçekten var mı, süresi bir saat mi?"],
+  ["k7", "Piton'da yönetim ücreti aylık 10.000 ₺. Reklam bütçesi bunun dışındadır.", "12 Fiyat · iç kare", "Sitedeki fiyat sayfasıyla aynı (Google/Meta reklamı 10.000 ₺/ay)."],
+  ["k8", "Yeni site şart olmayabilir. Bazen fotoğrafları küçültmek, gereksizleri atmak yetiyor.", "39 Eski site · kapanış karesi"],
+  ["k9", "Reklam örneği: \"Alp Sigorta · Bilecik — Kasko, trafik ve konut sigortası.\"", "23 Reklam · kapak görseli", "Alp Sigorta'nın adı örnek reklamda görünüyor; müşterinin izni var mı, bu üç ürünü satıyor mu?"],
+  ["Gruplar", "Fotoğraflı yapay zekâ ve yedek satırları"],
+  ["f1", "Yedeği kendiliğinden alınır.", "18 Bulut · kapak maddesi"],
+  ["f2", "Kayıtlar korunan bir merkezde durur, siz her yerden açarsınız.", "18 Bulut · kapak"],
+  ["f3", "Maliyeti ve getirisi hesaplanır.", "09 Danışmanlık · kapak maddesi"],
+  ["f4", "Hayır çıkarsa söyleriz, kurmayız.", "09 Danışmanlık · 3. kare"],
+  ["f5", "Sorarsınız, kaynağıyla cevaplar.", "28 Firma bilgisi · kapak ve 3. kare"],
+  ["f6", "Belgelerden cevap gelir: sizin yazdığınız kurala göre.", "28 Firma bilgisi · 3. kare"],
+  ["f7", "Model sizin sunucunuza kurulur.", "37 Özel model · kapak maddesi", "Sitede yerel (ofiste çalışan) model hizmeti yazmıyor. Bu hizmeti gerçekten veriyor musun?"],
+  ["f8", "Veri dışarıya gönderilmez.", "37 Özel model · kapak maddesi"],
+  ["f9", "Sunucu sizin ofisinizde.", "37 Özel model · 2. kare"],
+  ["f10", "Genel yapay zekâ servisi: soru firma dışındaki sunucuya gider.", "37 Özel model · 3. kare"],
+  ["Gruplar", "Bugün eklenen satırlar"],
+  ["y1", "Yapay zekâ işi hızlandırır, biz de kullanırız.", "20 Yapay zekâ ve site · kapak"],
+  ["y2", "Siz bakar, onaylarsınız: yayına sizin onayınızla çıkar.", "20 Yapay zekâ ve site · 3. kare"],
+  ["y3", "Alan adı onun hesabında, yenileme günü geçer: site kapanır.", "15 Sahiplik · 3. kare"],
+  ["a1", "Açıklama: \"Ambalaj Cini, Google ve Facebook reklamlarıyla %30 büyüdü.\"", "24 Ambalaj Cini · 3. gönderi açıklaması", "Sitedeki vaka metninde var; sosyal medyada da kullanılsın mı?"],
+  ["a2", "Açıklama: \"Bu ayın bakımı: güncellemeler yapıldı, yedek alındı, güvenlik kontrol edildi.\"", "41 Altyapı · 3. gönderi açıklaması", "Karedeki örnek liste; gerçek bir müşterinin raporu gibi okunabilir."],
+  ["y4", "Hesaplar sizin adınıza: başka biri devralır, site açık kalır.", "15 Sahiplik · 3. kare"],
+];
+const E = [ // ek kararlar: [id, soru, yer, seçenekler]
+  ["e1", "MacBook mockup'ı (MockupHive M8763) sosyal medyada ticari kullanıma uygun mu?", "Hizmet satırları, konu kapakları, Online satış iç kareleri", ["Lisans tamam", "Eski MacBook'a dön", "Bakacağım"]],
+  ["e2", "Ambalaj Cini mağazası hâlâ bakım modunda. Online satış satırı (05) ve E-ticaret karesi mağazayı açık gibi gösteriyor.", "05 Online satış · 13 Satış hizmet satırı", ["Mağaza açılıyor, kalsın", "Mağaza açılana kadar bu satırları sona bırak", "Başka mağaza ekranı"]],
+  ["e3", "Nexos hem proje satırında (13) hem Çok dil satırında (34). \"Aynı ürün iki satır olmaz\" kuralı burada geçerli mi?", "13 Nexos · 34 Çok dil", ["İkisi de kalsın", "Çok dil satırına başka malzeme", "Nexos proje satırını çıkar"]],
+];
+const st = JSON.parse(localStorage.getItem("cumleler") || "{}");
+const kaydet = () => { localStorage.setItem("cumleler", JSON.stringify(st)); say(); };
+const L = document.getElementById("list");
+L.innerHTML = C.map(([id, q, yer, not]) => id === "Gruplar" ? `<h2>${q}</h2>` : `
+  <div class="it" data-id="${id}"><div class="q">${q}</div><div class="yer"><b>Yer:</b> ${yer}</div>${not ? `<div class="not">${not}</div>` : ""}
+    <div class="op">${[["ok", "Doğru"], ["ch", "Değiştir"], ["rm", "Çıkar"]].map(([v, t]) => `<label><input type="radio" name="${id}" value="${v}"><span>${t}</span></label>`).join("")}</div>
+    <textarea placeholder="Yeni hâli ya da not"></textarea></div>`).join("") +
+  `<h2>Ek kararlar</h2>` + E.map(([id, q, yer, ops]) => `
+  <div class="it ek" data-id="${id}"><div class="q">${q}</div><div class="yer"><b>Yer:</b> ${yer}</div>
+    <div class="op">${ops.map((t, i) => `<label><input type="radio" name="${id}" value="${t}"><span>${t}</span></label>`).join("")}</div>
+    <textarea placeholder="Not (isteğe bağlı)"></textarea></div>`).join("");
+document.querySelectorAll(".it").forEach((el) => {
+  const id = el.dataset.id, s = st[id] || {}, ta = el.querySelector("textarea");
+  if (s.v) { el.querySelector(`input[value="${s.v}"]`).checked = true; el.classList.add(s.v); }
+  ta.value = s.t || "";
+  el.querySelectorAll("input").forEach((r) => r.onchange = () => { el.classList.remove("ok", "ch", "rm"); if (["ok", "ch", "rm"].includes(r.value)) el.classList.add(r.value); st[id] = { ...st[id], v: r.value }; kaydet(); });
+  ta.oninput = () => { st[id] = { ...st[id], t: ta.value }; kaydet(); };
+});
+function say() { const n = document.querySelectorAll(".it").length, d = Object.values(st).filter((s) => s.v).length; document.getElementById("say").textContent = `${d} / ${n} karar verildi`; }
+say();
+document.getElementById("kop").onclick = async () => {
+  const ad = { ok: "DOĞRU", ch: "DEĞİŞTİR", rm: "ÇIKAR" };
+  const satir = [...C.filter((c) => c[0] !== "Gruplar").map(([id, q]) => [id, q]), ...E.map(([id, q]) => [id, q])].map(([id, q]) => { const s = st[id] || {}; return `${id} · ${s.v ? (ad[s.v] || s.v) : "—"} · ${q}${s.t ? ` → ${s.t}` : ""}`; });
+  await navigator.clipboard.writeText("Cümle kararları:\n" + satir.join("\n"));
+  document.getElementById("kop").textContent = "Kopyalandı ✓"; setTimeout(() => document.getElementById("kop").textContent = "Sonucu kopyala", 1600);
+};
+</script></body></html>

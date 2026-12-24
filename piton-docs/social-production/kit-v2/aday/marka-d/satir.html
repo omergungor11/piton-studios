@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Marka · Kit · A (yazısız) ve B (tek satır)</title>
+<style>
+  /* HTTP ister (kök: kit-v2), render.mjs ile açılır. ?seffaf=1: zeminsiz, ızgarada zemin satirlar.html'den gelir. */
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(/satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(/satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #111; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; color: #f4f2ee; -webkit-font-smoothing: antialiased; margin-bottom: 20px;
+    background: radial-gradient(1400px 900px at 56% 40%, #2a2a2e, #0b0b0c 70%); }
+  .k { position: absolute; top: 0; width: 1080px; height: 1350px; }
+  .a { position: absolute; display: block; box-sizing: border-box; }
+  .o { font-family: Outfit; line-height: 1; white-space: nowrap; }
+  .h { position: absolute; left: 98px; top: 96px; width: 884px; font: 300 92px/1.04 Outfit; letter-spacing: -.035em; }
+  .red { background: #c4202f; border-radius: 50%; }
+  .blk { background: #000; border: 2px solid rgba(244,242,238,.26); }
+  .bone { background: #f4f2ee; }
+  .mid { display: grid; place-items: center; }
+</style></head>
+<body><div id="all"></div>
+<script>
+  const g = (f) => `/aday/marka-c/gorsel/${f}`;
+  const logo = (f) => `/aday/marka-c/gorsel/${f}.svg`;
+  const final = (f) => `/__logo/${f}`; // piton-docs/logo/final (render.mjs sunar)
+  const box = (x, y, w, h, st = "") => `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}`;
+  const d = (x, y, w, h, cls = "", st = "", html = "") => `<div class="a ${cls}" style="${box(x, y, w, h, st)}">${html}</div>`;
+  const i = (src, x, y, w, h, st = "") => `<img class="a" src="${src}" style="${box(x, y, w, h, st)}">`;
+  const LOCK = "/satir-02/assets/piton-yatay-beyaz.svg";
+  const lock = (x, y, h) => `<img class="a" src="${LOCK}" style="left:${x}px;top:${y}px;height:${h}px">`;
+  // yatay kilidin beyaz SVG'si açık zeminde siyaha çevrilir (logo paketindeki siyah kilidin aynısı)
+  const lockK = (x, y, w) => `<img class="a" src="${final("svg/piton-yatay-siyah.svg")}" style="left:${x}px;top:${y}px;width:${w}px">`;
+  const icon = (x, y, s) => i(g("icon-512.png"), x, y, s, s, `border-radius:${s * .23}px;box-shadow:0 0 0 2px rgba(244,242,238,.26)`);
+  const prof = (x, y, s) => i(g("instagram-profil-1080.png"), x, y, s, s, "border-radius:50%;box-shadow:0 0 0 2px rgba(244,242,238,.3)");
+
+  /* ── A · Yazısız ── */
+  // 1: yazı tipi ve renkler
+  const A1 = lock(98, 88, 56)
+    + `<div class="a o" style="left:78px;top:220px;font-weight:300;font-size:600px;letter-spacing:-.05em">Aa</div>`
+    + `<div class="a o" style="left:98px;top:850px;font-weight:300;font-size:120px;color:rgba(244,242,238,.46)">Ğğ İı Şş</div>`
+    + d(98, 1040, 236, 236, "blk", "border-radius:50%") + d(374, 1040, 236, 236, "bone", "border-radius:50%") + d(666, 1134, 48, 48, "red");
+  // 2: yedek işaret: krom, düz, ağ ve rozet
+  const A2 = i(g("isaret-yedek-krom.png"), -28, -110, 1136, 1136)
+    + d(98, 978, 270, 270, "mid", "", `<img src="${logo("piton-kangal-beyaz")}" style="width:270px;height:270px">`)
+    + d(405, 978, 270, 270, "mid", "", `<img src="${final("svg/piton-kangal-pullu-beyaz.svg")}" style="width:270px;height:270px">`)
+    + i(final("png/yedek-instagram-profil-1080.png"), 712, 978, 270, 270, "border-radius:50%;box-shadow:0 0 0 2px rgba(244,242,238,.3)");
+  // 3: kullanım yerleri
+  const A3 = d(98, 96, 884, 420, "bone", "border-radius:44px") + lockK(235, 223, 610)
+    + prof(98, 570, 690) + icon(822, 570, 160)
+    + d(822, 835, 160, 160, "blk mid", "border-radius:36px", `<img src="${logo("piton-kangal-p-kucuk-beyaz")}" style="width:88px;height:88px">`)
+    + d(822, 1100, 160, 160, "bone mid", "border-radius:36px", `<img src="${final("svg/piton-kangal-p-siyah.svg")}" style="width:122px;height:122px">`);
+
+  /* ── B · Tek kısa satır ── */
+  const h = (t) => `<div class="h">${t}</div>`;
+  const B1 = h("Bizim renklerimiz<br>bunlar.")
+    + d(98, 370, 884, 620, "bone", "border-radius:44px")
+    + `<div class="a o mid" style="left:98px;top:370px;width:884px;height:620px;font-weight:400;font-size:440px;letter-spacing:-.05em;color:#000">Aa</div>`
+    + d(98, 1022, 640, 230, "blk", "border-radius:44px") + d(770, 1022, 212, 230, "blk mid", "border-radius:44px", `<div class="red" style="width:76px;height:76px"></div>`)
+    + lock(150, 1105, 64);
+  const B2 = h("Yedek logomuz<br>da bu.")
+    + i(g("isaret-yedek-krom.png"), -132, 240, 1280, 1280);
+  const B3 = h("Her yerde<br>aynı logo.")
+    + prof(190, 362, 700)
+    + icon(98, 1094, 172) + d(302, 1094, 172, 172, "blk mid", "border-radius:40px", `<img src="${logo("piton-kangal-p-kucuk-beyaz")}" style="width:94px;height:94px">`)
+    + d(506, 1094, 476, 172, "bone", "border-radius:40px") + lockK(562, 1138, 364);
+
+  const R = [["marka-d-a", [A1, A2, A3]], ["marka-d-b", [B1, B2, B3]]];
+  document.getElementById("all").innerHTML = R.map(([id, K]) => `<div class="stage" data-id="${id}">${K.map((x, n) => `<div class="k" style="left:${n * 1080}px">${x}</div>`).join("")}</div>`).join("");
+  if (new URLSearchParams(location.search).has("seffaf")) document.head.insertAdjacentHTML("beforeend", "<style>html, body, .stage { background: transparent !important }</style>");
+</script></body></html>

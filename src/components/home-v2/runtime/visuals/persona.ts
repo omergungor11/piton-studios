@@ -33,6 +33,7 @@ import {
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { deferUntilRevealed } from "@/components/home-v2/runtime/core/tasks";
+import { breathe, quietMoment, viewHeight, viewWidth } from "@/components/home-v2/runtime/gl/frame-size";
 import { getRenderer, onFrame, precompile, rectInCanvas } from "@/components/home-v2/runtime/gl/scene";
 import { createRevealUniforms } from "@/components/home-v2/runtime/gl/triangle-grid";
 import { isReducedMotion } from "@/components/home-v2/runtime/sections/reveal";
@@ -158,11 +159,14 @@ async function buildPersona() {
   const hat = new Group();
   head.position.copy(NECK);
   head.add(hat);
+  const sources: Mesh[] = [];
   model.traverse((node) => {
-    const source = node as Mesh;
-    if (!source.isMesh) return;
+    if ((node as Mesh).isMesh) sources.push(node as Mesh);
+  });
+  for (const source of sources) {
     const name = ["skin", "hair", "sweater", "coat", "hat", "ribbon"].find((key) => source.name.startsWith(key) || source.parent?.name.startsWith(key));
-    if (!name) return;
+    if (!name) continue;
+    await breathe(); // her parça ayrı: kaydırırken tek uzun iş olmasın
     // Sıkıştırılmış konumlar 0–1 aralığında; gölgelendirici dokuyu gerçek ölçüde okusun.
     const geometry = source.geometry.clone();
     const at = geometry.getAttribute("position");
@@ -181,7 +185,8 @@ async function buildPersona() {
       mesh.position.copy(NECK).negate();
       head.add(mesh);
     }
-  });
+  }
+  await breathe();
   head.add(buildGlasses(shadow, glass));
 
   const rig = new Group();
@@ -255,6 +260,9 @@ async function mount(slot: HTMLElement) {
   const renderer = getRenderer() as WebGLRenderer | null;
   if (!renderer) return; // WebGL yok: bölüm yalnız metinle kalır
   const { rig, head, hat, glass } = await buildPersona();
+  // Stüdyo yansıması bölünemeyen senkron derleme ve çizimdir; kaydırma durunca yapılır.
+  await quietMoment();
+  if (!slot.isConnected) return;
   glass.envMap = buildStudio(renderer);
   const scene = new Scene();
   const camera = new PerspectiveCamera(26, 1, 0.1, 50);
@@ -263,6 +271,10 @@ async function mount(slot: HTMLElement) {
   haze.position.z = -2.4;
   scene.add(haze, rig);
 
+  /** Çerçevenin bu karedeki yeri; `area` okur, `step` ve imleç kullanır. */
+  let box = slot.getBoundingClientRect();
+  let width = slot.clientWidth;
+  let height = slot.clientHeight;
   const view = new Vector4();
   const look = { x: 0, y: 0, tx: 0, ty: 0 };
   const tip = { x: 0, v: 0, hold: 0 };
@@ -276,13 +288,13 @@ async function mount(slot: HTMLElement) {
   window.addEventListener(
     "pointermove",
     (event) => {
-      const rect = slot.getBoundingClientRect();
+      const rect = box;
       mouse.x = event.clientX - rect.left;
       mouse.y = rect.bottom - event.clientY;
       mouse.on = event.pointerType === "touch" || isReducedMotion() ? 0 : 1;
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      look.tx = MathUtils.clamp((event.clientX - (rect.left + rect.width / 2)) / (window.innerWidth * 0.5), -1, 1);
-      look.ty = MathUtils.clamp((event.clientY - (rect.top + rect.height * 0.4)) / (window.innerHeight * 0.5), -1, 1);
+      if (rect.bottom < 0 || rect.top > viewHeight()) return;
+      look.tx = MathUtils.clamp((event.clientX - (rect.left + rect.width / 2)) / (viewWidth() * 0.5), -1, 1);
+      look.ty = MathUtils.clamp((event.clientY - (rect.top + rect.height * 0.4)) / (viewHeight() * 0.5), -1, 1);
     },
     { passive: true },
   );
@@ -292,10 +304,11 @@ async function mount(slot: HTMLElement) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const still = isReducedMotion();
-    const rect = slot.getBoundingClientRect();
-    const goal = still ? 1 : MathUtils.clamp((window.innerHeight * 0.95 - rect.top) / (window.innerHeight * 0.6), 0, 1);
+    const rect = box;
+    const vh = viewHeight();
+    const goal = still ? 1 : MathUtils.clamp((vh * 0.95 - rect.top) / (vh * 0.6), 0, 1);
     enter += (goal - enter) * (still ? 1 : 1 - Math.exp(-dt * 5));
-    leave = still ? 0 : MathUtils.clamp((window.innerHeight * 0.92 - rect.bottom) / (window.innerHeight * 0.7), 0, 1);
+    leave = still ? 0 : MathUtils.clamp((vh * 0.92 - rect.bottom) / (vh * 0.7), 0, 1);
     if (enter > 0.96 && !greeted) {
       greeted = true;
       if (!still) greet();
@@ -322,15 +335,21 @@ async function mount(slot: HTMLElement) {
     smoke.uniforms.uShow.value = rise * (1 - leave);
   };
 
+  // Program hazır olmadan çizilirse ilk kare derlemeyi bekler.
+  await precompile(scene, camera, { toneMapping: ACESFilmicToneMapping as never });
   onFrame({
     area: () => {
       if (!slot.isConnected) return null;
-      const rect = rectInCanvas(slot);
-      return rect.w > 0 && rect.y + rect.h > 0 && rect.y < window.innerHeight ? rect : null;
+      box = slot.getBoundingClientRect();
+      const rect = rectInCanvas(slot, box);
+      if (rect.w <= 0 || rect.y + rect.h <= 0 || rect.y >= viewHeight()) return null;
+      width = slot.clientWidth;
+      height = slot.clientHeight;
+      return rect;
     },
     draw: (gl: WebGLRenderer) => {
       step(performance.now());
-      camera.aspect = slot.clientWidth / Math.max(1, slot.clientHeight);
+      camera.aspect = width / Math.max(1, height);
       // Dar ve uzun çerçevede omuzlar sığsın diye kamera geri çekilir.
       camera.position.set(0, 0, 9.4 * Math.max(1, 0.86 / camera.aspect));
       camera.updateProjectionMatrix();
@@ -342,7 +361,6 @@ async function mount(slot: HTMLElement) {
       // Taban: çerçevenin altı ya da (telefonda) modelin kendi bitişi, hangisi yukarıdaysa. Çıkarken yükselip figürü siler.
       const reach = tan * camera.position.z;
       const floor = Math.max(0, ((MODEL_END + rig.position.y) / reach + 1) / 2);
-      const height = slot.clientHeight;
       shared.uDpr.value = view.w / Math.max(1, height);
       shared.uOrigin.value.set(view.x, view.y);
       shared.uCursor.value.set(mouse.x, mouse.y, mouse.on);
@@ -355,6 +373,5 @@ async function mount(slot: HTMLElement) {
       gl.toneMappingExposure = toneMappingExposure;
     },
   });
-  precompile(scene, camera, { toneMapping: ACESFilmicToneMapping as never });
   slot.dataset.gl = "on";
 }

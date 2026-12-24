@@ -21,7 +21,6 @@ import {
   onPointerMove,
   onPointerRelease,
   ORB_TOOLTIP_OFF,
-  requestDeviceOrientation,
   onResize,
   getRenderer,
   getEnvironment,
@@ -63,7 +62,7 @@ export function initEventListeners() {
       }
     };
     window.addEventListener("mousemove", onPointerMove, false);
-    window.addEventListener("touchmove", onPointerMove, false);
+    window.addEventListener("touchmove", onPointerMove, { passive: true });
     window.addEventListener("touchend", onPointerRelease, false);
     window.addEventListener("mouseup", onPointerRelease, false);
     window.addEventListener("resize", onResize);
@@ -87,7 +86,6 @@ export function initEventListeners() {
       const orb = document.querySelector("[data-orb]");
       if (!dragged && orb && event.target === orb) {
         audio.toggleAudio();
-        requestDeviceOrientation();
         AwkVolume.getInstance().show();
       } else if (isFooterEmpty(event.target) || (event.target.closest?.(consentButtons) && (!audio.audio || audio.audio.paused))) {
         audio.toggleAudio();

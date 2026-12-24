@@ -9,13 +9,14 @@ export const nippo = localFont({
   ],
   variable: '--font-nippo',
   display: 'swap',
+  // Motorlu (canlı) sayfalar kullanmıyor; ön yükleme yok, kullanılan yerde yine iner.
+  preload: false,
   fallback: ['Arial', 'sans-serif'],
 });
 
 /**
  * Ana font. Basliklar 600-700, govde 400-500, nav/buton 500-600.
- * Latin ve Latin Extended on yuklenir; Turkce glifler ek bir kesif turu beklemez.
- * `subsets` preload secimidir; diger CSS unicode-range yuzleri de korunur.
+ * `subsets` preload secimidir (su an kapali); diger CSS unicode-range yuzleri de korunur.
  * Degisken font, mevcut 400-700 agirliklarini tek font-face araliginda sunar.
  */
 export const spaceGrotesk = Space_Grotesk({
@@ -23,6 +24,8 @@ export const spaceGrotesk = Space_Grotesk({
   weight: 'variable',
   variable: '--font-space-grotesk',
   display: 'swap',
+  // Motorlu sayfalar Outfit/Inter kullanır; ön yükleme yok.
+  preload: false,
   // Space Grotesk'te Kiril yok — /ru govde metni kacinilmaz olarak yedege duser.
   // Yedegi acikca yazmak, next/font'un olcu ayarini (size-adjust/ascent-override)
   // bu listeye gore uretmesini saglar; aksi halde /ru'da fark edilir bir

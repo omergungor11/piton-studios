@@ -448,6 +448,48 @@ export const WORKS: Work[] = [
   },
   {
     n: "18",
+    slug: "marisland",
+    title: "Marisland",
+    client: "Piton",
+    kind: "Web App · Interactive 3D",
+    year: "2026",
+    role: "Product / Development",
+    tags: ["three.js", "TypeScript", "Vite", "WebGL", "Procedural 3D"],
+    image: "story-04.jpg",
+    summary: "A living 3D archipelago in the browser, generated entirely in code.",
+    body: [
+      "Marisland, three.js ile kurduğumuz ve tarayıcıda açılan yedi adalık bir dünya. Araziden yapılara, dokulardan canlılara kadar her şey kodla üretiliyor; hazır 3D model ya da görsel kullanılmıyor. Uzaktan bakınca adaların silüeti görünüyor, yakınlaştıkça köyler, tekneler, köylüler, koyunlar ve sahildeki yengeçler ortaya çıkıyor.",
+      "Gündüz geceye dönüyor, hava değişiyor, akşam fenerler tek tek yanıyor. Ziyaretçi zamanı ve havayı değiştirebiliyor, araziyi fırçayla şekillendirip yaptığı adayı bir linkle paylaşabiliyor. Görüntü kalitesi cihaza göre kendini ayarlıyor, telefonda dokunarak geziliyor. Kendi ürünümüz olarak geliştirdiğimiz Marisland, herkese açık bir demo olarak yayında.",
+    ],
+    scope: "Product, interactive 3D, front-end",
+    url: "https://omergungor11.github.io/marisland/",
+    previews: {
+      desktop: '/assets/previews/desktop/marisland.webp',
+      mobile: '/assets/previews/mobile/marisland.webp',
+    },
+  },
+  {
+    n: "19",
+    slug: "tradeium",
+    title: "Tradeium",
+    client: "Piton",
+    kind: "Desktop App · Finance",
+    year: "2026",
+    role: "Product / Development",
+    tags: ["Rust", "egui", "SQLite", "Docker", "Claude API"],
+    image: "story-01.jpg",
+    summary: "A trading research terminal that brings live market data, technical indicators and AI analysts onto one screen.",
+    body: [
+      "Tradeium, kendi kullanımımız için geliştirdiğimiz masaüstü işlem araştırma terminali. Rust ile yazılan arka plan servisi borsadan canlı fiyat akışını alıyor, eksik veriyi kendisi tamamlıyor, teknik göstergeleri hesaplıyor ve sinyalleri işaretliyor. Masaüstü arayüzünde grafikler, izleme listesi ve çalışan servislerin durumu yan yana duruyor.",
+      "Yapay zekâ analistleri piyasayı yorumluyor, ama hiçbir yorum doğrudan emre dönüşmüyor: her plan önce kuralları sabit bir risk denetiminden geçiyor, tek düğmeyle her şey durdurulabiliyor. Sistem sanal parayla çalışıyor ve geliştirmesi sürüyor. Bir yatırım tavsiyesi ya da satışta olan bir ürün değil; canlı veri, risk kuralı ve yapay zekâyı aynı üründe birleştirme çalışmamız.",
+    ],
+    scope: "Product, live data, desktop application",
+    previews: {
+      desktop: '/assets/previews/desktop/tradeium.webp',
+    },
+  },
+  {
+    n: "20",
     slug: "fur-crm",
     title: "FurCRM",
     client: "FurCRM",
@@ -469,7 +511,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "19",
+    n: "21",
     slug: "bt-elevator",
     title: "BT Elevator",
     client: "BT Elevator",
@@ -490,7 +532,7 @@ export const WORKS: Work[] = [
     }
   },
   {
-    n: "20",
+    n: "22",
     slug: "gel-gez-gor",
     title: "Gel Gez Gör",
     client: "Gel Gez Gör",
@@ -512,7 +554,7 @@ export const WORKS: Work[] = [
     }
   },
   {
-    n: "21",
+    n: "23",
     slug: "nexos-investment",
     title: "Nexos Investment",
     client: "Nexos Investment",
@@ -533,7 +575,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "22",
+    n: "24",
     slug: "alp-sigorta",
     title: "Alp Sigorta",
     client: "Alp Sigorta",
@@ -554,7 +596,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "23",
+    n: "25",
     slug: "pampas-investment",
     title: "Pampas Investment",
     client: "Pampas Investment",
@@ -576,7 +618,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "24",
+    n: "26",
     slug: "ambalaj-cini",
     title: "Ambalaj Cini",
     client: "Ambalaj Cini",
@@ -599,7 +641,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "25",
+    n: "27",
     slug: "velair-experience",
     title: "VELAIR",
     client: "VELAIR",
@@ -621,7 +663,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "26",
+    n: "28",
     slug: "velis-ltd",
     title: "Velis LTD",
     client: "Velis Ticaret LTD",
@@ -643,7 +685,7 @@ export const WORKS: Work[] = [
     }
   },
   {
-    n: "27",
+    n: "29",
     slug: "3monkeys-bozuyuk",
     title: "3 Monkeys Bozüyük",
     client: "Piton",
@@ -665,7 +707,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "28",
+    n: "30",
     slug: "mindloop",
     title: "Mindloop",
     client: "Mindloop",
@@ -687,7 +729,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "29",
+    n: "31",
     slug: "dental-health",
     title: "Dental Health",
     client: "Dental Health",
@@ -708,7 +750,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "30",
+    n: "32",
     slug: "securify",
     title: "Securify",
     client: "Securify",
@@ -729,7 +771,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "31",
+    n: "33",
     slug: "arac-takip-yolo",
     title: "Araç Takip Sistemi",
     client: "Piton",
@@ -749,7 +791,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "32",
+    n: "34",
     slug: "fuze-gudum-simulasyonu",
     title: "Füze Güdüm Görselleştirme",
     client: "Piton",
@@ -769,7 +811,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "33",
+    n: "35",
     slug: "lithos",
     title: "Lithos",
     client: "Lithos",
@@ -791,7 +833,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "34",
+    n: "36",
     slug: "vanguard",
     title: "Vanguard",
     client: "Vanguard",
@@ -813,7 +855,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "35",
+    n: "37",
     slug: "jack-portfolio",
     title: "Jack — 3D Creator",
     client: "Jack Portfolio",
@@ -835,7 +877,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "36",
+    n: "38",
     slug: "veldara",
     title: "Veldara",
     client: "Veldara",
@@ -857,7 +899,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "37",
+    n: "39",
     slug: "radyo-juke",
     title: "Radyo Juke",
     client: "Radyo Juke",
@@ -879,7 +921,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "38",
+    n: "40",
     slug: "ozge-ozler",
     title: "Özge Özler",
     client: "Özge Özler",
@@ -901,7 +943,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "39",
+    n: "41",
     slug: "rnv-trading",
     title: "RNV Trading",
     client: "RNV Trading",
@@ -923,7 +965,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "40",
+    n: "42",
     slug: "pinnacle-yatirim",
     title: "Pinnacle Yatırım",
     client: "Pinnacle Yatırım",
@@ -945,7 +987,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "41",
+    n: "43",
     slug: "jet-transfer-cyprus",
     title: "Jet Transfer Cyprus",
     client: "Jet Transfer Cyprus",
@@ -963,7 +1005,7 @@ export const WORKS: Work[] = [
     scope: "Web design, transportation, booking",
   },
   {
-    n: "42",
+    n: "44",
     slug: "boon-fresh",
     title: "Boon Fresh",
     client: "Boon Fresh",
@@ -981,7 +1023,7 @@ export const WORKS: Work[] = [
     scope: "Web design, e-commerce, delivery",
   },
   {
-    n: "43",
+    n: "45",
     slug: "halas-exchange",
     title: "Halas Exchange",
     client: "Halas Exchange",
@@ -1002,7 +1044,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "44",
+    n: "46",
     slug: "arslan-estates",
     title: "Arslan Estates",
     client: "Arslan Estates",
@@ -1023,7 +1065,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "45",
+    n: "47",
     slug: "arslan-coin-center",
     title: "Arslan Coin Center",
     client: "Arslan Coin Center",
@@ -1044,7 +1086,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "46",
+    n: "48",
     slug: "arslan-group",
     title: "Arslan Group",
     client: "Arslan Group",
@@ -1065,7 +1107,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "47",
+    n: "49",
     slug: "homes-in-mediterranean",
     title: "Homes in Mediterranean",
     client: "Homes in Mediterranean",
@@ -1087,7 +1129,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "48",
+    n: "50",
     slug: "sosyal-piton",
     title: "Sosyal Piton",
     client: "Sosyal Piton",
@@ -1104,7 +1146,7 @@ export const WORKS: Work[] = [
     scope: "Web design, agency, portfolio",
   },
   {
-    n: "49",
+    n: "51",
     slug: "kibris-lefkosa-taksi",
     title: "Kıbrıs Lefkoşa Taksi",
     client: "Kıbrıs Lefkoşa Taksi",
@@ -1125,7 +1167,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "50",
+    n: "52",
     slug: "kardesler-taxi",
     title: "Kardeşler Taxi",
     client: "Kardeşler Taxi",
@@ -1145,7 +1187,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "51",
+    n: "53",
     slug: "sammys-hotel",
     title: "Sammys Hotel",
     client: "Sammys Hotel",
@@ -1167,7 +1209,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "52",
+    n: "54",
     slug: "all-pro-cyprus",
     title: "All Pro Cyprus",
     client: "All Pro Cyprus",
@@ -1189,7 +1231,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "53",
+    n: "55",
     slug: "alert-muhendislik",
     title: "Alert Mühendislik",
     client: "Alert Mühendislik",
@@ -1211,7 +1253,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "54",
+    n: "56",
     slug: "beton-store",
     title: "Beton Store",
     client: "Beton Store",
@@ -1232,7 +1274,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "55",
+    n: "57",
     slug: "virginia-ice-cream",
     title: "Virginia Ice Cream",
     client: "Virginia Ice Cream",
@@ -1254,7 +1296,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "56",
+    n: "58",
     slug: "welcome-pickups",
     title: "Welcome Pickups",
     client: "Welcome Pickups",
@@ -1274,7 +1316,7 @@ export const WORKS: Work[] = [
     },
   },
   {
-    n: "57",
+    n: "59",
     slug: "odeme-takip-botu",
     title: "Ödeme Takip Botu",
     client: "Piton",
@@ -1291,7 +1333,7 @@ export const WORKS: Work[] = [
     scope: "Automation, backend, Telegram integration",
   },
   {
-    n: "58",
+    n: "60",
     slug: "deprem-erken-uyari",
     title: "Deprem Erken Uyarı",
     client: "Piton",
@@ -1308,7 +1350,7 @@ export const WORKS: Work[] = [
     scope: "Deep learning, time series, research",
   },
   {
-    n: "59",
+    n: "61",
     slug: "trafik-levha-okuma",
     title: "Trafik Levha Okuma",
     client: "Piton",
@@ -1325,7 +1367,7 @@ export const WORKS: Work[] = [
     scope: "Computer vision, classification pipeline, research",
   },
   {
-    n: "60",
+    n: "62",
     slug: "yuz-duygu-analizi",
     title: "Yüz Duygu Analizi",
     client: "Piton",
@@ -1342,7 +1384,7 @@ export const WORKS: Work[] = [
     scope: "Computer vision, real-time analysis, research",
   },
   {
-    n: "61",
+    n: "63",
     slug: "hava-goruntu-segmentasyonu",
     title: "Hava Görüntüsü Segmentasyonu",
     client: "Piton",
@@ -1359,7 +1401,7 @@ export const WORKS: Work[] = [
     scope: "Semantic segmentation, satellite imagery, research",
   },
   {
-    n: "62",
+    n: "64",
     slug: "contentflow-ai",
     title: "ContentFlow AI",
     client: "ContentFlow AI",
@@ -1376,7 +1418,7 @@ export const WORKS: Work[] = [
     scope: "SaaS product, AI content, prototype",
   },
   {
-    n: "63",
+    n: "65",
     slug: "social-pro",
     title: "Social Pro",
     client: "Social Pro",
@@ -1393,7 +1435,7 @@ export const WORKS: Work[] = [
     scope: "SaaS product, social media management, prototype",
   },
   {
-    n: "64",
+    n: "66",
     slug: "holly-trader",
     title: "Holly Trader",
     client: "Holly Trader",
@@ -1410,7 +1452,7 @@ export const WORKS: Work[] = [
     scope: "Fintech tool, analytics, prototype",
   },
   {
-    n: "65",
+    n: "67",
     slug: "emlak-sync",
     title: "Emlak Sync",
     client: "Emlak Sync",
@@ -1427,7 +1469,7 @@ export const WORKS: Work[] = [
     scope: "Listing sync, portal integrations, automation",
   },
   {
-    n: "66",
+    n: "68",
     slug: "dolmus-kontrol",
     title: "Dolmuş Güzergah Kontrol",
     client: "Piton",
@@ -1444,7 +1486,7 @@ export const WORKS: Work[] = [
     scope: "Automation, data processing, reporting",
   },
   {
-    n: "67",
+    n: "69",
     slug: "ekh-yapi",
     title: "EKH Yapı",
     client: "EKH Yapı",

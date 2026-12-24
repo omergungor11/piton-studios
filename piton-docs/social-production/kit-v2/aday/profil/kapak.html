@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Facebook kapak adayları</title>
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(/satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(/satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(/satir-02/assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(/satir-02/assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  body { margin: 0; background: #222; padding: 40px; display: grid; gap: 40px; justify-content: start; }
+  /* Facebook kapağı 1640×624. Mobilde yanlardan ~265 px kırpılır: içerik ortadaki 1100 px'te kalır. */
+  .post { position: relative; width: 1640px; height: 624px; overflow: hidden; background: #0b0b0c; color: #f4f2ee; font-family: Outfit; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; vertical-align: middle; }
+
+  /* A · Duvar: ızgaranın bulanık proje duvarı + ortada yatay logo */
+  .a .wall { position: absolute; inset: 0; background: url(/kapak/out/duvar-zemin.png) center 38% / 1640px auto; filter: saturate(.9); }
+  .a .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 52% 70% at 50% 50%, rgba(11,11,12,.78), rgba(11,11,12,.45) 70%, rgba(11,11,12,.6)); }
+  .a .mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); text-align: center; }
+  .a .lock { height: 118px; display: block; margin: 0 auto; }
+  .a .line { margin-top: 34px; font: 400 34px Outfit; color: rgba(244,242,238,.78); letter-spacing: .01em; }
+  .a .line span { color: rgba(244,242,238,.45); padding: 0 14px; }
+
+  /* B · Stüdyo: krom işaret ışık altında, solda iki tonlu başlık */
+  .b { background: radial-gradient(ellipse 34% 80% at 60% 46%, #2b2b2e, #121214 62%, #0a0a0b); }
+  .b .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 180px; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+  .b .mark { position: absolute; left: 820px; top: 32px; width: 560px; height: 560px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+  .b .txt { position: absolute; left: 300px; top: 50%; transform: translateY(-50%); }
+  .b .kick { font: 600 28px Outfit; letter-spacing: .02em; color: rgba(244,242,238,.62); margin-bottom: 26px; }
+  .b h1 { margin: 0; font: 500 76px/1.04 Outfit; letter-spacing: -.02em; }
+  .b h1 span { color: rgba(244,242,238,.42); }
+  .b .sub { margin-top: 28px; font: 400 28px Inter; color: rgba(244,242,238,.66); }
+
+  /* C · Ekran şeridi: gerçek proje ekranları eğik bir şerit hâlinde */
+  .c .strip { position: absolute; left: 50%; top: 50%; display: flex; gap: 28px; transform: translate(-50%, -50%) perspective(2400px) rotateX(18deg) rotateZ(-8deg); }
+  .c .strip img { width: 540px; height: 338px; object-fit: cover; object-position: top; border-radius: 14px; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+  .c .strip.r2 { margin-top: 370px; }
+  .c .strip.r0 { margin-top: -370px; }
+  .c .fade { position: absolute; inset: 0; background: linear-gradient(90deg, #0b0b0c 0, rgba(11,11,12,.2) 22%, rgba(11,11,12,.2) 78%, #0b0b0c 100%), radial-gradient(ellipse 30% 48% at 50% 50%, rgba(11,11,12,.92), rgba(11,11,12,.55) 70%, transparent); }
+  .c .mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+  .c .lock { height: 96px; display: block; margin: 0 auto; }
+  .c .line { margin-top: 28px; font: 400 30px Outfit; color: rgba(244,242,238,.8); }
+</style>
+</head>
+<body>
+  <div class="post a" data-id="fb-kapak-a">
+    <div class="wall"></div><div class="shade"></div>
+    <div class="mid">
+      <img class="lock" src="/aday/marka-c/gorsel/piton-yatay-beyaz.svg" alt="">
+      <div class="line">Web sitesi<span>·</span>Yazılım<span>·</span>Reklam</div>
+    </div>
+  </div>
+
+  <div class="post b" data-id="fb-kapak-b">
+    <div class="floor"></div>
+    <div class="txt">
+      <div class="kick"><span class="dot"></span>&nbsp; piton</div>
+      <h1>İşinize göre<br><span>site ve yazılım.</span></h1>
+      <div class="sub">Tasarım, yapım ve reklam tek elden.</div>
+    </div>
+    <img class="mark" src="/aday/marka-c/gorsel/isaret-krom.png" alt="">
+  </div>
+
+  <div class="post c" data-id="fb-kapak-c">
+    <div class="strip r0"><img src="/assets/ekran/velair-experience.webp"><img src="/assets/ekran/ambalaj-cini.webp"><img src="/assets/ekran/grail.webp"><img src="/assets/ekran/nexos-investment.webp"><img src="/assets/ekran/karga.webp"></div>
+    <div class="strip"><img src="/assets/ekran/fur-crm.webp"><img src="/assets/ekran/alp-sigorta.webp"><img src="/assets/ekran/bt-elevator.webp"><img src="/assets/ekran/futurist.webp"><img src="/assets/ekran/sammys-hotel.webp"></div>
+    <div class="strip r2"><img src="/assets/ekran/maurice.webp"><img src="/assets/ekran/apekon.webp"><img src="/assets/ekran/radyo-juke.webp"><img src="/assets/ekran/horizonte.webp"><img src="/assets/ekran/coffi.webp"></div>
+    <div class="fade"></div>
+    <div class="mid">
+      <img class="lock" src="/aday/marka-c/gorsel/piton-yatay-beyaz.svg" alt="">
+      <div class="line">İşlerimiz: pitonstudios.com</div>
+    </div>
+  </div>
+</body>
+</html>

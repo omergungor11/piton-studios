@@ -1,0 +1,28 @@
+import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { pickMessages } from '@/lib/pick-messages';
+import SiteCheckPage from '@/components/home-v2/inner/site-check-page';
+import { buildPageMetadata } from '@/lib/seo';
+import type { Locale } from '@/lib/site';
+
+const NAMESPACES = ['common', 'homeV2', 'v2Inner', 'v2InnerSiteCheck'] as const;
+
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'v2InnerSiteCheck' });
+  return buildPageMetadata({ locale: locale as Locale, href: '/site-check', title: t('metaTitle'), description: t('metaDescription') });
+}
+
+export default async function Page({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const messages = await getMessages();
+  return (
+    <NextIntlClientProvider messages={pickMessages(messages, NAMESPACES)}>
+      <SiteCheckPage />
+    </NextIntlClientProvider>
+  );
+}

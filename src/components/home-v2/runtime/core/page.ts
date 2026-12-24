@@ -5,9 +5,11 @@
  * lives outside WebGL: the frame's inset, the hero copy drifting away, the player's motion.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap } from "@/components/home-v2/runtime/core/lib";
-import { qsaCached } from "@/components/home-v2/runtime/core/dom";
+import { layoutVersion, qsaCached } from "@/components/home-v2/runtime/core/dom";
+import { isLowPower } from "@/components/home-v2/runtime/core/frame";
 import {
   TEXT_HIDDEN,
   TEXT_SHOWN,
@@ -16,7 +18,7 @@ import {
   initReveals,
   initParallax,
 } from "@/components/home-v2/runtime/sections/reveal";
-import { initProductStack, initFocusStops, updateProductStack } from "@/components/home-v2/runtime/sections/product-stack";
+import { initProductStack, initFocusStops, measureProductStack } from "@/components/home-v2/runtime/sections/product-stack";
 import { initIndustries } from "@/components/home-v2/runtime/sections/industries";
 import { initAboutFounder } from "@/components/home-v2/runtime/sections/about-founder";
 import { initServices, createLineSwap } from "@/components/home-v2/runtime/sections/services";
@@ -103,6 +105,36 @@ function setPlayerMotion(controls: Element, on: boolean) {
   playerSwap.update(on, on);
 }
 
+/** Selektörün ilk öğesi, bellekten; sayfa yeni değiştiyse (bellek henüz boşalmadıysa) belgeden. */
+const first = (selector: string): HTMLElement | null => {
+  const el = qsaCached(selector)[0];
+  return !el || el.isConnected ? (el ?? null) : document.querySelector<HTMLElement>(selector);
+};
+const put = (el: HTMLElement, name: "height" | "opacity" | "filter" | "transform" | "translate", value: string) => {
+  if (el.style[name] !== value) el.style[name] = value;
+};
+const round = (value: number, steps = 1000) => Math.round(value * steps) / steps;
+
+let insets = { version: -1, start: 40, end: 20 };
+function frameInsets() {
+  if (insets.version !== layoutVersion()) {
+    const root = getComputedStyle(hv2Root());
+    insets = {
+      version: layoutVersion(),
+      start: parseFloat(root.getPropertyValue("--frame-inset-start")) || 40,
+      end: parseFloat(root.getPropertyValue("--frame-inset-end")) || 20,
+    };
+  }
+  return insets;
+}
+
+/** Kapak yazısı kaydıkça söner. Telefonda blur yok: her karede yazının yeniden çizilmesi demek. */
+function driftAway(el: HTMLElement, t: number, vw: number) {
+  put(el, "opacity", String(round(1 - t)));
+  if (!isLowPower) put(el, "filter", `blur(${round(5 * t)}px)`);
+  put(el, "transform", `translateX(${round(vw * t)}vw)`);
+}
+
 /**
  * bundle `Zw` — `scene` is passed by the WebGL scroll handler and unused here; `progress` is the page's
  * scroll progress as the scene measures it (kept between calls).
@@ -111,46 +143,37 @@ export function updateFrame(_scene?: unknown, progress?: number) {
   if (progress === undefined) progress = lastProgress;
   else lastProgress = progress;
   bindResize();
-  const t = Math.min(1, window.scrollY / (window.innerHeight * FRAME_SCROLL_SCREENS));
-  const root = getComputedStyle(hv2Root());
-  const start = parseFloat(root.getPropertyValue("--frame-inset-start")) || 40;
-  const end = parseFloat(root.getPropertyValue("--frame-inset-end")) || 20;
+  // cutTo ve sayfa geçişi bunu scrollTo'nun hemen ardından çağırır: konum canlı okunur (frameScrollY henüz eskidir).
+  const y = window.scrollY;
+  const vh = window.innerHeight;
+  const { start, end } = frameInsets();
+  const paintStack = measureProductStack();
+  const t = Math.min(1, y / (vh * FRAME_SCROLL_SCREENS));
   const inset = `${(window.innerWidth > 1440 ? start - (start - end) * t : end).toFixed(2)}px`;
   if (inset !== lastInset) {
     lastInset = inset;
     hv2Root().style.setProperty("--frame-inset", inset);
   }
-  const logo = document.querySelector<HTMLElement>(".header__logo-img");
-  if (logo) logo.style.height = "2.55rem";
-  const controls = document.querySelector(".player__controls-wrapper");
+  const logo = first(".header__logo-img");
+  if (logo) put(logo, "height", "2.55rem");
+  const controls = first(".player__controls-wrapper");
   if (controls) {
     const onHero = (qsaCached('[data-barba="container"]').at(-1) || document).querySelector("[data-orb]") ? 1 - t : 0;
     const atEnd = Math.min(1, Math.max(0, (progress - 0.45) / 0.4));
     playerInView = onHero > 0.5 || atEnd > 0.5;
     setPlayerMotion(controls, playerInView && musicPlaying);
   }
-  const heroContent = document.querySelector<HTMLElement>("[data-orb].hero--statement .hero__content");
+  const heroContent = first("[data-orb].hero--statement .hero__content");
   if (heroContent) {
-    const drift =
-      narrow.matches && !hv2Root().classList.contains("reduce-motion")
-        ? Math.min(window.scrollY, window.innerHeight * 1.5) * HERO_DRIFT
-        : 0;
-    heroContent.style.translate = drift ? `0 ${drift.toFixed(1)}px` : "";
+    // Telefonda yok: kodla geri itilen yazı native kaydırmada titriyor.
+    const drift = narrow.matches && !isTouchLayout() && !hv2Root().classList.contains("reduce-motion") ? Math.min(y, vh * 1.5) * HERO_DRIFT : 0;
+    put(heroContent, "translate", drift ? `0px ${round(drift, 10)}px` : "");
   }
-  updateProductStack();
-  const title = document.querySelector<HTMLElement>("[data-orb] .hero__title");
-  if (title) {
-    title.style.opacity = String(1 - t);
-    title.style.filter = `blur(${5 * t}px)`;
-    title.style.transform = `translateX(${-5 * t}vw)`;
-  }
-  const location = document.querySelector<HTMLElement>("[data-orb] .hero__location");
-  if (location) {
-    location.style.opacity = String(1 - t);
-    location.style.filter = `blur(${5 * t}px)`;
-    const shift = window.innerWidth < 1024 ? -5 * t : 5 * t;
-    location.style.transform = `translateX(${shift}vw)`;
-  }
+  paintStack();
+  const title = first("[data-orb] .hero__title");
+  if (title) driftAway(title, t, -5);
+  const location = first("[data-orb] .hero__location");
+  if (location) driftAway(location, t, window.innerWidth < 1024 ? -5 : 5);
 }
 
 /** bundle `pL` */

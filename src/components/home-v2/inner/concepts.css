@@ -1,0 +1,362 @@
+/* Konseptler sayfası (inner/concepts-page.tsx, concept-window.tsx). */
+.hv2 .inner-concepts .about__pin--stage {
+  justify-content: flex-start;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+.hv2 .concepts {
+  display: grid;
+  grid-template-columns: minmax(15rem, 3fr) minmax(0, 10fr);
+  /* Pencere ve şerit birlikte tek ekrana sığar: üst boşluk + şerit + alt çerçeve düğmeleri düşülür. */
+  grid-template-rows: max(23rem, calc(100svh - 20rem)) auto;
+  gap: 1.5rem 2.5rem;
+}
+.hv2 .concepts__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hv2 .concepts .concepts__title.home-section__heading:not(.about__heading) {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.2vw, 3.75rem);
+  line-height: 1.04;
+}
+.hv2 .concepts__task {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 1.9vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.hv2 .concepts__what,
+.hv2 .concepts__note {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.hv2 .concepts__note {
+  margin: 0;
+}
+.hv2 .concepts__window {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Sağdaki dikey menünün yeri. */
+  margin-right: 7.5rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #1a1a1a;
+}
+.hv2 .concepts__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 1rem;
+  font-size: 0.95rem;
+}
+.hv2 .concepts__bar p {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hv2 .concepts__bar strong {
+  margin-right: 0.5rem;
+  font-weight: 400;
+}
+.hv2 .concepts__bar span {
+  color: var(--muted);
+}
+.hv2 .concepts__bar a,
+.hv2 .concepts__bar button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hv2 .concepts__screen {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+}
+.hv2 .concepts__screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation: concepts-open 0.7s var(--ease-out) both;
+}
+.hv2 .concepts__screen iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  background: #000;
+  opacity: 0;
+  transform-origin: 0 0;
+  transition: opacity 0.4s;
+}
+.hv2 .concepts__screen iframe.is-loaded {
+  opacity: 1;
+}
+.hv2 .concepts__start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 8, 8, 0.36);
+}
+.hv2 .concepts__run,
+.hv2 .concepts__loading {
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+  margin: 0;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 99px;
+  background: #fafafa;
+  color: #121212;
+  font: inherit;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: scale 0.3s var(--ease-out);
+}
+.hv2 .concepts__run--touch {
+  display: none;
+}
+.hv2 .concepts__loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: #121212;
+  color: #fafafa;
+  translate: -50% -50%;
+  cursor: default;
+}
+@media (hover: hover) {
+  .hv2 .concepts__run:hover {
+    scale: 1.05;
+  }
+}
+.hv2 .concepts__strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  gap: 0.75rem;
+}
+.hv2 .concepts__strip button {
+  display: grid;
+  place-items: center;
+  height: 5rem;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.hv2 .concepts__strip button:first-child svg {
+  rotate: 180deg;
+}
+.hv2 .concepts__strip ul {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+.hv2 .concepts__strip li {
+  flex: 0 0 8rem;
+}
+.hv2 .concepts__strip a {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.hv2 .concepts__strip img {
+  display: block;
+  width: 100%;
+  height: 5rem;
+  margin-bottom: 0.5rem;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 8px;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.hv2 .concepts__strip a[aria-current] {
+  color: #fafafa;
+}
+.hv2 .concepts__strip a[aria-current] img {
+  opacity: 1;
+  outline: 2px solid #fafafa;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .hv2 .concepts__strip a:hover {
+    color: #fafafa;
+  }
+  .hv2 .concepts__strip a:hover img {
+    opacity: 1;
+  }
+}
+.hv2 .concepts a:focus-visible,
+.hv2 .concepts button:focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 3px;
+}
+
+/* Fare penceredeki sitedeyken bu sayfaya hareket gelmez: sayfanın imleci donup kalmasın. */
+.hv2:has(.concepts__screen iframe:hover) :is(.cursor__ball, .cursor-tooltip) {
+  visibility: hidden;
+}
+
+/* İkinci bölüm: teknik, ne işe yaradığı, örnekleri. */
+.hv2 .inner-concepts-uses ul {
+  margin: clamp(2rem, 6vh, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hv2 .inner-concepts-uses li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  gap: 0.75rem 2.5rem;
+  padding: 1.75rem 0;
+  border-top: var(--line) solid var(--rule);
+}
+.hv2 .inner-concepts-uses h3 {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.hv2 .inner-concepts-uses li p {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.hv2 .inner-concepts-uses__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0 1.25rem;
+}
+.hv2 .inner-concepts-uses__links a {
+  color: #fafafa;
+  text-underline-offset: 0.25em;
+}
+.hv2 .inner-index__concepts {
+  margin: 1.5rem 0 0;
+}
+@keyframes concepts-open {
+  from {
+    clip-path: polygon(0 100%, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 -110%, 0 100%, 210% 100%);
+  }
+}
+.hv2.reduce-motion .concepts__screen img {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2 .concepts__screen img {
+    animation: none;
+  }
+}
+/* Dokunmatikte ve dar ekranda pencere küçük kalır: site yeni sekmede açılır. */
+@media (hover: none), (max-width: 899px) {
+  .hv2 .concepts__run {
+    display: none;
+  }
+  .hv2 a.concepts__run {
+    display: flex;
+  }
+}
+@media screen and (max-width: 899px) {
+  .hv2 .concepts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .hv2 .concepts__side,
+  .hv2 .concepts__now {
+    display: contents;
+  }
+  .hv2 .concepts__window {
+    margin-right: 0;
+  }
+  .hv2 .concepts__screen {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+  .hv2 .concepts__bar span,
+  .hv2 .concepts__bar a {
+    display: none;
+  }
+  .hv2 .concepts__bar p {
+    line-height: 2.75rem;
+  }
+  .hv2 .concepts__strip {
+    grid-template-columns: minmax(0, 1fr);
+    margin-right: calc(var(--frame-inset-end) * -1);
+  }
+  .hv2 .concepts__strip button {
+    display: none;
+  }
+  .hv2 .concepts__window {
+    order: 1;
+  }
+  .hv2 .concepts__strip {
+    order: 2;
+  }
+  .hv2 .concepts__task {
+    order: 3;
+    margin: 0.75rem 0 0;
+  }
+  .hv2 .concepts__what {
+    order: 4;
+    margin: -0.5rem 0 0;
+  }
+  .hv2 .concepts__now > a {
+    order: 5;
+    align-self: flex-start;
+  }
+  .hv2 .concepts__note {
+    order: 6;
+  }
+  .hv2 .inner-concepts-uses li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hv2 .inner-concepts-uses__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}

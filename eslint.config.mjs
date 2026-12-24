@@ -12,11 +12,27 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "Portgolio/**",
+    // Doküman, sosyal kit taslakları ve vendored kütüphaneler: sitenin kodu değil.
+    "piton-docs/**",
   ]),
   // .cjs zaten CommonJS — require() orada dogru kullanim, TS kurali gecerli degil.
   {
     files: ["**/*.cjs"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  // "_" onekli ad bilerek kullanilmayan anlamina gelir (imza uyumu, rest ile alan ayiklama).
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+          destructuredArrayIgnorePattern: "^_",
+        },
+      ],
+    },
   },
   // /v2 prototipi: piton-v2/solv taslaginin dekompile edilmis runtime'i (~16K satir, tekil sistemler). Tipli yeniden yazim kapsam disi;
   // bu klasorde dosya basi `@ts-nocheck` ve eski stil kaliplari kabul edilir. Yeni kod (home-v2/*.ts(x)) kurallara tabidir.

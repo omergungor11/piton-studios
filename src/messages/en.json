@@ -609,6 +609,7 @@
     "cookies": "Cookies",
     "terms": "Terms of Use",
     "relatedSolutions": "Related solutions",
+    "relatedLocations": "Region page",
     "menu": {
       "solutions": "Solutions",
       "solutionNames": {
@@ -628,7 +629,7 @@
         "finance-customer-portal": "Secure Customer Portal for Finance Companies",
         "hotel-maintenance-care": "Season-Proof Maintenance for Hotel Sites",
         "real-estate-crm": "CRM for Real Estate Agencies",
-        "construction-erp": "ERP for Construction Companies",
+        "construction-erp": "Construction ERP Software",
         "manufacturing-erp": "ERP for Manufacturing Companies",
         "b2b-dealer-portal": "B2B Ordering Portal for Dealers",
         "restaurant-qr-ordering": "QR Menu & Ordering for Restaurants",
@@ -659,7 +660,9 @@
       "featuredSolutions": "Featured solutions",
       "allSolutions": "All solutions",
       "allSectors": "Industries"
-    }
+    },
+    "concepts": "Concepts",
+    "siteCheck": "Site check"
   },
   "works": {
     "grail": {
@@ -1493,6 +1496,26 @@
         "outcome": "The result is a live four-page concept site: a strong hero, a scroll scene that explains the product layer by layer, and direct access to the menu. It shows our approach to building lightweight but memorable websites for restaurants, cafés and local businesses. Scene and menu imagery is representative and was generated with AI for this concept; the brand and logo belong to their respective owner."
       },
       "kind": "Web Design · Restaurant"
+    },
+    "marisland": {
+      "title": "Marisland",
+      "kind": "Web App · Interactive 3D",
+      "summary": "A living 3D archipelago in the browser, generated entirely in code.",
+      "body": [
+        "Marisland is a world of seven islands we built with three.js that opens right in the browser. Everything from terrain and buildings to textures and creatures is generated in code, with no ready-made 3D models or images. From afar you see the silhouettes of the islands; as you zoom in, villages, boats, villagers, sheep and crabs on the beach come into view.",
+        "Day turns to night, the weather changes and lanterns light up one by one in the evening. Visitors can change the time and weather, shape the terrain with a brush and share their island with a link. Visual quality adapts to the device, and on phones the world is explored by touch. Built as our own product, Marisland is live as a public demo."
+      ],
+      "role": "Product / Development"
+    },
+    "tradeium": {
+      "title": "Tradeium",
+      "kind": "Desktop App · Finance",
+      "summary": "A trading research terminal that brings live market data, technical indicators and AI analysts onto one screen.",
+      "body": [
+        "Tradeium is a desktop trading research terminal we are building for our own use. A background service written in Rust takes the live price feed from the exchange, fills gaps in the data by itself, calculates technical indicators and marks signals. In the desktop interface, charts, the watchlist and the status of running services sit side by side.",
+        "AI analysts comment on the market, but no comment turns directly into an order: every plan first passes a risk check with fixed rules, and a single button stops everything. The system runs on virtual money and is still in development. It is not investment advice or a product for sale; it is our work on combining live data, risk rules and AI in one product."
+      ],
+      "role": "Product / Development"
     }
   },
   "areas": {
@@ -3387,7 +3410,7 @@
   "faqItems": {
     "what-is-piton-studios": {
       "q": "What is Piton, and what does it do?",
-      "a": "Piton is an independent digital studio founded in 2021, working end-to-end from concept to launch across web design, web applications, automation, AI integration, and digital growth. Design, code, and business strategy are handled by the same team rather than being split across separate vendors. Its portfolio includes 49 delivered projects.",
+      "a": "Piton is an independent digital studio founded in 2021, working end-to-end from concept to launch across web design, web applications, automation, AI integration, and digital growth. Design, code, and business strategy are handled by the same team rather than being split across separate vendors. Its portfolio includes {projectCount} projects, {clientProjectCount} of them client work and the rest concept and in-house projects.",
       "detail": [
         "It works as one team spanning design, code, and AI — the same people carry a project from discovery through launch, with no coordination loss between separate agencies.",
         "It works across 12 service areas, from web design and web applications to e-commerce, process automation, AI/ML projects, and SEO/GEO — which one fits is decided project by project in a discovery call."
@@ -3402,10 +3425,18 @@
     },
     "where-are-you-located": {
       "q": "Where are you based, and which regions do you serve?",
-      "a": "Piton is a Turkey-based, fully remote independent studio. No office visit is required — calls run over video and written communication, so work happens with local businesses and international clients alike, without geographic limits. Clients across Europe and the Gulf are served on the same basis as clients in Turkey.",
+      "a": "Piton is an independent studio based in Eskişehir, Turkey. It mainly builds websites, e-commerce stores, and custom software for businesses in North Cyprus (TRNC) and Turkey, and works with businesses abroad in the same way. Work runs remotely over video calls and written communication; clients in Turkey and North Cyprus can also meet in person when needed.",
       "detail": [
         "The team works in the Turkey time zone, but the project flow is not bound to it — discovery, design, and development steps are scheduled around the time difference, with calls set early or late when needed.",
         "For international clients, invoicing and payment are set up for international transfer and card payments; details are settled at the quote stage."
+      ]
+    },
+    "north-cyprus": {
+      "q": "Do you work with businesses in North Cyprus?",
+      "a": "Yes. Piton works remotely with businesses in North Cyprus (TRNC), and the portfolio includes North Cyprus projects in real estate, transportation, classifieds, and services. Discovery, design approval, and delivery run over video calls and written communication. Sites can be built in several languages, including the Turkish, English, and Russian that North Cyprus businesses often need.",
+      "detail": [
+        "North Cyprus work includes real estate investment sites for Pampas Investment and Pinnacle Yatırım, a multilingual property platform for Nexos Investment, a booking-enabled taxi site for Kıbrıs Lefkoşa Taksi, a corporate site for All Pro Cyprus, and an automation layer for the Gel Gez Gör classifieds site.",
+        "Emlak Sync, a panel we built for real estate offices, publishes listings to North Cyprus property portals from one place and keeps them in sync."
       ]
     },
     "team-size": {
@@ -3434,7 +3465,7 @@
     },
     "portfolio-proof": {
       "q": "What have you built before? Can you show references?",
-      "a": "The portfolio includes 49 delivered projects across web design, web applications, e-commerce, AI/ML, automation, and simulation. Standout work such as Nexos Investment, Ambalaj Cini, and Sammys can be reviewed as case studies on their project pages, with process and outcome laid out in detail.",
+      "a": "The portfolio includes {projectCount} projects, {clientProjectCount} of them client work, across web design, web applications, e-commerce, AI/ML, automation, and simulation. Standout work such as Nexos Investment, Ambalaj Cini, and Sammys can be reviewed as case studies on their project pages, with process and outcome laid out in detail.",
       "detail": [
         "Every project page shows the client, year, scope, and technology used; larger cases are also told in detail as a full case study covering process and outcome.",
         "If a direct reference call is requested, we can put you in touch with the relevant client — except for projects under an NDA."
@@ -3498,7 +3529,7 @@
     },
     "industries": {
       "q": "Which industries do you have experience in?",
-      "a": "The portfolio includes 68 projects across construction/engineering, real estate, tourism, finance, transportation, e-commerce, food/packaging, and SaaS/AI-ML. The leading sector shifts year to year with demand, but the way of working, process, and team have stayed the same since 2021.",
+      "a": "The portfolio includes {projectCount} projects across construction/engineering, real estate, tourism, finance, transportation, e-commerce, food/packaging, and SaaS/AI-ML. The leading sector shifts year to year with demand, but the way of working, process, and team have stayed the same since 2021.",
       "detail": [
         "2021-2022 leaned toward corporate sites and branding, 2022-2023 toward e-commerce and real estate/tourism, 2024 toward finance and transportation, and 2025 toward AI/ML and SaaS projects.",
         "For regulated fields requiring deep sector-specific compliance knowledge, such as healthcare or legal, extra research is done before the project starts — this can extend the discovery timeline slightly."
@@ -4023,7 +4054,7 @@
     },
     "remote-work": {
       "q": "Do you work remotely, or is an in-person meeting possible?",
-      "a": "We work fully remote — the studio is based in Turkey, and the whole process runs on video calls, written communication, and weekly previews. An in-person meeting can be considered on request when location allows, but that's not our standard, default way of working.",
+      "a": "We work remotely: the studio is based in Eskişehir, Turkey, and projects run on video calls, written communication, and weekly previews. Clients in Turkey and North Cyprus can meet us in person when needed; for clients in other countries the whole process runs online. Which meetings happen in person is agreed together during discovery.",
       "detail": [
         "During development, a working version is published live to a preview URL every week; what we ask of you is a short weekly look, not a long meeting chain or constantly asking for status — the process itself is already visible right there in the preview.",
         "That same rhythm continues after launch: a short monthly review call goes over the metrics together, and working remotely never reduces the frequency or quality of communication — it just changes the format and the channel used at that moment."
@@ -4328,13 +4359,14 @@
   },
   "sectorItems": {
     "finance": {
+      "short": "Finance",
       "title": "Digital Solutions for Finance",
       "metaTitle": "Digital Solutions for Finance | Piton",
       "metaDescription": "Live-data websites, payment-tracking automation and data reporting for exchange offices, crypto centers and finance companies — end-to-end solutions.",
-      "intro": "In finance, digital needs are built on trust and up-to-date information: a site showing live rates, a system that automates payment tracking, and infrastructure that reports data correctly all work together. We combine the live-data sites built for Halas Exchange and Arslan Coin Center with the automation experience behind our own products, Ödeme Takip Botu and Holly Trader.",
+      "intro": "In finance, digital needs are built on trust and up-to-date information: a site showing live rates, a system that automates payment tracking, and infrastructure that reports data correctly all work together. We combine the live-data sites built for Halas Exchange and Arslan Coin Center with the automation experience behind our own products, Ödeme Takip Botu, Holly Trader and Tradeium.",
       "bullets": {
         "1": "Web Design — trust-building, multilingual finance sites with live rate information and branch details, as we built for Halas Exchange and Arslan Coin Center.",
-        "2": "Web App / Live Data — bringing the market-data collection, processing and reporting flow we built for our Holly Trader prototype into your site or panel.",
+        "2": "Web App / Live Data — bringing the market-data collection, processing and reporting flow we built for Holly Trader and Tradeium into your site or panel.",
         "3": "Automation — tying installment, due-date and collection tracking to automatic reminders, as we built for our own Ödeme Takip Botu.",
         "4": "WhatsApp & Chatbot — a WhatsApp flow that automatically answers current-rate or service questions.",
         "5": "SEO & Data Compliance — multilingual content and local SEO to reach local and foreign customers alike, with data storage and KVKK/GDPR compliance considered from the start."
@@ -4348,11 +4380,12 @@
       "ctaText": "Tell us about your finance site or automation need — let's plan it together.",
       "detail": {
         "1": "In finance, the website is where trust is tested first; people size up a business before entrusting it with their money. A site that pairs live data with transparent corporate information stops being a 'call for the current price' screen and becomes a tool customers return to throughout the day — turning visitors into customers without routing them through phone calls first. Alongside that, recurring work like payment and due-date tracking can be made systematic through automation: an overdue collection that slips through a manual spreadsheet doesn't slip through an automatic reminder.",
-        "2": "For Halas Exchange we combined live rate information with branch locations and corporate content in one experience; for Arslan Coin Center we delivered a site that presents crypto trading with an emphasis on transparency. On our own side, we built the market-data collection, processing and reporting flow end to end for our Holly Trader prototype, and developed Ödeme Takip Botu, an internal tool that tracks installment, check and cash payment due dates and sends automatic Telegram reminders — experience we bring into finance projects that need live data and automation.",
+        "2": "For Halas Exchange we combined live rate information with branch locations and corporate content in one experience; for Arslan Coin Center we delivered a site that presents crypto trading with an emphasis on transparency. On our own side, we built the market-data collection, processing and reporting flow end to end for our Holly Trader prototype; in Tradeium we brought the live price feed, technical indicators and AI analysts onto one desktop screen under fixed risk rules, running on virtual money and still in development; and we developed Ödeme Takip Botu, an internal tool that tracks installment, check and cash payment due dates and sends automatic Telegram reminders — experience we bring into finance projects that need live data and automation.",
         "3": "The outcome framework rests on clarity, findability and security. Turkish, English and Russian content reaches local and foreign customers at once; local SEO drives classic search visibility while GEO does the same for AI-driven search. A WhatsApp flow that automatically answers rate or service questions keeps visitors informed without a phone call. Automated payment and due-date tracking frees up the team's time, and data storage and KVKK/GDPR compliance are built into the project from day one — the result is a system that builds customer trust while cutting the manual work behind the scenes."
       }
     },
     "e-commerce": {
+      "short": "E-Commerce",
       "title": "Digital Solutions for E-Commerce",
       "metaTitle": "Digital Solutions for E-Commerce | Piton",
       "metaDescription": "Payment integration, stock and shipping automation, Google & Meta ad management and SEO — the approach that drove 30% growth for Ambalaj Cini.",
@@ -4378,6 +4411,7 @@
       }
     },
     "corporate": {
+      "short": "Corporate",
       "title": "Digital Solutions for Corporate Businesses",
       "metaTitle": "Digital Solutions for Corporate Businesses | Piton",
       "metaDescription": "From a corporate website to custom software, ERP/CRM and automation — we design and build every digital system a growing company needs, under one roof.",
@@ -4403,6 +4437,7 @@
       }
     },
     "real-estate": {
+      "short": "Real Estate",
       "title": "Digital Solutions for Real Estate",
       "metaTitle": "Digital Solutions for Real Estate | Piton",
       "metaDescription": "Custom listing platforms, multi-portal sync, corporate sites and SEO for real estate agencies and investment firms — end-to-end digital solutions.",
@@ -4428,6 +4463,7 @@
       }
     },
     "transportation": {
+      "short": "Transport & Transfer",
       "title": "Digital Solutions for Transportation",
       "metaTitle": "Digital Solutions for Transportation | Piton",
       "metaDescription": "Booking-ready websites, WhatsApp integration, route automation and local SEO for taxi and transfer companies — end-to-end digital solutions, delivered.",
@@ -4453,6 +4489,7 @@
       }
     },
     "restaurant": {
+      "short": "Restaurants & Cafes",
       "title": "Digital Solutions for Restaurants & Cafés",
       "metaTitle": "Digital Solutions for Restaurants & Cafés | Piton",
       "metaDescription": "We build the full digital toolkit for restaurants and cafés — online ordering, automation, WhatsApp reservations and local SEO, not just a website.",
@@ -4478,6 +4515,7 @@
       }
     },
     "tourism": {
+      "short": "Tourism & Hotels",
       "title": "Digital Solutions for Tourism & Hospitality",
       "metaTitle": "Digital Solutions for Tourism & Hospitality | Piton",
       "metaDescription": "From gallery-led hotel sites to WhatsApp-integrated transfer bookings and multilingual SEO, we build the full digital stack for tourism businesses.",
@@ -4503,6 +4541,7 @@
       }
     },
     "health": {
+      "short": "Health & Clinics",
       "title": "Digital Solutions for Healthcare & Clinics",
       "metaTitle": "Digital Solutions for Healthcare & Clinics | Piton",
       "metaDescription": "For clinics and healthcare providers we design trust-building sites, appointment flows, WhatsApp reminders and multilingual SEO — not just a homepage.",
@@ -4528,6 +4567,7 @@
       }
     },
     "construction": {
+      "short": "Construction",
       "title": "Digital Solutions for Construction & Architecture",
       "metaTitle": "Digital Solutions for Construction Firms | Piton",
       "metaDescription": "From project galleries to e-commerce, ERP & CRM and local SEO, we build trust-focused digital solutions for construction firms and architecture studios.",
@@ -4553,6 +4593,7 @@
       }
     },
     "education": {
+      "short": "Education",
       "title": "Digital Solutions for Education Providers",
       "metaTitle": "Digital Solutions for Education Providers | Piton",
       "metaDescription": "We build online application systems, automation, WhatsApp notifications, an AI assistant and SEO for schools, course centers and training providers.",
@@ -4578,6 +4619,7 @@
       }
     },
     "beauty": {
+      "short": "Beauty & Hair",
       "title": "Digital Solutions for Beauty Salons",
       "metaTitle": "Digital Solutions for Beauty Salons | Piton",
       "metaDescription": "We build appointment-focused websites, WhatsApp booking automation, no-show reminders and local SEO for beauty salons, hairdressers and spas.",
@@ -4603,6 +4645,7 @@
       }
     },
     "engineering": {
+      "short": "Engineering",
       "title": "Digital Solutions for Engineering Firms",
       "metaTitle": "Digital Solutions for Engineering Firms | Piton",
       "metaDescription": "We build end-to-end digital solutions for engineering and technical consultancy firms: corporate sites, custom software, automation, AI assistants and SEO.",
@@ -4628,6 +4671,7 @@
       }
     },
     "industry": {
+      "short": "Manufacturing",
       "title": "Digital Solutions for Industry & Manufacturing",
       "metaTitle": "Industry & Manufacturing Solutions | Piton",
       "metaDescription": "We build corporate sites, ERP & CRM, B2B dealer portals, automation and SEO for factories, producers and industrial suppliers — end-to-end digital solutions.",
@@ -4650,6 +4694,162 @@
         "1": "Digitization in industrial and manufacturing firms usually breaks down on two fronts: on the outward-facing side, the site doesn't explain the product catalog and production capacity to B2B buyers; on the inward-facing side, accounts, stock and production data stay scattered across different spreadsheets. These two sides need to be built together, not separately: a dealer or buyer should find what they need on the site, and once they place an order, that data should flow straight into your stock and production plan. We built exactly this combination for furniture manufacturers with FurCRM and for a packaging supplier with Ambalaj Cini.",
         "2": "Our approach is to connect the corporate site to the system behind it. In FurCRM we brought product & variant management, accounts & finance tracking, the quote-order-invoice flow and dealer management together in one panel, covering a furniture manufacturer's entire operation with production tracking and reporting modules. In Ambalaj Cini we connected the storefront to a full back-office covering stock, shipping, invoicing and accounting — it's been running since 2022. As with BT Elevator, on the corporate side we use a multilingual structure and technical SEO to reach B2B buyers and international partners in their own language.",
         "3": "What you should expect from a well-built industrial foundation is a single data flow from production to dealer: a dealer orders on the site or portal, the data flows straight into stock and production planning, and nothing gets entered twice. Automation takes over order, stock and shipment notifications, while the corporate site builds the trust a B2B buyer needs before requesting a quote — at a glance, before the first call. The result is a system that looks professional to the outside world, cuts your dependency on spreadsheets and scattered tables on the inside, and can grow with new dealers and product lines as your company does."
+      }
+    },
+    "insurance": {
+      "short": "Insurance",
+      "title": "Digital Solutions for Insurance Agencies",
+      "metaTitle": "Digital Solutions for Insurance Agencies | Piton",
+      "metaDescription": "Websites with quote forms, WhatsApp quote requests, policy renewal reminders and client tracking for insurance agencies, all from one team.",
+      "intro": "An insurance agency's website has two jobs: explain the products clearly and get every quote request to you. For Alp Sigorta we built a corporate site with a service catalog, a quote form and information pages. We extend the same approach with quote requests over WhatsApp, renewal reminders and client tracking.",
+      "bullets": {
+        "1": "Web Design — as we did for Alp Sigorta, each insurance product gets its own clear page, with the quote form right inside it.",
+        "2": "WhatsApp & Chatbot — the client picks the type of insurance and enters the details needed; a complete request reaches your agent.",
+        "3": "Automation — reminders are prepared from policy end dates, so renewals no longer depend on memory or a calendar note.",
+        "4": "ERP & CRM — clients, policies, quotes and conversation history sit on one screen; whoever takes over a file can see its past.",
+        "5": "SEO & GEO — product pages and frequently asked questions are built to answer what people actually search for."
+      },
+      "painTitle": "The most common problems we see at insurance agencies",
+      "painPoints": {
+        "1": "Clients who want a quote can't find the form, and when nobody answers the phone they write to another agency.",
+        "2": "Policy end dates are tracked in Excel or a diary; a missed renewal turns into a lost client.",
+        "3": "The site lists product names but not what they cover, so the same questions are answered by phone every day."
+      },
+      "ctaText": "Let's bring your quote requests into one place; tell us how your agency works today.",
+      "detail": {
+        "1": "Insurance is something people compare before deciding. A visitor looks at several agencies at once and usually continues with the first one that gives a clear answer. That is why we treat the site as a tool that starts a quote request, not as a brochure: short explanations, a visible quote step, and a request that reaches the right person straight away.",
+        "2": "For Alp Sigorta we developed a corporate site that presents its insurance services, with the service catalog, quote form and client information pages in one structure. We also have experience with reminders: our own product, Ödeme Takip Botu, watches upcoming due dates and sends automatic reminders over Telegram. Tracking policy renewals follows the same logic.",
+        "3": "Wherever you collect client information, we ask only for what is needed: no unnecessary ID details in the form, a privacy notice in plain sight, and an early conversation about where the data is kept. Your team doesn't type the same information twice, clients don't wait on the phone to explain what they need, and renewals come up when they are due."
+      }
+    },
+    "logistics": {
+      "short": "Logistics & Fleet",
+      "title": "Digital Solutions for Logistics and Fleets",
+      "metaTitle": "Digital Solutions for Logistics and Fleets | Piton",
+      "metaDescription": "Automatic reports from GPS data, route control, operations panels and customer updates for logistics companies and vehicle fleets.",
+      "intro": "In a fleet the data usually exists already: the tracking system records every movement, but the record never becomes a report. In our Minibus Route Control project we built a system that turns Excel data from a GPS program into per-line control reports. We adapt the same approach to logistics, shuttle and delivery fleets.",
+      "bullets": {
+        "1": "Automation — data from your tracking program is read, checked against your rules and turned into a report by itself.",
+        "2": "Data Engineering — records from different devices and files are collected in one format, so questions about the past can be answered.",
+        "3": "Custom Software — if your trips, vehicles, drivers and deliveries don't fit an off-the-shelf package, we write an operations system around the way you work.",
+        "4": "Web App — planners, field staff and management look at the same screen, each with their own access; nobody has to call to ask for status.",
+        "5": "Web Design — a site that explains your service areas, vehicle types and quote process, and sends requests straight to your team."
+      },
+      "painTitle": "The most common problems we see in logistics and fleets",
+      "painPoints": {
+        "1": "The vehicle tracking data is there but nobody reads it; route checks are done by hand in Excel.",
+        "2": "The trip plan travels through message groups, and you only find out which version is final by asking.",
+        "3": "Customers call to find out where their load is, and the office calls the driver for the same answer."
+      },
+      "ctaText": "Let's turn the tracking data you already have into a useful report; tell us how you check it today.",
+      "detail": {
+        "1": "In fleet management the real loss is often not in the vehicle but in information passing from hand to hand. The tracking program records, someone downloads the file, someone else goes through it line by line, and the result is sent as a message. Our first job is to find which link in that chain repeats every day, and to start there.",
+        "2": "In the Minibus Route Control project we developed a web app that checks whether a city's lines run on time. Excel data from the GPS program is processed and a control report is produced for each line, turning hours of manual checking into minutes. The most practical part of this approach is that you can start with the file your current devices already produce, without replacing them.",
+        "3": "We suggest starting with one small report and growing it as it proves useful. The first step automates a single report; trip planning, driver notifications or customer updates come later. The team doesn't have to give up its routine in one day, and you see what each step brings before moving on."
+      }
+    },
+    "service-companies": {
+      "short": "Service Companies",
+      "title": "Digital Solutions for Service Companies",
+      "metaTitle": "Digital Solutions for Service Companies | Piton",
+      "metaDescription": "Service pages, job requests over WhatsApp, appointment tracking and local search visibility for cleaning, maintenance, renovation and technical service firms.",
+      "intro": "For companies that offer several services, the biggest problem is showing at a glance what they do. For All Pro Cyprus we brought service details, references and contact information together on a multilingual site. We build the same order for cleaning, maintenance, renovation and technical service firms, together with job requests, planning and local search.",
+      "bullets": {
+        "1": "Web Design — as with All Pro Cyprus, each service gets its own page with a clear scope, process and contact step.",
+        "2": "WhatsApp & Chatbot — the client picks a service and sends a location and a photo; your team understands the job before visiting.",
+        "3": "Automation — incoming requests land in a list, are assigned to the team, and the client gets an appointment reminder.",
+        "4": "SEO & GEO — services and areas are explained together, so people searching nearby land on the right page.",
+        "5": "Google Ads — campaigns that appear only in the area you serve, to people who need help and are searching right now."
+      },
+      "painTitle": "The most common problems we see at service companies",
+      "painPoints": {
+        "1": "The site doesn't list the jobs you do one by one, so clients leave without finding the service they need.",
+        "2": "Requests arrive separately by phone, WhatsApp and social media; on a busy day one of them is always forgotten.",
+        "3": "The same questions are asked every time a price is needed, and the real job only becomes clear on site."
+      },
+      "ctaText": "Let's put your services and incoming requests in order; tell us which job you do most.",
+      "detail": {
+        "1": "People choosing a service company are usually in a hurry. They check three things: do you do this job, do you come to my area, and how do I reach you. We build the site so that the answers are on the first screen. Instead of long introductions there are short service pages and a contact step one tap away.",
+        "2": "All Pro Cyprus is a company with several lines of service. The site we built presents service details, references and contact information together, and its multilingual structure speaks to both local and international clients. We plan the structure so that new services can be added later without the pages becoming confusing.",
+        "3": "A site alone is not enough; the requests it brings also need to be followed up. Depending on your needs we start with a simple request list and add team assignment, appointments and reminders later. Everyone in the office can see which job is waiting and which one is done, and the client doesn't have to explain the same thing twice."
+      }
+    },
+    "media": {
+      "short": "Media & Entertainment",
+      "title": "Digital Solutions for Media and Entertainment",
+      "metaTitle": "Digital Solutions for Media & Entertainment | Piton",
+      "metaDescription": "Live streaming integration, content platforms and interactive 3D experiences in the browser for radio stations, publishers, events and game teams.",
+      "intro": "In media and entertainment the site has to be as good as the content itself: the stream must not drop, the page must open quickly, and visitors need a reason to come back. We built a custom-coded live stream for Radyo Juke, and with our own product Marisland we created a living 3D world you explore in the browser.",
+      "bullets": {
+        "1": "Web App — as with Radyo Juke, the live stream, program guide and listener interaction run on one platform.",
+        "2": "Interactive 3D — using the technique behind Marisland, we build scenes and small games that run in the browser with nothing to download.",
+        "3": "Web Design — artist, program, event and episode pages follow a layout that stays tidy as content grows.",
+        "4": "SEO & GEO — each program and episode page can be found in search, so content doesn't disappear in a social media feed.",
+        "5": "Maintenance & Support — monitoring, updates and quick response, so nothing goes wrong at broadcast time."
+      },
+      "painTitle": "The most common problems we see in media and entertainment",
+      "painPoints": {
+        "1": "The content is scattered across social media; there is no single address for the audience to return to every day.",
+        "2": "An off-the-shelf streaming plugin slows the page down and doesn't run properly on phones.",
+        "3": "A campaign or launch page is seen once and forgotten; nothing on it makes the visitor stay."
+      },
+      "ctaText": "Let's move your broadcast or idea to a place visitors return to; tell us what you want to say.",
+      "detail": {
+        "1": "We see two separate needs in this field. The first is continuity: on radio, podcast and streaming platforms visitors come every day, and the system has to work every day. The second is impact: for a launch, an exhibition or a game, visitors come once and it has to stay in their mind. We start a project by talking about which one you need.",
+        "2": "For Radyo Juke we built the live stream with a custom integration rather than an off-the-shelf solution; the program guide and listener interaction run on the same platform, on phones and computers. Marisland is our own product: seven islands, their creatures, the weather and the day and night cycle are generated entirely in code. Visitors can shape the terrain themselves and share their island with a link.",
+        "3": "An impressive scene is no use if it stutters on a phone. So we adapt visual quality to the device, load heavy parts later and make sure the content can be read even if 3D doesn't start. The same care applies to broadcasting: first a simple structure that runs without interruption, then interaction on top."
+      }
+    },
+    "car-rental": {
+      "short": "Car Rental",
+      "title": "Digital Solutions for Car Rental Companies",
+      "metaTitle": "Digital Solutions for Car Rental Companies | Piton",
+      "metaDescription": "Multilingual websites, online booking, availability tracking and WhatsApp requests for car rental companies, from the airport to the return.",
+      "intro": "In car rental, clients want to see the date, the car and the price at the same time. We build booking sites that bring all three onto one screen in several languages. We don't have a completed car rental project yet, but we used our online booking and price calculation experience for the same tourist audience on Jet Transfer Cyprus.",
+      "bullets": {
+        "1": "Web App — the client picks dates and a pick-up point, sees the available cars and the total price, and sends a request.",
+        "2": "Web Design — car classes, what is included, the deposit and insurance terms are explained openly and legibly.",
+        "3": "WhatsApp & Chatbot — requests from outside the site are collected with the same details, so no date or flight number is missing.",
+        "4": "Google Ads — campaigns shown in their own language to people searching by destination and date.",
+        "5": "SEO & GEO — pages written separately in each language that answer searches by airport, city and car class."
+      },
+      "painTitle": "The most common problems we see in car rental",
+      "painPoints": {
+        "1": "Availability is asked by phone, and requests that arrive after hours go unanswered.",
+        "2": "The same car is promised to two people because the calendar lives in a notebook or on one person's phone.",
+        "3": "The site is in one language and the terms are vague, so foreign clients go back to a big platform to be safe."
+      },
+      "ctaText": "Let's move bookings from the phone to your site; tell us how many cars you have and how you track them today.",
+      "detail": {
+        "1": "We say plainly that we have no live reference in car rental. Our closest work is Jet Transfer Cyprus: we built online booking, price calculation, a WhatsApp connection and a multilingual structure for airport transfers. The flow of date, location, vehicle and price is the same in rental; an availability calendar and pick-up and return steps are added on top.",
+        "2": "You don't have to move the whole fleet into a system on day one. In the first version, car classes, date selection and a request form are enough, and you give the approval yourself. Once that settles, live availability, prepayment and a handover form are added. You get a working site quickly and build the complex parts by looking at real use.",
+        "3": "For a foreign client, trust is in the details. If the deposit, fuel policy, age limit and insurance cover are written down from the start, people can decide without asking. We present this information with the same clarity in every language, and after booking we put the pick-up point and contact number into a single message."
+      }
+    },
+    "law": {
+      "short": "Law Firms",
+      "title": "Digital Solutions for Law Firms",
+      "metaTitle": "Digital Solutions for Law Firms | Piton",
+      "metaDescription": "Plain websites that respect lawyer advertising rules, case and deadline tracking, document automation and regular maintenance for law firms.",
+      "intro": "A law firm's website is not like other business sites: in Türkiye, the regulation banning lawyer advertising limits what it may contain. We build plain sites that respect those limits, and systems that make case, deadline and document work easier inside the office. We don't have a completed project for a law firm yet, and we say so from the start.",
+      "bullets": {
+        "1": "Web Design — lawyers, contact details, languages and areas of practice are presented plainly, with no client list and no self-praise.",
+        "2": "Custom Software — cases, parties, hearings and tasks are kept in one place, arranged the way your office works.",
+        "3": "Automation — reminders are prepared for upcoming deadlines and hearings, and frequently used documents are filled in from templates.",
+        "4": "Access and confidentiality — who can see each case is decided from the start, and access is logged.",
+        "5": "Maintenance & Support — updates, backups and security checks are done regularly, so the office doesn't have to deal with them."
+      },
+      "painTitle": "The most common problems we see at law firms",
+      "painPoints": {
+        "1": "Areas of practice aren't explained on the site, so people can't be sure they have come to the right office.",
+        "2": "Deadlines and hearings live in personal diaries, and whoever takes over a case has to ask about its history piece by piece.",
+        "3": "The site came from a template made for other businesses, with sections such as client reviews and slogans that may break the rules."
+      },
+      "ctaText": "Let's set up something that suits your office and respects the rules; tell us what takes the most time today.",
+      "detail": {
+        "1": "The Union of Turkish Bar Associations' regulation on the advertising ban prohibits lawyers from advertising online, from using methods meant to rank higher in search engines, and from sharing client information on their sites. For that reason we don't offer advertising or search ranking services to law firms in Türkiye. We also recommend checking the pages with your own bar association before publishing.",
+        "2": "We have no reference in the legal field, but we are experienced in tracking and reminder systems. Our own product, Ödeme Takip Botu, watches upcoming due dates, sends automatic reminders and prevents completed records from being changed by mistake. Tracking deadlines and hearings needs the same care; a reminder supports the lawyer's own check, it doesn't replace it.",
+        "3": "Confidentiality is the most important issue in office systems. In the first meeting we talk about where the data will be kept, who can open which case and how backups are made. We suggest starting with a single need: deadline tracking or document templates first, and case management once the team is used to it."
       }
     }
   },
@@ -4687,7 +4887,7 @@
   "locationsPage": {
     "eyebrow": "Locations",
     "title": "Cities we serve",
-    "subtitle": "Our team is based in Bozüyük, Türkiye and works remotely across North Cyprus and Türkiye. Pick your city to see our work there and how we can help.",
+    "subtitle": "Our team is based in Eskişehir, Türkiye and works remotely across North Cyprus and Türkiye. Pick your city to see our work there and how we can help.",
     "metaTitle": "Web Design & Development by City | Piton",
     "metaDescription": "North Cyprus, Nicosia, Istanbul, Izmir, Antalya, Bursa and more: web design, software, SEO and advertising services for businesses in your city.",
     "cyprus": "North Cyprus",
@@ -4730,8 +4930,8 @@
     "kktc": {
       "title": "Web Design & Development in North Cyprus",
       "metaTitle": "Web Design & Development in North Cyprus | Piton",
-      "metaDescription": "We build corporate websites and automation for real estate, finance, tourism and trade businesses in North Cyprus — the whole process runs remotely.",
-      "intro": "Piton is a digital agency based in Bilecik, Türkiye that works entirely remotely, building corporate websites, platforms and automation for businesses across North Cyprus. We've delivered projects in real estate investment, currency exchange, transfers and hospitality on the island, plus an automation layer for a classifieds site; the whole process, from discovery call to delivery, runs online, with no travel or local office required.",
+      "metaDescription": "Corporate websites and automation for real estate, finance, tourism and trade businesses in North Cyprus — run remotely, with in-person meetings when needed.",
+      "intro": "Piton is a digital agency based in Eskişehir, Türkiye that works remotely and meets in person when needed, building corporate websites, platforms and automation for businesses across North Cyprus. We've delivered projects in real estate investment, currency exchange, transfers and hospitality on the island, plus an automation layer for a classifieds site; the process, from discovery call to delivery, runs online with no travel or local office required, and we meet in person when needed.",
       "bullets": {
         "1": "Corporate websites, platforms and automation — from reservation-focused sites like Sammys Hotel to the trend and social media automation we built for the Gel Gez Gor classifieds site.",
         "2": "Multilingual structure (Turkish, English, Russian) — reach the island's mix of local residents, British and Russian investors and tourists in their own language on the same site.",
@@ -4745,9 +4945,9 @@
         "2": "Communication and time-zone gaps make working with an overseas agency painful — a small text or price update can take days.",
         "3": "In competitive sectors like real estate, tourism and finance, an outdated or makeshift site loses a visitor's trust before they even browse."
       },
-      "ctaText": "Write to us to talk through the web project for your North Cyprus business — we'll run the whole process remotely, together.",
+      "ctaText": "Write to us to talk through the web project for your North Cyprus business — we'll run the process remotely together and meet in person when needed.",
       "detail": {
-        "1": "The North Cyprus market has a distinctive mix: local businesses, British and Russian investors and seasonal tourists all look at the same site. That's why the sites we build for the island are designed multilingual from the start — Turkish content serves local customers, while English and Russian content meets foreign investors and tourists in the same experience. Piton keeps no physical office in North Cyprus — that's a deliberate choice; since the whole process runs online, you get the same speed of service no matter where on the island you are.",
+        "1": "The North Cyprus market has a distinctive mix: local businesses, British and Russian investors and seasonal tourists all look at the same site. That's why the sites we build for the island are designed multilingual from the start — Turkish content serves local customers, while English and Russian content meets foreign investors and tourists in the same experience. Piton keeps no physical office in North Cyprus — since the process runs online, you get the same speed of service no matter where on the island you are.",
         "2": "Our completed projects on the island span several sectors: with Pampas Investment and Pinnacle Yatırım we designed corporate, trust-building sites for real estate investment firms; with Halas Exchange we built a live-rate currency platform, with Jet Transfer Cyprus an airport/VIP transfer booking site, and with Sammys Hotel a reservation experience for the hospitality sector. For Gel Gez Gor, an existing classifieds site, we built automation that detects trending listings, notifies their owners via WhatsApp and produces social media posts. That range means we know what different sectors on the island need.",
         "3": "On the technical side, we treat site speed and search visibility as equally important. Classic SEO gets you found in 'North Cyprus' and district-level searches, while GEO work makes you visible in AI-powered search results too. We have direct experience building North Cyprus-specific portal integrations (HangiEv, 101evler) with our own Emlak Sync product; if you have a similar repetitive workload, we can automate that too."
       }
@@ -4755,8 +4955,8 @@
     "lefkosa": {
       "title": "Web Design & Development in Nicosia",
       "metaTitle": "Web Design & Development in Nicosia | Piton",
-      "metaDescription": "We build corporate websites, local SEO and digital ads for businesses in Nicosia, including our Kıbrıs Lefkoşa Taksi project — the whole process runs remotely.",
-      "intro": "For Kıbrıs Lefkoşa Taksi, delivered directly in Nicosia, we built online booking, route calculation and an SEO setup that ranks it near the top for local searches like 'Nicosia taxi.' Combined with the holding, finance and service-sector projects we've completed across North Cyprus, we know what businesses in the capital need; the whole process runs online from start to finish.",
+      "metaDescription": "Corporate websites, local SEO and digital ads for businesses in Nicosia, including our Kıbrıs Lefkoşa Taksi project. In-person meetings when needed.",
+      "intro": "For Kıbrıs Lefkoşa Taksi, delivered directly in Nicosia, we built online booking, route calculation and an SEO setup that ranks it near the top for local searches like 'Nicosia taxi.' Combined with the holding, finance and service-sector projects we've completed across North Cyprus, we know what businesses in the capital need; the process runs online from start to finish, with in-person meetings when needed.",
       "bullets": {
         "1": "Local-SEO-focused corporate sites — as with Kıbrıs Lefkoşa Taksi, we build page structures that get found in searches naming 'Nicosia' and your service.",
         "2": "Corporate identity that fits capital-level competition — professional, trust-building design suited to multi-division companies like Arslan Group or service firms like All Pro Cyprus.",
@@ -4774,20 +4974,20 @@
       "detail": {
         "1": "As the capital of North Cyprus, Nicosia sees higher local business density and demand for corporate and professional services than other cities on the island. We saw this directly on the Kıbrıs Lefkoşa Taksi project: we built a site for online taxi booking, route calculation and fare information, then used local SEO to push it to the top of searches like 'Nicosia taxi' and 'Cyprus taxi.' A mobile-first design let people on the move use the site comfortably from their phones.",
         "2": "Alongside that Nicosia-specific project, our island-wide work — Arslan Group (a holding site unifying real estate, finance and trading divisions under one roof), Arslan Coin Center (a crypto trading platform) and All Pro Cyprus (a multi-service corporate site) — shows how we meet the corporate needs of different sectors in the capital and across the island. What these projects share: trust-building design, a multilingual structure and a clear communication or booking flow.",
-        "3": "The whole process runs remotely — being based in Bilecik doesn't stop us from working with a Nicosia business; discovery calls, design approval and delivery all happen online. Once local SEO makes you visible in search, we can also route paid search traffic to the same pages with Google Ads to accelerate your visibility in the capital's competitive market."
+        "3": "The process runs remotely, with in-person meetings when needed — being based in Eskişehir doesn't stop us from working with a Nicosia business; discovery calls, design approval and delivery all happen online. Once local SEO makes you visible in search, we can also route paid search traffic to the same pages with Google Ads to accelerate your visibility in the capital's competitive market."
       }
     },
     "bilecik": {
       "title": "Web Design & Development in Bilecik",
       "metaTitle": "Web Design & Development in Bilecik | Piton",
-      "metaDescription": "Based in Bozüyük, we build websites, e-commerce and automation for businesses in Bilecik — our Ambalaj Cini and Minibus Route Control projects started here.",
-      "intro": "Piton is headquartered in Bozüyük, Bilecik — unlike the other cities on this page, we work with local businesses here in person. For Bilecik-based Ambalaj Cini we built a payment-integrated e-commerce site; for the Bozüyük Minibus Drivers' Association we built a route-tracking app, and the Minibus Route Control automation product grew out of that experience.",
+      "metaDescription": "From neighboring Eskişehir, we build websites, e-commerce and automation for businesses in Bilecik — our Ambalaj Cini and Minibus Route Control projects are here.",
+      "intro": "Piton is based in neighboring Eskişehir, and Bilecik is a province we know well, with several of our projects. For Bilecik-based Ambalaj Cini we built a payment-integrated e-commerce site; for the Bozüyük Minibus Drivers' Association we built a route-tracking app, and the Minibus Route Control automation product grew out of that experience.",
       "bullets": {
         "1": "E-commerce infrastructure — online sales sites covering payment integration, product and stock management, as we built for Ambalaj Cini.",
         "2": "Corporate websites — design that boosts visibility and trust for manufacturing, trade and service businesses in Bilecik and Bozüyük.",
         "3": "Process automation — moving repetitive manual work like data processing and reporting into software, as we did with Minibus Route Control.",
         "4": "Local SEO — we structure your pages and content for search engines so you're found in searches across the region.",
-        "5": "In-person meetings — because we're based here, we can meet on-site when needed, not only remotely."
+        "5": "In-person meetings — because we're based in neighboring Eskişehir, we can meet on-site when needed, not only remotely."
       },
       "painTitle": "The problems we see most often on Bilecik business websites",
       "painPoints": {
@@ -4797,22 +4997,22 @@
       },
       "ctaText": "Let's meet and talk through the project for your Bilecik or Bozüyük business.",
       "detail": {
-        "1": "The Bilecik page is different from the other cities on this list: Piton is headquartered right here, in Bozüyük. That means working with a local business isn't about explaining remote work — we serve you directly from here, with in-person meetings available when needed. That makes the process more tangible, especially for a business building its first website or moving online sales for the first time.",
+        "1": "Bilecik borders Eskişehir, where Piton is based, and several of our projects started here. The process runs online by default, and meeting a local business in person when needed is easy. That makes the process more tangible, especially for a business building its first website or moving online sales for the first time.",
         "2": "The Ambalaj Cini project is a clear example: for this Bilecik-based company we built an e-commerce platform covering payment integration, product management and stock tracking, active since 2022. The route-tracking app we built for the Bozüyük Minibus Drivers' Association shows a different kind of need: a web app where public-transport users can see routes and plan trips. From that experience we developed our own Minibus Route Control product, which turns GPS data into automatic reports on whether minibus lines are running on schedule.",
-        "3": "For a business in the region, our recommendation usually goes in this order: first a clear, fast-loading corporate site or e-commerce platform, then findability through local SEO, then automation of any repetitive operational work. Because we're based here, we can shape that process step by step, together, as needs come up."
+        "3": "For a business in the region, our recommendation usually goes in this order: first a clear, fast-loading corporate site or e-commerce platform, then findability through local SEO, then automation of any repetitive operational work. Because we're close by, we can shape that process step by step, together, as needs come up."
       }
     },
     "eskisehir": {
       "title": "Web Design & Development in Eskişehir",
       "metaTitle": "Web Design & Development in Eskişehir | Piton",
-      "metaDescription": "We build multilingual corporate websites and SEO for businesses in Eskişehir. Our BT Elevator project is here, and we're a short trip away from Bilecik.",
-      "intro": "For Eskişehir-based BT Elevator we built a multilingual, SEO-optimized corporate website; technical SEO, schema markup and performance work boosted its search visibility. Since we're headquartered in the neighboring province of Bilecik, we can support Eskişehir businesses both remotely and, when needed, in person.",
+      "metaDescription": "We build multilingual corporate websites and SEO for businesses in Eskişehir. Our BT Elevator project is here, and Piton is based here too.",
+      "intro": "For Eskişehir-based BT Elevator we built a multilingual, SEO-optimized corporate website; technical SEO, schema markup and performance work boosted its search visibility. Since Piton is based in Eskişehir, we can support local businesses both remotely and, when needed, in person.",
       "bullets": {
         "1": "Multilingual corporate websites — as with BT Elevator, we help manufacturing and export-focused firms reach international customers too.",
         "2": "Technical SEO and schema markup — we build the foundation from the ground up so search engines read your site correctly and rank it higher.",
         "3": "Performance optimization — fast-loading pages improve both user experience and search ranking.",
         "4": "Local visibility with Google Ads — alongside organic SEO, we help you reach your target customer in Eskişehir through paid search too.",
-        "5": "Easy reach — being in the neighboring province means an in-person meeting is possible when needed; the process doesn't have to stay fully remote."
+        "5": "Easy reach — being based in Eskişehir means an in-person meeting is possible when needed; the process doesn't have to stay fully remote."
       },
       "painTitle": "The problems we see most often on Eskişehir business websites",
       "painPoints": {
@@ -4823,20 +5023,20 @@
       "ctaText": "Write to us to talk through the web project for your Eskişehir business.",
       "detail": {
         "1": "Our completed BT Elevator project in Eskişehir shows what a multilingual corporate website can do in an industrial, manufacturing-heavy city. For this elevator company we combined a multilingual structure, technical SEO and modern design; technical SEO work, schema markup and performance optimization were aimed at ranking higher in search engines.",
-        "2": "Eskişehir is Bilecik's neighboring province, close to our headquarters — meaning fast communication and an in-person meeting when needed. The process still runs online by default: discovery calls, design approval and content delivery happen remotely, with an in-person meeting as an optional extra only when it's useful.",
+        "2": "Piton is based in Eskişehir — meaning fast communication and an in-person meeting when needed. The process still runs online by default: discovery calls, design approval and content delivery happen remotely, with an in-person meeting as an optional extra only when it's useful.",
         "3": "For an Eskişehir business in industry, export or manufacturing, our recommendation is to first build a trust-building corporate site prepared in the right languages, then establish search visibility with technical SEO. In competitive sectors, the two together also boost the phone inquiries that come from being found."
       }
     },
     "bursa": {
       "title": "Web Design & Development in Bursa",
       "metaTitle": "Web Design & Development in Bursa | Piton",
-      "metaDescription": "We build corporate websites and e-commerce for businesses in Bursa. Based in neighboring Bilecik, our team delivers fast service, entirely remotely.",
-      "intro": "We haven't yet completed a portfolio project in Bursa; we serve businesses there entirely remotely, with the whole process running online from discovery call to delivery. The e-commerce platform for Ambalaj Cini in neighboring Bilecik and the multilingual corporate site for BT Elevator in Eskişehir show how we approach businesses similar to Bursa's industry- and trade-heavy structure.",
+      "metaDescription": "We build corporate websites and e-commerce for businesses in Bursa. Based in neighboring Eskişehir, we work fast and meet in person when needed.",
+      "intro": "We haven't yet completed a portfolio project in Bursa; we serve businesses there remotely, with the process running online from discovery call to delivery and in-person meetings when needed. The e-commerce platform for Ambalaj Cini in neighboring Bilecik and the multilingual corporate site for BT Elevator in Eskişehir show how we approach businesses similar to Bursa's industry- and trade-heavy structure.",
       "bullets": {
         "1": "Corporate websites — trust-building corporate design suited to Bursa's industrial, textile and automotive-supply-heavy business landscape.",
         "2": "E-commerce infrastructure — online sales sites with payment integration, product and stock management, as we built for Ambalaj Cini.",
         "3": "Local and technical SEO — we structure your pages and content for search engines so you're found in Bursa-area searches.",
-        "4": "A fast, fully remote process — working from a neighboring province keeps communication quick, and physical distance is never an obstacle.",
+        "4": "A fast, remote-first process — working from a neighboring province keeps communication quick, and physical distance is never an obstacle.",
         "5": "For exporters needing a multilingual structure, we build Turkish-English corporate sites, with other languages added where needed."
       },
       "painTitle": "The problems we see most often on Bursa business websites",
@@ -4845,9 +5045,9 @@
         "2": "Trading firms that want to move online postpone the step because they don't know how to set up payment and stock management.",
         "3": "Most local competitors haven't invested in SEO at all, so even a modest SEO effort could stand out in search — but the opportunity goes untapped."
       },
-      "ctaText": "Write to us to talk through the web project for your Bursa business — the whole process runs remotely.",
+      "ctaText": "Write to us to talk through the web project for your Bursa business — the process runs remotely, with in-person meetings when needed.",
       "detail": {
-        "1": "We don't yet have a direct reference project in Bursa, and we say that plainly — but it doesn't mean we can't serve you. Piton already works remotely as an agency; being headquartered in neighboring Bilecik means working with a Bursa business is no different, in communication speed or process, from working with a business in a distant city.",
+        "1": "We don't yet have a direct reference project in Bursa, and we say that plainly — but it doesn't mean we can't serve you. Piton already works remotely as an agency; being based in neighboring Eskişehir means working with a Bursa business is no different, in communication speed or process, from working with a business in a distant city.",
         "2": "Our closest references to Bursa's industrial, textile and automotive-supply-heavy landscape come from neighboring provinces: the e-commerce site with payment integration and stock management we built for Ambalaj Cini in Bilecik, and the multilingual, technical-SEO-focused corporate site we built for BT Elevator in Eskişehir. Both are close analogues for manufacturing- and trade-heavy businesses.",
         "3": "For a Bursa business, our recommendation usually goes in this order: first a clear, fast-loading corporate site or e-commerce platform, then findability through local SEO. All meetings happen online throughout — a way of working that keeps both cost and project timeline down."
       }
@@ -4856,7 +5056,7 @@
       "title": "Web Design & Development in Istanbul",
       "metaTitle": "Web Design & Development in Istanbul | Piton",
       "metaDescription": "We build corporate websites, e-commerce platforms and custom software for businesses in Istanbul. Our team works remotely -- meetings, design and delivery all happen online.",
-      "intro": "We build corporate websites, e-commerce infrastructure or custom software for your business in Istanbul. Our office is in Bilecik, but the whole process runs online: kickoff call, design approval, revision rounds and delivery are all handled remotely -- so your project moves forward without a single site visit through Istanbul's heavy traffic, and the timeline never slips.",
+      "intro": "We build corporate websites, e-commerce infrastructure or custom software for your business in Istanbul. We're based in Eskişehir, but the process runs online: kickoff call, design approval, revision rounds and delivery are all handled remotely -- so your project moves forward without a single site visit through Istanbul's heavy traffic, and the timeline never slips.",
       "bullets": {
         "1": "From corporate to SaaS: we've built holding company sites, CRM/ERP dashboards and e-commerce platforms across a wide range of scales.",
         "2": "We build custom software from scratch with Next.js and PostgreSQL whenever an off-the-shelf theme can't keep up.",
@@ -4872,7 +5072,7 @@
       },
       "detail": {
         "1": "Istanbul is Türkiye's most competitive digital market -- from corporate services to e-commerce, dozens of competitors show up in the same search results at the same time. What sets a business apart here isn't a template site, but a digital structure built around the brand's own voice, business model and scale. Where ready-made themes fell short for Nexos Investment, we built a map-integrated, multilingual real estate listing management system from scratch with Next.js and PostgreSQL; for FurCRM we built an accounts, production and dealer-tracking dashboard for furniture manufacturers. These are concrete examples of that approach: the workflow is designed around real operational needs rather than a template, it can expand as the business grows, and it can bring an Istanbul-scale business's complex processes together in a single dashboard.",
-        "2": "Our way of working is especially practical for clients in Istanbul: our head office is in Bilecik, and the team works fully remotely. That means a fast-moving process that doesn't wait for site visits -- kickoff calls, design approval, revision rounds and final delivery all run through video calls and written updates. For multi-arm holding structures like Arslan Group, which brings real estate, finance and trade under one roof, and for corporate projects with a broad service catalogue like Alp Sigorta, this remote model works without losing time to Istanbul traffic, appointment coordination or on-site waiting; both sides use their time efficiently, and project progress can be tracked in writing at every stage.",
+        "2": "Our way of working is especially practical for clients in Istanbul: we're based in Eskişehir, and the team works remotely, meeting in person when needed. That means a fast-moving process that doesn't wait for site visits -- kickoff calls, design approval, revision rounds and final delivery all run through video calls and written updates. For multi-arm holding structures like Arslan Group, which brings real estate, finance and trade under one roof, and for corporate projects with a broad service catalogue like Alp Sigorta, this remote model works without losing time to Istanbul traffic, appointment coordination or on-site waiting; both sides use their time efficiently, and project progress can be tracked in writing at every stage.",
         "3": "For businesses in Istanbul, two things matter most on the results side: digital visibility and operational efficiency. SEO and GEO work to appear in high-volume searches and AI-powered search tools is one priority; automation that hands off repetitive work like stock, order or account tracking to a system is the other. The payment-integrated e-commerce infrastructure we built for Ambalaj Cini is a concrete example of how manual order tracking becomes systematic and traceable; we adapt a similar structure to your Istanbul business's scale, sector and growth goals, building it as a measurable, reportable system -- and we keep supporting it after delivery."
       },
       "ctaText": "Tell us about your Istanbul project -- we'll get back to you within 24 hours with a concrete roadmap."
@@ -4880,14 +5080,14 @@
     "kutahya": {
       "title": "Web Design & Development in Kütahya",
       "metaTitle": "Web Design & Development in Kütahya | Piton",
-      "metaDescription": "We build corporate websites and SEO for manufacturing, trade and craft businesses in Kütahya. Our team works fully remotely, and the whole process runs online.",
-      "intro": "We build corporate websites and SEO for manufacturing, trade and craft businesses in Kütahya. Our office is in Bilecik; the whole process runs online, with no site visit required. We aim to showcase the product catalogue that's tied to Kütahya's tile and porcelain heritage in a way that reflects years of genuine industry experience online.",
+      "metaDescription": "We build corporate websites and SEO for manufacturing, trade and craft businesses in Kütahya. The process runs online, with in-person meetings when needed.",
+      "intro": "We build corporate websites and SEO for manufacturing, trade and craft businesses in Kütahya. We're based in Eskişehir; the process runs online with no site visit required, and we meet in person when needed. We aim to showcase the product catalogue that's tied to Kütahya's tile and porcelain heritage in a way that reflects years of genuine industry experience online.",
       "bullets": {
         "1": "Product catalogue and corporate identity sites: we've brought 25+ years of manufacturing and trade experience online.",
         "2": "A multilingual structure gives exporters and manufacturers selling abroad reach to international customers.",
         "3": "Local SEO builds visibility for searches that combine 'Kütahya' with your sector name.",
         "4": "E-commerce infrastructure brings payment, stock and order management into one dashboard.",
-        "5": "Since the whole process runs remotely, working with a team outside Kütahya never extends your project timeline."
+        "5": "Since the process runs remotely, working with a team outside Kütahya never extends your project timeline."
       },
       "painTitle": "Common problems Kütahya manufacturing and trade businesses run into online",
       "painPoints": {
@@ -4898,7 +5098,7 @@
       "detail": {
         "1": "Alongside the deep-rooted heritage of tile and porcelain production, manufacturing and trade firms form the backbone of Kütahya's economy; for many of these firms, a website still functions as a listing board they can't fill, not a catalogue. Yet as we did for Velis LTD, a corporate site that combines 25+ years of industry experience with a product catalogue, multilingual structure and SEO turns a firm from a local workshop into a findable, trustworthy supplier online. We apply the same approach for manufacturers and wholesalers in Kütahya: presenting products, production capacity and references in a clear, searchable and updatable structure, with protecting long-term brand value as our priority.",
         "2": "In manufacturing and trade, buyers typically research online before ever requesting a quote; this is where digitalising the product catalogue and order process -- as we did with the payment-integrated e-commerce infrastructure we built for Bilecik-based Ambalaj Cini -- translates directly into sales and stock tracking. The multilingual corporate site and technical SEO work we did for Eskişehir-based BT Elevator is another geographically close example of how a regional manufacturer gains a corporate, searchable identity online; we work with the same discipline for manufacturers at a similar production scale, and for firms targeting exports we plan multilingual content and schema markup from the start of the project.",
-        "3": "The practical difference for a Kütahya business is this: because our office is in Bilecik, we understand the regional context and the budget and time constraints of SME-scale businesses -- but the service runs entirely remotely, with meetings, design approval, content collection and delivery all completed online. Building visibility for searches that combine the province name with a sector keyword sits at the centre of our projects; that means a measurable, lasting result even in a process that runs remotely without a single site visit. After delivery, content updates, new product additions and technical support requests continue with the same remote-work discipline."
+        "3": "The practical difference for a Kütahya business is this: because we're based in neighboring Eskişehir, we understand the regional context and the budget and time constraints of SME-scale businesses -- and the service runs remotely, with meetings, design approval, content collection and delivery completed online and in-person meetings when needed. Building visibility for searches that combine the province name with a sector keyword sits at the centre of our projects; that means a measurable, lasting result even in a process that runs remotely without a single site visit. After delivery, content updates, new product additions and technical support requests continue with the same remote-work discipline."
       },
       "ctaText": "Tell us about your Kütahya business's project -- we'll get back to you within 24 hours with a roadmap."
     },
@@ -4906,7 +5106,7 @@
       "title": "Web Design & Development in Antalya",
       "metaTitle": "Web Design & Development in Antalya | Piton",
       "metaDescription": "We build multilingual websites and online booking solutions for hotels, transfer companies and tourism businesses in Antalya. Our team works remotely.",
-      "intro": "We build multilingual websites and online booking infrastructure for hotels, transfer companies and tourism businesses in Antalya. Our office is in Bilecik; the whole process runs remotely. In tourism, reaching foreign guests in their own language is the first requirement for not losing bookings during peak season, with demand arriving through the right channel at the right time.",
+      "intro": "We build multilingual websites and online booking infrastructure for hotels, transfer companies and tourism businesses in Antalya. We're based in Eskişehir; the process runs remotely, with in-person meetings when needed. In tourism, reaching foreign guests in their own language is the first requirement for not losing bookings during peak season, with demand arriving through the right channel at the right time.",
       "bullets": {
         "1": "A multilingual structure lets you reach international guests directly in English, Russian and other languages.",
         "2": "Online booking and price-calculation tools let guests submit a request without ever picking up the phone.",
@@ -4923,7 +5123,7 @@
       "detail": {
         "1": "As Türkiye's tourism hub, Antalya hosts domestic and, above all, foreign guests year-round; that guest profile fundamentally changes what's expected of a website. The booking-and-gallery-focused site we built for Sammys Hotel aimed to make the guest experience warm and inviting from first contact -- with a multilingual structure and online booking integration, we built something that reaches international guests directly, with no intermediary. We work with the same priorities for hotels and guesthouses in Antalya: gallery, room and service details, and the booking flow need to be clear and fast; a guest should trust the site within the first minute and never hesitate on the way to booking.",
         "2": "On the transport side, the sites we built for Welcome Pickups and Jet Transfer Cyprus directly meet the needs of guests looking for an airport transfer: an online booking system, route information, a price-calculation tool and WhatsApp integration all work together. Given Antalya's heavy airport traffic and seasonal guest volume, a system like this that moves demand off the phone and onto digital channels gives the business direct operational relief and fewer missed requests; the booking flow keeps running uninterrupted even off-season, and drivers or reception staff aren't stuck handling every request over the phone one by one -- they can put their time into the actual work.",
-        "3": "On visibility, competition in tourism is seasonal and intense, which makes clear, structured content -- suited to both classic SEO and AI-powered search (GEO) -- important. For a hotel or transfer company in Antalya, our goal is to be found wherever a guest searches -- Google, a map app or an AI assistant. Because the service runs entirely remotely, pre-season preparation moves quickly and on schedule without waiting for a site visit; the website and booking infrastructure are ready before peak season starts, so the team doesn't have to deal with digital work again during the summer rush and can give guests their full attention."
+        "3": "On visibility, competition in tourism is seasonal and intense, which makes clear, structured content -- suited to both classic SEO and AI-powered search (GEO) -- important. For a hotel or transfer company in Antalya, our goal is to be found wherever a guest searches -- Google, a map app or an AI assistant. Because the service runs remotely, pre-season preparation moves quickly and on schedule without waiting for a site visit; the website and booking infrastructure are ready before peak season starts, so the team doesn't have to deal with digital work again during the summer rush and can give guests their full attention."
       },
       "ctaText": "Tell us about your Antalya hotel or transfer business -- we'll get back to you within 24 hours with a roadmap."
     },
@@ -4931,13 +5131,13 @@
       "title": "Web Design & Development in Izmit",
       "metaTitle": "Web Design & Development in Izmit | Piton",
       "metaDescription": "We build corporate websites and e-commerce for engineering, construction and trade firms in Izmit and Kocaeli. Our team works remotely; the process runs online.",
-      "intro": "We build corporate websites and e-commerce infrastructure for engineering, construction and trade firms in the Izmit and Kocaeli industrial region. Our office is in Bilecik; the whole process runs online. We design corporate sites suited to the region's B2B-heavy character -- sites that build trust by putting your references and project portfolio front and centre.",
+      "intro": "We build corporate websites and e-commerce infrastructure for engineering, construction and trade firms in the Izmit and Kocaeli industrial region. We're based in Eskişehir; the process runs online, with in-person meetings when needed. We design corporate sites suited to the region's B2B-heavy character -- sites that build trust by putting your references and project portfolio front and centre.",
       "bullets": {
         "1": "We design project-portfolio and reference-driven corporate sites for engineering and construction firms.",
         "2": "We build e-commerce infrastructure for firms selling building materials and industrial products.",
         "3": "A multilingual structure gives firms trading internationally reach to global customers.",
         "4": "Local SEO builds visibility for searches that combine 'Izmit' or 'Kocaeli' with your sector name.",
-        "5": "Since the whole process runs remotely, we work around the industrial region's busy pace without interrupting it."
+        "5": "Since the process runs remotely, we work around the industrial region's busy pace without interrupting it."
       },
       "painTitle": "Common problems Izmit industrial and trade firms run into online",
       "painPoints": {
@@ -4948,15 +5148,15 @@
       "detail": {
         "1": "Izmit, and Kocaeli more broadly, is one of Türkiye's leading industrial regions; most firms here operate B2B, and the decision process rests as much on past track record and trust as on price. The project-portfolio and service-detail corporate site we built for Alert Mühendislik met exactly this need -- completed work and references give a potential customer concrete trust at first contact. Similarly at EKH Yapı, we built a structure that puts a gallery of ongoing and completed construction projects and contact forms front and centre; this approach applies directly to engineering and contracting firms across the industrial region.",
         "2": "On the trade side, the import-export-focused corporate site we built for RNV Trading presents a professional image to global business partners through a multilingual structure and product catalogue; a similar multilingual structure can be built for foreign-trade firms in Izmit. For catalogue-heavy industrial products, as with Beton Store, moving product management and order flow onto an e-commerce infrastructure speeds up the quote process, cuts phone traffic and keeps stock information current; that lets the sales team spend its time on new customers and new tenders instead of tracking existing orders by phone, and removes the errors that come from manual data entry.",
-        "3": "For an engineering, construction or trade firm in Izmit, the goal is to reach a searching customer in both a local and a sector context -- being visible for searches that combine 'Izmit' or 'Kocaeli' with a sector name is the first step. Because the service runs entirely remotely, the industrial region's busy pace has no effect on the project timeline at all; meetings, revisions and approvals run entirely online while the firm keeps its focus on production or site work. After delivery, content updates, adding newly completed projects, updating references and technical support requests continue with the same remote-work discipline, tracked regularly and in writing."
+        "3": "For an engineering, construction or trade firm in Izmit, the goal is to reach a searching customer in both a local and a sector context -- being visible for searches that combine 'Izmit' or 'Kocaeli' with a sector name is the first step. Because the service runs remotely, the industrial region's busy pace has no effect on the project timeline at all; meetings, revisions and approvals run online while the firm keeps its focus on production or site work. After delivery, content updates, adding newly completed projects, updating references and technical support requests continue with the same remote-work discipline, tracked regularly and in writing."
       },
       "ctaText": "Tell us about your firm's project in Izmit or Kocaeli -- we'll get back to you within 24 hours with a roadmap."
     },
     "izmir": {
       "title": "Web Design & Development in Izmir",
       "metaTitle": "Web Design & Development in Izmir | Piton",
-      "metaDescription": "We provide web design, e-commerce and SEO solutions for e-commerce, food and service businesses in Izmir. Our team works fully remotely, and the whole process runs online.",
-      "intro": "We provide web design, e-commerce infrastructure and SEO for e-commerce, food and service businesses in Izmir. Our office is in Bilecik; the whole process runs online, with no site visit required. Matching the city's diverse economy, we design sites that build your brand while also digitalising your order and appointment flow.",
+      "metaDescription": "Web design, e-commerce and SEO for e-commerce, food and service businesses in Izmir. The process runs online, with in-person meetings when needed.",
+      "intro": "We provide web design, e-commerce infrastructure and SEO for e-commerce, food and service businesses in Izmir. We're based in Eskişehir; the process runs online with no site visit required, and we meet in person when needed. Matching the city's diverse economy, we design sites that build your brand while also digitalising your order and appointment flow.",
       "bullets": {
         "1": "We build e-commerce infrastructure with order management for food and retail businesses.",
         "2": "Sleek, mobile-first designs that put your brand identity front and centre strengthen the customer experience.",
@@ -4973,7 +5173,7 @@
       "detail": {
         "1": "Izmir's economy spans everything from e-commerce to food, from services to healthcare; that diversity means every business needs something different from its website. The fresh food and grocery delivery platform we built for Boon Fresh brings the product catalogue and order tracking together in a single structure -- a similar, mobile-friendly order flow that clearly shows delivery time can be built for food retailers in Izmir. For Virginia Ice Cream, we brought the brand's energetic, playful identity to life visually while putting branch information and the menu catalogue front and centre; we apply the same visual discipline and brand consistency across every page for F&B brands in Izmir.",
         "2": "On the e-commerce side, the payment-integrated online sales platform we built for Ambalaj Cini moved stock tracking and product management onto a central system, cutting down manual-process errors significantly. In services, the appointment- and service-focused site we designed for Dental Health is an example of a clean, clear digital identity that builds patient trust; the same approach applies directly to clinics, studios or consultancies in Izmir -- the service description and contact step should be reachable in a single click, the appointment form should never be long or complicated, and a trust-building customer reference or genuine review section should never be missing.",
-        "3": "For a business in Izmir, the goal is to be visible both in local search and against competitors in its own sector. Local SEO builds lasting visibility for district- or neighbourhood-level searches, while Google Ads delivers instant visibility for moments that need fast results -- a season opening, a campaign, a new product launch. Because the service runs entirely remotely, we communicate with your Izmir business throughout the process through video calls and written updates; that means a project timeline that moves quickly without waiting for a site visit and that can be tracked in writing at every stage, with support requests after delivery continuing with the same careful, transparent discipline."
+        "3": "For a business in Izmir, the goal is to be visible both in local search and against competitors in its own sector. Local SEO builds lasting visibility for district- or neighbourhood-level searches, while Google Ads delivers instant visibility for moments that need fast results -- a season opening, a campaign, a new product launch. Because the service runs remotely, we communicate with your Izmir business throughout the process through video calls and written updates; that means a project timeline that moves quickly without waiting for a site visit and that can be tracked in writing at every stage, with support requests after delivery continuing with the same careful, transparent discipline."
       },
       "ctaText": "Tell us about your Izmir business's project -- we'll get back to you within 24 hours with a roadmap."
     }
@@ -5380,10 +5580,10 @@
       "ctaText": "Don't let leads disappear into spreadsheets — let's talk about your real estate CRM."
     },
     "construction-erp": {
-      "title": "ERP for Construction Companies",
-      "metaTitle": "ERP for Construction Companies | Piton",
-      "metaDescription": "We build custom ERP systems unifying project, subcontractor, progress-payment, and material tracking for construction firms, scoped to your company's workflow.",
-      "intro": "A construction ERP shows which subcontractor is working on which project, what's owed based on completed progress, and how much material has gone to which site — all from one system. We don't have a construction-sector project at this scale yet; we adapt the production/dealer tracking from FurCRM and the stock/accounting back-office from Ambalaj Cini to a construction workflow.",
+      "title": "Construction ERP Software: Progress Payments, Subcontractors and Site Materials",
+      "metaTitle": "Construction ERP Software for Contractors | Piton",
+      "metaDescription": "Custom construction ERP software: project, subcontractor, progress-payment and site material tracking in one panel, scoped to your company's workflow.",
+      "intro": "Construction ERP software shows which subcontractor is working on which project, what's owed based on completed progress, and how much material has gone to which site — all from one system. We don't have a construction-sector project at this scale yet; we adapt the production/dealer tracking from FurCRM and the stock/accounting back-office from Ambalaj Cini to a construction workflow.",
       "bullets": {
         "1": "Project-level view — each site is tracked as its own record, with its own budget, progress, and assigned subcontractors.",
         "2": "Subcontractor management — which subcontractor took on which scope, at what price, and how much has been paid, on one screen.",
@@ -5830,7 +6030,7 @@
       "about": "About",
       "services": "Services",
       "projects": "Projects",
-      "process": "Process",
+      "blog": "Blog",
       "contact": "Contact",
       "menu": "Menu",
       "menuToggle": "Open or close the menu",
@@ -5936,6 +6136,7 @@
       "emblemAlt": "Piton mark",
       "copyTip": "Copy the email address",
       "copyAria": "Copy the email address: {email}",
+      "call": "Call us",
       "tagline": "A digital studio of design, code and AI."
     },
     "rt": {

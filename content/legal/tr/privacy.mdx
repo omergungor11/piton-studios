@@ -30,7 +30,7 @@ Mesajınızda veya eklerinizde özel nitelikli kişisel veri (sağlık, inanç, 
 
 **İletişim ve teklif süreçleri.** İletişim formu, e-posta, WhatsApp veya telefonla ilettiğiniz bilgileri; talebinizi yanıtlamak, projenizi anlamak, teklif hazırlamak ve sizinle iletişim kurmak amacıyla işleriz. Hukuki sebep, KVKK'nın 5. maddesinin 2. fıkrasının (c) bendi uyarınca bir sözleşmenin kurulmasıyla doğrudan ilgili olması ve (f) bendi uyarınca talebinize yanıt verebilmemiz için meşru menfaatimizdir.
 
-**Sitenin güvenliği.** Formun kötüye kullanılmasını ve otomatik gönderimleri önlemek için IP adresiniz, belirli bir süre içindeki gönderim sayısını sınırlamak amacıyla kullanılır. Barındırma hizmet sağlayıcımız da Sitenin çalışması ve güvenliği için teknik bağlantı kayıtları tutar. Hukuki sebep, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca meşru menfaatimizdir.
+**Sitenin güvenliği.** Formun ve site kontrolünün kötüye kullanılmasını önlemek için IP adresiniz, belirli bir süre içindeki gönderim ve kontrol sayısını sınırlamak amacıyla kullanılır. Barındırma hizmet sağlayıcımız da Sitenin çalışması ve güvenliği için teknik bağlantı kayıtları tutar. Hukuki sebep, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca meşru menfaatimizdir.
 
 **Site performansı ve istatistik.** Hangi sayfaların ziyaret edildiğini, iletişim bağlantılarının (WhatsApp, telefon, e-posta) ve iletişim formunun ne sıklıkla kullanıldığını ve sayfaların ne kadar hızlı açıldığını anlamak için Vercel Web Analytics ve Vercel Speed Insights kullanırız. Bu kullanım olayları kişisel veri içermez; yalnızca olayın türü ve sayfa kaydedilir. Bu araçlar çerez kullanmaz; ziyaretçiler kimliğinizi belirlemeye yönelik olmayan ve kısa süre içinde geçersizleşen bir değerle ayırt edilir. Hukuki sebep, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca Siteyi geliştirmeye yönelik meşru menfaatimizdir. Ayrıntılar için [Çerez Politikası](/tr/cerez-politikasi) sayfasına bakabilirsiniz.
 
@@ -45,10 +45,16 @@ Site ve iletişim altyapısı, aşağıdaki hizmet sağlayıcılar aracılığı
 | Alıcı | Hizmet | Aktarılan veriler |
 |---|---|---|
 | Vercel Inc. (ABD) | Sitenin barındırılması, ziyaret istatistikleri ve performans ölçümü | İşlem güvenliği ve ziyaret istatistiği verileri |
+| GitHub, Inc. (ABD) | Marisland konseptinin barındırılması | Yalnızca konsepti çalıştırırsanız IP adresi ve tarayıcı bilgisi |
+| Google LLC (ABD) | Site kontrolünde hız ve kalite ölçümü (PageSpeed Insights) | Yalnızca site kontrolünü kullanırsanız yazdığınız site adresi |
 | Resend (ABD) | İletişim formu mesajlarının e-posta olarak iletilmesi | Formda paylaştığınız kimlik, iletişim ve talep verileri |
 | Zoho Corporation (AB veri merkezi) | İletişim formu mesajlarının ve hi@pitonstudios.com adresine gelen e-postaların saklandığı e-posta hizmeti (Zoho Mail) | Formda ve e-postada paylaştığınız veriler |
 
 Bunların dışında kişisel verileriniz, yalnızca kanunen yetkili kamu kurum ve kuruluşlarına, hukuki bir yükümlülük bulunması halinde ve bu yükümlülükle sınırlı olarak aktarılabilir.
+
+Konseptler sayfasında bir siteyi çalıştırdığınızda o site, sayfadaki pencereye kendi sunucusundan (Vercel ya da GitHub) yüklenir. Bu sırada IP adresiniz ve tarayıcı bilginiz teknik olarak o sunucuya iletilir; bir konsept yazı tipini Google Fonts'tan alır. Siz çalıştırmadan bu sunuculara bağlanılmaz.
+
+Site kontrolü sayfasına yazdığınız adresi önce kendi sunucumuz açar, ardından ölçüm için Google'ın PageSpeed Insights hizmetine gönderir. İstek sunucumuzdan yapıldığı için IP adresiniz ve tarayıcı bilginiz Google'a iletilmez. Yazdığınız adresi ve sonuçları kaydetmeyiz.
 
 WhatsApp üzerinden bizimle iletişim kurduğunuzda yazışmalarınız WhatsApp'ın altyapısında işlenir ve bu işleme için WhatsApp'ın kendi gizlilik politikası da geçerlidir.
 
@@ -62,7 +68,7 @@ Yukarıdaki hizmet sağlayıcıların sunucuları yurt dışında bulunduğundan
 |---|---|
 | İş ilişkisine dönüşmeyen iletişim ve teklif yazışmaları | Son yazışmadan itibaren <RetentionYears /> yıl; sürenin sonunda silinir |
 | İş ilişkisine dönüşen yazışmalar | Sözleşme süresince ve ilgili mevzuatta öngörülen saklama süreleri boyunca |
-| Form gönderim sınırı için kullanılan IP adresi | Yalnızca sunucu belleğinde, en fazla 10 dakika; kalıcı olarak kaydedilmez |
+| Form gönderim ve site kontrolü sınırı için kullanılan IP adresi | Yalnızca sunucu belleğinde, en fazla 10 dakika; kalıcı olarak kaydedilmez |
 | Barındırma ve istatistik kayıtları | Vercel'in hizmet koşullarında belirtilen süreler boyunca |
 
 Saklama süresi dolan veya işlenme amacı ortadan kalkan kişisel veriler silinir, yok edilir veya anonim hâle getirilir. Siteye ait ayrı bir veritabanı bulunmadığından form verileri Site üzerinde saklanmaz.
@@ -87,7 +93,7 @@ haklarına sahipsiniz.
 
 Haklarınızı kullanmak için başvurunuzu, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak aşağıdaki yollarla iletebilirsiniz:
 
-- Kimliğinizi tespit edici belgelerle birlikte ıslak imzalı bir dilekçeyle <ControllerAddress /> adresine yazılı olarak,
+- Kimliğinizi tespit edici belgelerle birlikte ıslak imzalı bir dilekçeyle yazılı olarak (posta adresini <LegalEmail /> adresine yazmanız halinde size iletiriz),
 - Güvenli elektronik imza veya mobil imza ile imzalanmış olarak ya da daha önce bize bildirdiğiniz ve kayıtlarımızda bulunan e-posta adresinizden <LegalEmail /> adresine.
 
 Başvurunuzda adınızı soyadınızı, imzanızı, Türkiye Cumhuriyeti vatandaşıysanız T.C. kimlik numaranızı, yabancıysanız uyruğunuzu ve pasaport numaranızı, tebligata esas adresinizi ve varsa e-posta adresinizi ve telefon numaranızı, ayrıca talebinizin konusunu belirtmeniz gerekir.

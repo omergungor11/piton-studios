@@ -5,11 +5,43 @@ import { getAllProjectSlugs, getAllServiceSlugs } from '@/lib/data';
 import { getAllSectorSlugs } from '@/lib/sectors';
 import { getAllLocationSlugs } from '@/lib/locations';
 import { getAllSolutionSlugs } from '@/lib/solutions';
-import { getAllPosts, getAllTags, getPageCount, getPostsByTag, slugifyTag } from '@/lib/blog';
+import {
+  getAllPosts,
+  getAllTags,
+  getPageCount,
+  getPostsByTag,
+  slugifyTag,
+  type PostMeta,
+} from '@/lib/blog';
 import { blogPageHref, blogTagPageHref } from '@/lib/blog-links';
-import { LEGAL_READY } from '@/lib/legal';
+import { LEGAL, LEGAL_READY } from '@/lib/legal';
+import { PRICING_UPDATED } from '@/lib/pricing';
+import type { Locale } from '@/lib/site';
 
 type Entry = MetadataRoute.Sitemap[number];
+
+/**
+ * lastmod yalnizca gercek bir degisiklik tarihi bilinen sayfalara yazilir.
+ * Eskiden her sayfa build ani ("bugun") aliyordu; Google tutarsiz lastmod'u
+ * tamamen yok saydigi icin blog yazilarinin dogru tarihleri de degersizlesiyordu.
+ * Tarihi bilinmeyen sayfada alan bos birakilir — yanlis tarih yazmaktan iyidir.
+ */
+type LastModified = Date | ((locale: Locale) => Date | undefined);
+
+/** Bir yazinin son degistigi gun: varsa `updated`, yoksa `date`. */
+function postModified(post: PostMeta): Date {
+  return new Date(post.updated ?? post.date);
+}
+
+/** Yazi listesindeki en yeni degisiklik — liste sayfalarinin icerigi buna bagli. */
+function newestModified(posts: PostMeta[]): Date | undefined {
+  let newest: Date | undefined;
+  for (const post of posts) {
+    const d = postModified(post);
+    if (!newest || d > newest) newest = d;
+  }
+  return newest;
+}
 
 /**
  * Bir rotayi her dil icin ayri sitemap girdisine cevirir.
@@ -18,7 +50,7 @@ type Entry = MetadataRoute.Sitemap[number];
  */
 function entries(
   href: Href,
-  opts: { changeFrequency?: Entry['changeFrequency']; priority?: number; lastModified?: Date } = {}
+  opts: { changeFrequency?: Entry['changeFrequency']; priority?: number; lastModified?: LastModified } = {}
 ): Entry[] {
   const languages: Record<string, string> = {};
   for (const locale of locales) {
@@ -26,23 +58,37 @@ function entries(
   }
   languages['x-default'] = absoluteUrl(defaultLocale, href);
 
-  return locales.map((locale) => ({
-    url: absoluteUrl(locale, href),
-    lastModified: opts.lastModified ?? new Date(),
-    changeFrequency: opts.changeFrequency ?? 'monthly',
-    priority: opts.priority ?? 0.5,
-    alternates: { languages },
-  }));
+  return locales.map((locale) => {
+    const lastModified =
+      typeof opts.lastModified === 'function' ? opts.lastModified(locale) : opts.lastModified;
+    return {
+      url: absoluteUrl(locale, href),
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: opts.changeFrequency ?? 'monthly',
+      priority: opts.priority ?? 0.5,
+      alternates: { languages },
+    };
+  });
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Blog listesi ve sayfalari her yeni yaziyla degisir: dil basina en yeni yazinin tarihi.
+  const blogUpdated = (locale: Locale) => newestModified(getAllPosts(locale));
+  const legalUpdated = new Date(LEGAL.updated);
+
   const all: Entry[] = [
     ...entries('/', { changeFrequency: 'weekly', priority: 1 }),
     ...entries('/projects', { changeFrequency: 'weekly', priority: 0.9 }),
     ...entries('/services', { changeFrequency: 'monthly', priority: 0.9 }),
-    ...entries('/blog', { changeFrequency: 'weekly', priority: 0.8 }),
+    ...entries('/concepts', { changeFrequency: 'monthly', priority: 0.6 }),
+    ...entries('/site-check', { changeFrequency: 'monthly', priority: 0.7 }),
+    ...entries('/blog', { changeFrequency: 'weekly', priority: 0.8, lastModified: blogUpdated }),
     ...entries('/faq', { changeFrequency: 'monthly', priority: 0.8 }),
-    ...entries('/pricing', { changeFrequency: 'monthly', priority: 0.8 }),
+    ...entries('/pricing', {
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      lastModified: new Date(PRICING_UPDATED),
+    }),
     ...entries('/process', { changeFrequency: 'monthly', priority: 0.6 }),
     ...entries('/sectors', { changeFrequency: 'monthly', priority: 0.7 }),
     ...entries('/solutions', { changeFrequency: 'monthly', priority: 0.7 }),
@@ -52,9 +98,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Hukuki sayfalar yalnizca veri sorumlusu bilgisi tamamsa yayinda.
     ...(LEGAL_READY
       ? [
-          ...entries('/privacy', { changeFrequency: 'yearly', priority: 0.3 }),
-          ...entries('/cookies', { changeFrequency: 'yearly', priority: 0.3 }),
-          ...entries('/terms', { changeFrequency: 'yearly', priority: 0.3 }),
+          ...entries('/privacy', { changeFrequency: 'yearly', priority: 0.3, lastModified: legalUpdated }),
+          ...entries('/cookies', { changeFrequency: 'yearly', priority: 0.3, lastModified: legalUpdated }),
+          ...entries('/terms', { changeFrequency: 'yearly', priority: 0.3, lastModified: legalUpdated }),
         ]
       : []),
   ];
@@ -98,12 +144,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const href = blogPageHref(page);
     const present = locales.filter((locale) => (blogPages.get(locale) ?? 1) >= page);
     if (present.length === locales.length) {
-      all.push(...entries(href, { changeFrequency: 'weekly', priority: 0.5 }));
+      all.push(...entries(href, { changeFrequency: 'weekly', priority: 0.5, lastModified: blogUpdated }));
     } else {
       for (const locale of present) {
+        const lastModified = blogUpdated(locale);
         all.push({
           url: absoluteUrl(locale, href),
-          lastModified: new Date(),
+          ...(lastModified ? { lastModified } : {}),
           changeFrequency: 'weekly',
           priority: 0.5,
         });
@@ -117,7 +164,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const post of getAllPosts(locale)) {
       all.push({
         url: absoluteUrl(locale, { pathname: '/blog/[slug]', params: { slug: post.slug } }),
-        lastModified: new Date(post.updated ?? post.date),
+        lastModified: postModified(post),
         changeFrequency: 'monthly',
         priority: 0.7,
       });
@@ -126,10 +173,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Etiketler dile ozgu (hreflang yok) — sayfalanmis surumleri de dil basina tekil girdi.
     for (const { tag } of getAllTags(locale)) {
       const tagSlug = slugifyTag(tag);
-      const pages = getPageCount(getPostsByTag(locale, tagSlug).length);
+      const tagPosts = getPostsByTag(locale, tagSlug);
+      const tagUpdated = newestModified(tagPosts);
+      const pages = getPageCount(tagPosts.length);
       for (let page = 1; page <= pages; page++) {
         all.push({
           url: absoluteUrl(locale, blogTagPageHref(tagSlug, page)),
+          ...(tagUpdated ? { lastModified: tagUpdated } : {}),
           changeFrequency: 'weekly',
           priority: page === 1 ? 0.4 : 0.3,
         });

@@ -31,7 +31,7 @@ export function Label({ n, children }: { n: number; children: ReactNode }) {
 
 export async function InnerShell({ page, children }: { page: string; children: ReactNode }) {
   const locale = (await getLocale()) as Locale;
-  const [messages, nav, t, skip] = await Promise.all([getMessages(), getTranslations('homeV2.header'), getTranslations('v2Inner'), getTranslations('homeV2')]);
+  const [messages, nav, t, common, skip] = await Promise.all([getMessages(), getTranslations('homeV2.header'), getTranslations('v2Inner'), getTranslations('common'), getTranslations('homeV2')]);
   const rt = flattenRuntimeStrings(messages);
   rt['cookie.privacyHref'] = getPathname({ locale, href: '/privacy' });
   return (
@@ -47,8 +47,12 @@ export async function InnerShell({ page, children }: { page: string; children: R
           nav={[
             [getPathname({ locale, href: '/projects' }), nav('projects')],
             [getPathname({ locale, href: '/services' }), nav('services')],
+            [getPathname({ locale, href: '/sectors' }), common('sectors')],
+            [getPathname({ locale, href: '/pricing' }), t('nav.pricing')],
+            [getPathname({ locale, href: '/site-check' }), common('siteCheck')],
             [getPathname({ locale, href: '/about' }), nav('about')],
             [getPathname({ locale, href: '/blog' }), t('nav.blog')],
+            [getPathname({ locale, href: '/faq' }), common('faq')],
             [getPathname({ locale, href: '/contact' }), nav('contact')],
           ]}
         />

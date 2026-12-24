@@ -11,7 +11,10 @@ export const isAndroid = /Android/i.test(navigator.userAgent);
 /** Dokunmatik ya da dar ekran düzeni (MOBIL.md: `(pointer: coarse)` ya da ≤768px). Masaüstünde hep false. */
 export const isTouchLayout = () => window.matchMedia("(pointer: coarse), (max-width: 768px)").matches;
 
-const pixelRatio = Math.min(window.devicePixelRatio, 2);
+/** core/frame `isLowPower` ile aynı koşul (o dosya bunu içe aktarır). Telefonda 1,5x ve ara hedefler MSAA'sız: dolgu yükü yarıya iner. */
+const lowPower = isMobileUA || isTouchLayout();
+const pixelRatio = Math.min(window.devicePixelRatio, lowPower ? 1.5 : 2);
+const antialias = !lowPower;
 
 /** bundle `af` */
 export const sceneConfig = {
@@ -28,7 +31,7 @@ export const sceneConfig = {
       toneMappingExposure: 1.2,
     },
     sphere: { reflectionBrightness: 0.8, reflectionContrast: 1.2 },
-    performance: { pixelRatio, antialias: true, precision: "highp" },
+    performance: { pixelRatio, antialias, precision: "highp" },
     effects: { rotationInfluence: 1, heroScrollProgress: 0, brightnessRange: [1, 0.05], blurRange: [0.2, 4] },
     particles: { enable: true, count: 500, radius: 15, opacity: { min: 0.1, max: 0.6 }, movement: { speed: 0.001, drift: 0.002 } },
   },
@@ -45,7 +48,7 @@ export const sceneConfig = {
       toneMappingExposure: 1,
     },
     sphere: { reflectionBrightness: 0.8, reflectionContrast: 1.2 },
-    performance: { pixelRatio, antialias: true, precision: "highp" },
+    performance: { pixelRatio, antialias, precision: "highp" },
     effects: { rotationInfluence: 0.5, heroScrollProgress: 0, brightnessRange: [1, 0.05], blurRange: [0, 2] },
     particles: { enable: true, count: 250, radius: 10, opacity: { min: 0.1, max: 0.4 }, movement: { speed: 5e-4, drift: 0.001 } },
   },

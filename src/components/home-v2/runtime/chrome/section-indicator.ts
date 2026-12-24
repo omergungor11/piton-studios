@@ -4,12 +4,13 @@
  * Unit: header-frame · Port of reference/assets/script.pretty.js L50705–50778.
  */
 /* eslint-disable */
+import { scheduleFrameJob } from "@/components/home-v2/runtime/core/dom";
 import { createLineSwap } from "@/components/home-v2/runtime/sections/services";
 import { buzz } from "./haptics";
 
 let container: any = null; // bundle `Tr`
 let sections: any[] = []; // bundle `Zy`
-let frame = 0; // bundle `Qy`
+let shownSection: any = null; // son gösterilen bölüm: aynıysa yazılacak bir şey yok
 let listening = false; // bundle `MT`
 let swapHost: any = null; // bundle `ET`
 let swap: any = null; // bundle `rd`
@@ -50,9 +51,8 @@ function mark(el, label, number = "") {
   el.dataset.frameSectionNumber = number;
 }
 
-/** bundle `ex` */
-function update(immediate = false) {
-  frame = 0;
+/** bundle `ex`, okuma yarısı */
+function measure(immediate = false) {
   const host = document.querySelector(".frame__section");
   const numberEl = host?.querySelector(".frame__section-number");
   const labelEl = host?.querySelector(".frame__section-label");
@@ -62,9 +62,18 @@ function update(immediate = false) {
     const mid = window.innerHeight * 0.5;
     for (const section of sections) if (section.isConnected) {
       current ??= section;
-      if (section.getBoundingClientRect().top <= mid) current = section;
+      const { top } = section.getBoundingClientRect();
+      if (top <= mid) current = section;
+      else if (top > window.innerHeight * 2) break; // sonrakiler daha da aşağıda
     }
   }
+  if (!immediate && current && current === shownSection && host === swapHost) return;
+  return () => show(host, numberEl, labelEl, current, immediate);
+}
+
+/** bundle `ex`, yazma yarısı */
+function show(host, numberEl, labelEl, current, immediate) {
+  shownSection = current;
   document.querySelector(".page-emblem")?.classList.toggle("is-founder", !!current?.closest('[data-emblem="founder"]'));
   // bölüm değişti (ilk gösterim hariç): Android'de hafif titreşim
   const key = current?.dataset.frameSectionLabel || "";
@@ -79,8 +88,10 @@ function update(immediate = false) {
 
 /** bundle `AT` */
 function schedule() {
-  frame ||= window.requestAnimationFrame(() => update());
+  scheduleFrameJob(job);
 }
+const job = () => measure();
+const update = (immediate) => measure(immediate)?.();
 
 /** bundle `tx` (L50746) */
 export function initSectionIndicator(root: any = document) {

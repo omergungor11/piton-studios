@@ -9,9 +9,10 @@
  * Dil: TR (varsayilan). Ceviri eksikse soru id'siyle listelenir, uretim patlamaz.
  */
 import trMessages from '@/messages/tr.json';
-import { SERVICES } from '@/lib/data';
+import { SERVICES, WORKS } from '@/lib/data';
 import { SECTORS } from '@/lib/sectors';
 import { SOLUTIONS } from '@/lib/solutions';
+import { LOCATIONS } from '@/lib/locations';
 import { getAllPosts } from '@/lib/blog';
 import { FAQ_ITEMS, FAQ_COUNT, FAQ_UPDATED } from '@/lib/faq';
 import { readFaqEntries } from '@/lib/faq-content';
@@ -25,14 +26,23 @@ const MESSAGES = trMessages as unknown as {
   servicesList?: Record<string, { title?: string; desc?: string } | undefined>;
   sectorItems?: Record<string, { title?: string } | undefined>;
   solutionItems?: Record<string, { title?: string } | undefined>;
+  locationItems?: Record<string, { title?: string } | undefined>;
 };
 
 const INTRO =
-  'Piton (eski adiyla Piton Studios), 2021 yilinda kurulmus, Turkiye merkezli bagimsiz bir dijital studyodur. ' +
-  'Web tasarimi ve gelistirme, ozel web uygulamalari, e-ticaret, mobil/PWA, SEO ve GEO, ' +
+  'Piton (eski adiyla Piton Studios), 2021 yilinda kurulmus, Eskisehir merkezli bagimsiz bir dijital studyodur. ' +
+  'Agirlikli olarak KKTC (Kuzey Kibris) ve Turkiye\'deki isletmelere hizmet verir; surec uzaktan yurur, Turkiye ve KKTC\'deki musterilerle gerektiginde yuz yuze gorusulur. ' +
+  'Web tasarimi ve gelistirme, ozel web uygulamalari ve yazilim (ERP/CRM dahil), e-ticaret, mobil/PWA, SEO ve GEO, ' +
   'Google Ads, yapay zeka entegrasyonu, is sureci otomasyonu ve bulut altyapisi hizmetleri verir. ' +
   'Kullanilan ana teknolojiler: Next.js, React, TypeScript, Node.js, Vercel. ' +
   'Site tr, en ve ru dillerinde yayindadir.';
+
+/** Turkce bilmeyen model ve kullanicilar icin ayni ozetin Ingilizcesi. */
+const INTRO_EN =
+  'Piton (formerly Piton Studios) is an independent digital studio founded in 2021 and based in Eskisehir, Turkey. ' +
+  'It works remotely (in-person meetings possible in Turkey and North Cyprus), mainly for businesses in North Cyprus (TRNC) and Turkey, building websites, ' +
+  'e-commerce stores, custom web applications and software (including ERP/CRM), automation and AI integrations. ' +
+  'English pages: ';
 
 export async function GET() {
   const entries = new Map(readFaqEntries(trMessages).map((entry) => [entry.id, entry]));
@@ -41,6 +51,10 @@ export async function GET() {
   lines.push('# Piton');
   lines.push('');
   lines.push(INTRO);
+  lines.push('');
+  lines.push(`> ${INTRO_EN}${absoluteUrl('en', '/')}`);
+  lines.push('');
+  lines.push(`Portfolyo: ${WORKS.length} proje, ${WORKS.filter((work) => work.client !== SITE.name).length} tanesi musteri isi.`);
   lines.push('');
   lines.push(`Site: ${SITE_URL}`);
   lines.push(`Son guncelleme: ${FAQ_UPDATED}`);
@@ -69,6 +83,15 @@ export async function GET() {
   for (const solution of SOLUTIONS) {
     const title = MESSAGES.solutionItems?.[solution.slug]?.title ?? solution.slug;
     const url = absoluteUrl('tr', { pathname: '/solutions/[slug]', params: { slug: solution.slug } });
+    lines.push(`- [${title}](${url})`);
+  }
+  lines.push('');
+
+  lines.push('## Bolgeler');
+  lines.push('');
+  for (const location of LOCATIONS) {
+    const title = MESSAGES.locationItems?.[location.slug]?.title ?? location.slug;
+    const url = absoluteUrl('tr', { pathname: '/locations/[slug]', params: { slug: location.slug } });
     lines.push(`- [${title}](${url})`);
   }
   lines.push('');

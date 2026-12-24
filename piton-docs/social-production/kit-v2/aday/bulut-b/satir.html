@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Aday · Bulut B · Fotoğraf + arayüz</title>
+<link rel="stylesheet" href="/satir-01-v2/base.css">
+<link rel="stylesheet" href="/satir-02/cihaz.css">
+<style>
+  body { display: block; padding: 40px; }
+  .stage { position: relative; width: 3240px; height: 1350px; overflow: hidden; background: #060607; }
+  .stage .post { position: absolute; top: 0; background: none; }
+  .t1 { left: 0; } .t2 { left: 1080px; } .t3 { left: 2160px; }
+
+  /* ── Fotoğraflar: koyu ızgaraya uydurulmuş (karartma, ton, kenarda erime) ── */
+  .ph { position: absolute; overflow: hidden; pointer-events: none; }
+  .ph img { position: absolute; display: block; }
+  /* 1: tezgâh ve eski bilgisayar. Kapağa 600 px taşar ve soldan erir; ikinci karede tam görünür. */
+  .ph1 { left: 480px; top: 0; width: 1680px; height: 1350px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 250px, #000 600px); mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 250px, #000 600px); }
+  .ph1 img { left: 0; top: -125px; width: 2400px; height: 1600px; filter: brightness(1.12) saturate(.95) contrast(1.04); }
+  .ph1::after { content: ""; position: absolute; inset: 0; background:
+    linear-gradient(to bottom, rgba(6,6,7,.78) 0, rgba(6,6,7,0) 22%, rgba(6,6,7,0) 58%, rgba(6,6,7,.9) 88%, #060607 100%),
+    radial-gradient(ellipse 60% 55% at 60% 38%, rgba(0,0,0,0), rgba(6,6,7,.32)); }
+  /* 2: kepenk. Sol kenardan sağ kareden taşmadan erir. */
+  .ph2 { left: 2160px; top: 0; width: 1080px; height: 1350px; }
+  .ph2 img { left: -200px; top: -170px; width: 1080px; height: 1620px; filter: brightness(1.12) saturate(1.05) contrast(1.05); }
+  .ph2::after { content: ""; position: absolute; inset: 0; background:
+    linear-gradient(to bottom, rgba(6,6,7,.8) 0, rgba(6,6,7,0) 20%, rgba(6,6,7,0) 50%, rgba(6,6,7,.92) 86%, #060607 100%),
+    linear-gradient(to right, rgba(6,6,7,.85) 0, rgba(6,6,7,0) 16%), linear-gradient(to left, rgba(6,6,7,.8) 0, rgba(6,6,7,0) 30%); }
+  .glow { position: absolute; left: 0; top: 0; width: 3240px; height: 1350px; pointer-events: none;
+    background: radial-gradient(ellipse 620px 520px at 500px 1350px, rgba(196,32,47,.16), transparent 70%); }
+
+  /* ── Kapak karesi (mevcut satırlarla aynı düzen) ── */
+  .lead .big { font: 300 124px/0.96 Outfit; letter-spacing: -0.05em; }
+  .lead .copy { position: absolute; left: var(--x); right: var(--x); top: 250px; }
+  .lead .copy p { margin-top: 44px; max-width: 24ch; font: 400 36px/1.38 Inter; color: var(--ink-2); }
+  .lead .rule { position: absolute; left: var(--x); top: 196px; display: flex; align-items: center; gap: 14px; font: 400 24px/1 Outfit; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .lead .rule::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .lead .next { position: absolute; left: var(--x); bottom: var(--bottom); display: flex; align-items: center; gap: 22px; font: 400 30px/1 Outfit; letter-spacing: -0.01em; }
+  .lead .next svg { width: 150px; height: 24px; }
+
+  /* ── Görsel kareler: alt başlık kutusu ── */
+  .post:not(.lead) .copy { position: absolute; z-index: 8; bottom: var(--bottom); left: calc(var(--x) - 36px); right: auto; max-width: calc(100% - 2 * var(--x) + 72px); padding: 30px 38px 34px; border-radius: 30px;
+    background: rgba(16,16,18,.5); -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3); border: 1.5px solid rgba(244,242,238,.13); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .post .wordmark, .post .rule, .post .next { z-index: 9; }
+
+  /* ── Arayüz parçaları ── */
+  .panel { position: absolute; z-index: 5; border-radius: 30px; border: 1.5px solid rgba(244,242,238,.14);
+    background: linear-gradient(180deg, rgba(28,28,31,.94) 0%, rgba(18,18,20,.94) 100%);
+    box-shadow: 0 1.5px 0 rgba(255,255,255,.07) inset, 0 50px 110px rgba(0,0,0,.7), 0 12px 30px rgba(0,0,0,.5); }
+  .ic { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  /* ikinci kare: makinenin içindekiler */
+  .defter { left: 560px; top: 186px; width: 440px; padding: 30px 34px 12px; transform: rotate(1.4deg); }
+  .defter h4 { font: 400 26px/1 Outfit; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }
+  .defter .r { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; border-bottom: 1.5px solid rgba(244,242,238,.1); font: 400 28px/1 Outfit; }
+  .defter .r em { font-style: normal; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .defter .k { display: flex; align-items: center; gap: 14px; padding: 22px 0 18px; font: 400 26px/1.2 Outfit; }
+  .defter .k i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); flex: none; }
+  .defter .k b { font-weight: 400; color: var(--ink); }
+  /* üçüncü kare */
+  .post .iphone { position: absolute; z-index: 4; left: 565px; top: 150px; transform: rotate(-3deg); font-size: 4.7px; }
+  .chip { position: absolute; z-index: 6; display: flex; align-items: center; gap: 20px; padding: 22px 30px 22px 26px; border-radius: 26px; background: rgba(16,16,18,.7); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); border: 1.5px solid rgba(244,242,238,.14); box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+  .chip .ic { width: 36px; height: 36px; padding: 10px; box-sizing: content-box; border-radius: 18px; background: rgba(244,242,238,.1); }
+  .chip b { display: block; font: 400 30px/1.1 Outfit; letter-spacing: -0.02em; }
+  .chip small { display: block; font: 400 26px/1.2 Inter; color: var(--ink-2); margin-top: 6px; }
+  .chip .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--red); flex: none; margin: 0 8px 0 4px; box-shadow: 0 0 0 8px rgba(196,32,47,.2); }
+</style>
+</head>
+<body>
+<div class="stage" data-id="bulut-b-satir">
+  <div class="glow"></div>
+  <div class="ph ph1"><img src="/aday/bulut-b/foto/pc.jpg" alt=""></div>
+  <div class="ph ph2"><img src="/aday/bulut-b/foto/kepenk.jpg" alt=""></div>
+
+  <!-- 1 · kapak -->
+  <div class="post lead t1" data-id="bulut-b-1">
+    <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <span class="rule">Yedek</span>
+    <div class="copy"><h1 class="big">Tüm kayıtlar tek bilgisayarda <span class="later">mı?</span></h1>
+      <p>Bozulursa ya da çalınırsa hepsi gider. Kaydırın, kayıtlarınızı nasıl güvene alacağınızı görün.</p></div>
+    <div class="next">Kaydırın<svg viewBox="0 0 150 24" fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h144m-9-9l9 9-9 9"/></svg></div>
+  </div>
+
+  <!-- 2 · tek makine -->
+  <div class="post t2" data-id="bulut-b-2">
+    <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="panel defter">
+      <h4>Bu bilgisayarda</h4>
+      <div class="r">Müşteri defteri<em>1.284</em></div>
+      <div class="r">Stok listesi<em>3.920</em></div>
+      <div class="r">Cari hesaplar<em>212</em></div>
+      <div class="k"><i></i><span>Kopya sayısı: <b>1</b></span></div>
+    </div>
+    <div class="copy"><h2 class="t-h1" style="font-size:64px">Tek makine, <span class="later">tek kopya.</span></h2></div>
+  </div>
+
+  <!-- 3 · kepenk inik, kayıtlar telefonda -->
+  <div class="post t3" data-id="bulut-b-3">
+    <img class="wordmark" src="/satir-01-v2/assets/piton-yatay-beyaz.svg" alt="piton">
+    <div class="chip" style="left:60px; top:190px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div><b>Evdesiniz</b><small>Her yerden açılır</small></div></div>
+    <div class="iphone"><img src="/aday/bulut-b/ekran.png" alt=""><div class="gloss"></div></div>
+    <div class="chip" style="left:60px; top:850px"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><b>Günlük otomatik yedek</b></div></div>
+    <div class="copy"><h2 class="t-h1" style="font-size:64px">Kepenk inik, <span class="later">kayıtlar telefonda.</span></h2></div>
+  </div>
+</div>
+<script>document.fonts.ready.then(() => (document.body.dataset.ready = "1"));</script>
+</body>
+</html>

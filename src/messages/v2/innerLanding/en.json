@@ -20,5 +20,13 @@
     "sector": "{count} sectors",
     "solution": "{count} solutions",
     "location": "{count} cities"
+  },
+  "sectorMap": {
+    "mapTitle": "Which services does your industry need?",
+    "sectorPage": "Industry page",
+    "servicePage": "Service page",
+    "serviceIn": "We recommend this service in {count} industries.",
+    "sectorsList": "Industries",
+    "servicesList": "Services we recommend"
   }
 }
