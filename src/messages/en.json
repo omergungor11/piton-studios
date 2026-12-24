@@ -900,10 +900,10 @@
     },
     "ambalaj-cini": {
       "title": "Ambalaj Cini",
-      "summary": "E-commerce + ad management — 30% company growth via Google Ads and Meta campaigns.",
+      "summary": "E-commerce + ad management — Next.js and PostgreSQL storefront with a full back-office, plus Google Ads and Meta campaigns run alongside.",
       "body": [
         "For Bilecik-based Ambalaj Cini we led development of the Next.js/React online sales platform: payment integration, product management and the order flow in one system.",
-        "Alongside development we set up and managed Google Ads and Facebook (Meta) campaigns — these digital growth efforts drove 30% company growth. Concrete, results-driven proof of our ad management service."
+        "Alongside development we set up and managed Google Ads and Facebook (Meta) campaigns. The platform is a comprehensive system that brings PayTR payments, DHL shipping integration, stock, invoicing and accounting into one panel, secured with multi-factor authentication and automated tests."
       ],
       "kind": "E-commerce · Web",
       "role": "Design / Development",
@@ -929,7 +929,7 @@
           "Playwright",
           "Vitest"
         ],
-        "outcome": "Ambalaj Cini now runs catalog, order, payment, shipping and accounting workflows end to end from one system, with its own team. Card payments and shipment tracking are automated, admin access is secured with multi-factor authentication, and customer and team notifications go out instantly. Alongside development, the Google Ads and Meta campaigns we ran drove 30% growth for the company."
+        "outcome": "Ambalaj Cini now runs catalog, order, payment, shipping and accounting workflows end to end from one system, with its own team. Card payments and shipment tracking are automated, admin access is secured with multi-factor authentication, and customer and team notifications go out instantly. The same team also runs the Google Ads and Meta campaigns alongside the platform, so storefront, back-office and ads move forward together."
       }
     },
     "alp-sigorta": {
@@ -3223,8 +3223,8 @@
           "label": "Tracked metrics"
         },
         {
-          "value": "30%",
-          "label": "Ambalaj Cini growth (Google Ads + Meta)"
+          "value": "Google + Meta",
+          "label": "Channels run together for Ambalaj Cini"
         }
       ]
     },
@@ -3583,7 +3583,7 @@
       "a": "E-commerce projects typically fall in the €900-4,400 range. The width of that band comes from the number of integrations, not the number of products — a store connected to accounting or an ERP, plus shipping and marketplace integrations, costs roughly twice as much as one without them.",
       "detail": [
         "Cost drivers: payment infrastructure integration, shipping and marketplace integrations, inventory and order flow automation, returns process management, and a multilingual product catalog.",
-        "On the Ambalaj Cini project we ran e-commerce infrastructure together with ad management and delivered 30% growth — scope and results are covered in the case study on the project page."
+        "On the Ambalaj Cini project we ran e-commerce infrastructure covering payments (PayTR), shipping (DHL), stock, invoicing and accounting together with ad management; the scope and technologies are covered in the case study on the project page."
       ]
     },
     "ai-automation-cost": {
@@ -3902,7 +3902,7 @@
       "a": "We start by measuring the funnel step by step — finding exactly where visitors drop off between a visit and a completed order — then apply fixes prioritized by impact versus effort. In our experience, the biggest wins come from showing shipping cost early, enabling guest checkout, and shortening the mobile payment form.",
       "detail": [
         "Before changing anything we collect at least two weeks of baseline data and always report mobile and desktop separately; an averaged number usually hides the real mobile problem. Pouring ad budget into a leaking funnel only grows the loss, so we fix the funnel before we touch traffic.",
-        "We applied this approach on the Ambalaj Cini project, running the e-commerce build and Google Ads campaigns together in parallel; the 30% growth the company saw was a direct result of funnel improvements and ad performance working in coordination — neither alone would have been enough."
+        "We applied this approach on the Ambalaj Cini project: the same team ran the e-commerce build and the Google Ads campaigns at the same time and in coordination. Funnel work and ad work never ran blind to each other; every change to the order and payment flow was accounted for on the campaign side too."
       ],
       "list": [
         "Show shipping cost next to the price",
@@ -4105,8 +4105,8 @@
     "subtitle": "Every card links to a live project — click through and see for yourself.",
     "results": {
       "ambalajCini": {
-        "highlight": "30% growth",
-        "desc": "Payment-integrated e-commerce for a packaging supplier; together with the Google Ads and Meta campaigns we ran, the business grew 30%."
+        "highlight": "Storefront + back-office + ads",
+        "desc": "E-commerce infrastructure and a full back-office with PayTR payments and DHL shipping for a packaging supplier; we also run its Google Ads and Meta campaigns."
       },
       "nexos": {
         "highlight": "End-to-end custom system",
@@ -4388,12 +4388,12 @@
       "short": "E-Commerce",
       "title": "Digital Solutions for E-Commerce",
       "metaTitle": "Digital Solutions for E-Commerce | Piton",
-      "metaDescription": "Payment integration, stock and shipping automation, Google & Meta ad management and SEO — the approach that drove 30% growth for Ambalaj Cini.",
-      "intro": "E-commerce needs an infrastructure where payment and stock management sit in one panel, running together with the ad management that turns it into sales. For Ambalaj Cini we built a back-office covering payment, shipping, stock and accounting, ran it alongside Google Ads and Meta campaigns, and the company grew 30% — an approach we bring to projects like Boon Fresh and Beton Store.",
+      "metaDescription": "Payment integration, stock and shipping automation, Google & Meta ad management and SEO — the end-to-end approach we use for Ambalaj Cini, applied to your store.",
+      "intro": "E-commerce needs an infrastructure where payment and stock management sit in one panel, running together with the ad management that turns it into sales. For Ambalaj Cini we built a back-office covering payment, shipping, stock and accounting and ran Google Ads and Meta campaigns in the same project — an approach we bring together with our e-commerce work for Boon Fresh and Beton Store.",
       "bullets": {
         "1": "E-Commerce Development — a back-office covering payment integration (PayTR), DHL shipment tracking, stock and accounting, as we built for Ambalaj Cini.",
         "2": "Web Design — conversion-focused, mobile-first store design, as we built for Boon Fresh (fresh food delivery) and Beton Store (construction materials).",
-        "3": "Google Ads & Meta Ads — the coordinated campaigns we ran alongside the Ambalaj Cini build drove 30% growth; we apply the same approach to your store.",
+        "3": "Google Ads & Meta Ads — at Ambalaj Cini we ran the campaigns alongside the e-commerce build; we apply the same coordinated approach to your store.",
         "4": "Automation — adapting the logic behind our own Emlak Sync product to sync marketplace listings and stock from a single source.",
         "5": "SEO & GEO — making your product and category pages findable in both classic search and AI-driven search."
       },
@@ -4406,7 +4406,7 @@
       "ctaText": "Let's talk about your e-commerce project — from infrastructure to ad management, get in touch.",
       "detail": {
         "1": "In e-commerce, the website is the sales process itself, not a showcase; without a back-office that manages payment, shipping, stock and accounting from one place, a growing catalog becomes unsustainable. Just as important is a second layer: ad management. Even the best infrastructure doesn't convert to sales without traffic, and even the best ad campaign is wasted if checkout is weak. Running both together, with the same team, in coordination, produces a measurably different result than running the build and the ads separately through different agencies.",
-        "2": "The clearest proof of this is Ambalaj Cini: we built a full back-office with PayTR payment collection and DHL shipment tracking synced to order status, covering stock and accounting, with admin access secured by multi-factor authentication. The Google Ads and Meta campaigns we ran alongside development drove 30% growth for the company. For Boon Fresh we built a fast ordering flow for fresh food delivery, and for Beton Store we connected a construction materials catalog to order management; for marketplace sync, we adapt the 'enter once, publish everywhere' logic from our own Emlak Sync product.",
+        "2": "The clearest proof of this is Ambalaj Cini: we built a full back-office with PayTR payment collection and DHL shipment tracking synced to order status, covering stock and accounting, with admin access secured by multi-factor authentication. We ran the Google Ads and Meta campaigns alongside development. For Boon Fresh we built a fast ordering flow for fresh food delivery, and for Beton Store we connected a construction materials catalog to order management; for marketplace sync, we adapt the 'enter once, publish everywhere' logic from our own Emlak Sync product.",
         "3": "The outcome framework matches the model proven at Ambalaj Cini: e-commerce infrastructure and ad management run together and in coordination, with funnel improvements and ad performance reinforcing each other — neither alone would have been enough. SEO reduces dependence on ad spend through organic traffic, making product and category pages findable in both classic search and, through GEO, AI-driven search. After launch, maintenance and support keep the system current and secure; as your store grows, automation extends further into stock and marketplace sync."
       }
     },
@@ -5475,7 +5475,7 @@
       "ctaText": "Let's set up a Meta ad campaign for your agency -- we can start with an audit of your existing account.",
       "detail": {
         "1": "The biggest failure point for Meta ads in real estate is audience separation: a local buyer house-hunting in North Cyprus and an overseas investor evaluating the same listing show up with completely different questions. We structure the campaign around that split -- awareness, interest and lead-collection are targeted separately, each with its own budget and creative. No budget goes out before Meta Pixel and server-side Conversions API are both in place, so lead data stays accurate regardless of browser trackers. That distinction goes beyond translation -- motivation, budget expectations and decision timelines differ between the two groups, and the campaign message is built to reflect that difference.",
-        "2": "We've run this exact discipline in live Meta ad management for Ambalaj Cini, combining Google Ads and Meta to contribute to 30% business growth -- Pixel and Conversions API setup was the infrastructure behind that result. Our real estate-specific experience sits on the project side: we built multilingual real estate sites for Nexos Investment and Pinnacle Yatırım, designed with the local/foreign buyer split in mind from the start. We bring both together into one campaign structure built for your listings. Bringing the two together gives you an ad-management approach that recognizes real estate's specific buyer behavior while still producing measurable results, not just impressions.",
+        "2": "We've run this exact discipline in live Meta ad management for Ambalaj Cini, running Google Ads and Meta together, with Pixel and Conversions API set up before any campaign. Our real estate-specific experience sits on the project side: we built multilingual real estate sites for Nexos Investment and Pinnacle Yatırım, designed with the local/foreign buyer split in mind from the start. We bring both together into one campaign structure built for your listings. Bringing the two together gives you an ad-management approach that recognizes real estate's specific buyer behavior while still producing measurable results, not just impressions.",
         "3": "Creative production starts from what you already have -- professional photography isn't a prerequisite; we turn your existing photo and video content into static, video and carousel formats built for how people scroll Meta's feed. Once a campaign launches, the learning phase is tracked daily, with no major changes until the algorithm has enough data. Weekly reporting runs on lead count and cost per lead, not likes or reach -- and because we track which listing drove which campaign, budget can shift toward the properties actually generating demand. That discipline means budget consistently flows toward listings that actually convert, not the ones that simply collect likes."
       }
     },
@@ -5707,8 +5707,8 @@
     "ecommerce-meta-ads": {
       "title": "Meta Ads for E-commerce",
       "metaTitle": "Meta Ads for E-commerce | Piton",
-      "metaDescription": "We run catalog and dynamic-retargeting Facebook/Instagram campaigns for online stores — part of the Google Ads plus Meta effort that grew Ambalaj Cini by 30%.",
-      "intro": "Meta ads for e-commerce turn your product catalog into automatic Facebook and Instagram ads and re-target visitors who leave your site without buying, with the exact product they looked at. At Ambalaj Cini, the Meta ads we ran alongside Google Ads campaigns were part of the effort that grew the business by 30%.",
+      "metaDescription": "We run catalog and dynamic-retargeting Facebook/Instagram campaigns for online stores — at Ambalaj Cini we run Meta alongside Google Ads.",
+      "intro": "Meta ads for e-commerce turn your product catalog into automatic Facebook and Instagram ads and re-target visitors who leave your site without buying, with the exact product they looked at. At Ambalaj Cini we run Meta ads together with the e-commerce platform we built and its Google Ads campaigns.",
       "bullets": {
         "1": "Catalog ads — your product feed connects to Meta so the entire catalog turns into ads automatically, instead of designing each one by hand.",
         "2": "Dynamic retargeting — a shopper who adds an item to cart and leaves sees an ad for that exact product.",
@@ -5724,7 +5724,7 @@
       },
       "detail": {
         "1": "In e-commerce, the value of Meta ads scales directly with catalog size: instead of advertising hundreds of products one by one, a product feed connects to Meta and the system decides what to show whom based on behavior. For this to work, measurement has to be set up correctly first — no budget should go out before Meta Pixel and server-side Conversions API are both in place, or which ad actually drove a sale will look incomplete because of browser trackers. Once that foundation is set, catalog ads and dynamic retargeting directly move conversion rate by calling a cart-abandoning shopper back with the exact product they saw.",
-        "2": "The concrete proof of this approach is Ambalaj Cini: alongside the e-commerce platform we built, we designed and ran Google Ads and Facebook (Meta) campaigns together, and the resulting growth effort delivered a 30% increase — a number we attribute to Google Ads and Meta working together, not to Meta alone. In our Meta ads service, we always set up Pixel and Conversions API before any campaign; campaign architecture is split into awareness, consideration, and conversion stages, each with its own budget and goal. Listed as a Meta Partner for this service, we report on revenue and ROAS, not likes or reach.",
+        "2": "The concrete example of this approach is Ambalaj Cini: alongside the e-commerce platform we built, we design and run Google Ads and Facebook (Meta) campaigns together; because the platform and the ads come from the same team, the measurement setup was right from day one. In our Meta ads service, we always set up Pixel and Conversions API before any campaign; campaign architecture is split into awareness, consideration, and conversion stages, each with its own budget and goal. Listed as a Meta Partner for this service, we report on revenue and ROAS, not likes or reach.",
         "3": "We start by auditing your existing account and any measurement infrastructure; if Pixel/Conversions API is missing or misconfigured, we fix that before building anything new on top of broken data. For catalog ads we prepare the product feed, and dynamic retargeting segments — cart abandoners, product viewers, past customers — are built separately. For the first two weeks we don't make major changes, giving the algorithm room to learn; after that, a weekly optimization cycle shifts budget toward whichever segment converts best. Our management fee is separate from ad spend — you pay Meta directly for that."
       },
       "ctaText": "Turn your catalog into automatic Meta ads — let's talk about Meta ads management for your store."

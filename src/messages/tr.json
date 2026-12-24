@@ -895,10 +895,10 @@
     },
     "ambalaj-cini": {
       "title": "Ambalaj Cini",
-      "summary": "E-ticaret + reklam yönetimi — Google Ads ve Meta kampanyalarıyla %30 büyüme.",
+      "summary": "E-ticaret + reklam yönetimi — Next.js ve PostgreSQL ile vitrin ve tam back-office, birlikte yönetilen Google Ads ve Meta kampanyaları.",
       "body": [
         "Bilecik merkezli Ambalaj Cini için Next.js/React tabanlı online satış platformunun geliştirme sürecini yönettik: ödeme entegrasyonu, ürün yönetimi ve sipariş akışı tek sistemde.",
-        "Geliştirmenin yanında Google Ads ve Facebook (Meta) reklam kampanyalarını kurgulayıp yönettik — dijital büyüme çalışmalarının sonucunda firma %30 büyüme elde etti. Reklam yönetimi hizmetimizin sonuç odaklı, somut kanıtı."
+        "Geliştirmenin yanında Google Ads ve Facebook (Meta) reklam kampanyalarını kurgulayıp yönettik. Platform; PayTR ödeme, DHL kargo entegrasyonu, stok, fatura ve muhasebeyi tek panelde toplayan, çok faktörlü kimlik doğrulama ve otomatik testlerle güvence altına alınmış kapsamlı bir sistem."
       ],
       "caseStudy": {
         "challenge": "Bilecik merkezli Ambalaj Cini, ambalaj ve temizlik ürünlerini online satabileceği, aynı zamanda sipariş, stok, kargo ve fatura süreçlerini tek yerden yönetebileceği bir platforma ihtiyaç duyuyordu. Var olan kurulum, büyüyen ürün kataloğunu ve artan sipariş hacmini karşılayacak esneklikte değildi; ödeme tahsilatı, kargo takibi ve iç operasyon (stok, muhasebe, CRM) ayrı ayrı yürütülüyordu. Firma, hem müşteri tarafında hızlı ve güvenli bir alışveriş deneyimi hem de arka planda tüm operasyonu tek panelden yürütebileceği bir back-office istiyordu.",
@@ -922,7 +922,7 @@
           "Playwright",
           "Vitest"
         ],
-        "outcome": "Ambalaj Cini artık katalog, sipariş, ödeme, kargo ve muhasebe süreçlerini tek bir sistemden, kendi ekibiyle uçtan uca yönetebiliyor. Kart ödemeleri ve kargo takibi otomatikleşti, admin erişimi çok faktörlü kimlik doğrulamayla güvence altına alındı, müşteri ve ekip bildirimleri anlık akıyor. Geliştirmenin yanında yürüttüğümüz Google Ads ve Meta reklam kampanyaları sonucunda firma %30 büyüme elde etti."
+        "outcome": "Ambalaj Cini artık katalog, sipariş, ödeme, kargo ve muhasebe süreçlerini tek bir sistemden, kendi ekibiyle uçtan uca yönetebiliyor. Kart ödemeleri ve kargo takibi otomatikleşti, admin erişimi çok faktörlü kimlik doğrulamayla güvence altına alındı, müşteri ve ekip bildirimleri anlık akıyor. Aynı ekip, platformla birlikte Google Ads ve Meta reklam kampanyalarını da yürütüyor; vitrin, back-office ve reklam tek elden ilerliyor."
       },
       "kind": "E-ticaret · Web"
     },
@@ -3178,8 +3178,8 @@
           "label": "Takip edilen metrikler"
         },
         {
-          "value": "%30",
-          "label": "Ambalaj Cini büyümesi (Google Ads + Meta ile)"
+          "value": "Google + Meta",
+          "label": "Ambalaj Cini'de birlikte yürütülen kanallar"
         }
       ],
       "faq": [
@@ -3556,7 +3556,7 @@
       "a": "E-ticaret projeleri tipik olarak 40.000-200.000 ₺ bandındadır. Bandın genişliği ürün sayısından değil entegrasyon sayısından gelir — muhasebe veya ERP bağlantısı olan, kargo ve pazaryeri entegre edilmiş bir mağaza, bunlara sahip olmayanın yaklaşık iki katı maliyetlidir.",
       "detail": [
         "Fiyatı yükselten kalemler: ödeme altyapısı entegrasyonu, kargo ve pazaryeri entegrasyonları, stok ve sipariş akışı otomasyonu, iade süreç yönetimi ve çok dilli ürün kataloğu.",
-        "Ambalaj Cini projesinde e-ticaret altyapısı ile reklam yönetimini birlikte yürüttük ve %30 büyüme elde ettik — kapsam ve sonuç detayları proje sayfasındaki case study'de anlatılıyor."
+        "Ambalaj Cini projesinde ödeme (PayTR), kargo (DHL), stok, fatura ve muhasebeyi kapsayan e-ticaret altyapısını reklam yönetimiyle birlikte yürüttük; kapsam ve kullanılan teknolojiler proje sayfasındaki case study'de anlatılıyor."
       ]
     },
     "ai-automation-cost": {
@@ -3875,7 +3875,7 @@
       "a": "Huniyi adım adım ölçerek başlıyoruz — ziyaretten sipariş tamamlamaya kadar her geçişte tam olarak nerede kayıp olduğunu buluyoruz, ardından etki ile efor oranına göre önceliklendirilmiş düzeltmeler uyguluyoruz. Deneyimimizde en yüksek getiriyi kargo bedelini erken göstermek, misafir alışverişini açmak ve mobil ödeme formunu kısaltmak sağlıyor.",
       "detail": [
         "Herhangi bir değişiklik yapmadan önce en az iki hafta taban ölçüm alıyoruz ve mobil ile masaüstünü mutlaka ayrı raporluyoruz; ortalama bir rakam mobildeki gerçek sorunu çoğu zaman gizler. Sızdıran bir huniye reklam bütçesi akıtmak kaybı büyütür, bu yüzden önce huni sonra trafik sırasını titizlikle izliyoruz.",
-        "Bu yaklaşımı Ambalaj Cini projesinde e-ticaret altyapısıyla Google Ads kampanyalarını birlikte ve eş zamanlı yürüterek uyguladık; firmanın elde ettiği %30 büyüme, huni tarafındaki iyileştirme ile reklam tarafının aynı anda ve koordineli biçimde çalışmasının doğrudan sonucuydu, tek başına ne biri ne diğeri yeterdi."
+        "Bu yaklaşımı Ambalaj Cini projesinde uyguladık: e-ticaret altyapısını ve Google Ads kampanyalarını aynı ekip, aynı anda ve koordineli biçimde yürüttü. Huni tarafındaki iyileştirme ile reklam tarafı birbirinden habersiz çalışmadı; sipariş ve ödeme akışındaki her değişiklik kampanya tarafında da hesaba katıldı."
       ],
       "list": [
         "Kargo bedelini fiyatın yanında göster",
@@ -4078,8 +4078,8 @@
     "subtitle": "Her kartın arkasında gerçek bir proje var — tıklayın, kendiniz inceleyin.",
     "results": {
       "ambalajCini": {
-        "highlight": "%30 büyüme",
-        "desc": "Ambalaj tedarikçisi için ödeme entegrasyonlu e-ticaret altyapısı; birlikte yürüttüğümüz Google Ads ve Meta kampanyalarıyla firma %30 büyüdü."
+        "highlight": "Vitrin + back-office + reklam",
+        "desc": "Ambalaj tedarikçisi için PayTR ödeme ve DHL kargo entegrasyonlu e-ticaret altyapısı ve tam back-office; Google Ads ve Meta kampanyalarını da birlikte yürütüyoruz."
       },
       "nexos": {
         "highlight": "Uçtan uca özel sistem",
@@ -4361,12 +4361,12 @@
       "short": "E-Ticaret",
       "title": "E-Ticaret Sektörüne Dijital Çözümler",
       "metaTitle": "E-Ticaret Sektörüne Dijital Çözümler | Piton",
-      "metaDescription": "Ödeme entegrasyonu, stok/kargo otomasyonu, Google & Meta reklam yönetimi ve SEO — Ambalaj Cini'nde %30 büyüme sağladığımız yaklaşımla çözümler kuruyoruz.",
-      "intro": "E-ticarette dijital ihtiyaç, ödeme ve stok yönetiminin tek panelde birleştiği bir altyapı ile bu altyapıyı satışa çeviren reklam yönetiminin birlikte yürümesidir. Ambalaj Cini için kurduğumuz ödeme, kargo, stok ve muhasebeyi kapsayan back-office'i aynı projede yürüttüğümüz Google Ads ve Meta kampanyalarıyla birleştirdik ve firma %30 büyüdü; bu yaklaşımı Boon Fresh ve Beton Store'daki e-ticaret deneyimimizle birlikte sunuyoruz.",
+      "metaDescription": "Ödeme entegrasyonu, stok/kargo otomasyonu, Google & Meta reklam yönetimi ve SEO — Ambalaj Cini'de uyguladığımız uçtan uca yaklaşımla e-ticaret çözümleri kuruyoruz.",
+      "intro": "E-ticarette dijital ihtiyaç, ödeme ve stok yönetiminin tek panelde birleştiği bir altyapı ile bu altyapıyı satışa çeviren reklam yönetiminin birlikte yürümesidir. Ambalaj Cini için ödeme, kargo, stok ve muhasebeyi kapsayan bir back-office kurduk ve aynı projede Google Ads ve Meta kampanyalarını yürüttük; bu yaklaşımı Boon Fresh ve Beton Store'daki e-ticaret deneyimimizle birlikte sunuyoruz.",
       "bullets": {
         "1": "E-Ticaret Altyapısı — Ambalaj Cini'nde kurduğumuz gibi ödeme entegrasyonu (PayTR), DHL kargo takibi, stok ve muhasebeyi kapsayan bir back-office kurarız.",
         "2": "Web Tasarım — Boon Fresh (taze gıda teslimatı) ve Beton Store (yapı malzemeleri) örneklerinde olduğu gibi dönüşüm odaklı, mobil öncelikli mağaza tasarımları yaparız.",
-        "3": "Google Ads & Meta Reklamları — Ambalaj Cini'de e-ticaret altyapısıyla eş zamanlı yürüttüğümüz kampanyalarla %30 büyüme sağladık; aynı koordineli yaklaşımı mağazanıza uygularız.",
+        "3": "Google Ads & Meta Reklamları — Ambalaj Cini'de kampanyaları e-ticaret altyapısıyla eş zamanlı yürüttük; aynı koordineli yaklaşımı mağazanıza uygularız.",
         "4": "Otomasyon — kendi ürünümüz Emlak Sync'teki mantığı uyarlayarak, pazaryeri ve stok senkronizasyonunu tek kaynaktan yöneten bir sistem kurarız.",
         "5": "SEO & GEO — ürün ve kategori sayfalarınızı hem klasik aramada hem yapay zekâ destekli aramada bulunur hale getiririz."
       },
@@ -4379,7 +4379,7 @@
       "ctaText": "E-ticaret projenizi konuşalım — altyapıdan reklam yönetimine bize yazın.",
       "detail": {
         "1": "E-ticarette web sitesi vitrin değil, satış sürecinin kendisidir; ödeme, kargo, stok ve muhasebenin tek yerden yönetildiği bir back-office olmadan büyüyen bir katalog sürdürülemez hale gelir. Aynı derecede önemli olan ikinci katman reklam yönetimidir: en iyi altyapı bile trafik gelmeden satışa dönüşmez, en iyi reklam kampanyası da sepet ve ödeme adımı zayıfsa boşa gider. İkisini aynı ekip, eş zamanlı ve koordineli yürüttüğünde ortaya çıkan sonuç, ikisini ayrı ayrı, farklı ajanslarla yürütmekten belirgin biçimde farklıdır.",
-        "2": "Bunun en somut örneği Ambalaj Cini: PayTR ile ödeme tahsilatını ve DHL entegrasyonuyla kargo takibini sipariş durumuyla senkron çalışan, stok ve muhasebeyi de kapsayan tam bir back-office kurduk; admin erişimini çok faktörlü kimlik doğrulamayla güvence altına aldık, müşteri ve ekip bildirimlerini web push ve e-posta ile anlık hale getirdik. Geliştirmeyle eş zamanlı yürüttüğümüz Google Ads ve Meta kampanyaları sonucunda firma %30 büyüme elde etti. Boon Fresh'te taze gıda teslimatı için hızlı sipariş akışı, Beton Store'da yapı malzemeleri kataloğu için sipariş yönetimi kurduk; pazaryeri senkronizasyonunda ise kendi ürünümüz Emlak Sync'teki 'tek kaynaktan gir, çoklu sisteme yay' mantığını uyarlıyoruz.",
+        "2": "Bunun en somut örneği Ambalaj Cini: PayTR ile ödeme tahsilatını ve DHL entegrasyonuyla kargo takibini sipariş durumuyla senkron çalışan, stok ve muhasebeyi de kapsayan tam bir back-office kurduk; admin erişimini çok faktörlü kimlik doğrulamayla güvence altına aldık, müşteri ve ekip bildirimlerini web push ve e-posta ile anlık hale getirdik. Google Ads ve Meta kampanyalarını da geliştirmeyle eş zamanlı yürüttük. Boon Fresh'te taze gıda teslimatı için hızlı sipariş akışı, Beton Store'da yapı malzemeleri kataloğu için sipariş yönetimi kurduk; pazaryeri senkronizasyonunda ise kendi ürünümüz Emlak Sync'teki 'tek kaynaktan gir, çoklu sisteme yay' mantığını uyarlıyoruz.",
         "3": "Sonuç çerçevesi Ambalaj Cini'nde kanıtlanan modelle aynı: e-ticaret altyapısı ve reklam yönetimi eş zamanlı ve koordineli yürütülür, huni tarafındaki iyileştirme ile reklam performansı birlikte çalışır — tek başına ne biri ne diğeri yeterli olurdu. SEO ile organik trafik reklam bütçesine olan bağımlılığı azaltır; ürün ve kategori sayfaları hem klasik aramada hem GEO ile yapay zekâ destekli aramada bulunur hale gelir. Yayın sonrasında bakım ve destek hizmetiyle sistem güncel ve güvenli tutulur; mağazanız büyüdükçe otomasyon kapsamı stok ve pazaryeri senkronizasyonuna doğru adım adım genişletilir."
       }
     },
@@ -5448,7 +5448,7 @@
       "ctaText": "Emlak ofisiniz için Meta reklam kampanyası kuralım — mevcut hesabınızı da denetleyip başlayabiliriz.",
       "detail": {
         "1": "Emlak sektöründe Meta reklamlarının en büyük kırılma noktası hedef kitle ayrımıdır: Kuzey Kıbrıs'ta ev arayan yerel bir alıcı ile Avrupa'dan yatırım amaçlı bakan bir yabancı alıcı, aynı ilana çok farklı sorularla yaklaşır. Kampanya yapısını bu ayrıma göre kurarız — farkındalık, ilgi ve lead toplama aşamaları ayrı hedeflenir, her aşamaya kendi bütçesi ve kendi kreatifi atanır. Meta Pixel ve sunucu tarafı Conversions API birlikte kurulmadan hiçbir bütçe harcanmaz; bu, lead verisinin tarayıcı engelleyicilerinden bağımsız, doğru ölçülmesini sağlar. Bu ayrım yalnızca dil çevirisinden ibaret değildir; alıcının motivasyonu, bütçe algısı ve karar süresi de farklıdır, kampanya mesajı bu farkı yansıtacak şekilde kurulur.",
-        "2": "Bu servisi gerçek Meta ads kampanya yönetimimizde Ambalaj Cini için uyguladık: Google Ads ve Meta reklamlarını birlikte yürüterek işletmenin büyümesine %30 katkı sağladık, Pixel ve Conversions API kurulumu bu sonucun altyapısıydı. Emlak sektörüne özel deneyimimiz ise proje tarafında — Nexos Investment ve Pinnacle Yatırım için çok dilli, yerli/yabancı alıcı ayrımını gözeten emlak siteleri geliştirdik. İki deneyimi birleştirerek emlak ilanlarınız için aynı disiplinle kurulmuş bir Meta reklam yapısı sunuyoruz. Bu iki deneyimi bir araya getirdiğimizde ortaya çıkan şey, emlak sektörünün kendine özgü alıcı davranışını tanıyan ve ölçülebilir sonuç üreten bir reklam yönetimi anlayışıdır.",
+        "2": "Bu servisi gerçek Meta ads kampanya yönetimimizde Ambalaj Cini için uyguladık: Google Ads ve Meta reklamlarını birlikte yürütüyoruz ve Pixel ile Conversions API kurulumunu kampanyalardan önce yaptık. Emlak sektörüne özel deneyimimiz ise proje tarafında — Nexos Investment ve Pinnacle Yatırım için çok dilli, yerli/yabancı alıcı ayrımını gözeten emlak siteleri geliştirdik. İki deneyimi birleştirerek emlak ilanlarınız için aynı disiplinle kurulmuş bir Meta reklam yapısı sunuyoruz. Bu iki deneyimi bir araya getirdiğimizde ortaya çıkan şey, emlak sektörünün kendine özgü alıcı davranışını tanıyan ve ölçülebilir sonuç üreten bir reklam yönetimi anlayışıdır.",
         "3": "Kreatif üretim mülkün kendi görselinden başlar — profesyonel çekim şart değildir, elinizdeki fotoğraf ve video içeriğini Meta akışına uygun statik, video ve karusel formatlara dönüştürürüz. Kampanya canlıya çıktıktan sonra öğrenme aşaması günlük izlenir, algoritmanın yeterli veri toplamasından önce büyük değişiklik yapılmaz. Haftalık raporlama beğeni veya erişim değil, lead sayısı ve lead başı maliyet üzerinden ilerler; hangi ilanın hangi kampanyadan geldiği görülebildiği için bütçe, gerçekten talep gören mülklere kaydırılabilir. Bu disiplin, reklam bütçenizin zamanla beğeni toplayan değil, gerçekten satışa dönüşen ilanlara akmasını sağlar; her ay hangi kampanyanın işe yaradığı somut verilerle görülür."
       }
     },
@@ -5680,8 +5680,8 @@
     "ecommerce-meta-ads": {
       "title": "E-Ticaret için Meta Reklamları",
       "metaTitle": "E-Ticaret için Meta Reklamları | Piton",
-      "metaDescription": "E-ticaret için katalog ve dinamik retargeting odaklı Facebook/Instagram kampanyaları yönetiyoruz; Ambalaj Cini'nde Google Ads ile birlikte %30 büyüme sağladık.",
-      "intro": "E-ticaret için Meta reklamları, ürün kataloğunuzu Facebook ve Instagram'da otomatik reklam haline getiren ve sitenizi ziyaret edip almadan çıkan kullanıcıyı ürünüyle yeniden hedefleyen kampanyalardır. Ambalaj Cini'nde Google Ads kampanyalarıyla birlikte yürüttüğümüz Meta reklamları, firmanın dijital büyümesinde %30'luk artışın parçası oldu.",
+      "metaDescription": "E-ticaret için katalog ve dinamik retargeting odaklı Facebook/Instagram kampanyaları yönetiyoruz; Ambalaj Cini'de Meta reklamlarını Google Ads ile birlikte yürütüyoruz.",
+      "intro": "E-ticaret için Meta reklamları, ürün kataloğunuzu Facebook ve Instagram'da otomatik reklam haline getiren ve sitenizi ziyaret edip almadan çıkan kullanıcıyı ürünüyle yeniden hedefleyen kampanyalardır. Ambalaj Cini'de Meta reklamlarını, kendi geliştirdiğimiz e-ticaret platformu ve Google Ads kampanyalarıyla birlikte yürütüyoruz.",
       "bullets": {
         "1": "Katalog reklamı — ürün beslemesi Meta'ya bağlanır, tek tek reklam tasarlamak yerine tüm katalog otomatik reklama döner.",
         "2": "Dinamik yeniden hedefleme — sepete ürün ekleyip almadan çıkan kullanıcı, tam o ürünün reklamını görür.",
@@ -5697,7 +5697,7 @@
       },
       "detail": {
         "1": "E-ticarette Meta reklamlarının değeri, kataloğun büyüklüğüyle doğru orantılı büyür: yüzlerce ürünü tek tek reklamlamak yerine, ürün beslemesi (feed) Meta'ya bağlanır ve sistem hangi ürünü kime göstereceğine kullanıcı davranışına göre karar verir. Bunun çalışması için önce ölçüm altyapısının doğru kurulması gerekir — Meta Pixel ve sunucu taraflı Conversions API birlikte kurulmadan hiçbir bütçe harcanmamalıdır, aksi halde hangi reklamın satışa döndüğü tarayıcı engelleyicileri yüzünden eksik görünür. Bu temel kurulduktan sonra katalog ve dinamik yeniden hedefleme, sepeti terk eden kullanıcıyı tam gördüğü ürünle geri çağırarak dönüşüm oranını doğrudan etkiler; kataloğun tamamı elle tasarlanan reklamla asla kapsanamayacak bir ölçekte reklama döner.",
-        "2": "Bu yaklaşımın somut kanıtı Ambalaj Cini: geliştirdiğimiz e-ticaret platformunun yanında Google Ads ve Facebook (Meta) reklam kampanyalarını birlikte kurgulayıp yönettik, dijital büyüme çalışmalarının sonucunda firma %30 büyüme elde etti — bu rakam Google Ads ve Meta'nın birlikte çalışmasının sonucu, yalnızca Meta'ya atfetmiyoruz. Meta Ads hizmetimizde Pixel ve Conversions API kurulumunu her zaman kampanyadan önce yaparız; kampanya mimarisini farkındalık, değerlendirme ve dönüşüm aşamalarına ayırır, her aşamaya kendi bütçe ve hedefini veririz. Meta Partner olarak listelendiğimiz bu hizmette raporlama beğeni veya erişim değil, gelir ve ROAS üzerinden yapılır; hangi kampanyanın gerçekten satışa döndüğü haftalık olarak net biçimde görülür.",
+        "2": "Bu yaklaşımın somut örneği Ambalaj Cini: geliştirdiğimiz e-ticaret platformunun yanında Google Ads ve Facebook (Meta) reklam kampanyalarını birlikte kurgulayıp yönetiyoruz; platform ile reklam aynı ekipten çıktığı için ölçüm altyapısı baştan doğru kuruldu. Meta Ads hizmetimizde Pixel ve Conversions API kurulumunu her zaman kampanyadan önce yaparız; kampanya mimarisini farkındalık, değerlendirme ve dönüşüm aşamalarına ayırır, her aşamaya kendi bütçe ve hedefini veririz. Meta Partner olarak listelendiğimiz bu hizmette raporlama beğeni veya erişim değil, gelir ve ROAS üzerinden yapılır; hangi kampanyanın gerçekten satışa döndüğü haftalık olarak net biçimde görülür.",
         "3": "Kurulumda önce mevcut hesabı ve varsa ölçüm altyapısını denetleriz; Pixel/Conversions API eksikse veya yanlış kurulmuşsa önce bunu düzeltiriz, yeni kampanyayı bozuk veri üzerine kurmayız. Katalog reklamı için ürün beslemesi hazırlanır, dinamik yeniden hedefleme segmentleri (sepeti terk eden, ürün görüntüleyen, geçmiş müşteri) ayrı ayrı kurulur. İlk iki hafta büyük değişiklik yapmadan veri toplarız, algoritmanın öğrenmesine alan tanırız; sonrasında haftalık optimizasyon döngüsüyle bütçe en çok dönüşüm getiren segmentlere kayar. Yönetim ücreti reklam harcamasından ayrıdır; harcamayı doğrudan Meta'ya siz ödersiniz, biz yalnızca strateji, kreatif üretim ve optimizasyon çalışmamız için ayrı bir yönetim ücreti alırız, harcamadan pay almayız."
       },
       "ctaText": "Kataloğunuz Meta'da otomatik reklama dönsün — e-ticaret Meta reklam yönetimini konuşalım."
