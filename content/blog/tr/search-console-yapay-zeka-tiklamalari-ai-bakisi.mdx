@@ -1,0 +1,218 @@
+---
+title: "Search Console artık AI Bakışı tıklamalarını gösteriyor: rakamlar nasıl okunmalı?"
+description: "Google, 1 Aralık 2026'da AI Bakışı ve AI Modu için tıklama ve tıklama oranı verisini Search Console'a ekledi. İlk veriler ne diyor, raporu nasıl okumalısınız?"
+date: 2026-12-22
+tags: ["SEO", "GEO", "Search Console"]
+author: "Piton"
+draft: false
+translationKey: search-console-ai-clicks
+sources:
+  - title: "Google — Discovery updates and new insights in Search Console (1 Aralık 2026)"
+    url: "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/"
+  - title: "Google Search Central — Deeper insights into your Search generative AI and property group performance in Search Console"
+    url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+  - title: "Search Console Help — Generative AI performance report (Search)"
+    url: "https://support.google.com/webmasters/answer/16984139?hl=en"
+  - title: "Search Engine Roundtable — Google Search Console generative AI click, query and impression share data (1 Aralık 2026)"
+    url: "https://seroundtable.com/google-search-console-generative-ai-data-42650.html"
+  - title: "Search Engine Land — What Google's new AI search click data reveals across 52 websites (7 Aralık 2026)"
+    url: "https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744"
+  - title: "Search Engine Journal — Google's new AI click data: early numbers from real websites (1 Aralık 2026)"
+    url: "https://www.searchenginejournal.com/google-ai-ctr-vs-web-search-10-site-check/599708/"
+  - title: "Practical Ecommerce — Track Google AI traffic to your store (7 Aralık 2026)"
+    url: "https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store"
+faq:
+  - q: "Search Console'da AI Bakışı tıklamalarını nerede görürüm?"
+    a: "Performans raporları altındaki yapay zekâ (Generative AI) performans raporunda. 1 Aralık 2026'dan itibaren rapor gösterimin yanında tıklama ve tıklama oranını da gösteriyor. Sayfa, ülke, tarih ve cihaz kırılımı var; AI Bakışı ve AI Modu ise tek bir toplamda birleşik."
+  - q: "Yapay zekâ özelliklerinden gelen tıklama oranı normal aramadan düşük mü?"
+    a: "İlk bağımsız veriler genel olarak öyle gösteriyor ama siteden siteye büyük fark var. Search Engine Land'in 52 sitelik analizinde yapay zekâ özelliklerinin tıklama oranı yüzde 1,46, diğer web aramasınınki yüzde 1,79 çıktı; yine de sitelerin yüzde 42'sinde yapay zekâ tarafı daha yüksekti. Google ise günlük gösterimi olan sitelerin yarısında oranın genel aramadan yüksek olduğunu söylüyor."
+  - q: "Raporda hangi sorgulardan tıklama geldiğini görebilir miyim?"
+    a: "Hayır. Google, bu sorguların çoğu tek seferlik olduğu için tek tek gösterilemeyeceğini söylüyor. Bunun yerine benzer aramaları konulara toplayan sorgu grupları ve her grup için beş dilimli gösterim payı geliyor; bu özellik birkaç hafta içinde kademeli açılıyor."
+  - q: "AI Bakışı ile AI Modu'nu ayrı ayrı görebilir miyim?"
+    a: "Şu an hayır. Rapor iki özelliği birlikte sayıyor ve ayırma seçeneği sunmuyor. Search Labs deneyleri ve Gemini uygulaması ise rapora dahil değil."
+  - q: "Bu veriyle ilk olarak ne yapmalıyım?"
+    a: "Yapay zekâ gösterimi yüksek ve tıklama oranı sitenizin ortalamasının üstünde olan sayfaları bulun, sonra aynı sayfaların sorgularına normal arama raporundan bakın. Bu sayfaların neden seçildiğini anlamak, diğer sayfalarda neyi değiştireceğinizi gösterir."
+---
+
+Google, AI Bakışı (AI Overviews) ve AI Modu'nda sitelerin ne kadar göründüğünü gösteren raporu haziranda açmıştı; ama
+rapor yalnızca gösterim sayıyordu. 1 Aralık 2026'da bu değişti: Search Console artık yapay zekâ özelliklerinden gelen
+**tıklamaları ve tıklama oranını** da gösteriyor. Ekim ayında [yeni kontrolü anlattığımız
+yazıda](/tr/blog/google-yapay-zeka-kontrolu-ai-bakisi-ai-modu) "tıklama verisi henüz yok" demiştik; bu yazı o boşluğun
+nasıl kapandığını, ilk bağımsız verilerin ne söylediğini ve raporu nasıl okumak gerektiğini anlatıyor. Yapay zekâ
+cevaplarında görünürlüğün ne demek olduğunu [SSS sayfamızda](/tr/sss#faq-llm-visibility) kısaca açıkladık.
+
+<KeyTakeaways
+  title="Özet"
+  items={[
+    "1 Aralık 2026'dan beri Search Console'un yapay zekâ raporu gösterimin yanında tıklama ve tıklama oranını da gösteriyor.",
+    "Sorgular tek tek görünmüyor; yerine konu bazlı sorgu grupları ve beş dilimli gösterim payı geliyor.",
+    "52 sitelik bir analizde yapay zekâ özelliklerinin tıklama oranı yüzde 1,46, diğer web aramasınınki yüzde 1,79; ama sitelerin yüzde 42'sinde yapay zekâ tarafı daha yüksek.",
+    "Aynı analizde yapay zekâ özellikleri gösterimlerin yüzde 20,9'una ulaştı, tıklamalardaki payı ise yüzde 15,4'te kaldı.",
+    "En işe yarar ilk adım: yapay zekâ tıklama oranı ortalamanın üstünde olan sayfaları bulup neden seçildiklerini anlamak.",
+  ]}
+/>
+
+## Ne değişti?
+
+[Google'ın 1 Aralık 2026 duyurusuna göre](https://blog.google/products-and-platforms/products/search/discovery-updates-insights/)
+dünyadaki tüm siteler artık yapay zekâ özelliklerinden gelen tıklamaları ve tıklama oranını görebiliyor. Duyuruda dört
+yenilik var:
+
+| Yenilik | Ne gösteriyor | Durum |
+| --- | --- | --- |
+| Tıklama ve tıklama oranı | AI Bakışı ve AI Modu'ndan sitenize gelen tıklamalar, gösterimle birlikte | 1 Aralık'tan beri açık |
+| Sorgu grupları | Siteniz yapay zekâ cevabında göründüğünde insanların aradığı konular | Birkaç hafta içinde kademeli |
+| Yapay zekâ gösterim payı | Her sorgu grubunda sitenizin ne sıklıkla kaynak olarak geçtiği | Sorgu gruplarıyla birlikte |
+| Web, sosyal ve video panosu | Web, sosyal medya ve video varlıklarının yapay zekâ performansı tek yerde | Kademeli |
+
+[Search Engine Roundtable'ın aktardığına göre](https://seroundtable.com/google-search-console-generative-ai-data-42650.html)
+Google daha önce sitenin editörüne bu tıklama verisinin planlanmadığını söylemişti. Rapor haziranda açıldı, eylülde gösterim verisiyle
+tüm dünyaya yayıldı; tıklama verisi ise ilk kez aralıkta geldi.
+
+## Rapor neyi sayıyor?
+
+[Search Console yardım sayfasındaki tanımlar](https://support.google.com/webmasters/answer/16984139?hl=en) kısa ve net:
+
+- **Gösterim:** Sitenize giden bir linkin, Google Arama'daki bir yapay zekâ özelliğinde kullanıcıya gösterilme sayısı.
+- **Tıklama:** Kullanıcının bir yapay zekâ özelliğinden sitenize tıklama sayısı.
+- **Tıklama oranı:** Tıklama sayısının gösterim sayısına bölümü.
+
+Rapor AI Bakışı ve AI Modu'nu birlikte sayıyor; Search Labs deneyleri ve Gemini uygulaması dahil değil. Sayfa, ülke,
+tarih ve cihaz kırılımı var; arama türü olarak da metin tabanlı ve görsel tabanlı (Google Lens, Daire Çizerek Arama)
+aramalar ayrılabiliyor. Yeterli yapay zekâ gösterimi almayan sitelerde rapor hiç görünmeyebiliyor.
+
+<Callout type="warn" title="Normal arama raporu da yapay zekâ verisini içeriyor">
+  Klasik performans raporundaki toplamlar yapay zekâ özelliklerindeki gösterim ve tıklamaları da kapsıyor. İki raporu
+  yan yana koyup "yapay zekâ ve klasik sonuç" diye karşılaştırmak bu yüzden yanıltıcı olabilir. Bağımsız analizler
+  klasik tarafı bulmak için yapay zekâ toplamını genel toplamdan çıkarıyor.
+</Callout>
+
+## İlk bağımsız veriler ne diyor?
+
+İlk büyük analiz [Search Engine Land'de yayımlandı](https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744):
+B2B yazılım, sağlık, üretim, e-ticaret, finans ve sivil toplum alanlarından 52 sitenin 31 Ağustos - 30 Kasım arasındaki
+92 günlük verisi. Bu sitelerde toplam 272,5 milyon gösterimin 45,3 milyonu (yüzde 16,6), 4,72 milyon tıklamanın 659 bini
+(yüzde 14,0) yapay zekâ özelliklerinden geldi.
+
+<StatGrid
+  items={[
+    { value: "%50", label: "Günlük yapay zekâ gösterimi olan sitelerden, bu özelliklerde tıklama oranı genel aramadan yüksek olanların payı", note: "GOOGLE" },
+    { value: "~1/3", label: "Yapay zekâ özelliklerinden gelen tıklamalarda, kullanıcının son bir yılda aramadan ziyaret etmediği siteye gidenlerin payı", note: "GOOGLE" },
+    { value: "22 / 52", label: "Yapay zekâ tıklama oranı klasik aramadan yüksek çıkan site sayısı", note: "SEARCH ENGINE LAND" },
+  ]}
+/>
+
+Tıklama oranları ise iki farklı örneklemde benzer bir yön gösteriyor: yapay zekâ özellikleri ortalamada daha düşük.
+[Search Engine Journal'ın aktardığı 10 sitelik kontrolde](https://www.searchenginejournal.com/google-ai-ctr-vs-web-search-10-site-check/599708/)
+fark daha büyük; ancak oradaki web araması oranı yapay zekâ verisini de içeren genel toplam.
+
+<BarChart
+  title="Yapay zekâ özelliklerinde ve web aramasında tıklama oranı"
+  caption="Yüzde. 52 sitelik analiz: 31 Ağustos - 30 Kasım 2026, web araması yapay zekâ hariç. 10 sitelik kontrol: 30 Ekim - 28 Kasım 2026, gösterim ağırlıklı, web araması genel toplam. Kaynak: Search Engine Land, Search Engine Journal."
+  unit="%"
+  max={8}
+  dataTableLabel="Veriyi tablo olarak göster"
+  data={[
+    { label: "52 site, yapay zekâ özellikleri", value: 1.46, highlight: true },
+    { label: "52 site, diğer web araması", value: 1.79 },
+    { label: "10 site, yapay zekâ özellikleri", value: 2.7, highlight: true },
+    { label: "10 site, web araması", value: 7.1 },
+  ]}
+/>
+
+Ortalama her şeyi söylemiyor. 52 sitelik analizde klasik tıklama oranı yüzde 3'ün altında olan 35 sitenin 20'sinde
+yapay zekâ tarafı daha yüksekti; klasik oranı yüzde 3 ve üstünde olan 17 sitenin ise yalnızca 2'sinde. Yani zaten
+güçlü tıklama alan siteler, yapay zekâ cevabında görece daha az tıklama alıyor. Aynı haberde içerik türü farkları da
+var: çekiliş sayfalarında yüzde 13-21'e varan yapay zekâ tıklama oranları görülürken alıntı ve mesaj içeriklerinde oran
+sıfıra yakın.
+
+## Yapay zekânın payı nasıl büyüyor?
+
+52 sitelik analizdeki aylık kırılım, raporun neden önemli olduğunu gösteriyor. Üç ayda yapay zekâ özelliklerinin
+gösterimlerdeki payı hızla arttı; tıklamalardaki payı da arttı ama daha yavaş.
+
+<TrendChart
+  title="Yapay zekâ özelliklerinin gösterim ve tıklama payı"
+  caption="Yüzde, 52 sitenin toplamı. Kaynak: Search Engine Land (Walker Sands analizi)."
+  unit="%"
+  max={25}
+  labels={["Eylül", "Ekim", "Kasım"]}
+  dataTableLabel="Veriyi tablo olarak göster"
+  series={[
+    { name: "Gösterimlerdeki pay", points: [11.3, 15.6, 20.9] },
+    { name: "Tıklamalardaki pay", points: [12.9, 14.5, 15.4], muted: true },
+  ]}
+/>
+
+Aynı dönemde yapay zekâ tıklamaları ayda 206 bin ile 221 bin arasında sabit kaldı; klasik gösterimler ise yaklaşık
+yüzde 41 düştü. Bizim okumamız şu: bu örneklemde yapay zekâ özellikleri tıklamaları azaltan taraf gibi değil,
+kaybolan klasik gösterimlerin bir kısmının yerini alan bir kanal gibi görünüyor. Klasik tarafta tıklama oranlarının neden düştüğünü
+[organik tıklama oranı yazımızda](/tr/blog/organik-tiklama-orani-dususu-2026-aralik-core-update) ayrıca ele aldık.
+
+## Sorgu grupları ve gösterim payı
+
+Yapay zekâ aramalarının çoğu uzun ve tek seferlik olduğu için Google bu sorguları tek tek göstermiyor. Yerine benzer
+aramaları konulara toplayan **sorgu grupları** geliyor. Her grup için bir **gösterim payı** verilecek: o gruptaki
+yapay zekâ cevaplarının yüzde kaçında sitenize en az bir link olduğu. Search Engine Roundtable'a göre pay kesin sayı
+olarak değil beş dilim olarak gösteriliyor ve yalnızca 100'den fazla gösterimi olan gruplarda çıkıyor:
+
+| Dilim | Anlamı |
+| --- | --- |
+| %0-20 | O konudaki yapay zekâ cevaplarının çoğunda yoksunuz |
+| %20-40 | Ara sıra kaynak oluyorsunuz |
+| %40-60 | Cevapların yaklaşık yarısında varsınız |
+| %60-80 | Konunun düzenli kaynaklarındansınız |
+| %80-100 | Konuda neredeyse her cevapta kaynak sizsiniz |
+
+<BlogFigure name="search-console-ai-clicks" alt="Soldan sağa akan bir şema. Solda üç sorgu balonu tek bir panelde toplanmış. Panelden ortadaki parlayan yapay zekâ cevabı kutusuna ışık çizgisi gidiyor; kutunun içinde metin satırları ve biri vurgulu iki kaynak çipi var. Vurgulu çipten sağ üstteki site tarayıcısına bir ışık çizgisi uzanıyor. Altta geniş bir rapor paneli var: solda biri vurgulu üç çubuk, sağda ortadaki hücresi vurgulu beş hücreli bir şerit." caption="Benzer sorular bir sorgu grubunda toplanır, yapay zekâ cevabında sitenizin linki görünür (gösterim) ve tıklanırsa ziyaret olur. Rapor bunları gösterim, tıklama ve oran olarak sayar; gösterim payı ise beş dilimden biriyle verilir." />
+
+Sorgu grupları, hangi konuda yapay zekâ cevaplarının kaynağı olduğunuzu ve hangisinde olmadığınızı gösterecek ilk resmî
+veri. İçerik planı için bu, tek tek anahtar kelime listesinden daha kullanışlı bir harita.
+
+## Raporun sınırları
+
+<Callout type="tip" title="Kasım verisinde bir kayıt hatası var">
+  Search Engine Journal'ın aktardığı kontrol, 9-11 Kasım arasındaki bir kayıt hatasını da kapsıyor. Kendi verinizde bu
+  günlerde tuhaf bir sıçrama veya düşüş görürseniz önce bunu hesaba katın.
+</Callout>
+
+[Practical Ecommerce'in rehberi](https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store) ve diğer
+kaynaklar şu sınırların altını çiziyor:
+
+- **AI Bakışı ve AI Modu ayrılamıyor.** İkisi tek toplamda.
+- **Sorgu ve sıralama verisi yok.** Hangi aramadan tıklama geldiğini ancak sayfa düzeyinde, normal raporla birlikte tahmin edebilirsiniz.
+- **Tek sorgu ortalamayı bozabiliyor.** SEJ'in örneğinde bir yazının 10,35 milyon yapay zekâ gösteriminin neredeyse tamamı tek bir sorgudan geldi ve oran yüzde 0,07'ye düştü.
+- **Yalnızca Google.** ChatGPT, Perplexity gibi araçlardan gelen ziyaretleri bu rapor göstermez; onlar için analitik aracınızdaki yönlendiren verisine bakmanız gerekir.
+
+## Raporu nasıl kullanmalı?
+
+| Adım | Ne yapılır |
+| --- | --- |
+| Ortalamayı not edin | Son üç ayın yapay zekâ tıklama oranını kaydedin; bundan sonraki her karşılaştırma bu çizgiye göre yapılır |
+| Öne çıkan sayfaları bulun | Gösterimi yüksek, tıklama oranı ortalamanın üstünde olan sayfaları sayfa tablosundan ayırın |
+| Sorguları eşleştirin | Aynı sayfaların sorgularına normal arama raporundan bakın ve bu aramaları Google'da kendiniz deneyin |
+| Linkin yerine bakın | Linkiniz cevabın içinde mi, yandaki kaynak panelinde mi? Practical Ecommerce'e göre metin içi linkler daha çok tıklanabiliyor |
+| Görsel aramayı ayırın | Ürün sayfaları için arama türünü görsel tabanlıya çevirip Lens ve Daire Çizerek Arama payına bakın |
+| Sorgu gruplarını izleyin | Açıldığında, gösterim payı düşük ama işiniz için önemli konuları içerik planına alın |
+| Karşılaştırma modunu kullanın | Sürekli trafik alan sayfalarla tek seferlik sıçrama yaşayanları ayırın |
+
+## Yaygın hatalar
+
+- **Ortalamaya bakıp karar vermek.** Yapay zekâ tıklama oranı siteden siteye ve sayfadan sayfaya çok değişiyor; tek bir sorgu bile ortalamayı bozabiliyor.
+- **İki raporu doğrudan çıkarmak.** Klasik rapor yapay zekâ verisini de içeriyor; karşılaştırma yaparken bunu hesaba katın.
+- **Tıklamayı tek başarı ölçüsü saymak.** Google'a göre yapay zekâ tıklamalarının yaklaşık üçte biri siteyi son bir yılda aramadan ziyaret etmemiş kişilerden geliyor; yeni kitleye ulaşmak ayrı bir değer.
+- **Gösterim payı düşük konuları görmezden gelmek.** Sorgu grupları, rakiplerin kaynak olduğu konuları göstermenin ilk resmî yolu.
+- **Yalnızca Google'a bakmak.** Diğer yapay zekâ araçlarından gelen trafik bu raporda yok.
+
+## Sonuç
+
+Tıklama verisiyle birlikte yapay zekâ görünürlüğü ilk kez ölçülebilir hale geldi. İlk veriler, yapay zekâ
+özelliklerinin ortalamada klasik aramadan biraz daha az tıklama getirdiğini ama payının hızla büyüdüğünü ve bazı
+sitelerde daha iyi çalıştığını gösteriyor. Doğru soru artık "yapay zekâ trafiğimizi alıyor mu" değil, "hangi
+sayfalarımız ve konularımız yapay zekâ cevaplarında seçiliyor, hangileri seçilmiyor". Search Console bu soruya cevap
+vermeye başladı.
+
+Sitenizin yapay zekâ aramalarındaki görünürlüğünü ölçmek ve geliştirmek isterseniz [SEO ve GEO](/tr/hizmetler/seo-geo)
+ve [Veri Mühendisliği](/tr/hizmetler/veri-muhendisligi) hizmet sayfalarımıza bakabilir, aylık hizmet ücretlerini
+[fiyatlar sayfamızda](/tr/fiyatlandirma) inceleyebilir ya da doğrudan [iletişime geçebilirsiniz](/tr/iletisim).
+GEO'nun temellerini [arama görünürlüğü yazımızda](/tr/blog/yapay-zeka-caginda-arama-gorunurlugu-seo-geo) bulabilirsiniz.

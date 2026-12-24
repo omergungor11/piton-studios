@@ -1,0 +1,204 @@
+---
+title: "İhlal sizde değil, tedarikçinizde: 2026 sonbaharında KVKK veri ihlali bildirimleri"
+description: "Eylülden kasıma KVKK'ya bildirilen ihlallerin çoğu tedarikçi kaynaklı. Sohbet, çağrı merkezi ve rezervasyon altyapısı için kontrol listesi."
+date: 2026-12-10
+tags: ["kvkk", "mevzuat", "güvenlik", "e-ticaret"]
+author: "Piton"
+draft: false
+translationKey: kvkk-processor-breaches-2026
+sources:
+  - title: "CyberArts — KVKK 26 veri ihlali bildirimi: tedarikçi, sağlık ve e-rıza (6 Kasım 2026)"
+    url: "https://www.cyberartspro.com/tr/kvkk-26-veri-ihlali-bildirimi-tedarikci-saglik-e-riza-kasim-2026/"
+  - title: "CyberArts — KVKK 28 veri ihlali bildirimi, Eylül 2026: veri işleyen kaynaklı ihlaller"
+    url: "https://www.cyberartspro.com/tr/kvkk-28-veri-ihlali-bildirimi-eylul-2026-veri-isleyen/"
+  - title: "CyberArts — KVKK ilke kararı: kurumsal e-posta denetimi ve 17 veri ihlali (14 Ekim 2026)"
+    url: "https://www.cyberartspro.com/tr/kvkk-ilke-karari-kurumsal-eposta-denetimi-17-veri-ihlali-ekim-2026/"
+  - title: "Erdem & Erdem — Kişisel Verilerin Korunması Bülteni, 2026 3. Çeyrek"
+    url: "https://www.erdem-erdem.av.tr/bilgi-bankasi/kisisel-verilerin-korunmasi-bulteni-2026-3-ceyrek"
+faq:
+  - q: "Tedarikçimizde yaşanan veri ihlalinden biz de sorumlu muyuz?"
+    a: "Evet. KVKK'da veri sorumlusu, verileri kendi adına işleyen tedarikçinin, yani veri işleyenin aldığı güvenlik önlemlerinden de birlikte sorumludur. Kurul'un 2026 sonbaharında yayımladığı bildirimlerde ihlal tedarikçide yaşansa bile bildirimi müşterisi olan şirketler yaptı. Sohbet, çağrı merkezi, rezervasyon ve e-ticaret altyapısı sağlayıcıları bu yüzden doğrudan sizin riskinizdir."
+  - q: "Veri ihlalini Kurul'a ne kadar sürede bildirmek gerekiyor?"
+    a: "Kanunun 12. maddesi ihlalin 'en kısa sürede' bildirilmesini istiyor; Kurul bu süreyi uygulamada 72 saat olarak yorumluyor. Süre ihlali öğrendiğiniz andan başlar. Tedarikçiniz size geç haber verirse süreniz daralır; bu yüzden sözleşmelere tedarikçinin ihlali size çok kısa sürede bildirme yükümlülüğünü yazmak gerekir."
+  - q: "VERBİS'e kayıt yükümlülüğümüz yoksa ihlal bildirimi de yapmayacak mıyız?"
+    a: "Hayır. Erdem & Erdem'in 2026 üçüncü çeyrek bülteninin aktardığı rehbere göre VERBİS kayıt muafiyeti, veri ihlalini 72 saat içinde bildirme yükümlülüğünü ortadan kaldırmaz. Küçük bir işletme de verilerini sızdıran bir ihlal yaşarsa Kurul'a ve etkilenen kişilere bildirim yapmak zorundadır."
+  - q: "2026 sonbaharında KVKK'ya kaç veri ihlali bildirimi yayımlandı?"
+    a: "CyberArts'ın derlediği Kurul kararlarına göre 2 Eylül'de 33, 16 Eylül'de 28, 7 Ekim'de 17 ve 21 Ekim ile 4 Kasım arasındaki kararlarda 26 bildirim yayımlandı. 16 Eylül'deki 28 bildirimin tamamında, kasım başındaki 26 bildirimin 16'sında ihlal veri işleyen tarafta yaşandı."
+  - q: "Küçük bir e-ticaret sitesi tedarikçi riskini nasıl azaltabilir?"
+    a: "Önce verinize dokunan tüm sağlayıcıları listeleyin: ödeme, kargo, canlı destek, çağrı merkezi, e-posta ve eklentiler. Her birinden yazılı olarak güvenlik önlemlerini ve son ihlallerini isteyin, yönetim panellerinde çok faktörlü doğrulamayı zorunlu tutun, kullanılmayan hesapları kapatın ve sözleşmeye hızlı ihlal bildirimi maddesi ekleyin."
+---
+
+KVKK'nın sonbaharda yayımladığı veri ihlali bildirimlerini yan yana koyunca tek bir tablo çıkıyor: ihlallerin büyük
+kısmı bildirimi yapan şirketin kendi sistemlerinde değil, onun adına veri işleyen tedarikçide yaşanmış. Canlı destek
+yazılımı, çağrı merkezi, rezervasyon motoru, e-ticaret altyapısı ve üçüncü taraf kütüphaneler listenin başında. Bu
+yazıda eylül ile kasım arasındaki bildirimlerin ne söylediğini, sorumluluğun neden sizde kaldığını ve küçük bir
+işletmenin tedarikçilerini nasıl gözden geçirebileceğini anlatıyoruz. KVKK ve GDPR uyumunun temelini
+[SSS sayfamızdaki ilgili soruda](/tr/sss#faq-kvkk-gdpr) bulabilirsiniz.
+
+<Callout type="warn" title="Bu yazı hukuki görüş değildir">
+  Burada Kurul'un yayımladığı bildirimlerden derlenen eğilimleri ve teknik önlemleri anlatıyoruz. Kendi durumunuza
+  özgü yükümlülükler için bir avukata danışın. Bildirimlerdeki şirket adlarını özellikle anmıyoruz; amaç kimin ihlal
+  yaşadığı değil, ihlallerin nereden geldiği.
+</Callout>
+
+<KeyTakeaways
+  title="Özet"
+  items={[
+    "16 Eylül 2026 kararıyla yayımlanan 28 veri ihlali bildiriminin tamamında ihlal tedarikçi, yani veri işleyen tarafta yaşandı.",
+    "21 Ekim - 4 Kasım arasındaki kararlarda 26 bildirimin 16'sı tedarikçi kaynaklı; başı rezervasyon, sohbet ve çağrı merkezi altyapısı çekiyor.",
+    "Eylül bildirimlerinde etkilenen kişi sayısını belirten 22 bildirimde toplam 10,8 milyon kişi var; 13 bildirim üçüncü taraf kütüphane açığını gösteriyor.",
+    "Kurul bildirimi 72 saat içinde bekliyor ve süre sizin için başlıyor; tedarikçinin size ne kadar hızlı haber vereceği sözleşmede yazılı olmalı.",
+    "VERBİS muafiyeti ihlal bildirimi yükümlülüğünü kaldırmıyor; küçük işletmeler de kapsamda.",
+  ]}
+/>
+
+## Veriler nereden geliyor?
+
+KVKK, kendisine yapılan veri ihlali bildirimlerini Kurul kararıyla internet sitesinde yayımlıyor. Bu bildirimler tek tek
+okunduğunda bir şirketin sorunu gibi görünüyor; toplu okunduğunda ise bir eğilim gösteriyor. Siber güvenlik firması
+CyberArts, sonbahardaki her yayın dalgasını kategorilere ayırarak özetledi:
+[eylül özeti](https://www.cyberartspro.com/tr/kvkk-28-veri-ihlali-bildirimi-eylul-2026-veri-isleyen/),
+[ekim özeti](https://www.cyberartspro.com/tr/kvkk-ilke-karari-kurumsal-eposta-denetimi-17-veri-ihlali-ekim-2026/) ve
+[kasım özeti](https://www.cyberartspro.com/tr/kvkk-26-veri-ihlali-bildirimi-tedarikci-saglik-e-riza-kasim-2026/).
+Bu yazıdaki sayılar bu üç özetten geliyor. Hukuki çerçeve için
+[Erdem & Erdem'in 2026 üçüncü çeyrek bülteninden](https://www.erdem-erdem.av.tr/bilgi-bankasi/kisisel-verilerin-korunmasi-bulteni-2026-3-ceyrek)
+yararlandık.
+
+İki terim yazının geri kalanında önemli. **Veri sorumlusu**, kişisel veriyi hangi amaçla ve nasıl işleyeceğine karar
+veren şirkettir; yani müşterisinin verisini toplayan siz. **Veri işleyen** ise bu veriyi sizin adınıza işleyen
+tedarikçidir: canlı destek yazılımı, çağrı merkezi, rezervasyon sistemi, e-posta servisi, barındırma firması.
+
+## Sonbaharda kaç bildirim yayımlandı?
+
+<BarChart
+  title="Yayın dalgası başına veri ihlali bildirimi"
+  caption="KVKK'nın Kurul kararıyla yayımladığı veri ihlali bildirimleri, adet. Son çubuk 21 Ekim, 27 Ekim ve 4 Kasım kararlarının toplamı. Kaynak: CyberArts özetleri."
+  unit=""
+  max={40}
+  dataTableLabel="Veriyi tablo olarak göster"
+  data={[
+    { label: "2 Eylül", value: 33 },
+    { label: "16 Eylül", value: 28 },
+    { label: "7 Ekim", value: 17 },
+    { label: "21 Ekim - 4 Kasım", value: 26, highlight: true },
+  ]}
+/>
+
+Üç ayda yüzü aşan bildirim yayımlandı. Sayının kendisinden çok içeriği önemli. 16 Eylül kararıyla yayımlanan 28
+bildirimin **tamamında** ihlal veri işleyen tarafta yaşandı. Bildirimlerin çoğu perakende ve e-ticaret şirketlerine
+aitti ve 13'ünde üçüncü taraf bir kütüphanedeki açık gösterildi. Etkilenen kişi sayısını belirten 22 bildirimde toplam
+10.843.552 kişi var; kalan 6 bildirimde sayı henüz belirlenememiş.
+
+Ekim dalgası farklıydı: 7 Ekim'de duyurulan 17 bildirimin 12'sinde veriler saldırganlarca şifrelenmişti, yani fidye
+yazılımı ve doğrudan erişim öne çıktı. Kasım başındaki 26 bildirimde ise tedarikçi kaynaklı ihlaller yeniden çoğunluğa
+geçti.
+
+<StatGrid
+  items={[
+    { value: "28/28", label: "16 Eylül kararıyla yayımlanan bildirimlerden tedarikçi kaynaklı olanlar", note: "CYBERARTS" },
+    { value: "16/26", label: "21 Ekim - 4 Kasım kararlarında tedarikçi kaynaklı bildirimler", note: "CYBERARTS" },
+    { value: "10,8 milyon", label: "Eylül bildirimlerinde sayısı belirtilen etkilenen kişi", note: "CYBERARTS" },
+  ]}
+/>
+
+## Hangi tedarikçiler öne çıktı?
+
+Kasım başındaki 26 bildirimin kategorilere göre dağılımı, riskin nerede yoğunlaştığını gösteriyor:
+
+<BarChart
+  title="21 Ekim - 4 Kasım bildirimleri, kategoriye göre"
+  caption="Bildirim sayısı. İlk üç kategoride 16 bildirim veri işleyen kaynaklı: konaklama ve rezervasyonda 8'in 7'si, sohbet ve çağrı merkezinde 5'in 5'i, e-ticaret altyapısında 4'ün 4'ü. Kaynak: CyberArts."
+  unit=""
+  max={10}
+  dataTableLabel="Veriyi tablo olarak göster"
+  data={[
+    { label: "Konaklama, turizm ve rezervasyon", value: 8, highlight: true },
+    { label: "Sohbet ve çağrı merkezi", value: 5, highlight: true },
+    { label: "E-ticaret altyapısı ve üçüncü taraf kütüphane", value: 4, highlight: true },
+    { label: "Fidye yazılımı ve doğrudan saldırı", value: 3 },
+    { label: "Sosyal mühendislik ve telefonla dolandırıcılık", value: 2 },
+    { label: "Kurumsal e-posta", value: 2 },
+    { label: "Yazılım ve tedarikçi destek uygulaması", value: 2 },
+  ]}
+/>
+
+Ortak nokta şu: bu şirketlerin hiçbiri kendi sunucusu hacklendiği için bildirim yapmadı. Müşteri sohbetlerini tutan
+yazılım, rezervasyonları alan sistem ya da sitenin kullandığı bir kütüphane ele geçirildi ve o tedarikçiyi kullanan her
+şirket ayrı ayrı bildirim yapmak zorunda kaldı. Etkilenen kişi sayısını belirten 11 bildirimde toplam 160.134 kişi var;
+15 bildirimde sayı henüz belirlenememiş. Bir bildirimde saldırı 4 Ağustos'ta başlamış ve 6 Ekim'de, yani iki ay sonra
+fark edilmiş.
+
+<BlogFigure name="kvkk-processor-breaches-2026" alt="Bir veri akışı şeması. Solda veri sorumlusunu temsil eden bir şirket paneli var. Bu panelden sağdaki üç tedarikçi paneline ışık çizgileri gidiyor: bir sohbet balonu, bir sunucu yığını ve bir kütüphane listesi. Üçüncü tedarikçi panelinin üzerinde bir çarpı işareti var; ondan şirket paneline geri dönen hareketli, kesik bir yol uzanıyor. Şirketten çıkan çizgi bir saat paneline, oradan bir belgeye ve en sonda bir onay işaretine ulaşıyor. Sağ altta bir kalkanın yanında sözleşme belgesi, kilit ve kayıt satırlarından oluşan üç önlem paneli duruyor." caption="İhlal tedarikçide yaşansa da bildirim yükü veri sorumlusuna döner: tedarikçi haber verir, 72 saatlik süre sizin için başlar ve Kurul'a bildirimi siz yaparsınız. Sözleşme, erişim kontrolü ve kayıtlar bu zinciri kısaltan üç önlemdir." />
+
+## Sorumluluk neden sizde kalıyor?
+
+KVKK'nın 12. maddesi veri sorumlusunu, verileri kendi adına işleyen kişilerle birlikte güvenlik önlemlerinden sorumlu
+tutuyor. Yani canlı destek sağlayıcınız sızıntı yaşarsa, o yazılıma müşteri verisini emanet eden şirket olarak bildirim
+ve olası yaptırım size de yönelir. Erdem & Erdem bülteninde aktarılan 10 Haziran 2026 tarihli bir Kurul kararında, 12.
+madde kapsamındaki yükümlülükleri yerine getirmeyen bir veri sorumlusuna 1.000.000 TL idari para cezası verildi.
+
+Süre de sizin için işler. Kanun ihlalin "en kısa sürede" bildirilmesini istiyor ve Kurul bunu uygulamada 72 saat olarak
+yorumluyor. Tedarikçiniz ihlali size bir hafta sonra bildirirse, Kurul'a karşı gecikme sizin hanenize yazılabilir.
+Bültenin aktardığı rehbere göre VERBİS kaydından muaf olmak da bu yükümlülüğü kaldırmıyor.
+
+Ekim ayında Resmî Gazete'de yayımlanan bir Kurul ilke kararı da bu tabloya bir parça ekledi: kurumsal e-posta
+hesaplarının yalnızca trafik ve kayıt verilerini incelemek bile kişisel veri işleme sayılıyor. Yani güvenlik amacıyla
+e-posta kayıtlarına bakmak meşru olabilir, ama bunun için de aydınlatma ve ölçülülük gerekiyor.
+
+<Callout type="tip" title="Tedarikçi listesiyle başlayın">
+  Çoğu işletme verisine kaç firmanın dokunduğunu bilmiyor. Ödeme, kargo, canlı destek, çağrı merkezi, e-posta bülteni,
+  rezervasyon, barındırma ve sitedeki eklentileri tek bir tabloya yazmak, aşağıdaki adımların hepsinin ön koşulu.
+</Callout>
+
+## Tedarikçi kontrol listesi
+
+CyberArts'ın kasım özetindeki öneriler, küçük ve orta ölçekli bir işletmenin uygulayabileceği bir listeye dönüşüyor:
+
+| Ne yapılır | Neden |
+| --- | --- |
+| Sohbet, çağrı merkezi, rezervasyon ve e-ticaret sağlayıcılarını listeleyin, her birine son dönemdeki ihlalleri yazılı sorun | Kasım bildirimlerinin 16'sı bu tür tedarikçilerden geldi |
+| Yönetim ve satıcı panellerinde çok faktörlü doğrulamayı zorunlu tutun, kullanılmayan hesapları kapatın | Ele geçirilen tek bir parola tüm müşteri verisine açılabilir |
+| Sözleşmeye tedarikçinin ihlali size çok kısa sürede bildirme yükümlülüğünü yazın | 72 saatlik süre sizin için başlıyor |
+| Tedarikçilerin kayıt, ses kaydı ve arşivleri ne kadar sakladığını sorun | Gereksiz saklanan veri, ihlalde etkilenen kişi sayısını büyütür |
+| E-posta kutularındaki yönlendirme ve silme kurallarını gözden geçirin | Saldırganlar fark edilmemek için bu kuralları kullanıyor |
+| Personele telefonla dolandırıcılığa karşı geri arama ile doğrulama kuralı koyun | Sosyal mühendislik iki bildirimde doğrudan neden |
+| Tedarikçilerden kullandıkları üçüncü taraf bileşenlerin listesini isteyin, düzenli denetleyin | Eylülde 13 bildirim kütüphane açığını gösterdi |
+| SPF, DKIM ve DMARC kayıtlarını sıkı ayarlayın | Alan adınızdan sahte e-posta gönderilmesini zorlaştırır |
+| Yılda bir fidye yazılımı senaryosu üzerinden masa başı tatbikat yapın | Ekim dalgasında 17 bildirimin 12'sinde veri şifrelenmişti |
+
+## Web sitesi tarafında ne yapılmalı?
+
+Bir e-ticaret veya rezervasyon sitesi, çoğu zaman en fazla tedarikçiyi bir araya getiren yerdir: ödeme altyapısı,
+canlı destek widget'ı, analiz araçları, kargo entegrasyonu ve onlarca paket. Eylül bildirimlerinde öne çıkan üçüncü
+taraf kütüphane açıkları, düzenli güncellenmeyen sitelerin riskini doğrudan gösteriyor. Güncelleme ve bakımın neden
+iş sürekliliği meselesi olduğunu [web sitesi bakımı yazımızda](/tr/blog/web-sitesi-bakimi-neden-gerekli), hazır
+platform ile özel altyapı arasındaki farkı da
+[Shopify mı özel e-ticaret mi yazımızda](/tr/blog/shopify-mi-ozel-eticaret-mi) anlattık.
+
+Pratikte üç şey büyük fark yaratıyor: kullanılmayan eklenti ve entegrasyonları kaldırmak, bağımlılıkları düzenli
+güncellemek ve sitenin hangi üçüncü taraf script'leri yüklediğini bilmek. Bir widget'ın ziyaretçi verisine erişip
+erişmediği, o sağlayıcının sizin veri işleyeniniz olup olmadığını da belirler.
+
+## Yaygın hatalar
+
+- **"Veriyi biz tutmuyoruz, tedarikçi tutuyor" demek.** Kanun karşısında veri sorumlusu sizsiniz.
+- **Sözleşmede ihlal bildirim süresi bırakmamak.** Tedarikçinin size ne zaman haber vereceği yazılı değilse 72 saati
+  kaçırmak çok kolay.
+- **Küçük olduğu için kapsam dışı sanmak.** VERBİS muafiyeti ihlal bildirimini kaldırmıyor.
+- **Eski personel ve ajans hesaplarını açık bırakmak.** Panellere erişimi olan herkes potansiyel bir giriş noktası.
+- **Sitedeki paketleri yıllarca güncellememek.** Üçüncü taraf kütüphane açıkları eylülde en sık görülen nedenlerden
+  biriydi.
+
+## Sonuç
+
+Sonbaharda KVKK'ya yapılan veri ihlali bildirimleri, saldırıların artık en çok tedarikçi üzerinden geldiğini gösteriyor.
+Eylüldeki bir yayın dalgasının tamamı, kasım başındakinin üçte ikiye yakını veri işleyen kaynaklıydı. Sorumluluk ve 72
+saatlik süre ise bildirimi yapan şirkette kalıyor. Bir işletme için doğru adım, verisine dokunan tedarikçileri
+listelemek, sözleşmelere hızlı ihlal bildirimi yazmak, panellerde çok faktörlü doğrulamayı zorunlu kılmak ve sitesindeki
+bağımlılıkları güncel tutmak. Orta Vadeli Program, KVKK'nın GDPR ile uyumunun 2027'nin üçüncü çeyreğinde tamamlanmasını
+hedefliyor; kuralların gevşemesi değil, sıkılaşması bekleniyor.
+
+Sitenizin altyapısını ve tedarikçi entegrasyonlarını gözden geçirmek isterseniz
+[Bakım & Destek](/tr/hizmetler/bakim-ve-destek), [E-ticaret](/tr/hizmetler/e-ticaret) ve
+[Cloud](/tr/hizmetler/bulut-altyapi) hizmet sayfalarımıza bakabilir, paket ücretlerini
+[fiyatlar sayfamızda](/tr/fiyatlandirma) inceleyebilir ya da doğrudan [iletişime geçebilirsiniz](/tr/iletisim).

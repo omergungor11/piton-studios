@@ -1,0 +1,174 @@
+---
+title: "How people searched Google in 2026: long questions, follow-ups and visual search"
+description: "Google's 2026 data: queries over 15 words tripled and AI Mode follow-up questions more than doubled. What does it mean for business websites?"
+date: 2026-12-24
+tags: ["SEO", "GEO", "Search trends"]
+author: "Piton"
+draft: false
+translationKey: search-behavior-2026
+sources:
+  - title: "Google — How people searched in new ways in 2026 (Liz Reid, 9 December 2026)"
+    url: "https://blog.google/products-and-platforms/products/search/how-people-searched-in-new-ways-in-2026/"
+  - title: "Search Engine Journal — Google Year in Search 2026 (10 December 2026)"
+    url: "https://www.searchenginejournal.com/google-year-in-search-2026/600929/"
+  - title: "PPC Land — Queries over 15 words have tripled on Google Search, chief Liz Reid says (9 December 2026)"
+    url: "https://ppc.land/queries-over-15-words-have-tripled-on-google-search-chief-liz-reid-says/"
+  - title: "Google Trends — Year in Search 2026, Türkiye"
+    url: "https://trends.withgoogle.com/tr/year-in-search/2026/tr/"
+  - title: "Webrazzi — What did Türkiye search on Google in 2026? (9 December 2026, Turkish)"
+    url: "https://webrazzi.com/2026/12/09/2026da-googleda-en-cok-ne-arandi/"
+faq:
+  - q: "How did Google searches change in 2026?"
+    a: "According to Google's 9 December 2026 post, searches got longer and more conversational: queries over 15 words tripled, and AI Mode follow-up questions per initial query more than doubled since the start of the year. One in five queries is made by voice, image or document. Google gives no baseline for most of these figures."
+  - q: "What do long queries mean for small business websites?"
+    a: "People no longer type a single word; they write a full question that describes their situation. Pages that answer that question directly and state clearly who the service fits, how long it takes, what it covers and the price range are better placed to be picked both in classic results and in AI answers."
+  - q: "How do I see long queries in Search Console?"
+    a: "In the Performance report, set the query filter to a custom regular expression (regex) and filter for queries of fifteen words or more. Search Engine Journal suggests an expression for this. Search Console omits rarely searched queries, so the list will always be incomplete."
+  - q: "How are AI Mode follow-up questions counted in Search Console?"
+    a: "According to Search Engine Journal, Google counts AI Mode follow-up questions as new queries in Search Console. Impressions, clicks and position for the follow-up answer are attributed to the follow-up, not to the first question."
+  - q: "What should a site do for visual search?"
+    a: "Product and service images should be original, clear and descriptive, alt text should actually describe the image, and the page holding the image should explain the topic in text as well. According to Google, Lens has passed 50 billion queries a month."
+---
+
+Every December Google publishes its Year in Search lists; this year it also shared figures on how search behaviour has
+changed. According to a post by Liz Reid, Google's VP of Search, people asked longer, more personal and more
+continuing questions in 2026. This post sums up those figures, one detail from the Türkiye list, and what it means for
+business websites. We briefly explain what visibility in AI answers means [on our FAQ page](/en/faq#faq-llm-visibility).
+
+<Callout type="warn" title="Most figures come without a baseline">
+  Google gives these increases as multipliers ("tripled" and so on) but for most of them does not say what the
+  starting value was, and for some does not say which period is compared. Search Engine Journal points this out too.
+  Read the figures below as a direction, not as a volume estimate.
+</Callout>
+
+<KeyTakeaways
+  title="Summary"
+  items={[
+    "According to Google, queries over 15 words tripled; AI Mode queries are on average three times longer than classic searches.",
+    "AI Mode follow-up questions per initial query more than doubled since the start of the year; personal phrasing such as \"my usual\" or \"like last time\" grew more than fivefold.",
+    "One in five queries is made by voice, image or document; Lens passed 50 billion queries a month.",
+    "In Türkiye, Gemini was the second fastest-rising search of the year.",
+    "For your site: pages that answer a full question and state the context clearly, and original images.",
+  ]}
+/>
+
+## What did Google announce?
+
+[Liz Reid's post of 9 December 2026](https://blog.google/products-and-platforms/products/search/how-people-searched-in-new-ways-in-2026/)
+describes the change in search behaviour with a few figures. Most of them are multipliers:
+
+| Measure | Change given by Google | Comparison |
+| --- | --- | --- |
+| Queries over 15 words | Tripled | Period not stated |
+| AI Mode follow-up questions per initial query | More than doubled | Since the start of the year |
+| Searches with "my usual", "like last time", "remember my" | More than fivefold | Since the start of the year |
+| Queries combining several input types | Nearly tripled | During 2026 |
+| Long shopping queries | More than doubled | Over the course of 2026 |
+
+<BarChart
+  title="Growth multipliers Google gave for 2026"
+  caption="Times. Values are lower bounds or approximations: “more than doubled” is shown as 2, “more than fivefold” as 5, “nearly tripled” as 3. Baselines were not disclosed. Source: Google (Liz Reid, 9 December 2026)."
+  unit="×"
+  max={6}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "Personal phrasing searches", value: 5, highlight: true },
+    { label: "Queries over 15 words", value: 3, highlight: true },
+    { label: "Several input types", value: 3 },
+    { label: "AI Mode follow-up questions", value: 2 },
+    { label: "Long shopping queries", value: 2 },
+  ]}
+/>
+
+The post has three more figures pointing the same way. [PPC Land's roundup](https://ppc.land/queries-over-15-words-have-tripled-on-google-search-chief-liz-reid-says/)
+lists them alongside Google's earlier statements.
+
+<StatGrid
+  items={[
+    { value: "1/5", label: "Share of queries made by voice, image or document", note: "GOOGLE, GLOBAL" },
+    { value: "3×", label: "Average length of AI Mode queries compared with classic search queries", note: "GOOGLE" },
+    { value: "5 yrs", label: "Last quarter's year-over-year query growth, the fastest in this period", note: "GOOGLE" },
+  ]}
+/>
+
+## Visual search is growing
+
+According to Reid's post, Google Lens passed 50 billion queries a month this year. As PPC Land recalls, in October
+2024 Google said Lens handled nearly 20 billion visual searches a month. We don't know whether the two figures use the
+same definition, but the direction is clear.
+
+<BarChart
+  title="Google Lens: monthly queries"
+  caption="Billions. The October 2024 value is from “nearly 20 billion”, the 2026 value from “surpassed 50 billion”; the two measurements may not share a definition. Source: Google, via PPC Land."
+  unit=" bn"
+  max={60}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "October 2024", value: 20 },
+    { label: "2026", value: 50, highlight: true },
+  ]}
+/>
+
+This matters for businesses that sell products or offer services on site: when someone photographs your product or
+your work and asks about it, the page shown in the answer is judged on its image and on the text that describes it.
+
+## A detail from the Türkiye list
+
+On [Google Trends' Year in Search 2026 page for Türkiye](https://trends.withgoogle.com/tr/year-in-search/2026/tr/),
+the World Cup is first in the general list and Gemini is second; most of the rest is football.
+[As Webrazzi also notes](https://webrazzi.com/2026/12/09/2026da-googleda-en-cok-ne-arandi/), the list shows the
+fastest-rising topics, not the most searched ones. So in Türkiye an AI assistant was the second fastest-rising search
+of the year. On its own this says nothing about usage share, but it shows how much interest grew.
+
+## What it means for your site
+
+<BlogFigure name="search-behavior-2026" alt="A diagram flowing left to right. Top left is a faded, short search chip, and below it a highlighted speech bubble with many lines. A light beam runs from the bubble to a glowing answer panel in the centre, with text lines and two source chips, one highlighted. An arrow from a follow-up bubble below the panel loops back to the panel. A beam runs from the highlighted source chip to a site browser on the right, which holds three question-and-answer blocks, one highlighted." caption="The short keyword gives way to a long question that describes a situation; once the answer arrives, a follow-up is asked. The pages picked as sources along this chain are those with blocks that clearly answer the question." />
+
+A long question usually describes a situation, such as "I run a small manufacturing company in Eskişehir, how long
+does a bilingual site with a quote form take?". The page that best answers such a question, in classic results and in
+AI answers alike, is the one that states the same facts clearly. Our practical suggestions:
+
+| Area | What to do |
+| --- | --- |
+| Service pages | State who it fits, how long it takes, what it covers and the price range; vague phrases like "fits every budget" don't answer a long question |
+| FAQ | Use the full questions customers actually ask as headings, and answer directly in the first sentence |
+| Follow-up questions | Answer the natural next question (price, timeline, maintenance, alternatives) on the same page or on a linked one |
+| Images | Use your own product and work images instead of stock; alt text should actually describe the image |
+| Measurement | Filter long queries separately in Search Console and see which pages they land on |
+
+<Callout type="tip" title="Finding long queries in Search Console">
+  [Search Engine Journal's suggestion](https://www.searchenginejournal.com/google-year-in-search-2026/600929/): in the
+  Performance report, switch the query filter to a custom regular expression and filter for queries of fifteen words
+  or more. According to the same article, Google counts AI Mode follow-up questions as separate queries in Search
+  Console. Rarely searched queries don't appear in the report, so the list will be incomplete.
+</Callout>
+
+## Checklist
+
+| Check | Yes / No |
+| --- | --- |
+| Does every service page answer "for whom, how long, what scope"? | |
+| Do the FAQ questions sound like your customers' own sentences? | |
+| Does the first sentence of each answer respond to the question directly? | |
+| Are follow-up questions such as price, timeline and maintenance linked? | |
+| Are product and work images original, with descriptive alt text? | |
+| Are long queries reviewed regularly in Search Console? | |
+
+## Common mistakes
+
+- **Reading a multiplier as volume.** Without a baseline, "tripled" says nothing about the share of long queries in all searches.
+- **Opening a page for every long question.** Long questions are very varied and most are one-offs; what you need is a strong page that covers many of them.
+- **Tracking only short keywords.** Rankings for short queries can stay flat while real demand shifts in long queries.
+- **Treating images as decoration.** In visual search, the image can be the start of the path to the page.
+- **Ignoring the follow-up.** If your site has no answer to the question that comes after the first answer, another source is picked further down the chain.
+
+## Conclusion
+
+Even without baselines, Google's 2026 figures show the direction clearly: people type questions that describe their
+situation rather than short keywords, keep asking once the answer arrives, and search more and more often with a photo
+or a document. For business websites the answer is not a new technique; it is pages that answer full questions
+clearly, state the context and use original images. We cover the basics of GEO in
+[our search visibility post](/en/blog/search-visibility-in-the-ai-era-seo-to-geo).
+
+If you want to talk about preparing your site for long questions and AI answers, see our [SEO and GEO](/en/services/seo-geo)
+service page, check monthly service prices on [our pricing page](/en/pricing), or [get in touch](/en/contact) directly.
