@@ -2083,7 +2083,7 @@ export const SERVICES: Service[] = [
       { value: "Ongoing", label: "Engagement model" },
       { value: "Monthly", label: "Reporting" },
       { value: "ROAS / CPA", label: "Tracked metrics" },
-      { value: "30%", label: "Ambalaj Cini growth (Google Ads + Meta)" },
+      { value: "Google + Meta", label: "Channels run together for Ambalaj Cini" },
     ],
     faq: [
       { q: "Do Meta ads work differently from Google Ads?", a: "Yes. Google Ads is built on intent-based search; Meta is built on audience targeting and creative. We manage them with different strategies, often together." },
