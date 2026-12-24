@@ -271,4 +271,6 @@
 | TASK-141 | GEO: konum her yerde Eskişehir — SSS, bölge sayfaları, Organization JSON-LD ve llms.txt (3 dil); ofis iddiası yok | S | COMPLETED |
 | TASK-142 | Hukuki sayfalarda veri sorumlusu konumu yalnız il (Eskişehir); yazılı başvuru için posta adresi e-postayla iletilir (3 dil) | S | COMPLETED |
 | TASK-143 | Gel Gez Gör önizleme görsellerinden (masaüstü, mobil, telefon, galeri, gri, küre) Google Translate çubuğu temizlendi | XS | COMPLETED |
-| TASK-144 | 3B sahne ve shader'lar yalnız donanım hızlandırmalı WebGL'de açılır (GPU'suz ortamda Google ölçemiyordu); sahnesiz yoldaki konsol hataları giderildi (ölçüm: `piton-plans/site-v2/webgl-yazilim-render.md`) | M | COMPLETED |
+| TASK-144 | GEO: sektör, çözüm ve bölge sayfalarındaki SSS soruları FAQPage JSON-LD olarak da yazılır; KKTC ve Lefkoşa sayfalarına KKTC SSS sorusu ve proje süresi eklendi | S | COMPLETED |
+| TASK-145 | SEO: Proje sayfalarından ilgili sektör sayfasına iç link (3 dil); sektör sayfalarının site içi linki 1-2 idi | S | COMPLETED |
+| TASK-146 | 3B sahne ve shader'lar yalnız donanım hızlandırmalı WebGL'de açılır (GPU'suz ortamda Google ölçemiyordu); sahnesiz yoldaki konsol hataları giderildi (ölçüm: `piton-plans/site-v2/webgl-yazilim-render.md`) | M | COMPLETED |

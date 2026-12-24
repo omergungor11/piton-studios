@@ -9,6 +9,7 @@ import JsonLd from "@/components/json-ld";
 import { getLocalizedProject } from "@/lib/content-i18n";
 import { getSolutionsByWork } from "@/lib/solutions";
 import { getLocationsByWork } from "@/lib/locations";
+import { getSectorsByWork, sectorText, sectorFallbackTitle } from "@/lib/sectors";
 import { landingText } from "@/lib/landing";
 import {
   buildPageMetadata,
@@ -91,6 +92,10 @@ export default async function ProjectPage({ params }: Props) {
         relatedSolutions={getSolutionsByWork(slug).map((x) => ({
           slug: x.slug,
           title: landingText(messages, "solutionItems", x.slug).title,
+        }))}
+        relatedSectors={getSectorsByWork(slug).map((x) => ({
+          slug: x.slug,
+          title: sectorText(messages, x.slug, "title") ?? sectorFallbackTitle(x.slug),
         }))}
         relatedLocations={getLocationsByWork(slug).map((x) => ({
           slug: x.slug,
