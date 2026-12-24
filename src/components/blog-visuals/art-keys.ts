@@ -21,6 +21,7 @@ export const BLOG_ART_KEYS = [
   'nextjs-vs-wordpress',
   'project-process',
   'pwa-vs-native-app',
+  'search-behavior-2026',
   'seo-to-geo',
   'shopify-vs-custom-ecommerce',
   'site-builder-vs-professional-website',
