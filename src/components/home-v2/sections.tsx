@@ -261,6 +261,7 @@ export async function Industries() {
   const t = await getTranslations('homeV2.process');
   const steps = await getTranslations('processScene.steps');
   const wa = await waProps();
+  const locale = (await getLocale()) as Locale;
   return (
     <section className="home-section home-industries" data-scroll-buffer="0.7" id="industries" data-insight-name={t('label')} data-autoscroll-stop="3.3" data-autoscroll-pace="0.75" aria-labelledby="industries-heading" {...wa('process')}>
       <div className="about-steps">
@@ -276,7 +277,10 @@ export async function Industries() {
             </span>
             <div className="about-steps__counter" aria-hidden="true"></div>
           </div>
-          <p className="about-steps__note">{t('note')}</p>
+          <p className="about-steps__note">
+            {t('note')}{' '}
+            <a href={getPathname({ locale, href: '/process' })} className="text-link">{t('more')} {ARROW}</a>
+          </p>
           <ul className="about-steps__track">
             {STEP_STOPS.map((step, i) => (
               <li key={i} className="about-step" data-focus-stop="" data-reveal="row" data-insight="" data-autoscroll-stop={step.stop} data-autoscroll-hold="0.6">

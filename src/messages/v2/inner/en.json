@@ -51,7 +51,10 @@
     "allAreas": "All",
     "shown": "Showing {count} projects",
     "end": "Let the next one be yours.",
-    "concepts": "Try the concepts without leaving the page"
+    "concepts": "Try the concepts without leaving the page",
+    "olderTitle": "Older projects",
+    "olderText": "This list shows selected work only. If you'd like to see older projects close to your industry, write to us and we'll send relevant examples.",
+    "olderCta": "Ask about older projects"
   },
   "about": {
     "location": "Northern Cyprus and Türkiye",

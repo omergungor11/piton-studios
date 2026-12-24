@@ -227,6 +227,24 @@
 }
 
 /* Proje dizini (projects-page): hizmet listesi gibi numaralı satır, sonda ok; hover'da ok kayar. */
+.hv2 .inner-index__older {
+  margin: 3rem 0 0;
+  padding: 1.5rem 1.75rem;
+  max-width: 40rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+.hv2 .inner-index__older-title {
+  margin: 0 0 0.5rem;
+  font-size: var(--type-body, 1.125rem);
+  font-weight: 500;
+}
+.hv2 .inner-index__older-text {
+  margin: 0 0 1rem;
+  font-size: var(--type-small);
+  line-height: 1.55;
+  color: var(--muted);
+}
 .hv2 .inner-index .index__row {
   grid-template-columns: 3rem minmax(0, 6fr) minmax(0, 5fr) auto 1.5rem;
   padding: 1.35rem 0;
