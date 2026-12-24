@@ -277,3 +277,4 @@
 | TASK-147 | SEO: Projeler sayfasına "Daha eski projeler" bilgi kutusu (iletişime); anasayfa süreç bölümünden Nasıl çalışıyoruz sayfasına link (3 dil) | XS | COMPLETED |
 | TASK-148 | 3B sahne ve shader'lar yalnız donanım hızlandırmalı WebGL'de açılır (GPU'suz ortamda Google ölçemiyordu); sahnesiz yoldaki konsol hataları giderildi (ölçüm: `piton-plans/site-v2/webgl-yazilim-render.md`) | M | COMPLETED |
 | TASK-149 | GEO: Clutch profili Organization JSON-LD `sameAs` listesine eklendi; llms.txt'teki profil linkleri site adıyla yazılır | XS | COMPLETED |
+| TASK-150 | SEO: Lefkoşa/Nicosia bölge sayfası meta başlık ve açıklaması tıklama için yenilendi (3 dil); "web design nicosia" 4,9. sırada, 0 tık | XS | COMPLETED |
