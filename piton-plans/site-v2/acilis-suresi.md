@@ -1,6 +1,6 @@
 # Açılış ekranı süresi (TASK-151)
 
-**Tarih:** 2026-12-24 · **Durum:** `site-v2` dalında, canlıya alınmadı
+**Tarih:** 2026-12-24 · **Durum:** canlıda (2026-12-24, 13597ad)
 
 ## Sorun
 
@@ -32,3 +32,11 @@ Kaydırma üç turda da 60 fps, 34 ms üstü kare yok (M5 GPU ile; gerçek telef
 - **Küre görsellerini ertelemek:** 4G'de fark yok, küre boş açılır.
 - **Haritayı DWAB ile sıkıştırmak:** 61 KB ama çözmesi 70 yerine 753 ms (M5'te), telefonda donma demek.
 - **Kapalı menüyü ilk boyamadan gizlemek:** LCP gerçek başlığa geçer (perdeyle gelir), PageSpeed puanı düşebilir.
+
+## Canlı doğrulama (2026-12-24)
+
+- Perde, anasayfa, 4G ve 4× CPU: 5,0 / 3,4 / 4,0 sn (yayından önce ~4,4–4,7). İlk tur yayından hemen sonraydı.
+- Kaydırma: anasayfa üç turda, Projeler bir turda 60 fps, 34 ms üstü kare yok. Konsol hatası yok (telefon, masaüstü, iç geçiş, GPU'suz).
+- Google mobil puanı: anasayfa 84 / 93 / 92 (önce 89 / 93 / 89), Hizmetler 95–100 (önce 100), Fiyatlar 87 (85), gizlilik 78 (74).
+- Projeler 76 / 74 / 83 / 85 (önce tek ölçüm: 84). Ölçümler oynak; önceki tek ölçümle düşüş olup olmadığı söylenemez.
+- Gerçek telefonda kare hızı ölçülmedi.
