@@ -274,3 +274,4 @@
 | TASK-144 | GEO: sektör, çözüm ve bölge sayfalarındaki SSS soruları FAQPage JSON-LD olarak da yazılır; KKTC ve Lefkoşa sayfalarına KKTC SSS sorusu ve proje süresi eklendi | S | COMPLETED |
 | TASK-145 | SEO: Proje sayfalarından ilgili sektör sayfasına iç link (3 dil); sektör sayfalarının site içi linki 1-2 idi | S | COMPLETED |
 | TASK-146 | Ambalaj Cini "%30 büyüme" oranı her yerden kaldırıldı (3 dil site metni, 6 blog yazısı, e-posta örneği, veri); yerine repodaki kapsam ve teknoloji bilgisi yazıldı | S | COMPLETED |
+| TASK-147 | SEO: Projeler sayfasına "Daha eski projeler" bilgi kutusu (iletişime); anasayfa süreç bölümünden Nasıl çalışıyoruz sayfasına link (3 dil) | XS | COMPLETED |
