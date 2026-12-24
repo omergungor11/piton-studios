@@ -119,7 +119,7 @@ export async function GET() {
   lines.push('');
   lines.push(`- [E-posta: ${SITE.email}](mailto:${SITE.email})`);
   lines.push(`- [Iletisim formu](${absoluteUrl('tr', '/contact')})`);
-  for (const link of SITE.social) lines.push(`- [Sosyal](${link})`);
+  for (const link of SITE.social) lines.push(`- [${new URL(link).hostname.replace(/^www\./, '')}](${link})`);
   lines.push('');
 
   return new Response(lines.join('\n'), {
