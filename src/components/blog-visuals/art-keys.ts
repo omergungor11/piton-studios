@@ -35,6 +35,7 @@ export const BLOG_ART_KEYS = [
   'organic-ctr-decline-2026',
   'project-process',
   'pwa-vs-native-app',
+  'search-behavior-2026',
   'search-console-ai-clicks',
   'seo-to-geo',
   'shared-ai-training-control',
