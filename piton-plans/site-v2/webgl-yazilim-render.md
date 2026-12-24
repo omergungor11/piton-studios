@@ -1,4 +1,4 @@
-# WebGL yalnız donanım hızlandırmalı render'da (TASK-146)
+# WebGL yalnız donanım hızlandırmalı render'da (TASK-147)
 
 **Tarih:** 2026-12-24 · **Durum:** kodda, canlıya alınmadı
 

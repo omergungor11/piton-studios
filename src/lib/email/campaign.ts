@@ -99,7 +99,7 @@ export function renderCampaign(input: CampaignInput): RenderedEmail {
 
 /**
  * Onizleme ve ilk kampanya icin ornek icerik. Iddialar sitedeki dogrulanmis bilgilerle sinirli
- * (Ambalaj Cini %30 buyume: Google Ads + Meta). Gondermeden once metni kampanyaya gore duzenleyin.
+ * (Ambalaj Cini: e-ticaret platformu + Google Ads ve Meta; oran yazilmaz). Gondermeden once metni kampanyaya gore duzenleyin.
  */
 export function sampleCampaign(lang: Locale): CampaignInput {
   const url = (href: Parameters<typeof absoluteUrl>[1]) => absoluteUrl(lang, href);
@@ -126,8 +126,8 @@ export function sampleCampaign(lang: Locale): CampaignInput {
       ],
       highlight: {
         eyebrow: 'Vaka · Ambalaj Cini',
-        title: 'Google Ads ve Meta reklamlarıyla %30 büyüme',
-        body: 'Yeni teknolojilerle yenilenen site ve birlikte yönetilen reklam kampanyalarıyla ölçülebilir büyüme.',
+        title: 'E-ticaret platformu ve reklam yönetimi tek elden',
+        body: 'Ödeme, kargo, stok ve muhasebeyi tek panelde toplayan, yeni teknolojilerle kurulmuş platform ve birlikte yönetilen reklam kampanyaları.',
         href: url({ pathname: '/projects/[slug]', params: { slug: 'ambalaj-cini' } }),
         linkLabel: 'Vaka çalışmasını okuyun',
       },
