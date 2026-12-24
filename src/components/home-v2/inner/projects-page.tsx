@@ -50,6 +50,11 @@ export default async function ProjectsPage() {
           areas={AREA_KEYS.map((key) => ({ key, label: areas(`${key}.label`), count: rows.filter((row) => row.areas.includes(key)).length }))}
           copy={{ all: t('allAreas'), filter: t('filter'), shown: t.raw('shown') as string }}
         />
+        <aside className="inner-index__older" data-reveal="fade">
+          <h3 className="inner-index__older-title">{t('olderTitle')}</h3>
+          <p className="inner-index__older-text">{t('olderText')}</p>
+          <a href={getPathname({ locale, href: '/contact' })} className="text-link">{t('olderCta')} {ARROW}</a>
+        </aside>
       </section>
       <Closing text={t('end')} />
     </InnerShell>
