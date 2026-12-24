@@ -19,7 +19,7 @@ Sıra Ömer onaylı, her biri ayrı yayınlanır.
    - Masaüstü görüntüsü geç kalırsa hazır olan telefon görüntüsüne erken geçmek; yedek görünümde boş telefon ekranlarını gizlemek.
 
    Araştırılmadı:
-   - pitonstudios.com 170 sn'de ölçülemiyor. Tahmin: sürekli çalışan 3B sahne; doğrulanmadı.
+   - pitonstudios.com 170 sn'de ölçülemiyordu; çözüldü (TASK-148, `webgl-yazilim-render.md`).
    - React #418 uyarısı bazı canlı açılışlarda çıkıyor, sayfa çalışıyor.
 
 ## Sektör eklerken

@@ -1,6 +1,6 @@
 # WebGL yalnız donanım hızlandırmalı render'da (TASK-148)
 
-**Tarih:** 2026-12-24 · **Durum:** kodda, canlıya alınmadı
+**Tarih:** 2026-12-24 · **Durum:** canlıda (2026-12-24)
 
 ## Sorun
 
@@ -56,9 +56,22 @@ Ayrıca sahnesiz yoldaki iki konsol hatası giderildi:
 
 GPU açıkken regresyon yok: sahne çalışıyor, 3B varlıklar iniyor, TBT 130 ms, perf 76.
 
+## Canlı sonuç (Google PageSpeed, mobil, 2026-12-24)
+
+| Sayfa | Önce | Sonra |
+|---|---|---|
+| `/tr` | ölçülemedi (170 sn sınırı) | 89, 93, 89 (10-15 sn'de) |
+| `/tr/gizlilik-politikasi` | 42 (57 sn) | 74 (19 sn) |
+| `/tr/projeler` | ölçülmedi | 84 |
+| `/tr/hizmetler` | ölçülmedi | 100 |
+| `/tr/fiyatlandirma` | ölçülmedi | 85 |
+
+Bu puanlar 3B sahnesiz sürümün puanıdır: Google'ın makinesinde sahne artık açılmaz. GPU'lu ziyaretçinin
+gördüğü sahneli sürümü lokal Lighthouse ölçer (`/tr` mobil: 75-76).
+
+İlk commit'in (9fc2538) mesajında görev numarası TASK-144 yazar; numara çakıştığı için görev TASK-148 oldu.
+
 ## Açık
 
-- Google'ın anasayfayı artık **ölçebildiği** yalnız canlıya çıktıktan sonra doğrulanabilir
-  (PageSpeed yalnız herkese açık adresleri ölçer, Vercel önizlemesi giriş ister).
-- Yazılım render'da LCP hâlâ ~9,5 sn; bu WebGL'den değil, sayfanın geri kalanının yazılımla
-  rasterize edilmesinden. Ayrı iş.
+- Anasayfada LCP Google'da 3,2-3,4 sn (iyi sınırı 2,5 sn), Projeler'de 4,5 sn.
+- Erişilebilirlik: `/tr/hizmetler` 96, `/tr/fiyatlandirma` 97; düşen denetimlere bakılmadı.
