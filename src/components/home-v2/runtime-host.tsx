@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { setRuntimeStrings } from './runtime/core/strings';
+import { startEarlyCount, takeEarlyCount } from './runtime/intro/counter';
 import { installRuntimeTracker } from './runtime-tracker';
 
 /**
@@ -71,6 +72,8 @@ export default function RuntimeHost({ strings }: { strings: Record<string, strin
       // Taslağın <head> betiği: dar ekranda menü kipi, ilk boyamadan önce.
       if (window.matchMedia('(max-width: 1023px)').matches) root.classList.add('menu-mode');
       setRuntimeStrings(stringsRef.current);
+      // Motor inerken sayaç 000'da beklemesin; loader.ts kaldığı yerden devralır.
+      startEarlyCount();
       uninstall = installRuntimeTracker();
       runtime = await import('./runtime/boot');
       if (cancelled) {
@@ -94,6 +97,7 @@ export default function RuntimeHost({ strings }: { strings: Record<string, strin
 
     return () => {
       cancelled = true;
+      takeEarlyCount();
       document.removeEventListener('click', onLeave);
       window.removeEventListener('pageshow', onShow);
       window.clearTimeout(timer);

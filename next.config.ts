@@ -188,6 +188,11 @@ const nextConfig: NextConfig = {
         source: "/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
       },
+      {
+        // Motorun 3B modelleri, yansıma haritası ve görselleri.
+        source: "/v2/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
+      },
     ];
   },
   async redirects() {

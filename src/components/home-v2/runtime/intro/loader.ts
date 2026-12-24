@@ -11,8 +11,7 @@ import { t as rt } from "@/components/home-v2/runtime/core/strings";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
 import { hasAcceleratedWebGL } from "@/components/home-v2/runtime/core/webgl";
 import { flushDeferredTasks } from "@/components/home-v2/runtime/core/tasks";
-import { CSS_EASE_OUT } from "@/components/home-v2/runtime/core/ease";
-import { LETTER_ROLL_MS, LETTER_ROLL_STAGGER_MS } from "@/components/home-v2/runtime/chrome/letter-roll";
+import { createCounter, paintEmblem, takeEarlyCount } from "@/components/home-v2/runtime/intro/counter";
 import { LENS_BEND_GLSL, LENS_EDGE_BLUR_GLSL, sceneSeconds } from "@/components/home-v2/runtime/gl/lens";
 import { TRIANGLE_REVEAL_GLSL } from "@/components/home-v2/runtime/gl/triangle-grid";
 import { isReducedMotion, clamp01 } from "@/components/home-v2/runtime/sections/reveal";
@@ -42,81 +41,6 @@ const WAVE_DELAY_FRACTION = 0.17 / 2.04;
 const CELL_SIZE = 30;
 /** bundle `aI` — WAVE_LINE */
 const WAVE_LINE = 0.2;
-/** bundle `yX` */
-const DIGIT_ROLL_MS = LETTER_ROLL_MS;
-/** bundle `xX` */
-const DIGIT_STAGGER_MS = LETTER_ROLL_STAGGER_MS;
-/** bundle `wX` */
-const DIGIT_EASE = CSS_EASE_OUT;
-/** bundle `SA` */
-const DIGIT_CATCH_UP = 2;
-
-/** bundle `SX` — the rolling three-digit counter. Returns `set(progress 0..1)` with a `settled()` promise. */
-function createCounter(screen) {
-  const value = screen.querySelector(".loader__count-value");
-  if (!value) return () => {};
-  const line = (text, next) => {
-      const el = document.createElement("span");
-      el.className = next ? "loader__digit-line loader__digit-line--next" : "loader__digit-line";
-      el.textContent = text;
-      return el;
-    },
-    digits = [...value.textContent.trim().padStart(3, "0")].map((char) => {
-      const mask = document.createElement("span");
-      mask.className = "loader__digit";
-      const track = document.createElement("span");
-      track.className = "loader__digit-track";
-      const shown = line(char, false),
-        next = line(char, true);
-      track.append(shown, next);
-      mask.append(track);
-      return { shown, next, track, char, wanted: char, rolling: null };
-    });
-  value.textContent = "";
-  digits.forEach((d) => value.append(d.track.parentNode));
-  const roll = (d, delay, catchUp = false) => {
-      if (d.rolling || d.wanted === d.char) return;
-      if (hv2Root().classList.contains("reduce-motion") || !d.track.animate) {
-        d.char = d.wanted;
-        d.shown.textContent = d.char;
-        return;
-      }
-      const to = d.wanted;
-      d.next.textContent = to;
-      const anim = d.track.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], {
-        duration: DIGIT_ROLL_MS / (catchUp ? DIGIT_CATCH_UP : 1),
-        delay,
-        easing: DIGIT_EASE,
-        fill: "forwards",
-      });
-      d.rolling = anim;
-      anim.onfinish = () => {
-        d.char = to;
-        d.shown.textContent = to;
-        anim.cancel();
-        d.rolling = null;
-        roll(d, 0, true);
-      };
-    },
-    set = (progress) => {
-      const text = String(Math.round(clamp01(progress) * 100)).padStart(3, "0");
-      let n = 0;
-      digits.forEach((d, i) => {
-        if (d.wanted !== text[i]) {
-          d.wanted = text[i];
-          if (d.rolling) d.rolling.playbackRate = DIGIT_CATCH_UP;
-          else roll(d, n++ * DIGIT_STAGGER_MS);
-        }
-      });
-    };
-  set.settled = () =>
-    new Promise((resolve) => {
-      const check = () => (digits.every((d) => !d.rolling && d.char === d.wanted) ? resolve() : requestAnimationFrame(check));
-      check();
-    });
-  return set;
-}
-
 /** bundle `MX` */
 function createCompletion() {
   let resolve;
@@ -454,10 +378,10 @@ function create2dCanvas(canvas) {
 }
 
 /** bundle `LX` — the loading screen: counter, canvas, the triangle break on exit. */
-function createLoadingScreen(screen) {
+function createLoadingScreen(screen, early) {
   const canvas = screen.querySelector(".loader__canvas"),
     logo = screen.querySelector(".loading-screen__logo-container"),
-    counter = createCounter(screen),
+    counter = early?.counter ?? createCounter(screen),
     { complete, report } = createCompletion(),
     surface = createGlCanvas(canvas) || create2dCanvas(canvas);
   let cells = [],
@@ -617,8 +541,11 @@ export class AwkPreloader {
     if (AwkPreloader.#instance) throw new Error("AwkPreloader is a singleton. Use AwkPreloader.getInstance() instead.");
     this.loadingScreen = document.getElementById("loading-screen");
     this.emblem = document.querySelector(".loading-screen__emblem");
-    this.shown = 0;
-    this.screen = this.loadingScreen ? createLoadingScreen(this.loadingScreen) : null;
+    // Sayaç motor inerken başladı (intro/counter.ts): kaldığı sayıdan sürer, en kısa süre de o andan sayılır.
+    const early = takeEarlyCount();
+    this.shown = early?.shown ?? 0;
+    if (early) this.liveAt = early.startedAt;
+    this.screen = this.loadingScreen ? createLoadingScreen(this.loadingScreen, early) : null;
     // Site içi geçiş: bekleme süresi ve sayaç yok (chrome.tsx LoadingScreen'deki betik işaretler).
     this.quick = "hv2Quick" in document.documentElement.dataset;
     if (this.quick && this.screen) this.screen.minDuration = 0;
@@ -633,11 +560,10 @@ export class AwkPreloader {
     this.paintedAt = now;
     const minDuration = this.screen?.minDuration || 0,
       cap = minDuration ? 100 * Math.min(1, Math.max(0, now - this.liveAt) / minDuration) : 100,
-      goal = Math.min(this.target, cap);
+      goal = Math.max(this.shown, Math.min(this.target, cap));
     this.shown += (goal - this.shown) * (1 - Math.exp(-dt / 120));
     if (goal - this.shown < 0.3) this.shown = goal;
-    const grey = Math.round(80 + this.shown * 1.75);
-    this.emblem.querySelector("path").setAttribute("fill", `rgb(${grey}, ${grey}, ${grey})`);
+    paintEmblem(this.emblem, this.shown);
     this.screen?.progress(this.shown / 100);
     if (this.shown >= 100) {
       this.resolveFull?.();

@@ -278,3 +278,4 @@
 | TASK-148 | 3B sahne ve shader'lar yalnız donanım hızlandırmalı WebGL'de açılır (GPU'suz ortamda Google ölçemiyordu); sahnesiz yoldaki konsol hataları giderildi (ölçüm: `piton-plans/site-v2/webgl-yazilim-render.md`) | M | COMPLETED |
 | TASK-149 | GEO: Clutch profili Organization JSON-LD `sameAs` listesine eklendi; llms.txt'teki profil linkleri site adıyla yazılır | XS | COMPLETED |
 | TASK-150 | SEO: Lefkoşa/Nicosia bölge sayfası meta başlık ve açıklaması tıklama için yenilendi (3 dil); "web design nicosia" 4,9. sırada, 0 tık | XS | COMPLETED |
+| TASK-151 | Açılış ekranı daha erken açılır: sayaç 3B motor inerken sayar, three.js ve yansıma haritası küçüldü, `/v2` dosyaları tarayıcıda saklanır (ölçüm: `piton-plans/site-v2/acilis-suresi.md`) | M | COMPLETED |

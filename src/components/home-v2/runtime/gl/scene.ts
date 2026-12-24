@@ -13,7 +13,6 @@
 /* eslint-disable */
 import { LinearFilter as OrbLinear, MirroredRepeatWrapping as OrbMirror, RepeatWrapping as OrbRepeat, Texture as OrbTexture } from "three";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
-import * as $8 from "three";
 import {
   Vector3 as B,
   Vector2 as be,
@@ -462,7 +461,7 @@ function cq() {
       (ce.toneMappingExposure = Nt.active.scene.toneMappingExposure ?? 1),
       (C0.value = Nt.active.enableBrightness ? Nt.active.effects.brightnessRange[0] : 1),
       (ce.domElement.style.filter = Nt.active.enableBlur ? `blur(${Nt.active.effects.blurRange[0]}px)` : ""),
-      (Dt = DH($8)),
+      (Dt = DH({ Vector2: be, Vector3: B })),
       (og = new ss()),
       (Ri = new ua(-1, 1, 1, -1, 0, 1)),
       og.add(
