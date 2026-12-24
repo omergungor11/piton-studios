@@ -12,6 +12,7 @@ import { hv2Root, resetHv2Root } from "@/components/home-v2/runtime/core/root";
 import { gsap, ScrollTrigger } from "@/components/home-v2/runtime/core/lib";
 import { onWindowLoad } from "@/components/home-v2/runtime/core/dom";
 import { isMobileUA, sceneConfig } from "@/components/home-v2/runtime/core/config";
+import { hasAcceleratedWebGL, hasWebGL2 } from "@/components/home-v2/runtime/core/webgl";
 import { lenis, initScrollBuffers } from "@/components/home-v2/runtime/core/scroll";
 import { barba } from "@/components/home-v2/runtime/core/router";
 import { initPage } from "@/components/home-v2/runtime/core/page";
@@ -77,16 +78,8 @@ const START_WAIT_MS = 100; // v7
 /** bundle `b7` */
 function start() {
   audioPlayer.init();
-  const webgl2 = (() => {
-    try {
-      const gl = document.createElement("canvas").getContext("webgl2");
-      gl?.getExtension("WEBGL_lose_context")?.loseContext();
-      return !!gl;
-    } catch {
-      return false;
-    }
-  })();
-  if (document.querySelector("canvas.webgl") && webgl2)
+  // Yalnız "WebGL2 var mı" değil, "donanımla mı çiziyor" sorulur: bkz. core/webgl.ts.
+  if (document.querySelector("canvas.webgl") && hasWebGL2() && hasAcceleratedWebGL())
     try {
       initScene();
     } catch (error) {

@@ -21,6 +21,7 @@ import {
   OneMinusSrcAlphaFactor as rs,
 } from "three";
 import { gsap as je } from "@/components/home-v2/runtime/core/lib";
+import { hasAcceleratedWebGL } from "@/components/home-v2/runtime/core/webgl";
 import { qsaCached as Si } from "@/components/home-v2/runtime/core/dom";
 import { isTouchLayout } from "@/components/home-v2/runtime/core/config";
 import { frameScrollY, isLowPower } from "@/components/home-v2/runtime/core/frame";
@@ -384,6 +385,8 @@ function VP() {
   ln = null;
   const s = document.createElement("canvas");
   ((s.className = "surface-shader"), s.setAttribute("aria-hidden", "true"), (s.style.visibility = "hidden"));
+  // Yazılım render'da yüzey shader'ı her karede CPU'yu yer; çağıranın `null` yolu zaten var (bkz. core/webgl.ts).
+  if (!hasAcceleratedWebGL()) return null;
   const e = s.getContext("webgl", { premultipliedAlpha: !0, alpha: !0, antialias: !1, powerPreference: "high-performance" });
   if (!e) return null;
   ln = { canvas: s, gl: e, u: null, width: 0, height: 0, ratio: 1, clock: 0 };

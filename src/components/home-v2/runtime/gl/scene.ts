@@ -1881,6 +1881,9 @@ function readPageSize(s) {
 /** `from`: Lenis olayıyla gelince Lenis'in kendisi. Elle çağıranlar sayfayı az önce kaydırmış olabilir, konum tazeden okunur. */
 function Ac(from) {
   var s, e;
+  // Sahne kurulmadıysa (WebGL yok ya da yazılım render) burada iş yok: `ce` olmadan `ce.domElement` okunur,
+  // kaydırmanın her adımında konsola hata düşerdi.
+  if (!ce) return;
   try {
     const live = !(isLowPower && from === Mn),
       page = readPageSize(live),

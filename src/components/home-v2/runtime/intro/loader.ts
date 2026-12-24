@@ -9,6 +9,7 @@
  */
 import { t as rt } from "@/components/home-v2/runtime/core/strings";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
+import { hasAcceleratedWebGL } from "@/components/home-v2/runtime/core/webgl";
 import { flushDeferredTasks } from "@/components/home-v2/runtime/core/tasks";
 import { CSS_EASE_OUT } from "@/components/home-v2/runtime/core/ease";
 import { LETTER_ROLL_MS, LETTER_ROLL_STAGGER_MS } from "@/components/home-v2/runtime/chrome/letter-roll";
@@ -223,6 +224,8 @@ void main() {
 
 /** bundle `CX` — the WebGL2 renderer of the loader canvas (null when WebGL2 or a shader is unavailable). */
 function createGlCanvas(canvas) {
+  // Yazılım render'da shader'lı ön yükleyici ilk karelerde ana iş parçacığını yer: bkz. core/webgl.ts.
+  if (!hasAcceleratedWebGL()) return null;
   const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
   let released = false;
