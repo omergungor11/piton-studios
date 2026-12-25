@@ -280,3 +280,4 @@
 | TASK-150 | SEO: Lefkoşa/Nicosia bölge sayfası meta başlık ve açıklaması tıklama için yenilendi (3 dil); "web design nicosia" 4,9. sırada, 0 tık | XS | COMPLETED |
 | TASK-151 | Açılış ekranı daha erken açılır: sayaç 3B motor inerken sayar, three.js ve yansıma haritası küçüldü, `/v2` dosyaları tarayıcıda saklanır (ölçüm: `piton-plans/site-v2/acilis-suresi.md`) | M | COMPLETED |
 | TASK-152 | Projeler sayfası Google puanı: ilk galeri görselleri HTML'de, kareler baştan yerinde (kayma yok), React #418 baştan çizme hatası bütün sayfalarda giderildi (`piton-plans/site-v2/projeler-puani.md`) | M | COMPLETED |
+| TASK-154 | GEO: llms.txt'e vaka çalışmaları (projeler tablosunda görünenler) ve İngilizce bölüm (hizmet, bölge, vaka, SSS adresleri) eklendi | XS | COMPLETED |

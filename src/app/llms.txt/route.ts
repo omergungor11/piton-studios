@@ -9,6 +9,7 @@
  * Dil: TR (varsayilan). Ceviri eksikse soru id'siyle listelenir, uretim patlamaz.
  */
 import trMessages from '@/messages/tr.json';
+import enMessages from '@/messages/en.json';
 import { SERVICES, WORKS } from '@/lib/data';
 import { SECTORS } from '@/lib/sectors';
 import { SOLUTIONS } from '@/lib/solutions';
@@ -18,16 +19,37 @@ import { FAQ_ITEMS, FAQ_COUNT, FAQ_UPDATED } from '@/lib/faq';
 import { readFaqEntries } from '@/lib/faq-content';
 import { absoluteUrl } from '@/lib/seo';
 import { SITE, SITE_URL } from '@/lib/site';
+import { PROJECT_LIST_WORKS } from '@/lib/project-list';
+import type { Locale } from '@/i18n/config';
 
 export const dynamic = 'force-static';
 
 /** JSON import'u kesin tiplenir; slug ile dinamik erisim icin gevsetiliyor. */
-const MESSAGES = trMessages as unknown as {
+type LlmsMessages = {
   servicesList?: Record<string, { title?: string; desc?: string } | undefined>;
   sectorItems?: Record<string, { title?: string } | undefined>;
   solutionItems?: Record<string, { title?: string } | undefined>;
   locationItems?: Record<string, { title?: string } | undefined>;
+  works?: Record<string, { title?: string; summary?: string; caseStudy?: unknown } | undefined>;
 };
+const MESSAGES = trMessages as unknown as LlmsMessages;
+const EN_MESSAGES = enMessages as unknown as LlmsMessages;
+
+/**
+ * Vaka calismasi olan ve projeler tablosunda gorunen isler. Tablodan bilincli
+ * gizlenen projeler (project-list.ts) burada da listelenmez.
+ */
+function caseStudyLines(locale: Locale, messages: LlmsMessages, conceptLabel: string): string[] {
+  const out: string[] = [];
+  for (const work of PROJECT_LIST_WORKS) {
+    const item = messages.works?.[work.slug];
+    if (!item?.caseStudy || !item.title) continue;
+    const url = absoluteUrl(locale, { pathname: '/projects/[slug]', params: { slug: work.slug } });
+    const concept = work.client === SITE.name ? ` (${conceptLabel})` : '';
+    out.push(`- [${item.title}](${url})${concept}${item.summary ? `: ${item.summary}` : ''}`);
+  }
+  return out;
+}
 
 const INTRO =
   'Piton (eski adiyla Piton Studios), 2021 yilinda kurulmus, Eskisehir merkezli bagimsiz bir dijital studyodur. ' +
@@ -96,6 +118,12 @@ export async function GET() {
   }
   lines.push('');
 
+  lines.push('## Vaka calismalari');
+  lines.push('');
+  lines.push(...caseStudyLines('tr', MESSAGES, 'konsept'));
+  lines.push(`- [Tum projeler](${absoluteUrl('tr', '/projects')})`);
+  lines.push('');
+
   lines.push('## SSS');
   lines.push('');
   lines.push(`${FAQ_COUNT} soru — tam sayfa: ${absoluteUrl('tr', '/faq')}`);
@@ -112,6 +140,37 @@ export async function GET() {
   for (const post of getAllPosts('tr')) {
     const url = absoluteUrl('tr', { pathname: '/blog/[slug]', params: { slug: post.slug } });
     lines.push(`- [${post.title}](${url}) (${post.date.slice(0, 10)})`);
+  }
+  lines.push('');
+
+  // Ingilizce sorgular ("web design North Cyprus") icin ayni haritanin EN adresleri.
+  const enEntries = new Map(readFaqEntries(enMessages).map((entry) => [entry.id, entry]));
+  lines.push('## English');
+  lines.push('');
+  lines.push('### Services');
+  lines.push('');
+  for (const service of SERVICES) {
+    const title = EN_MESSAGES.servicesList?.[service.slug]?.title ?? service.title;
+    lines.push(`- [${title}](${absoluteUrl('en', { pathname: '/services/[slug]', params: { slug: service.slug } })})`);
+  }
+  lines.push('');
+  lines.push('### Locations');
+  lines.push('');
+  for (const location of LOCATIONS) {
+    const title = EN_MESSAGES.locationItems?.[location.slug]?.title ?? location.slug;
+    lines.push(`- [${title}](${absoluteUrl('en', { pathname: '/locations/[slug]', params: { slug: location.slug } })})`);
+  }
+  lines.push('');
+  lines.push('### Case studies');
+  lines.push('');
+  lines.push(...caseStudyLines('en', EN_MESSAGES, 'concept'));
+  lines.push('');
+  lines.push(`### FAQ (${absoluteUrl('en', '/faq')})`);
+  lines.push('');
+  for (const item of FAQ_ITEMS) {
+    const entry = enEntries.get(item.id);
+    if (!entry) continue;
+    lines.push(`- [${entry.q}](${absoluteUrl('en', '/faq')}#faq-${item.id})`);
   }
   lines.push('');
 
