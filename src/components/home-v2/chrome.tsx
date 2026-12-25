@@ -27,11 +27,12 @@ export async function LoadingScreen() {
   const t = await getTranslations('homeV2.loader');
   return (
     <div className="loading-screen" id="loading-screen">
+      {/* hv2-active ilk boyamadan önce: kök yazı boyu sonradan değişirse sayfa kayar (CLS). runtime-host da ekler. */}
       {/* Site içinden gelindiyse sayaç ve logo gösterilmez: siyah perde doğrudan üçgenlerle açılır (runtime/intro/loader.ts). */}
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "try{var n=performance.getEntriesByType('navigation')[0];if(document.referrer&&new URL(document.referrer).origin===location.origin&&(!n||n.type!=='reload'))document.documentElement.dataset.hv2Quick=''}catch(e){}",
+            "document.documentElement.classList.add('hv2-active');try{var n=performance.getEntriesByType('navigation')[0];if(document.referrer&&new URL(document.referrer).origin===location.origin&&(!n||n.type!=='reload'))document.documentElement.dataset.hv2Quick=''}catch(e){}",
         }}
       />
       <canvas className="loader__canvas" aria-hidden="true"></canvas>

@@ -192,8 +192,9 @@
 }
 .hv2 .gallery__wall {
   --tile: clamp(15rem, 28vw, 34rem);
+  --gap: clamp(0.6rem, 1vw, 1rem);
   display: grid;
-  gap: clamp(0.6rem, 1vw, 1rem);
+  gap: var(--gap);
   margin: clamp(2.5rem, 7vh, 5rem) calc(var(--frame-inset-end) * -1) 0;
   touch-action: pan-y;
   cursor: grab;
@@ -210,10 +211,15 @@
   padding: 0;
   list-style: none;
 }
+/* Motordan önceki yerler project-gallery'nin ilk karesiyle aynı; üst üste başlasalardı dağılmaları yerleşim kayması sayılırdı. */
+.hv2 .gallery__row:nth-child(even) {
+  transform: translateX(calc((var(--tile) + var(--gap)) / -2));
+}
 .hv2 .gallery__tile {
   position: absolute;
   left: 0;
   top: 0;
+  transform: translateX(calc(var(--slot) * (var(--tile) + var(--gap))));
   width: var(--tile);
   height: 100%;
   overflow: hidden;

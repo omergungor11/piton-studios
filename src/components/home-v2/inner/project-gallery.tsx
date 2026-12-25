@@ -1,7 +1,7 @@
 'use client';
 
 import { gsap } from 'gsap';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 
 export interface GalleryProject {
   slug: string;
@@ -11,6 +11,8 @@ export interface GalleryProject {
 }
 
 const ROWS = 3;
+/** Her sıranın ilk ekranda görünen kareleri: görselleri HTML'de gelir, motorun inmesini beklemez (LCP). */
+const EAGER = 2;
 const DRIFT = 22; // px/sn; komşu sıralar ters yöne
 const DRAG_START_PX = 6;
 /** Sitenin üçgen ağıyla aynı kenar (runtime/gl/triangle-grid). */
@@ -411,13 +413,13 @@ export default function ProjectGallery({ items }: { items: GalleryProject[] }) {
         <ul key={row} className="gallery__row">
           {items
             .filter((_, i) => i % ROWS === row)
-            .map((item) => (
+            .map((item, slot) => (
               <li key={item.slug}>
-                <a href={item.href} className="gallery__tile" data-slug={item.slug}>
+                <a href={item.href} className="gallery__tile" data-slug={item.slug} style={{ '--slot': slot } as CSSProperties}>
                   {/* Önceden gri ve karartılmış (scripts/make-river-gray.mjs): CSS filtresi akan karelerde pahalı. */}
-                  {/* src efektte sırayla verilir: ilk anda bütün kareler üst üste durduğu için lazy hepsini birden indiriyordu. */}
+                  {/* Gerisinin src'si efektte sırayla verilir: ilk anda bütün kareler üst üste durduğu için lazy hepsini birden indiriyordu. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img alt="" decoding="async" width={960} height={540} />
+                  <img alt="" decoding="async" width={960} height={540} src={slot < EAGER ? `/v2/images/river-gray/${item.slug}.webp` : undefined} />
                   <canvas aria-hidden="true" width={0} height={0}></canvas>
                   <span className="gallery__name">
                     <span>{item.title}</span>

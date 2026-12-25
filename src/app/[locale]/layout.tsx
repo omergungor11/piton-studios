@@ -6,7 +6,8 @@ import { routing } from '@/i18n/routing';
 import ConversionTracker from '@/components/conversion-tracker';
 import SmoothScroll from '@/components/motion/smooth-scroll';
 import NotOnV2 from '@/components/home-v2/not-on-v2';
-import RevealObserver, { REVEAL_BOOT_SCRIPT } from '@/components/motion/reveal-observer';
+import RevealObserver from '@/components/motion/reveal-observer';
+import { REVEAL_BOOT_SCRIPT } from '@/components/motion/reveal-boot';
 import { spaceGrotesk, ibmPlexMono, nippo } from '@/lib/fonts';
 import { SITE_URL } from '@/lib/site';
 
