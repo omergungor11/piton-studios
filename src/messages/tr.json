@@ -5630,7 +5630,7 @@
     },
     "restaurant-qr-ordering": {
       "title": "Restoranlar için QR Menü ve Sipariş Sistemi",
-      "metaTitle": "Restoranlar için QR Menü ve Sipariş | Piton",
+      "metaTitle": "Restoranlar için QR Menü ve Dijital Sipariş Sistemi | Piton",
       "metaDescription": "Restoran ve kafeler için masadan QR ile menü görüntüleme, sipariş verme ve mutfak ekranına anlık düşen sipariş akışı olan özel yazılım geliştiriyoruz.",
       "intro": "QR menü ve sipariş sistemi, müşterinin masadan telefonuyla taradığı kodla menüyü görüp siparişini doğrudan verdiği, siparişin de anında mutfak ekranına düştüğü bir akıştır. Bugün bu tam akışı teslim ettiğimiz bir restoran projemiz yok; Boon Fresh'te kurduğumuz sipariş yönetimini ve Ambalaj Cini'nin gerçek zamanlı bildirim altyapısını restoran iş akışına uyarlayarak kuruyoruz.",
       "bullets": {
