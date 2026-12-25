@@ -25,7 +25,7 @@ export const SITE = {
   /** Eski marka adi (2026-10'a kadar). Domain ayni kaldigi icin JSON-LD'de alternateName olarak kalir. */
   formerName: 'Piton Studios',
   email: 'hi@pitonstudios.com',
-  logo: `${SITE_URL}/logo-512.png`,
+  logo: `${SITE_URL}/piton-logo-512.png`,
   social: [
     'https://instagram.com/pitonstudios',
     'https://www.linkedin.com/company/piton-studios',
