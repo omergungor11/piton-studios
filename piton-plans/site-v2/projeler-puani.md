@@ -1,6 +1,6 @@
 # Projeler sayfasının Google puanı (TASK-152)
 
-**Tarih:** 2026-12-25 · **Durum:** `site-v2` dalında, canlıya alınmadı
+**Tarih:** 2026-12-25 · **Durum:** canlıda (2026-12-25, 78c4e18)
 
 Google mobil puanı 74–85 arasında oynuyordu; Hizmetler 95–100.
 
@@ -26,3 +26,10 @@ Google mobil puanı 74–85 arasında oynuyordu; Hizmetler 95–100.
 
 Galeri görünüşü, üzerine gelme ve sürükleme aynı; kaydırma 60 fps. Projeler'de perde 4G'de ~0,15 sn geç açılıyor (görseller önce iniyor).
 Yerel Lighthouse puanı bu sayfada çok oynak (aynı sürüm 22–54), karar için kullanılmadı; puan yayından sonra Google'dan ölçülür.
+
+## Canlı doğrulama (2026-12-25)
+
+- Google mobil puanı, Projeler: 97 / 99 / 99 / 97 / 98 (önce 74–85); ana içerik 1,6–2,2 sn (önce 3,5–4,4).
+- Anasayfa 93 / 93 / 93, Hizmetler 98, Fiyatlar 95.
+- #418: Projeler 0/15, anasayfa 0/15. Kaydırma 60 fps, konsol hatası yok.
+- Perde 4,5–4,7 sn ölçüldü; önceki günle bağlantı koşulları farklı olduğu için karşılaştırılmadı.
