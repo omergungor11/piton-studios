@@ -5205,7 +5205,7 @@
     },
     "hotel-booking-website": {
       "title": "Otel Web Sitesi ve Rezervasyon",
-      "metaTitle": "Otel Web Sitesi ve Rezervasyon | Piton",
+      "metaTitle": "Otel Web Sitesi ve Online Rezervasyon Sistemi | Piton",
       "metaDescription": "Oteller için fotoğraf galerisi odaklı, özel kodlanmış rezervasyon akışlı ve çok dilli web siteleri tasarlıyoruz. Örnek: Sammys Hotel butik otel sitesi.",
       "intro": "Otel web sitesi, misafirin kararını fotoğraflara ve rezervasyonun kolaylığına bakarak verdiği bir vitrindir. Sammys Hotel için hazır eklenti yerine otelin iş akışına özel kodlanmış bir rezervasyon sistemi kurduk: oda seçimi, tarih ve talep akışı markaya özel tasarımla bütünleşik. Aynı yaklaşımı her ölçekteki konaklama işletmesine uyarlıyoruz.",
       "bullets": {
@@ -5663,7 +5663,7 @@
         "2": "Güzergah görünümü — şoför, müşteri konumu ve rota bilgisini uygulamadan görür, ayrı bir harita uygulamasına geçmez.",
         "3": "Durum güncelleme — yolda, müşteride, tamamlandı gibi durumlar tek dokunuşla işlenir, merkez anlık görür.",
         "4": "PWA veya native karar süreci — kamera/Bluetooth gibi donanım erişimi gerekmiyorsa PWA daha hızlı ve ucuz bir yol olabilir.",
-        "5": "Merkez paneliyle entegrasyon — şoför uygulaması, beş projede kurduğumuz rezervasyon akışının devamı olarak tasarlanır, ayrı bir sistem değil."
+        "5": "Merkez paneliyle entegrasyon — şoför uygulaması, dört projede kurduğumuz rezervasyon akışının devamı olarak tasarlanır, ayrı bir sistem değil."
       },
       "painTitle": "Transfer firmalarının şoför koordinasyonunda kaybettiği yerler",
       "painPoints": {
