@@ -57,6 +57,7 @@ const INTRO =
   'Web tasarimi ve gelistirme, ozel web uygulamalari ve yazilim (ERP/CRM dahil), e-ticaret, mobil/PWA, SEO ve GEO, ' +
   'Google Ads, yapay zeka entegrasyonu, is sureci otomasyonu ve bulut altyapisi hizmetleri verir. ' +
   'Kullanilan ana teknolojiler: Next.js, React, TypeScript, Node.js, Vercel. ' +
+  `Kurucusu ${SITE.founder}; teklif, tasarim ve kod ayni kiside, buyuk islerde Saiber ile ortak calisilir. ` +
   'Site tr, en ve ru dillerinde yayindadir.';
 
 /** Turkce bilmeyen model ve kullanicilar icin ayni ozetin Ingilizcesi. */
@@ -64,6 +65,7 @@ const INTRO_EN =
   'Piton (formerly Piton Studios) is an independent digital studio founded in 2021 and based in Eskisehir, Turkey. ' +
   'It works remotely (in-person meetings possible in Turkey and North Cyprus), mainly for businesses in North Cyprus (TRNC) and Turkey, building websites, ' +
   'e-commerce stores, custom web applications and software (including ERP/CRM), automation and AI integrations. ' +
+  `Founded by ${SITE.founder}, who scopes, designs and builds each project; larger projects are delivered together with partner Saiber. ` +
   'English pages: ';
 
 export async function GET() {

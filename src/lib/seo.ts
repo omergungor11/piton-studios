@@ -147,6 +147,13 @@ export function organizationJsonLd(): JsonLdObject {
     description:
       'Independent digital studio founded in 2021 and based in Eskişehir, Turkey. Builds websites, e-commerce stores, custom web applications and automation for businesses in North Cyprus (TRNC) and Turkey. Works remotely, with in-person meetings available in Turkey and North Cyprus.',
     foundingDate: '2021',
+    // Anasayfadaki "Muhatabiniz" bolumuyle ayni bilgi: teklif, tasarim ve kod ayni kiside.
+    founder: {
+      '@type': 'Person',
+      name: SITE.founder,
+      jobTitle: 'Founder, designer and developer',
+      worksFor: { '@id': `${SITE_URL}/#organization` },
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Eskişehir',
