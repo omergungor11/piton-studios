@@ -25,6 +25,8 @@ export const SITE = {
   /** Eski marka adi (2026-10'a kadar). Domain ayni kaldigi icin JSON-LD'de alternateName olarak kalir. */
   formerName: 'Piton Studios',
   email: 'hi@pitonstudios.com',
+  /** Anasayfadaki "Muhatabiniz" bolumunde ve Hakkimizda'da yazan kurucu; JSON-LD ve llms.txt buradan okur. */
+  founder: 'Ömer Faruk Güngör',
   logo: `${SITE_URL}/piton-logo-512.png`,
   social: [
     'https://instagram.com/pitonstudios',
