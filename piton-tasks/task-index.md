@@ -282,3 +282,4 @@
 | TASK-152 | Projeler sayfası Google puanı: ilk galeri görselleri HTML'de, kareler baştan yerinde (kayma yok), React #418 baştan çizme hatası bütün sayfalarda giderildi (`piton-plans/site-v2/projeler-puani.md`) | M | COMPLETED |
 | TASK-153 | SEO: Anasayfa Google başlığı ve açıklaması hizmetleri ve bölgeyi söylüyor (3 dil); eski başlık "Piton — Dijital Stüdyo" hiçbir hizmet kelimesi taşımıyordu | XS | IN_REVIEW |
 | TASK-154 | GEO: llms.txt'e vaka çalışmaları (projeler tablosunda görünenler) ve İngilizce bölüm (hizmet, bölge, vaka, SSS adresleri) eklendi | XS | COMPLETED |
+| TASK-156 | SEO: Otel sitesi çözüm sayfası Google başlığı "online rezervasyon" aramasına göre (3 dil); transfer proje sayısı ru/tr metinlerinde 5 → 4 düzeltildi | XS | IN_REVIEW |
