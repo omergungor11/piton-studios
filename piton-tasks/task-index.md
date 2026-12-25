@@ -282,4 +282,4 @@
 | TASK-152 | Projeler sayfası Google puanı: ilk galeri görselleri HTML'de, kareler baştan yerinde (kayma yok), React #418 baştan çizme hatası bütün sayfalarda giderildi (`piton-plans/site-v2/projeler-puani.md`) | M | COMPLETED |
 | TASK-153 | SEO: Anasayfa Google başlığı ve açıklaması hizmetleri ve bölgeyi söylüyor (3 dil); eski başlık "Piton — Dijital Stüdyo" hiçbir hizmet kelimesi taşımıyordu | XS | IN_REVIEW |
 | TASK-154 | GEO: llms.txt'e vaka çalışmaları (projeler tablosunda görünenler) ve İngilizce bölüm (hizmet, bölge, vaka, SSS adresleri) eklendi | XS | COMPLETED |
-| TASK-155 | SEO: anasayfa ve Google açıklaması Kıbrıs hizmet bölgesiyle (Lefkoşa, Girne), merkez iddiası yok: "Lefkoşa merkezli" yanlıştı, "Eskişehir merkezli" oradaki PİTON Technology ile karışıyordu; site ikonu sabit adreste, logo yeni dosya adıyla | S | COMPLETED |
+| TASK-155 | SEO: anasayfa ve Google açıklaması hizmet bölgesiyle (Kıbrıs ve Türkiye; Lefkoşa, Girne, İstanbul, uzaktan her yer), merkez iddiası yok: "Lefkoşa merkezli" yanlıştı, "Eskişehir merkezli" oradaki PİTON Technology ile karışıyordu; site ikonu sabit adreste, logo yeni dosya adıyla | S | COMPLETED |
