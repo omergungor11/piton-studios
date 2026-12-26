@@ -287,3 +287,4 @@
 | TASK-156 | SEO: Otel sitesi çözüm sayfası Google başlığı "online rezervasyon" aramasına göre (3 dil); transfer proje sayısı ru/tr metinlerinde 5 → 4 düzeltildi | XS | COMPLETED |
 | TASK-159 | SEO: QR menü çözüm sayfası Google başlığı "электронное меню" / dijital menü aramasına göre (3 dil); TASK-153 durumu COMPLETED | XS | IN_REVIEW |
 | TASK-158 | GEO: llms.txt'e Rusça bölüm (hizmet, bölge, vaka, SSS adresleri); EN ve RU bölümü tek fonksiyondan üretilir | XS | COMPLETED |
+| TASK-160 | GEO: Proje sayfası CreativeWork JSON-LD: dil, vaka sonucu (abstract), Saiber ortaklığı (contributor); konseptlerde müşteri yazılmaz, "Concept project" türü | XS | COMPLETED |
