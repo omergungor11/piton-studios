@@ -185,3 +185,61 @@ html[data-hv2-quick] .hv2 .loading-screen__logo-container {
 .hv2.menu-mode .header__nav--active .header__nav-item:nth-child(9) .header__nav-link {
   transition-delay: calc(1.13s * var(--menu-pace)), 0s, 0s;
 }
+
+/* Hizmet bölgesi satırı: "Hakkımızda" paragrafının altında, aynı sütunda. */
+.hv2 .about__region {
+  grid-column: 2;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+.hv2 .about__region a {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+@media (hover: hover) {
+  .hv2 .about__region a:hover {
+    opacity: 0.6;
+  }
+}
+@media screen and (max-width: 899px) {
+  .hv2 .about__region {
+    grid-column: 1;
+  }
+}
+
+/* Proje kartında vaka sayfası linkinin yanında canlı site linki. */
+.hv2 .product-panel__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2rem;
+}
+.hv2 .product-panel .product-panel__site {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* Google sayfayı yaklaşık 12.000 px yüksek bir pencerede çizer: ekran boyuna bağlı ilk ekran o kadar uzuyor, yazı en alta
+   düşüyor ve görüntü siyah çıkıyordu. Eşik hiçbir gerçek ekranın ulaşmadığı bir yükseklik; normal pencerede etkisiz. */
+@media (min-height: 4000px) {
+  .hv2.hv2 :is(.hero, .studio-hero, .studio-description__content, .founder__pin, .about-steps__pin) {
+    height: 900px;
+  }
+  .hv2.hv2 :is(.about__pin, .footer__content, .persona, .home-about--direct, .inner-landing-open, .inner-service-open) {
+    min-height: 900px;
+  }
+  .hv2.hv2 :is(.studio-description, .founder__stage) {
+    height: 1500px;
+  }
+  .hv2.hv2 .home-about:not(.home-about--direct) {
+    min-height: 1500px;
+  }
+  .hv2.hv2 .pre-footer-spacer {
+    min-height: 400px;
+  }
+}

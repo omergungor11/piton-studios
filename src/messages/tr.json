@@ -6014,7 +6014,6 @@
       "toTop": "Başa dön"
     },
     "hero": {
-      "h1": "Piton: Kıbrıs ve Türkiye'deki işletmeler için dijital stüdyo. Lefkoşa, Girne, İstanbul ve dünyanın her yerindeki işletmelerle uzaktan çalışıyoruz. Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz. Web, mobil, e-ticaret, AI entegrasyonu ve SEO.",
       "location": "Yeni müşterilere %20 indirim",
       "title": "İşletmeler için web sitesi, uygulama ve yapay zekâ.",
       "insight": "açılış",
@@ -6029,7 +6028,8 @@
       "label": "Hakkımızda",
       "line1": "Tasarımı çizen ekip,",
       "line2": "kodu da yazan ekip.",
-      "copy": "Projenizin her adımında yanınızdayız: fikirden yayına, tasarımdan koda kadar. Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz. Startup’tan kurumsal markaya her ölçekte; hız, kalite ve ölçülebilir iş değeriyle."
+      "copy": "Projenizin her adımında yanınızdayız: fikirden yayına, tasarımdan koda kadar. Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz. Startup’tan kurumsal markaya her ölçekte; hız, kalite ve ölçülebilir iş değeriyle.",
+      "region": "<cyprus>Kıbrıs</cyprus> ve Türkiye’deki işletmelere hizmet veriyoruz: <nicosia>Lefkoşa</nicosia>, Girne, <istanbul>İstanbul</istanbul> ve uzaktan her yer."
     },
     "services": {
       "label": "Hizmetler",
@@ -6039,7 +6039,7 @@
       "h3": "tek ekip.",
       "intro": "Piton’un {count} hizmetinden öne çıkan beşi. Web sitesi, uygulama, e-ticaret ya da yapay zekâ: ihtiyacınızı birlikte netleştirelim.",
       "price": "Fiyat bandı",
-      "detail": "Hizmeti inceleyin",
+      "detail": "{service} hizmetini inceleyin",
       "all": "Tüm hizmetler"
     },
     "products": {
@@ -6052,7 +6052,7 @@
         "horizonte": "Gayrimenkul · Konsept · {year}"
       },
       "link": {
-        "contact": "Benzer bir proje konuşalım",
+        "project": "Projeyi inceleyin",
         "site": "Siteyi inceleyin"
       }
     },
@@ -6104,7 +6104,7 @@
       "label": "Projeler",
       "insight": "Projeler",
       "unit": "proje",
-      "statement": "Portfolyomuzda {projects} proje var; bir kısmı konsept çalışmamız. {services} hizmet, {sectors} sektör, {languages} dilde yayın: Türkçe, İngilizce ve Rusça.",
+      "statement": "Portfolyomuzda {projects} proje var; bir kısmı konsept çalışmamız, {listed} tanesi Projeler sayfasında. {services} hizmet, {sectors} sektör, {languages} dilde yayın: Türkçe, İngilizce ve Rusça.",
       "all": "Tüm projeler"
     },
     "footer": {

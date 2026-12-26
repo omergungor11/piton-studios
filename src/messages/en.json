@@ -6041,7 +6041,6 @@
       "toTop": "Back to top"
     },
     "hero": {
-      "h1": "Piton: a digital studio for businesses in North Cyprus and Türkiye. We work remotely with clients in Nicosia, Kyrenia, Istanbul and worldwide. We grow your brand with digital solutions, automation and AI. Web, mobile, e-commerce, AI integration and SEO.",
       "location": "20% off for new clients",
       "title": "Websites, apps and AI for businesses.",
       "insight": "opening",
@@ -6056,7 +6055,8 @@
       "label": "About us",
       "line1": "The team that draws the design,",
       "line2": "also writes the code.",
-      "copy": "We are with you at every step of your project: from idea to launch, from design to code. We are an independent studio that brings design, code and AI under one roof. From startups to established brands, at any scale; with speed, quality and measurable business value."
+      "copy": "We are with you at every step of your project: from idea to launch, from design to code. We are an independent studio that brings design, code and AI under one roof. From startups to established brands, at any scale; with speed, quality and measurable business value.",
+      "region": "We serve businesses in <cyprus>North Cyprus</cyprus> and Türkiye: <nicosia>Nicosia</nicosia>, Kyrenia, <istanbul>Istanbul</istanbul> and, remotely, anywhere else."
     },
     "services": {
       "label": "Services",
@@ -6066,7 +6066,7 @@
       "h3": "one team.",
       "intro": "Five highlights from Piton’s {count} services. A website, an app, e-commerce or AI: let’s define what you need together.",
       "price": "Price range",
-      "detail": "View the service",
+      "detail": "View {service}",
       "all": "All services"
     },
     "products": {
@@ -6079,7 +6079,7 @@
         "horizonte": "Real Estate · Concept · {year}"
       },
       "link": {
-        "contact": "Let’s talk about a similar project",
+        "project": "View the project",
         "site": "Visit the site"
       }
     },
@@ -6131,7 +6131,7 @@
       "label": "Projects",
       "insight": "Projects",
       "unit": "projects",
-      "statement": "Our portfolio has {projects} projects; some of them are our own concept work. {services} services, {sectors} sectors, published in {languages} languages: Turkish, English and Russian.",
+      "statement": "Our portfolio has {projects} projects; some of them are our own concept work, and {listed} are on the Projects page. {services} services, {sectors} sectors, published in {languages} languages: Turkish, English and Russian.",
       "all": "All projects"
     },
     "footer": {
