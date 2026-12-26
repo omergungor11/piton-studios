@@ -31,6 +31,7 @@
  */
 /* eslint-disable */
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
+import { hasAcceleratedWebGL } from "@/components/home-v2/runtime/core/webgl";
 import { onDomAdded, matchingWithin, onWindowLoad } from "@/components/home-v2/runtime/core/dom";
 import { AwkInsights } from "@/components/home-v2/runtime/chrome/insights";
 
@@ -50,7 +51,8 @@ export class AwkAccessibilityWidget {
       underline: !1,
       focus: !1,
       standardCursor: !1,
-      reduceMotion: !1,
+      // Yazılımla çizen tarayıcıda (Google'ın taraması dahil) kareler seyrek gelir, giriş yarıda siyah kalır: hareketsiz açılır.
+      reduceMotion: !hasAcceleratedWebGL(),
       pause3d: !1,
       shortcuts: !0,
     }),

@@ -38,6 +38,8 @@ export function playIntro(loadingScreen?: HTMLElement | null): Promise<unknown> 
   restartBackgroundReveal();
   AwkWordmark.getInstance().play();
   if (reduced) {
+    // Hareketsiz kipte animasyon yok ama başlığı görünür yapan da bu çağrı.
+    playHeroArrive();
     removeScreen();
     clearIntroPending();
     return Promise.resolve();

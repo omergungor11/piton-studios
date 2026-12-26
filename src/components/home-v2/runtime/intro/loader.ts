@@ -547,7 +547,8 @@ export class AwkPreloader {
     if (early) this.liveAt = early.startedAt;
     this.screen = this.loadingScreen ? createLoadingScreen(this.loadingScreen, early) : null;
     // Site içi geçiş: bekleme süresi ve sayaç yok (chrome.tsx LoadingScreen'deki betik işaretler).
-    this.quick = "hv2Quick" in document.documentElement.dataset;
+    // Yazılımla çizen tarayıcıda da beklenmez: Google görüntüyü perde açılmadan çekiyordu.
+    this.quick = "hv2Quick" in document.documentElement.dataset || !hasAcceleratedWebGL();
     if (this.quick && this.screen) this.screen.minDuration = 0;
     this.isThreeJSPage = false;
     AwkPreloader.#instance = this;
