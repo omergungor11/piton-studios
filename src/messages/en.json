@@ -5657,7 +5657,7 @@
     },
     "restaurant-qr-ordering": {
       "title": "QR Menu & Ordering for Restaurants",
-      "metaTitle": "QR Menu & Ordering for Restaurants | Piton",
+      "metaTitle": "Digital QR Menu & Ordering System for Restaurants | Piton",
       "metaDescription": "We build custom software for restaurants and cafes: table-side QR menu, direct ordering, and orders that land instantly on a kitchen screen — no paper tickets.",
       "intro": "A QR menu and ordering system lets a customer scan a code at their table, browse the menu, and place an order that lands instantly on a kitchen screen. We haven't delivered this exact flow for a restaurant yet; we adapt the order management from Boon Fresh and the real-time notification infrastructure from Ambalaj Cini to a restaurant's workflow.",
       "bullets": {
