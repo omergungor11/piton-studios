@@ -28,6 +28,9 @@ type Entry = MetadataRoute.Sitemap[number];
  */
 type LastModified = Date | ((locale: Locale) => Date | undefined);
 
+/** Anasayfa metninin ya da bölümlerinin son değiştiği gün; içerik değişince elle güncellenir. */
+const HOME_UPDATED = new Date('2026-12-25');
+
 /** Bir yazinin son degistigi gun: varsa `updated`, yoksa `date`. */
 function postModified(post: PostMeta): Date {
   return new Date(post.updated ?? post.date);
@@ -77,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const legalUpdated = new Date(LEGAL.updated);
 
   const all: Entry[] = [
-    ...entries('/', { changeFrequency: 'weekly', priority: 1 }),
+    ...entries('/', { changeFrequency: 'weekly', priority: 1, lastModified: HOME_UPDATED }),
     ...entries('/projects', { changeFrequency: 'weekly', priority: 0.9 }),
     ...entries('/services', { changeFrequency: 'monthly', priority: 0.9 }),
     ...entries('/concepts', { changeFrequency: 'monthly', priority: 0.6 }),

@@ -409,6 +409,12 @@
   .hv2 .service__more {
     justify-self: start;
   }
+  /* Hizmet adı uzunsa (Rusça) ikinci satıra iner, ekrandan taşmaz. Çift sınıf: .btn-glass:hover kuralını geçmek için. */
+  .hv2 .service__more.service__more.btn-white.btn-glass {
+    max-width: 100%;
+    padding-block: 0.5rem;
+    white-space: normal;
+  }
   .hv2 .river__box {
     height: 46vh;
     margin-top: 0;

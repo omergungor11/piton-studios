@@ -285,5 +285,7 @@
 | TASK-155 | SEO: anasayfa ve Google açıklaması hizmet bölgesiyle (Kıbrıs ve Türkiye; Lefkoşa, Girne, İstanbul, uzaktan her yer), merkez iddiası yok: "Lefkoşa merkezli" yanlıştı, "Eskişehir merkezli" oradaki PİTON Technology ile karışıyordu; site ikonu sabit adreste, logo yeni dosya adıyla | S | COMPLETED |
 | TASK-157 | GEO: Organization JSON-LD'ye kurucu (founder, Person) ve llms.txt özetine kurucu ve Saiber ortaklığı; bilgi anasayfadaki Muhatabınız bölümüyle aynı | XS | COMPLETED |
 | TASK-156 | SEO: Otel sitesi çözüm sayfası Google başlığı "online rezervasyon" aramasına göre (3 dil); transfer proje sayısı ru/tr metinlerinde 5 → 4 düzeltildi | XS | COMPLETED |
+| TASK-160 | SEO: anasayfa denetiminin ilk paketi: Google'ın siyah ekran görüntüsü (çok yüksek pencere), görünen başlık h1, hizmet bölgesi satırı ve bölge linkleri, proje kartlarından vaka sayfalarına link, hizmet adını söyleyen linkler, 42/69 proje açıklaması, sitemap tarihi, telefon JSON-LD | S | IN_REVIEW |
 | TASK-159 | SEO: QR menü çözüm sayfası Google başlığı "электронное меню" / dijital menü aramasına göre (3 dil); TASK-153 durumu COMPLETED | XS | IN_REVIEW |
-| TASK-161 | SEO: 19 sektör sayfasının Google başlığı "Dijital Çözümler" yerine aranan ifadeyle (web sitesi, yazılım, rezervasyon; 3 dil); ru QR menü açıklaması 160 karaktere | S | IN_REVIEW |
+| TASK-158 | GEO: llms.txt'e Rusça bölüm (hizmet, bölge, vaka, SSS adresleri); EN ve RU bölümü tek fonksiyondan üretilir | XS | COMPLETED |
+| TASK-161 | SEO: 19 sektör sayfasının Google başlığı "Dijital Çözümler" yerine aranan ifadeyle (web sitesi, yazılım, rezervasyon; 3 dil); ru QR menü açıklaması 160 karaktere | S | COMPLETED |

@@ -10,6 +10,7 @@
  */
 import trMessages from '@/messages/tr.json';
 import enMessages from '@/messages/en.json';
+import ruMessages from '@/messages/ru.json';
 import { SERVICES, WORKS } from '@/lib/data';
 import { SECTORS } from '@/lib/sectors';
 import { SOLUTIONS } from '@/lib/solutions';
@@ -33,7 +34,6 @@ type LlmsMessages = {
   works?: Record<string, { title?: string; summary?: string; caseStudy?: unknown } | undefined>;
 };
 const MESSAGES = trMessages as unknown as LlmsMessages;
-const EN_MESSAGES = enMessages as unknown as LlmsMessages;
 
 /**
  * Vaka calismasi olan ve projeler tablosunda gorunen isler. Tablodan bilincli
@@ -59,6 +59,41 @@ const INTRO =
   'Kullanilan ana teknolojiler: Next.js, React, TypeScript, Node.js, Vercel. ' +
   `Kurucusu ${SITE.founder}; teklif, tasarim ve kod ayni kiside, buyuk islerde Saiber ile ortak calisilir. ` +
   'Site tr, en ve ru dillerinde yayindadir.';
+
+const LOCALE_LABELS = {
+  en: { heading: 'English', services: 'Services', locations: 'Locations', cases: 'Case studies', faq: 'FAQ', concept: 'concept' },
+  ru: { heading: 'Русский', services: 'Услуги', locations: 'Регионы', cases: 'Кейсы', faq: 'Вопросы и ответы', concept: 'концепт' },
+} as const;
+
+/** Bir dilin hizmet, bolge, vaka ve SSS adresleri; metinler o dilin messages dosyasindan. */
+function localeSection(
+  locale: Locale,
+  raw: Parameters<typeof readFaqEntries>[0],
+  labels: (typeof LOCALE_LABELS)[keyof typeof LOCALE_LABELS],
+): string[] {
+  const messages = raw as unknown as LlmsMessages;
+  const faqEntries = new Map(readFaqEntries(raw).map((entry) => [entry.id, entry]));
+  const out: string[] = [`## ${labels.heading}`, '', `### ${labels.services}`, ''];
+  for (const service of SERVICES) {
+    const title = messages.servicesList?.[service.slug]?.title ?? service.title;
+    out.push(`- [${title}](${absoluteUrl(locale, { pathname: '/services/[slug]', params: { slug: service.slug } })})`);
+  }
+  out.push('', `### ${labels.locations}`, '');
+  for (const location of LOCATIONS) {
+    const title = messages.locationItems?.[location.slug]?.title ?? location.slug;
+    out.push(`- [${title}](${absoluteUrl(locale, { pathname: '/locations/[slug]', params: { slug: location.slug } })})`);
+  }
+  out.push('', `### ${labels.cases}`, '');
+  out.push(...caseStudyLines(locale, messages, labels.concept));
+  const faqUrl = absoluteUrl(locale, '/faq');
+  out.push('', `### ${labels.faq} (${faqUrl})`, '');
+  for (const item of FAQ_ITEMS) {
+    const entry = faqEntries.get(item.id);
+    if (entry) out.push(`- [${entry.q}](${faqUrl}#faq-${item.id})`);
+  }
+  out.push('');
+  return out;
+}
 
 /** Turkce bilmeyen model ve kullanicilar icin ayni ozetin Ingilizcesi. */
 const INTRO_EN =
@@ -145,36 +180,10 @@ export async function GET() {
   }
   lines.push('');
 
-  // Ingilizce sorgular ("web design North Cyprus") icin ayni haritanin EN adresleri.
-  const enEntries = new Map(readFaqEntries(enMessages).map((entry) => [entry.id, entry]));
-  lines.push('## English');
-  lines.push('');
-  lines.push('### Services');
-  lines.push('');
-  for (const service of SERVICES) {
-    const title = EN_MESSAGES.servicesList?.[service.slug]?.title ?? service.title;
-    lines.push(`- [${title}](${absoluteUrl('en', { pathname: '/services/[slug]', params: { slug: service.slug } })})`);
-  }
-  lines.push('');
-  lines.push('### Locations');
-  lines.push('');
-  for (const location of LOCATIONS) {
-    const title = EN_MESSAGES.locationItems?.[location.slug]?.title ?? location.slug;
-    lines.push(`- [${title}](${absoluteUrl('en', { pathname: '/locations/[slug]', params: { slug: location.slug } })})`);
-  }
-  lines.push('');
-  lines.push('### Case studies');
-  lines.push('');
-  lines.push(...caseStudyLines('en', EN_MESSAGES, 'concept'));
-  lines.push('');
-  lines.push(`### FAQ (${absoluteUrl('en', '/faq')})`);
-  lines.push('');
-  for (const item of FAQ_ITEMS) {
-    const entry = enEntries.get(item.id);
-    if (!entry) continue;
-    lines.push(`- [${entry.q}](${absoluteUrl('en', '/faq')}#faq-${item.id})`);
-  }
-  lines.push('');
+  // Ingilizce ("web design North Cyprus") ve Rusca sorgular icin ayni haritanin yerel adresleri.
+  // KKTC'deki Rusca konusan isletmeler ayri bir kitle; Rusca sayfalar da yayinda.
+  lines.push(...localeSection('en', enMessages, LOCALE_LABELS.en));
+  lines.push(...localeSection('ru', ruMessages, LOCALE_LABELS.ru));
 
   lines.push('## Iletisim');
   lines.push('');

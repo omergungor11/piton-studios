@@ -1852,6 +1852,8 @@ function Dq() {
   resizeTimer = setTimeout(e, s ? 300 : 150);
 }
 function applyResize() {
+  // Sahne hiç kurulmadıysa (WebGL yok ya da yazılım render) ölçülecek tuval de yok.
+  if (!ce) return Mn.resize();
   try {
     (Mn.resize(),
       sameSize() || ce.setSize(zs.width, zs.height),
