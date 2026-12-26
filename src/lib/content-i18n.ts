@@ -25,6 +25,10 @@ export interface LocalizedProject {
   client?: string;
   tags: string[];
   image?: string;
+  /** Ortak calisilan stüdyo (ör. Saiber). */
+  collaborator?: string;
+  /** Vaka calismasinin sonuc paragrafi; yoksa undefined. */
+  outcome?: string;
 }
 
 export async function getLocalizedProject(
@@ -49,6 +53,8 @@ export async function getLocalizedProject(
     client: project.type === 'work' ? project.client : project.client,
     tags: project.tags,
     image: project.image,
+    collaborator: project.type === 'work' ? project.collaborator : undefined,
+    outcome: typeof translated?.caseStudy?.outcome === 'string' ? translated.caseStudy.outcome : undefined,
   };
 }
 
