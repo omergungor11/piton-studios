@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/config';
@@ -45,11 +45,10 @@ export async function Hero() {
   const t = await getTranslations('homeV2');
   return (
     <section className="hero hero--statement" id="hero" data-autoscroll-wait="" data-autoscroll-invite="" data-orb="" data-orb-range="2.8" data-orb-start="2.6" data-orb-lift="0.19" data-orb-project={ORB_WALL} data-autoscroll-exit="match" data-insight-name={t('hero.insight')} {...wa('default')}>
-      <h1 className="visually-hidden">{t('hero.h1')}</h1>
       <div className="hero__content">
         <span className="hero__location">{t('hero.location')}</span>
         <div className="hero__lead">
-          <p className="hero__title">{t('hero.title')}</p>
+          <h1 className="hero__title">{t('hero.title')}</h1>
           <div className="hero__actions">
             <a href={waLink(t('wa.default.message'))} className="btn-white btn-glass" target="_blank" rel="noopener">{t('hero.write')}</a>
             <button type="button" className="btn-white btn-glass btn-glass--quiet" data-tour-replay="">{t('hero.tour')}</button>
@@ -77,6 +76,11 @@ export async function StudioDescription() {
 
 export async function About() {
   const t = await getTranslations('homeV2.about');
+  const locale = (await getLocale()) as Locale;
+  const place = (slug: string) => {
+    const Place = (chunks: ReactNode) => <a href={getPathname({ locale, href: { pathname: '/locations/[slug]', params: { slug } } })}>{chunks}</a>;
+    return Place;
+  };
   const wa = await waProps();
   return (
     <section className="home-section home-about surface-white" data-surface-layer="silk" data-scroll-buffer="0.7" data-orb-reveal="" data-bend="0" id="about" data-insight-name={t('label')} data-autoscroll-stop="2.8" data-autoscroll-ease="steady" data-autoscroll-pace="0.8" data-scroll-next="" {...wa('about')}>
@@ -94,6 +98,10 @@ export async function About() {
           <div className="home-section__copy about__copy" data-reveal="none">
             <p data-autoscroll-stop="4" data-autoscroll-ease="linear">{t('copy')}</p>
           </div>
+          {/* `.about__copy` dışında: runtime oradaki paragrafı kelimelere böler, linkler kaybolur. */}
+          <p className="about__region" data-reveal="fade">
+            {t.rich('region', { cyprus: place('kktc'), nicosia: place('lefkosa'), istanbul: place('istanbul') })}
+          </p>
         </div>
       </div>
     </section>
@@ -162,7 +170,7 @@ export async function Services() {
                   <span>{t('price')}</span> {pricing(`${row.price}.price`)}
                 </p>
                 <a href={getPathname({ locale, href: { pathname: '/services/[slug]', params: { slug: row.slug } } })} className="btn-white btn-glass btn-glass--quiet service__more">
-                  {t('detail')}
+                  {t('detail', { service: list(`${row.slug}.title`) })}
                 </a>
               </div>
             </li>
@@ -179,10 +187,10 @@ export async function Services() {
 }
 
 /** Taslaktaki üç proje paneli. `scene`: runtime'daki showcase tuvali (visuals/product/showcase.ts) sahne adı. */
-const HOME_PRODUCTS: ReadonlyArray<{ slug: string; scene: string; id: string; status: string; link: string; stop: string; first?: boolean }> = [
-  { slug: 'nexos-investment', scene: 'nexos', id: 'nexos', status: 'nexos', link: 'contact', stop: '0.8', first: true },
-  { slug: 'ambalaj-cini', scene: 'ambalaj', id: 'ambalaj', status: 'ambalaj', link: 'site', stop: '3' },
-  { slug: 'horizonte', scene: 'horizonte', id: 'horizonte', status: 'horizonte', link: 'site', stop: '3' },
+const HOME_PRODUCTS: ReadonlyArray<{ slug: string; scene: string; id: string; status: string; stop: string; first?: boolean }> = [
+  { slug: 'nexos-investment', scene: 'nexos', id: 'nexos', status: 'nexos', stop: '0.8', first: true },
+  { slug: 'ambalaj-cini', scene: 'ambalaj', id: 'ambalaj', status: 'ambalaj', stop: '3' },
+  { slug: 'horizonte', scene: 'horizonte', id: 'horizonte', status: 'horizonte', stop: '3' },
 ];
 
 export async function Products() {
@@ -207,30 +215,35 @@ export async function Products() {
           {HOME_PRODUCTS.map((product) => {
             const work = WORKS.find((w) => w.slug === product.slug);
             if (!work) return null;
-            const linkLabel = t(`link.${product.link}`);
-            const external = product.link !== 'contact' && work.url;
+            const linkLabel = t('link.project');
             return (
               <article key={product.id} aria-labelledby={`product-${product.id}-name`} className="product-panel surface-white" data-surface-layer="silk" data-bend="0.035" data-focus-stop="" data-insight="" data-autoscroll-stop={product.stop} data-autoscroll-hold="1" data-autoscroll-exit="match" {...wa('project', works(`${product.slug}.title`))}>
                 <div className="product-panel__head" data-bend-copy="">
                   <h3 className="product-panel__name" id={`product-${product.id}-name`}>{works(`${product.slug}.title`)}</h3>
-                  <span className="product-panel__status"><span lang="en">{t(`status.${product.status}`, { year: work.year })}</span></span>
+                  <span className="product-panel__status"><span>{t(`status.${product.status}`, { year: work.year })}</span></span>
                   <span className="product-panel__rule" aria-hidden="true"></span>
                 </div>
                 <div className="product-panel__body">
                   <div className="product-panel__info" data-bend-copy="">
                     <p id={`product-${product.id}-text`} className="product-panel__text">{works(`${product.slug}.summary`)}</p>
-                    <a
-                      href={external ? work.url : '#footer'}
-                      {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-                      id={`product-${product.id}-link`}
-                      className="text-link"
-                      data-reveal="triangles"
-                      data-triangle-button=""
-                      aria-describedby={`product-${product.id}-text`}
-                    >
-                      {linkLabel}{' '}
-                      {ARROW}
-                    </a>
+                    <div className="product-panel__links">
+                      <a
+                        href={projectHref(locale, product.slug)}
+                        id={`product-${product.id}-link`}
+                        className="text-link"
+                        data-reveal="triangles"
+                        data-triangle-button=""
+                        aria-describedby={`product-${product.id}-text`}
+                      >
+                        {linkLabel}{' '}
+                        {ARROW}
+                      </a>
+                      {work.url ? (
+                        <a href={work.url} target="_blank" rel="noopener" className="text-link product-panel__site" data-reveal="none" aria-describedby={`product-${product.id}-name`}>
+                          {t('link.site')}
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                   <canvas className="product-panel__media" data-follows-link={`product-${product.id}-link`} data-tooltip-title={linkLabel} data-visual="showcase" data-scene={product.scene} data-layout="banner" aria-hidden="true"></canvas>
                 </div>
@@ -338,7 +351,7 @@ export async function River() {
       <ProjectRiver items={items} />
       <div className="river__foot">
         <p className="river__statement" data-reveal="fade">
-          {t('statement', { projects: WORKS.length, services: SERVICES.length, sectors: SECTORS.length, languages: routing.locales.length })}
+          {t('statement', { projects: WORKS.length, listed: PROJECT_LIST_WORKS.length, services: SERVICES.length, sectors: SECTORS.length, languages: routing.locales.length })}
         </p>
         <a href={getPathname({ locale, href: '/projects' })} className="text-link" data-reveal="triangles" data-triangle-button="">
           {t('all')} {ARROW}

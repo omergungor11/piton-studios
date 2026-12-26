@@ -1,3 +1,4 @@
+import { PHONE_HREF } from '@/components/v2/contact';
 import type { Metadata } from 'next';
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
@@ -178,6 +179,7 @@ export function organizationJsonLd(): JsonLdObject {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
+      telephone: PHONE_HREF.replace('tel:', ''),
       email: SITE.email,
       availableLanguage: ['tr', 'en', 'ru'],
     },
