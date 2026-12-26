@@ -288,3 +288,4 @@
 | TASK-160 | SEO: anasayfa denetiminin ilk paketi: Google'ın siyah ekran görüntüsü (çok yüksek pencere), görünen başlık h1, hizmet bölgesi satırı ve bölge linkleri, proje kartlarından vaka sayfalarına link, hizmet adını söyleyen linkler, 42/69 proje açıklaması, sitemap tarihi, telefon JSON-LD | S | IN_REVIEW |
 | TASK-159 | SEO: QR menü çözüm sayfası Google başlığı "электронное меню" / dijital menü aramasına göre (3 dil); TASK-153 durumu COMPLETED | XS | IN_REVIEW |
 | TASK-158 | GEO: llms.txt'e Rusça bölüm (hizmet, bölge, vaka, SSS adresleri); EN ve RU bölümü tek fonksiyondan üretilir | XS | COMPLETED |
+| TASK-160 | GEO: Proje sayfası CreativeWork JSON-LD: dil, vaka sonucu (abstract), Saiber ortaklığı (contributor); konseptlerde müşteri yazılmaz, "Concept project" türü | XS | COMPLETED |

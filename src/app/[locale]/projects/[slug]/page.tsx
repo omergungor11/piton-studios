@@ -78,6 +78,9 @@ export default async function ProjectPage({ params }: Props) {
               year: localized.year,
               keywords: localized.tags,
               client: localized.client,
+              collaborator: localized.collaborator,
+              outcome: localized.outcome,
+              locale: locale as Locale,
             }),
             breadcrumbJsonLd([
               { name: "Piton", url: absoluteUrl(locale as Locale, "/") },
