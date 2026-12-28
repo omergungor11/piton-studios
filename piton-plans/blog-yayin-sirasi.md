@@ -18,11 +18,11 @@
 
 | Grup | Hedef | Yazılar | Durum |
 | --- | --- | --- | --- |
-| 1 | 31 Aralık 2026'dan önce | e-Arşiv, e-ticaret cezaları, yorum ve indirim kuralları, WhatsApp ücretleri, erişilebilirlik | PR açık |
-| 2 | Ocak 2027, ilk hafta | Meta konum ücreti, Google Ads AI Max, e-ihracat, Android doğrulama, KVKK | Bekliyor |
+| 1 | 31 Aralık 2026'dan önce | e-Arşiv, e-ticaret cezaları, yorum ve indirim kuralları, WhatsApp ücretleri, erişilebilirlik | Yayında |
+| 2 | Ocak 2027, ilk hafta | Meta konum ücreti, Google Ads AI Max, e-ihracat, Android doğrulama, KVKK | PR açık (28 Aralık 2026) |
 | 3 | Ocak 2027, ikinci hafta | Google yapay zekâ kontrolü, Search Console tıklamaları, robots.txt sinyali, yapay zekâ içeriği kuralları | Bekliyor |
 | 4 | Ocak 2027, üçüncü hafta | ChatGPT reklamları, alışveriş ajanları, AI Modu reklamları, Efsane Cuma dersleri, mobil uygulama trendleri | Bekliyor |
-| Tek | 24 Aralık 2026 | 2026'da arama davranışı (ömer'in isteğiyle sıra dışı) | PR açık |
+| Tek | 24 Aralık 2026 | 2026'da arama davranışı (ömer'in isteğiyle sıra dışı) | Yayında |
 | 5 | Ocak 2027 sonu | Yapay zekâ eylem planı, AB yapay zekâ yasası, soft navigation | Bekliyor |
 
 ## Elenenler
@@ -36,6 +36,11 @@
 Bu üçüne giden linkler, onları içeren yazılar yayınlanırken kaldırılır (`efsane-cuma`, `search-console-yapay-zeka-tiklamalari`).
 
 ## Grup 2
+
+Uygulandı (28 Aralık 2026). Kaynak kontrolü: Meta oranı Meta yardım sayfası (ikincil: Digital Applied) ve DHV kararı; AI Max
+%7 Google'ın DSA yazısı; Sackett analizi Ağustos 2025, perakende testleri ve Mantica verisi PPC Land 8 Kasım 2025;
+genelge madde 14/15, 18, 19; StatCounter dünya Kasım 2026 %72,06 (Avrupa güncel değil, grafikten çıkarıldı);
+1 milyon TL kararı Erdem & Erdem bülteni. Android yazısındaki mobil trendler linki, yazı yayında olmadığı için kaldırıldı.
 
 **meta-reklamlari-konum-ucreti-yapay-zeka-2026** (zorunlu düzeltme)
 - Türkiye oranı 31 Aralık 2026'ya kadar %5, 1 Ocak 2027'den itibaren %2,5

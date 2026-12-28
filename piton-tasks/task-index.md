@@ -290,3 +290,4 @@
 | TASK-158 | GEO: llms.txt'e Rusça bölüm (hizmet, bölge, vaka, SSS adresleri); EN ve RU bölümü tek fonksiyondan üretilir | XS | COMPLETED |
 | TASK-160 | GEO: Proje sayfası CreativeWork JSON-LD: dil, vaka sonucu (abstract), Saiber ortaklığı (contributor); konseptlerde müşteri yazılmaz, "Concept project" türü | XS | COMPLETED |
 | TASK-161 | SEO: 19 sektör sayfasının Google başlığı "Dijital Çözümler" yerine aranan ifadeyle (web sitesi, yazılım, rezervasyon; 3 dil); ru QR menü açıklaması 160 karaktere | S | COMPLETED |
+| TASK-162 | Blog: yayın grubu 2 (Meta konum ücreti, Google Ads AI Max, e-ihracat, Android doğrulama, KVKK), 3 dil; düzeltmeler kaynağından doğrulandı | M | IN_REVIEW |
