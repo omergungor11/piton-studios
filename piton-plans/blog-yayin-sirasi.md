@@ -22,6 +22,7 @@
 | 2 | Ocak 2027, ilk hafta | Meta konum ücreti, Google Ads AI Max, e-ihracat, Android doğrulama, KVKK | Bekliyor |
 | 3 | Ocak 2027, ikinci hafta | Google yapay zekâ kontrolü, Search Console tıklamaları, robots.txt sinyali, yapay zekâ içeriği kuralları | Bekliyor |
 | 4 | Ocak 2027, üçüncü hafta | ChatGPT reklamları, alışveriş ajanları, AI Modu reklamları, Efsane Cuma dersleri, mobil uygulama trendleri | Bekliyor |
+| Tek | 24 Aralık 2026 | 2026'da arama davranışı (ömer'in isteğiyle sıra dışı) | PR açık |
 | 5 | Ocak 2027 sonu | Yapay zekâ eylem planı, AB yapay zekâ yasası, soft navigation | Bekliyor |
 
 ## Elenenler

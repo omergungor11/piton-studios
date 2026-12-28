@@ -65,10 +65,12 @@ export default async function WorkPage({
   project,
   relatedSolutions = [],
   relatedLocations = [],
+  relatedSectors = [],
 }: {
   project: Project;
   relatedSolutions?: RelatedSolution[];
   relatedLocations?: RelatedSolution[];
+  relatedSectors?: RelatedSolution[];
 }) {
   const locale = (await getLocale()) as Locale;
   const [t, works, stories, detail, layersT, common, inner, home, wa] = await Promise.all([
@@ -294,7 +296,7 @@ export default async function WorkPage({
               <span lang={locale}>{t('tags')}</span>{` ${tags.join(' · ')}`}
             </p>
           ) : null}
-          {liveUrl || relatedSolutions.length || relatedLocations.length ? (
+          {liveUrl || relatedSolutions.length || relatedSectors.length || relatedLocations.length ? (
             <div className="inner-work-facts__links">
               {liveUrl ? (
                 <a href={liveUrl} className="text-link inner-work-facts__live" target="_blank" rel="noopener noreferrer">
@@ -308,6 +310,20 @@ export default async function WorkPage({
                     {relatedSolutions.map((s) => (
                       <li key={s.slug}>
                         <a href={getPathname({ locale, href: { pathname: '/solutions/[slug]', params: { slug: s.slug } } })} className="text-link">
+                          {s.title} {ARROW}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
+              {relatedSectors.length ? (
+                <nav className="inner-work-facts__related" aria-label={common('relatedSectors')}>
+                  <p>{common('relatedSectors')}</p>
+                  <ul>
+                    {relatedSectors.map((s) => (
+                      <li key={s.slug}>
+                        <a href={getPathname({ locale, href: { pathname: '/sectors/[slug]', params: { slug: s.slug } } })} className="text-link">
                           {s.title} {ARROW}
                         </a>
                       </li>

@@ -13,7 +13,6 @@
 /* eslint-disable */
 import { LinearFilter as OrbLinear, MirroredRepeatWrapping as OrbMirror, RepeatWrapping as OrbRepeat, Texture as OrbTexture } from "three";
 import { hv2Root } from "@/components/home-v2/runtime/core/root";
-import * as $8 from "three";
 import {
   Vector3 as B,
   Vector2 as be,
@@ -462,7 +461,7 @@ function cq() {
       (ce.toneMappingExposure = Nt.active.scene.toneMappingExposure ?? 1),
       (C0.value = Nt.active.enableBrightness ? Nt.active.effects.brightnessRange[0] : 1),
       (ce.domElement.style.filter = Nt.active.enableBlur ? `blur(${Nt.active.effects.blurRange[0]}px)` : ""),
-      (Dt = DH($8)),
+      (Dt = DH({ Vector2: be, Vector3: B })),
       (og = new ss()),
       (Ri = new ua(-1, 1, 1, -1, 0, 1)),
       og.add(
@@ -1853,6 +1852,8 @@ function Dq() {
   resizeTimer = setTimeout(e, s ? 300 : 150);
 }
 function applyResize() {
+  // Sahne hiç kurulmadıysa (WebGL yok ya da yazılım render) ölçülecek tuval de yok.
+  if (!ce) return Mn.resize();
   try {
     (Mn.resize(),
       sameSize() || ce.setSize(zs.width, zs.height),
@@ -1881,6 +1882,9 @@ function readPageSize(s) {
 /** `from`: Lenis olayıyla gelince Lenis'in kendisi. Elle çağıranlar sayfayı az önce kaydırmış olabilir, konum tazeden okunur. */
 function Ac(from) {
   var s, e;
+  // Sahne kurulmadıysa (WebGL yok ya da yazılım render) burada iş yok: `ce` olmadan `ce.domElement` okunur,
+  // kaydırmanın her adımında konsola hata düşerdi.
+  if (!ce) return;
   try {
     const live = !(isLowPower && from === Mn),
       page = readPageSize(live),

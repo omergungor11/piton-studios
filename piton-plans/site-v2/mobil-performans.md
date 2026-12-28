@@ -86,7 +86,7 @@ düğmelerde bulanıklık 10 → 5 px, hizmet satırı ve süzgeç düğmelerind
 - Tek tur yanıltır: aynı derleme bir dakika arayla 20,9 ve 32,9 ms verdi. Eski/yeni dönüşümlü koş, ortancaya bak.
 - Yeni proje görseli eklenince `python3 scripts/make-orb-tiles.py` çalıştır.
 - Gerçek iPhone'da sayısal ölçüm yok; son sürümü Ömer iPhone 11'de denedi ve onayladı (2026-12-23).
-- Açık konu (bu işten önce de vardı): ara sıra React hydration uyarısı #418; eski derlemede 24 yüklemede 6, yenide 2.
+- Çözüldü (TASK-152, `projeler-puani.md`): ara sıra React hydration uyarısı #418; eski derlemede 24 yüklemede 6, yenide 2.
 
 ## Native kaydırma (2026-12-22, iPhone 11 testinden sonra)
 

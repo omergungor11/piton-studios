@@ -7,6 +7,7 @@
 /* eslint-disable */
 import { CanvasTexture, CustomBlending, LinearFilter, Mesh, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry, ShaderMaterial, Vector2, Vector3, Vector4 } from "three";
 import { addPageObject, getBackground, getRenderer, placeAtRect, rectInCanvas } from "@/components/home-v2/runtime/gl/scene";
+import { hasAcceleratedWebGL } from "@/components/home-v2/runtime/core/webgl";
 import { BACKGROUND_UNIFORMS_GLSL, BACKGROUND_UNIFORM_NAMES, syncBackgroundUniforms } from "@/components/home-v2/runtime/gl/surface-shader";
 
 /** bundle `hV`: the own canvas's pixel-ratio cap */
@@ -300,6 +301,8 @@ ${portraitFragment()}`,
 export function createPortraitCanvas(s, e) {
   const t = document.createElement("canvas");
   ((t.className = "founder__canvas"), t.setAttribute("aria-hidden", "true"));
+  // Yazılım render'da shader'lı portre pahalıya gelir; çağıranın `null` yolu zaten var (bkz. core/webgl.ts).
+  if (!hasAcceleratedWebGL()) return null;
   const n = t.getContext("webgl", { antialias: !1, premultipliedAlpha: !1, alpha: !0 });
   if (!n) return null;
   let i;

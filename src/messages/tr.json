@@ -5,8 +5,8 @@
   },
   "pageMeta": {
     "home": {
-      "title": "Piton — Dijital Stüdyo",
-      "description": "Tasarım, kod & AI — tek çatı altında. Markanızı tasarlar, ürününüzü geliştirir, büyümenizi hızlandırırız."
+      "title": "Piton: Web Tasarım, E-Ticaret ve Yazılım Stüdyosu",
+      "description": "Kıbrıs ve Türkiye'deki işletmeler için web sitesi, e-ticaret, özel yazılım ve yapay zekâ otomasyonu. Lefkoşa, Girne, İstanbul ve her yere uzaktan."
     },
     "projects": {
       "title": "Web, Yazılım ve AI Projeleri",
@@ -609,6 +609,7 @@
     "terms": "Kullanım Koşulları",
     "relatedSolutions": "İlgili çözümler",
     "relatedLocations": "Bölge sayfası",
+    "relatedSectors": "İlgili sektörler",
     "menu": {
       "solutions": "Çözümler",
       "solutionNames": {
@@ -895,10 +896,10 @@
     },
     "ambalaj-cini": {
       "title": "Ambalaj Cini",
-      "summary": "E-ticaret + reklam yönetimi — Google Ads ve Meta kampanyalarıyla %30 büyüme.",
+      "summary": "E-ticaret + reklam yönetimi — Next.js ve PostgreSQL ile vitrin ve tam back-office, birlikte yönetilen Google Ads ve Meta kampanyaları.",
       "body": [
         "Bilecik merkezli Ambalaj Cini için Next.js/React tabanlı online satış platformunun geliştirme sürecini yönettik: ödeme entegrasyonu, ürün yönetimi ve sipariş akışı tek sistemde.",
-        "Geliştirmenin yanında Google Ads ve Facebook (Meta) reklam kampanyalarını kurgulayıp yönettik — dijital büyüme çalışmalarının sonucunda firma %30 büyüme elde etti. Reklam yönetimi hizmetimizin sonuç odaklı, somut kanıtı."
+        "Geliştirmenin yanında Google Ads ve Facebook (Meta) reklam kampanyalarını kurgulayıp yönettik. Platform; PayTR ödeme, DHL kargo entegrasyonu, stok, fatura ve muhasebeyi tek panelde toplayan, çok faktörlü kimlik doğrulama ve otomatik testlerle güvence altına alınmış kapsamlı bir sistem."
       ],
       "caseStudy": {
         "challenge": "Bilecik merkezli Ambalaj Cini, ambalaj ve temizlik ürünlerini online satabileceği, aynı zamanda sipariş, stok, kargo ve fatura süreçlerini tek yerden yönetebileceği bir platforma ihtiyaç duyuyordu. Var olan kurulum, büyüyen ürün kataloğunu ve artan sipariş hacmini karşılayacak esneklikte değildi; ödeme tahsilatı, kargo takibi ve iç operasyon (stok, muhasebe, CRM) ayrı ayrı yürütülüyordu. Firma, hem müşteri tarafında hızlı ve güvenli bir alışveriş deneyimi hem de arka planda tüm operasyonu tek panelden yürütebileceği bir back-office istiyordu.",
@@ -922,7 +923,7 @@
           "Playwright",
           "Vitest"
         ],
-        "outcome": "Ambalaj Cini artık katalog, sipariş, ödeme, kargo ve muhasebe süreçlerini tek bir sistemden, kendi ekibiyle uçtan uca yönetebiliyor. Kart ödemeleri ve kargo takibi otomatikleşti, admin erişimi çok faktörlü kimlik doğrulamayla güvence altına alındı, müşteri ve ekip bildirimleri anlık akıyor. Geliştirmenin yanında yürüttüğümüz Google Ads ve Meta reklam kampanyaları sonucunda firma %30 büyüme elde etti."
+        "outcome": "Ambalaj Cini artık katalog, sipariş, ödeme, kargo ve muhasebe süreçlerini tek bir sistemden, kendi ekibiyle uçtan uca yönetebiliyor. Kart ödemeleri ve kargo takibi otomatikleşti, admin erişimi çok faktörlü kimlik doğrulamayla güvence altına alındı, müşteri ve ekip bildirimleri anlık akıyor. Aynı ekip, platformla birlikte Google Ads ve Meta reklam kampanyalarını da yürütüyor; vitrin, back-office ve reklam tek elden ilerliyor."
       },
       "kind": "E-ticaret · Web"
     },
@@ -3178,8 +3179,8 @@
           "label": "Takip edilen metrikler"
         },
         {
-          "value": "%30",
-          "label": "Ambalaj Cini büyümesi (Google Ads + Meta ile)"
+          "value": "Google + Meta",
+          "label": "Ambalaj Cini'de birlikte yürütülen kanallar"
         }
       ],
       "faq": [
@@ -3556,7 +3557,7 @@
       "a": "E-ticaret projeleri tipik olarak 40.000-200.000 ₺ bandındadır. Bandın genişliği ürün sayısından değil entegrasyon sayısından gelir — muhasebe veya ERP bağlantısı olan, kargo ve pazaryeri entegre edilmiş bir mağaza, bunlara sahip olmayanın yaklaşık iki katı maliyetlidir.",
       "detail": [
         "Fiyatı yükselten kalemler: ödeme altyapısı entegrasyonu, kargo ve pazaryeri entegrasyonları, stok ve sipariş akışı otomasyonu, iade süreç yönetimi ve çok dilli ürün kataloğu.",
-        "Ambalaj Cini projesinde e-ticaret altyapısı ile reklam yönetimini birlikte yürüttük ve %30 büyüme elde ettik — kapsam ve sonuç detayları proje sayfasındaki case study'de anlatılıyor."
+        "Ambalaj Cini projesinde ödeme (PayTR), kargo (DHL), stok, fatura ve muhasebeyi kapsayan e-ticaret altyapısını reklam yönetimiyle birlikte yürüttük; kapsam ve kullanılan teknolojiler proje sayfasındaki case study'de anlatılıyor."
       ]
     },
     "ai-automation-cost": {
@@ -3875,7 +3876,7 @@
       "a": "Huniyi adım adım ölçerek başlıyoruz — ziyaretten sipariş tamamlamaya kadar her geçişte tam olarak nerede kayıp olduğunu buluyoruz, ardından etki ile efor oranına göre önceliklendirilmiş düzeltmeler uyguluyoruz. Deneyimimizde en yüksek getiriyi kargo bedelini erken göstermek, misafir alışverişini açmak ve mobil ödeme formunu kısaltmak sağlıyor.",
       "detail": [
         "Herhangi bir değişiklik yapmadan önce en az iki hafta taban ölçüm alıyoruz ve mobil ile masaüstünü mutlaka ayrı raporluyoruz; ortalama bir rakam mobildeki gerçek sorunu çoğu zaman gizler. Sızdıran bir huniye reklam bütçesi akıtmak kaybı büyütür, bu yüzden önce huni sonra trafik sırasını titizlikle izliyoruz.",
-        "Bu yaklaşımı Ambalaj Cini projesinde e-ticaret altyapısıyla Google Ads kampanyalarını birlikte ve eş zamanlı yürüterek uyguladık; firmanın elde ettiği %30 büyüme, huni tarafındaki iyileştirme ile reklam tarafının aynı anda ve koordineli biçimde çalışmasının doğrudan sonucuydu, tek başına ne biri ne diğeri yeterdi."
+        "Bu yaklaşımı Ambalaj Cini projesinde uyguladık: e-ticaret altyapısını ve Google Ads kampanyalarını aynı ekip, aynı anda ve koordineli biçimde yürüttü. Huni tarafındaki iyileştirme ile reklam tarafı birbirinden habersiz çalışmadı; sipariş ve ödeme akışındaki her değişiklik kampanya tarafında da hesaba katıldı."
       ],
       "list": [
         "Kargo bedelini fiyatın yanında göster",
@@ -4078,8 +4079,8 @@
     "subtitle": "Her kartın arkasında gerçek bir proje var — tıklayın, kendiniz inceleyin.",
     "results": {
       "ambalajCini": {
-        "highlight": "%30 büyüme",
-        "desc": "Ambalaj tedarikçisi için ödeme entegrasyonlu e-ticaret altyapısı; birlikte yürüttüğümüz Google Ads ve Meta kampanyalarıyla firma %30 büyüdü."
+        "highlight": "Vitrin + back-office + reklam",
+        "desc": "Ambalaj tedarikçisi için PayTR ödeme ve DHL kargo entegrasyonlu e-ticaret altyapısı ve tam back-office; Google Ads ve Meta kampanyalarını da birlikte yürütüyoruz."
       },
       "nexos": {
         "highlight": "Uçtan uca özel sistem",
@@ -4334,7 +4335,7 @@
     "finance": {
       "short": "Finans",
       "title": "Finans Sektörüne Dijital Çözümler",
-      "metaTitle": "Finans Sektörüne Dijital Çözümler | Piton",
+      "metaTitle": "Finans Şirketleri için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Döviz büroları, kripto merkezleri ve finans şirketleri için canlı veri entegrasyonlu siteler, ödeme takip otomasyonu ve veri raporlama — uçtan uca çözümler.",
       "intro": "Finans sektöründe dijital ihtiyaç güven ve güncellik üzerine kuruludur: canlı kur veya piyasa verisi gösteren bir site, ödeme ve vade takibini otomatikleştiren bir sistem ve verinin doğru toplanıp raporlandığı bir altyapı birlikte çalışır. Halas Exchange ve Arslan Coin Center için kurduğumuz canlı veri entegrasyonlu siteleri, kendi ürünlerimiz Ödeme Takip Botu, Holly Trader ve Tradeium'daki otomasyon ve veri işleme deneyimimizle birleştiriyoruz.",
       "bullets": {
@@ -4360,13 +4361,13 @@
     "e-commerce": {
       "short": "E-Ticaret",
       "title": "E-Ticaret Sektörüne Dijital Çözümler",
-      "metaTitle": "E-Ticaret Sektörüne Dijital Çözümler | Piton",
-      "metaDescription": "Ödeme entegrasyonu, stok/kargo otomasyonu, Google & Meta reklam yönetimi ve SEO — Ambalaj Cini'nde %30 büyüme sağladığımız yaklaşımla çözümler kuruyoruz.",
-      "intro": "E-ticarette dijital ihtiyaç, ödeme ve stok yönetiminin tek panelde birleştiği bir altyapı ile bu altyapıyı satışa çeviren reklam yönetiminin birlikte yürümesidir. Ambalaj Cini için kurduğumuz ödeme, kargo, stok ve muhasebeyi kapsayan back-office'i aynı projede yürüttüğümüz Google Ads ve Meta kampanyalarıyla birleştirdik ve firma %30 büyüdü; bu yaklaşımı Boon Fresh ve Beton Store'daki e-ticaret deneyimimizle birlikte sunuyoruz.",
+      "metaTitle": "E-Ticaret Sitesi ve Yazılım Çözümleri | Piton",
+      "metaDescription": "Ödeme entegrasyonu, stok/kargo otomasyonu, Google & Meta reklam yönetimi ve SEO — Ambalaj Cini'de uyguladığımız uçtan uca yaklaşımla e-ticaret çözümleri kuruyoruz.",
+      "intro": "E-ticarette dijital ihtiyaç, ödeme ve stok yönetiminin tek panelde birleştiği bir altyapı ile bu altyapıyı satışa çeviren reklam yönetiminin birlikte yürümesidir. Ambalaj Cini için ödeme, kargo, stok ve muhasebeyi kapsayan bir back-office kurduk ve aynı projede Google Ads ve Meta kampanyalarını yürüttük; bu yaklaşımı Boon Fresh ve Beton Store'daki e-ticaret deneyimimizle birlikte sunuyoruz.",
       "bullets": {
         "1": "E-Ticaret Altyapısı — Ambalaj Cini'nde kurduğumuz gibi ödeme entegrasyonu (PayTR), DHL kargo takibi, stok ve muhasebeyi kapsayan bir back-office kurarız.",
         "2": "Web Tasarım — Boon Fresh (taze gıda teslimatı) ve Beton Store (yapı malzemeleri) örneklerinde olduğu gibi dönüşüm odaklı, mobil öncelikli mağaza tasarımları yaparız.",
-        "3": "Google Ads & Meta Reklamları — Ambalaj Cini'de e-ticaret altyapısıyla eş zamanlı yürüttüğümüz kampanyalarla %30 büyüme sağladık; aynı koordineli yaklaşımı mağazanıza uygularız.",
+        "3": "Google Ads & Meta Reklamları — Ambalaj Cini'de kampanyaları e-ticaret altyapısıyla eş zamanlı yürüttük; aynı koordineli yaklaşımı mağazanıza uygularız.",
         "4": "Otomasyon — kendi ürünümüz Emlak Sync'teki mantığı uyarlayarak, pazaryeri ve stok senkronizasyonunu tek kaynaktan yöneten bir sistem kurarız.",
         "5": "SEO & GEO — ürün ve kategori sayfalarınızı hem klasik aramada hem yapay zekâ destekli aramada bulunur hale getiririz."
       },
@@ -4379,14 +4380,14 @@
       "ctaText": "E-ticaret projenizi konuşalım — altyapıdan reklam yönetimine bize yazın.",
       "detail": {
         "1": "E-ticarette web sitesi vitrin değil, satış sürecinin kendisidir; ödeme, kargo, stok ve muhasebenin tek yerden yönetildiği bir back-office olmadan büyüyen bir katalog sürdürülemez hale gelir. Aynı derecede önemli olan ikinci katman reklam yönetimidir: en iyi altyapı bile trafik gelmeden satışa dönüşmez, en iyi reklam kampanyası da sepet ve ödeme adımı zayıfsa boşa gider. İkisini aynı ekip, eş zamanlı ve koordineli yürüttüğünde ortaya çıkan sonuç, ikisini ayrı ayrı, farklı ajanslarla yürütmekten belirgin biçimde farklıdır.",
-        "2": "Bunun en somut örneği Ambalaj Cini: PayTR ile ödeme tahsilatını ve DHL entegrasyonuyla kargo takibini sipariş durumuyla senkron çalışan, stok ve muhasebeyi de kapsayan tam bir back-office kurduk; admin erişimini çok faktörlü kimlik doğrulamayla güvence altına aldık, müşteri ve ekip bildirimlerini web push ve e-posta ile anlık hale getirdik. Geliştirmeyle eş zamanlı yürüttüğümüz Google Ads ve Meta kampanyaları sonucunda firma %30 büyüme elde etti. Boon Fresh'te taze gıda teslimatı için hızlı sipariş akışı, Beton Store'da yapı malzemeleri kataloğu için sipariş yönetimi kurduk; pazaryeri senkronizasyonunda ise kendi ürünümüz Emlak Sync'teki 'tek kaynaktan gir, çoklu sisteme yay' mantığını uyarlıyoruz.",
+        "2": "Bunun en somut örneği Ambalaj Cini: PayTR ile ödeme tahsilatını ve DHL entegrasyonuyla kargo takibini sipariş durumuyla senkron çalışan, stok ve muhasebeyi de kapsayan tam bir back-office kurduk; admin erişimini çok faktörlü kimlik doğrulamayla güvence altına aldık, müşteri ve ekip bildirimlerini web push ve e-posta ile anlık hale getirdik. Google Ads ve Meta kampanyalarını da geliştirmeyle eş zamanlı yürüttük. Boon Fresh'te taze gıda teslimatı için hızlı sipariş akışı, Beton Store'da yapı malzemeleri kataloğu için sipariş yönetimi kurduk; pazaryeri senkronizasyonunda ise kendi ürünümüz Emlak Sync'teki 'tek kaynaktan gir, çoklu sisteme yay' mantığını uyarlıyoruz.",
         "3": "Sonuç çerçevesi Ambalaj Cini'nde kanıtlanan modelle aynı: e-ticaret altyapısı ve reklam yönetimi eş zamanlı ve koordineli yürütülür, huni tarafındaki iyileştirme ile reklam performansı birlikte çalışır — tek başına ne biri ne diğeri yeterli olurdu. SEO ile organik trafik reklam bütçesine olan bağımlılığı azaltır; ürün ve kategori sayfaları hem klasik aramada hem GEO ile yapay zekâ destekli aramada bulunur hale gelir. Yayın sonrasında bakım ve destek hizmetiyle sistem güncel ve güvenli tutulur; mağazanız büyüdükçe otomasyon kapsamı stok ve pazaryeri senkronizasyonuna doğru adım adım genişletilir."
       }
     },
     "corporate": {
       "short": "Kurumsal",
       "title": "Kurumsal Şirketler için Dijital Çözümler",
-      "metaTitle": "Kurumsal Şirketler için Dijital Çözümler | Piton",
+      "metaTitle": "Kurumsal Şirketler için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Kurumsal web sitesinden özel yazılıma, ERP/CRM'den otomasyona: şirketinizin ihtiyaç duyduğu dijital çözümleri tek çatı altında tasarlıyor, kuruyoruz.",
       "intro": "Kurumsal bir şirketin dijital ihtiyacı artık tek bir web sitesiyle sınırlı değil; kurumsal site, ekibin kullandığı özel yazılım, ERP/CRM panelleri, tekrarlayan işleri devralan otomasyonlar ve arama görünürlüğü birlikte çalışır. BT Elevator, Arslan Group ve Alp Sigorta gibi projelerdeki kurumsal site deneyimimizi, kendi ürünümüz FurCRM'deki ERP/CRM birikimimizle birleştirerek şirketinize uçtan uca bir dijital altyapı kuruyoruz.",
       "bullets": {
@@ -4412,7 +4413,7 @@
     "real-estate": {
       "short": "Emlak",
       "title": "Emlak Sektörüne Dijital Çözümler",
-      "metaTitle": "Emlak Sektörüne Dijital Çözümler | Piton",
+      "metaTitle": "Emlak Firmaları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Emlak ofisleri ve yatırım şirketleri için özel ilan yönetim sistemi, çoklu portal senkronizasyonu, kurumsal site ve SEO — uçtan uca dijital çözümler kuruyoruz.",
       "intro": "Emlak sektöründe dijital ihtiyaç bir vitrin siteden fazlasıdır: ilanların yönetildiği özel bir sistem, birden fazla portala otomatik yayın yapan bir senkronizasyon ve yatırımcıya ulaşan çok dilli bir kurumsal site birlikte çalışır. Nexos Investment için geliştirdiğimiz özel ilan yönetim platformunu ve kendi ürünümüz Emlak Sync'teki portal senkronizasyon deneyimini, Pampas Investment ve Arslan Estates gibi projelerdeki emlak sitesi birikimimizle birleştiriyoruz.",
       "bullets": {
@@ -4438,7 +4439,7 @@
     "transportation": {
       "short": "Ulaşım ve Transfer",
       "title": "Ulaşım ve Transfer Sektörüne Dijital Çözümler",
-      "metaTitle": "Ulaşım Sektörüne Dijital Çözümler | Piton",
+      "metaTitle": "Transfer ve Ulaşım Firmaları için Web Sitesi | Piton",
       "metaDescription": "Taksi ve transfer firmaları için rezervasyon formlu siteler, WhatsApp entegrasyonu, güzergah otomasyonu ve yerel SEO — uçtan uca dijital çözümler kuruyoruz.",
       "intro": "Taksi ve transfer işletmelerinde dijital ihtiyaç, müşterinin telefonu açmadan rezervasyon yapabildiği bir siteyle başlar; buna WhatsApp üzerinden anında iletişim, yerel aramalarda görünürlük ve filo/güzergah tarafında operasyonel otomasyon eklenir. Welcome Pickups, Jet Transfer Cyprus ve Kıbrıs Lefkoşa Taksi gibi projelerdeki site deneyimimizi, Dolmuş Güzergah Kontrol ürünümüzdeki otomasyon birikimimizle birleştiriyoruz.",
       "bullets": {
@@ -4464,7 +4465,7 @@
     "restaurant": {
       "short": "Restoran ve Kafe",
       "title": "Restoran ve Kafeler için Dijital Çözümler",
-      "metaTitle": "Restoran ve Kafeler için Dijital Çözümler | Piton",
+      "metaTitle": "Restoran ve Kafeler için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Restoran ve kafeler için yalnızca site değil; online sipariş, otomasyon, WhatsApp rezervasyonu ve yerel SEO'yu kapsayan uçtan uca dijital çözümler kuruyoruz.",
       "intro": "Restoranlar ve kafeler için sadece web sitesi değil, misafir deneyiminin tamamını kapsayan dijital çözümler kuruyoruz: menüden online siparişe, rezervasyondan WhatsApp üzerinden gelen taleplere kadar. Boon Fresh için kurduğumuz gıda teslimat altyapısı ve Virginia Ice Cream'in menü odaklı sitesi, bu sektörü hem tasarım hem teknik tarafıyla tanıdığımızı gösteriyor.",
       "bullets": {
@@ -4490,7 +4491,7 @@
     "tourism": {
       "short": "Turizm ve Otel",
       "title": "Turizm ve Otelcilik için Dijital Çözümler",
-      "metaTitle": "Turizm ve Otelcilik için Dijital Çözümler | Piton",
+      "metaTitle": "Otel ve Turizm Firmaları için Web Sitesi | Piton",
       "metaDescription": "Otel, tur ve transfer işletmeleri için tanıtım sitesinden rezervasyona, WhatsApp entegrasyonundan çok dilli SEO'ya kadar dijital çözümler kuruyoruz.",
       "intro": "Otel, tur operatörü ve transfer işletmeleri için yalnızca tanıtım sitesi değil, misafirin karar anından rezervasyona kadar tüm yolculuğu kapsayan dijital çözümler kuruyoruz. Sammys Hotel'in galeri odaklı otel sitesinden Jet Transfer Cyprus'ın WhatsApp entegreli rezervasyon akışlarına kadar, bu sektörü hem tanıtım hem operasyon tarafıyla tanıyoruz.",
       "bullets": {
@@ -4516,7 +4517,7 @@
     "health": {
       "short": "Sağlık ve Klinik",
       "title": "Sağlık ve Klinikler için Dijital Çözümler",
-      "metaTitle": "Sağlık ve Klinikler için Dijital Çözümler | Piton",
+      "metaTitle": "Klinikler için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Klinikler ve sağlık kuruluşları için randevu akışından WhatsApp hatırlatmalarına, otomasyondan çok dilli SEO'ya kadar güven veren dijital çözümler tasarlıyoruz.",
       "intro": "Klinikler ve sağlık kuruluşları için yalnızca tanıtım sitesi değil, hastanın güven duyup randevu almasına kadar giden süreci kapsayan dijital çözümler kuruyoruz. Dental Health için kurduğumuz, tedavileri ve uzman kadroyu sergileyen randevu odaklı klinik sitesi, bu sektörde önce güven sonra kolaylık ilkesiyle çalıştığımızı gösteriyor.",
       "bullets": {
@@ -4542,7 +4543,7 @@
     "construction": {
       "short": "İnşaat ve Mimarlık",
       "title": "İnşaat ve Mimarlık için Dijital Çözümler",
-      "metaTitle": "İnşaat ve Mimarlık için Dijital Çözümler | Piton",
+      "metaTitle": "İnşaat Firmaları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "İnşaat firmaları ve mimarlık ofisleri için proje galerisinden e-ticarete, ERP & CRM'den yerel SEO'ya kadar kurumsal güven veren dijital çözümler kuruyoruz.",
       "intro": "İnşaat firmaları ve mimarlık ofisleri için yalnızca kurumsal site değil, bitmiş projeleri kanıta çeviren ve iş süreçlerini destekleyen dijital çözümler kuruyoruz. EKH Yapı ve Alert Mühendislik'in proje portföylü kurumsal siteleri ile Beton Store'un yapı malzemeleri e-ticaret altyapısı, bu sektörü hem tanıtım hem operasyon tarafıyla tanıdığımızı gösteriyor.",
       "bullets": {
@@ -4568,7 +4569,7 @@
     "education": {
       "short": "Eğitim",
       "title": "Eğitim Kurumları için Dijital Çözümler",
-      "metaTitle": "Eğitim Kurumları için Dijital Çözümler | Piton",
+      "metaTitle": "Eğitim Kurumları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Kurs merkezleri, özel okullar ve eğitim kurumları için online başvuru sistemi, otomasyon, WhatsApp bildirimleri, yapay zekâ asistanı ve SEO sunuyoruz.",
       "intro": "Eğitim kurumunuz, kurs merkeziniz veya özel okulunuz için kayıt sürecinin tamamını dijitalleştiriyoruz: online başvuru akışlı bir web sitesi, ekibinizin elle yaptığı hatırlatmaları devralan otomasyon, WhatsApp üzerinden anlık bildirim ve programlarınızdan yanıt veren bir yapay zekâ asistanı. Eğitim sektöründe henüz bir referans projemiz yok; ama randevu ve panel kurma deneyimimiz bu ihtiyaca doğrudan uyarlanabiliyor.",
       "bullets": {
@@ -4594,7 +4595,7 @@
     "beauty": {
       "short": "Güzellik ve Kuaför",
       "title": "Güzellik ve Kuaför Salonları için Dijital Çözümler",
-      "metaTitle": "Güzellik Salonları için Dijital Çözümler | Piton",
+      "metaTitle": "Güzellik Salonları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Güzellik salonları, kuaförler ve spa merkezleri için randevu odaklı site, WhatsApp'tan otomatik randevu, hatırlatma otomasyonu ve yerel SEO sunuyoruz.",
       "intro": "Güzellik salonunuz, kuaförünüz veya spa merkeziniz için randevuyu mesaj trafiğinden kurtaran dijital çözümler kuruyoruz: hızlı ve mobil öncelikli bir site, WhatsApp üzerinden otomatik randevu akışı, no-show'u azaltan hatırlatma otomasyonu ve yerel aramalarda görünürlük. Güzellik sektöründe henüz bir referans projemiz yok; ama randevu ve rezervasyon akışı kurma deneyimimiz bu ihtiyaca doğrudan uyarlanabiliyor.",
       "bullets": {
@@ -4620,7 +4621,7 @@
     "engineering": {
       "short": "Mühendislik",
       "title": "Mühendislik Firmaları için Dijital Çözümler",
-      "metaTitle": "Mühendislik Firmaları için Dijital Çözümler | Piton",
+      "metaTitle": "Mühendislik Firmaları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Mühendislik ve teknik danışmanlık firmaları için kurumsal site, özel yazılım, otomasyon, yapay zekâ asistanı ve SEO içeren uçtan uca dijital çözümler sunuyoruz.",
       "intro": "Mühendislik firmanız için yalnızca kurumsal bir site değil, teklif sürecinden proje takibine uzanan dijital çözümler kuruyoruz: teknik yetkinliğinizi anlatan çok dilli bir web sitesi, tekrar eden iş akışlarını devralan otomasyon, dokümanlarınızdan yanıt veren yapay zekâ asistanı ve teknik aramalarda görünürlük. Alert Mühendislik ve BT Elevator projelerimiz bu yaklaşımın kurumsal site ayağını gösteriyor.",
       "bullets": {
@@ -4646,7 +4647,7 @@
     "industry": {
       "short": "Sanayi ve Üretim",
       "title": "Sanayi ve Üretim Firmaları için Dijital Çözümler",
-      "metaTitle": "Sanayi Firmaları için Dijital Çözümler | Piton",
+      "metaTitle": "Sanayi Firmaları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Fabrikalar, üreticiler ve endüstriyel tedarikçiler için kurumsal site, ERP & CRM, bayi portalı, otomasyon ve SEO içeren uçtan uca dijital çözümler sunuyoruz.",
       "intro": "Fabrikanız, üretim tesisiniz veya endüstriyel tedarikçi firmanız için üretimden bayiye uzanan dijital çözümler kuruyoruz: kurumsal bir web sitesi, cari-stok-üretim takibini tek panelde toplayan ERP & CRM sistemi, bayilerinizin sipariş verdiği B2B portal ve tekrar eden işleri devralan otomasyon. FurCRM ve Ambalaj Cini gibi projelerimiz bu yaklaşımın somut örnekleri.",
       "bullets": {
@@ -4672,7 +4673,7 @@
     "insurance": {
       "short": "Sigorta",
       "title": "Sigorta Acenteleri için Dijital Çözümler",
-      "metaTitle": "Sigorta Acenteleri için Dijital Çözümler | Piton",
+      "metaTitle": "Sigorta Acenteleri için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Sigorta acenteleri için teklif formlu web sitesi, WhatsApp'tan teklif akışı, poliçe yenileme hatırlatması ve müşteri takibi: hepsi tek ekipten.",
       "intro": "Sigorta acentesinde site iki iş yapmalı: ürünleri anlaşılır anlatmak ve teklif talebini kaçırmadan size ulaştırmak. Alp Sigorta için hizmet kataloğu, teklif formu ve bilgilendirme sayfaları olan bir kurumsal site kurduk. Aynı yaklaşımı WhatsApp'tan teklif akışı, yenileme hatırlatması ve müşteri takibiyle genişletiyoruz.",
       "bullets": {
@@ -4698,7 +4699,7 @@
     "logistics": {
       "short": "Lojistik ve Filo",
       "title": "Lojistik ve Filo Firmaları için Dijital Çözümler",
-      "metaTitle": "Lojistik ve Filo için Dijital Çözümler | Piton",
+      "metaTitle": "Lojistik ve Filo Firmaları için Yazılım | Piton",
       "metaDescription": "Lojistik ve filo firmaları için GPS verisinden otomatik rapor, güzergâh kontrolü, operasyon paneli ve müşteri bilgilendirme çözümleri geliştiriyoruz.",
       "intro": "Filoda veri çoğu zaman zaten var: araç takip sistemi her hareketi kaydediyor, ama o kayıt rapora dönüşmüyor. Dolmuş Güzergah Kontrol projemizde GPS takip programından alınan Excel verisini hat bazında kontrol raporuna çeviren bir sistem kurduk. Aynı yaklaşımı lojistik, servis ve dağıtım filolarına uyarlıyoruz.",
       "bullets": {
@@ -4724,7 +4725,7 @@
     "service-companies": {
       "short": "Hizmet Firmaları",
       "title": "Hizmet Firmaları için Dijital Çözümler",
-      "metaTitle": "Hizmet Firmaları için Dijital Çözümler | Piton",
+      "metaTitle": "Hizmet Firmaları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Temizlik, bakım, tadilat ve teknik hizmet firmaları için hizmet sayfaları, WhatsApp'tan iş talebi, randevu takibi ve yerel arama görünürlüğü sunuyoruz.",
       "intro": "Birden fazla hizmet veren firmalarda en büyük sorun, ne yaptığını bir bakışta anlatamamak. All Pro Cyprus için hizmet detaylarını, referansları ve iletişimi çok dilli bir sitede topladık. Temizlik, bakım, tadilat ve teknik hizmet firmaları için aynı düzeni iş talebi, planlama ve yerel aramayla birlikte kuruyoruz.",
       "bullets": {
@@ -4750,7 +4751,7 @@
     "media": {
       "short": "Medya ve Eğlence",
       "title": "Medya ve Eğlence için Dijital Çözümler",
-      "metaTitle": "Medya ve Eğlence için Dijital Çözümler | Piton",
+      "metaTitle": "Medya Firmaları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Radyo, yayıncı, etkinlik ve oyun ekipleri için canlı yayın entegrasyonu, içerik platformu ve tarayıcıda çalışan etkileşimli 3D deneyimler geliştiriyoruz.",
       "intro": "Medya ve eğlencede site, içeriğin kendisi kadar iyi olmak zorunda: yayın kesilmemeli, sayfa oyalanmadan açılmalı, ziyaretçinin dönmek için bir nedeni olmalı. Radyo Juke için özel kodlanmış canlı yayın akışı kurduk; kendi ürünümüz Marisland ile tarayıcıda gezilen yaşayan bir 3D dünya geliştirdik.",
       "bullets": {
@@ -4776,7 +4777,7 @@
     "car-rental": {
       "short": "Araç Kiralama",
       "title": "Araç Kiralama Firmaları için Dijital Çözümler",
-      "metaTitle": "Araç Kiralama için Dijital Çözümler | Piton",
+      "metaTitle": "Araç Kiralama Firmaları için Web Sitesi | Piton",
       "metaDescription": "Araç kiralama firmaları için çok dilli site, online rezervasyon, müsaitlik takibi ve WhatsApp'tan talep akışı: havalimanından teslime tek düzen.",
       "intro": "Araç kiralamada müşteri tarih, araç ve fiyatı aynı anda görmek ister. Bu üçünü tek ekranda toplayan, birkaç dilde çalışan rezervasyon siteleri kuruyoruz. Araç kiralama alanında henüz tamamlanmış bir projemiz yok; ama online rezervasyon ve fiyat hesaplama deneyimimizi Jet Transfer Cyprus'ta aynı turist kitlesi için kullandık.",
       "bullets": {
@@ -4802,7 +4803,7 @@
     "law": {
       "short": "Hukuk Büroları",
       "title": "Hukuk Büroları için Dijital Çözümler",
-      "metaTitle": "Hukuk Büroları için Dijital Çözümler | Piton",
+      "metaTitle": "Hukuk Büroları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Hukuk büroları için reklam yasağı kurallarını gözeten sade web sitesi, dosya ve süre takibi, belge otomasyonu ve düzenli bakım çözümleri sunuyoruz.",
       "intro": "Hukuk bürosunun sitesi diğer işletmelerinkine benzemez: Türkiye'de Reklam Yasağı Yönetmeliği hangi bilginin yer alabileceğini sınırlıyor. Bu sınırları gözeten sade bir site ve büro içindeki dosya, süre ve belge işini kolaylaştıran sistemler kuruyoruz. Hukuk alanında henüz tamamlanmış bir projemiz yok; bunu baştan söylüyoruz.",
       "bullets": {
@@ -4927,8 +4928,8 @@
     },
     "lefkosa": {
       "title": "Lefkoşa Web Tasarım ve Yazılım",
-      "metaTitle": "Lefkoşa Web Tasarım ve Yazılım | Piton",
-      "metaDescription": "Lefkoşa'daki işletmeler için kurumsal web sitesi, yerel SEO ve dijital reklam kuruyoruz; Kıbrıs Lefkoşa Taksi projemiz dahil. Gerektiğinde yüz yüze görüşürüz.",
+      "metaTitle": "Lefkoşa Web Tasarım ve Yazılım, Kıbrıs | Piton",
+      "metaDescription": "Lefkoşa'daki işletmeler için hızlı, çok dilli web sitesi, yerel SEO ve Google Ads. Başlamadan önce net fiyat aralığı ve yazılı kapsam.",
       "intro": "Lefkoşa'da doğrudan tamamladığımız Kıbrıs Lefkoşa Taksi projesinde online rezervasyon, rota hesaplama ve 'lefkoşa taksi' gibi yerel aramalarda üst sıralarda yer almayı sağlayan bir SEO kurulumu yaptık. KKTC genelinde tamamladığımız holding, finans ve hizmet sektörü projeleriyle birlikte, başkentteki işletmelerin ihtiyacını tanıyoruz; süreç online yürür, gerektiğinde yüz yüze görüşülür.",
       "bullets": {
         "1": "Yerel SEO odaklı kurumsal site — Kıbrıs Lefkoşa Taksi'de yaptığımız gibi 'lefkoşa' ve hizmet adı geçen aramalarda bulunabilir sayfa yapıları kuruyoruz.",
@@ -5204,7 +5205,7 @@
     },
     "hotel-booking-website": {
       "title": "Otel Web Sitesi ve Rezervasyon",
-      "metaTitle": "Otel Web Sitesi ve Rezervasyon | Piton",
+      "metaTitle": "Otel Web Sitesi ve Online Rezervasyon Sistemi | Piton",
       "metaDescription": "Oteller için fotoğraf galerisi odaklı, özel kodlanmış rezervasyon akışlı ve çok dilli web siteleri tasarlıyoruz. Örnek: Sammys Hotel butik otel sitesi.",
       "intro": "Otel web sitesi, misafirin kararını fotoğraflara ve rezervasyonun kolaylığına bakarak verdiği bir vitrindir. Sammys Hotel için hazır eklenti yerine otelin iş akışına özel kodlanmış bir rezervasyon sistemi kurduk: oda seçimi, tarih ve talep akışı markaya özel tasarımla bütünleşik. Aynı yaklaşımı her ölçekteki konaklama işletmesine uyarlıyoruz.",
       "bullets": {
@@ -5448,7 +5449,7 @@
       "ctaText": "Emlak ofisiniz için Meta reklam kampanyası kuralım — mevcut hesabınızı da denetleyip başlayabiliriz.",
       "detail": {
         "1": "Emlak sektöründe Meta reklamlarının en büyük kırılma noktası hedef kitle ayrımıdır: Kuzey Kıbrıs'ta ev arayan yerel bir alıcı ile Avrupa'dan yatırım amaçlı bakan bir yabancı alıcı, aynı ilana çok farklı sorularla yaklaşır. Kampanya yapısını bu ayrıma göre kurarız — farkındalık, ilgi ve lead toplama aşamaları ayrı hedeflenir, her aşamaya kendi bütçesi ve kendi kreatifi atanır. Meta Pixel ve sunucu tarafı Conversions API birlikte kurulmadan hiçbir bütçe harcanmaz; bu, lead verisinin tarayıcı engelleyicilerinden bağımsız, doğru ölçülmesini sağlar. Bu ayrım yalnızca dil çevirisinden ibaret değildir; alıcının motivasyonu, bütçe algısı ve karar süresi de farklıdır, kampanya mesajı bu farkı yansıtacak şekilde kurulur.",
-        "2": "Bu servisi gerçek Meta ads kampanya yönetimimizde Ambalaj Cini için uyguladık: Google Ads ve Meta reklamlarını birlikte yürüterek işletmenin büyümesine %30 katkı sağladık, Pixel ve Conversions API kurulumu bu sonucun altyapısıydı. Emlak sektörüne özel deneyimimiz ise proje tarafında — Nexos Investment ve Pinnacle Yatırım için çok dilli, yerli/yabancı alıcı ayrımını gözeten emlak siteleri geliştirdik. İki deneyimi birleştirerek emlak ilanlarınız için aynı disiplinle kurulmuş bir Meta reklam yapısı sunuyoruz. Bu iki deneyimi bir araya getirdiğimizde ortaya çıkan şey, emlak sektörünün kendine özgü alıcı davranışını tanıyan ve ölçülebilir sonuç üreten bir reklam yönetimi anlayışıdır.",
+        "2": "Bu servisi gerçek Meta ads kampanya yönetimimizde Ambalaj Cini için uyguladık: Google Ads ve Meta reklamlarını birlikte yürütüyoruz ve Pixel ile Conversions API kurulumunu kampanyalardan önce yaptık. Emlak sektörüne özel deneyimimiz ise proje tarafında — Nexos Investment ve Pinnacle Yatırım için çok dilli, yerli/yabancı alıcı ayrımını gözeten emlak siteleri geliştirdik. İki deneyimi birleştirerek emlak ilanlarınız için aynı disiplinle kurulmuş bir Meta reklam yapısı sunuyoruz. Bu iki deneyimi bir araya getirdiğimizde ortaya çıkan şey, emlak sektörünün kendine özgü alıcı davranışını tanıyan ve ölçülebilir sonuç üreten bir reklam yönetimi anlayışıdır.",
         "3": "Kreatif üretim mülkün kendi görselinden başlar — profesyonel çekim şart değildir, elinizdeki fotoğraf ve video içeriğini Meta akışına uygun statik, video ve karusel formatlara dönüştürürüz. Kampanya canlıya çıktıktan sonra öğrenme aşaması günlük izlenir, algoritmanın yeterli veri toplamasından önce büyük değişiklik yapılmaz. Haftalık raporlama beğeni veya erişim değil, lead sayısı ve lead başı maliyet üzerinden ilerler; hangi ilanın hangi kampanyadan geldiği görülebildiği için bütçe, gerçekten talep gören mülklere kaydırılabilir. Bu disiplin, reklam bütçenizin zamanla beğeni toplayan değil, gerçekten satışa dönüşen ilanlara akmasını sağlar; her ay hangi kampanyanın işe yaradığı somut verilerle görülür."
       }
     },
@@ -5629,7 +5630,7 @@
     },
     "restaurant-qr-ordering": {
       "title": "Restoranlar için QR Menü ve Sipariş Sistemi",
-      "metaTitle": "Restoranlar için QR Menü ve Sipariş | Piton",
+      "metaTitle": "Restoranlar için QR Menü ve Dijital Sipariş Sistemi | Piton",
       "metaDescription": "Restoran ve kafeler için masadan QR ile menü görüntüleme, sipariş verme ve mutfak ekranına anlık düşen sipariş akışı olan özel yazılım geliştiriyoruz.",
       "intro": "QR menü ve sipariş sistemi, müşterinin masadan telefonuyla taradığı kodla menüyü görüp siparişini doğrudan verdiği, siparişin de anında mutfak ekranına düştüğü bir akıştır. Bugün bu tam akışı teslim ettiğimiz bir restoran projemiz yok; Boon Fresh'te kurduğumuz sipariş yönetimini ve Ambalaj Cini'nin gerçek zamanlı bildirim altyapısını restoran iş akışına uyarlayarak kuruyoruz.",
       "bullets": {
@@ -5662,7 +5663,7 @@
         "2": "Güzergah görünümü — şoför, müşteri konumu ve rota bilgisini uygulamadan görür, ayrı bir harita uygulamasına geçmez.",
         "3": "Durum güncelleme — yolda, müşteride, tamamlandı gibi durumlar tek dokunuşla işlenir, merkez anlık görür.",
         "4": "PWA veya native karar süreci — kamera/Bluetooth gibi donanım erişimi gerekmiyorsa PWA daha hızlı ve ucuz bir yol olabilir.",
-        "5": "Merkez paneliyle entegrasyon — şoför uygulaması, beş projede kurduğumuz rezervasyon akışının devamı olarak tasarlanır, ayrı bir sistem değil."
+        "5": "Merkez paneliyle entegrasyon — şoför uygulaması, dört projede kurduğumuz rezervasyon akışının devamı olarak tasarlanır, ayrı bir sistem değil."
       },
       "painTitle": "Transfer firmalarının şoför koordinasyonunda kaybettiği yerler",
       "painPoints": {
@@ -5680,8 +5681,8 @@
     "ecommerce-meta-ads": {
       "title": "E-Ticaret için Meta Reklamları",
       "metaTitle": "E-Ticaret için Meta Reklamları | Piton",
-      "metaDescription": "E-ticaret için katalog ve dinamik retargeting odaklı Facebook/Instagram kampanyaları yönetiyoruz; Ambalaj Cini'nde Google Ads ile birlikte %30 büyüme sağladık.",
-      "intro": "E-ticaret için Meta reklamları, ürün kataloğunuzu Facebook ve Instagram'da otomatik reklam haline getiren ve sitenizi ziyaret edip almadan çıkan kullanıcıyı ürünüyle yeniden hedefleyen kampanyalardır. Ambalaj Cini'nde Google Ads kampanyalarıyla birlikte yürüttüğümüz Meta reklamları, firmanın dijital büyümesinde %30'luk artışın parçası oldu.",
+      "metaDescription": "E-ticaret için katalog ve dinamik retargeting odaklı Facebook/Instagram kampanyaları yönetiyoruz; Ambalaj Cini'de Meta reklamlarını Google Ads ile birlikte yürütüyoruz.",
+      "intro": "E-ticaret için Meta reklamları, ürün kataloğunuzu Facebook ve Instagram'da otomatik reklam haline getiren ve sitenizi ziyaret edip almadan çıkan kullanıcıyı ürünüyle yeniden hedefleyen kampanyalardır. Ambalaj Cini'de Meta reklamlarını, kendi geliştirdiğimiz e-ticaret platformu ve Google Ads kampanyalarıyla birlikte yürütüyoruz.",
       "bullets": {
         "1": "Katalog reklamı — ürün beslemesi Meta'ya bağlanır, tek tek reklam tasarlamak yerine tüm katalog otomatik reklama döner.",
         "2": "Dinamik yeniden hedefleme — sepete ürün ekleyip almadan çıkan kullanıcı, tam o ürünün reklamını görür.",
@@ -5697,7 +5698,7 @@
       },
       "detail": {
         "1": "E-ticarette Meta reklamlarının değeri, kataloğun büyüklüğüyle doğru orantılı büyür: yüzlerce ürünü tek tek reklamlamak yerine, ürün beslemesi (feed) Meta'ya bağlanır ve sistem hangi ürünü kime göstereceğine kullanıcı davranışına göre karar verir. Bunun çalışması için önce ölçüm altyapısının doğru kurulması gerekir — Meta Pixel ve sunucu taraflı Conversions API birlikte kurulmadan hiçbir bütçe harcanmamalıdır, aksi halde hangi reklamın satışa döndüğü tarayıcı engelleyicileri yüzünden eksik görünür. Bu temel kurulduktan sonra katalog ve dinamik yeniden hedefleme, sepeti terk eden kullanıcıyı tam gördüğü ürünle geri çağırarak dönüşüm oranını doğrudan etkiler; kataloğun tamamı elle tasarlanan reklamla asla kapsanamayacak bir ölçekte reklama döner.",
-        "2": "Bu yaklaşımın somut kanıtı Ambalaj Cini: geliştirdiğimiz e-ticaret platformunun yanında Google Ads ve Facebook (Meta) reklam kampanyalarını birlikte kurgulayıp yönettik, dijital büyüme çalışmalarının sonucunda firma %30 büyüme elde etti — bu rakam Google Ads ve Meta'nın birlikte çalışmasının sonucu, yalnızca Meta'ya atfetmiyoruz. Meta Ads hizmetimizde Pixel ve Conversions API kurulumunu her zaman kampanyadan önce yaparız; kampanya mimarisini farkındalık, değerlendirme ve dönüşüm aşamalarına ayırır, her aşamaya kendi bütçe ve hedefini veririz. Meta Partner olarak listelendiğimiz bu hizmette raporlama beğeni veya erişim değil, gelir ve ROAS üzerinden yapılır; hangi kampanyanın gerçekten satışa döndüğü haftalık olarak net biçimde görülür.",
+        "2": "Bu yaklaşımın somut örneği Ambalaj Cini: geliştirdiğimiz e-ticaret platformunun yanında Google Ads ve Facebook (Meta) reklam kampanyalarını birlikte kurgulayıp yönetiyoruz; platform ile reklam aynı ekipten çıktığı için ölçüm altyapısı baştan doğru kuruldu. Meta Ads hizmetimizde Pixel ve Conversions API kurulumunu her zaman kampanyadan önce yaparız; kampanya mimarisini farkındalık, değerlendirme ve dönüşüm aşamalarına ayırır, her aşamaya kendi bütçe ve hedefini veririz. Meta Partner olarak listelendiğimiz bu hizmette raporlama beğeni veya erişim değil, gelir ve ROAS üzerinden yapılır; hangi kampanyanın gerçekten satışa döndüğü haftalık olarak net biçimde görülür.",
         "3": "Kurulumda önce mevcut hesabı ve varsa ölçüm altyapısını denetleriz; Pixel/Conversions API eksikse veya yanlış kurulmuşsa önce bunu düzeltiriz, yeni kampanyayı bozuk veri üzerine kurmayız. Katalog reklamı için ürün beslemesi hazırlanır, dinamik yeniden hedefleme segmentleri (sepeti terk eden, ürün görüntüleyen, geçmiş müşteri) ayrı ayrı kurulur. İlk iki hafta büyük değişiklik yapmadan veri toplarız, algoritmanın öğrenmesine alan tanırız; sonrasında haftalık optimizasyon döngüsüyle bütçe en çok dönüşüm getiren segmentlere kayar. Yönetim ücreti reklam harcamasından ayrıdır; harcamayı doğrudan Meta'ya siz ödersiniz, biz yalnızca strateji, kreatif üretim ve optimizasyon çalışmamız için ayrı bir yönetim ücreti alırız, harcamadan pay almayız."
       },
       "ctaText": "Kataloğunuz Meta'da otomatik reklama dönsün — e-ticaret Meta reklam yönetimini konuşalım."
@@ -6013,7 +6014,6 @@
       "toTop": "Başa dön"
     },
     "hero": {
-      "h1": "Piton: Lefkoşa, KKTC merkezli dijital stüdyo. Dijital çözümler, otomasyonlar ve yapay zekâ ile markanızı geliştiririz. Web, mobil, e-ticaret, AI entegrasyonu ve SEO.",
       "location": "Yeni müşterilere %20 indirim",
       "title": "İşletmeler için web sitesi, uygulama ve yapay zekâ.",
       "insight": "açılış",
@@ -6028,7 +6028,8 @@
       "label": "Hakkımızda",
       "line1": "Tasarımı çizen ekip,",
       "line2": "kodu da yazan ekip.",
-      "copy": "Projenizin her adımında yanınızdayız: fikirden yayına, tasarımdan koda kadar. Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz. Startup’tan kurumsal markaya her ölçekte; hız, kalite ve ölçülebilir iş değeriyle."
+      "copy": "Projenizin her adımında yanınızdayız: fikirden yayına, tasarımdan koda kadar. Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz. Startup’tan kurumsal markaya her ölçekte; hız, kalite ve ölçülebilir iş değeriyle.",
+      "region": "<cyprus>Kıbrıs</cyprus> ve Türkiye’deki işletmelere hizmet veriyoruz: <nicosia>Lefkoşa</nicosia>, Girne, <istanbul>İstanbul</istanbul> ve uzaktan her yer."
     },
     "services": {
       "label": "Hizmetler",
@@ -6038,7 +6039,7 @@
       "h3": "tek ekip.",
       "intro": "Piton’un {count} hizmetinden öne çıkan beşi. Web sitesi, uygulama, e-ticaret ya da yapay zekâ: ihtiyacınızı birlikte netleştirelim.",
       "price": "Fiyat bandı",
-      "detail": "Hizmeti inceleyin",
+      "detail": "{service} hizmetini inceleyin",
       "all": "Tüm hizmetler"
     },
     "products": {
@@ -6051,7 +6052,7 @@
         "horizonte": "Gayrimenkul · Konsept · {year}"
       },
       "link": {
-        "contact": "Benzer bir proje konuşalım",
+        "project": "Projeyi inceleyin",
         "site": "Siteyi inceleyin"
       }
     },
@@ -6059,6 +6060,7 @@
       "label": "Süreç",
       "heading": "Belirsizlik yok: altı adımda fikirden yayına",
       "note": "Her projede aynı akışı izliyoruz.",
+      "more": "Süreci ayrıntılı okuyun",
       "chips": {
         "1": {
           "a": "İhtiyaç ve hedefler",
@@ -6102,7 +6104,7 @@
       "label": "Projeler",
       "insight": "Projeler",
       "unit": "proje",
-      "statement": "Portfolyomuzda {projects} proje var; bir kısmı konsept çalışmamız. {services} hizmet, {sectors} sektör, {languages} dilde yayın: Türkçe, İngilizce ve Rusça.",
+      "statement": "Portfolyomuzda {projects} proje var; bir kısmı konsept çalışmamız, {listed} tanesi Projeler sayfasında. {services} hizmet, {sectors} sektör, {languages} dilde yayın: Türkçe, İngilizce ve Rusça.",
       "all": "Tüm projeler"
     },
     "footer": {

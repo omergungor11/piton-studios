@@ -5,8 +5,8 @@
   },
   "pageMeta": {
     "home": {
-      "title": "Piton — Digital Studio",
-      "description": "Design, code & AI under one roof. We design your brand, build your product and accelerate your growth."
+      "title": "Piton: Web Design, E-commerce & Software Studio",
+      "description": "Websites, e-commerce, custom software and AI automation for businesses in North Cyprus and Türkiye. Nicosia, Kyrenia, Istanbul and remote worldwide."
     },
     "projects": {
       "title": "Web, Software and AI Projects",
@@ -610,6 +610,7 @@
     "terms": "Terms of Use",
     "relatedSolutions": "Related solutions",
     "relatedLocations": "Region page",
+    "relatedSectors": "Related sectors",
     "menu": {
       "solutions": "Solutions",
       "solutionNames": {
@@ -900,10 +901,10 @@
     },
     "ambalaj-cini": {
       "title": "Ambalaj Cini",
-      "summary": "E-commerce + ad management — 30% company growth via Google Ads and Meta campaigns.",
+      "summary": "E-commerce + ad management — Next.js and PostgreSQL storefront with a full back-office, plus Google Ads and Meta campaigns run alongside.",
       "body": [
         "For Bilecik-based Ambalaj Cini we led development of the Next.js/React online sales platform: payment integration, product management and the order flow in one system.",
-        "Alongside development we set up and managed Google Ads and Facebook (Meta) campaigns — these digital growth efforts drove 30% company growth. Concrete, results-driven proof of our ad management service."
+        "Alongside development we set up and managed Google Ads and Facebook (Meta) campaigns. The platform is a comprehensive system that brings PayTR payments, DHL shipping integration, stock, invoicing and accounting into one panel, secured with multi-factor authentication and automated tests."
       ],
       "kind": "E-commerce · Web",
       "role": "Design / Development",
@@ -929,7 +930,7 @@
           "Playwright",
           "Vitest"
         ],
-        "outcome": "Ambalaj Cini now runs catalog, order, payment, shipping and accounting workflows end to end from one system, with its own team. Card payments and shipment tracking are automated, admin access is secured with multi-factor authentication, and customer and team notifications go out instantly. Alongside development, the Google Ads and Meta campaigns we ran drove 30% growth for the company."
+        "outcome": "Ambalaj Cini now runs catalog, order, payment, shipping and accounting workflows end to end from one system, with its own team. Card payments and shipment tracking are automated, admin access is secured with multi-factor authentication, and customer and team notifications go out instantly. The same team also runs the Google Ads and Meta campaigns alongside the platform, so storefront, back-office and ads move forward together."
       }
     },
     "alp-sigorta": {
@@ -3223,8 +3224,8 @@
           "label": "Tracked metrics"
         },
         {
-          "value": "30%",
-          "label": "Ambalaj Cini growth (Google Ads + Meta)"
+          "value": "Google + Meta",
+          "label": "Channels run together for Ambalaj Cini"
         }
       ]
     },
@@ -3583,7 +3584,7 @@
       "a": "E-commerce projects typically fall in the €900-4,400 range. The width of that band comes from the number of integrations, not the number of products — a store connected to accounting or an ERP, plus shipping and marketplace integrations, costs roughly twice as much as one without them.",
       "detail": [
         "Cost drivers: payment infrastructure integration, shipping and marketplace integrations, inventory and order flow automation, returns process management, and a multilingual product catalog.",
-        "On the Ambalaj Cini project we ran e-commerce infrastructure together with ad management and delivered 30% growth — scope and results are covered in the case study on the project page."
+        "On the Ambalaj Cini project we ran e-commerce infrastructure covering payments (PayTR), shipping (DHL), stock, invoicing and accounting together with ad management; the scope and technologies are covered in the case study on the project page."
       ]
     },
     "ai-automation-cost": {
@@ -3902,7 +3903,7 @@
       "a": "We start by measuring the funnel step by step — finding exactly where visitors drop off between a visit and a completed order — then apply fixes prioritized by impact versus effort. In our experience, the biggest wins come from showing shipping cost early, enabling guest checkout, and shortening the mobile payment form.",
       "detail": [
         "Before changing anything we collect at least two weeks of baseline data and always report mobile and desktop separately; an averaged number usually hides the real mobile problem. Pouring ad budget into a leaking funnel only grows the loss, so we fix the funnel before we touch traffic.",
-        "We applied this approach on the Ambalaj Cini project, running the e-commerce build and Google Ads campaigns together in parallel; the 30% growth the company saw was a direct result of funnel improvements and ad performance working in coordination — neither alone would have been enough."
+        "We applied this approach on the Ambalaj Cini project: the same team ran the e-commerce build and the Google Ads campaigns at the same time and in coordination. Funnel work and ad work never ran blind to each other; every change to the order and payment flow was accounted for on the campaign side too."
       ],
       "list": [
         "Show shipping cost next to the price",
@@ -4105,8 +4106,8 @@
     "subtitle": "Every card links to a live project — click through and see for yourself.",
     "results": {
       "ambalajCini": {
-        "highlight": "30% growth",
-        "desc": "Payment-integrated e-commerce for a packaging supplier; together with the Google Ads and Meta campaigns we ran, the business grew 30%."
+        "highlight": "Storefront + back-office + ads",
+        "desc": "E-commerce infrastructure and a full back-office with PayTR payments and DHL shipping for a packaging supplier; we also run its Google Ads and Meta campaigns."
       },
       "nexos": {
         "highlight": "End-to-end custom system",
@@ -4361,7 +4362,7 @@
     "finance": {
       "short": "Finance",
       "title": "Digital Solutions for Finance",
-      "metaTitle": "Digital Solutions for Finance | Piton",
+      "metaTitle": "Websites & Software for Finance Companies | Piton",
       "metaDescription": "Live-data websites, payment-tracking automation and data reporting for exchange offices, crypto centers and finance companies — end-to-end solutions.",
       "intro": "In finance, digital needs are built on trust and up-to-date information: a site showing live rates, a system that automates payment tracking, and infrastructure that reports data correctly all work together. We combine the live-data sites built for Halas Exchange and Arslan Coin Center with the automation experience behind our own products, Ödeme Takip Botu, Holly Trader and Tradeium.",
       "bullets": {
@@ -4387,13 +4388,13 @@
     "e-commerce": {
       "short": "E-Commerce",
       "title": "Digital Solutions for E-Commerce",
-      "metaTitle": "Digital Solutions for E-Commerce | Piton",
-      "metaDescription": "Payment integration, stock and shipping automation, Google & Meta ad management and SEO — the approach that drove 30% growth for Ambalaj Cini.",
-      "intro": "E-commerce needs an infrastructure where payment and stock management sit in one panel, running together with the ad management that turns it into sales. For Ambalaj Cini we built a back-office covering payment, shipping, stock and accounting, ran it alongside Google Ads and Meta campaigns, and the company grew 30% — an approach we bring to projects like Boon Fresh and Beton Store.",
+      "metaTitle": "E-commerce Websites & Software | Piton",
+      "metaDescription": "Payment integration, stock and shipping automation, Google & Meta ad management and SEO — the end-to-end approach we use for Ambalaj Cini, applied to your store.",
+      "intro": "E-commerce needs an infrastructure where payment and stock management sit in one panel, running together with the ad management that turns it into sales. For Ambalaj Cini we built a back-office covering payment, shipping, stock and accounting and ran Google Ads and Meta campaigns in the same project — an approach we bring together with our e-commerce work for Boon Fresh and Beton Store.",
       "bullets": {
         "1": "E-Commerce Development — a back-office covering payment integration (PayTR), DHL shipment tracking, stock and accounting, as we built for Ambalaj Cini.",
         "2": "Web Design — conversion-focused, mobile-first store design, as we built for Boon Fresh (fresh food delivery) and Beton Store (construction materials).",
-        "3": "Google Ads & Meta Ads — the coordinated campaigns we ran alongside the Ambalaj Cini build drove 30% growth; we apply the same approach to your store.",
+        "3": "Google Ads & Meta Ads — at Ambalaj Cini we ran the campaigns alongside the e-commerce build; we apply the same coordinated approach to your store.",
         "4": "Automation — adapting the logic behind our own Emlak Sync product to sync marketplace listings and stock from a single source.",
         "5": "SEO & GEO — making your product and category pages findable in both classic search and AI-driven search."
       },
@@ -4406,14 +4407,14 @@
       "ctaText": "Let's talk about your e-commerce project — from infrastructure to ad management, get in touch.",
       "detail": {
         "1": "In e-commerce, the website is the sales process itself, not a showcase; without a back-office that manages payment, shipping, stock and accounting from one place, a growing catalog becomes unsustainable. Just as important is a second layer: ad management. Even the best infrastructure doesn't convert to sales without traffic, and even the best ad campaign is wasted if checkout is weak. Running both together, with the same team, in coordination, produces a measurably different result than running the build and the ads separately through different agencies.",
-        "2": "The clearest proof of this is Ambalaj Cini: we built a full back-office with PayTR payment collection and DHL shipment tracking synced to order status, covering stock and accounting, with admin access secured by multi-factor authentication. The Google Ads and Meta campaigns we ran alongside development drove 30% growth for the company. For Boon Fresh we built a fast ordering flow for fresh food delivery, and for Beton Store we connected a construction materials catalog to order management; for marketplace sync, we adapt the 'enter once, publish everywhere' logic from our own Emlak Sync product.",
+        "2": "The clearest proof of this is Ambalaj Cini: we built a full back-office with PayTR payment collection and DHL shipment tracking synced to order status, covering stock and accounting, with admin access secured by multi-factor authentication. We ran the Google Ads and Meta campaigns alongside development. For Boon Fresh we built a fast ordering flow for fresh food delivery, and for Beton Store we connected a construction materials catalog to order management; for marketplace sync, we adapt the 'enter once, publish everywhere' logic from our own Emlak Sync product.",
         "3": "The outcome framework matches the model proven at Ambalaj Cini: e-commerce infrastructure and ad management run together and in coordination, with funnel improvements and ad performance reinforcing each other — neither alone would have been enough. SEO reduces dependence on ad spend through organic traffic, making product and category pages findable in both classic search and, through GEO, AI-driven search. After launch, maintenance and support keep the system current and secure; as your store grows, automation extends further into stock and marketplace sync."
       }
     },
     "corporate": {
       "short": "Corporate",
       "title": "Digital Solutions for Corporate Businesses",
-      "metaTitle": "Digital Solutions for Corporate Businesses | Piton",
+      "metaTitle": "Websites & Software for Corporate Businesses | Piton",
       "metaDescription": "From a corporate website to custom software, ERP/CRM and automation — we design and build every digital system a growing company needs, under one roof.",
       "intro": "A corporate company's digital needs no longer stop at a website; a corporate site, custom software or an ERP/CRM panel, and automation that takes over repetitive work all work together. We combine the multilingual corporate sites built for BT Elevator, Arslan Group and Alp Sigorta with the ERP/CRM experience from our own product, FurCRM, into one connected setup.",
       "bullets": {
@@ -4439,7 +4440,7 @@
     "real-estate": {
       "short": "Real Estate",
       "title": "Digital Solutions for Real Estate",
-      "metaTitle": "Digital Solutions for Real Estate | Piton",
+      "metaTitle": "Real Estate Websites & Software | Piton",
       "metaDescription": "Custom listing platforms, multi-portal sync, corporate sites and SEO for real estate agencies and investment firms — end-to-end digital solutions.",
       "intro": "Real estate needs more than a showcase site: a listing-management system, a sync layer that publishes to multiple portals automatically, and a multilingual corporate site that reaches investors all have to work together. We combine the custom platform built for Nexos Investment and the portal-sync behind our own product, Emlak Sync, with the site work done for Pampas Investment and Arslan Estates.",
       "bullets": {
@@ -4465,7 +4466,7 @@
     "transportation": {
       "short": "Transport & Transfer",
       "title": "Digital Solutions for Transportation",
-      "metaTitle": "Digital Solutions for Transportation | Piton",
+      "metaTitle": "Websites & Booking for Transfer Companies | Piton",
       "metaDescription": "Booking-ready websites, WhatsApp integration, route automation and local SEO for taxi and transfer companies — end-to-end digital solutions, delivered.",
       "intro": "For taxi and transfer businesses, the digital need starts with a site customers can book without calling; instant WhatsApp contact, local search visibility and route or fleet automation all build on that. We combine the site work done for Welcome Pickups, Jet Transfer Cyprus and Kıbrıs Lefkoşa Taksi with the automation behind our own Minibus Route Control product.",
       "bullets": {
@@ -4491,7 +4492,7 @@
     "restaurant": {
       "short": "Restaurants & Cafes",
       "title": "Digital Solutions for Restaurants & Cafés",
-      "metaTitle": "Digital Solutions for Restaurants & Cafés | Piton",
+      "metaTitle": "Websites & Software for Restaurants & Cafés | Piton",
       "metaDescription": "We build the full digital toolkit for restaurants and cafés — online ordering, automation, WhatsApp reservations and local SEO, not just a website.",
       "intro": "We build more than restaurant websites — digital menus, online ordering, WhatsApp reservations and local SEO, all working together around how a kitchen actually runs. The food-delivery platform we built for Boon Fresh and the menu-led Virginia Ice Cream site show how differently that mix comes together depending on the business.",
       "bullets": {
@@ -4517,7 +4518,7 @@
     "tourism": {
       "short": "Tourism & Hotels",
       "title": "Digital Solutions for Tourism & Hospitality",
-      "metaTitle": "Digital Solutions for Tourism & Hospitality | Piton",
+      "metaTitle": "Websites & Booking for Hotels and Tourism | Piton",
       "metaDescription": "From gallery-led hotel sites to WhatsApp-integrated transfer bookings and multilingual SEO, we build the full digital stack for tourism businesses.",
       "intro": "We build digital solutions for hotels, tour operators and transfer businesses that cover the whole guest journey, not just a promotional site — from first impression to booking. The Sammys Hotel gallery-led site and the WhatsApp-integrated booking flows we built for Jet Transfer Cyprus show how we work both sides of this sector.",
       "bullets": {
@@ -4543,7 +4544,7 @@
     "health": {
       "short": "Health & Clinics",
       "title": "Digital Solutions for Healthcare & Clinics",
-      "metaTitle": "Digital Solutions for Healthcare & Clinics | Piton",
+      "metaTitle": "Websites & Software for Clinics | Piton",
       "metaDescription": "For clinics and healthcare providers we design trust-building sites, appointment flows, WhatsApp reminders and multilingual SEO — not just a homepage.",
       "intro": "We design digital solutions for clinics and healthcare organizations that cover the whole path from earning trust to booking an appointment, not just a promotional site. The appointment-focused site we built for Dental Health — presenting treatments, equipment and the specialist team — shows how we apply a trust-first approach in this sector.",
       "bullets": {
@@ -4569,7 +4570,7 @@
     "construction": {
       "short": "Construction",
       "title": "Digital Solutions for Construction & Architecture",
-      "metaTitle": "Digital Solutions for Construction Firms | Piton",
+      "metaTitle": "Websites & Software for Construction Firms | Piton",
       "metaDescription": "From project galleries to e-commerce, ERP & CRM and local SEO, we build trust-focused digital solutions for construction firms and architecture studios.",
       "intro": "We build digital solutions for construction firms and architecture studios that turn finished projects into proof and support day-to-day operations, not just a corporate site. The project-portfolio sites we built for EKH Yapı and Alert Mühendislik, alongside the building-materials store we built for Beton Store, show how we work both the promotional and the operational side of this sector.",
       "bullets": {
@@ -4595,7 +4596,7 @@
     "education": {
       "short": "Education",
       "title": "Digital Solutions for Education Providers",
-      "metaTitle": "Digital Solutions for Education Providers | Piton",
+      "metaTitle": "Websites & Software for Education Providers | Piton",
       "metaDescription": "We build online application systems, automation, WhatsApp notifications, an AI assistant and SEO for schools, course centers and training providers.",
       "intro": "For your school, course center or training provider we digitize the enrollment process: a website with an online application flow, automation that takes over reminders your team sends by hand, instant WhatsApp notifications, and an AI assistant that answers from your program content. We don't yet have a reference project in education — but our booking-flow experience adapts directly to this need.",
       "bullets": {
@@ -4621,7 +4622,7 @@
     "beauty": {
       "short": "Beauty & Hair",
       "title": "Digital Solutions for Beauty Salons",
-      "metaTitle": "Digital Solutions for Beauty Salons | Piton",
+      "metaTitle": "Websites & Software for Beauty Salons | Piton",
       "metaDescription": "We build appointment-focused websites, WhatsApp booking automation, no-show reminders and local SEO for beauty salons, hairdressers and spas.",
       "intro": "For your beauty salon, hairdresser shop or spa we build digital solutions that rescue bookings from message traffic: a fast, mobile-first site, an automated WhatsApp booking flow, reminder automation that cuts no-shows, and local search visibility. We don't yet have a reference project in the beauty industry — but our booking-flow experience adapts directly to this need.",
       "bullets": {
@@ -4647,7 +4648,7 @@
     "engineering": {
       "short": "Engineering",
       "title": "Digital Solutions for Engineering Firms",
-      "metaTitle": "Digital Solutions for Engineering Firms | Piton",
+      "metaTitle": "Websites & Software for Engineering Firms | Piton",
       "metaDescription": "We build end-to-end digital solutions for engineering and technical consultancy firms: corporate sites, custom software, automation, AI assistants and SEO.",
       "intro": "For your engineering firm we build more than a corporate site — digital solutions spanning the quote process to project tracking: a multilingual website that shows your technical capability, automation that takes over repetitive workflows, and an AI assistant that answers from your documentation. Our Alert Mühendislik and BT Elevator projects show the website side of this approach.",
       "bullets": {
@@ -4673,7 +4674,7 @@
     "industry": {
       "short": "Manufacturing",
       "title": "Digital Solutions for Industry & Manufacturing",
-      "metaTitle": "Industry & Manufacturing Solutions | Piton",
+      "metaTitle": "Websites & Software for Manufacturers | Piton",
       "metaDescription": "We build corporate sites, ERP & CRM, B2B dealer portals, automation and SEO for factories, producers and industrial suppliers — end-to-end digital solutions.",
       "intro": "For your factory, production facility or industrial supplier we build digital solutions spanning production to dealer: a corporate website, an ERP & CRM system that unifies accounts, stock and production in one panel, a B2B portal where dealers place orders, and automation that takes over recurring work. Projects like FurCRM and Ambalaj Cini are concrete examples of this approach.",
       "bullets": {
@@ -4699,7 +4700,7 @@
     "insurance": {
       "short": "Insurance",
       "title": "Digital Solutions for Insurance Agencies",
-      "metaTitle": "Digital Solutions for Insurance Agencies | Piton",
+      "metaTitle": "Websites & Software for Insurance Agencies | Piton",
       "metaDescription": "Websites with quote forms, WhatsApp quote requests, policy renewal reminders and client tracking for insurance agencies, all from one team.",
       "intro": "An insurance agency's website has two jobs: explain the products clearly and get every quote request to you. For Alp Sigorta we built a corporate site with a service catalog, a quote form and information pages. We extend the same approach with quote requests over WhatsApp, renewal reminders and client tracking.",
       "bullets": {
@@ -4725,7 +4726,7 @@
     "logistics": {
       "short": "Logistics & Fleet",
       "title": "Digital Solutions for Logistics and Fleets",
-      "metaTitle": "Digital Solutions for Logistics and Fleets | Piton",
+      "metaTitle": "Software for Logistics and Fleet Companies | Piton",
       "metaDescription": "Automatic reports from GPS data, route control, operations panels and customer updates for logistics companies and vehicle fleets.",
       "intro": "In a fleet the data usually exists already: the tracking system records every movement, but the record never becomes a report. In our Minibus Route Control project we built a system that turns Excel data from a GPS program into per-line control reports. We adapt the same approach to logistics, shuttle and delivery fleets.",
       "bullets": {
@@ -4751,7 +4752,7 @@
     "service-companies": {
       "short": "Service Companies",
       "title": "Digital Solutions for Service Companies",
-      "metaTitle": "Digital Solutions for Service Companies | Piton",
+      "metaTitle": "Websites & Software for Service Companies | Piton",
       "metaDescription": "Service pages, job requests over WhatsApp, appointment tracking and local search visibility for cleaning, maintenance, renovation and technical service firms.",
       "intro": "For companies that offer several services, the biggest problem is showing at a glance what they do. For All Pro Cyprus we brought service details, references and contact information together on a multilingual site. We build the same order for cleaning, maintenance, renovation and technical service firms, together with job requests, planning and local search.",
       "bullets": {
@@ -4777,7 +4778,7 @@
     "media": {
       "short": "Media & Entertainment",
       "title": "Digital Solutions for Media and Entertainment",
-      "metaTitle": "Digital Solutions for Media & Entertainment | Piton",
+      "metaTitle": "Websites & Software for Media Companies | Piton",
       "metaDescription": "Live streaming integration, content platforms and interactive 3D experiences in the browser for radio stations, publishers, events and game teams.",
       "intro": "In media and entertainment the site has to be as good as the content itself: the stream must not drop, the page must open quickly, and visitors need a reason to come back. We built a custom-coded live stream for Radyo Juke, and with our own product Marisland we created a living 3D world you explore in the browser.",
       "bullets": {
@@ -4803,7 +4804,7 @@
     "car-rental": {
       "short": "Car Rental",
       "title": "Digital Solutions for Car Rental Companies",
-      "metaTitle": "Digital Solutions for Car Rental Companies | Piton",
+      "metaTitle": "Websites & Booking for Car Rental Companies | Piton",
       "metaDescription": "Multilingual websites, online booking, availability tracking and WhatsApp requests for car rental companies, from the airport to the return.",
       "intro": "In car rental, clients want to see the date, the car and the price at the same time. We build booking sites that bring all three onto one screen in several languages. We don't have a completed car rental project yet, but we used our online booking and price calculation experience for the same tourist audience on Jet Transfer Cyprus.",
       "bullets": {
@@ -4829,7 +4830,7 @@
     "law": {
       "short": "Law Firms",
       "title": "Digital Solutions for Law Firms",
-      "metaTitle": "Digital Solutions for Law Firms | Piton",
+      "metaTitle": "Websites & Software for Law Firms | Piton",
       "metaDescription": "Plain websites that respect lawyer advertising rules, case and deadline tracking, document automation and regular maintenance for law firms.",
       "intro": "A law firm's website is not like other business sites: in Türkiye, the regulation banning lawyer advertising limits what it may contain. We build plain sites that respect those limits, and systems that make case, deadline and document work easier inside the office. We don't have a completed project for a law firm yet, and we say so from the start.",
       "bullets": {
@@ -4954,8 +4955,8 @@
     },
     "lefkosa": {
       "title": "Web Design & Development in Nicosia",
-      "metaTitle": "Web Design & Development in Nicosia | Piton",
-      "metaDescription": "Corporate websites, local SEO and digital ads for businesses in Nicosia, including our Kıbrıs Lefkoşa Taksi project. In-person meetings when needed.",
+      "metaTitle": "Web Design in Nicosia, Cyprus: Websites & Development | Piton",
+      "metaDescription": "Website design and development for businesses in Nicosia: fast multilingual sites, local SEO and Google Ads. Clear price range and written scope up front.",
       "intro": "For Kıbrıs Lefkoşa Taksi, delivered directly in Nicosia, we built online booking, route calculation and an SEO setup that ranks it near the top for local searches like 'Nicosia taxi.' Combined with the holding, finance and service-sector projects we've completed across North Cyprus, we know what businesses in the capital need; the process runs online from start to finish, with in-person meetings when needed.",
       "bullets": {
         "1": "Local-SEO-focused corporate sites — as with Kıbrıs Lefkoşa Taksi, we build page structures that get found in searches naming 'Nicosia' and your service.",
@@ -5231,7 +5232,7 @@
     },
     "hotel-booking-website": {
       "title": "Hotel Website & Booking",
-      "metaTitle": "Hotel Website & Booking System | Piton",
+      "metaTitle": "Hotel Website with Online Booking System | Piton",
       "metaDescription": "We design photo-gallery-driven hotel websites with a custom-coded booking flow and multilingual structure. Example: the Sammys Hotel boutique property site.",
       "intro": "A hotel website is a showcase where the guest decides based on the photos and how easy booking is. For Sammys Hotel we built a booking system custom-coded to the hotel's own workflow instead of an off-the-shelf plugin: room selection, dates and requests all integrated into brand-specific design. We adapt the same approach to hospitality businesses of every size.",
       "bullets": {
@@ -5475,7 +5476,7 @@
       "ctaText": "Let's set up a Meta ad campaign for your agency -- we can start with an audit of your existing account.",
       "detail": {
         "1": "The biggest failure point for Meta ads in real estate is audience separation: a local buyer house-hunting in North Cyprus and an overseas investor evaluating the same listing show up with completely different questions. We structure the campaign around that split -- awareness, interest and lead-collection are targeted separately, each with its own budget and creative. No budget goes out before Meta Pixel and server-side Conversions API are both in place, so lead data stays accurate regardless of browser trackers. That distinction goes beyond translation -- motivation, budget expectations and decision timelines differ between the two groups, and the campaign message is built to reflect that difference.",
-        "2": "We've run this exact discipline in live Meta ad management for Ambalaj Cini, combining Google Ads and Meta to contribute to 30% business growth -- Pixel and Conversions API setup was the infrastructure behind that result. Our real estate-specific experience sits on the project side: we built multilingual real estate sites for Nexos Investment and Pinnacle Yatırım, designed with the local/foreign buyer split in mind from the start. We bring both together into one campaign structure built for your listings. Bringing the two together gives you an ad-management approach that recognizes real estate's specific buyer behavior while still producing measurable results, not just impressions.",
+        "2": "We've run this exact discipline in live Meta ad management for Ambalaj Cini, running Google Ads and Meta together, with Pixel and Conversions API set up before any campaign. Our real estate-specific experience sits on the project side: we built multilingual real estate sites for Nexos Investment and Pinnacle Yatırım, designed with the local/foreign buyer split in mind from the start. We bring both together into one campaign structure built for your listings. Bringing the two together gives you an ad-management approach that recognizes real estate's specific buyer behavior while still producing measurable results, not just impressions.",
         "3": "Creative production starts from what you already have -- professional photography isn't a prerequisite; we turn your existing photo and video content into static, video and carousel formats built for how people scroll Meta's feed. Once a campaign launches, the learning phase is tracked daily, with no major changes until the algorithm has enough data. Weekly reporting runs on lead count and cost per lead, not likes or reach -- and because we track which listing drove which campaign, budget can shift toward the properties actually generating demand. That discipline means budget consistently flows toward listings that actually convert, not the ones that simply collect likes."
       }
     },
@@ -5656,7 +5657,7 @@
     },
     "restaurant-qr-ordering": {
       "title": "QR Menu & Ordering for Restaurants",
-      "metaTitle": "QR Menu & Ordering for Restaurants | Piton",
+      "metaTitle": "Digital QR Menu & Ordering System for Restaurants | Piton",
       "metaDescription": "We build custom software for restaurants and cafes: table-side QR menu, direct ordering, and orders that land instantly on a kitchen screen — no paper tickets.",
       "intro": "A QR menu and ordering system lets a customer scan a code at their table, browse the menu, and place an order that lands instantly on a kitchen screen. We haven't delivered this exact flow for a restaurant yet; we adapt the order management from Boon Fresh and the real-time notification infrastructure from Ambalaj Cini to a restaurant's workflow.",
       "bullets": {
@@ -5707,8 +5708,8 @@
     "ecommerce-meta-ads": {
       "title": "Meta Ads for E-commerce",
       "metaTitle": "Meta Ads for E-commerce | Piton",
-      "metaDescription": "We run catalog and dynamic-retargeting Facebook/Instagram campaigns for online stores — part of the Google Ads plus Meta effort that grew Ambalaj Cini by 30%.",
-      "intro": "Meta ads for e-commerce turn your product catalog into automatic Facebook and Instagram ads and re-target visitors who leave your site without buying, with the exact product they looked at. At Ambalaj Cini, the Meta ads we ran alongside Google Ads campaigns were part of the effort that grew the business by 30%.",
+      "metaDescription": "We run catalog and dynamic-retargeting Facebook/Instagram campaigns for online stores — at Ambalaj Cini we run Meta alongside Google Ads.",
+      "intro": "Meta ads for e-commerce turn your product catalog into automatic Facebook and Instagram ads and re-target visitors who leave your site without buying, with the exact product they looked at. At Ambalaj Cini we run Meta ads together with the e-commerce platform we built and its Google Ads campaigns.",
       "bullets": {
         "1": "Catalog ads — your product feed connects to Meta so the entire catalog turns into ads automatically, instead of designing each one by hand.",
         "2": "Dynamic retargeting — a shopper who adds an item to cart and leaves sees an ad for that exact product.",
@@ -5724,7 +5725,7 @@
       },
       "detail": {
         "1": "In e-commerce, the value of Meta ads scales directly with catalog size: instead of advertising hundreds of products one by one, a product feed connects to Meta and the system decides what to show whom based on behavior. For this to work, measurement has to be set up correctly first — no budget should go out before Meta Pixel and server-side Conversions API are both in place, or which ad actually drove a sale will look incomplete because of browser trackers. Once that foundation is set, catalog ads and dynamic retargeting directly move conversion rate by calling a cart-abandoning shopper back with the exact product they saw.",
-        "2": "The concrete proof of this approach is Ambalaj Cini: alongside the e-commerce platform we built, we designed and ran Google Ads and Facebook (Meta) campaigns together, and the resulting growth effort delivered a 30% increase — a number we attribute to Google Ads and Meta working together, not to Meta alone. In our Meta ads service, we always set up Pixel and Conversions API before any campaign; campaign architecture is split into awareness, consideration, and conversion stages, each with its own budget and goal. Listed as a Meta Partner for this service, we report on revenue and ROAS, not likes or reach.",
+        "2": "The concrete example of this approach is Ambalaj Cini: alongside the e-commerce platform we built, we design and run Google Ads and Facebook (Meta) campaigns together; because the platform and the ads come from the same team, the measurement setup was right from day one. In our Meta ads service, we always set up Pixel and Conversions API before any campaign; campaign architecture is split into awareness, consideration, and conversion stages, each with its own budget and goal. Listed as a Meta Partner for this service, we report on revenue and ROAS, not likes or reach.",
         "3": "We start by auditing your existing account and any measurement infrastructure; if Pixel/Conversions API is missing or misconfigured, we fix that before building anything new on top of broken data. For catalog ads we prepare the product feed, and dynamic retargeting segments — cart abandoners, product viewers, past customers — are built separately. For the first two weeks we don't make major changes, giving the algorithm room to learn; after that, a weekly optimization cycle shifts budget toward whichever segment converts best. Our management fee is separate from ad spend — you pay Meta directly for that."
       },
       "ctaText": "Turn your catalog into automatic Meta ads — let's talk about Meta ads management for your store."
@@ -6040,7 +6041,6 @@
       "toTop": "Back to top"
     },
     "hero": {
-      "h1": "Piton: a digital studio based in Nicosia, Northern Cyprus. We grow your brand with digital solutions, automation and AI. Web, mobile, e-commerce, AI integration and SEO.",
       "location": "20% off for new clients",
       "title": "Websites, apps and AI for businesses.",
       "insight": "opening",
@@ -6055,7 +6055,8 @@
       "label": "About us",
       "line1": "The team that draws the design,",
       "line2": "also writes the code.",
-      "copy": "We are with you at every step of your project: from idea to launch, from design to code. We are an independent studio that brings design, code and AI under one roof. From startups to established brands, at any scale; with speed, quality and measurable business value."
+      "copy": "We are with you at every step of your project: from idea to launch, from design to code. We are an independent studio that brings design, code and AI under one roof. From startups to established brands, at any scale; with speed, quality and measurable business value.",
+      "region": "We serve businesses in <cyprus>North Cyprus</cyprus> and Türkiye: <nicosia>Nicosia</nicosia>, Kyrenia, <istanbul>Istanbul</istanbul> and, remotely, anywhere else."
     },
     "services": {
       "label": "Services",
@@ -6065,7 +6066,7 @@
       "h3": "one team.",
       "intro": "Five highlights from Piton’s {count} services. A website, an app, e-commerce or AI: let’s define what you need together.",
       "price": "Price range",
-      "detail": "View the service",
+      "detail": "View {service}",
       "all": "All services"
     },
     "products": {
@@ -6078,7 +6079,7 @@
         "horizonte": "Real Estate · Concept · {year}"
       },
       "link": {
-        "contact": "Let’s talk about a similar project",
+        "project": "View the project",
         "site": "Visit the site"
       }
     },
@@ -6086,6 +6087,7 @@
       "label": "Process",
       "heading": "No guesswork: from idea to launch in six steps",
       "note": "We follow the same flow on every project.",
+      "more": "Read the full process",
       "chips": {
         "1": {
           "a": "Needs and goals",
@@ -6129,7 +6131,7 @@
       "label": "Projects",
       "insight": "Projects",
       "unit": "projects",
-      "statement": "Our portfolio has {projects} projects; some of them are our own concept work. {services} services, {sectors} sectors, published in {languages} languages: Turkish, English and Russian.",
+      "statement": "Our portfolio has {projects} projects; some of them are our own concept work, and {listed} are on the Projects page. {services} services, {sectors} sectors, published in {languages} languages: Turkish, English and Russian.",
       "all": "All projects"
     },
     "footer": {

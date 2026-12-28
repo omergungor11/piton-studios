@@ -51,7 +51,10 @@
     "allAreas": "Hepsi",
     "shown": "{count} proje gösteriliyor",
     "end": "Sıradaki sizin projeniz olsun.",
-    "concepts": "Konseptleri sayfadan çıkmadan deneyin"
+    "concepts": "Konseptleri sayfadan çıkmadan deneyin",
+    "olderTitle": "Daha eski projeler",
+    "olderText": "Listede yalnız seçtiğimiz işler var. Sektörünüze yakın daha eski projelerimizi merak ediyorsanız yazın, size uygun örnekleri gönderelim.",
+    "olderCta": "Eski projeler hakkında bilgi alın"
   },
   "about": {
     "location": "KKTC ve Türkiye",

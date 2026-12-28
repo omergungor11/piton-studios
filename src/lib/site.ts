@@ -25,7 +25,9 @@ export const SITE = {
   /** Eski marka adi (2026-10'a kadar). Domain ayni kaldigi icin JSON-LD'de alternateName olarak kalir. */
   formerName: 'Piton Studios',
   email: 'hi@pitonstudios.com',
-  logo: `${SITE_URL}/logo-512.png`,
+  /** Anasayfadaki "Muhatabiniz" bolumunde ve Hakkimizda'da yazan kurucu; JSON-LD ve llms.txt buradan okur. */
+  founder: 'Ömer Faruk Güngör',
+  logo: `${SITE_URL}/piton-logo-512.png`,
   social: [
     'https://instagram.com/pitonstudios',
     'https://www.linkedin.com/company/piton-studios',
@@ -34,6 +36,9 @@ export const SITE = {
     'https://www.upwork.com/freelancers/~014180d98345b05f82',
     'https://www.behance.net/pitonstudios',
     'https://www.fiverr.com/users/pitonstudios/portfolio',
+    // Clutch profili 2026-12 yayinda (oturumsuz acilir). TechBehemoths profili Cloudflare
+    // dogrulamasi arkasinda, herkese acik oldugu dogrulanamadi; dogrulaninca eklenir.
+    'https://clutch.co/profile/piton',
     // Dribbble (omer-faruk-arlec) bilerek yok: hesap "Limited account", cikis yapmis
     // ziyaretciye ve crawler'a 404 donuyor — sameAs'e 404 veren profil yazilmaz.
   ],

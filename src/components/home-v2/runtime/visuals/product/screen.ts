@@ -8,6 +8,7 @@
 /* eslint-disable */
 import { LinearFilter, Mesh, ShaderMaterial, Texture, Vector2, Vector3, Vector4 } from "three";
 import { isLowPower } from "@/components/home-v2/runtime/core/frame";
+import { hasAcceleratedWebGL } from "@/components/home-v2/runtime/core/webgl";
 import { PAGE_BEND_VERTEX, addPageObject, applyDomMatrix, getBackground, getFrameId, getRenderer, matrixOf, opacityOf, pageBendGeometry } from "@/components/home-v2/runtime/gl/scene";
 import { BACKGROUND_UNIFORMS_GLSL, BACKGROUND_UNIFORM_NAMES, SILK_SHADE_GLSL } from "@/components/home-v2/runtime/gl/surface-shader";
 import { VISUAL_DPR_CAP, WHITE_PAPER } from "./lighting";
@@ -96,6 +97,8 @@ void main(){
 
 /** bundle `rV`: the screen as a WebGL context on the visual's own canvas */
 export function createCanvasScreen(s) {
+  // Yazılım render'da ürün ekranı shader'ı pahalıya gelir; çağıranın `null` yolu zaten var (bkz. core/webgl.ts).
+  if (!hasAcceleratedWebGL()) return null;
   const e = s.getContext("webgl", { antialias: !1, premultipliedAlpha: !1 });
   if (!e) return null;
   const cutout = "cutout" in s.dataset,

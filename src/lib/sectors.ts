@@ -184,6 +184,11 @@ export function getSectorBySlug(slug: string): Sector | undefined {
   return SECTORS.find((s) => s.slug === slug);
 }
 
+/** Projeyi isleri arasinda sayan sektor sayfalari — proje sayfasindan sektore ic link icin. */
+export function getSectorsByWork(workSlug: string): Sector[] {
+  return SECTORS.filter((s) => s.workSlugs.includes(workSlug));
+}
+
 export function getAllSectorSlugs(): string[] {
   return SECTORS.map((s) => s.slug);
 }

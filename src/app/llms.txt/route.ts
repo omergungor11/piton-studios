@@ -9,6 +9,8 @@
  * Dil: TR (varsayilan). Ceviri eksikse soru id'siyle listelenir, uretim patlamaz.
  */
 import trMessages from '@/messages/tr.json';
+import enMessages from '@/messages/en.json';
+import ruMessages from '@/messages/ru.json';
 import { SERVICES, WORKS } from '@/lib/data';
 import { SECTORS } from '@/lib/sectors';
 import { SOLUTIONS } from '@/lib/solutions';
@@ -18,16 +20,36 @@ import { FAQ_ITEMS, FAQ_COUNT, FAQ_UPDATED } from '@/lib/faq';
 import { readFaqEntries } from '@/lib/faq-content';
 import { absoluteUrl } from '@/lib/seo';
 import { SITE, SITE_URL } from '@/lib/site';
+import { PROJECT_LIST_WORKS } from '@/lib/project-list';
+import type { Locale } from '@/i18n/config';
 
 export const dynamic = 'force-static';
 
 /** JSON import'u kesin tiplenir; slug ile dinamik erisim icin gevsetiliyor. */
-const MESSAGES = trMessages as unknown as {
+type LlmsMessages = {
   servicesList?: Record<string, { title?: string; desc?: string } | undefined>;
   sectorItems?: Record<string, { title?: string } | undefined>;
   solutionItems?: Record<string, { title?: string } | undefined>;
   locationItems?: Record<string, { title?: string } | undefined>;
+  works?: Record<string, { title?: string; summary?: string; caseStudy?: unknown } | undefined>;
 };
+const MESSAGES = trMessages as unknown as LlmsMessages;
+
+/**
+ * Vaka calismasi olan ve projeler tablosunda gorunen isler. Tablodan bilincli
+ * gizlenen projeler (project-list.ts) burada da listelenmez.
+ */
+function caseStudyLines(locale: Locale, messages: LlmsMessages, conceptLabel: string): string[] {
+  const out: string[] = [];
+  for (const work of PROJECT_LIST_WORKS) {
+    const item = messages.works?.[work.slug];
+    if (!item?.caseStudy || !item.title) continue;
+    const url = absoluteUrl(locale, { pathname: '/projects/[slug]', params: { slug: work.slug } });
+    const concept = work.client === SITE.name ? ` (${conceptLabel})` : '';
+    out.push(`- [${item.title}](${url})${concept}${item.summary ? `: ${item.summary}` : ''}`);
+  }
+  return out;
+}
 
 const INTRO =
   'Piton (eski adiyla Piton Studios), 2021 yilinda kurulmus, Eskisehir merkezli bagimsiz bir dijital studyodur. ' +
@@ -35,13 +57,50 @@ const INTRO =
   'Web tasarimi ve gelistirme, ozel web uygulamalari ve yazilim (ERP/CRM dahil), e-ticaret, mobil/PWA, SEO ve GEO, ' +
   'Google Ads, yapay zeka entegrasyonu, is sureci otomasyonu ve bulut altyapisi hizmetleri verir. ' +
   'Kullanilan ana teknolojiler: Next.js, React, TypeScript, Node.js, Vercel. ' +
+  `Kurucusu ${SITE.founder}; teklif, tasarim ve kod ayni kiside, buyuk islerde Saiber ile ortak calisilir. ` +
   'Site tr, en ve ru dillerinde yayindadir.';
+
+const LOCALE_LABELS = {
+  en: { heading: 'English', services: 'Services', locations: 'Locations', cases: 'Case studies', faq: 'FAQ', concept: 'concept' },
+  ru: { heading: 'Русский', services: 'Услуги', locations: 'Регионы', cases: 'Кейсы', faq: 'Вопросы и ответы', concept: 'концепт' },
+} as const;
+
+/** Bir dilin hizmet, bolge, vaka ve SSS adresleri; metinler o dilin messages dosyasindan. */
+function localeSection(
+  locale: Locale,
+  raw: Parameters<typeof readFaqEntries>[0],
+  labels: (typeof LOCALE_LABELS)[keyof typeof LOCALE_LABELS],
+): string[] {
+  const messages = raw as unknown as LlmsMessages;
+  const faqEntries = new Map(readFaqEntries(raw).map((entry) => [entry.id, entry]));
+  const out: string[] = [`## ${labels.heading}`, '', `### ${labels.services}`, ''];
+  for (const service of SERVICES) {
+    const title = messages.servicesList?.[service.slug]?.title ?? service.title;
+    out.push(`- [${title}](${absoluteUrl(locale, { pathname: '/services/[slug]', params: { slug: service.slug } })})`);
+  }
+  out.push('', `### ${labels.locations}`, '');
+  for (const location of LOCATIONS) {
+    const title = messages.locationItems?.[location.slug]?.title ?? location.slug;
+    out.push(`- [${title}](${absoluteUrl(locale, { pathname: '/locations/[slug]', params: { slug: location.slug } })})`);
+  }
+  out.push('', `### ${labels.cases}`, '');
+  out.push(...caseStudyLines(locale, messages, labels.concept));
+  const faqUrl = absoluteUrl(locale, '/faq');
+  out.push('', `### ${labels.faq} (${faqUrl})`, '');
+  for (const item of FAQ_ITEMS) {
+    const entry = faqEntries.get(item.id);
+    if (entry) out.push(`- [${entry.q}](${faqUrl}#faq-${item.id})`);
+  }
+  out.push('');
+  return out;
+}
 
 /** Turkce bilmeyen model ve kullanicilar icin ayni ozetin Ingilizcesi. */
 const INTRO_EN =
   'Piton (formerly Piton Studios) is an independent digital studio founded in 2021 and based in Eskisehir, Turkey. ' +
   'It works remotely (in-person meetings possible in Turkey and North Cyprus), mainly for businesses in North Cyprus (TRNC) and Turkey, building websites, ' +
   'e-commerce stores, custom web applications and software (including ERP/CRM), automation and AI integrations. ' +
+  `Founded by ${SITE.founder}, who scopes, designs and builds each project; larger projects are delivered together with partner Saiber. ` +
   'English pages: ';
 
 export async function GET() {
@@ -96,6 +155,12 @@ export async function GET() {
   }
   lines.push('');
 
+  lines.push('## Vaka calismalari');
+  lines.push('');
+  lines.push(...caseStudyLines('tr', MESSAGES, 'konsept'));
+  lines.push(`- [Tum projeler](${absoluteUrl('tr', '/projects')})`);
+  lines.push('');
+
   lines.push('## SSS');
   lines.push('');
   lines.push(`${FAQ_COUNT} soru — tam sayfa: ${absoluteUrl('tr', '/faq')}`);
@@ -115,11 +180,16 @@ export async function GET() {
   }
   lines.push('');
 
+  // Ingilizce ("web design North Cyprus") ve Rusca sorgular icin ayni haritanin yerel adresleri.
+  // KKTC'deki Rusca konusan isletmeler ayri bir kitle; Rusca sayfalar da yayinda.
+  lines.push(...localeSection('en', enMessages, LOCALE_LABELS.en));
+  lines.push(...localeSection('ru', ruMessages, LOCALE_LABELS.ru));
+
   lines.push('## Iletisim');
   lines.push('');
   lines.push(`- [E-posta: ${SITE.email}](mailto:${SITE.email})`);
   lines.push(`- [Iletisim formu](${absoluteUrl('tr', '/contact')})`);
-  for (const link of SITE.social) lines.push(`- [Sosyal](${link})`);
+  for (const link of SITE.social) lines.push(`- [${new URL(link).hostname.replace(/^www\./, '')}](${link})`);
   lines.push('');
 
   return new Response(lines.join('\n'), {

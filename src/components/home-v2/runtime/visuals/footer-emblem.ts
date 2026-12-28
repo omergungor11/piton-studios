@@ -34,6 +34,7 @@ import { isLowPower } from "@/components/home-v2/runtime/core/frame";
 import { deferUntilRevealed } from "@/components/home-v2/runtime/core/tasks";
 import { CSS_EASE_IN } from "@/components/home-v2/runtime/core/ease";
 import { getRenderer, onFrame, rectInCanvas, precompile } from "@/components/home-v2/runtime/gl/scene";
+import { hasAcceleratedWebGL } from "@/components/home-v2/runtime/core/webgl";
 import { loadMarkModel } from "@/components/home-v2/runtime/gl/brand-mark";
 import { ModelReveal } from "@/components/home-v2/runtime/gl/view-helpers";
 import { ChromeScene, CHROME_ENV_SIZE } from "@/components/home-v2/runtime/visuals/chrome-text";
@@ -141,6 +142,12 @@ export class AwkFooterEmblem {
     if (!this.ready || this.failed || !host || host === this.host) return;
     if (this.renderer) {
       this.attach(host);
+      return;
+    }
+    // Ana sahne yoksa amblem kendi WebGL bağlamını açar. GPU'suz ortamda bu yalnız konsola three.js hatası
+    // yazar (sahne de zaten kapalıdır), o yüzden amblem hiç kurulmaz: bkz. core/webgl.ts.
+    if (!getRenderer() && !hasAcceleratedWebGL()) {
+      this.failed = true;
       return;
     }
     this.unmount();

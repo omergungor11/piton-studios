@@ -271,3 +271,22 @@
 | TASK-141 | GEO: konum her yerde Eskişehir — SSS, bölge sayfaları, Organization JSON-LD ve llms.txt (3 dil); ofis iddiası yok | S | COMPLETED |
 | TASK-142 | Hukuki sayfalarda veri sorumlusu konumu yalnız il (Eskişehir); yazılı başvuru için posta adresi e-postayla iletilir (3 dil) | S | COMPLETED |
 | TASK-143 | Gel Gez Gör önizleme görsellerinden (masaüstü, mobil, telefon, galeri, gri, küre) Google Translate çubuğu temizlendi | XS | COMPLETED |
+| TASK-144 | GEO: sektör, çözüm ve bölge sayfalarındaki SSS soruları FAQPage JSON-LD olarak da yazılır; KKTC ve Lefkoşa sayfalarına KKTC SSS sorusu ve proje süresi eklendi | S | COMPLETED |
+| TASK-145 | SEO: Proje sayfalarından ilgili sektör sayfasına iç link (3 dil); sektör sayfalarının site içi linki 1-2 idi | S | COMPLETED |
+| TASK-146 | Ambalaj Cini "%30 büyüme" oranı her yerden kaldırıldı (3 dil site metni, 6 blog yazısı, e-posta örneği, veri); yerine repodaki kapsam ve teknoloji bilgisi yazıldı | S | COMPLETED |
+| TASK-147 | SEO: Projeler sayfasına "Daha eski projeler" bilgi kutusu (iletişime); anasayfa süreç bölümünden Nasıl çalışıyoruz sayfasına link (3 dil) | XS | COMPLETED |
+| TASK-148 | 3B sahne ve shader'lar yalnız donanım hızlandırmalı WebGL'de açılır (GPU'suz ortamda Google ölçemiyordu); sahnesiz yoldaki konsol hataları giderildi (ölçüm: `piton-plans/site-v2/webgl-yazilim-render.md`) | M | COMPLETED |
+| TASK-149 | GEO: Clutch profili Organization JSON-LD `sameAs` listesine eklendi; llms.txt'teki profil linkleri site adıyla yazılır | XS | COMPLETED |
+| TASK-150 | SEO: Lefkoşa/Nicosia bölge sayfası meta başlık ve açıklaması tıklama için yenilendi (3 dil); "web design nicosia" 4,9. sırada, 0 tık | XS | COMPLETED |
+| TASK-151 | Açılış ekranı daha erken açılır: sayaç 3B motor inerken sayar, three.js ve yansıma haritası küçüldü, `/v2` dosyaları tarayıcıda saklanır (ölçüm: `piton-plans/site-v2/acilis-suresi.md`) | M | COMPLETED |
+| TASK-152 | Projeler sayfası Google puanı: ilk galeri görselleri HTML'de, kareler baştan yerinde (kayma yok), React #418 baştan çizme hatası bütün sayfalarda giderildi (`piton-plans/site-v2/projeler-puani.md`) | M | COMPLETED |
+| TASK-153 | SEO: Anasayfa Google başlığı ve açıklaması hizmetleri ve bölgeyi söylüyor (3 dil); eski başlık "Piton — Dijital Stüdyo" hiçbir hizmet kelimesi taşımıyordu | XS | COMPLETED |
+| TASK-154 | GEO: llms.txt'e vaka çalışmaları (projeler tablosunda görünenler) ve İngilizce bölüm (hizmet, bölge, vaka, SSS adresleri) eklendi | XS | COMPLETED |
+| TASK-155 | SEO: anasayfa ve Google açıklaması hizmet bölgesiyle (Kıbrıs ve Türkiye; Lefkoşa, Girne, İstanbul, uzaktan her yer), merkez iddiası yok: "Lefkoşa merkezli" yanlıştı, "Eskişehir merkezli" oradaki PİTON Technology ile karışıyordu; site ikonu sabit adreste, logo yeni dosya adıyla | S | COMPLETED |
+| TASK-157 | GEO: Organization JSON-LD'ye kurucu (founder, Person) ve llms.txt özetine kurucu ve Saiber ortaklığı; bilgi anasayfadaki Muhatabınız bölümüyle aynı | XS | COMPLETED |
+| TASK-156 | SEO: Otel sitesi çözüm sayfası Google başlığı "online rezervasyon" aramasına göre (3 dil); transfer proje sayısı ru/tr metinlerinde 5 → 4 düzeltildi | XS | COMPLETED |
+| TASK-160 | SEO: anasayfa denetiminin ilk paketi: Google'ın siyah ekran görüntüsü (çok yüksek pencere), görünen başlık h1, hizmet bölgesi satırı ve bölge linkleri, proje kartlarından vaka sayfalarına link, hizmet adını söyleyen linkler, 42/69 proje açıklaması, sitemap tarihi, telefon JSON-LD | S | IN_REVIEW |
+| TASK-159 | SEO: QR menü çözüm sayfası Google başlığı "электронное меню" / dijital menü aramasına göre (3 dil); TASK-153 durumu COMPLETED | XS | IN_REVIEW |
+| TASK-158 | GEO: llms.txt'e Rusça bölüm (hizmet, bölge, vaka, SSS adresleri); EN ve RU bölümü tek fonksiyondan üretilir | XS | COMPLETED |
+| TASK-160 | GEO: Proje sayfası CreativeWork JSON-LD: dil, vaka sonucu (abstract), Saiber ortaklığı (contributor); konseptlerde müşteri yazılmaz, "Concept project" türü | XS | COMPLETED |
+| TASK-161 | SEO: 19 sektör sayfasının Google başlığı "Dijital Çözümler" yerine aranan ifadeyle (web sitesi, yazılım, rezervasyon; 3 dil); ru QR menü açıklaması 160 karaktere | S | COMPLETED |

@@ -7,7 +7,7 @@ import { landingRelations, landingText, type LandingEntry, type LandingText } fr
 import { LOCATIONS, getLocationBySlug } from '@/lib/locations';
 import { SOLUTIONS, getSolutionBySlug, getSolutionsBySector } from '@/lib/solutions';
 import { getSectorBySlug, messageString, sectorFallbackTitle, sectorText } from '@/lib/sectors';
-import { absoluteUrl, breadcrumbJsonLd, organizationJsonLd, webPageJsonLd } from '@/lib/seo';
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, organizationJsonLd, webPageJsonLd } from '@/lib/seo';
 import { fillFaqTokens } from '@/lib/faq-content';
 import { ARROW, projectHref, waLink, waProps } from '../sections';
 import ProjectCarousel, { type CarouselProject } from '../project-carousel';
@@ -125,6 +125,11 @@ export default async function LandingPage({ kind, slug }: { kind: LandingKind; s
   const workTitle = (id: string, fallback: string) => messageString(messages, ['works', id, 'title']) ?? fallback;
   const workKind = (id: string, fallback: string) => messageString(messages, ['works', id, 'kind']) ?? fallback;
   const faqPath = getPathname({ locale, href: '/faq' });
+  // Sayfada açılır olarak görünen sorular FAQPage olarak da yazılır: yapay zekâ yanıtları soru-cevabı bu sayfadan alıntılayabilsin.
+  // Cevabı eksik soru JSON-LD'ye girmez (faq-content.ts kuralı).
+  const faqAnswers = faqLinks
+    .map((f) => ({ q: f.q, a: fillFaqTokens(messageString(messages, ['faqItems', f.id, 'a']) ?? '') }))
+    .filter((f) => f.q && f.a);
 
   // ---- Projeler: ilgili işler önde; ekran görüntüsü olanlar carousel'e girer, ardından diğer projeler
   const own: CarouselProject[] = works
@@ -193,6 +198,7 @@ export default async function LandingPage({ kind, slug }: { kind: LandingKind; s
                 })),
               }
             : null,
+          faqJsonLd(faqAnswers, { id: `${pageUrl}#faq`, inLanguage: locale as Locale }),
           {
             ...breadcrumbJsonLd([
               { name: 'Piton', url: absoluteUrl(locale, '/') },

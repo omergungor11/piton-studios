@@ -1,3 +1,4 @@
+import { PHONE_HREF } from '@/components/v2/contact';
 import type { Metadata } from 'next';
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
@@ -147,6 +148,13 @@ export function organizationJsonLd(): JsonLdObject {
     description:
       'Independent digital studio founded in 2021 and based in Eskişehir, Turkey. Builds websites, e-commerce stores, custom web applications and automation for businesses in North Cyprus (TRNC) and Turkey. Works remotely, with in-person meetings available in Turkey and North Cyprus.',
     foundingDate: '2021',
+    // Anasayfadaki "Muhatabiniz" bolumuyle ayni bilgi: teklif, tasarim ve kod ayni kiside.
+    founder: {
+      '@type': 'Person',
+      name: SITE.founder,
+      jobTitle: 'Founder, designer and developer',
+      worksFor: { '@id': `${SITE_URL}/#organization` },
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Eskişehir',
@@ -171,6 +179,7 @@ export function organizationJsonLd(): JsonLdObject {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
+      telephone: PHONE_HREF.replace('tel:', ''),
       email: SITE.email,
       availableLanguage: ['tr', 'en', 'ru'],
     },
@@ -258,18 +267,27 @@ export function creativeWorkJsonLd(input: {
   year?: string;
   keywords?: string[];
   client?: string;
+  collaborator?: string;
+  outcome?: string;
+  locale?: Locale;
 }): JsonLdObject {
+  // Konsept projelerde musteri yok (client = Piton): sourceOrganization yazilmaz, tur "concept" olur.
+  const isConcept = input.client === SITE.name;
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: input.name,
     description: input.description,
     url: input.url,
+    ...(input.locale ? { inLanguage: input.locale } : {}),
     ...(input.image ? { image: input.image } : {}),
     ...(input.year ? { dateCreated: input.year } : {}),
     ...(input.keywords?.length ? { keywords: input.keywords.join(', ') } : {}),
-    ...(input.client ? { sourceOrganization: { '@type': 'Organization', name: input.client } } : {}),
+    ...(input.client && !isConcept ? { sourceOrganization: { '@type': 'Organization', name: input.client } } : {}),
+    ...(isConcept ? { genre: 'Concept project' } : {}),
+    ...(input.outcome ? { abstract: input.outcome } : {}),
     creator: { '@id': `${SITE_URL}/#organization` },
+    ...(input.collaborator ? { contributor: { '@type': 'Organization', name: input.collaborator } } : {}),
   };
 }
 
