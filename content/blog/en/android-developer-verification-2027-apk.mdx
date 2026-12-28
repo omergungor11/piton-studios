@@ -1,7 +1,7 @@
 ---
 title: "The end of anonymous Android apps: what 2027 developer verification means for businesses"
 description: "Google rolls out Android developer verification worldwide from January 2027. Timeline, requirements and a checklist for company apps distributed as APKs."
-date: 2026-12-16
+date: 2026-12-28
 tags: ["mobile apps", "android", "security"]
 author: "Piton"
 draft: false
@@ -21,8 +21,6 @@ sources:
     url: "https://gs.statcounter.com/os-market-share/mobile/turkey"
   - title: "StatCounter — Mobile Operating System Market Share Worldwide"
     url: "https://gs.statcounter.com/os-market-share/mobile/worldwide"
-  - title: "StatCounter — Mobile Operating System Market Share Europe"
-    url: "https://gs.statcounter.com/os-market-share/mobile/europe"
 faq:
   - q: "When does Android developer verification start in Türkiye?"
     a: "According to Google's announcement of 19 November 2026, the global rollout begins in January 2027 with Google Play, Galaxy Store, Honor, Oppo, Xiaomi, Transsion and Vivo. It will then expand to all countries and all installation sources over several months. Google has not named a separate month for Türkiye, so completing registration now is the safest route."
@@ -40,7 +38,7 @@ If you distribute your Android app outside Google Play, for example through a do
 file for your field team, the rules change in 2027. Google is rolling out developer verification worldwide from January
 2027: once protections are live, an app from a developer who has not verified their identity cannot be newly installed
 on certified Android devices. This post covers the timeline, who is affected, the exceptions and what a business should
-do before January. For the general picture of publishing on app stores, see the
+do as soon as possible. For the general picture of publishing on app stores, see the
 [related question on our FAQ page](/en/faq#faq-app-store-publishing).
 
 <KeyTakeaways
@@ -64,8 +62,7 @@ Verification confirms who the developer is; it does not check the app's content 
 
 In its [announcement of 19 November 2026](https://developer.android.com/blog/posts/android-developer-verification-2027),
 Google clarified the timeline. Verification has been open to all developers since March 2026, and millions of apps have
-been registered since then. According to Google, these apps represent over 99% of Android installs worldwide. The
-remaining 1% is largely apps distributed outside the stores and not yet registered.
+been registered since then. According to Google, these apps represent over 99% of Android installs worldwide.
 
 <BarChart
   title="Malware risk by source"
@@ -91,25 +88,24 @@ remaining 1% is largely apps distributed outside the stores and not yet register
 | Following months | Protections expand to all countries and all installation sources, including directly downloaded APKs |
 
 Google has not named a separate month for Türkiye and gives no dates beyond "several months". For a business the
-practical conclusion is simple: finishing registration before January is cheaper than trying to guess when the date
+practical conclusion is simple: finishing registration as soon as possible is cheaper than trying to guess when the date
 will arrive.
 
 ## Why does it matter more in Türkiye?
 
 The rule only concerns Android devices, but most mobile users in Türkiye are on Android.
 [According to StatCounter](https://gs.statcounter.com/os-market-share/mobile/turkey), 78.43% of mobile web traffic in
-Türkiye came from Android devices in November 2026. That is above the world and European averages:
+Türkiye came from Android devices in November 2026. That is above the world average for the same month (72.06%):
 
 <BarChart
   title="Android's share of mobile operating systems"
-  caption="Share of mobile web traffic, percent. Türkiye November 2026, world and Europe September 2026. Source: StatCounter."
+  caption="Share of mobile web traffic, percent, November 2026. Source: StatCounter."
   unit="%"
   max={100}
   dataTableLabel="Show data as a table"
   data={[
     { label: "Türkiye", value: 78.43, highlight: true },
-    { label: "World", value: 69.17 },
-    { label: "Europe", value: 64.68 },
+    { label: "World", value: 72.06 },
   ]}
 />
 
@@ -145,8 +141,7 @@ apps can connect it to their build process through two APIs.
 
 <Callout type="warn" title="Don't put the D-U-N-S number on hold">
   If you will open an account in the company's name, check the D-U-N-S number first. If you don't have one, the
-  application can take up to 28 days; starting today is just enough to finish registration before the first wave in
-  January 2027.
+  application can take up to 28 days; even if you start today the number may be delayed, so apply without waiting.
 </Callout>
 
 <BlogFigure name="android-developer-verification-2027" alt="A diagram flowing from left to right. On the left, an identity document with a check mark represents the developer. A light line runs from the document to a registration panel holding stacked app layers, one highlighted. From the registration panel, paths branch to three distribution channels: two app store panels and a direct download window shown with a download arrow. The three channels connect to a phone on the right with a shield above it. A dashed path leaving the bottom of the registration panel ends at a cross. At the bottom, a company store panel with a shield reaches the phone directly along a separate, moving path." caption="A registered developer's app reaches the phone both from stores and from direct downloads. An unregistered app cannot be installed while protections are live. Apps distributed through a company store to managed devices are exempt from the requirement." />
@@ -168,7 +163,7 @@ scams.
   distributing the app from a company store lets you use the verification exception and manage updates from one place.
 </Callout>
 
-## Checklist before January
+## Checklist
 
 | Step | What to do |
 | --- | --- |
@@ -196,10 +191,9 @@ whoever publishes the app to an identity, having the account in the company's na
 Android's open installation model continues, but every app will now have a verified developer behind it. The global
 rollout that starts in January 2027 first covers the major stores and, in the following months, directly downloaded
 APKs as well. Because most mobile users in Türkiye are on Android, companies that distribute field and dealer apps
-outside the stores need to take inventory, move the account to the company and complete registration before January. If
+outside the stores need to take inventory, move the account to the company and complete registration as soon as possible. If
 the app is only a few screens, a web app that needs no installation may also be an option; we covered the differences in
-[PWA vs native app](/en/blog/pwa-vs-native-app), and mobile trends in Türkiye in our
-[mobile app trends post](/en/blog/turkiye-mobile-app-trends-2026-for-businesses).
+[PWA vs native app](/en/blog/pwa-vs-native-app).
 
 If you want to sort out your app's distribution and developer account, take a look at our
 [Mobile App](/en/services/mobile-app), [PWA](/en/services/progressive-web-app) and

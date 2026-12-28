@@ -1,7 +1,7 @@
 ---
 title: "Google Ads AI Max'a geçiş: arama kampanyalarınızda ne değişti?"
 description: "Geniş eşleme ve otomatik öğe kullanan arama kampanyaları AI Max'a taşındı, DSA sırada. Ne değişti, veriler ne diyor, KOBİ'ler neyi kontrol etmeli?"
-date: 2026-11-01
+date: 2026-12-28
 tags: ["google ads", "dijital pazarlama", "yapay zeka"]
 author: "Piton"
 draft: false
@@ -15,6 +15,10 @@ sources:
     url: "https://ppc.land/google-delays-dsa-to-ai-max-automigration-to-february-2027/"
   - title: "PPC Land — Google's AI Max for Search campaigns deliver meh results, industry tests reveal"
     url: "https://ppc.land/googles-ai-max-for-search-campaigns-deliver-meh-results-industry-tests-reveal/"
+  - title: "Google — DSA upgrade to AI Max (2026)"
+    url: "https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/"
+  - title: "PPC Land — Independent tests show AI Max underperforms traditional match types (8 Kasım 2025)"
+    url: "https://ppc.land/independent-tests-show-ai-max-underperforms-traditional-match-types/"
   - title: "PPC Land — Google Ads forces some CPAs to double starting August 17"
     url: "https://ppc.land/google-ads-forces-some-cpas-to-double-starting-august-17/"
   - title: "Relevant Audience — Google Ads deprecations: 2026 to 2027 timeline"
@@ -87,6 +91,9 @@ Google ayarların "eski kurulumu yakından yansıtacak" şekilde yapılandırıl
 [PPC Land'in haberine göre](https://ppc.land/google-delays-dsa-to-ai-max-automigration-to-february-2027/)
 DSA geçişi başta Eylül 2026 için planlanmıştı; Google bunu Şubat 2027'ye erteledi. Taşınan DSA
 kampanyalarında arama terimi eşleştirme, metin özelleştirme ve son URL genişletme varsayılan olarak açık geliyor.
+ACA ve geniş eşleme kampanyalarının otomatik geçişinde ise [Google](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/)
+yalnız arama terimi eşleştirme ve metin özelleştirmeyi açık sayıyor; son URL genişletme bu kampanyalarda varsayılan
+olarak kapalı. Taşınan kampanyanızda hangi özelliğin açık olduğunu ayarlardan kontrol edin.
 
 <Callout type="warn" title="İki dilli hesaplar için ayrı kontrol">
   [Relevant Audience'ın derlediği takvime göre](https://www.relevantaudience.com/google-ads-en/google-ads-deprecations-2026-2027-timeline/)
@@ -100,27 +107,15 @@ kampanyalarında arama terimi eşleştirme, metin özelleştirme ve son URL geni
 Google'ın duyurusuna göre AI Max'ı açan reklamverenler benzer CPA veya ROAS'ta genellikle **%14 daha fazla
 dönüşüm veya dönüşüm değeri** görüyor. Ağırlıklı olarak tam ve sıralı eşleme kullanan kampanyalarda bu
 oran %27'ye çıkıyor; Google bunu dönüşümlerinin %70'inden fazlası tam veya sıralı eşlemeden gelen,
-perakende dışı kampanyaların iç verisine dayandırıyor. PPC Land, Google'ın Mayıs 2026'da Shopping
-genişlemesiyle bu rakamı "ortalama %7 daha fazla dönüşüm" olarak güncellediğini aktarıyor.
+perakende dışı kampanyaların iç verisine dayandırıyor. Google'ın 2026'da paylaştığı ayrı bir veri, üç özelliğin
+tamamını kullanan perakende dışı kampanyaları yalnız arama terimi eşleştirmeyi kullananlarla karşılaştırıyor: fark
+ortalama %7. Bu rakam %14'ün güncellenmiş hâli değil, başka bir karşılaştırma.
 
 <StatGrid
   items={[
     { value: "%14", label: "Google'ın 2025'te açıkladığı ortalama ek dönüşüm, benzer maliyette", note: "GOOGLE" },
-    { value: "%7", label: "Mayıs 2026'da güncellenen ortalama ek dönüşüm", note: "PPC LAND" },
-    { value: "%99", label: "Bir ajans testinde dönüşüm getirmeyen AI Max gösterimlerinin payı", note: "PPC LAND" },
-  ]}
-/>
-
-<BarChart
-  title="Google'ın AI Max için açıkladığı ortalama ek dönüşüm"
-  caption="Benzer CPA/ROAS'ta ek dönüşüm veya dönüşüm değeri, yüzde. Kaynak: Google (2025), PPC Land (2026 güncellemesi)."
-  unit="%"
-  max={30}
-  dataTableLabel="Veriyi tablo olarak göster"
-  data={[
-    { label: "Tüm kampanyalar (2025)", value: 14 },
-    { label: "Ağırlıklı tam/sıralı eşleme (2025)", value: 27, highlight: true },
-    { label: "Ortalama, güncel (Mayıs 2026)", value: 7 },
+    { value: "%27", label: "Ağırlıklı tam ve sıralı eşleme kullanan kampanyalarda, Google'a göre", note: "GOOGLE" },
+    { value: "%35", label: "Bağımsız bir analizde AI Max'ın daha düşük ROAS'ı, 250'den fazla perakende kampanyası (2025)", note: "PPC LAND" },
   ]}
 />
 
@@ -130,18 +125,17 @@ trafik de anlamına gelebilir.
 
 ## Bağımsız testler ne diyor?
 
-Sektörden gelen ilk veriler daha temkinli. [Monks'tan Ezra Sackett'in paylaştığı testte](https://ppc.land/googles-ai-max-for-search-campaigns-deliver-meh-results-industry-tests-reveal/)
-birden fazla müşteri hesabında AI Max özellikleriyle eşleşen yaklaşık 30.000 arama terimi incelendi:
-gösterimlerin %99'u hiç dönüşüm getirmedi, arama terimlerinin %31'i 25 karakteri aşıyordu ve terimlerin
-yarısından azı bir anahtar kelimeyle eşleşmiş görünüyordu.
+Sektörden gelen ilk veriler daha temkinli. [Monks'tan Ezra Sackett'in Ağustos 2025'te paylaştığı analizde](https://ppc.land/googles-ai-max-for-search-campaigns-deliver-meh-results-industry-tests-reveal/)
+AI Max özellikleriyle eşleşen yaklaşık 30.000 arama teriminin %31'i 25 karakteri aşıyordu ve terimlerin yarısından
+azı bir anahtar kelimeyle eşleşmiş görünüyordu.
 
-PPC Land ayrıca 250'den fazla perakende kampanyasında yapılan bağımsız testlerde AI Max'ın geleneksel
-eşleme türlerine göre yaklaşık %35 daha düşük ROAS verdiğini ve tek bir reklamverenin dört aylık
+[PPC Land'in Kasım 2025'te aktardığı](https://ppc.land/independent-tests-show-ai-max-underperforms-traditional-match-types/)
+bağımsız testlerde, 250'den fazla perakende kampanyasında AI Max'ın geleneksel eşleme türlerine göre yaklaşık %35 daha düşük ROAS verdiğini ve tek bir reklamverenin dört aylık
 karşılaştırmasında dönüşüm başı maliyetin AI Max'ta 100,37 dolar, sıralı eşlemede 43,97 dolar olduğunu aktarıyor.
 
 <BarChart
   title="Tek hesapta dönüşüm başı maliyet karşılaştırması"
-  caption="Dört aylık dönem, ABD doları. Tek bir reklamverenin verisi, genelleştirilemez. Kaynak: PPC Land (Xavier Mantica verisi)."
+  caption="Dört aylık dönem, ABD doları, 2025. Tek bir reklamverenin verisi, genelleştirilemez. Kaynak: PPC Land (Xavier Mantica verisi)."
   unit=" $"
   max={120}
   dataTableLabel="Veriyi tablo olarak göster"
@@ -210,5 +204,5 @@ yapay zekâ bütçeyi kendi bildiği gibi harcar.
 
 Kampanyalarınızın geçişten nasıl etkilendiğini birlikte incelemek isterseniz [Google Ads](/tr/hizmetler/google-ads),
 [SEO ve GEO](/tr/hizmetler/seo-geo) ve [bakım ve destek](/tr/hizmetler/bakim-ve-destek) hizmet sayfalarımıza
-bakabilir, [Google Ads mi SEO mu yazımızı](/tr/blog/google-ads-mi-seo-mu) okuyabilir ya da doğrudan
+bakabilir, [Google Ads mı SEO mu yazımızı](/tr/blog/google-ads-mi-seo-mu) okuyabilir ya da doğrudan
 [iletişime geçebilirsiniz](/tr/iletisim).

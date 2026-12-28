@@ -1,7 +1,7 @@
 ---
 title: "Android'de kayıtsız uygulama dönemi bitiyor: 2027 geliştirici doğrulaması işletmeler için ne demek?"
 description: "Google, Android geliştirici doğrulamasını Ocak 2027'de tüm dünyaya yayıyor. APK ile dağıtılan şirket uygulamaları için takvim, şartlar ve kontrol listesi."
-date: 2026-12-16
+date: 2026-12-28
 tags: ["mobil uygulama", "android", "güvenlik"]
 author: "Piton"
 draft: false
@@ -21,8 +21,6 @@ sources:
     url: "https://gs.statcounter.com/os-market-share/mobile/turkey"
   - title: "StatCounter — Mobile Operating System Market Share Worldwide"
     url: "https://gs.statcounter.com/os-market-share/mobile/worldwide"
-  - title: "StatCounter — Mobile Operating System Market Share Europe"
-    url: "https://gs.statcounter.com/os-market-share/mobile/europe"
 faq:
   - q: "Android geliştirici doğrulaması Türkiye'de ne zaman başlıyor?"
     a: "Google'ın 19 Kasım 2026 duyurusuna göre küresel yayılım Ocak 2027'de Google Play, Galaxy Store, Honor, Oppo, Xiaomi, Transsion ve Vivo mağazalarıyla başlıyor. Ardından birkaç ay içinde tüm ülkelere ve tüm kurulum kaynaklarına genişleyecek. Google, Türkiye için ayrı bir ay belirtmedi; bu yüzden kaydı şimdiden tamamlamak en güvenli yol."
@@ -39,7 +37,7 @@ faq:
 Android uygulamanızı Google Play dışında, örneğin bayilere bir indirme bağlantısıyla ya da sahadaki ekibe APK dosyası
 olarak dağıtıyorsanız 2027'de kurallar değişiyor. Google, geliştirici doğrulamasını Ocak 2027'den itibaren tüm dünyaya
 yayıyor: kimliğini doğrulamamış bir geliştiricinin uygulaması, koruma devreye girdiğinde sertifikalı Android cihazlara
-yeni kurulamayacak. Bu yazıda takvimi, kimlerin etkilendiğini, istisnaları ve bir işletmenin ocak ayından önce yapması
+yeni kurulamayacak. Bu yazıda takvimi, kimlerin etkilendiğini, istisnaları ve bir işletmenin mümkün olan en kısa sürede yapması
 gerekenleri anlatıyoruz. Uygulama mağazalarında yayın sürecinin genel çerçevesini
 [SSS sayfamızdaki ilgili soruda](/tr/sss#faq-app-store-publishing) bulabilirsiniz.
 
@@ -66,7 +64,6 @@ denetlemiyor.
 [19 Kasım 2026 tarihli duyuruda](https://developer.android.com/blog/posts/android-developer-verification-2027) Google
 takvimi netleştirdi. Doğrulama Mart 2026'dan beri tüm geliştiricilere açık ve o tarihten bu yana milyonlarca uygulama
 kaydedildi. Google'a göre bu uygulamalar dünya genelindeki Android kurulumlarının yüzde 99'undan fazlasını oluşturuyor.
-Yani kalan yüzde 1'lik kısım, büyük ölçüde mağaza dışından dağıtılan ve henüz kaydedilmemiş uygulamalar.
 
 <BarChart
   title="Kötü amaçlı yazılım riski, kaynağa göre"
@@ -92,25 +89,24 @@ Yani kalan yüzde 1'lik kısım, büyük ölçüde mağaza dışından dağıtı
 | Sonraki aylar | Koruma tüm ülkelere ve tüm kurulum kaynaklarına, yani doğrudan indirilen APK'lara da genişliyor |
 
 Google, Türkiye için ayrı bir ay belirtmedi ve "birkaç ay" ifadesinden sonrası için tarih vermedi. Bir işletme için
-pratik sonuç basit: kayıt işini ocak ayından önce bitirmek, tarihin ne zaman geleceğini tahmin etmeye çalışmaktan daha
+pratik sonuç basit: kayıt işini mümkün olan en kısa sürede bitirmek, tarihin ne zaman geleceğini tahmin etmeye çalışmaktan daha
 ucuz.
 
 ## Türkiye'de neden daha önemli?
 
 Kural yalnızca Android cihazları ilgilendiriyor, ama Türkiye'de mobil kullanıcıların büyük çoğunluğu Android'de.
 [StatCounter verisine göre](https://gs.statcounter.com/os-market-share/mobile/turkey) Kasım 2026'da Türkiye'deki mobil
-web trafiğinin yüzde 78,43'ü Android cihazlardan geliyor. Bu oran dünya ve Avrupa ortalamasının üzerinde:
+web trafiğinin yüzde 78,43'ü Android cihazlardan geliyor. Bu oran aynı ay dünya ortalamasının (yüzde 72,06) üzerinde:
 
 <BarChart
   title="Mobil işletim sistemlerinde Android'in payı"
-  caption="Mobil web trafiğindeki pay, yüzde. Türkiye Kasım 2026, dünya ve Avrupa Eylül 2026 verisi. Kaynak: StatCounter."
+  caption="Mobil web trafiğindeki pay, yüzde, Kasım 2026. Kaynak: StatCounter."
   unit="%"
   max={100}
   dataTableLabel="Veriyi tablo olarak göster"
   data={[
     { label: "Türkiye", value: 78.43, highlight: true },
-    { label: "Dünya", value: 69.17 },
-    { label: "Avrupa", value: 64.68 },
+    { label: "Dünya", value: 72.06 },
   ]}
 />
 
@@ -146,7 +142,7 @@ ve çok sayıda uygulaması olan ekipler bunu iki API ile derleme sürecine bağ
 
 <Callout type="warn" title="D-U-N-S numarasını beklemeye almayın">
   Şirket adına hesap açacaksanız ilk iş D-U-N-S numarasını kontrol edin. Numara yoksa başvurusu 28 güne kadar
-  sürebiliyor; bugün başlamak, Ocak 2027'deki ilk dalgadan önce kaydı bitirmeye ancak yetiyor.
+  sürebiliyor; bugün başlasanız bile numara gecikebilir; beklemeden başvurun.
 </Callout>
 
 <BlogFigure name="android-developer-verification-2027" alt="Soldan sağa akan bir şema. Solda onay işaretli bir kimlik belgesi geliştiriciyi temsil ediyor. Belgeden bir kayıt paneline ışık çizgisi gidiyor; panelde biri vurgulu uygulama katmanları var. Kayıt panelinden üç dağıtım kanalına yollar ayrılıyor: iki uygulama mağazası paneli ve bir indirme okuyla gösterilen doğrudan indirme penceresi. Üç kanal sağda üzerinde kalkan bulunan bir telefona bağlanıyor. Kayıt panelinin altından çıkan kesik bir yol bir çarpıda bitiyor. En altta kalkanlı bir kurumsal mağaza paneli ayrı, hareketli bir yolla doğrudan telefona ulaşıyor." caption="Kayıtlı geliştiricinin uygulaması mağazadan da doğrudan indirmeden de telefona ulaşır. Kayıtsız uygulama koruma devredeyken kurulamaz. Kurumun yönettiği cihazlara kurumsal mağazadan dağıtılan uygulamalar bu şarttan muaf." />
@@ -169,7 +165,7 @@ korumak için zor tutuyor.
   yönetmenizi sağlar.
 </Callout>
 
-## Ocak öncesi kontrol listesi
+## Kontrol listesi
 
 | Adım | Ne yapılır |
 | --- | --- |
@@ -197,10 +193,9 @@ yayınladığını kalıcı olarak kimliğe bağladığı için hesabın şirket
 Android'in açık kurulum modeli sürüyor ama artık her uygulamanın arkasında doğrulanmış bir geliştirici olacak. Ocak
 2027'de başlayan küresel yayılım ilk etapta büyük mağazaları, sonraki aylarda doğrudan indirilen APK'ları da kapsıyor.
 Türkiye'de mobil kullanıcıların çoğu Android'de olduğu için, saha ve bayi uygulamalarını mağaza dışından dağıtan
-şirketlerin envanterini çıkarması, hesabı şirkete taşıması ve kaydı ocak ayından önce tamamlaması gerekiyor. Uygulama
+şirketlerin envanterini çıkarması, hesabı şirkete taşıması ve kaydı mümkün olan en kısa sürede tamamlaması gerekiyor. Uygulama
 yalnızca birkaç ekrandan oluşuyorsa kurulum gerektirmeyen bir web uygulaması da seçenek olabilir; farklarını
-[PWA mı native uygulama mı yazımızda](/tr/blog/pwa-mi-native-uygulama-mi), Türkiye'deki mobil eğilimleri de
-[mobil uygulama trendleri yazımızda](/tr/blog/turkiye-mobil-uygulama-trendleri-2026-isletmeler) anlattık.
+[PWA mı native uygulama mı yazımızda](/tr/blog/pwa-mi-native-uygulama-mi) anlattık.
 
 Uygulamanızın dağıtımını ve geliştirici hesabını düzenlemek isterseniz [Mobil Uygulama](/tr/hizmetler/mobil-uygulama),
 [PWA](/tr/hizmetler/progressive-web-app) ve [Bakım & Destek](/tr/hizmetler/bakim-ve-destek) hizmet sayfalarımıza

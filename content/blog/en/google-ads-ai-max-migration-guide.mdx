@@ -1,7 +1,7 @@
 ---
 title: "Google Ads is moving to AI Max: what changed in your Search campaigns?"
 description: "Search campaigns using broad match and automated assets moved to AI Max, with DSA next. What changed, what the data says and what SMBs should check."
-date: 2026-11-01
+date: 2026-12-28
 tags: ["google ads", "digital marketing", "ai"]
 author: "Piton"
 draft: false
@@ -15,6 +15,10 @@ sources:
     url: "https://ppc.land/google-delays-dsa-to-ai-max-automigration-to-february-2027/"
   - title: "PPC Land — Google's AI Max for Search campaigns deliver meh results, industry tests reveal"
     url: "https://ppc.land/googles-ai-max-for-search-campaigns-deliver-meh-results-industry-tests-reveal/"
+  - title: "Google — DSA upgrade to AI Max (2026)"
+    url: "https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/"
+  - title: "PPC Land — Independent tests show AI Max underperforms traditional match types (8 November 2025)"
+    url: "https://ppc.land/independent-tests-show-ai-max-underperforms-traditional-match-types/"
   - title: "PPC Land — Google Ads forces some CPAs to double starting August 17"
     url: "https://ppc.land/google-ads-forces-some-cpas-to-double-starting-august-17/"
   - title: "Relevant Audience — Google Ads deprecations: 2026 to 2027 timeline"
@@ -86,6 +90,9 @@ settings are configured to "closely mirror your legacy setup".
 [According to PPC Land](https://ppc.land/google-delays-dsa-to-ai-max-automigration-to-february-2027/),
 the DSA migration was first planned for September 2026, and Google postponed it to February 2027. Migrated
 DSA campaigns come with search term matching, text customisation and final URL expansion on by default.
+For the automatic upgrade of ACA and broad match campaigns, [Google](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/)
+lists only search term matching and text customisation as on; final URL expansion is off by default in these
+campaigns. Check in the settings which features are on in your migrated campaign.
 
 <Callout type="warn" title="Check bilingual accounts separately">
   [According to the timeline compiled by Relevant Audience](https://www.relevantaudience.com/google-ads-en/google-ads-deprecations-2026-2027-timeline/),
@@ -99,27 +106,15 @@ DSA campaigns come with search term matching, text customisation and final URL e
 According to Google's announcement, advertisers who turn on AI Max typically see **14% more conversions or
 conversion value** at a similar CPA or ROAS. For campaigns that mostly use exact and phrase match, the
 figure rises to 27%; Google bases this on internal data from non-retail campaigns with more than 70% of
-conversions from exact or phrase match. PPC Land reports that Google revised the figure to "an average of
-7% more conversions" with the Shopping expansion in May 2026.
+conversions from exact or phrase match. A separate figure Google shared in 2026 compares non-retail campaigns
+using all three features with those using search term matching only: the difference is 7% on average. It is not
+an update of the 14% figure but a different comparison.
 
 <StatGrid
   items={[
     { value: "14%", label: "Average extra conversions Google reported in 2025, at similar cost", note: "GOOGLE" },
-    { value: "7%", label: "Average extra conversions as revised in May 2026", note: "PPC LAND" },
-    { value: "99%", label: "Share of AI Max impressions with no conversions in one agency test", note: "PPC LAND" },
-  ]}
-/>
-
-<BarChart
-  title="Average extra conversions Google reports for AI Max"
-  caption="Extra conversions or conversion value at similar CPA/ROAS, percent. Source: Google (2025), PPC Land (2026 revision)."
-  unit="%"
-  max={30}
-  dataTableLabel="Show data as a table"
-  data={[
-    { label: "All campaigns (2025)", value: 14 },
-    { label: "Mostly exact/phrase match (2025)", value: 27, highlight: true },
-    { label: "Average, revised (May 2026)", value: 7 },
+    { value: "27%", label: "For campaigns mostly using exact and phrase match, according to Google", note: "GOOGLE" },
+    { value: "35%", label: "Lower ROAS for AI Max in an independent analysis of 250+ retail campaigns (2025)", note: "PPC LAND" },
   ]}
 />
 
@@ -129,18 +124,18 @@ irrelevant traffic.
 
 ## What do independent tests say?
 
-Early industry data is more cautious. [In a test shared by Ezra Sackett of Monks](https://ppc.land/googles-ai-max-for-search-campaigns-deliver-meh-results-industry-tests-reveal/),
-around 30,000 search terms matched by AI Max features were reviewed across multiple client accounts: 99%
-of impressions produced no conversions, 31% of search terms exceeded 25 characters, and fewer than half of
-the terms appeared to be matched to a keyword.
+Early industry data is more cautious. [In an analysis Ezra Sackett of Monks shared in August 2025](https://ppc.land/googles-ai-max-for-search-campaigns-deliver-meh-results-industry-tests-reveal/),
+31% of around 30,000 search terms matched by AI Max features exceeded 25 characters, and fewer than half of the
+terms appeared to be matched to a keyword.
 
-PPC Land also reports that independent tests across more than 250 retail campaigns found roughly 35% lower
+[PPC Land reported in November 2025](https://ppc.land/independent-tests-show-ai-max-underperforms-traditional-match-types/)
+that independent tests across more than 250 retail campaigns found roughly 35% lower
 ROAS for AI Max than for traditional match types, and that in one advertiser's four-month comparison the
 cost per conversion was $100.37 with AI Max and $43.97 with phrase match.
 
 <BarChart
   title="Cost per conversion in a single account"
-  caption="Four-month period, US dollars. Data from a single advertiser, not generalisable. Source: PPC Land (data from Xavier Mantica)."
+  caption="Four-month period, US dollars, 2025. Data from a single advertiser, not generalisable. Source: PPC Land (data from Xavier Mantica)."
   unit=" $"
   max={120}
   dataTableLabel="Show data as a table"
