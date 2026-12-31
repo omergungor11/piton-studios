@@ -5,13 +5,20 @@
 <html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="ortak.css"></head><body><script>
 const q=new URLSearchParams(location.search.replace(/\?/g,"&")),ad=q.get("ad")||"b-restoran",dik=q.get("h")==="1920",ek=q.get("ekran"),ac=q.get("acilis"),du=q.get("durum");
 const L='<img class="logo" src="logo.svg" alt="Piton">',NO="0543&nbsp;950&nbsp;07&nbsp;50",BAS="Hazır temalı site 10.000&nbsp;TL'den.";
-const PX=(id)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,F=(id)=>`foto/pexels-${id}.jpg`;
+const PX=(id)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,F=(id)=>`foto/pexels-${id}.jpg`,PV=(id)=>`https://images.pexels.com/videos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1080`;
+// başka stüdyoların tasarımını örnek alan konseptlerde "tasarladık" yazılmaz
+const KOD="Bu örnek siteyi biz kodladık. Sizinkini de yapalım.",OZEL="Size özel tasarım<br>35.000&nbsp;TL'den";
 const dz=(c)=>`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='860' height='1860'><rect width='860' height='1860' fill='${c}'/></svg>`;
 const V={
  "b-restoran":{saat:"19:45",f:F(34973505),t:"Müşteri acıktı. Menünüz telefonda açılıyor mu?",e:"kare/ana/0001.jpg",pay:"#0b0b09",y:"Bu örnek siteyi biz tasarladık. Sizinkini de yapalım."},
  "b-emlak":{ac:1,saat:"21:20",f:PX(31751017),k:"50% 78%",renk:"8,16,26",t:"Alıcı akşam ev bakıyor. İlanlarınızı görüyor mu?",e:"kare/nexos-villa/0001.jpg",pay:"#fff",y:"Nexos Investment'ın sitesini biz yaptık. Sizinkini de yapalım."},
  "b-sigorta":{ac:1,saat:"18:30",f:PX(1697096),renk:"6,12,18",t:"Kasko bitiyor. Müşteri teklifi kimden alacak?",e:"/ekran/alp-sigorta-teklif-m.webp",pay:"#fff",y:"Alp&nbsp;Sigorta'nın sitesini biz yaptık. Sizinkini de yapalım."},
  "b-mobilya":{ac:1,saat:"16:05",f:F(5974396),k:"50% 100%",t:"El emeğiniz güzel. Yeni müşteri nereden görecek?",e:"kare/kabizzu-ana/0001.jpg",pay:"#4d4538",y:"Bu örnek siteyi biz tasarladık. Sizinkini de yapalım."},
+ "b-kuyumcu":{ac:1,saat:"17:10",f:PV(41043604),k:"50% 50%",renk:"20,4,8",t:"Yüzük vitrinde parlıyor. Telefonda da öyle mi?",e:"kare/favori/0110.jpg",pay:"#2c060d",y:KOD,bas:OZEL},
+ "b-kahve":{ac:1,saat:"08:15",f:PV(27351339),renk:"14,8,4",t:"Kahve taze kavruldu. Bunu kaç kişi biliyor?",e:"kare/coffi/0001.jpg",pay:"#2b1c14",y:KOD,bas:OZEL},
+ "b-film":{ac:1,saat:"22:40",f:PV(41431284),renk:"12,5,4",t:"Çekim bitti. Müşteri nerede izleyecek?",e:"kare/cinetic/0001.jpg",pay:"#000000",y:KOD,bas:OZEL},
+ "b-gida":{ac:1,saat:"10:30",f:PV(30285241),renk:"4,8,14",t:"Ürün hazır. Yurt dışındaki alıcı nereden bulacak?",e:"kare/daily/0001.jpg",pay:"#a9d9ee",y:KOD,bas:OZEL},
+ "b-danisman":{ac:1,saat:"15:20",f:PV(8061760),renk:"8,8,10",t:"Toplantı iyi geçti. Müşteri sitenize de baktı mı?",e:"kare/evolve/0001.jpg",pay:"#141414",y:KOD,bas:OZEL},
  "b-magaza":{f:PX(7019212),k:"50% 60%;transform:scale(1.14)",renk:"14,9,6",t:"Raflar dolu. Müşteri internetten alabiliyor mu?",e:"/ekran/satis-m.webp",pay:"#f8fefe",ust:"3.4em",y:"Ambalaj&nbsp;Cini'nin mağazasını biz hazırladık. Sizinkini de kuralım.",bas:"İnternet mağazası 40.000&nbsp;TL'den."},
  "a-usta":{f:F(5974396),k:"50% 100%",t:"Siz işinizi yapın. İnternet tarafı bizde.",l:["İşlerinizin fotoğrafları sitenizde","Teklif isteyen WhatsApp'tan yazar","Müşteri tek dokunuşla sizi arar"]},
  "a-firin":{f:PX(9621723),k:"50% 100%",t:"Siz hamuru yoğurun. İnternet tarafı bizde.",l:["Ürünleriniz ve fiyatlarınız sitenizde","Pasta siparişi WhatsApp'tan verilir","Adres ve yol tarifi tek dokunuşta"]},

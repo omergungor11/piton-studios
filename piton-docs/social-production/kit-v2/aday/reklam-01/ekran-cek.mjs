@@ -14,7 +14,14 @@ const S = {
   "alp-kasko": { url: A + "/hizmetler/kasko", n: 150, y: (i) => 1500 * ease((i - 30) / 105) },
   "alp-teklif": { url: A + "/teklif-al", n: 150, y: (i) => 260 * ease((i - 60) / 70) },
   "kabizzu-ana": { url: K, n: 300, isin: 7, y: (i) => 3500 * ease((i - 30) / 62) + 4500 * ease((i - 104) / 190) },
+  // parca: [başlangıç y, bitiş y, kare]; parçalar arasında kesme var. tikla: önce basılacak düğmeler (çerez reddi, giriş filmini geç)
+  favori: { url: "https://favori-konsept.vercel.app/", isin: 6, parca: [[500, 1900, 130], [4300, 5700, 90], [8500, 9080, 80]] },
+  coffi: { url: "https://coffi-konsept.vercel.app/", isin: 6, parca: [[0, 850, 100], [1500, 2700, 100], [5700, 6700, 100]] },
+  cinetic: { url: "https://cinetic-konsept.vercel.app/", isin: 3, tikla: ["Decline", "Skip intro"], parca: [[0, 1150, 110], [2200, 3900, 190]] },
+  daily: { url: "https://daily-food-konsept.vercel.app/", isin: 4, tikla: ["Reject all"], parca: [[0, 560, 100], [7700, 8500, 80], [10250, 10700, 120]] },
+  evolve: { url: "https://evolve-konsept.vercel.app/", isin: 5, parca: [[0, 900, 110], [1250, 1900, 90], [6520, 6900, 100]] },
 };
+for (const s of Object.values(S)) if (s.parca) s.n = s.parca.reduce((t, p) => t + p[2], 0);
 const [ad, adim = "1", kok] = process.argv.slice(2), s = S[ad], D = join(kok || join(dirname(fileURLToPath(import.meta.url)), "kare"), ad);
 await rm(D, { recursive: true, force: true }); await mkdir(D, { recursive: true });
 const b = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
@@ -24,13 +31,20 @@ for (let i = 0; i < (s.isin || 3) * 20; i++) await p.clock.runFor(50);
 await p.waitForTimeout(1200);
 // çerez kutusunu kabul etmeden, çarpısıyla kapat
 if (s.kapat) { await p.evaluate(() => [...document.querySelectorAll("button")].find((b) => /^(Kabul Et|Accept)$/.test(b.textContent.trim()))?.parentElement.querySelectorAll("button")[1]?.click()); for (let i = 0; i < 20; i++) await p.clock.runFor(50); }
+for (const t of s.tikla || []) { await p.evaluate((t) => [...document.querySelectorAll("button,a")].find((b) => b.innerText.trim().startsWith(t))?.click(), t); for (let i = 0; i < 40; i++) await p.clock.runFor(50); await p.waitForTimeout(500); }
 // görünce beliren kartlar ve geç yüklenen görseller hazır olsun: önce baştan sona gez, sonra başa dön
 if (s.onden) { for (let y = 0; y <= s.onden; y += 300) { await p.evaluate((y) => window.scrollTo(0, y), y); await p.waitForTimeout(150); await p.clock.runFor(600); } await p.waitForTimeout(1500); await p.evaluate(() => window.scrollTo(0, 0)); await p.clock.runFor(1500); }
 // CSS animasyonları gerçek saatle akar; duraklatıp kare başına 33 ms ilerlet
 const css = (ms) => p.evaluate((ms) => document.getAnimations().forEach((a) => { if (a.playState === "running") { a.pause(); a.__o = 1; } if (a.__o) { a.currentTime = (a.currentTime || 0) + ms; const e = a.effect?.getComputedTiming().endTime; if (e !== Infinity && a.currentTime >= e) { a.finish(); a.__o = 0; } } }), ms);
 const t0 = Date.now();
 for (let i = 0; i < s.n; i += +adim) {
-  await p.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), s.y(i));
+  let y = 0;
+  if (s.parca) {
+    let k = i, j = 0; while (k >= s.parca[j][2]) k -= s.parca[j++][2];
+    const [a, b2, n] = s.parca[j]; y = a + (b2 - a) * ease((k - 8) / (n - 14));
+    if (k < +adim) { for (let q = 20; q >= 0; q--) { await p.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), Math.max(0, a - q * 40)); await p.clock.runFor(50); } for (let q = 0; q < 24; q++) await p.clock.runFor(50); await p.waitForTimeout(700); }
+  } else y = s.y(i);
+  await p.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y);
   await p.clock.runFor(33 * +adim); await css((1000 / 30) * +adim);
   await p.screenshot({ path: join(D, String(i + 1).padStart(4, "0") + ".jpg"), type: "jpeg", quality: 92 });
 }

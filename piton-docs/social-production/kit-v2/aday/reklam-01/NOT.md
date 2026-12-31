@@ -8,6 +8,7 @@ Hedef (varsayım): yerel işletme sahibi WhatsApp'tan yazsın. Mevcut 126 gönde
 - `tur-4.html` dördüncü tur: Ömer hamburger videosunu çok beğendi, aynı kalıpta 2–3 içerik daha istedi. Emlak (Nexos), sigorta (Alp Sigorta), mobilya (Kabizzu) için üçer açılış adayı. Seçilenler: akşam havuzu (19086476), ıslak yolda trafik (35584072, marka tabelası 10. sn'den sonra girer, 3. sn'den kesildi), el işçiliği (5972923).
 - `tur-5.html` beşinci tur: dört bitmiş video × 2 boy. Telefona durum çubuğu (saat, çekim, wifi, pil) eklendi: `reklam.html` → `DU`, `ortak.css` → `.durum`; site 59 pt aşağıdan başlar.
   Ömer dört videoyu beğendi, yalnız metinlerin düzeltilmesini istedi. Metin kalıbı: kısa durum cümlesi, tek soru (videolar arasında tekrar etmez), "… sitesini biz yaptık / Bu örnek siteyi biz tasarladık. Sizinkini de yapalım.", "WhatsApp'tan yazın" + numara, "10.000 TL'den başlayan fiyatlarla".
+- `tur-6.html` altıncı tur: Ömer dört videoya beş yeni sektör ekletti, toplam 9: kuyumcu (Favori), kahveci (Coffi), film (Cinetic), gıda (Daily Food), danışmanlık (Evolve). Telefon bölümleri hazır, **açılış seçimi bekliyor**. Bunlar başka stüdyoların tasarımını örnek alan konseptler: metin "biz kodladık", "tasarladık" değil. Ekranda gerçek marka görünenler: Coffi (Delta Cafés logosu ve paketleri), Daily Food (Dairy Food Bulgaria), Cinetic (Cinetic Creatives ve filmleri); ücretli reklamdan önce Ömer karar verecek. Favori (ORSA) ve Evolve (Tandrel) kurgusal adlı.
 - `reklam.html?ad=<anahtar>&h=1350|1920` tek kaynak (metinler `V` nesnesinde), ölçüler `ortak.css`.
 
 İki sonnet agent'ı inceledi (metin, tasarım); uygulananlar: 10.000 TL yalnız hazır temalı site için yazılır, randevu/program anlatan karelerde fiyat yok; `ı` (U+0131) latin aralığına eklendi; Alp Sigorta ekranı "Teklif alın" sayfası oldu (anasayfada başka marka adı ve portre vardı).
@@ -25,6 +26,6 @@ python3 aday/reklam-01/birlestir.py emlak 1350 T & python3 aday/reklam-01/birles
 Pexels (repoda değil, ticari kullanım serbest). İndirildi: `foto/pexels-34973505.jpg` (w=2400), `foto/pexels-5974396.jpg` (w=2400), `foto/pexels-video-35636124.mp4` (videos.pexels.com/video-files/35636124/15102399_1080_1920_30fps.mp4).
 İndirme onayı bekleyen, taslakta canlı yüklenen: emlak 31751017, sigorta 1697096, mağaza 7019212, fırın 9621723, oto 8985664, kuaför 7697712.
 
-**3 Monkey ve Kabizzu konsept çalışmamızdır, müşteri işi değil:** reklamda "… için yaptık" yazılmaz, "Bu örnek siteyi biz tasarladık" yazılır. Nexos, Alp Sigorta ve Ambalaj Cini gerçek müşteri. Favori, Horizonte, Coffi, Daily Food başka tasarımları örnek aldığı için reklamda kullanılmaz.
+**3 Monkey ve Kabizzu konsept çalışmamızdır, müşteri işi değil:** reklamda "… için yaptık" yazılmaz, "Bu örnek siteyi biz tasarladık" yazılır. Nexos, Alp Sigorta ve Ambalaj Cini gerçek müşteri.
 
 Yayından önce: 3 Monkey, Nexos, Alp Sigorta ve Ambalaj Cini'den reklamda kullanım onayı; ambalajcini.com bakım modundan çıkmalı (2026-12-31'de "Yakında açılıyoruz"). Fiyatlar `tr.json` → `pricingPage` ile aynı olmalı.
