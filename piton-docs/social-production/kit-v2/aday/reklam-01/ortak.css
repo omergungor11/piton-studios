@@ -1,0 +1,34 @@
+@import url(/satir-02/cihaz.css);
+@font-face{font-family:Outfit;src:url(/yonler-v2/assets/fonts/Outfit-latin-ext.woff2);font-weight:100 900;unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:Outfit;src:url(/yonler-v2/assets/fonts/Outfit-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+*{box-sizing:border-box;margin:0} html,body{background:#000}
+/* reklam karesi 1080 px; .dik = 1080×1920 (üst 230, alt 400 px arayüz payı) */
+.ad{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;background:#0b0a09;font:400 36px/1.32 Outfit,sans-serif} .ad.dik{height:1920px}
+.ad>*{position:absolute} .foto{inset:0;width:100%;height:100%;object-fit:cover} .perde{inset:0}
+.logo{left:64px;top:60px;height:50px} .dik .logo{top:236px}
+.b{font-weight:500;letter-spacing:-.025em;line-height:1.02;text-wrap:balance} .wa{font-weight:500;letter-spacing:-.01em}
+/* B */
+.bb .foto{object-position:50% 100%;filter:brightness(1.02)}
+.bb .perde{background:linear-gradient(180deg,rgba(12,5,2,.86) 0,rgba(12,5,2,.6) 26%,rgba(12,5,2,0) 46%),radial-gradient(70% 46% at 100% 100%,rgba(10,4,2,.94) 30%,rgba(10,4,2,0) 100%)}
+.bb .metin{left:64px;right:64px;top:148px;font-size:96px}
+.bb .iphone{position:absolute;font-size:5.1px;left:64px;top:450px;filter:drop-shadow(0 6em 9em rgba(0,0,0,.7))}
+.bb .yan{left:634px;right:56px;bottom:60px} .bb .yan .wa{font-size:42px;line-height:1.2;margin-top:26px}
+.bb.dik .perde{background:linear-gradient(180deg,rgba(12,5,2,.86) 0,rgba(12,5,2,.62) 28%,rgba(12,5,2,0) 44%),radial-gradient(64% 34% at 100% 72%,rgba(10,4,2,.92) 34%,rgba(10,4,2,0) 100%)}
+.bb.dik .metin{top:322px} .bb.dik .iphone{font-size:5.7px;top:640px} .bb.dik .yan{left:694px;right:48px;bottom:430px}
+.bb.dik .yan{font-size:35px} .bb.dik .yan .wa{font-size:40px}
+/* durum çubuğu payı: site çentiğin altından başlar */
+#scr{object-position:0 8.4em;background:#11110e}
+/* A */
+.a .foto{object-position:50% 100%} .a .perde{background:linear-gradient(180deg,rgba(14,8,4,.9) 0,rgba(14,8,4,.6) 34%,rgba(14,8,4,.12) 54%,rgba(14,8,4,.86) 82%,rgba(14,8,4,.94) 100%)}
+.a .metin{left:64px;right:64px;top:148px;font-size:108px}
+.a .liste{left:64px;right:64px;bottom:142px;font-size:41px;line-height:1.36;font-weight:500} .a .wa{left:64px;bottom:58px;font-size:41px}
+.a .liste span{opacity:.6;font-weight:400;padding:0 .3em}
+.a.dik .metin{top:322px} .a.dik .liste{bottom:496px} .a.dik .wa{bottom:416px}
+.a.dik .perde{background:linear-gradient(180deg,rgba(14,8,4,.92) 0,rgba(14,8,4,.66) 32%,rgba(14,8,4,.1) 48%,rgba(14,8,4,.84) 66%,rgba(14,8,4,.92) 100%)}
+/* C */
+.c{background:#b81d2b} .c .metin{left:64px;right:64px;top:152px} .c .soru{font-size:62px}
+.c .rakam{font-size:288px;font-weight:600;letter-spacing:-.055em;line-height:.88;margin:18px 0 0 -14px;white-space:nowrap} .c .basla{font-size:62px;margin-top:4px}
+.c .cihaz{left:0;right:0;top:562px;height:440px} .c .macbook{position:absolute;font-size:6.1px;left:360px;top:0} .c .iphone{position:absolute;font-size:1.8px;left:180px;top:42px;filter:drop-shadow(0 8em 12em rgba(0,0,0,.45))}
+.c .liste{left:64px;right:64px;bottom:140px;font-size:36px} .c .liste div{display:flex;justify-content:space-between;padding:11px 0;border-top:2px solid rgba(255,255,255,.38)} .c .liste b{font-weight:600}
+.c .alt{left:64px;right:64px;bottom:40px} .c .alt .wa{font-size:38px} .c .alt .n{font-size:24px;line-height:1.25}
+.c.dik .metin{top:316px} .c.dik .cihaz{top:752px} .c.dik .liste{bottom:512px} .c.dik .alt{bottom:410px}

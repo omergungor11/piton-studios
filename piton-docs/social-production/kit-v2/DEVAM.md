@@ -319,3 +319,7 @@ Sıra önerisi: önce çok dil (tek satır kur, onayla, sonra diğerleri). Seçi
 - **Marka satırları yazısız yenilendi (2026-12-22):** Ömer "metinler çok saçma, gerekirse hiçbir şey yazma" dedi. Satır 38 (23 Aralık 19:00/05/10) ve satır 04 (9 Ocak 19:00/05/10) Meta'da IG + FB olarak değiştirildi (12 kayıt, listede doğrulandı); saatler ve etiketler aynı. Kaynak: 38 → `aday/marka-d/` (seçilen A · Yazısız), 04 → `aday/marka-e/` (sade · krom · köşeli). Yüklenen kareler `yukle/*.jpg`, PNG'ler `node aday/marka-d/render.mjs` / `marka-e/render.mjs` ile yeniden üretilir. **Dikkat:** ızgara ve `paket.py` hâlâ eski `hizmet-marka-*.png` katmanlarını kullanıyor; paket yeniden üretilirse bu iki satırda eski görseller çıkar.
 - Planlı gönderiyi düzenleme: takvim yalnız Facebook kayıtlarını gösterir, Instagram için İçerik → Planlananlar'da metinle ara; "..." → Gönderiyi yönet → Gönderiyi Düzenle. IG ve FB ayrı ayrı düzenlenir.
 - Meta tekniği: composer `business.facebook.com/latest/composer/?asset_id=107191422260312`; dosya seçici yerine sayfada `HTMLInputElement.prototype.click` kancası (file input'u DOM'a bırakır) + file_upload. Tarih seçici: takvimde gün tıklanır, saat/dakika spinbutton'larına yazılır. Planla sonrası öne çıkarma penceresinde "Belki daha sonra".
+
+## Reklam kiti (2026-12-31 başladı)
+
+Yeni iş: reklam postları ve videoları. Durum, kararlar ve üretim komutları `aday/reklam-01/NOT.md`.

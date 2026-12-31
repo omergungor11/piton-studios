@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- İlk reklam: üç yön karşılaştırması. Repo kökünden HTTP ile açılır (cihaz maskeleri file:// ile çalışmaz).
+     Fotoğraflar taslakta Pexels'ten canlı yüklenir, repoya inmedi; Ömer seçince indirilecek. -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>İlk reklam · üç yön</title>
+<link rel="stylesheet" href="../../satir-02/cihaz.css">
+<style>
+@font-face{font-family:Outfit;src:url(../../yonler-v2/assets/fonts/Outfit-latin-ext.woff2);font-weight:100 900;unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:Outfit;src:url(../../yonler-v2/assets/fonts/Outfit-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+*{box-sizing:border-box;margin:0}
+body{background:#0d0d0f;color:#eceae6;font:16px/1.5 Outfit,system-ui,sans-serif;padding:40px clamp(20px,4vw,64px) 80px}
+header{max-width:760px;margin-bottom:36px} header h1{font-size:34px;font-weight:500;line-height:1.15} header p{color:#a9a6a0;margin-top:10px}
+.yon{display:grid;grid-template-columns:minmax(0,400px) minmax(0,281px) minmax(240px,1fr);gap:28px;align-items:start;padding:32px 0;border-top:1px solid #29292d}
+.bilgi h2{font-size:26px;font-weight:500;line-height:1.2} .bilgi h3{font-size:15px;font-weight:600;margin:18px 0 4px} .bilgi p,.bilgi li{color:#bdbab4;font-size:15px} .bilgi ol{padding-left:18px} .bilgi a{color:#eceae6}
+.boy{font-size:13px;color:#8d8a85;margin-top:8px}
+@media(max-width:1000px){.yon{grid-template-columns:1fr 1fr}.bilgi{grid-column:1/-1}}
+@media(max-width:620px){.yon{grid-template-columns:1fr}}
+
+/* reklam karesi: ölçüler 1080 px genişliğe göre, u = 1 px */
+.ad{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:4/5;color:#fff;background:#0b0a09}
+.ad.dik{aspect-ratio:9/16}
+.ad *{--u:calc(100cqw/1080)}
+.ad>*{position:absolute}
+.foto{inset:0;width:100%;height:100%;object-fit:cover}
+.logo{left:calc(64*var(--u));top:calc(60*var(--u));height:calc(50*var(--u));width:auto}
+.dik .logo{top:calc(270*var(--u))}
+.b{font-weight:500;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+.s{font-weight:400;line-height:1.32}
+.wa{font-weight:500;letter-spacing:-.01em}
+
+/* A */
+.a .foto{object-position:50% 82%}
+.a .perde{inset:0;background:linear-gradient(180deg,rgba(9,7,5,.9) 0,rgba(9,7,5,.72) 34%,rgba(9,7,5,0) 60%),linear-gradient(0deg,rgba(9,7,5,.86) 0,rgba(9,7,5,0) 24%)}
+.a .metin{left:calc(64*var(--u));right:calc(64*var(--u));top:calc(168*var(--u))}
+.a .b{font-size:calc(112*var(--u))}
+.a .s{font-size:calc(38*var(--u));margin-top:calc(26*var(--u));max-width:21em}
+.a .wa{left:calc(64*var(--u));bottom:calc(58*var(--u));font-size:calc(40*var(--u))}
+.a.dik .foto{object-position:42% 100%}
+.a.dik .metin{top:calc(372*var(--u))}
+.a.dik .perde{background:linear-gradient(180deg,rgba(9,7,5,.92) 0,rgba(9,7,5,.78) 42%,rgba(9,7,5,0) 62%),linear-gradient(0deg,rgba(9,7,5,.86) 0,rgba(9,7,5,0) 30%)}
+.a.dik .wa{bottom:auto;top:calc(752*var(--u))}
+
+/* B */
+.bb .foto{object-position:50% 100%;filter:brightness(.8)}
+.bb .perde{inset:0;background:linear-gradient(180deg,rgba(12,5,2,.88) 0,rgba(12,5,2,.62) 30%,rgba(12,5,2,0) 56%)}
+.bb .metin{left:calc(64*var(--u));right:calc(64*var(--u));top:calc(152*var(--u))}
+.bb .b{font-size:calc(96*var(--u))}
+.bb .iphone{position:absolute;font-size:calc(5.5*var(--u));left:calc(64*var(--u));top:calc(520*var(--u));filter:drop-shadow(0 6em 9em rgba(0,0,0,.7))}
+.bb .yan{left:calc(672*var(--u));right:calc(56*var(--u));bottom:calc(58*var(--u))}
+.bb .yan .s{font-size:calc(36*var(--u));text-shadow:0 0 calc(26*var(--u)) #000,0 0 calc(10*var(--u)) #000}
+.bb .yan .wa{font-size:calc(38*var(--u));margin-top:calc(24*var(--u));text-shadow:0 0 calc(26*var(--u)) #000,0 0 calc(10*var(--u)) #000}
+.bb.dik .metin{top:calc(356*var(--u))}
+.bb.dik .iphone{font-size:calc(6.2*var(--u));top:calc(720*var(--u))}
+.bb.dik .yan{left:calc(720*var(--u));right:calc(48*var(--u));bottom:calc(430*var(--u))}
+.bb.dik .yan .s{font-size:calc(34*var(--u))}.bb.dik .yan .wa{font-size:calc(36*var(--u))}
+
+/* C */
+.c{background:#b81d2b}
+.c .metin{left:calc(64*var(--u));right:calc(64*var(--u));top:calc(168*var(--u))}
+.c .soru{font-size:calc(66*var(--u))}
+.c .rakam{font-size:calc(322*var(--u));font-weight:600;letter-spacing:-.055em;line-height:.9;margin:calc(26*var(--u)) 0 0 calc(-16*var(--u));white-space:nowrap}
+.c .basla{font-size:calc(66*var(--u));margin-top:calc(14*var(--u))}
+.c .liste{left:calc(64*var(--u));right:calc(64*var(--u));bottom:calc(190*var(--u));font-size:calc(37*var(--u))}
+.c .liste div{display:flex;justify-content:space-between;gap:calc(20*var(--u));padding:calc(19*var(--u)) 0;border-top:calc(2*var(--u)) solid rgba(255,255,255,.38)}
+.c .liste b{font-weight:600;white-space:nowrap}
+.c .alt{left:calc(64*var(--u));right:calc(64*var(--u));bottom:calc(56*var(--u))}
+.c .alt .wa{font-size:calc(40*var(--u))} .c .alt .s{font-size:calc(25*var(--u));margin-top:calc(6*var(--u))}
+.c.dik .metin{top:calc(390*var(--u))}
+.c.dik .liste{bottom:calc(560*var(--u))} .c.dik .alt{bottom:calc(400*var(--u))}
+</style></head><body>
+<header><h1>İlk reklam için üç yön</h1><p>Üçü de aynı işi yapıyor: yerel işletme sahibini WhatsApp'tan yazdırmak. Soldaki kare akış reklamı (4:5, telefondaki gerçek boyuna yakın), yanındaki hikâye ve Reels boyu (9:16). Bunlar yön taslağı, yayın dosyası değil.</p></header>
+
+<section class="yon" id="a">
+  <div><div class="ad a" data-t></div><p class="boy">Akış · 1080×1350</p></div>
+  <div><div class="ad a dik" data-t></div><p class="boy">Hikâye / Reels · 1080×1920</p></div>
+  <div class="bilgi"><h2>A · Dükkânın önü</h2>
+    <p>Müşterinin kendi sokağı. Ekran, cihaz ve şema yok; tek fotoğraf, tek cümle.</p>
+    <h3>Kime iyi gelir</h3><p>Sitesi olmayan ya da sitesi eskimiş her esnaf. Sektör ayırmaz.</p>
+    <h3>Video hâli (10–12 sn)</h3><ol><li>Kepenk iner, sokak boşalır.</li><li>Aynı anda bir müşteri telefondan arama yapar.</li><li>Dükkânın sitesi açılır, müşteri yazar.</li></ol>
+    <h3>Zayıf yanı</h3><p>Ne sattığımız ilk bakışta değil, cümle okununca anlaşılır.</p>
+    <h3>Fotoğraf</h3><p><a href="https://www.pexels.com/photo/28948065/" target="_blank">Pexels 28948065</a>. Tabeladaki dükkân adları son sürümde silinir.</p></div>
+</section>
+
+<section class="yon" id="b">
+  <div><div class="ad bb" data-t></div><p class="boy">Akış · 1080×1350</p></div>
+  <div><div class="ad bb dik" data-t></div><p class="boy">Hikâye / Reels · 1080×1920</p></div>
+  <div class="bilgi"><h2>B · Sektörün içinden</h2>
+    <p>Müşterinin işi arkada, yaptığımız gerçek site önde. Her sektör için aynı kalıpla ayrı reklam çıkar: restoran, emlak, otel, sigorta.</p>
+    <h3>Kime iyi gelir</h3><p>Tek sektöre hedeflenen reklama. "Bu benim için" dedirtir.</p>
+    <h3>Video hâli (10–12 sn)</h3><ol><li>Izgarada köfte, ateş, yakın plan.</li><li>Telefonda gerçek site açılır, menü kayar.</li><li>"Sizin menünüz nerede?" ve WhatsApp.</li></ol>
+    <h3>Zayıf yanı</h3><p>Her sektöre ayrı görsel ve gösterebileceğimiz gerçek bir iş gerekir.</p>
+    <h3>Fotoğraf</h3><p><a href="https://www.pexels.com/photo/34973505/" target="_blank">Pexels 34973505</a>. Telefondaki, 3 Monkey için yaptığımız site; reklamda kullanmadan önce müşterinin onayı alınmalı.</p></div>
+</section>
+
+<section class="yon" id="c">
+  <div><div class="ad c" data-t></div><p class="boy">Akış · 1080×1350</p></div>
+  <div><div class="ad c dik" data-t></div><p class="boy">Hikâye / Reels · 1080×1920</p></div>
+  <div class="bilgi"><h2>C · Fiyatı söyle</h2>
+    <p>Fotoğraf yok, yalnız herkesin sorduğu soru ve cevabı. Rakamlar sitedeki fiyat sayfasıyla aynı.</p>
+    <h3>Kime iyi gelir</h3><p>Zaten site yaptırmayı düşünen, fiyat soran kişiye. Bütçesi uymayanı baştan eler.</p>
+    <h3>Video hâli (6–8 sn)</h3><ol><li>"Bir site kaç lira?" sorusu tek başına durur.</li><li>Rakam büyür ve ekranı doldurur.</li><li>Üç fiyat satır satır gelir, WhatsApp kalır.</li></ol>
+    <h3>Zayıf yanı</h3><p>En az görsel olan yön. Ucuz arayanı da çekebilir.</p>
+    <h3>Fotoğraf</h3><p>Yok, bugün üretilebilir.</p></div>
+</section>
+<script>
+const P=(id)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
+const logo='<img class="logo" src="/piton-docs/logo/final/svg/piton-yatay-beyaz.svg" alt="Piton">', wa="WhatsApp: 0543 950 07 50";
+const T={
+ a:`<img class="foto" src="${P(28948065)}" alt=""><div class="perde"></div>${logo}<div class="metin"><p class="b">Dükkân kapandı. Müşteri hâlâ arıyor.</p><p class="s">Siteniz varsa adresinizi, fiyatınızı ve çalışma saatinizi gece de bulur.</p></div><p class="wa">${wa}</p>`,
+ bb:`<img class="foto" src="${P(34973505)}" alt=""><div class="perde"></div>${logo}<div class="metin"><p class="b">Müşteri acıktı. Menünüz telefonda açılıyor mu?</p></div><div class="iphone"><img src="/public/assets/previews/mobile/3monkeys-bozuyuk.webp" alt=""><div class="gloss"></div></div><div class="yan"><p class="s">Bu siteyi Bozüyük'teki 3 Monkey için yaptık. Sıra sizin menünüzde.</p><p class="wa">WhatsApp:<br>0543 950 07 50</p></div>`,
+ c:`${logo}<div class="metin"><p class="b soru">Bir site kaç lira?</p><p class="rakam">10.000</p><p class="b basla">liradan başlıyor.</p></div><div class="liste"><div><span>Hazır temayla tanıtım sitesi</span><b>10.000–30.000 TL</b></div><div><span>Size özel tasarım</span><b>35.000–120.000 TL</b></div><div><span>İnternetten satış</span><b>40.000–200.000 TL</b></div></div><div class="alt"><p class="wa">${wa}</p><p class="s">Başlangıç aralıklarıdır, kesin fiyat teklifle netleşir.</p></div>`};
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[e.classList[1]]);
+</script></body></html>
