@@ -9,7 +9,11 @@
 p.b{font-weight:500;letter-spacing:-.025em;line-height:1.02;text-wrap:balance} .wa{font-weight:500;letter-spacing:-.01em}
 /* perde rengi --r: fotoğrafın kendi koyusu */
 .ad{--r:12,5,2}
-.pay{object-position:0 8.4em!important}
+.pay{object-position:0 var(--pay,13.6em)!important}
+/* durum çubuğu: iPhone 16'da 59 pt; saat ve simgeler çentikle aynı hizada. Simgeler kendi çizimimiz, saat Inter (OFL) */
+@font-face{font-family:Inter;src:url(Inter-latin.woff2);font-weight:100 900}
+.durum{position:absolute;left:0;right:0;top:6.9em;height:8em;display:flex;justify-content:space-between;align-items:center;padding:0 10.4em 0 12.6em;color:#000} .durum.acik{color:#fff}
+.durum b{font:600 1em/1 Inter,sans-serif;letter-spacing:-.02em} .durum b span{font-size:4.15em} .durum svg{height:3.05em;width:auto;display:block}
 /* B */
 .b .foto{object-position:50% 100%}
 .b .perde{background:linear-gradient(180deg,rgba(var(--r),.86) 0,rgba(var(--r),.62) 27%,rgba(var(--r),0) 46%),radial-gradient(74% 54% at 100% 100%,rgba(var(--r),.94) 36%,rgba(var(--r),0) 100%)}
@@ -32,6 +36,8 @@ p.b{font-weight:500;letter-spacing:-.025em;line-height:1.02;text-wrap:balance} .
 .c .liste{left:64px;right:64px;bottom:140px;font-size:36px} .c .liste div{display:flex;justify-content:space-between;padding:11px 0;border-top:2px solid rgba(255,255,255,.38)} .c .liste b{font-weight:600}
 .c .alt{left:64px;right:40px;bottom:36px} .c .alt .wa{font-size:38px} .c .alt .n{font-size:26px;line-height:1.25;letter-spacing:-.01em}
 .c.dik .metin{top:316px} .c.dik .cihaz{top:752px} .c.dik .liste{bottom:512px} .c.dik .alt{bottom:410px}
+/* açılış çekimi karanlıksa yalnız başlığın arkası koyulaşır */
+.b .perde.hafif{background:linear-gradient(180deg,rgba(var(--r),.6) 0,rgba(var(--r),.4) 24%,rgba(var(--r),0) 42%)!important}
 /* tek kareye özel */
 .b-magaza .foto{filter:brightness(1.55) saturate(1.1)}
 .a-firin.dik .perde{background:linear-gradient(180deg,rgba(var(--r),.86) 0,rgba(var(--r),.5) 28%,rgba(var(--r),0) 44%,rgba(var(--r),.66) 66%,rgba(var(--r),.94) 82%)}

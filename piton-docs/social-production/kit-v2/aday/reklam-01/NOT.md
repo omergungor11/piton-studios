@@ -5,7 +5,8 @@ Hedef (varsayım): yerel işletme sahibi WhatsApp'tan yazsın. Mevcut 126 gönde
 - `yonler.html` birinci tur (repo kökünden HTTP ile). Ömer: B en iyisi; A'nın görseli değişsin, hizmetler anlatılsın; C'ye mockup girsin.
 - `tur-2.html` ikinci tur. Ömer üç yönü de beğendi: varyasyonlarını üret, ayrıntı ekle, son hâline getir. B açılışı için alevli burger videosunu seçti.
 - `tur-3.html` üçüncü tur: B restoran videosu + 11 varyasyon × 2 boy (B 4 sektör, A 4 meslek, C 3 paket). **Eleme ve onay bekliyor.**
-- `tur-4.html` dördüncü tur: Ömer hamburger videosunu çok beğendi, aynı kalıpta 2–3 içerik daha istedi. Emlak (Nexos), sigorta (Alp Sigorta), mobilya (Kabizzu) için üçer açılış adayı + hazır telefon bölümü (`gezi.py`). **Açılış seçimi ve indirme onayı bekliyor.**
+- `tur-4.html` dördüncü tur: Ömer hamburger videosunu çok beğendi, aynı kalıpta 2–3 içerik daha istedi. Emlak (Nexos), sigorta (Alp Sigorta), mobilya (Kabizzu) için üçer açılış adayı. Seçilenler: akşam havuzu (19086476), ıslak yolda trafik (35584072, marka tabelası 10. sn'den sonra girer, 3. sn'den kesildi), el işçiliği (5972923).
+- `tur-5.html` beşinci tur: dört bitmiş video × 2 boy. Telefona durum çubuğu (saat, çekim, wifi, pil) eklendi: `reklam.html` → `DU`, `ortak.css` → `.durum`; site 59 pt aşağıdan başlar.
 - `reklam.html?ad=<anahtar>&h=1350|1920` tek kaynak (metinler `V` nesnesinde), ölçüler `ortak.css`.
 
 İki sonnet agent'ı inceledi (metin, tasarım); uygulananlar: 10.000 TL yalnız hazır temalı site için yazılır, randevu/program anlatan karelerde fiyat yok; `ı` (U+0131) latin aralığına eklendi; Alp Sigorta ekranı "Teklif alın" sayfası oldu (anasayfada başka marka adı ve portre vardı).
@@ -14,10 +15,10 @@ Bilinen: `aday/` altındaki eski ızgara satırlarının font tanımında `U+013
 Üretim (kit-v2 içinden, `T` = geçici klasör):
 ```
 python3 -m http.server 4178 --bind 127.0.0.1
-node aday/reklam-01/ekran-cek.mjs ana & node aday/reklam-01/ekran-cek.mjs menu          # telefon ekranı kareleri, 2x, sanal saat
+node aday/reklam-01/ekran-cek.mjs <ana|menu|nexos-villa|alp-kasko|alp-teklif|kabizzu-ana>  # telefon ekranı kareleri, 2x, sanal saat
 node aday/reklam-01/render.mjs http://127.0.0.1:4178 aday/reklam-01/out b-restoran,…     # görseller, iki boy
-node aday/reklam-01/katman.mjs http://127.0.0.1:4178 T                                  # video katmanları
-python3 aday/reklam-01/birlestir.py 1350 T & python3 aday/reklam-01/birlestir.py 1920 T  # video; sayfayı kare kare çekmekten çok daha hızlı
+node aday/reklam-01/katman.mjs http://127.0.0.1:4178 T b-emlak                          # video katmanları, reklam başına ayrı T
+python3 aday/reklam-01/birlestir.py emlak 1350 T & python3 aday/reklam-01/birlestir.py emlak 1920 T  # video; sayfayı kare kare çekmekten çok daha hızlı
 ```
 
 Pexels (repoda değil, ticari kullanım serbest). İndirildi: `foto/pexels-34973505.jpg` (w=2400), `foto/pexels-5974396.jpg` (w=2400), `foto/pexels-video-35636124.mp4` (videos.pexels.com/video-files/35636124/15102399_1080_1920_30fps.mp4).
