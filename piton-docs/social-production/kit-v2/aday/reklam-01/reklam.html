@@ -2,24 +2,25 @@
 <!-- Reklam varyasyonları. ?ad=<anahtar>&h=1350|1920 (anahtarlar: V). kit-v2 kökünden HTTP ile.
      ?ekran=k|w telefon ekranını düz siyah/beyaz çizer, zemin saydam (birlestir.py videoyu bununla kurar). ?acilis=1 yalnız alevli açılışın yazısı, zemin saydam.
      PX: yalnız taslak, Pexels'ten canlı; onaylanınca foto/ altına iner. -->
-<html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="ortak.css"></head><body><script src="sesler.js"></script><script>
+<html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="ortak.css"></head><body><script>
 const q=new URLSearchParams(location.search.replace(/\?/g,"&")),ad=q.get("ad")||"b-restoran",dik=q.get("h")==="1920",ek=q.get("ekran"),ac=q.get("acilis"),du=q.get("durum");
 const L='<img class="logo" src="logo.svg" alt="Piton">',NO="0543&nbsp;950&nbsp;07&nbsp;50",BAS="Hazır temalı site 10.000&nbsp;TL'den.";
 const PX=(id)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,F=(id)=>`foto/pexels-${id}.jpg`,PV=(id)=>`foto/kare-${id}.jpg`;
 // başka stüdyoların tasarımını örnek alan konseptlerde "tasarladık" yazılmaz
-const KOD="Bu örnek siteyi biz kodladık. Sizinkini de yapalım.",OZEL="Size özel tasarım<br>35.000&nbsp;TL'den";
+const ORNEK="Ekrandaki örnek siteyi biz tasarladık. Size de yapalım mı?",KOD="Ekrandaki örnek siteyi biz kodladık. Size de yapalım mı?",OZEL="Size özel tasarım<br>35.000&nbsp;TL'den başlıyor";
+// b metinlerinde "|": telefonun ve ikinci sözün geldiği an
 const dz=(c)=>`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='860' height='1860'><rect width='860' height='1860' fill='${c}'/></svg>`;
 const V={
- "b-restoran":{saat:"19:45",f:PV(35636124),t:"Müşteri acıktı. Menünüz telefonda açılıyor mu?",e:"kare/ana/0001.jpg",pay:"#0b0b09",y:"Bu örnek siteyi biz tasarladık. Sizinkini de yapalım."},
- "b-emlak":{ac:1,saat:"21:20",f:PV(19086476),k:"50% 0",renk:"8,16,26",t:"Alıcı akşam ev bakıyor. İlanlarınızı görüyor mu?",e:"kare/nexos-villa/0001.jpg",pay:"#fff",y:"Nexos Investment'ın sitesini biz yaptık. Sizinkini de yapalım."},
- "b-sigorta":{ac:1,saat:"18:30",f:PV(35584072),k:"50% 70%",renk:"6,12,18",t:"Kasko bitiyor. Müşteri teklifi kimden alacak?",e:"/ekran/alp-sigorta-teklif-m.webp",pay:"#fff",y:"Alp&nbsp;Sigorta'nın sitesini biz yaptık. Sizinkini de yapalım."},
- "b-mobilya":{ac:1,saat:"16:05",f:PV(5972923),k:"50% 58%",t:"El emeğiniz güzel. Yeni müşteri nereden görecek?",e:"kare/kabizzu-ana/0001.jpg",pay:"#4d4538",y:"Bu örnek siteyi biz tasarladık. Sizinkini de yapalım."},
- "b-kuyumcu":{ac:"guclu",saat:"17:10",f:PV(8516633),k:"50% 50%",renk:"20,4,8",t:"Taşlar vitrinde parlıyor. Telefonda da öyle mi?",e:"kare/favori/0290.jpg",pay:"#2c060d",y:KOD,bas:OZEL},
- "b-kahve":{ac:1,saat:"08:15",f:PV(17645750),renk:"14,8,4",t:"Kahve taze kavruldu. Bunu kaç kişi biliyor?",e:"kare/coffi/0001.jpg",pay:"#2b1c14",y:KOD,bas:OZEL},
- "b-film":{ac:1,saat:"22:40",f:PV(41431284),k:"50% 50%",renk:"12,5,4",t:"Çekim bitti. Müşteri nerede izleyecek?",e:"kare/cinetic/0001.jpg",pay:"#000000",y:KOD,bas:OZEL},
- "b-gida":{ac:1,saat:"10:30",f:PV(30285241),renk:"4,8,14",t:"Ürün hazır. Yurt dışındaki alıcı nereden bulacak?",e:"kare/daily/0001.jpg",pay:"#a9d9ee",y:KOD,bas:OZEL},
- "b-danisman":{ac:1,saat:"15:20",f:PV(5637934),renk:"8,8,10",t:"Toplantı iyi geçti. Müşteri sitenize de baktı mı?",e:"kare/evolve/0001.jpg",pay:"#141414",y:KOD,bas:OZEL},
- "b-magaza":{f:PX(7019212),k:"50% 60%;transform:scale(1.14)",renk:"14,9,6",t:"Raflar dolu. Müşteri internetten alabiliyor mu?",e:"/ekran/satis-m.webp",pay:"#f8fefe",ust:"3.4em",y:"Ambalaj&nbsp;Cini'nin mağazasını biz hazırladık. Sizinkini de kuralım.",bas:"İnternet mağazası 40.000&nbsp;TL'den."},
+ "b-restoran":{saat:"19:45",f:PV(35636124),t:"“Akşama burger mi yesek?”|“Dur, menüye bakayım.”",e:"kare/ana/0001.jpg",pay:"#0b0b09",y:ORNEK},
+ "b-emlak":{ac:1,saat:"21:20",f:PV(19086476),k:"50% 0",renk:"8,16,26",t:"“Havuzlu bir ev bakıyoruz.”|“Fotoğrafları var mı?”",e:"kare/nexos-villa/0001.jpg",pay:"#fff",y:"Nexos Investment'ın sitesini biz yaptık. Size de yapalım mı?"},
+ "b-sigorta":{ac:1,saat:"18:30",f:PV(35584072),k:"50% 70%",renk:"6,12,18",t:"“Kasko haftaya bitiyor.”|“Şuradan bir teklif alayım.”",e:"/ekran/alp-sigorta-teklif-m.webp",pay:"#fff",y:"Alp&nbsp;Sigorta'nın sitesini biz yaptık. Size de yapalım mı?"},
+ "b-mobilya":{ac:1,saat:"16:05",f:PV(5972923),k:"50% 58%",t:"“Bunu kim yapmış?”|“Başka işleri de var mı?”",e:"kare/kabizzu-ana/0001.jpg",pay:"#4d4538",y:ORNEK},
+ "b-kuyumcu":{ac:"guclu",saat:"17:10",f:PV(8516633),k:"50% 50%",renk:"20,4,8",t:"“Yıl dönümü yaklaşıyor.”|“Şunlara bir baksana.”",e:"kare/favori/0290.jpg",pay:"#2c060d",y:KOD,bas:OZEL},
+ "b-kahve":{ac:1,saat:"08:15",f:PV(17645750),renk:"14,8,4",t:"“Geçen içtiğimiz kahve güzeldi.”|“Neydi adı, bir bakayım.”",e:"kare/coffi/0001.jpg",pay:"#2b1c14",y:KOD,bas:OZEL},
+ "b-film":{ac:1,saat:"22:40",f:PV(41431284),k:"50% 50%",renk:"12,5,4",t:"“Bir tanıtım filmi lazım.”|“Eski işlerini görelim.”",e:"kare/cinetic/0001.jpg",pay:"#000000",y:KOD,bas:OZEL},
+ "b-gida":{ac:1,saat:"10:30",f:PV(30285241),renk:"4,8,14",t:"“Süt ürünleri için firma arıyoruz.”|“Bunların neleri varmış?”",e:"kare/daily/0001.jpg",pay:"#a9d9ee",y:KOD,bas:OZEL},
+ "b-danisman":{ac:1,saat:"15:20",f:PV(5637934),renk:"8,8,10",t:"“Anlattıkları mantıklı.”|“Sitelerine de bakalım.”",e:"kare/evolve/0001.jpg",pay:"#141414",y:KOD,bas:OZEL},
+ "b-magaza":{f:PX(7019212),k:"50% 60%;transform:scale(1.14)",renk:"14,9,6",t:"Raflar dolu.|Müşteri internetten alabiliyor mu?",e:"/ekran/satis-m.webp",pay:"#f8fefe",ust:"3.4em",y:"Ambalaj&nbsp;Cini'nin mağazasını biz hazırladık. Sizinkini de kuralım.",bas:"İnternet mağazası 40.000&nbsp;TL'den."},
  "a-usta":{f:F(5974396),k:"50% 100%",t:"Siz işinizi yapın. İnternet tarafı bizde.",l:["İşlerinizin fotoğrafları sitenizde","Teklif isteyen WhatsApp'tan yazar","Müşteri tek dokunuşla sizi arar"]},
  "a-firin":{f:PX(9621723),k:"50% 100%",t:"Siz hamuru yoğurun. İnternet tarafı bizde.",l:["Ürünleriniz ve fiyatlarınız sitenizde","Pasta siparişi WhatsApp'tan verilir","Adres ve yol tarifi tek dokunuşta"]},
  "a-oto":{f:PX(8985664),k:"50% 60%",renk:"6,10,18",t:"Siz arabayı onarın. İnternet tarafı bizde.",l:["Servis randevusu sitenizden alınır","Müşteri ve parça kaydı tek programda","Adresiniz ve telefonunuz Google'da"],bas:"Ne gerektiğini konuşalım."},
@@ -30,16 +31,14 @@ const V={
 // p: çubuğun zemin rengi; yazı zemine göre siyah ya da beyaz
 const DU=(p)=>{const h=(p||"#fff").slice(1),n=h.length===3?[...h].map(c=>c+c):h.match(/../g),L=n.reduce((t,c,i)=>t+parseInt(c,16)*[.299,.587,.114][i],0);
  return `<div class="durum ${L<140?"acik":""}"><b><span>${V[ad].saat||"14:20"}</span></b><svg viewBox="0 0 80 13" fill="currentColor"><rect x="0" y="8" width="3.2" height="4.6" rx="1"/><rect x="4.9" y="5.7" width="3.2" height="6.9" rx="1"/><rect x="9.8" y="3.1" width="3.2" height="9.5" rx="1"/><rect x="14.7" y=".5" width="3.2" height="12.1" rx="1"/><g fill="none" stroke="currentColor" stroke-width="2.3"><path d="M25.9 4.6a11 11 0 0 1 15.2 0"/><path d="M28.7 7.7a7 7 0 0 1 9.6 0"/></g><path d="M33.5 12.7l-2.6-2.7a3.8 3.8 0 0 1 5.2 0z"/><rect x="49.5" y=".6" width="24.6" height="11.8" rx="3.7" fill="none" stroke="currentColor" opacity=".4"/><path d="M75.6 4.5v4c.9-.3 1.5-1.1 1.5-2s-.6-1.7-1.5-2z" opacity=".45"/><rect x="51" y="2.1" width="17.4" height="8.8" rx="2.3"/></svg></div>`};
-const v=V[ad],ses=q.get("ses");
-if(ses&&SES[ad]){v.t=SES[ad][ses];v.y=ses==="d"?SIZE:SES[ad].y;v.bas=v.bas?"Size özel tasarım<br>35.000&nbsp;TL'den başlıyor":"Fiyatlar<br>10.000&nbsp;TL'den başlıyor"}
-const tel=(s,p)=>`<div class="iphone"><img id="scr" ${p?`class="pay" style="background:${p}${v.ust?`;--pay:${v.ust}`:""}"`:""} src="${ek?dz(ek==="w"?"white":"black"):s}" alt="">${ek?"":DU(p)}<div class="gloss"></div></div>`;
+const v=V[ad],tel=(s,p)=>`<div class="iphone"><img id="scr" ${p?`class="pay" style="background:${p}${v.ust?`;--pay:${v.ust}`:""}"`:""} src="${ek?dz(ek==="w"?"white":"black"):s}" alt="">${ek?"":DU(p)}<div class="gloss"></div></div>`;
 if(ek&&v.pay)v.pay=null;
 const foto=ek?"":`<img class="foto" src="${v.f}" ${v.k?`style="object-position:${v.k}"`:""} alt="">`;
 const T={
- b:()=>`${foto}<div class="perde"></div>${L}<p class="b metin">${v.t.replace("|","<br>")}</p>${tel(v.e,v.pay)}<div class="yan"><p>${v.y}</p><p class="wa"><span>WhatsApp'tan yazın</span><br>${NO}</p><p class="bas">${v.bas||"10.000&nbsp;TL'den<br>başlayan fiyatlarla"}</p></div>`,
+ b:()=>`${foto}<div class="perde"></div>${L}<p class="b metin">${v.t.replace("|","<br>")}</p>${tel(v.e,v.pay)}<div class="yan"><p>${v.y}</p><p class="wa"><span>WhatsApp'tan yazın</span><br>${NO}</p><p class="bas">${v.bas||"Fiyatlar<br>10.000&nbsp;TL'den başlıyor"}</p></div>`,
  a:()=>`${foto}<div class="perde"></div>${L}<p class="b metin">${v.t.replace(". ",".<br>")}</p><div class="liste">${v.l.map(x=>`<p>${x}</p>`).join("")}</div><div class="alt"><span class="wa">WhatsApp: ${NO}</span><span>${v.bas||BAS}</span></div>`,
  c:()=>`${L}<div class="metin"><p class="b soru">${v.s}</p><p class="rakam">${v.r}</p><p class="b basla">liradan başlıyor.</p></div><div class="cihaz"><div class="macbook"><div class="lid"><img src="${v.lap}" alt=""><div class="gloss"></div></div></div>${tel(v.tel,v.pay)}</div><div class="liste">${v.l.map(([x,y])=>`<div><span>${x}</span><b>${y}</b></div>`).join("")}</div><div class="alt"><p class="wa">WhatsApp: ${NO}</p><p class="n">Başlangıç fiyatıdır, kesin fiyat teklifle netleşir. ${v.not||"Ekrandakiler bizim işlerimiz."}</p></div>`};
-document.body.innerHTML=ac?`<div class="ad b dik${dik?"":" kisa"}" style="height:${dik?1920:1350}px;background:none;${v.renk?`--r:${v.renk}`:""}"><div class="perde${v.ac?" hafif "+v.ac:""}"></div>${L}<p class="b metin">${v.t.replace(". ",'. <span style="visibility:hidden">')}</span></p></div>`:`<div class="ad ${ad[0]} ${ad}${dik?" dik":""}" style="${v.z?`background:${v.z};`:""}${v.renk?`--r:${v.renk}`:""}">${T[ad[0]]()}</div>`;
+document.body.innerHTML=ac?`<div class="ad b dik${dik?"":" kisa"}" style="height:${dik?1920:1350}px;background:none;${v.renk?`--r:${v.renk}`:""}"><div class="perde${v.ac?" hafif "+v.ac:""}"></div>${L}<p class="b metin">${v.t.replace("|",'<br><span style="visibility:hidden">')}</span></p></div>`:`<div class="ad ${ad[0]} ${ad}${dik?" dik":""}" style="${v.z?`background:${v.z};`:""}${v.renk?`--r:${v.renk}`:""}">${T[ad[0]]()}</div>`;
 if(du){document.querySelectorAll(".ad>*").forEach(e=>{if(!e.matches(".iphone"))e.remove()});const i=document.querySelector(".iphone");i.style.cssText="background:none;filter:none";i.querySelectorAll("img,.gloss").forEach(e=>e.remove());i.querySelector(".durum").classList.add("acik");document.querySelector(".ad").style.background="none";document.documentElement.style.background=document.body.style.background="none"}
 if(ek){document.documentElement.style.background=document.body.style.background=document.querySelector(".ad").style.background="none"}
 if(ac){document.documentElement.style.background=document.body.style.background="none";const e=document.querySelector(".ad");if(!dik)e.classList.remove("dik");}
