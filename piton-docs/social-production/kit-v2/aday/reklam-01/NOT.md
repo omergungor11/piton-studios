@@ -3,18 +3,23 @@
 Hedef (varsayım): yerel işletme sahibi WhatsApp'tan yazsın. Mevcut 126 gönderi 11 Ocak'ta biter, ona dokunulmaz.
 
 - `yonler.html` birinci tur (repo kökünden HTTP ile). Ömer: B en iyisi; A'nın görseli değişsin, hizmetler anlatılsın; C'ye mockup girsin.
-- `tur-2.html` ikinci tur (kit-v2 kökünden HTTP ile). B görsel + video hazır, A ve C yeni taslak. **Onay bekliyor.**
-- `reklam.html?ad=bb|a|c&h=1350|1920` tek kaynak, ölçüler `ortak.css`.
+- `tur-2.html` ikinci tur. Ömer üç yönü de beğendi: varyasyonlarını üret, ayrıntı ekle, son hâline getir. B açılışı için alevli burger videosunu seçti.
+- `tur-3.html` üçüncü tur: B restoran videosu + 11 varyasyon × 2 boy (B 4 sektör, A 4 meslek, C 3 paket). **Eleme ve onay bekliyor.**
+- `reklam.html?ad=<anahtar>&h=1350|1920` tek kaynak (metinler `V` nesnesinde), ölçüler `ortak.css`.
 
-Üretim (kit-v2 içinden):
+İki sonnet agent'ı inceledi (metin, tasarım); uygulananlar: 10.000 TL yalnız hazır temalı site için yazılır, randevu/program anlatan karelerde fiyat yok; `ı` (U+0131) latin aralığına eklendi; Alp Sigorta ekranı "Teklif alın" sayfası oldu (anasayfada başka marka adı ve portre vardı).
+Bilinen: `aday/` altındaki eski ızgara satırlarının font tanımında `U+0131` yok, "ı" yedek yazı tipinden geliyor; 11 Ocak'a kadarki planlı gönderilerin bir kısmında bu küçük fark var.
+
+Üretim (kit-v2 içinden, `T` = geçici klasör):
 ```
 python3 -m http.server 4178 --bind 127.0.0.1
-node aday/reklam-01/ekran-cek.mjs ana & node aday/reklam-01/ekran-cek.mjs menu      # telefon ekranı kareleri, 2x, sanal saat
-node aday/reklam-01/render.mjs http://127.0.0.1:4178 aday/reklam-01/out bb,a,c       # görseller
-node sahne-video.mjs "aday/reklam-01/reklam.html?ad=bb" --w 1080 --h 1350            # video; çıktı b-1080x1350.mp4 diye adlandırılır (~4 dk)
+node aday/reklam-01/ekran-cek.mjs ana & node aday/reklam-01/ekran-cek.mjs menu          # telefon ekranı kareleri, 2x, sanal saat
+node aday/reklam-01/render.mjs http://127.0.0.1:4178 aday/reklam-01/out b-restoran,…     # görseller, iki boy
+node aday/reklam-01/katman.mjs http://127.0.0.1:4178 T                                  # video katmanları
+python3 aday/reklam-01/birlestir.py 1350 T & python3 aday/reklam-01/birlestir.py 1920 T  # video; sayfayı kare kare çekmekten çok daha hızlı
 ```
 
-Fotoğraf (repoda değil, Pexels lisansı, ticari kullanım serbest): `foto/pexels-34973505.jpg` ← `images.pexels.com/photos/34973505/pexels-photo-34973505.jpeg?auto=compress&cs=tinysrgb&w=2400`.
-İndirme onayı bekleyen: A için 5974396; B açılışı için video 31176159, 35636124 ya da 27730864.
+Pexels (repoda değil, ticari kullanım serbest). İndirildi: `foto/pexels-34973505.jpg` (w=2400), `foto/pexels-5974396.jpg` (w=2400), `foto/pexels-video-35636124.mp4` (videos.pexels.com/video-files/35636124/15102399_1080_1920_30fps.mp4).
+İndirme onayı bekleyen, taslakta canlı yüklenen: emlak 31751017, sigorta 1697096, mağaza 7019212, fırın 9621723, oto 8985664, kuaför 7697712.
 
-Yayından önce: 3 Monkey, Alp Sigorta ve Nexos'tan reklamda kullanım onayı. Fiyatlar `tr.json` → `pricingPage` ile aynı olmalı.
+Yayından önce: 3 Monkey, Nexos, Alp Sigorta ve Ambalaj Cini'den reklamda kullanım onayı; ambalajcini.com bakım modundan çıkmalı (2026-12-31'de "Yakında açılıyoruz"). Fiyatlar `tr.json` → `pricingPage` ile aynı olmalı.

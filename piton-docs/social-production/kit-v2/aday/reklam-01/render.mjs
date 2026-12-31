@@ -1,7 +1,7 @@
-// Durağan kareler: node aday/reklam-01/render.mjs <temel adres> <çıktı klasörü> [bb,a,c]  (sunucu kökü kit-v2)
+// Durağan kareler: node aday/reklam-01/render.mjs <temel adres> <çıktı klasörü> [b-restoran,…]  (sunucu kökü kit-v2)
 import { chromium } from "../../node_modules/playwright-core/index.mjs";
 import { mkdir } from "node:fs/promises";
-const [base, out, ads = "bb,a,c"] = process.argv.slice(2); await mkdir(out, { recursive: true });
+const [base, out, ads] = process.argv.slice(2); await mkdir(out, { recursive: true });
 const b = await chromium.launch({ channel: "chrome" });
 await Promise.all(ads.split(",").flatMap((ad) => [1350, 1920].map(async (h) => {
   const p = await b.newPage({ viewport: { width: 1080, height: h } });

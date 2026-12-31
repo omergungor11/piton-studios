@@ -1,16 +1,31 @@
 <!doctype html>
-<!-- İlk reklam. ?ad=a|bb|c &h=1350|1920. kit-v2 kökünden HTTP ile (sahne-video.mjs açar).
-     bb video: window.frame(t) yalnız telefon ekranını oynatır (kare/ana 180 + kare/menu 120, ekran-cek.mjs). -->
+<!-- Reklam varyasyonları. ?ad=<anahtar>&h=1350|1920 (anahtarlar: V). kit-v2 kökünden HTTP ile.
+     ?ekran=k|w telefon ekranını düz siyah/beyaz çizer (birlestir.py videoyu bununla kurar). ?acilis=1 yalnız alevli açılışın yazısı, zemin saydam.
+     PX: yalnız taslak, Pexels'ten canlı; onaylanınca foto/ altına iner. -->
 <html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="ortak.css"></head><body><script>
-const q=new URLSearchParams(location.search.replace(/\?/g,"&")),ad=q.get("ad")||"bb",dik=q.get("h")==="1920";
-const L='<img class="logo" src="logo.svg" alt="Piton">',NO="0543 950 07 50";
-const PX=(id)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`; // yalnız taslak: seçilince foto/ altına iner
-const tel=(s,id="")=>`<div class="iphone"><img ${id} src="${s}" alt=""><div class="gloss"></div></div>`,kare=(i)=>i<180?`kare/ana/${String(i+1).padStart(4,"0")}.jpg`:`kare/menu/${String(i-179).padStart(4,"0")}.jpg`;
+const q=new URLSearchParams(location.search.replace(/\?/g,"&")),ad=q.get("ad")||"b-restoran",dik=q.get("h")==="1920",ek=q.get("ekran"),ac=q.get("acilis");
+const L='<img class="logo" src="logo.svg" alt="Piton">',NO="0543&nbsp;950&nbsp;07&nbsp;50",BAS="Hazır temalı site 10.000&nbsp;TL'den.";
+const PX=(id)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,F=(id)=>`foto/pexels-${id}.jpg`;
+const dz=(c)=>`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='860' height='1860'><rect width='860' height='1860' fill='${c}'/></svg>`;
+const V={
+ "b-restoran":{f:F(34973505),t:"Müşteri acıktı. Menünüz telefonda açılıyor mu?",e:"kare/ana/0001.jpg",pay:"#0b0b09",y:"Bu siteyi Bozüyük'teki 3&nbsp;Monkey için yaptık. Sıra sizin menünüzde."},
+ "b-emlak":{f:PX(31751017),k:"50% 78%",renk:"8,16,26",t:"Alıcı gece ev bakıyor. İlanlarınız telefonda açılıyor mu?",e:"/ekran/nexos-dil-tr-m.webp",y:"Bu siteyi KKTC'deki Nexos Investment için yaptık. Sıra sizin ilanlarınızda."},
+ "b-sigorta":{f:PX(1697096),renk:"6,12,18",t:"Müşterinin kaskosu bitiyor. Teklifi sizden isteyebiliyor mu?",e:"/ekran/alp-sigorta-teklif-m.webp",pay:"#fff",y:"Bu siteyi Bilecik'teki Alp&nbsp;Sigorta için yaptık. Sıra sizin acentenizde."},
+ "b-magaza":{f:PX(7019212),k:"50% 60%;transform:scale(1.14)",renk:"14,9,6",t:"Raflar dolu. Müşteri internetten alabiliyor mu?",e:"/ekran/satis-m.webp",y:"Bu mağazayı Ambalaj&nbsp;Cini için hazırladık. Sıra sizin ürünlerinizde.",bas:"İnternet mağazası 40.000&nbsp;TL'den."},
+ "a-usta":{f:F(5974396),k:"50% 100%",t:"Siz işinizi yapın. İnternet tarafı bizde.",l:["İşlerinizin fotoğrafları sitenizde","Teklif isteyen WhatsApp'tan yazar","Müşteri tek dokunuşla sizi arar"]},
+ "a-firin":{f:PX(9621723),k:"50% 100%",t:"Siz hamuru yoğurun. İnternet tarafı bizde.",l:["Ürünleriniz ve fiyatlarınız sitenizde","Pasta siparişi WhatsApp'tan verilir","Adres ve yol tarifi tek dokunuşta"]},
+ "a-oto":{f:PX(8985664),k:"50% 60%",renk:"6,10,18",t:"Siz arabayı onarın. İnternet tarafı bizde.",l:["Servis randevusu sitenizden alınır","Müşteri ve parça kaydı tek programda","Adresiniz ve telefonunuz Google'da"],bas:"Ne gerektiğini konuşalım."},
+ "a-kuafor":{f:PX(7697712),k:"50% 50%",t:"Siz saç kesin. İnternet tarafı bizde.",l:["Randevu sitenizden alınır","Aynı saate iki kişi yazılmaz","Fiyat listeniz telefonda açılır"],bas:"Ne gerektiğini konuşalım."},
+ "c-tanitim":{not:"Ekrandakiler özel yapılmış işlerimiz.",z:"#b81d2b",s:"İnternet sitesi kaç lira?",r:"10.000",lap:"/ekran/nexos-dil-tr.webp",tel:"/ekran/alp-sigorta-teklif-m.webp",pay:"#fff",l:[["Hazır temayla tanıtım sitesi","10.000–30.000 TL"],["Size özel tasarım","35.000–120.000 TL"],["İnternetten satış","40.000–200.000 TL"]]},
+ "c-satis":{z:"#07608e",s:"İnternetten satış kaç lira?",r:"40.000",lap:"/ekran/satis.webp",tel:"/ekran/satis-m.webp",l:[["Sepet, ödeme, kargo bağlantısı","kurulumu dahil"],["Teslim","6–12 hafta"],["Yayından sonra destek","2 ay"]]},
+ "c-ozel":{z:"#0d5a45",s:"Size özel internet sitesi kaç lira?",r:"35.000",lap:"/ekran/menu.webp",tel:"kare/ana/0001.jpg",pay:"#0b0b09",l:[["Tasarım","sıfırdan, size özel"],["Teslim","4–8 hafta"],["Yayından sonra destek","2 ay"]]}};
+const v=V[ad],tel=(s,p)=>`<div class="iphone"><img id="scr" ${p?`class="pay" style="background:${p}"`:""} src="${ek?dz(ek==="w"?"white":"black"):s}" alt=""><div class="gloss"></div></div>`;
+if(ek&&v.pay)v.pay=null;
+const foto=`<img class="foto" src="${v.f}" ${v.k?`style="object-position:${v.k}"`:""} alt="">`;
 const T={
- bb:`<img class="foto" src="foto/pexels-34973505.jpg" alt=""><div class="perde"></div>${L}<p class="b metin">Müşteri acıktı. Menünüz telefonda açılıyor mu?</p>${tel(kare(0),'id="scr"')}<div class="yan"><p>Bu siteyi Bozüyük'teki 3&nbsp;Monkey için yaptık. Sıra sizin menünüzde.</p><p class="wa">WhatsApp<br>${NO}</p></div>`,
- a:`<img class="foto" src="${PX(5974396)}" alt=""><div class="perde"></div>${L}<p class="b metin">Siz işinizi yapın. İnternet tarafı bizde.</p><p class="liste">Web sitesi<span>/</span>Online satış<span>/</span>Randevu<br>Müşteri ve stok programı<br>Google ve Instagram reklamı</p><p class="wa">WhatsApp: ${NO}</p>`,
- c:`${L}<div class="metin"><p class="b soru">Bir site kaç lira?</p><p class="rakam">10.000</p><p class="b basla">liradan başlıyor.</p></div><div class="cihaz"><div class="macbook"><div class="lid"><img src="/ekran/alp-sigorta.webp" alt=""><div class="gloss"></div></div></div>${tel("/ekran/nexos-investment-m.webp")}</div><div class="liste"><div><span>Hazır temayla tanıtım sitesi</span><b>10.000–30.000 TL</b></div><div><span>Size özel tasarım</span><b>35.000–120.000 TL</b></div><div><span>İnternetten satış</span><b>40.000–200.000 TL</b></div></div><div class="alt"><p class="wa">WhatsApp: ${NO}</p><p class="n">Başlangıç aralıklarıdır, kesin fiyat teklifle netleşir. Ekrandakiler örnek işlerimiz.</p></div>`};
-document.body.innerHTML=`<div class="ad ${ad}${dik?" dik":""}">${T[ad]}</div>`;
-window.DUR=10; const scr=document.getElementById("scr");
-window.frame=async(t)=>{if(!scr)return;const s=kare(Math.min(299,Math.floor(t*30+1e-6)));if(scr.getAttribute("src")!==s){scr.src=s;await scr.decode();}};
+ b:()=>`${foto}<div class="perde"></div>${L}<p class="b metin">${v.t}</p>${tel(v.e,v.pay)}<div class="yan"><p>${v.y}</p><p class="wa">WhatsApp<br>${NO}</p><p class="bas">${v.bas||"Fiyatlar 10.000&nbsp;TL'den başlar."}</p></div>`,
+ a:()=>`${foto}<div class="perde"></div>${L}<p class="b metin">${v.t.replace(". ",".<br>")}</p><div class="liste">${v.l.map(x=>`<p>${x}</p>`).join("")}</div><div class="alt"><span class="wa">WhatsApp: ${NO}</span><span>${v.bas||BAS}</span></div>`,
+ c:()=>`${L}<div class="metin"><p class="b soru">${v.s}</p><p class="rakam">${v.r}</p><p class="b basla">liradan başlıyor.</p></div><div class="cihaz"><div class="macbook"><div class="lid"><img src="${v.lap}" alt=""><div class="gloss"></div></div></div>${tel(v.tel,v.pay)}</div><div class="liste">${v.l.map(([x,y])=>`<div><span>${x}</span><b>${y}</b></div>`).join("")}</div><div class="alt"><p class="wa">WhatsApp: ${NO}</p><p class="n">Başlangıç fiyatıdır, kesin fiyat teklifle netleşir. ${v.not||"Ekrandakiler bizim işlerimiz."}</p></div>`};
+document.body.innerHTML=ac?`<div class="ad b dik${dik?"":" kisa"}" style="height:${dik?1920:1350}px;background:none"><div class="perde"></div>${L}<p class="b metin">Müşteri acıktı.</p></div>`:`<div class="ad ${ad[0]} ${ad}${dik?" dik":""}" style="${v.z?`background:${v.z};`:""}${v.renk?`--r:${v.renk}`:""}">${T[ad[0]]()}</div>`;
+if(ac){document.documentElement.style.background=document.body.style.background="none";const e=document.querySelector(".ad");if(!dik)e.classList.remove("dik");}
 </script></body></html>

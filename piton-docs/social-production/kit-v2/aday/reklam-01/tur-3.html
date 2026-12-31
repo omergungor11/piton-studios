@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Üçüncü tur: B videosu + 11 varyasyon. kit-v2 kökünden HTTP ile; görseller out/ (render.mjs, birlestir.py). -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reklam kiti · varyasyonlar</title><link rel="stylesheet" href="ortak.css">
+<style>
+html,body{background:#0d0d0f} body{color:#eceae6;font:16px/1.5 Outfit,system-ui,sans-serif;padding:40px clamp(20px,4vw,64px) 80px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px} h1{font-size:34px;font-weight:500;line-height:1.15} header p{color:#a9a6a0;margin-top:8px;max-width:62ch}
+.boy{display:flex;border:1px solid #3a3a3f;border-radius:8px;overflow:hidden} .boy button{font:500 15px Outfit;color:#bdbab4;background:none;border:0;padding:10px 16px;cursor:pointer} .boy button[aria-pressed=true]{background:#eceae6;color:#111} .boy button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+section{border-top:1px solid #29292d;padding:28px 0} h2{font-size:25px;font-weight:500} section>p{color:#bdbab4;max-width:70ch;margin:2px 0 18px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px} figure{margin:0} figcaption{color:#a9a6a0;font-size:14px;margin-top:8px} .g img{width:100%;display:block}
+.v{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start} .v video{display:block;height:620px;max-width:100%}
+</style></head><body>
+<header><div><h1>Reklam kiti, varyasyonlar</h1><p>Üç yön, 11 reklam, iki boy. Büyütmek için görsele tıkla.</p></div><div class="boy"><button data-h="1350" aria-pressed="true">Akış</button><button data-h="1920" aria-pressed="false">Hikâye / Reels</button></div></header>
+<section><h2>Restoran videosu</h2><p>Alevli burgerle açılır, başlık yerinde kalırken telefon gelir ve gerçek site gezilir. 12 saniye, sessiz.</p><div class="v"><video src="out/b-restoran-1080x1920.mp4" autoplay muted loop playsinline controls></video><video src="out/b-restoran-1080x1350.mp4" autoplay muted loop playsinline controls></video></div></section>
+<section><h2>B · Sektörün içinden</h2><p>Her sektörde kendi fotoğrafı ve o sektörde yaptığımız gerçek iş.</p><div class="g" data-l="b-restoran:Restoran,b-emlak:Emlak,b-sigorta:Sigorta,b-magaza:Toptan ve mağaza"></div></section>
+<section><h2>A · Siz işinizi yapın</h2><p>Mesleğe göre fotoğraf ve o mesleğin işine yarayan üç şey.</p><div class="g" data-l="a-usta:Usta ve atölye,a-firin:Fırın ve pastane,a-oto:Oto servis,a-kuafor:Berber ve kuaför"></div></section>
+<section><h2>C · Fiyatı söyle</h2><p>Her paket kendi renginde. Rakamlar ve süreler fiyat sayfasından.</p><div class="g" data-l="c-tanitim:Tanıtım sitesi,c-ozel:Size özel tasarım,c-satis:İnternetten satış"></div></section>
+<script>
+const ciz=(h)=>{document.querySelectorAll(".g").forEach(g=>g.innerHTML=g.dataset.l.split(",").map(x=>{const[k,a]=x.split(":");return`<figure><a href="out/${k}-${h}.png" target="_blank"><img src="out/${k}-${h}.png" alt="${a} reklamı"></a><figcaption>${a}</figcaption></figure>`}).join(""));document.querySelectorAll(".boy button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===String(h)))};
+document.querySelectorAll(".boy button").forEach(b=>b.onclick=()=>ciz(b.dataset.h));ciz("1350");
+</script></body></html>
