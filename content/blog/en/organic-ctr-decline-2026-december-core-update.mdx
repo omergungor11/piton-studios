@@ -1,0 +1,238 @@
+---
+title: "Same rankings, half the clicks: organic CTR in 2026 and Google's December core update"
+description: "New studies show Google's position-one CTR fell 44%. A guide to measuring and forecasting your traffic correctly before the December core update."
+date: 2026-12-07
+tags: ["seo", "geo", "google"]
+author: "Piton"
+draft: false
+translationKey: organic-ctr-decline-2026
+sources:
+  - title: "SE Ranking — Google Organic CTR Study 2026: CTR at #1 Fell 44% (30 November 2026)"
+    url: "https://seranking.com/blog/google-organic-ctr-benchmarks/"
+  - title: "Ahrefs — AI Overviews Cut CTR by −24.4% in France (26 November 2026)"
+    url: "https://ahrefs.com/blog/ai-overviews-ctr-france/"
+  - title: "Search Engine Roundtable — Google December 2026 Core Update Preannounced (24 November 2026)"
+    url: "https://www.seroundtable.com/google-december-2026-core-update-preannounced-42615.html"
+  - title: "PPC Land — Google preannounces a December core update as AI Overview links slide down (25 November 2026)"
+    url: "https://ppc.land/google-preannounces-a-december-core-update-as-ai-overview-links-slide-down/"
+faq:
+  - q: "How much has Google's position-one CTR fallen?"
+    a: "According to SE Ranking's study of Search Console data from 33,553 websites, the median CTR at position one for non-branded queries fell from 15.9% in January to April 2025 to 9.0% in May to August 2026, a 44% drop. Over the same period, position two fell from 5.6% to 4.0% and position three from 4.6% to 3.0%."
+  - q: "Is the whole drop caused by AI Overviews?"
+    a: "No. SE Ranking notes that Search Console reports AI Overview source links at position one, and that Google now groups up to four text ads above the organic results, which also play a part. Ahrefs' controlled study in France measured the net effect on queries that show an AI Overview at about 24%."
+  - q: "Have clicks fallen just as much on mobile?"
+    a: "No. In SE Ranking's data, position-one CTR fell from 16.7% to 2.1% on desktop but only from 15.6% to 15.2% on mobile. Most of the drop is on desktop."
+  - q: "When does Google's December 2026 core update start?"
+    a: "Google preannounced the update on 24 November 2026 and said it will be released in December; no exact date was given. According to Google, it focuses on better understanding longer, more complex questions and on personalised results, and it applies to all languages."
+  - q: "Is SEO still worth it if CTR is falling?"
+    a: "Yes, but the measure has changed. Visibility, being cited as a source in AI Overviews and how well visitors convert now matter as much as click counts. Traffic forecasts should use the new CTRs, and Search Console data should be split by device and query type."
+---
+
+If your rankings in Search Console have held steady while your clicks have dropped, you're not alone. Two large
+studies published in late November put numbers on it: Google's position-one CTR has roughly halved in a little over a
+year, and clicks on queries that show an AI Overview fell by about a quarter. In the same week, Google preannounced a
+December core update for the first time. This post covers what the data says, how much of the drop is real and how
+much is a reporting effect, and how a business should measure its traffic now. For the basics of visibility in the AI
+era, see the [GEO question on our FAQ page](/en/faq#faq-what-is-geo).
+
+<KeyTakeaways
+  title="Summary"
+  items={[
+    "According to SE Ranking, position-one CTR for non-branded queries fell from 15.9% to 9.0%, a 44% drop.",
+    "Most of the drop is on desktop: position one fell from 16.7% to 2.1% on desktop and from 15.6% to 15.2% on mobile.",
+    "In Ahrefs' controlled study in France, queries with an AI Overview lost a net 24.4% of their clicks.",
+    "Google preannounced its December 2026 core update, which focuses on complex questions and personalisation.",
+    "Traffic forecasts should use the new rates, and Search Console data should be read by device and query type.",
+  ]}
+/>
+
+## What did the studies measure?
+
+[SE Ranking's study, published on 30 November 2026](https://seranking.com/blog/google-organic-ctr-benchmarks/), is
+based on Search Console data from 33,553 websites in the US, France, Germany, Spain and the Netherlands. It looks only
+at non-branded queries and at desktop and mobile observations with at least 50 monthly impressions, 1,282,933 monthly
+observations in total. It compares January to April 2025 with May to August 2026.
+
+[Ahrefs' study of France, dated 26 November 2026](https://ahrefs.com/blog/ai-overviews-ctr-france/), asks a different
+question: after AI Overviews launched in France on 22 July 2026, how did CTR change for queries that show an Overview
+compared with those that don't? It tracked 31,612 French keywords from June to October 2026 and used queries without an
+Overview as a control group.
+
+Neither study covers Türkiye. But AI Overviews and AI Mode are live in Türkiye too, so the trend is a useful guide for
+sites here. We covered the Türkiye launch and Google's new control in our
+[post on Google's AI search controls](/en/blog/google-ai-search-controls-ai-overviews-ai-mode).
+
+## How much has position-one CTR fallen?
+
+SE Ranking's main finding is a drop across all of the top three positions:
+
+| Position | Jan-Apr 2025 | May-Aug 2026 | Change |
+| --- | --- | --- | --- |
+| Position 1 | 15.9% | 9.0% | -44% |
+| Position 2 | 5.6% | 4.0% | -29% |
+| Position 3 | 4.6% | 3.0% | -35% |
+
+To make it concrete: out of 1,000 searches, position one used to get 159 clicks and now gets 90. At the median, a
+non-branded query at position one now brings 10 clicks a month instead of 19. Median monthly impressions for a
+position-one query fell from 111 to 101 over the same period, so most of the drop comes from fewer clicks on the same
+searches, not from fewer searches.
+
+The really striking difference is between devices:
+
+<BarChart
+  title="Position-one CTR, desktop and mobile"
+  caption="Median CTR for non-branded queries, percent. January-April 2025 and May-August 2026. Source: SE Ranking, 33,553 sites, 5 countries."
+  unit="%"
+  max={20}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "Desktop, early 2025", value: 16.7 },
+    { label: "Desktop, mid-2026", value: 2.1, highlight: true },
+    { label: "Mobile, early 2025", value: 15.6 },
+    { label: "Mobile, mid-2026", value: 15.2 },
+  ]}
+/>
+
+Position-one CTR fell 88% on desktop but only 3% on mobile. At positions two and three, the desktop losses (67% and
+64%) are also far larger than on mobile (11% and 21%). That's why a B2B site whose visitors mostly come from desktop
+and an online store whose visitors mostly come from mobile don't see the same picture.
+
+## How much of the drop is real, and how much is reporting?
+
+SE Ranking advises reading the numbers carefully and gives three explanations. First, AI Overviews: in SE Ranking's own
+tracking, the share of queries with an Overview rose from 28.66% in May 2025 to 84.16% in September 2026. Second,
+Google's October 2025 change that groups up to four text ads under one label above the organic results. Third, a
+reporting effect: Search Console reports every source link in an AI Overview at the Overview's position, which is
+position one. A page whose organic result ranks much lower gets impressions at position one because it is cited in the
+Overview, but few clicks. That pulls down the median at position one.
+
+<Callout type="warn" title="There's a Search Console bug between the two periods">
+  According to SE Ranking, between the two periods compared, from 13 May 2025 to 27 April 2026, Search Console had a
+  reporting error affecting impressions, CTR and average position. Read year-over-year comparisons of your own data
+  that span this period with care.
+</Callout>
+
+One way to separate out the reporting effect is to use a control group. Ahrefs did that: CTR for queries without an
+Overview rose 2.6% from June, while for queries with an Overview it fell from 2.53% to 1.964%, down 22.4%. Once the
+rise in the control group is taken into account, the net effect is 24.4%. According to Ahrefs, CTR at position one
+fell from 11.06% to 8.69%, and every position lost more than 20%.
+
+## How fast did AI Overviews spread?
+
+Ahrefs' French data shows how quickly Overviews spread once they reach a market:
+
+<TrendChart
+  title="Share of queries with an AI Overview, France"
+  caption="Percent of tracked desktop keywords. AI Overviews launched in France on 22 July 2026. Source: Ahrefs."
+  labels={["June", "July", "August", "September", "October", "25 November"]}
+  unit="%"
+  max={120}
+  dataTableLabel="Show data as a table"
+  series={[
+    { name: "Queries with an Overview", points: [0, 10.6, 45.9, 58, 70.8, 88.5] },
+  ]}
+/>
+
+From zero to 88.5% in four months, with the biggest jump in August (35.4 points). Ahrefs' estimate is simple: if 40% of
+a site's organic traffic comes from queries with an Overview and clicks on those queries fall 25%, total organic traffic
+drops about 10% when impressions stay the same.
+
+Positions inside the Overview are shifting too.
+[According to PPC Land](https://ppc.land/google-preannounces-a-december-core-update-as-ai-overview-links-slide-down/),
+in one Peec AI specialist's own tracking, the share of first inline links in the top third of an Overview fell from
+76.8% on 21 September to 51.8% on 20 November. That is one person's measurement and Google hasn't commented, but it
+points to source links moving down.
+
+<StatGrid
+  items={[
+    { value: "-44%", label: "Drop in position-one CTR for non-branded queries, early 2025 to mid-2026", note: "SE RANKING" },
+    { value: "84%", label: "Tracked queries showing an AI Overview in September 2026", note: "SE RANKING" },
+    { value: "-24.4%", label: "Net click loss on queries with an AI Overview against a control group, France", note: "AHREFS" },
+  ]}
+/>
+
+## Why was the December core update announced in advance?
+
+[According to Search Engine Roundtable](https://www.seroundtable.com/google-december-2026-core-update-preannounced-42615.html),
+on 24 November 2026, the day the November core update finished, Google announced that it will release a new core
+update in December. Google had previously said it didn't preannounce core updates. The update has two goals: improving
+how its systems understand and rank relevant content, including for longer and more complex questions, and improving
+personalised results for users who have personalisation turned on. It applies to all countries and languages. There's
+no exact date; a Google spokesperson said it is "not imminent" and that it will be announced the day it starts.
+
+The reason for the advance notice is the UK. According to PPC Land, the UK Competition and Markets Authority (CMA)
+imposed fair ranking requirements on 17 June 2026, after designating Google as having strategic market status in
+general search. Google now gives site owners advance notice of updates that may cause significant ranking shifts for UK
+users, and it applies that notice worldwide. For site owners in Türkiye too, this means preparation time for the first
+time.
+
+<BlogFigure name="organic-ctr-decline-2026" alt="A comparison diagram split in two. On the left, the earlier state: an arrow runs from a search box down to a plain list of results; a thick beam of light runs from the glowing top result to a website panel with a tick below it. On the right, the current state: at the top of the list under the search box sits a glowing AI Overview block, with three ad slabs below it, and the organic result is pushed down. Only a thin line runs from the organic result to the site. A separate dashed, animated path runs from the source chip inside the Overview to the site. A speech bubble coming out of the Overview leads along a dashed line to a cross." caption="Before: the result at position one carried most clicks to the site. Now: the AI Overview and ads push the organic result down, and the clicks reaching the site thin out. Being cited in the Overview opens a separate path, while users who get their answer from the Overview never click at all." />
+
+## How should you read your own data?
+
+Industry averages don't show your own site's situation. Make these splits in Search Console:
+
+| What to do | Why |
+| --- | --- |
+| View the performance report separately for desktop and mobile | Position one lost 88% on desktop and 3% on mobile |
+| Separate branded and non-branded queries | The studies measure non-branded queries only |
+| List queries whose ranking held but whose clicks fell | These are most likely queries showing an AI Overview |
+| Flag comparisons that include 13 May 2025 to 27 April 2026 | There was a reporting error in that period |
+| Note the start date of the December update | To compare the two weeks before and after separately |
+| Track conversions from organic traffic too | Fewer but better-qualified visits are possible |
+
+We covered what to look at during a core update, and when to act, in detail in our
+[post on the November core update](/en/blog/google-november-2026-core-update-black-friday).
+
+## How should traffic forecasts be updated?
+
+Many SEO plans are still calculated with old CTRs: "if we reach position one, 15 to 20% of searches will come to us".
+SE Ranking suggests 9% at position one, 4% at position two and 3% at position three as forecasting benchmarks for
+mid-2026. For desktop-heavy sites, these rates may be lower still.
+
+That doesn't make SEO investment worthless; the maths changes. If position one now brings fewer clicks for a query, two
+other things matter more: being cited as a source in AI Overviews, and converting the visitors who do arrive. We
+covered how to balance paid ads and organic visibility in our [Google Ads vs SEO post](/en/blog/google-ads-vs-seo),
+and the logic of visibility in AI Overviews in our
+[post on moving from SEO to GEO](/en/blog/search-visibility-in-the-ai-era-seo-to-geo).
+
+<Callout type="tip" title="Give clear answers to complex questions">
+  Google is highlighting longer, more complex questions in the December update. Answering the questions your customers
+  really ask on your service and product pages, with a short, direct first answer followed by detail, raises your
+  chances both on these queries and of being cited in AI Overviews.
+</Callout>
+
+## What to do before the December update
+
+| Step | What to do |
+| --- | --- |
+| Take a baseline | Save the last 28 days of clicks, impressions and position by device |
+| Separate the losses | Make a separate list of pages whose position held but clicks fell |
+| Strengthen the answers | Add sections to those pages that answer customer questions directly |
+| Technical check | Fix structured data, page speed and indexing errors |
+| Don't panic | Don't make big content or URL changes while the update is rolling out |
+| Change the measure | Add conversions and AI Overview visibility to your reports next to clicks |
+
+## Common mistakes
+
+- **Mistaking a click drop for a ranking loss.** If the position is the same, the problem is most likely not your page
+  but the structure of the results page.
+- **Reading desktop and mobile together.** The loss on the two devices is very different.
+- **Setting budgets and targets with old CTRs.** Assuming 15 to 20% at position one isn't realistic in 2026.
+- **Overhauling the site during the update.** A core update can take a few weeks; early changes make the effect
+  impossible to read.
+- **Seeing AI Overviews only as a threat.** Being cited in the Overview is how a brand stays visible in zero-click
+  searches.
+
+## Conclusion
+
+The two studies from late November point the same way: even when rankings hold, organic clicks on Google are falling,
+especially on desktop and on queries that show an AI Overview. Part of the drop comes from the way Search Console
+reports positions, but even in a controlled measurement the loss is about a quarter. The advance notice of the December
+core update gives site owners preparation time for the first time. For a business, the right move is to split its data
+by device and query type, forecast traffic with the new rates, and strengthen its pages to answer customers' real
+questions.
+
+If you want to plan your organic visibility for the new search landscape, take a look at our
+[SEO & GEO](/en/services/seo-geo), [Google Ads](/en/services/google-ads) and [Web Design](/en/services/web-design)
+service pages, check package prices on our [pricing page](/en/pricing), or simply [get in touch](/en/contact).

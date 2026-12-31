@@ -1,0 +1,186 @@
+---
+title: "2026'da web trafiğinin yüzde 60'ı bot: Cloudflare verisi siteniz için ne anlatıyor?"
+description: "Cloudflare'in 2026 raporuna göre HTML isteklerinin yüzde 60'ı botlardan geldi, yapay zekâ tarayıcıları Googlebot'u geçti. Siteniz için ne anlama geliyor?"
+date: 2026-12-31
+tags: ["SEO", "GEO", "Web altyapısı"]
+author: "Piton"
+draft: false
+translationKey: bot-traffic-2026
+sources:
+  - title: "Cloudflare Blog — Cloudflare Radar 2026 Year in Review (16 Aralık 2026)"
+    url: "https://blog.cloudflare.com/radar-2026-year-in-review/"
+  - title: "Cloudflare Radar — 2026 Year in Review (rapor ve veri sayfası)"
+    url: "https://radar.cloudflare.com/year-in-review/2026"
+  - title: "InfoQ — Cloudflare Radar 2026 (26 Aralık 2026)"
+    url: "https://infoq.com/news/2026/12/cloudflare-radar-2026"
+  - title: "TechNode Global — Bots sent 60% of HTML requests on Cloudflare in 2026 (17 Aralık 2026)"
+    url: "https://technode.global/2026/12/17/bots-sent-60-of-html-requests-on-cloudflare-in-2026/"
+faq:
+  - q: "2026'da web trafiğinin ne kadarı bottan geliyor?"
+    a: "Cloudflare'in 2026 yıl sonu raporuna göre ağındaki HTML sayfa isteklerinin yaklaşık yüzde 60'ı botlardan geldi. Sabit trafikli sitelerde insan istekleri yıl içinde yüzde 27, otomatik istekler yüzde 94 arttı. Bu rakamlar Cloudflare kullanan sitelerin verisidir, tüm internetin değil."
+  - q: "Yapay zekâ tarayıcıları Googlebot'tan çok mu tarıyor?"
+    a: "Cloudflare'e göre yapay zekâ eğitim tarayıcıları şubat ayında Googlebot'u geçti. Kasım 2026'da doğrulanmış bot isteklerinin yüzde 17,5'i yapay zekâ eğitimi, yüzde 13,1'i Googlebot kaynaklıydı. Aynı ayda arama tarayıcıları yüzde 18,5 ile yeniden öne geçti."
+  - q: "Yapay zekâ botlarını robots.txt ile engellemeli miyim?"
+    a: "Bu bir iş kararı. Arama tarayıcılarını engellemek görünürlüğünüzü keser; yapay zekâ eğitim tarayıcılarını engellemek ise içeriğinizin model eğitiminde kullanılmasını sınırlamaya çalışır ama yapay zekâ cevaplarındaki görünürlüğü de etkileyebilir. Önce sunucu kayıtlarınızda hangi botların ne kadar geldiğine bakın, sonra amaç bazında karar verin."
+  - q: "Bot trafiği Google Analytics raporlarımı bozar mı?"
+    a: "Kısmen. Analitik araçları bilinen botların çoğunu ayıklar ama hepsini değil; özellikle tarayıcı gibi davranan otomasyonlar ziyaret gibi sayılabilir. Ani ve açıklanamayan trafik sıçramalarında sunucu kayıtlarını ve analitik verisini birlikte inceleyin."
+  - q: "Bot trafiği barındırma maliyetimi artırır mı?"
+    a: "Artırabilir. Her bot isteği sunucunuzdan sayfa, görsel ya da veri ister. Önbellekleme, bir içerik dağıtım ağı (CDN) ve hız sınırı kullanmak, gereksiz botları kural ile yönlendirmek bu yükü azaltır."
+---
+
+Bir web sitesine gelen ziyaretlerin ne kadarının gerçek insan olduğunu hiç düşündünüz mü? Cloudflare'in 16 Aralık 2026'da
+yayımladığı yıl sonu raporu bu soruya çarpıcı bir cevap veriyor: ağındaki HTML sayfa isteklerinin yaklaşık **yüzde
+60'ı botlardan** geldi. Bu yazı raporun siteler için önemli rakamlarını, hangi botların ne kadar taradığını ve bir
+işletme sitesinin bu tabloya nasıl hazırlanacağını anlatıyor. Yapay zekâ cevaplarında görünürlüğün ne demek olduğunu
+[SSS sayfamızda](/tr/sss#faq-llm-visibility) kısaca açıkladık.
+
+<Callout type="warn" title="Bu rakamlar Cloudflare'in gördüğü trafik">
+  Cloudflare dünyadaki sitelerin önemli bir kısmına hizmet veriyor ama tüm internete değil. Rapordaki oranlar Cloudflare
+  ağındaki isteklerden hesaplanıyor; bot türlerine göre paylar ise yalnızca kendini tanıtan ve doğrulanan botların
+  (verified bots) içindeki payları gösteriyor. Kendi sitenizdeki oran farklı olabilir.
+</Callout>
+
+<KeyTakeaways
+  title="Özet"
+  items={[
+    "Cloudflare'e göre 2026'da HTML sayfa isteklerinin yaklaşık yüzde 60'ı botlardan geldi.",
+    "Sabit trafikli sitelerde insan istekleri yıl içinde yüzde 27, otomatik istekler yüzde 94 arttı.",
+    "Yapay zekâ eğitim tarayıcıları şubatta Googlebot'u geçti; kasımda arama tarayıcıları yüzde 18,5 ile yeniden öne çıktı.",
+    "Google'ın doğrulanmış bot trafiğindeki payı ocakta yüzde 37'den kasımda yüzde 26'ya indi.",
+    "Siteler için pratik karşılığı: botları amaçlarına göre ayırmak, analitiği ve sunucu yükünü buna göre okumak.",
+  ]}
+/>
+
+## Rapor ne diyor?
+
+[Cloudflare'in blog yazısına göre](https://blog.cloudflare.com/radar-2026-year-in-review/) 2026 boyunca ağındaki HTML
+isteklerinin yüzde 60'ı botlardan geldi. [Raporun veri sayfası](https://radar.cloudflare.com/year-in-review/2026) aynı
+oranı 10 Aralık'a kadarki yedi gün için yüzde 59,8 olarak veriyor. Asıl dikkat çeken büyüme hızı: trafiği yıl boyunca
+sabit kalan bir site kümesinde insan istekleri yüzde 27 artarken otomatik istekler yüzde 94 arttı.
+
+<StatGrid
+  items={[
+    { value: "%60", label: "Cloudflare ağında HTML sayfa isteklerinin botlardan gelen payı, 2026", note: "CLOUDFLARE" },
+    { value: "+%94", label: "Sabit trafikli sitelerde otomatik isteklerin yıl içindeki artışı; insan istekleri +%27", note: "CLOUDFLARE" },
+    { value: "%87", label: "Kasım sonunda robots.txt dosyası olan sitelerin payı", note: "CLOUDFLARE RADAR" },
+  ]}
+/>
+
+Raporu aktaran [InfoQ](https://infoq.com/news/2026/12/cloudflare-radar-2026) ve
+[TechNode Global](https://technode.global/2026/12/17/bots-sent-60-of-html-requests-on-cloudflare-in-2026/) da aynı
+çerçeveyi çiziyor: bot trafiği büyürken bileşimi de değişiyor.
+
+## Hangi şirketlerin botları tarıyor?
+
+Doğrulanmış bot isteklerinde en büyük pay hâlâ Google'da, ama azalıyor. Cloudflare'e göre Google'ın payı ocakta yüzde
+37'ydi, kasımda yüzde 26'ya indi. Raporun veri sayfası kasım ayı için şirket bazında şu payları veriyor:
+
+<BarChart
+  title="Doğrulanmış bot isteklerinde şirketlerin payı, Kasım 2026"
+  caption="Yüzde, Cloudflare ağındaki doğrulanmış bot istekleri. Kalan pay diğer şirket ve servislere ait. Kaynak: Cloudflare Radar 2026 Year in Review."
+  unit="%"
+  max={30}
+  dataTableLabel="Veriyi tablo olarak göster"
+  data={[
+    { label: "Google", value: 26.1, highlight: true },
+    { label: "Meta", value: 16.0 },
+    { label: "Anthropic", value: 7.1 },
+    { label: "OpenAI", value: 6.2 },
+    { label: "Microsoft", value: 4.6 },
+  ]}
+/>
+
+Listede arama motoru şirketlerinin yanında yapay zekâ şirketleri de var. Bu, sitenizin içeriğini okuyan tarafın artık
+yalnızca arama motorları olmadığı anlamına geliyor.
+
+## Botlar ne için tarıyor?
+
+Cloudflare doğrulanmış botları amaçlarına göre de ayırıyor. Yıl içinde yapay zekâ eğitim tarayıcıları şubat ayında
+Googlebot'u geçti; kasımda ise arama tarayıcıları yeniden öne çıktı. Rapora göre arama tarayıcılarının payı yıl içinde üç
+katına çıktı.
+
+<BarChart
+  title="Doğrulanmış bot isteklerinin amaca göre payı, Kasım 2026"
+  caption="Yüzde. Googlebot hem arama hem yapay zekâ için taradığından Cloudflare onu ayrı gösteriyor. Değişimler dördüncü çeyreğin birinci çeyrekle karşılaştırması: arama +10 puan, eğitim −2,8 puan, Googlebot −6,9 puan. Kaynak: Cloudflare Radar 2026 Year in Review."
+  unit="%"
+  max={20}
+  dataTableLabel="Veriyi tablo olarak göster"
+  data={[
+    { label: "Arama tarayıcıları", value: 18.5, highlight: true },
+    { label: "Yapay zekâ eğitimi", value: 17.5, highlight: true },
+    { label: "Googlebot", value: 13.1 },
+    { label: "Yapay zekâ ajanları", value: 1.0 },
+  ]}
+/>
+
+Bu kategoriler bir site için farklı anlamlar taşıyor:
+
+| Bot türü | Ne yapar | Sitenize karşılığı |
+| --- | --- | --- |
+| Arama tarayıcıları | Sayfaları arama dizinine almak için tarar | Arama sonuçlarında görünmenin ön koşulu |
+| Yapay zekâ eğitim tarayıcıları | İçeriği model eğitimi için toplar | Doğrudan ziyaret getirmez; izin vermek bir iş kararıdır |
+| Yapay zekâ ajanları | Bir kullanıcı adına siteye girip işlem yapar | Az ama yeni; formlarınızın ve akışlarınızın çalışması önemli |
+| Googlebot | Google'ın arama ve yapay zekâ özellikleri için tarar | Engellemek Google görünürlüğünü keser |
+
+Ajanlar henüz küçük bir pay (yüzde 1). Cloudflare'e göre dördüncü çeyrekte ajan isteklerinin ortalama yarısı Claude'dan
+geldi ve Claude eylülde ChatGPT'yi geçti. Rakam küçük ama bu, sitenizi bir insanın değil bir yapay zekânın kullanıcı adına
+gezdiği ziyaretlerin başladığını gösteriyor. Aramanın nasıl değiştiğini
+[2026 arama davranışı yazımızda](/tr/blog/2026-arama-davranisi-uzun-sorgular) anlattık.
+
+<BlogFigure name="bot-traffic-2026" alt="Soldan sağa akan bir şema. Solda dört kaynak satırı var; en üstteki vurgulu. Hepsinden çıkan ışık çizgileri ortadaki parlayan kural paneline gidiyor; panelde bir belge simgesi var. Panelden dört çizgi çıkıyor: biri sağ üstteki site tarayıcısına, biri küreye, soluk olanı bir çarpı işaretinde bitiyor ve yanında soluk bir veri yığını duruyor, sonuncusu sağ alttaki işlem paneline gidiyor." caption="Bir siteye gelen trafik dört türe ayrılır: insan ziyaretçiler, arama tarayıcıları, yapay zekâ eğitim tarayıcıları ve kullanıcı adına çalışan yapay zekâ ajanları. robots.txt kuralları her türe ayrı ayrı izin verebilir ya da onu durdurmayı isteyebilir." />
+
+## robots.txt hâlâ ilk kapı
+
+Rapora göre kasım sonunda sitelerin yüzde 87'sinde robots.txt dosyası vardı. Cloudflare'in önerdiği ve içeriğin nasıl
+kullanılabileceğini belirten ek satırları (Content Signals) kullananların payı ise yüzde 9,6'da kaldı. robots.txt bir
+istek dosyasıdır, kilit değildir: kurallara uyan botlar uyar, uymayanlar için sunucu ya da CDN tarafında önlem gerekir.
+
+<Callout type="tip" title="Önce ölçün, sonra engelleyin">
+  Bir botu engellemeden önce sunucu kayıtlarınızda ya da CDN panelinizde hangi botların ne sıklıkla geldiğine bakın.
+  Arama tarayıcılarını yanlışlıkla engellemek, bot trafiğinin sunucuya yükünden çok daha pahalıya mal olabilir.
+</Callout>
+
+## Sitenize yansıması
+
+| Alan | Ne yapılır |
+| --- | --- |
+| Analitik | Ani trafik sıçramalarında sunucu kayıtlarını ve analitik verisini birlikte okuyun; dönüşüm oranı aniden düştüyse bot ziyaretlerini kontrol edin |
+| Sunucu yükü | Sayfaları önbelleğe alın, bir CDN kullanın, aşırı istek yapan kaynaklara hız sınırı koyun |
+| robots.txt | Arama tarayıcılarına açık kalın; yapay zekâ eğitim tarayıcıları için bilinçli karar verin ve kararı yazılı tutun |
+| Formlar | Teklif ve iletişim formlarını spam ve otomatik gönderime karşı koruyun, ama gerçek kullanıcıyı zorlamayın |
+| Hız | Botlar da sayfa ister; hafif sayfalar hem ziyaretçiye hem sunucuya iyi gelir |
+
+Sayfa hızının neden hem ziyaretçi hem arama için önemli olduğunu [hızlı web sitesi yazımızda](/tr/blog/hizli-web-sitesi-nasil-yapilir),
+düzenli bakımın neden gerektiğini [web sitesi bakımı yazımızda](/tr/blog/web-sitesi-bakimi-neden-gerekli) anlattık.
+
+## Kontrol listesi
+
+| Kontrol | Evet / Hayır |
+| --- | --- |
+| Sunucu ya da CDN kayıtlarında bot trafiğini ayrı görebiliyor musunuz? | |
+| robots.txt dosyanız arama tarayıcılarını engellemiyor mu? | |
+| Yapay zekâ eğitim tarayıcıları için verdiğiniz karar yazılı mı? | |
+| Sayfalarınız önbelleğe alınıyor ve bir CDN üzerinden sunuluyor mu? | |
+| Formlarınızda spam ve otomatik gönderime karşı koruma var mı? | |
+| Analitikte ani sıçramaları kontrol eden bir rutin var mı? | |
+
+## Yaygın hatalar
+
+- **Tüm botları kötü saymak.** Arama tarayıcıları olmadan arama sonuçlarında görünemezsiniz.
+- **robots.txt'i güvenlik önlemi sanmak.** Dosya bir istektir; kurala uymayan botları durdurmaz.
+- **Trafik artışını hemen başarı saymak.** Artışın bir kısmı bot olabilir; dönüşüm ve etkileşim verisine de bakın.
+- **Kararı bir kez verip unutmak.** Bot bileşimi bir yıl içinde belirgin şekilde değişti; kuralları düzenli gözden geçirin.
+- **Rapordaki oranı kendi sitenize birebir uygulamak.** Cloudflare verisi genel tabloyu gösterir; sitenizin oranı kendi kayıtlarınızdadır.
+
+## Sonuç
+
+Cloudflare'in 2026 verisi, bir web sitesinin artık iki ayrı kitleye hizmet ettiğini gösteriyor: insanlar ve onların
+yerine okuyan, arayan ya da işlem yapan botlar. Bu botların bir kısmı görünürlüğünüzün ön koşulu, bir kısmı ise size
+doğrudan ziyaret getirmeyen tarayıcılar. Doğru yaklaşım hepsini engellemek ya da hepsine açık kalmak değil; hangi botun
+ne için geldiğini görmek ve buna göre karar vermek. GEO'nun temellerini
+[arama görünürlüğü yazımızda](/tr/blog/yapay-zeka-caginda-arama-gorunurlugu-seo-geo) bulabilirsiniz.
+
+Sitenizin bot trafiğini ölçmek, robots.txt ve önbellek ayarlarını gözden geçirmek isterseniz [SEO ve GEO](/tr/hizmetler/seo-geo),
+[Bakım ve Destek](/tr/hizmetler/bakim-ve-destek) ve [Cloud Ekosistemi](/tr/hizmetler/bulut-altyapi) hizmet sayfalarımıza
+bakabilir, ücretleri [fiyatlar sayfamızda](/tr/fiyatlandirma) inceleyebilir ya da doğrudan
+[iletişime geçebilirsiniz](/tr/iletisim).

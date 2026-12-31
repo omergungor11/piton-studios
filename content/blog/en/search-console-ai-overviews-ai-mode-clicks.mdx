@@ -1,0 +1,216 @@
+---
+title: "Search Console now shows AI Overviews clicks: how to read the numbers"
+description: "On 1 December 2026 Google added clicks and CTR for AI Overviews and AI Mode to Search Console. What the first data says and how to read the report."
+date: 2026-12-22
+tags: ["SEO", "GEO", "Search Console"]
+author: "Piton"
+draft: false
+translationKey: search-console-ai-clicks
+sources:
+  - title: "Google — Discovery updates and new insights in Search Console (1 December 2026)"
+    url: "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/"
+  - title: "Google Search Central — Deeper insights into your Search generative AI and property group performance in Search Console"
+    url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+  - title: "Search Console Help — Generative AI performance report (Search)"
+    url: "https://support.google.com/webmasters/answer/16984139?hl=en"
+  - title: "Search Engine Roundtable — Google Search Console generative AI click, query and impression share data (1 December 2026)"
+    url: "https://seroundtable.com/google-search-console-generative-ai-data-42650.html"
+  - title: "Search Engine Land — What Google's new AI search click data reveals across 52 websites (7 December 2026)"
+    url: "https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744"
+  - title: "Search Engine Journal — Google's new AI click data: early numbers from real websites (1 December 2026)"
+    url: "https://www.searchenginejournal.com/google-ai-ctr-vs-web-search-10-site-check/599708/"
+  - title: "Practical Ecommerce — Track Google AI traffic to your store (7 December 2026)"
+    url: "https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store"
+faq:
+  - q: "Where do I see AI Overviews clicks in Search Console?"
+    a: "In the generative AI performance report under the Performance reports. Since 1 December 2026 the report shows clicks and click-through rate next to impressions. It breaks down by page, country, date and device; AI Overviews and AI Mode are combined in one total."
+  - q: "Is the click-through rate from AI features lower than from normal search?"
+    a: "Early independent data mostly says yes, but sites vary widely. In Search Engine Land's 52-site analysis, AI features had a 1.46% CTR against 1.79% for other web search; still, 42% of the sites had a higher AI CTR. Google says half of sites with daily AI impressions see a higher CTR from those features than from Search overall."
+  - q: "Can I see which queries sent the clicks?"
+    a: "No. Google says that because so many of these queries are one-of-a-kind, it cannot show them individually. Instead, query groups that cluster similar searches into topics, each with a five-band impression share, are rolling out gradually over several weeks."
+  - q: "Can I see AI Overviews and AI Mode separately?"
+    a: "Not at the moment. The report counts both features together and offers no way to split them. Search Labs experiments and the Gemini app are not included."
+  - q: "What should I do with this data first?"
+    a: "Find the pages with high AI impressions and an AI CTR above your site's average, then look at the same pages' queries in the normal search report. Understanding why those pages are picked shows what to change on the others."
+---
+
+Google opened a report in June showing how often sites appear in AI Overviews and AI Mode, but it only counted
+impressions. That changed on 1 December 2026: Search Console now also shows **clicks and click-through rate** from AI
+features. In October, in [our post on the new control](/en/blog/google-ai-search-controls-ai-overviews-ai-mode), we
+wrote that there was no click data yet; this post covers how that gap was closed, what the first independent data says
+and how to read the report. We explain briefly what visibility in AI answers means in
+[our FAQ](/en/faq#faq-llm-visibility).
+
+<KeyTakeaways
+  title="Summary"
+  items={[
+    "Since 1 December 2026 Search Console's AI report shows clicks and click-through rate next to impressions.",
+    "Individual queries are not shown; topic-based query groups with a five-band impression share are coming instead.",
+    "In a 52-site analysis AI features had a 1.46% CTR against 1.79% for other web search, but 42% of the sites had a higher AI CTR.",
+    "In the same analysis AI features reached 20.9% of impressions, while their share of clicks stayed at 15.4%.",
+    "The most useful first step: find pages with an above-average AI CTR and understand why they are picked.",
+  ]}
+/>
+
+## What changed?
+
+[According to Google's 1 December 2026 announcement](https://blog.google/products-and-platforms/products/search/discovery-updates-insights/),
+sites worldwide can now see clicks and click-through rates from AI features. The announcement has four parts:
+
+| Feature | What it shows | Status |
+| --- | --- | --- |
+| Clicks and CTR | Clicks to your site from AI Overviews and AI Mode, next to impressions | Live since 1 December |
+| Query groups | The topics people search when your site appears in an AI answer | Rolling out over several weeks |
+| AI impression share | How often your site is cited in each query group | Arrives with query groups |
+| Web, social and video dashboard | AI performance of web, social and video properties in one place | Rolling out |
+
+[As reported by Search Engine Roundtable](https://seroundtable.com/google-search-console-generative-ai-data-42650.html),
+Google had earlier told the site's editor that this click data was not planned. The report opened in June, went global
+with impressions in September, and click data arrived for the first time in December.
+
+## What does the report count?
+
+[The definitions on the Search Console help page](https://support.google.com/webmasters/answer/16984139?hl=en) are
+short and clear:
+
+- **Impressions:** how many times links to your site were shown to a user in an AI feature on Google Search.
+- **Clicks:** how many times a user clicked to your site from an AI feature.
+- **CTR:** click count divided by impression count.
+
+The report counts AI Overviews and AI Mode together; Search Labs experiments and the Gemini app are not included. It
+breaks down by page, country, date and device, and text-based and image-based searches (Google Lens, Circle to Search)
+can be separated as search types. Sites without enough AI impressions may not see the report at all.
+
+<Callout type="warn" title="The normal search report includes AI data too">
+  Totals in the classic performance report also cover impressions and clicks in AI features. Putting the two reports
+  side by side as "AI versus classic results" can therefore mislead. Independent analyses subtract the AI total from
+  the overall total to get the classic side.
+</Callout>
+
+## What does the first independent data say?
+
+The first large analysis [was published on Search Engine Land](https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744):
+92 days of data, 31 August to 30 November, from 52 sites in B2B software, healthcare, manufacturing, e-commerce,
+financial services and nonprofits. Across these sites, 45.3 million of 272.5 million impressions (16.6%) and 659,000 of
+4.72 million clicks (14.0%) came from AI features.
+
+<StatGrid
+  items={[
+    { value: "50%", label: "Share of sites with daily AI impressions that see a higher CTR from these features than from Search overall", note: "GOOGLE" },
+    { value: "~1/3", label: "Share of clicks from AI features that go to a site the user had not visited from Search in the past year", note: "GOOGLE" },
+    { value: "22 / 52", label: "Sites where AI CTR was higher than classic search CTR", note: "SEARCH ENGINE LAND" },
+  ]}
+/>
+
+Click-through rates point the same way in two different samples: AI features are lower on average.
+[In the 10-site check reported by Search Engine Journal](https://www.searchenginejournal.com/google-ai-ctr-vs-web-search-10-site-check/599708/)
+the gap is larger, but the web search rate there is the overall total, which also includes AI data.
+
+<BarChart
+  title="Click-through rate in AI features and in web search"
+  caption="Percent. 52-site analysis: 31 August - 30 November 2026, web search excluding AI. 10-site check: 30 October - 28 November 2026, impression-weighted, web search as the overall total. Source: Search Engine Land, Search Engine Journal."
+  unit="%"
+  max={8}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "52 sites, AI features", value: 1.46, highlight: true },
+    { label: "52 sites, other web search", value: 1.79 },
+    { label: "10 sites, AI features", value: 2.7, highlight: true },
+    { label: "10 sites, web search", value: 7.1 },
+  ]}
+/>
+
+The average does not tell the whole story. In the 52-site analysis, 20 of the 35 sites with a classic CTR below 3% had
+a higher AI CTR; of the 17 sites with a classic CTR of 3% or more, only 2 did. So sites that already earn strong clicks
+get relatively fewer clicks from AI answers. The same report also shows content-type differences: giveaway pages saw AI
+CTRs of up to 13-21%, while quote and caption content was close to zero.
+
+## How is AI's share growing?
+
+The monthly breakdown in the 52-site analysis shows why the report matters. Over three months the AI features' share
+of impressions rose fast; their share of clicks rose too, but more slowly.
+
+<TrendChart
+  title="AI features' share of impressions and clicks"
+  caption="Percent, total of 52 sites. Source: Search Engine Land (Walker Sands analysis)."
+  unit="%"
+  max={25}
+  labels={["September", "October", "November"]}
+  dataTableLabel="Show data as a table"
+  series={[
+    { name: "Share of impressions", points: [11.3, 15.6, 20.9] },
+    { name: "Share of clicks", points: [12.9, 14.5, 15.4], muted: true },
+  ]}
+/>
+
+In the same period AI clicks stayed steady at 206,000 to 221,000 a month, while classic impressions fell by about 41%.
+Our reading: in this sample, AI features do not look like the side that reduces clicks, but like a channel replacing
+part of the lost classic impressions. We covered why classic click-through rates are falling in
+[our organic CTR post](/en/blog/organic-ctr-decline-2026-december-core-update).
+
+## Query groups and impression share
+
+Because most AI searches are long and one-of-a-kind, Google does not show them individually. Instead, **query groups**
+cluster similar searches into topics. Each group gets an **impression share**: the percentage of AI answers in that
+group that included at least one link to your site. According to Search Engine Roundtable, the share is shown as one of
+five bands rather than an exact figure, and only for groups with more than 100 impressions:
+
+| Band | Meaning |
+| --- | --- |
+| 0-20% | You are missing from most AI answers on the topic |
+| 20-40% | You are cited now and then |
+| 40-60% | You appear in about half of the answers |
+| 60-80% | You are a regular source on the topic |
+| 80-100% | You are cited in almost every answer on the topic |
+
+<BlogFigure name="search-console-ai-clicks" alt="A diagram flowing left to right. On the left, three query bubbles are gathered in one panel. A light beam runs from the panel to a glowing AI answer box in the middle, which holds text lines and two source chips, one highlighted. From the highlighted chip, a light beam reaches a site browser at the top right. At the bottom is a wide report panel: three bars on the left, one highlighted, and a five-cell strip on the right with the middle cell highlighted." caption="Similar questions are gathered into a query group, a link to your site appears in the AI answer (an impression) and, if clicked, becomes a visit. The report counts these as impressions, clicks and rate; impression share is given as one of five bands." />
+
+Query groups will be the first official data showing which topics you are a source for in AI answers and which you are
+not. For content planning, that is a more useful map than a list of single keywords.
+
+## The report's limits
+
+<Callout type="tip" title="November data contains a logging error">
+  The check reported by Search Engine Journal covers a logging error between 9 and 11 November. If you see an odd spike
+  or dip on those days in your own data, account for that first.
+</Callout>
+
+[Practical Ecommerce's guide](https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store) and the other
+sources highlight these limits:
+
+- **AI Overviews and AI Mode cannot be separated.** Both sit in one total.
+- **No query or position data.** You can only estimate which search sent a click at page level, together with the normal report.
+- **One query can skew the average.** In SEJ's example almost all of an article's 10.35 million AI impressions came from a single query, and its rate dropped to 0.07%.
+- **Google only.** The report does not show visits from tools like ChatGPT or Perplexity; for those, check the referrer data in your analytics tool.
+
+## How to use the report
+
+| Step | What to do |
+| --- | --- |
+| Note the average | Record your AI CTR for the last three months; every later comparison is made against this line |
+| Find standout pages | Pick out pages with high impressions and an above-average CTR from the pages table |
+| Match the queries | Look at the same pages' queries in the normal search report and try those searches on Google yourself |
+| Check where the link sits | Is your link inside the answer or in the source panel? According to Practical Ecommerce, in-text links can get more clicks |
+| Separate image search | For product pages, switch the search type to image-based to see the Lens and Circle to Search share |
+| Track query groups | When they arrive, add topics that matter to your business but have a low impression share to the content plan |
+| Use compare mode | Separate pages with steady traffic from those with one-off spikes |
+
+## Common mistakes
+
+- **Deciding from the average.** AI CTR varies a lot between sites and pages; a single query can skew the average.
+- **Subtracting the two reports directly.** The classic report also includes AI data; account for that when comparing.
+- **Treating clicks as the only success metric.** According to Google, about a third of AI clicks come from people who had not visited the site from Search in the past year; reaching a new audience has its own value.
+- **Ignoring topics with a low impression share.** Query groups are the first official way to see topics where competitors are the source.
+- **Looking only at Google.** Traffic from other AI tools is not in this report.
+
+## Conclusion
+
+With click data, visibility in AI answers has become measurable for the first time. The first data shows that AI
+features bring slightly fewer clicks than classic search on average, but that their share is growing fast and that they
+work better for some sites. The right question is no longer "is AI taking our traffic" but "which of our pages and
+topics are picked in AI answers, and which are not". Search Console has started to answer that question.
+
+If you want to measure and improve your site's visibility in AI search, see our [SEO and GEO](/en/services/seo-geo) and
+[Data Engineering](/en/services/data-engineering) service pages, check monthly service prices on
+[our pricing page](/en/pricing), or [get in touch](/en/contact) directly. The basics of GEO are in
+[our search visibility post](/en/blog/search-visibility-in-the-ai-era-seo-to-geo).
