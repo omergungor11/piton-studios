@@ -7,6 +7,6 @@ await Promise.all([1350, 1920].flatMap((h) => [["k", "&ekran=k"], ["w", "&ekran=
   const p = await b.newPage({ viewport: { width: 1080, height: h } });
   await p.goto(`${base}/aday/reklam-01/reklam.html?ad=${ad}&h=${h}${e}`, { waitUntil: "networkidle" }); await p.evaluate(() => document.fonts.ready);
   if (n === "kutu") return writeFile(`${T}/kutu-${h}.json`, JSON.stringify(await p.evaluate(() => { const e = document.getElementById("scr"), r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, pay: parseFloat(getComputedStyle(e).objectPosition.split(" ")[1]) }; })));
-  await p.screenshot({ path: `${T}/${n}-${h}.png`, omitBackground: ["acilis", "durum"].includes(n) });
+  await p.screenshot({ path: `${T}/${n}-${h}.png`, omitBackground: n !== "kutu" });
 })));
-await b.close();
+await Promise.race([b.close(), new Promise((r) => setTimeout(r, 2000))]); process.exit(0);
