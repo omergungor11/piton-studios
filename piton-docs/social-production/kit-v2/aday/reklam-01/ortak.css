@@ -39,6 +39,9 @@ p.b{font-weight:500;letter-spacing:-.025em;line-height:1.02;text-wrap:balance} .
 .c.dik .metin{top:316px} .c.dik .cihaz{top:752px} .c.dik .liste{bottom:512px} .c.dik .alt{bottom:410px}
 /* açılış çekimi karanlıksa yalnız başlığın arkası koyulaşır */
 .b .perde.hafif{background:linear-gradient(180deg,rgba(var(--r),.6) 0,rgba(var(--r),.4) 24%,rgba(var(--r),0) 42%)!important}
+.b .perde.hafif.guclu{background:linear-gradient(180deg,rgba(var(--r),.84) 0,rgba(var(--r),.66) 26%,rgba(var(--r),0) 48%)!important}
 /* tek kareye özel */
+.b-film .foto{transform:translateY(-2.5%) scale(1.05)}
+.b-kuyumcu .foto{filter:brightness(.36) saturate(1.2)}
 .b-magaza .foto{filter:brightness(1.55) saturate(1.1)}
 .a-firin.dik .perde{background:linear-gradient(180deg,rgba(var(--r),.86) 0,rgba(var(--r),.5) 28%,rgba(var(--r),0) 44%,rgba(var(--r),.66) 66%,rgba(var(--r),.94) 82%)}

@@ -8,8 +8,9 @@ ad, h, T = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3]); D = Path(__file__).
 # açılış: (Pexels video, başlangıç sn, 4:5 kırpmada üstten px); gezi: (kare klasörü, kare sayısı)
 R = {"restoran": ((35636124, 0, 330), [("ana", 180), ("menu", 120)]), "emlak": ((19086476, 4, 0), [("nexos-villa", 300)]),
      "sigorta": ((35584072, 3, 400), [("alp-kasko", 150), ("alp-teklif", 150)]), "mobilya": ((5972923, 3.4, 330), [("kabizzu-ana", 300)]),
-     # açılışı henüz seçilmeyenler (None): yalnız telefon bölümü çıkar
-     "kuyumcu": (None, [("favori", 300)]), "kahve": (None, [("coffi", 300)]), "film": (None, [("cinetic", 300)]), "gida": (None, [("daily", 300)]), "danisman": (None, [("evolve", 300)])}
+     # None yazılırsa açılışsız, yalnız telefon bölümü çıkar
+     "kuyumcu": ((8516633, 3.2, 300), [("favori", 300)]), "kahve": ((17645750, 0, 300), [("coffi", 300)]), "film": ((41431284, 3.4, 330), [("cinetic", 300)]), "gida": ((30285241, 0, 330), [("daily", 300)]), "danisman": ((5637934, 6.3, 330), [("evolve", 300)])}
+ISIK = {"kuyumcu": ",scale=iw*1.04:-2,crop=1080:{h},eq=gamma=0.55:contrast=1.08:saturation=1.15"}  # beyaz zeminli çekim karartılır
 IZLE = ("mobilya", "kuyumcu", "kahve", "film", "gida", "danisman")
 (vid, bas, kay), G = R[ad][0] or (None, 0, 0), R[ad][1]; kay = 0 if h == 1920 else kay
 oku = lambda n, m="RGB": np.asarray(Image.open(T/f"{n}-{h}.png").convert(m), np.float32)
@@ -27,7 +28,7 @@ def telefon(i):
     s = np.empty((hh, w, 3), np.float32); s[:] = zemin; s[pay:pay+len(a)] = a; s[:pay] = s[:pay]*(1-da) + yazi*da
     f = K.copy(); f[y0:y1, x0:x0+w] = B + s[:y1-y0]*A; return f
 AC, GEC, N = (66, 10, len(L)) if vid else (0, 0, len(L))
-raw = b"" if not vid else subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-ss", str(bas), "-i", str(D/f"foto/pexels-video-{vid}.mp4"), "-vf", f"fps={FPS},crop=1080:{h}:0:{kay}", "-frames:v", str(AC+GEC), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, check=True).stdout
+raw = b"" if not vid else subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-ss", str(bas), "-i", str(D/f"foto/pexels-video-{vid}.mp4"), "-vf", f"fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,crop=1080:{h}:0:{kay}" + ISIK.get(ad, "").replace("{h}", str(h)), "-frames:v", str(AC+GEC), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, check=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, h, 1080, 3); assert len(F) == AC+GEC; oa = o[..., 3:]/255; op = o[..., :3]*oa
 out = D/f"out/b-{ad}-1080x{h}.mp4"
 p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"1080x{h}", "-r", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
