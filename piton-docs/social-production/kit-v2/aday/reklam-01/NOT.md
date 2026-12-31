@@ -5,6 +5,7 @@ Hedef (varsayım): yerel işletme sahibi WhatsApp'tan yazsın. Mevcut 126 gönde
 - `yonler.html` birinci tur (repo kökünden HTTP ile). Ömer: B en iyisi; A'nın görseli değişsin, hizmetler anlatılsın; C'ye mockup girsin.
 - `tur-2.html` ikinci tur. Ömer üç yönü de beğendi: varyasyonlarını üret, ayrıntı ekle, son hâline getir. B açılışı için alevli burger videosunu seçti.
 - `tur-3.html` üçüncü tur: B restoran videosu + 11 varyasyon × 2 boy (B 4 sektör, A 4 meslek, C 3 paket). **Eleme ve onay bekliyor.**
+- `tur-4.html` dördüncü tur: Ömer hamburger videosunu çok beğendi, aynı kalıpta 2–3 içerik daha istedi. Emlak (Nexos), sigorta (Alp Sigorta), mobilya (Kabizzu) için üçer açılış adayı + hazır telefon bölümü (`gezi.py`). **Açılış seçimi ve indirme onayı bekliyor.**
 - `reklam.html?ad=<anahtar>&h=1350|1920` tek kaynak (metinler `V` nesnesinde), ölçüler `ortak.css`.
 
 İki sonnet agent'ı inceledi (metin, tasarım); uygulananlar: 10.000 TL yalnız hazır temalı site için yazılır, randevu/program anlatan karelerde fiyat yok; `ı` (U+0131) latin aralığına eklendi; Alp Sigorta ekranı "Teklif alın" sayfası oldu (anasayfada başka marka adı ve portre vardı).
@@ -21,5 +22,7 @@ python3 aday/reklam-01/birlestir.py 1350 T & python3 aday/reklam-01/birlestir.py
 
 Pexels (repoda değil, ticari kullanım serbest). İndirildi: `foto/pexels-34973505.jpg` (w=2400), `foto/pexels-5974396.jpg` (w=2400), `foto/pexels-video-35636124.mp4` (videos.pexels.com/video-files/35636124/15102399_1080_1920_30fps.mp4).
 İndirme onayı bekleyen, taslakta canlı yüklenen: emlak 31751017, sigorta 1697096, mağaza 7019212, fırın 9621723, oto 8985664, kuaför 7697712.
+
+**3 Monkey ve Kabizzu konsept çalışmamızdır, müşteri işi değil:** reklamda "… için yaptık" yazılmaz, "Bu örnek siteyi biz tasarladık" yazılır. Nexos, Alp Sigorta ve Ambalaj Cini gerçek müşteri. Favori, Horizonte, Coffi, Daily Food başka tasarımları örnek aldığı için reklamda kullanılmaz.
 
 Yayından önce: 3 Monkey, Nexos, Alp Sigorta ve Ambalaj Cini'den reklamda kullanım onayı; ambalajcini.com bakım modundan çıkmalı (2026-12-31'de "Yakında açılıyoruz"). Fiyatlar `tr.json` → `pricingPage` ile aynı olmalı.
