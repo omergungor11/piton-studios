@@ -7,6 +7,7 @@ Hedef (varsayım): yerel işletme sahibi WhatsApp'tan yazsın. Mevcut 126 gönde
 - `tur-3.html` üçüncü tur: B restoran videosu + 11 varyasyon × 2 boy (B 4 sektör, A 4 meslek, C 3 paket). **Eleme ve onay bekliyor.**
 - `tur-4.html` dördüncü tur: Ömer hamburger videosunu çok beğendi, aynı kalıpta 2–3 içerik daha istedi. Emlak (Nexos), sigorta (Alp Sigorta), mobilya (Kabizzu) için üçer açılış adayı. Seçilenler: akşam havuzu (19086476), ıslak yolda trafik (35584072, marka tabelası 10. sn'den sonra girer, 3. sn'den kesildi), el işçiliği (5972923).
 - `tur-5.html` beşinci tur: dört bitmiş video × 2 boy. Telefona durum çubuğu (saat, çekim, wifi, pil) eklendi: `reklam.html` → `DU`, `ortak.css` → `.durum`; site 59 pt aşağıdan başlar.
+  Ömer dört videoyu beğendi, yalnız metinlerin düzeltilmesini istedi. Metin kalıbı: kısa durum cümlesi, tek soru (videolar arasında tekrar etmez), "… sitesini biz yaptık / Bu örnek siteyi biz tasarladık. Sizinkini de yapalım.", "WhatsApp'tan yazın" + numara, "10.000 TL'den başlayan fiyatlarla".
 - `reklam.html?ad=<anahtar>&h=1350|1920` tek kaynak (metinler `V` nesnesinde), ölçüler `ortak.css`.
 
 İki sonnet agent'ı inceledi (metin, tasarım); uygulananlar: 10.000 TL yalnız hazır temalı site için yazılır, randevu/program anlatan karelerde fiyat yok; `ı` (U+0131) latin aralığına eklendi; Alp Sigorta ekranı "Teklif alın" sayfası oldu (anasayfada başka marka adı ve portre vardı).
