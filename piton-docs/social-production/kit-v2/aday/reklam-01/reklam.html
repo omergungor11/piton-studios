@@ -5,7 +5,7 @@
 <html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="ortak.css"></head><body><script>
 const q=new URLSearchParams(location.search.replace(/\?/g,"&")),ad=q.get("ad")||"b-restoran",dik=q.get("h")==="1920",ek=q.get("ekran"),ac=q.get("acilis"),du=q.get("durum");
 const L='<img class="logo" src="logo.svg" alt="Piton">',NO="0543&nbsp;950&nbsp;07&nbsp;50",BAS="Hazır temalı site 10.000&nbsp;TL'den.";
-const PX=(id)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,PK=(y)=>`https://images.pexels.com/videos/${y}.jpeg?auto=compress&cs=tinysrgb&w=1800`,F=(id)=>`foto/pexels-${id}.jpg`,PV=(id)=>`foto/kare-${id}.jpg`;
+const PX=(id)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,F=(id)=>`foto/pexels-${id}.jpg`,PV=(id)=>`foto/kare-${id}.jpg`;
 // başka stüdyoların tasarımını örnek alan konseptlerde "tasarladık" yazılmaz
 const ORNEK="Ekrandaki örnek siteyi biz tasarladık. Size de yapalım mı?",KOD="Ekrandaki örnek siteyi biz kodladık. Size de yapalım mı?",OZEL="Size özel tasarım<br>35.000&nbsp;TL'den başlıyor";
 // b metinlerinde "|": telefonun ve ikinci sözün geldiği an
@@ -21,7 +21,7 @@ const V={
  "b-gida":{ac:1,saat:"10:30",f:PV(30285241),renk:"4,8,14",t:"“Süt ürünleri için firma arıyoruz.”|“Bunların neleri varmış?”",e:"kare/daily/0001.jpg",pay:"#a9d9ee",y:KOD,bas:OZEL},
  "b-danisman":{ac:1,saat:"15:20",f:PV(5637934),renk:"8,8,10",t:"“Anlattıkları mantıklı.”|“Sitelerine de bakalım.”",e:"kare/evolve/0001.jpg",pay:"#141414",y:KOD,bas:OZEL},
  "b-karga":{ac:1,saat:"13:20",f:PV(10507616),renk:"14,5,3",t:"“Çekim için birini arıyoruz.”|“Bu çok iyiymiş.”",e:"kare/karga/0230.jpg",pay:"#0d0d0b",y:KOD,bas:OZEL},
- "b-ambalaj":{ac:1,saat:"11:40",f:PK("4253720/pexels-photo-4253720"),renk:"6,10,14",t:"“Folyo bitmek üzere.”|“Sipariş vereyim.”",e:"kare/amb-urun/0110.jpg",pay:"#f8fefe",y:"Ambalaj&nbsp;Cini'nin mağazasını biz hazırladık. Size de yapalım mı?",bas:"İnternet mağazası<br>40.000&nbsp;TL'den başlıyor"},
+ "b-ambalaj":{ac:1,saat:"11:40",f:PV(4253720),renk:"6,10,14",t:"“Folyo bitmek üzere.”|“Sipariş vereyim.”",e:"kare/amb-urun/0110.jpg",pay:"#f8fefe",y:"Ambalaj&nbsp;Cini'nin mağazasını biz hazırladık. Size de yapalım mı?",bas:"İnternet mağazası<br>40.000&nbsp;TL'den başlıyor"},
  "b-magaza":{f:PX(7019212),k:"50% 60%;transform:scale(1.14)",renk:"14,9,6",t:"Raflar dolu.|Müşteri internetten alabiliyor mu?",e:"/ekran/satis-m.webp",pay:"#f8fefe",ust:"3.4em",y:"Ambalaj&nbsp;Cini'nin mağazasını biz hazırladık. Sizinkini de kuralım.",bas:"İnternet mağazası 40.000&nbsp;TL'den."},
  "a-usta":{f:F(5974396),k:"50% 100%",t:"Siz işinizi yapın. İnternet tarafı bizde.",l:["İşlerinizin fotoğrafları sitenizde","Teklif isteyen WhatsApp'tan yazar","Müşteri tek dokunuşla sizi arar"]},
  "a-firin":{f:PX(9621723),k:"50% 100%",t:"Siz hamuru yoğurun. İnternet tarafı bizde.",l:["Ürünleriniz ve fiyatlarınız sitenizde","Pasta siparişi WhatsApp'tan verilir","Adres ve yol tarifi tek dokunuşta"]},
