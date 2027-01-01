@@ -19,6 +19,7 @@ const S = {
   coffi: { url: "https://coffi-konsept.vercel.app/", isin: 6, parca: [[0, 850, 100], [1500, 2700, 100], [5700, 6700, 100]] },
   cinetic: { url: "https://cinetic-konsept.vercel.app/", isin: 3, tikla: ["Decline", "Skip intro"], parca: [[0, 1150, 110], [2200, 3900, 190]] },
   daily: { url: "https://daily-food-konsept.vercel.app/", isin: 4, tikla: ["Reject all"], parca: [[0, 560, 100], [7700, 8500, 80], [10250, 10700, 120]] },
+  velair: { url: "https://velair-experience.vercel.app/", isin: 6, n: 300, y: (i) => 7900 * ease((i - 20) / 265) },
   // yerel mağaza (DEVAM.md "Ekranlar yerel sürümden"); canlı adres bakım modunda. Yalnız sayfa açar
   "amb-ana": { url: "http://localhost:3210/", n: 160, isin: 4, onden: 2000, y: (i) => 1050 * ease((i - 40) / 105) },
   "amb-urun": { url: "http://localhost:3210/urun/green-kutulu-aluminyum-folyo-45-cm-50-m", n: 140, isin: 4, y: (i) => 620 * ease((i - 30) / 90) },
