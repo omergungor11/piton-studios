@@ -20,8 +20,9 @@ p.b{font-weight:500;letter-spacing:-.025em;line-height:1.02;text-wrap:balance} .
 .b .metin{left:64px;right:56px;top:148px;font-size:92px}
 .b .iphone{position:absolute;font-size:5.1px;left:64px;top:484px;filter:drop-shadow(0 6em 9em rgba(0,0,0,.6))}
 .b .yan{left:634px;right:52px;bottom:58px} .b .yan .wa{font-size:42px;line-height:1.2;margin-top:28px} .b .yan .bas{font-size:32px;margin-top:22px;padding-top:20px;border-top:2px solid rgba(255,255,255,.34)}
-.b.dik .perde{background:linear-gradient(180deg,rgba(var(--r),.86) 0,rgba(var(--r),.64) 28%,rgba(var(--r),0) 45%),radial-gradient(66% 38% at 100% 70%,rgba(var(--r),.92) 36%,rgba(var(--r),0) 100%)}
-.b.dik .metin{top:318px} .b.dik .iphone{font-size:5.7px;top:640px} .b.dik .yan{left:684px;right:60px;bottom:430px;font-size:34px} .b.dik .yan .wa{font-size:40px} .b.dik .yan .bas{font-size:31px}
+.b.dik .perde{background:linear-gradient(180deg,rgba(var(--r),.86) 0,rgba(var(--r),.64) 28%,rgba(var(--r),0) 45%),radial-gradient(66% 34% at 100% 46%,rgba(var(--r),.92) 36%,rgba(var(--r),0) 100%)}
+/* Reels: logo ızgara kırpmasının (y 240) altında; yan yazı Instagram'ın sağ düğmelerinin (x>940, y>1060) üstünde biter */
+.b.dik:not(.kisa) .logo{top:280px} .b.dik:not(.kisa) .metin{top:362px} .b.dik .iphone{font-size:5.7px;top:684px} .b.dik .yan{left:684px;right:60px;top:706px;bottom:auto;font-size:34px} .b.dik .yan .wa{font-size:40px} .b.dik .yan .bas{font-size:31px}
 .b .yan p{text-wrap:balance} .b .yan .wa span{font-size:.84em;font-weight:400}
 /* A */
 .a .perde{background:linear-gradient(180deg,rgba(var(--r),.88) 0,rgba(var(--r),.58) 32%,rgba(var(--r),.06) 50%,rgba(var(--r),.86) 80%,rgba(var(--r),.94) 100%)}
