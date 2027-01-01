@@ -19,6 +19,9 @@ const S = {
   coffi: { url: "https://coffi-konsept.vercel.app/", isin: 6, parca: [[0, 850, 100], [1500, 2700, 100], [5700, 6700, 100]] },
   cinetic: { url: "https://cinetic-konsept.vercel.app/", isin: 3, tikla: ["Decline", "Skip intro"], parca: [[0, 1150, 110], [2200, 3900, 190]] },
   daily: { url: "https://daily-food-konsept.vercel.app/", isin: 4, tikla: ["Reject all"], parca: [[0, 560, 100], [7700, 8500, 80], [10250, 10700, 120]] },
+  // yerel mağaza (DEVAM.md "Ekranlar yerel sürümden"); canlı adres bakım modunda. Yalnız sayfa açar
+  "amb-ana": { url: "http://localhost:3210/", n: 160, isin: 4, onden: 2000, y: (i) => 1050 * ease((i - 40) / 105) },
+  "amb-urun": { url: "http://localhost:3210/urun/green-kutulu-aluminyum-folyo-45-cm-50-m", n: 140, isin: 4, y: (i) => 620 * ease((i - 30) / 90) },
   // 2132'deki "Vogue Italia" ve 4238'deki "Numéro" yazıları ekrana girmesin
   karga: { url: "https://karga-konsept.vercel.app/", isin: 5, parca: [[0, 620, 110], [2190, 3290, 190]] },
   evolve: { url: "https://evolve-konsept.vercel.app/", isin: 5, parca: [[0, 900, 110], [1250, 1900, 90], [6520, 6900, 100]] },
@@ -28,7 +31,7 @@ const [ad, adim = "1", kok] = process.argv.slice(2), s = S[ad], D = join(kok || 
 await rm(D, { recursive: true, force: true }); await mkdir(D, { recursive: true });
 const b = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
 const p = await b.newPage({ viewport: { width: 430, height: 930 }, deviceScaleFactor: 2 });
-await p.clock.install(); await p.goto(s.url, { waitUntil: "load", timeout: 45000 }); await p.waitForTimeout(2500);
+await p.clock.install(); await p.goto(s.url, { waitUntil: "load", timeout: 45000 }); await p.waitForTimeout(2500); await p.addStyleTag({ content: "nextjs-portal{display:none!important}" });
 for (let i = 0; i < (s.isin || 3) * 20; i++) await p.clock.runFor(50);
 await p.waitForTimeout(1200);
 // çerez kutusunu kabul etmeden, çarpısıyla kapat
@@ -36,8 +39,8 @@ if (s.kapat) { await p.evaluate(() => [...document.querySelectorAll("button")].f
 for (const t of s.tikla || []) { await p.evaluate((t) => [...document.querySelectorAll("button,a")].find((b) => b.innerText.trim().startsWith(t))?.click(), t); for (let i = 0; i < 40; i++) await p.clock.runFor(50); await p.waitForTimeout(500); }
 // görünce beliren kartlar ve geç yüklenen görseller hazır olsun: önce baştan sona gez, sonra başa dön
 if (s.onden) { for (let y = 0; y <= s.onden; y += 300) { await p.evaluate((y) => window.scrollTo(0, y), y); await p.waitForTimeout(150); await p.clock.runFor(600); } await p.waitForTimeout(1500); await p.evaluate(() => window.scrollTo(0, 0)); await p.clock.runFor(1500); }
-// CSS animasyonları gerçek saatle akar; duraklatıp kare başına 33 ms ilerlet
-const css = (ms) => p.evaluate((ms) => document.getAnimations().forEach((a) => { if (a.playState === "running") { a.pause(); a.__o = 1; } if (a.__o) { a.currentTime = (a.currentTime || 0) + ms; const e = a.effect?.getComputedTiming().endTime; if (e !== Infinity && a.currentTime >= e) { a.finish(); a.__o = 0; } } }), ms);
+// CSS animasyonları gerçek saatle akar (kaydırmaya bağlı olanlar hariç); duraklatıp kare başına 33 ms ilerlet
+const css = (ms) => p.evaluate((ms) => document.getAnimations().forEach((a) => { if (a.timeline !== document.timeline) return; if (a.playState === "running") { a.pause(); a.__o = 1; } if (a.__o) { a.currentTime = (a.currentTime || 0) + ms; const e = a.effect?.getComputedTiming().endTime; if (e !== Infinity && a.currentTime >= e) { a.finish(); a.__o = 0; } } }), ms);
 const t0 = Date.now();
 for (let i = 0; i < s.n; i += +adim) {
   let y = 0;

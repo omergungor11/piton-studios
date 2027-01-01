@@ -10,11 +10,12 @@ ad, h, T = sys.argv[1], int(sys.argv[2]), Path(sys.argv[3]); D = Path(__file__).
 R = {"restoran": ((35636124, 0, 330), [("ana", 180), ("menu", 120)]), "emlak": ((19086476, 4, 0), [("nexos-villa", 300)]),
      "sigorta": ((35584072, 3, 400), [("alp-kasko", 150), ("alp-teklif", 150)]), "mobilya": ((5972923, 3.4, 330), [("kabizzu-ana", 300)]),
      # None yazılırsa açılışsız, yalnız telefon bölümü çıkar
-     "kuyumcu": ((8516633, 3.2, 300), [("favori", 300)]), "kahve": ((17645750, 0, 300), [("coffi", 300)]), "film": ((41431284, 1.5, 330), [("cinetic", 300)]), "gida": ((30285241, 0, 330), [("daily", 300)]), "danisman": ((5637934, 4.6, 430), [("evolve", 300)])}
+     "kuyumcu": ((8516633, 3.2, 300), [("favori", 300)]), "kahve": ((17645750, 0, 300), [("coffi", 300)]), "film": ((41431284, 1.5, 330), [("cinetic", 300)]), "gida": ((30285241, 0, 330), [("daily", 300)]), "danisman": ((5637934, 4.6, 430), [("evolve", 300)]),
+     "karga": ((10507616, 0, 200), [("karga", 300)]), "ambalaj": (None, [("amb-ana", 160), ("amb-urun", 140)])}
 ISIK = {"kuyumcu": ",scale=iw*1.04:-2,crop=1080:{h},eq=gamma=0.55:contrast=1.08:saturation=1.15", "film": ",scale=iw*1.05:-2,crop=1080:{h}:(iw-ow)/2:ih-oh"}  # beyaz zeminli çekim karartılır; filmde kamera ekranı yan yazının üstünde kalsın
 KOYU = {"kuyumcu": .5, "gida": .6, "danisman": .7, "sigorta": .75}  # telefon gelince zemin bu orana kadar kararır (yan yazı okunsun)
 YAKLAS = {"kuyumcu": .12, "gida": .1}  # sonu durulan çekimlerde telefon süresince yavaş yaklaşma
-IZLE = ("mobilya", "kuyumcu", "kahve", "film", "gida", "danisman")
+IZLE = ("mobilya", "kuyumcu", "kahve", "film", "gida", "danisman", "karga")
 (vid, bas, kay), G = R[ad][0] or (None, 0, 0), R[ad][1]; kay = 0 if h == 1920 else kay
 oku = lambda n, m="RGB": np.asarray(Image.open(T/f"{n}-{h}.png").convert(m), np.float32)
 K, W, o, du = (oku(n, "RGBA") for n in ("k", "w", "acilis", "durum")); ka = K[..., 3:]/255; K, W = K[..., :3]*ka, W[..., :3]*ka
