@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- 12 reklam videosunun açıklamaları ve yayın takvimi. Kaynak paylasim.json; kit-v2 kökünden HTTP ile. Videolar out/ (repoda değil). -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On iki video: metinler ve tarihler</title><link rel="stylesheet" href="ortak.css"><style>
+html,body{background:#0d0d0f} body{color:#eceae6;font:16px/1.55 Outfit,system-ui,sans-serif;padding:40px clamp(20px,4vw,64px) 80px;max-width:1320px;margin:auto}
+h1{font-size:34px;font-weight:500;line-height:1.15} h2{font-size:25px;font-weight:500;margin-bottom:6px} .ac{color:#b4b1ab;max-width:68ch;margin-top:6px} section{border-top:1px solid #29292d;margin-top:34px;padding-top:26px}
+.ust{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,72px);align-items:start}
+table{width:100%;border-collapse:collapse;margin-top:14px} td,th{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid #232327;vertical-align:top;font-weight:400} th{color:#98958f;font-size:14px} td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums} td a{color:inherit;text-underline-offset:4px;text-decoration-color:#55555b} tr.hafta td{border-bottom-color:#4a4a50}
+.d{white-space:nowrap} .d::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c)} .hazir{--c:#59c27a}.izin{--c:#e6b04a}.karar{--c:#ea6f5c}
+.iz{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px} .iz a{display:block;aspect-ratio:3/4;background:#1a1a1d;overflow:hidden} .iz img{width:100%;height:100%;object-fit:cover;display:block}
+article{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(20px,3vw,40px);border-top:1px solid #29292d;padding:28px 0;scroll-margin-top:12px} article video{width:100%;aspect-ratio:9/16;background:#1a1a1d;display:block}
+article h3{font-size:22px;font-weight:500;line-height:1.2} .bilgi{display:flex;flex-wrap:wrap;gap:4px 22px;color:#b4b1ab;margin:4px 0 14px} .metin{white-space:pre-line;max-width:62ch;font-size:17px} .et{color:#8fb4e6;margin-top:14px} .not{color:#e6c98a;margin-bottom:14px;max-width:62ch}
+button{font:500 15px Outfit;color:#111;background:#eceae6;border:0;border-radius:8px;padding:10px 16px;margin-top:18px;cursor:pointer} button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:860px){.ust{grid-template-columns:1fr}.iz{max-width:300px}} @media(max-width:600px){article{grid-template-columns:1fr}article video{max-width:230px}}
+</style></head><body><h1>On iki video: metinler ve tarihler</h1><p class="ac">Planlı gönderiler 11 Ocak'ta bitiyor, bu seri 12 Ocak'ta başlıyor. Salı, perşembe ve cumartesi 19:00'da birer video; her hafta profilde bir sıra doluyor.</p>
+<section class="ust"><div><h2>Takvim</h2><table><thead><tr><th>Tarih</th><th>Video</th><th>Durum</th></tr></thead><tbody></tbody></table></div><div><h2>Profilde duruşu</h2><p class="ac">En yenisi sol üstte.</p><div class="iz"></div></div></section>
+<section><h2>Metinler</h2><p class="ac">Instagram ve Facebook'ta aynı metin kullanılır.</p><div id="l"></div></section>
+<script>
+const D={hazir:"Hazır",izin:"Müşteri izni bekliyor",karar:"Senin kararın: gerçek marka görünüyor"},g=(t)=>new Date(t+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"});
+fetch("paylasim.json").then(r=>r.json()).then(P=>{
+ document.querySelector("tbody").innerHTML=P.map((p,i)=>`<tr class="${i%3==2?"hafta":""}"><td>${g(p.tarih)}</td><td><a href="#${p.ad}">${p.baslik}</a></td><td><span class="d ${p.durum}">${D[p.durum].split(":")[0]}</span></td></tr>`).join("");
+ document.querySelector(".iz").innerHTML=[...P].reverse().map(p=>`<a href="#${p.ad}"><img src="out/kapak-${p.ad}.jpg" alt="${p.baslik}"></a>`).join("");
+ document.getElementById("l").innerHTML=P.map(p=>`<article id="${p.ad}"><video src="out/b-${p.ad}-1080x1920.mp4?v=6" poster="out/kapak-${p.ad}.jpg" muted loop playsinline controls preload="none"></video><div><h3>${p.baslik}</h3><div class="bilgi"><span>${g(p.tarih)}, ${p.saat}</span><span class="d ${p.durum}">${D[p.durum]}</span></div>${p.not?`<p class="not">${p.not}</p>`:""}<p class="metin">${p.metin.replace("0543 950 07 50","0543&nbsp;950&nbsp;07&nbsp;50")}</p><p class="et">${p.etiket.join(" ")}</p><button data-ad="${p.ad}">Metni kopyala</button></div></article>`).join("");
+ document.querySelectorAll("button").forEach(b=>b.onclick=async()=>{const p=P.find(x=>x.ad===b.dataset.ad);await navigator.clipboard.writeText(p.metin+"\n\n"+p.etiket.join(" "));b.textContent="Kopyalandı";setTimeout(()=>b.textContent="Metni kopyala",1600)});
+ const o=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});document.querySelectorAll("video").forEach(v=>o.observe(v));
+ if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+});
+</script></body></html>
