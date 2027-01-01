@@ -19,6 +19,8 @@ const S = {
   coffi: { url: "https://coffi-konsept.vercel.app/", isin: 6, parca: [[0, 850, 100], [1500, 2700, 100], [5700, 6700, 100]] },
   cinetic: { url: "https://cinetic-konsept.vercel.app/", isin: 3, tikla: ["Decline", "Skip intro"], parca: [[0, 1150, 110], [2200, 3900, 190]] },
   daily: { url: "https://daily-food-konsept.vercel.app/", isin: 4, tikla: ["Reject all"], parca: [[0, 560, 100], [7700, 8500, 80], [10250, 10700, 120]] },
+  // 2132'deki "Vogue Italia" ve 4238'deki "Numéro" yazıları ekrana girmesin
+  karga: { url: "https://karga-konsept.vercel.app/", isin: 5, parca: [[0, 620, 110], [2190, 3290, 190]] },
   evolve: { url: "https://evolve-konsept.vercel.app/", isin: 5, parca: [[0, 900, 110], [1250, 1900, 90], [6520, 6900, 100]] },
 };
 for (const s of Object.values(S)) if (s.parca) s.n = s.parca.reduce((t, p) => t + p[2], 0);
