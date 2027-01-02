@@ -291,3 +291,9 @@
 | TASK-160 | GEO: Proje sayfası CreativeWork JSON-LD: dil, vaka sonucu (abstract), Saiber ortaklığı (contributor); konseptlerde müşteri yazılmaz, "Concept project" türü | XS | COMPLETED |
 | TASK-161 | SEO: 19 sektör sayfasının Google başlığı "Dijital Çözümler" yerine aranan ifadeyle (web sitesi, yazılım, rezervasyon; 3 dil); ru QR menü açıklaması 160 karaktere | S | COMPLETED |
 | TASK-162 | Blog: yayın grubu 2 (Meta konum ücreti, Google Ads AI Max, e-ihracat, Android doğrulama, KVKK), 3 dil; düzeltmeler kaynağından doğrulandı | M | IN_REVIEW |
+| TASK-163 | GEO: SSS'teki hizmet sayısı SERVICES'ten hesaplanır (12 ve 18 çelişkisi, 3 dil); TechBehemoths profili sameAs ve llms.txt'e eklendi | XS | IN_REVIEW |
+| TASK-164 | GEO: Kuzey Kıbrıs projeleri tek kaynaktan ("KKTC" etiketi): KKTC sayfasının proje listesi, SSS'teki KKTC proje sayısı, proje sayfasında "Bölge: Kuzey Kıbrıs" ve JSON-LD spatialCoverage, llms.txt'te KKTC proje listesi (3 dil); Nexos İstanbul sayfasından çıktı | S | IN_REVIEW |
+| TASK-165 | GEO: Emlak sektör sayfası Kuzey Kıbrıs'a bağlandı (3 dil): giriş paragrafı, başlık "Emlak Firmaları için Web Sitesi ve Yazılım", KKTC sayfasıyla iki yönlü link; KKTC sayfasında proje sayısı ve sektör linkleri | S | IN_REVIEW |
+| TASK-166 | GEO: KKTC sayfası soruyu ilk cümlede cevaplar (3 dil); e-ticaret ve özel yazılım hizmetleri eklendi, KKTC'de tamamlanmış e-ticaret projesi olmadığı açıkça yazılı | XS | IN_REVIEW |
+| TASK-167 | GEO: Web uygulama hizmet sayfasında doğrudan cevap (Türkiye, Next.js, küçük stüdyo) ve Nexos, FurCRM linkleri (3 dil) | XS | IN_REVIEW |
+| TASK-168 | GEO: IndexNow anahtar dosyası ve production deploy sonrası sitemap'i Bing'e bildiren workflow | XS | IN_REVIEW |
