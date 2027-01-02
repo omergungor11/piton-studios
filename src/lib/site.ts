@@ -36,9 +36,9 @@ export const SITE = {
     'https://www.upwork.com/freelancers/~014180d98345b05f82',
     'https://www.behance.net/pitonstudios',
     'https://www.fiverr.com/users/pitonstudios/portfolio',
-    // Clutch profili 2026-12 yayinda (oturumsuz acilir). TechBehemoths profili Cloudflare
-    // dogrulamasi arkasinda, herkese acik oldugu dogrulanamadi; dogrulaninca eklenir.
+    // Dizin profilleri: ikisi de oturumsuz aciliyor (Clutch 2026-12, TechBehemoths 2027-01-02).
     'https://clutch.co/profile/piton',
+    'https://techbehemoths.com/company/piton',
     // Dribbble (omer-faruk-arlec) bilerek yok: hesap "Limited account", cikis yapmis
     // ziyaretciye ve crawler'a 404 donuyor — sameAs'e 404 veren profil yazilmaz.
   ],

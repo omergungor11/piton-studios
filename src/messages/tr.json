@@ -3387,7 +3387,7 @@
       "a": "Piton, 2021'de kurulmuş bağımsız bir dijital stüdyodur; web tasarımı, web uygulaması, otomasyon, yapay zeka entegrasyonu ve dijital büyüme alanlarında fikir aşamasından lansmana uçtan uca çalışır. Portfolyosunda {projectCount} proje bulunur; {clientProjectCount} tanesi müşteri işi, kalanı konsept ve stüdyo içi projelerdir.",
       "detail": [
         "Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bir yapıyla çalışır — ayrı ajanslar arasında koordinasyon kaybı olmadan, aynı ekip keşiften devreye almaya kadar sürecin tamamını yürütür.",
-        "Web tasarım ve web uygulamadan e-ticarete, süreç otomasyonundan AI/ML projelerine ve SEO/GEO çalışmalarına kadar 12 hizmet alanında çalışır; hangisinin doğru çözüm olduğuna proje bazında keşif görüşmesinde karar verilir."
+        "Web tasarım ve web uygulamadan e-ticarete, süreç otomasyonundan AI/ML projelerine ve SEO/GEO çalışmalarına kadar {serviceCount} hizmet alanında çalışır; hangisinin doğru çözüm olduğuna proje bazında keşif görüşmesinde karar verilir."
       ],
       "list": [
         "Web tasarım ve web uygulama",
@@ -3447,7 +3447,7 @@
     },
     "services-overview": {
       "q": "Hangi hizmetleri sunuyorsunuz?",
-      "a": "Piton 18 hizmet alanında çalışır: web tasarım, özel yazılım, web uygulama, mobil uygulama, progressive web app, e-ticaret altyapısı, ERP & CRM, otomasyon, WhatsApp & chatbot, AI entegrasyonu, AI danışmanlığı, veri mühendisliği, bulut altyapı, Google Ads, Meta reklamları, SEO & GEO, bakım & destek ve eğitim & danışmanlık.",
+      "a": "Piton {serviceCount} hizmet alanında çalışır: web tasarım, özel yazılım, web uygulama, mobil uygulama, progressive web app, e-ticaret altyapısı, ERP & CRM, otomasyon, WhatsApp & chatbot, AI entegrasyonu, AI danışmanlığı, veri mühendisliği, bulut altyapı, Google Ads, Meta reklamları, SEO & GEO, bakım & destek ve eğitim & danışmanlık.",
       "detail": [
         "Her hizmet kendi süreci, teknoloji seti ve sık sorulan sorularıyla ayrı bir sayfada anlatılır. Bir projede birden fazla hizmet birlikte yürütülebilir — örneğin web uygulama, otomasyon ve SEO tek kapsamda birleşebilir.",
         "Hangi hizmetin doğru çözüm olduğuna keşif görüşmesinde birlikte karar verilir; müşterinin hizmet adını bilmesi gerekmez, sorunu anlatması yeterlidir."

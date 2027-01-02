@@ -3414,7 +3414,7 @@
       "a": "Piton is an independent digital studio founded in 2021, working end-to-end from concept to launch across web design, web applications, automation, AI integration, and digital growth. Design, code, and business strategy are handled by the same team rather than being split across separate vendors. Its portfolio includes {projectCount} projects, {clientProjectCount} of them client work and the rest concept and in-house projects.",
       "detail": [
         "It works as one team spanning design, code, and AI — the same people carry a project from discovery through launch, with no coordination loss between separate agencies.",
-        "It works across 12 service areas, from web design and web applications to e-commerce, process automation, AI/ML projects, and SEO/GEO — which one fits is decided project by project in a discovery call."
+        "It works across {serviceCount} service areas, from web design and web applications to e-commerce, process automation, AI/ML projects, and SEO/GEO — which one fits is decided project by project in a discovery call."
       ],
       "list": [
         "Web design and web applications",
@@ -3474,7 +3474,7 @@
     },
     "services-overview": {
       "q": "What services do you offer?",
-      "a": "Piton works across 18 service areas: web design, custom software, web applications, mobile apps, progressive web apps, e-commerce development, ERP & CRM, automation, WhatsApp & chatbots, AI integration, AI consulting, data engineering, cloud infrastructure, Google Ads, Meta ads, SEO & GEO, maintenance & support, and training & consulting. Most projects combine two or three of these under a single scope.",
+      "a": "Piton works across {serviceCount} service areas: web design, custom software, web applications, mobile apps, progressive web apps, e-commerce development, ERP & CRM, automation, WhatsApp & chatbots, AI integration, AI consulting, data engineering, cloud infrastructure, Google Ads, Meta ads, SEO & GEO, maintenance & support, and training & consulting. Most projects combine two or three of these under a single scope.",
       "detail": [
         "Each service is described on its own page with its process, tech stack, and FAQs. Multiple services often run together on one project — a web app, automation, and SEO can sit in a single scope, for example.",
         "Which service is the right fit gets decided together in the discovery call; you do not need to know the service name, only describe the problem."

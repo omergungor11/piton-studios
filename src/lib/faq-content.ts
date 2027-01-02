@@ -8,7 +8,7 @@
  *
  * Yapi: src/lib/faq.ts — metinler: src/messages/{tr,en,ru}.json
  */
-import { WORKS } from './data';
+import { SERVICES, WORKS } from './data';
 import { FAQ_ITEMS } from './faq';
 
 /**
@@ -17,10 +17,12 @@ import { FAQ_ITEMS } from './faq';
  * alintilamaz ya da yanlisini alintilar.
  *   {projectCount}        portfolyodaki tum projeler
  *   {clientProjectCount}  musteri isleri (konsept ve studyo ici projeler haric)
+ *   {serviceCount}        hizmet alanlari (SERVICES)
  */
 const FAQ_TOKENS: Record<string, string> = {
   projectCount: String(WORKS.length),
   clientProjectCount: String(WORKS.filter((work) => work.client !== 'Piton').length),
+  serviceCount: String(SERVICES.length),
 };
 
 export function fillFaqTokens(value: string): string {
