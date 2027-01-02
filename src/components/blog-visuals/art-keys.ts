@@ -13,6 +13,7 @@ export const BLOG_ART_KEYS = [
   'ai-impact-on-web-design-and-coding',
   'android-developer-verification-2027',
   'b2b-landing-page-lead-generation',
+  'bot-traffic-2026',
   'e-archive-invoice-2027',
   'ecommerce-cro',
   'erp-vs-excel',
