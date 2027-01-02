@@ -297,4 +297,4 @@
 | TASK-166 | GEO: KKTC sayfası soruyu ilk cümlede cevaplar (3 dil); e-ticaret ve özel yazılım hizmetleri eklendi, KKTC'de tamamlanmış e-ticaret projesi olmadığı açıkça yazılı | XS | COMPLETED |
 | TASK-167 | GEO: Web uygulama hizmet sayfasında doğrudan cevap (Türkiye, Next.js, küçük stüdyo) ve Nexos, FurCRM linkleri (3 dil) | XS | COMPLETED |
 | TASK-168 | GEO: IndexNow anahtar dosyası ve production deploy sonrası sitemap'i Bing'e bildiren workflow | XS | COMPLETED |
-| TASK-169 | GEO: Clutch profil adresi clutch.co/profile/piton-studios (sameAs, llms.txt) | XS | IN_REVIEW |
+| TASK-169 | GEO: Clutch profil adresi clutch.co/profile/piton-studios (sameAs, llms.txt); Antalya sayfası KKTC işlerini referans göstermiyor, "henüz projemiz yok" notu (3 dil) | XS | IN_REVIEW |
