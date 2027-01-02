@@ -1651,6 +1651,7 @@
       "title": "Web App",
       "desc": "Full-stack product surfaces — dashboards, tools, internal systems that hold up at scale.",
       "longDesc": "We build product-grade web applications that handle real load, real users, and real complexity. From the data model to the dashboard UI, every layer is considered. We specialize in Next.js full-stack builds with authentication, billing, role-based access, and real-time features — shipped with observability from day one.",
+      "answer": "Piton is a small studio in Türkiye that builds custom web applications with Next.js, React and TypeScript: scoping, design and code sit with one person, with partner Saiber on larger projects. Examples:",
       "items": [
         "React / Next.js",
         "Auth · Billing · Roles",

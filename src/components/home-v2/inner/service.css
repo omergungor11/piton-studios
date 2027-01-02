@@ -60,6 +60,18 @@
   letter-spacing: -0.03em;
   text-wrap: pretty;
 }
+.hv2 .inner-service-glance__answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  max-width: 62ch;
+  margin: 1.5rem 0 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+.hv2 .inner-service-glance__answer > a {
+  white-space: nowrap;
+}
 .hv2 .inner-service-glance__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

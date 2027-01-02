@@ -1624,6 +1624,7 @@
       "title": "Web Uygulama",
       "desc": "Full-stack ürün arayüzleri — dashboard'lar, araçlar, ölçekte ayakta kalan dahili sistemler.",
       "longDesc": "Gerçek yükü, gerçek kullanıcıları ve gerçek karmaşıklığı kaldıran ürün kalitesinde web uygulamaları geliştiriyoruz. Veri modelinden dashboard arayüzüne kadar her katman düşünülmüştür. Next.js full-stack yapılarında uzmanız — kimlik doğrulama, faturalandırma, rol bazlı erişim ve gerçek zamanlı özellikler dahil, ilk günden gözlemlenebilirlikle teslim ediyoruz.",
+      "answer": "Piton, Türkiye'de Next.js, React ve TypeScript ile özel web uygulaması geliştiren küçük bir stüdyodur: teklif, tasarım ve kod aynı kişide, büyük işlerde Saiber ile birlikte. Örnekler:",
       "items": [
         "React / Next.js",
         "Auth · Faturalandırma · Roller",
