@@ -23,6 +23,8 @@ const PRICE_KEY: Record<string, string> = {
   'ai-integration': 'ai',
 };
 const PARTNERS: Record<string, string[]> = { 'google-ads': ['google', 'meta'], 'seo-geo': ['google'] };
+/** `servicesList.<slug>.answer` cümlesinin altında link verilen işler: sorunun doğrudan cevabı ve kanıtı yan yana. */
+const ANSWER_WORKS: Record<string, string[]> = { 'web-app': ['nexos-investment', 'fur-crm'] };
 const EMAIL = 'hi@pitonstudios.com';
 
 type ServiceVisual = { alt: string; flow: { title: string; caption: string; nodes: Record<string, string> } };
@@ -103,6 +105,14 @@ export default async function ServicePage({ service, relatedSolutions }: { servi
       <section className="home-section surface-white inner-service-glance" data-surface-shader="silk" data-nav-compact="" id="glance" {...wa('service', title)}>
         <Label n={no()}>{v2('glance')}</Label>
         <p className="inner-service-glance__text" data-reveal="fade">{list(`${slug}.longDesc`)}</p>
+        {list.has(`${slug}.answer`) ? (
+          <p className="inner-service-glance__answer" data-reveal="fade">
+            {list(`${slug}.answer`)}
+            {(ANSWER_WORKS[slug] ?? []).map((id) => (
+              <a key={id} href={projectHref(locale, id)} className="text-link">{works(`${id}.title`)} {ARROW}</a>
+            ))}
+          </p>
+        ) : null}
         {stats.length > 0 ? (
           <dl className="inner-service-glance__stats">
             {stats.map((stat) => (

@@ -564,6 +564,8 @@
     "scope": "Kapsam",
     "role": "Rol",
     "collab": "İş Birliği",
+    "region": "Bölge",
+    "northCyprus": "Kuzey Kıbrıs",
     "caseStudy": "§ Proje Detayı",
     "moreWork": "Diğer Projeler",
     "viewAll": "Tümünü gör ↗",
@@ -1622,6 +1624,7 @@
       "title": "Web Uygulama",
       "desc": "Full-stack ürün arayüzleri — dashboard'lar, araçlar, ölçekte ayakta kalan dahili sistemler.",
       "longDesc": "Gerçek yükü, gerçek kullanıcıları ve gerçek karmaşıklığı kaldıran ürün kalitesinde web uygulamaları geliştiriyoruz. Veri modelinden dashboard arayüzüne kadar her katman düşünülmüştür. Next.js full-stack yapılarında uzmanız — kimlik doğrulama, faturalandırma, rol bazlı erişim ve gerçek zamanlı özellikler dahil, ilk günden gözlemlenebilirlikle teslim ediyoruz.",
+      "answer": "Piton, Türkiye'de Next.js, React ve TypeScript ile özel web uygulaması geliştiren küçük bir stüdyodur: teklif, tasarım ve kod aynı kişide, büyük işlerde Saiber ile birlikte. Örnekler:",
       "items": [
         "React / Next.js",
         "Auth · Faturalandırma · Roller",
@@ -3387,7 +3390,7 @@
       "a": "Piton, 2021'de kurulmuş bağımsız bir dijital stüdyodur; web tasarımı, web uygulaması, otomasyon, yapay zeka entegrasyonu ve dijital büyüme alanlarında fikir aşamasından lansmana uçtan uca çalışır. Portfolyosunda {projectCount} proje bulunur; {clientProjectCount} tanesi müşteri işi, kalanı konsept ve stüdyo içi projelerdir.",
       "detail": [
         "Tasarım, kod ve yapay zekâyı tek çatı altında toplayan bir yapıyla çalışır — ayrı ajanslar arasında koordinasyon kaybı olmadan, aynı ekip keşiften devreye almaya kadar sürecin tamamını yürütür.",
-        "Web tasarım ve web uygulamadan e-ticarete, süreç otomasyonundan AI/ML projelerine ve SEO/GEO çalışmalarına kadar 12 hizmet alanında çalışır; hangisinin doğru çözüm olduğuna proje bazında keşif görüşmesinde karar verilir."
+        "Web tasarım ve web uygulamadan e-ticarete, süreç otomasyonundan AI/ML projelerine ve SEO/GEO çalışmalarına kadar {serviceCount} hizmet alanında çalışır; hangisinin doğru çözüm olduğuna proje bazında keşif görüşmesinde karar verilir."
       ],
       "list": [
         "Web tasarım ve web uygulama",
@@ -3407,7 +3410,7 @@
     },
     "north-cyprus": {
       "q": "KKTC'deki işletmelerle çalışıyor musunuz?",
-      "a": "Evet. Piton, Kuzey Kıbrıs'taki işletmelerle uzaktan çalışır; portfolyoda KKTC'den gayrimenkul, ulaşım, ilan ve hizmet sektörlerinde projeler bulunur. Keşif görüşmesi, tasarım onayı ve teslim görüntülü toplantı ve yazılı iletişimle yürür. Site, KKTC'de sık ihtiyaç duyulan Türkçe, İngilizce ve Rusça dahil birden fazla dilde kurulabilir.",
+      "a": "Evet. Piton, Kuzey Kıbrıs'taki işletmelerle uzaktan çalışır; portfolyoda Kuzey Kıbrıs'tan {northCyprusProjectCount} proje bulunur; gayrimenkul, ulaşım, finans, otelcilik, ilan ve kurumsal hizmet sektörlerinde. Keşif görüşmesi, tasarım onayı ve teslim görüntülü toplantı ve yazılı iletişimle yürür. Site, KKTC'de sık ihtiyaç duyulan Türkçe, İngilizce ve Rusça dahil birden fazla dilde kurulabilir.",
       "detail": [
         "KKTC'deki işler arasında Pampas Investment ve Pinnacle Yatırım için gayrimenkul yatırım siteleri, Nexos Investment için çok dilli emlak platformu, Kıbrıs Lefkoşa Taksi için rezervasyonlu taksi sitesi, All Pro Cyprus için kurumsal site ve Gel Gez Gör ilan sitesi için otomasyon katmanı yer alır.",
         "Emlak ofisleri için geliştirdiğimiz Emlak Sync paneli, ilanları KKTC emlak portallarına tek yerden yayınlar ve senkron tutar."
@@ -3447,7 +3450,7 @@
     },
     "services-overview": {
       "q": "Hangi hizmetleri sunuyorsunuz?",
-      "a": "Piton 18 hizmet alanında çalışır: web tasarım, özel yazılım, web uygulama, mobil uygulama, progressive web app, e-ticaret altyapısı, ERP & CRM, otomasyon, WhatsApp & chatbot, AI entegrasyonu, AI danışmanlığı, veri mühendisliği, bulut altyapı, Google Ads, Meta reklamları, SEO & GEO, bakım & destek ve eğitim & danışmanlık.",
+      "a": "Piton {serviceCount} hizmet alanında çalışır: web tasarım, özel yazılım, web uygulama, mobil uygulama, progressive web app, e-ticaret altyapısı, ERP & CRM, otomasyon, WhatsApp & chatbot, AI entegrasyonu, AI danışmanlığı, veri mühendisliği, bulut altyapı, Google Ads, Meta reklamları, SEO & GEO, bakım & destek ve eğitim & danışmanlık.",
       "detail": [
         "Her hizmet kendi süreci, teknoloji seti ve sık sorulan sorularıyla ayrı bir sayfada anlatılır. Bir projede birden fazla hizmet birlikte yürütülebilir — örneğin web uygulama, otomasyon ve SEO tek kapsamda birleşebilir.",
         "Hangi hizmetin doğru çözüm olduğuna keşif görüşmesinde birlikte karar verilir; müşterinin hizmet adını bilmesi gerekmez, sorunu anlatması yeterlidir."
@@ -4412,10 +4415,10 @@
     },
     "real-estate": {
       "short": "Emlak",
-      "title": "Emlak Sektörüne Dijital Çözümler",
+      "title": "Emlak Firmaları için Web Sitesi ve Yazılım",
       "metaTitle": "Emlak Firmaları için Web Sitesi ve Yazılım | Piton",
       "metaDescription": "Emlak ofisleri ve yatırım şirketleri için özel ilan yönetim sistemi, çoklu portal senkronizasyonu, kurumsal site ve SEO — uçtan uca dijital çözümler kuruyoruz.",
-      "intro": "Emlak sektöründe dijital ihtiyaç bir vitrin siteden fazlasıdır: ilanların yönetildiği özel bir sistem, birden fazla portala otomatik yayın yapan bir senkronizasyon ve yatırımcıya ulaşan çok dilli bir kurumsal site birlikte çalışır. Nexos Investment için geliştirdiğimiz özel ilan yönetim platformunu ve kendi ürünümüz Emlak Sync'teki portal senkronizasyon deneyimini, Pampas Investment ve Arslan Estates gibi projelerdeki emlak sitesi birikimimizle birleştiriyoruz.",
+      "intro": "Emlak projelerimizin çoğu Kuzey Kıbrıs'ta: Nexos Investment için özel ilan yönetim platformu, Pampas Investment, Pinnacle Yatırım, Arslan Estates ve Homes in Mediterranean için çok dilli emlak siteleri geliştirdik; bu dört site Saiber iş birliğiyle yapıldı. Kendi ürünümüz Emlak Sync ilanları KKTC portalları HangiEv ve 101evler'e yayınlıyor. Adadaki alıcı ve yatırımcılar Türkçe, İngilizce ve Rusça okuduğu için bu siteler baştan çok dilli tasarlanıyor. Emlak sektöründe dijital ihtiyaç bir vitrin siteden fazlasıdır: ilanların yönetildiği özel bir sistem, birden fazla portala otomatik yayın yapan bir senkronizasyon ve yatırımcıya ulaşan çok dilli bir kurumsal site birlikte çalışır.",
       "bullets": {
         "1": "Web Tasarım — Pampas Investment, Pinnacle Yatırım, Arslan Estates ve Homes in Mediterranean'da olduğu gibi çok dilli, harita entegrasyonlu emlak siteleri kurarız.",
         "2": "Web Uygulama / Özel İlan Sistemi — Nexos Investment'ta yaptığımız gibi kümelenmiş harita, çok dilli yapı ve ilan verisinden otomatik PDF/PowerPoint teklif üretimi içeren sıfırdan bir platform geliştiririz.",
@@ -4905,7 +4908,7 @@
       "title": "KKTC Web Tasarım ve Yazılım",
       "metaTitle": "KKTC ve Kıbrıs Web Tasarım, Yazılım Hizmetleri | Piton",
       "metaDescription": "Kuzey Kıbrıs'taki emlak, finans, turizm ve ticaret işletmeleri için kurumsal web sitesi ve otomasyon geliştiriyoruz; gerektiğinde yüz yüze görüşürüz.",
-      "intro": "Piton, Eskişehir merkezli, uzaktan çalışan ve gerektiğinde yüz yüze görüşen bir dijital ajans olarak KKTC'deki işletmelere kurumsal web sitesi, platform ve otomasyon çözümleri sunuyor. Kuzey Kıbrıs'ta emlak yatırımı, döviz, transfer ve otelcilik sektörlerinde tamamlanmış projelerimiz ve bir ilan sitesi için kurduğumuz otomasyon var; keşif görüşmesinden teslime kadar süreç online yürütülür, seyahat veya yerel ofis gerekmez; gerektiğinde yüz yüze de görüşülür.",
+      "intro": "Piton, KKTC'de web sitesi yaptırmak isteyen işletmelere kurumsal site, e-ticaret, özel yazılım ve otomasyon geliştiren bir dijital stüdyodur; Kuzey Kıbrıs'ta emlak, ulaşım, finans ve otelcilik alanlarında Nexos Investment, Pampas Investment, Pinnacle Yatırım, Kıbrıs Lefkoşa Taksi ve Sammys Hotel gibi projeler tamamladık. Stüdyo Eskişehir'de; keşif görüşmesinden teslime kadar süreç online yürür, gerektiğinde yüz yüze görüşülür.",
       "bullets": {
         "1": "Kurumsal web sitesi, platform ve otomasyon — Sammys Hotel'de olduğu gibi rezervasyon odaklı sitelerden, Gel Gez Gör ilan sitesi için kurduğumuz trend ve sosyal medya otomasyonuna kadar.",
         "2": "Çok dilli yapı (Türkçe, İngilizce, Rusça) — adadaki yerli halk, İngiliz ve Rus yatırımcı/turist karışımına aynı sitede kendi dillerinde hitap etmenizi sağlıyoruz.",
@@ -4922,7 +4925,7 @@
       "ctaText": "KKTC'deki işletmeniz için web projesini konuşmak üzere bize yazın; tüm süreci uzaktan birlikte yürütelim.",
       "detail": {
         "1": "KKTC pazarı kendine has bir karışıma sahip: yerli işletmeler, İngiliz ve Rus yatırımcılar, sezonluk turistler aynı anda aynı siteye bakıyor. Bu yüzden ada için kurduğumuz siteler baştan çok dilli tasarlanıyor; Türkçe içerik yerli müşteriyi, İngilizce ve Rusça içerik ise yabancı yatırımcı ve turisti aynı deneyimde karşılıyor. Piton KKTC'de fiziksel bir ofis bulundurmuyor — süreç online yürüdüğü için adada nerede olursanız olun aynı hızda hizmet alıyorsunuz; gerektiğinde yüz yüze de görüşüyoruz.",
-        "2": "Adadaki tamamlanmış projelerimiz farklı sektörlere yayılıyor: Pampas Investment ve Pinnacle Yatırım ile gayrimenkul yatırım şirketlerine kurumsal ve güven veren siteler tasarladık; Halas Exchange ile canlı kur bilgili bir döviz platformu, Jet Transfer Cyprus ile havalimanı/VIP transfer rezervasyon sitesi, Sammys Hotel ile otelcilik sektöründe bir rezervasyon deneyimi geliştirdik. Mevcut bir ilan sitesi olan Gel Gez Gör için ise trend ilanları tespit edip ilan sahiplerine WhatsApp'tan bildiren ve sosyal medya paylaşımlarını üreten bir otomasyon kurduk. Bu çeşitlilik, adadaki farklı sektörlerin ihtiyacını bildiğimiz anlamına geliyor.",
+        "2": "Adadaki tamamlanmış projelerimiz farklı sektörlere yayılıyor: Pampas Investment ve Pinnacle Yatırım ile gayrimenkul yatırım şirketlerine kurumsal ve güven veren siteler tasarladık, Nexos Investment için haritalı ve çok dilli bir ilan yönetim sistemini sıfırdan geliştirdik; Halas Exchange ile canlı kur bilgili bir döviz platformu, Jet Transfer Cyprus ile havalimanı/VIP transfer rezervasyon sitesi, Sammys Hotel ile otelcilik sektöründe bir rezervasyon deneyimi geliştirdik. Mevcut bir ilan sitesi olan Gel Gez Gör için ise trend ilanları tespit edip ilan sahiplerine WhatsApp'tan bildiren ve sosyal medya paylaşımlarını üreten bir otomasyon kurduk. Bu çeşitlilik, adadaki farklı sektörlerin ihtiyacını bildiğimiz anlamına geliyor. KKTC'de tamamlanmış bir e-ticaret projemiz henüz yok; e-ticaret ve özel yazılım işlerimiz Türkiye'de (Ambalaj Cini, FurCRM), adadaki bir işletme için aynı yapıyı kurabiliriz.",
         "3": "Teknik tarafta site hızını ve arama görünürlüğünü aynı önemde tutuyoruz. Klasik SEO ile 'KKTC' ve ilçe bazlı aramalarda bulunabilirken, GEO çalışmasıyla yapay zekâ destekli arama sonuçlarında da görünür oluyorsunuz. Emlak Sync gibi kendi ürünümüzle KKTC'ye özgü portal entegrasyonları (HangiEv, 101evler) kurma deneyimimiz var; benzer bir tekrarlayan iş yükünüz varsa bunu da otomasyonla çözebiliyoruz."
       }
     },
@@ -5046,8 +5049,8 @@
       },
       "ctaText": "İstanbul'daki projenizi anlatın, 24 saat içinde somut bir yol haritasıyla dönelim.",
       "detail": {
-        "1": "İstanbul, Türkiye'nin en yoğun rekabetli dijital pazarı — kurumsal hizmetten e-ticarete hemen her sektörde onlarca rakip aynı aramada aynı anda yer alıyor. Bu ortamda fark yaratan şey şablon bir site değil, markanın kendi diline, iş modeline ve büyüklüğüne oturan bir dijital yapı kurmak. Nexos Investment için hazır temaların ihtiyacı karşılamadığı yerde Next.js ve PostgreSQL ile sıfırdan geliştirdiğimiz, harita entegrasyonlu ve çok dilli emlak ilan yönetim sistemi; FurCRM ile mobilya üreticilerine kurduğumuz cari, üretim ve bayi takip paneli bu yaklaşımın somut örnekleri: iş süreci şablon üzerinden değil, gerçek operasyonel ihtiyaçtan tasarlanıyor, büyüdükçe genişleyebiliyor ve İstanbul ölçeğindeki bir işletmenin karmaşık süreçlerini tek panelde toplayabiliyor.",
-        "2": "Çalışma şeklimiz İstanbul'daki müşteriler için özellikle pratik: Eskişehir merkezliyiz, ekip uzaktan çalışıyor ve gerektiğinde yüz yüze görüşüyor. Bu, saha ziyareti beklemeden hızlı ilerleyen bir süreç anlamına geliyor — kickoff görüşmesi, tasarım onayı, revizyon turları ve nihai teslim video görüşme ve yazılı bilgilendirmeyle yürüyor. Arslan Group gibi emlak, finans ve ticareti tek çatıda toplayan çok kollu holding yapıları ve Alp Sigorta gibi hizmet kataloğu geniş kurumsal projelerde bu uzaktan çalışma modeli, İstanbul içi trafik kaybı, randevu koordinasyonu ve saha bekleme süresi olmadan işliyor; taraflar zamanı verimli kullanıyor ve proje ilerleyişi yazılı olarak her aşamada takip edilebiliyor.",
+        "1": "İstanbul, Türkiye'nin en yoğun rekabetli dijital pazarı — kurumsal hizmetten e-ticarete hemen her sektörde onlarca rakip aynı aramada aynı anda yer alıyor. Bu ortamda fark yaratan şey şablon bir site değil, markanın kendi diline, iş modeline ve büyüklüğüne oturan bir dijital yapı kurmak. FurCRM ile mobilya üreticilerine kurduğumuz cari, üretim ve bayi takip paneli bu yaklaşımın somut bir örneği: iş süreci şablon üzerinden değil, gerçek operasyonel ihtiyaçtan tasarlanıyor, büyüdükçe genişleyebiliyor ve İstanbul ölçeğindeki bir işletmenin karmaşık süreçlerini tek panelde toplayabiliyor.",
+        "2": "Çalışma şeklimiz İstanbul'daki müşteriler için özellikle pratik: Eskişehir merkezliyiz, ekip uzaktan çalışıyor ve gerektiğinde yüz yüze görüşüyor. Bu, saha ziyareti beklemeden hızlı ilerleyen bir süreç anlamına geliyor — kickoff görüşmesi, tasarım onayı, revizyon turları ve nihai teslim video görüşme ve yazılı bilgilendirmeyle yürüyor. Alp Sigorta gibi hizmet kataloğu geniş kurumsal projelerde bu uzaktan çalışma modeli, İstanbul içi trafik kaybı, randevu koordinasyonu ve saha bekleme süresi olmadan işliyor; taraflar zamanı verimli kullanıyor ve proje ilerleyişi yazılı olarak her aşamada takip edilebiliyor.",
         "3": "Sonuç tarafında İstanbul'daki işletmeler için iki şey öne çıkıyor: dijital görünürlük ve operasyonel verim. SEO ve GEO çalışmasıyla yüksek hacimli aramalarda ve yapay zekâ destekli arama araçlarında yer almak bir öncelik; otomasyon ile de stok, sipariş veya cari takibi gibi tekrarlayan işleri sisteme devretmek diğer öncelik. Ambalaj Cini'nde kurduğumuz ödeme entegrasyonlu e-ticaret altyapısı, manuel sipariş takibinin nasıl sistematik ve izlenebilir hale geldiğinin somut bir örneği; benzer bir yapıyı İstanbul'daki işletmenizin ölçeğine, sektörüne ve büyüme hedefine göre uyarlayarak, ölçülebilir sonuçlar veren, raporlanabilir bir sistem olarak kuruyor ve teslim sonrası da destek veriyoruz."
       }
     },

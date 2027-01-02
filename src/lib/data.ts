@@ -540,7 +540,7 @@ export const WORKS: Work[] = [
     kind: "Automation · Content Pipeline",
     year: "2026",
     role: "Automation / Development",
-    tags: ["Automation", "WhatsApp", "Social Media", "AI"],
+    tags: ["Automation", "WhatsApp", "Social Media", "AI", "KKTC"],
     image: "story-03.jpg",
     summary: "Trend detection, WhatsApp notification and social content automation for the Gel Gez Gör classifieds site.",
     body: [
@@ -561,7 +561,7 @@ export const WORKS: Work[] = [
     kind: "Web App · Full-Stack",
     year: "2026",
     role: "Design / Development / Deploy",
-    tags: ["Next.js", "PostgreSQL", "Google Maps", "i18n"],
+    tags: ["Next.js", "PostgreSQL", "Google Maps", "i18n", "KKTC"],
     image: "story-04.jpg",
     summary: "Custom real estate listing & management system — maps, multi-language, automated PDF/PPT proposals.",
     body: [
@@ -1115,7 +1115,7 @@ export const WORKS: Work[] = [
     year: "2024",
     role: "Design / Development",
     collaborator: "Saiber",
-    tags: ["Real Estate", "International", "Platform", "SEO"],
+    tags: ["Real Estate", "International", "Platform", "SEO", "KKTC"],
     image: "story-04.jpg",
     summary: "International Mediterranean real estate platform.",
     body: [

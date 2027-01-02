@@ -270,6 +270,8 @@ export function creativeWorkJsonLd(input: {
   collaborator?: string;
   outcome?: string;
   locale?: Locale;
+  /** Isin yapildigi bolge (ornegin Kuzey Kibris); sehir yazilmaz. */
+  region?: string;
 }): JsonLdObject {
   // Konsept projelerde musteri yok (client = Piton): sourceOrganization yazilmaz, tur "concept" olur.
   const isConcept = input.client === SITE.name;
@@ -286,6 +288,7 @@ export function creativeWorkJsonLd(input: {
     ...(input.client && !isConcept ? { sourceOrganization: { '@type': 'Organization', name: input.client } } : {}),
     ...(isConcept ? { genre: 'Concept project' } : {}),
     ...(input.outcome ? { abstract: input.outcome } : {}),
+    ...(input.region ? { spatialCoverage: { '@type': 'Place', name: input.region } } : {}),
     creator: { '@id': `${SITE_URL}/#organization` },
     ...(input.collaborator ? { contributor: { '@type': 'Organization', name: input.collaborator } } : {}),
   };

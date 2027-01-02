@@ -8,7 +8,7 @@ import WorkPage from "@/components/home-v2/inner/work-page";
 import JsonLd from "@/components/json-ld";
 import { getLocalizedProject } from "@/lib/content-i18n";
 import { getSolutionsByWork } from "@/lib/solutions";
-import { getLocationsByWork } from "@/lib/locations";
+import { getLocationsByWork, isNorthCyprusWork } from "@/lib/locations";
 import { getSectorsByWork, sectorText, sectorFallbackTitle } from "@/lib/sectors";
 import { landingText } from "@/lib/landing";
 import {
@@ -60,6 +60,7 @@ export default async function ProjectPage({ params }: Props) {
   const messages = await getMessages();
   const localized = await getLocalizedProject(locale as Locale, slug);
   const t = await getTranslations({ locale, namespace: "common" });
+  const detailT = await getTranslations({ locale, namespace: "projectDetail" });
   const url = absoluteUrl(locale as Locale, {
     pathname: "/projects/[slug]",
     params: { slug },
@@ -81,6 +82,7 @@ export default async function ProjectPage({ params }: Props) {
               collaborator: localized.collaborator,
               outcome: localized.outcome,
               locale: locale as Locale,
+              region: isNorthCyprusWork(project) ? detailT("northCyprus") : undefined,
             }),
             breadcrumbJsonLd([
               { name: "Piton", url: absoluteUrl(locale as Locale, "/") },

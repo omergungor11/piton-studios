@@ -408,6 +408,8 @@
     "scope": "Scope",
     "role": "Role",
     "collab": "Collab",
+    "region": "Region",
+    "northCyprus": "North Cyprus",
     "caseStudy": "§ Case Study",
     "moreWork": "More Work",
     "viewAll": "View all ↗",
@@ -1649,6 +1651,7 @@
       "title": "Web App",
       "desc": "Full-stack product surfaces — dashboards, tools, internal systems that hold up at scale.",
       "longDesc": "We build product-grade web applications that handle real load, real users, and real complexity. From the data model to the dashboard UI, every layer is considered. We specialize in Next.js full-stack builds with authentication, billing, role-based access, and real-time features — shipped with observability from day one.",
+      "answer": "Piton is a small studio in Türkiye that builds custom web applications with Next.js, React and TypeScript: scoping, design and code sit with one person, with partner Saiber on larger projects. Examples:",
       "items": [
         "React / Next.js",
         "Auth · Billing · Roles",
@@ -3414,7 +3417,7 @@
       "a": "Piton is an independent digital studio founded in 2021, working end-to-end from concept to launch across web design, web applications, automation, AI integration, and digital growth. Design, code, and business strategy are handled by the same team rather than being split across separate vendors. Its portfolio includes {projectCount} projects, {clientProjectCount} of them client work and the rest concept and in-house projects.",
       "detail": [
         "It works as one team spanning design, code, and AI — the same people carry a project from discovery through launch, with no coordination loss between separate agencies.",
-        "It works across 12 service areas, from web design and web applications to e-commerce, process automation, AI/ML projects, and SEO/GEO — which one fits is decided project by project in a discovery call."
+        "It works across {serviceCount} service areas, from web design and web applications to e-commerce, process automation, AI/ML projects, and SEO/GEO — which one fits is decided project by project in a discovery call."
       ],
       "list": [
         "Web design and web applications",
@@ -3434,7 +3437,7 @@
     },
     "north-cyprus": {
       "q": "Do you work with businesses in North Cyprus?",
-      "a": "Yes. Piton works remotely with businesses in North Cyprus (TRNC), and the portfolio includes North Cyprus projects in real estate, transportation, classifieds, and services. Discovery, design approval, and delivery run over video calls and written communication. Sites can be built in several languages, including the Turkish, English, and Russian that North Cyprus businesses often need.",
+      "a": "Yes. Piton works remotely with businesses in North Cyprus (TRNC), and the portfolio includes {northCyprusProjectCount} North Cyprus projects in real estate, transportation, finance, hospitality, classifieds, and corporate services. Discovery, design approval, and delivery run over video calls and written communication. Sites can be built in several languages, including the Turkish, English, and Russian that North Cyprus businesses often need.",
       "detail": [
         "North Cyprus work includes real estate investment sites for Pampas Investment and Pinnacle Yatırım, a multilingual property platform for Nexos Investment, a booking-enabled taxi site for Kıbrıs Lefkoşa Taksi, a corporate site for All Pro Cyprus, and an automation layer for the Gel Gez Gör classifieds site.",
         "Emlak Sync, a panel we built for real estate offices, publishes listings to North Cyprus property portals from one place and keeps them in sync."
@@ -3474,7 +3477,7 @@
     },
     "services-overview": {
       "q": "What services do you offer?",
-      "a": "Piton works across 18 service areas: web design, custom software, web applications, mobile apps, progressive web apps, e-commerce development, ERP & CRM, automation, WhatsApp & chatbots, AI integration, AI consulting, data engineering, cloud infrastructure, Google Ads, Meta ads, SEO & GEO, maintenance & support, and training & consulting. Most projects combine two or three of these under a single scope.",
+      "a": "Piton works across {serviceCount} service areas: web design, custom software, web applications, mobile apps, progressive web apps, e-commerce development, ERP & CRM, automation, WhatsApp & chatbots, AI integration, AI consulting, data engineering, cloud infrastructure, Google Ads, Meta ads, SEO & GEO, maintenance & support, and training & consulting. Most projects combine two or three of these under a single scope.",
       "detail": [
         "Each service is described on its own page with its process, tech stack, and FAQs. Multiple services often run together on one project — a web app, automation, and SEO can sit in a single scope, for example.",
         "Which service is the right fit gets decided together in the discovery call; you do not need to know the service name, only describe the problem."
@@ -4439,10 +4442,10 @@
     },
     "real-estate": {
       "short": "Real Estate",
-      "title": "Digital Solutions for Real Estate",
+      "title": "Real Estate Websites and Software",
       "metaTitle": "Real Estate Websites & Software | Piton",
       "metaDescription": "Custom listing platforms, multi-portal sync, corporate sites and SEO for real estate agencies and investment firms — end-to-end digital solutions.",
-      "intro": "Real estate needs more than a showcase site: a listing-management system, a sync layer that publishes to multiple portals automatically, and a multilingual corporate site that reaches investors all have to work together. We combine the custom platform built for Nexos Investment and the portal-sync behind our own product, Emlak Sync, with the site work done for Pampas Investment and Arslan Estates.",
+      "intro": "Most of our real estate work is in North Cyprus: a custom listing-management platform for Nexos Investment, and multilingual property sites for Pampas Investment, Pinnacle Yatırım, Arslan Estates and Homes in Mediterranean, those four built together with Saiber. Our own product Emlak Sync publishes listings to the North Cyprus portals HangiEv and 101evler. Buyers and investors on the island read Turkish, English and Russian, so these sites are multilingual from the start. Real estate needs more than a showcase site: a listing-management system, a sync layer that publishes to multiple portals automatically, and a multilingual corporate site that reaches investors all have to work together.",
       "bullets": {
         "1": "Web Design — multilingual, map-integrated real estate sites, as we built for Pampas Investment, Pinnacle Yatırım, Arslan Estates and Homes in Mediterranean.",
         "2": "Web App / Custom Listing System — a platform built from scratch with clustered maps, a multilingual structure and automatic PDF/PowerPoint proposal generation from listing data, as we did for Nexos Investment.",
@@ -4932,7 +4935,7 @@
       "title": "Web Design & Development in North Cyprus",
       "metaTitle": "Web Design & Development in North Cyprus | Piton",
       "metaDescription": "Corporate websites and automation for real estate, finance, tourism and trade businesses in North Cyprus — run remotely, with in-person meetings when needed.",
-      "intro": "Piton is a digital agency based in Eskişehir, Türkiye that works remotely and meets in person when needed, building corporate websites, platforms and automation for businesses across North Cyprus. We've delivered projects in real estate investment, currency exchange, transfers and hospitality on the island, plus an automation layer for a classifieds site; the process, from discovery call to delivery, runs online with no travel or local office required, and we meet in person when needed.",
+      "intro": "Piton is a digital studio that builds corporate websites, e-commerce stores, custom software and automation for businesses in North Cyprus; on the island we have completed projects in real estate, transportation, finance and hospitality, including Nexos Investment, Pampas Investment, Pinnacle Yatırım, Kıbrıs Lefkoşa Taksi and Sammys Hotel. The studio is based in Eskişehir, Türkiye; the process runs online from the discovery call to delivery, and we meet in person when needed.",
       "bullets": {
         "1": "Corporate websites, platforms and automation — from reservation-focused sites like Sammys Hotel to the trend and social media automation we built for the Gel Gez Gor classifieds site.",
         "2": "Multilingual structure (Turkish, English, Russian) — reach the island's mix of local residents, British and Russian investors and tourists in their own language on the same site.",
@@ -4949,7 +4952,7 @@
       "ctaText": "Write to us to talk through the web project for your North Cyprus business — we'll run the process remotely together and meet in person when needed.",
       "detail": {
         "1": "The North Cyprus market has a distinctive mix: local businesses, British and Russian investors and seasonal tourists all look at the same site. That's why the sites we build for the island are designed multilingual from the start — Turkish content serves local customers, while English and Russian content meets foreign investors and tourists in the same experience. Piton keeps no physical office in North Cyprus — since the process runs online, you get the same speed of service no matter where on the island you are.",
-        "2": "Our completed projects on the island span several sectors: with Pampas Investment and Pinnacle Yatırım we designed corporate, trust-building sites for real estate investment firms; with Halas Exchange we built a live-rate currency platform, with Jet Transfer Cyprus an airport/VIP transfer booking site, and with Sammys Hotel a reservation experience for the hospitality sector. For Gel Gez Gor, an existing classifieds site, we built automation that detects trending listings, notifies their owners via WhatsApp and produces social media posts. That range means we know what different sectors on the island need.",
+        "2": "Our completed projects on the island span several sectors: with Pampas Investment and Pinnacle Yatırım we designed corporate, trust-building sites for real estate investment firms, and for Nexos Investment we built a map-based, multilingual listing management system from scratch; with Halas Exchange we built a live-rate currency platform, with Jet Transfer Cyprus an airport/VIP transfer booking site, and with Sammys Hotel a reservation experience for the hospitality sector. For Gel Gez Gor, an existing classifieds site, we built automation that detects trending listings, notifies their owners via WhatsApp and produces social media posts. That range means we know what different sectors on the island need. We have not yet completed an e-commerce project in North Cyprus; our e-commerce and custom software work is in Türkiye (Ambalaj Cini, FurCRM), and we can build the same setup for a business on the island.",
         "3": "On the technical side, we treat site speed and search visibility as equally important. Classic SEO gets you found in 'North Cyprus' and district-level searches, while GEO work makes you visible in AI-powered search results too. We have direct experience building North Cyprus-specific portal integrations (HangiEv, 101evler) with our own Emlak Sync product; if you have a similar repetitive workload, we can automate that too."
       }
     },
@@ -5072,8 +5075,8 @@
         "3": "Multi-branch or multi-product businesses see content updates become scattered and inconsistent without a central system."
       },
       "detail": {
-        "1": "Istanbul is Türkiye's most competitive digital market -- from corporate services to e-commerce, dozens of competitors show up in the same search results at the same time. What sets a business apart here isn't a template site, but a digital structure built around the brand's own voice, business model and scale. Where ready-made themes fell short for Nexos Investment, we built a map-integrated, multilingual real estate listing management system from scratch with Next.js and PostgreSQL; for FurCRM we built an accounts, production and dealer-tracking dashboard for furniture manufacturers. These are concrete examples of that approach: the workflow is designed around real operational needs rather than a template, it can expand as the business grows, and it can bring an Istanbul-scale business's complex processes together in a single dashboard.",
-        "2": "Our way of working is especially practical for clients in Istanbul: we're based in Eskişehir, and the team works remotely, meeting in person when needed. That means a fast-moving process that doesn't wait for site visits -- kickoff calls, design approval, revision rounds and final delivery all run through video calls and written updates. For multi-arm holding structures like Arslan Group, which brings real estate, finance and trade under one roof, and for corporate projects with a broad service catalogue like Alp Sigorta, this remote model works without losing time to Istanbul traffic, appointment coordination or on-site waiting; both sides use their time efficiently, and project progress can be tracked in writing at every stage.",
+        "1": "Istanbul is Türkiye's most competitive digital market -- from corporate services to e-commerce, dozens of competitors show up in the same search results at the same time. What sets a business apart here isn't a template site, but a digital structure built around the brand's own voice, business model and scale. For FurCRM we built an accounts, production and dealer-tracking dashboard for furniture manufacturers. It is a concrete example of that approach: the workflow is designed around real operational needs rather than a template, it can expand as the business grows, and it can bring an Istanbul-scale business's complex processes together in a single dashboard.",
+        "2": "Our way of working is especially practical for clients in Istanbul: we're based in Eskişehir, and the team works remotely, meeting in person when needed. That means a fast-moving process that doesn't wait for site visits -- kickoff calls, design approval, revision rounds and final delivery all run through video calls and written updates. For corporate projects with a broad service catalogue like Alp Sigorta, this remote model works without losing time to Istanbul traffic, appointment coordination or on-site waiting; both sides use their time efficiently, and project progress can be tracked in writing at every stage.",
         "3": "For businesses in Istanbul, two things matter most on the results side: digital visibility and operational efficiency. SEO and GEO work to appear in high-volume searches and AI-powered search tools is one priority; automation that hands off repetitive work like stock, order or account tracking to a system is the other. The payment-integrated e-commerce infrastructure we built for Ambalaj Cini is a concrete example of how manual order tracking becomes systematic and traceable; we adapt a similar structure to your Istanbul business's scale, sector and growth goals, building it as a measurable, reportable system -- and we keep supporting it after delivery."
       },
       "ctaText": "Tell us about your Istanbul project -- we'll get back to you within 24 hours with a concrete roadmap."

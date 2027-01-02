@@ -6,6 +6,7 @@ import { ARROW, waLink, waProps } from '../sections';
 import ProjectCarousel from '../project-carousel';
 import { PROJECT_SAMPLES } from '../project-sample';
 import { InnerShell, Label, carouselItems, pad } from './shell';
+import { isNorthCyprusWork } from '@/lib/locations';
 import './work.css';
 
 export interface RelatedSolution {
@@ -137,6 +138,8 @@ export default async function WorkPage({
   // Kendi işlerimizde müşteri satırı yok: bölüm başlığı zaten "müşterisi yok" diyor.
   if (client && !own) facts.push({ k: detail('client'), v: client });
   facts.push({ k: detail('year'), v: project.year });
+  // Kuzey Kibris'taki isler tek kaynaktan (locations.ts); sehir yazilmaz.
+  if (isNorthCyprusWork(project)) facts.push({ k: detail('region'), v: detail('northCyprus') });
   if (kind) facts.push({ k: t('kind'), v: kind, lang: works.has(`${slug}.kind`) ? undefined : 'en' });
   if (collaborator) facts.push({ k: detail('collab'), v: collaborator });
   const tags = !sample && !caseStudy ? project.tags : [];
