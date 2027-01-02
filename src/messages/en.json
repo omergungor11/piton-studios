@@ -408,6 +408,8 @@
     "scope": "Scope",
     "role": "Role",
     "collab": "Collab",
+    "region": "Region",
+    "northCyprus": "North Cyprus",
     "caseStudy": "§ Case Study",
     "moreWork": "More Work",
     "viewAll": "View all ↗",
@@ -3434,7 +3436,7 @@
     },
     "north-cyprus": {
       "q": "Do you work with businesses in North Cyprus?",
-      "a": "Yes. Piton works remotely with businesses in North Cyprus (TRNC), and the portfolio includes North Cyprus projects in real estate, transportation, classifieds, and services. Discovery, design approval, and delivery run over video calls and written communication. Sites can be built in several languages, including the Turkish, English, and Russian that North Cyprus businesses often need.",
+      "a": "Yes. Piton works remotely with businesses in North Cyprus (TRNC), and the portfolio includes {northCyprusProjectCount} North Cyprus projects in real estate, transportation, finance, hospitality, classifieds, and corporate services. Discovery, design approval, and delivery run over video calls and written communication. Sites can be built in several languages, including the Turkish, English, and Russian that North Cyprus businesses often need.",
       "detail": [
         "North Cyprus work includes real estate investment sites for Pampas Investment and Pinnacle Yatırım, a multilingual property platform for Nexos Investment, a booking-enabled taxi site for Kıbrıs Lefkoşa Taksi, a corporate site for All Pro Cyprus, and an automation layer for the Gel Gez Gör classifieds site.",
         "Emlak Sync, a panel we built for real estate offices, publishes listings to North Cyprus property portals from one place and keeps them in sync."
@@ -5072,7 +5074,7 @@
         "3": "Multi-branch or multi-product businesses see content updates become scattered and inconsistent without a central system."
       },
       "detail": {
-        "1": "Istanbul is Türkiye's most competitive digital market -- from corporate services to e-commerce, dozens of competitors show up in the same search results at the same time. What sets a business apart here isn't a template site, but a digital structure built around the brand's own voice, business model and scale. Where ready-made themes fell short for Nexos Investment, we built a map-integrated, multilingual real estate listing management system from scratch with Next.js and PostgreSQL; for FurCRM we built an accounts, production and dealer-tracking dashboard for furniture manufacturers. These are concrete examples of that approach: the workflow is designed around real operational needs rather than a template, it can expand as the business grows, and it can bring an Istanbul-scale business's complex processes together in a single dashboard.",
+        "1": "Istanbul is Türkiye's most competitive digital market -- from corporate services to e-commerce, dozens of competitors show up in the same search results at the same time. What sets a business apart here isn't a template site, but a digital structure built around the brand's own voice, business model and scale. For FurCRM we built an accounts, production and dealer-tracking dashboard for furniture manufacturers. It is a concrete example of that approach: the workflow is designed around real operational needs rather than a template, it can expand as the business grows, and it can bring an Istanbul-scale business's complex processes together in a single dashboard.",
         "2": "Our way of working is especially practical for clients in Istanbul: we're based in Eskişehir, and the team works remotely, meeting in person when needed. That means a fast-moving process that doesn't wait for site visits -- kickoff calls, design approval, revision rounds and final delivery all run through video calls and written updates. For multi-arm holding structures like Arslan Group, which brings real estate, finance and trade under one roof, and for corporate projects with a broad service catalogue like Alp Sigorta, this remote model works without losing time to Istanbul traffic, appointment coordination or on-site waiting; both sides use their time efficiently, and project progress can be tracked in writing at every stage.",
         "3": "For businesses in Istanbul, two things matter most on the results side: digital visibility and operational efficiency. SEO and GEO work to appear in high-volume searches and AI-powered search tools is one priority; automation that hands off repetitive work like stock, order or account tracking to a system is the other. The payment-integrated e-commerce infrastructure we built for Ambalaj Cini is a concrete example of how manual order tracking becomes systematic and traceable; we adapt a similar structure to your Istanbul business's scale, sector and growth goals, building it as a measurable, reportable system -- and we keep supporting it after delivery."
       },

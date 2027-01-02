@@ -564,6 +564,8 @@
     "scope": "Kapsam",
     "role": "Rol",
     "collab": "İş Birliği",
+    "region": "Bölge",
+    "northCyprus": "Kuzey Kıbrıs",
     "caseStudy": "§ Proje Detayı",
     "moreWork": "Diğer Projeler",
     "viewAll": "Tümünü gör ↗",
@@ -3407,7 +3409,7 @@
     },
     "north-cyprus": {
       "q": "KKTC'deki işletmelerle çalışıyor musunuz?",
-      "a": "Evet. Piton, Kuzey Kıbrıs'taki işletmelerle uzaktan çalışır; portfolyoda KKTC'den gayrimenkul, ulaşım, ilan ve hizmet sektörlerinde projeler bulunur. Keşif görüşmesi, tasarım onayı ve teslim görüntülü toplantı ve yazılı iletişimle yürür. Site, KKTC'de sık ihtiyaç duyulan Türkçe, İngilizce ve Rusça dahil birden fazla dilde kurulabilir.",
+      "a": "Evet. Piton, Kuzey Kıbrıs'taki işletmelerle uzaktan çalışır; portfolyoda Kuzey Kıbrıs'tan {northCyprusProjectCount} proje bulunur; gayrimenkul, ulaşım, finans, otelcilik, ilan ve kurumsal hizmet sektörlerinde. Keşif görüşmesi, tasarım onayı ve teslim görüntülü toplantı ve yazılı iletişimle yürür. Site, KKTC'de sık ihtiyaç duyulan Türkçe, İngilizce ve Rusça dahil birden fazla dilde kurulabilir.",
       "detail": [
         "KKTC'deki işler arasında Pampas Investment ve Pinnacle Yatırım için gayrimenkul yatırım siteleri, Nexos Investment için çok dilli emlak platformu, Kıbrıs Lefkoşa Taksi için rezervasyonlu taksi sitesi, All Pro Cyprus için kurumsal site ve Gel Gez Gör ilan sitesi için otomasyon katmanı yer alır.",
         "Emlak ofisleri için geliştirdiğimiz Emlak Sync paneli, ilanları KKTC emlak portallarına tek yerden yayınlar ve senkron tutar."
@@ -5046,7 +5048,7 @@
       },
       "ctaText": "İstanbul'daki projenizi anlatın, 24 saat içinde somut bir yol haritasıyla dönelim.",
       "detail": {
-        "1": "İstanbul, Türkiye'nin en yoğun rekabetli dijital pazarı — kurumsal hizmetten e-ticarete hemen her sektörde onlarca rakip aynı aramada aynı anda yer alıyor. Bu ortamda fark yaratan şey şablon bir site değil, markanın kendi diline, iş modeline ve büyüklüğüne oturan bir dijital yapı kurmak. Nexos Investment için hazır temaların ihtiyacı karşılamadığı yerde Next.js ve PostgreSQL ile sıfırdan geliştirdiğimiz, harita entegrasyonlu ve çok dilli emlak ilan yönetim sistemi; FurCRM ile mobilya üreticilerine kurduğumuz cari, üretim ve bayi takip paneli bu yaklaşımın somut örnekleri: iş süreci şablon üzerinden değil, gerçek operasyonel ihtiyaçtan tasarlanıyor, büyüdükçe genişleyebiliyor ve İstanbul ölçeğindeki bir işletmenin karmaşık süreçlerini tek panelde toplayabiliyor.",
+        "1": "İstanbul, Türkiye'nin en yoğun rekabetli dijital pazarı — kurumsal hizmetten e-ticarete hemen her sektörde onlarca rakip aynı aramada aynı anda yer alıyor. Bu ortamda fark yaratan şey şablon bir site değil, markanın kendi diline, iş modeline ve büyüklüğüne oturan bir dijital yapı kurmak. FurCRM ile mobilya üreticilerine kurduğumuz cari, üretim ve bayi takip paneli bu yaklaşımın somut bir örneği: iş süreci şablon üzerinden değil, gerçek operasyonel ihtiyaçtan tasarlanıyor, büyüdükçe genişleyebiliyor ve İstanbul ölçeğindeki bir işletmenin karmaşık süreçlerini tek panelde toplayabiliyor.",
         "2": "Çalışma şeklimiz İstanbul'daki müşteriler için özellikle pratik: Eskişehir merkezliyiz, ekip uzaktan çalışıyor ve gerektiğinde yüz yüze görüşüyor. Bu, saha ziyareti beklemeden hızlı ilerleyen bir süreç anlamına geliyor — kickoff görüşmesi, tasarım onayı, revizyon turları ve nihai teslim video görüşme ve yazılı bilgilendirmeyle yürüyor. Arslan Group gibi emlak, finans ve ticareti tek çatıda toplayan çok kollu holding yapıları ve Alp Sigorta gibi hizmet kataloğu geniş kurumsal projelerde bu uzaktan çalışma modeli, İstanbul içi trafik kaybı, randevu koordinasyonu ve saha bekleme süresi olmadan işliyor; taraflar zamanı verimli kullanıyor ve proje ilerleyişi yazılı olarak her aşamada takip edilebiliyor.",
         "3": "Sonuç tarafında İstanbul'daki işletmeler için iki şey öne çıkıyor: dijital görünürlük ve operasyonel verim. SEO ve GEO çalışmasıyla yüksek hacimli aramalarda ve yapay zekâ destekli arama araçlarında yer almak bir öncelik; otomasyon ile de stok, sipariş veya cari takibi gibi tekrarlayan işleri sisteme devretmek diğer öncelik. Ambalaj Cini'nde kurduğumuz ödeme entegrasyonlu e-ticaret altyapısı, manuel sipariş takibinin nasıl sistematik ve izlenebilir hale geldiğinin somut bir örneği; benzer bir yapıyı İstanbul'daki işletmenizin ölçeğine, sektörüne ve büyüme hedefine göre uyarlayarak, ölçülebilir sonuçlar veren, raporlanabilir bir sistem olarak kuruyor ve teslim sonrası da destek veriyoruz."
       }

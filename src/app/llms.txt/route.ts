@@ -14,7 +14,7 @@ import ruMessages from '@/messages/ru.json';
 import { SERVICES, WORKS } from '@/lib/data';
 import { SECTORS } from '@/lib/sectors';
 import { SOLUTIONS } from '@/lib/solutions';
-import { LOCATIONS } from '@/lib/locations';
+import { LOCATIONS, NORTH_CYPRUS_WORKS } from '@/lib/locations';
 import { getAllPosts } from '@/lib/blog';
 import { FAQ_ITEMS, FAQ_COUNT, FAQ_UPDATED } from '@/lib/faq';
 import { readFaqEntries } from '@/lib/faq-content';
@@ -51,6 +51,19 @@ function caseStudyLines(locale: Locale, messages: LlmsMessages, conceptLabel: st
   return out;
 }
 
+/**
+ * Kuzey Kibris'taki isler: KKTC sayfasindaki listeyle ayni kaynak (locations.ts). Projeler tablosundan
+ * gizli olanlar da burada; KKTC sayfasi onlara zaten link veriyor.
+ */
+function northCyprusLines(locale: Locale, messages: LlmsMessages): string[] {
+  return NORTH_CYPRUS_WORKS.map((work) => {
+    const item = messages.works?.[work.slug];
+    const url = absoluteUrl(locale, { pathname: '/projects/[slug]', params: { slug: work.slug } });
+    const summary = item?.summary ?? work.summary;
+    return `- [${item?.title ?? work.title}](${url})${summary ? `: ${summary}` : ''}`;
+  });
+}
+
 const INTRO =
   'Piton (eski adiyla Piton Studios), 2021 yilinda kurulmus, Eskisehir merkezli bagimsiz bir dijital studyodur. ' +
   'Agirlikli olarak KKTC (Kuzey Kibris) ve Turkiye\'deki isletmelere hizmet verir; surec uzaktan yurur, Turkiye ve KKTC\'deki musterilerle gerektiginde yuz yuze gorusulur. ' +
@@ -61,8 +74,8 @@ const INTRO =
   'Site tr, en ve ru dillerinde yayindadir.';
 
 const LOCALE_LABELS = {
-  en: { heading: 'English', services: 'Services', locations: 'Locations', cases: 'Case studies', faq: 'FAQ', concept: 'concept' },
-  ru: { heading: 'Русский', services: 'Услуги', locations: 'Регионы', cases: 'Кейсы', faq: 'Вопросы и ответы', concept: 'концепт' },
+  en: { heading: 'English', services: 'Services', locations: 'Locations', northCyprus: 'Projects in North Cyprus', cases: 'Case studies', faq: 'FAQ', concept: 'concept' },
+  ru: { heading: 'Русский', services: 'Услуги', locations: 'Регионы', northCyprus: 'Проекты на Северном Кипре', cases: 'Кейсы', faq: 'Вопросы и ответы', concept: 'концепт' },
 } as const;
 
 /** Bir dilin hizmet, bolge, vaka ve SSS adresleri; metinler o dilin messages dosyasindan. */
@@ -83,6 +96,8 @@ function localeSection(
     const title = messages.locationItems?.[location.slug]?.title ?? location.slug;
     out.push(`- [${title}](${absoluteUrl(locale, { pathname: '/locations/[slug]', params: { slug: location.slug } })})`);
   }
+  out.push('', `### ${labels.northCyprus} (${NORTH_CYPRUS_WORKS.length})`, '');
+  out.push(...northCyprusLines(locale, messages));
   out.push('', `### ${labels.cases}`, '');
   out.push(...caseStudyLines(locale, messages, labels.concept));
   const faqUrl = absoluteUrl(locale, '/faq');
@@ -153,6 +168,11 @@ export async function GET() {
     const url = absoluteUrl('tr', { pathname: '/locations/[slug]', params: { slug: location.slug } });
     lines.push(`- [${title}](${url})`);
   }
+  lines.push('');
+
+  lines.push(`## KKTC'deki projeler (Kuzey Kibris, ${NORTH_CYPRUS_WORKS.length} proje)`);
+  lines.push('');
+  lines.push(...northCyprusLines('tr', MESSAGES));
   lines.push('');
 
   lines.push('## Vaka calismalari');
