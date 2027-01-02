@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>LinkedIn seti · 12 post (6 + 6)</title>
+<link rel="stylesheet" href="../satir-02/cihaz.css">
+<style>
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../satir-02/assets/fonts/Outfit-latin.woff2) format("woff2"); }
+  @font-face { font-family: Outfit; font-weight: 100 900; src: url(../satir-02/assets/fonts/Outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../satir-02/assets/fonts/Inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../satir-02/assets/fonts/Inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+  html, body { margin: 0; background: #2a2a2c; }
+  /* Bir post = 1080×1350 (LinkedIn akışında en büyük dikey kare). Instagram proje satırının dili: siyah zemin, proje renginde ışık, Outfit ince başlık. */
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #000; color: #f4f2ee;
+    -webkit-font-smoothing: antialiased; margin: 0 0 12px; --x: 88px; --h: 30; --s: 80%; }
+  .bg { position: absolute; inset: -80px; background-size: cover; background-position: center top; filter: blur(70px) brightness(.26) saturate(1.2); }
+  .glow { position: absolute; inset: 0;
+    background: radial-gradient(48% 34% at 56% 36%, hsl(var(--h) var(--s) 46% / .55), transparent 72%),
+                radial-gradient(70% 40% at 20% 100%, hsl(var(--h) var(--s) 30% / .35), transparent 70%); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 180px, rgba(0,0,0,0) 56%, rgba(0,0,0,.82) 70%, #000 100%); }
+  .lk { position: absolute; left: var(--x); top: 60px; height: 44px; z-index: 3; }
+  .cap { position: absolute; right: var(--x); top: 68px; font: 400 26px Outfit; color: rgba(244,242,238,.72); z-index: 3; }
+  .cap i, .url i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c4202f; margin-right: 12px; vertical-align: 3px; }
+
+  /* Cihazlar: laptop arkada, telefon önde sağda */
+  .post .macbook { position: absolute; font-size: 8px; left: 110px; top: 138px; }
+  .post .iphone { position: absolute; font-size: 2.24px; left: 784px; top: 250px; z-index: 2; }
+
+  /* Metin bloğu */
+  .txt { position: absolute; left: var(--x); right: var(--x); bottom: 118px; z-index: 3; }
+  .kind { font: 400 26px Outfit; color: rgba(244,242,238,.7); }
+  .ttl { font: 300 88px/1 Outfit; letter-spacing: -.04em; margin-top: 14px; }
+  .ttl span, .sum span { color: rgba(244,242,238,.46); }
+  .sum { font: 300 40px/1.2 Outfit; letter-spacing: -.02em; margin-top: 22px; }
+  .sum span { display: block; }
+  .feat { margin-top: 34px; border-top: 1px solid rgba(244,242,238,.22); }
+  .feat div { display: flex; align-items: center; gap: 20px; padding: 17px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 400 28px Inter; }
+  .feat svg { width: 36px; height: 36px; flex: none; fill: none; stroke: #f4f2ee; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .feat small { margin-left: auto; font: 400 23px Inter; color: rgba(244,242,238,.55); }
+  .url { position: absolute; left: var(--x); bottom: 56px; font: 400 24px Inter; color: rgba(244,242,238,.6); z-index: 3; }
+  .tag { position: absolute; right: var(--x); bottom: 52px; font: 400 22px Inter; color: rgba(244,242,238,.75); z-index: 3;
+    padding: 9px 18px; border: 1px solid rgba(244,242,238,.3); border-radius: 99px; }
+
+  /* Konu postları */
+  .t .txt { bottom: auto; top: 170px; }
+  .big { font: 300 104px/1 Outfit; letter-spacing: -.045em; }
+  .big span { color: rgba(244,242,238,.46); }
+  .lead { font: 300 38px/1.25 Outfit; letter-spacing: -.015em; color: rgba(244,242,238,.78); margin-top: 30px; max-width: 20em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
+  .chips b { font: 400 27px Inter; padding: 14px 24px; border-radius: 99px; background: rgba(244,242,238,.08); border: 1px solid rgba(244,242,238,.2); }
+
+  /* 01 · proje duvarı */
+  .wall { position: absolute; left: -160px; top: 800px; width: 1500px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    transform: rotate(-8deg); transform-origin: 0 0; }
+  .wall img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 14px; display: block; filter: brightness(.78); }
+  .wallfade { position: absolute; inset: 0; background: linear-gradient(180deg, #000 0, #000 36%, #000 52%, rgba(0,0,0,.2) 72%, rgba(0,0,0,.7) 100%); }
+
+  /* 06 · adımlar */
+  .steps { position: absolute; left: var(--x); top: 560px; z-index: 3; }
+  .steps div { display: flex; align-items: center; gap: 18px; width: 440px; height: 70px; padding: 0 8px; margin-bottom: 12px; box-sizing: border-box;
+    border-radius: 99px; background: rgba(28,28,30,.92); border: 1px solid rgba(244,242,238,.12); font: 400 32px Outfit; }
+  .steps div em { font: 400 20px Inter; font-style: normal; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(244,242,238,.1); }
+  .steps div:first-child { background: #f1efe9; color: #111; } .steps div:first-child em { background: #111; color: #f4f2ee; }
+  .orb { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; left: 380px; top: 620px;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.16), rgba(255,255,255,.03) 45%, transparent 70%),
+      repeating-conic-gradient(from 0deg, rgba(255,255,255,.05) 0 2deg, transparent 2deg 9deg);
+    -webkit-mask: radial-gradient(circle, #000 69%, transparent 70%); mask: radial-gradient(circle, #000 69%, transparent 70%); }
+  .note { position: absolute; left: var(--x); bottom: 118px; z-index: 3; font: 300 44px/1.15 Outfit; letter-spacing: -.02em; }
+  .note span { color: rgba(244,242,238,.46); }
+
+  /* 08 · iki seçenek */
+  .two { position: absolute; left: var(--x); right: var(--x); top: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; z-index: 3; }
+  .two section { border-radius: 30px; padding: 38px 34px; background: rgba(28,28,30,.9); border: 1px solid rgba(244,242,238,.14); }
+  .two section.on { background: #f1efe9; color: #111; }
+  .two h3 { margin: 0 0 26px; font: 400 40px/1 Outfit; letter-spacing: -.02em; }
+  .two p { margin: 0; padding: 16px 0; border-top: 1px solid currentColor; border-color: rgba(128,128,128,.35); font: 400 27px/1.25 Inter; }
+  .pick { position: absolute; left: var(--x); right: var(--x); bottom: 118px; z-index: 3; }
+  .pick div { display: flex; justify-content: space-between; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 400 27px Inter; }
+  .pick div:first-child { border-top: 1px solid rgba(244,242,238,.22); }
+  .pick small { font: 400 23px Inter; color: rgba(244,242,238,.6); text-align: right; }
+
+  /* 12 · kapanış */
+  .svc { position: absolute; left: var(--x); right: var(--x); top: 620px; z-index: 3; border-top: 1px solid rgba(244,242,238,.22); }
+  .svc div { display: flex; align-items: baseline; gap: 26px; padding: 22px 0; border-bottom: 1px solid rgba(244,242,238,.22); font: 300 40px Outfit; letter-spacing: -.015em; }
+  .svc em { font: 400 20px Inter; font-style: normal; color: rgba(244,242,238,.5); width: 34px; }
+  .svc small { margin-left: auto; font: 400 23px Inter; color: rgba(244,242,238,.55); }
+  .contact { position: absolute; left: var(--x); right: var(--x); bottom: 110px; z-index: 3; display: flex; gap: 16px; }
+  .contact b { font: 400 28px Inter; padding: 20px 30px; border-radius: 99px; background: #f1efe9; color: #111; }
+  .contact b + b { background: rgba(244,242,238,.08); color: #f4f2ee; border: 1px solid rgba(244,242,238,.25); }
+</style></head>
+<body><div id="all"></div>
+<script>
+  const I = { // 24×24 çizgi ikonlar (satir-02/proje-uclu.html ile aynı)
+    map: '<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.4 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>',
+    lang: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"/>',
+    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
+    box: '<path d="M3.500 7.500 12 3l8.500 4.500v9L12 21l-8.500-4.500z"/><path d="M3.500 7.500 12 12l8.500-4.500M12 12v9"/>',
+    chart: '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    bed: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7h12v3"/>',
+    phone: '<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    kisi: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.4-6 7-6s6.400 2 7 6"/>',
+  };
+  const head = (cap) => `<img class="lk" src="../satir-02/assets/piton-yatay-beyaz.svg" alt="piton"><span class="cap">${cap}</span>`;
+  const url = `<div class="url"><i></i>pitonstudios.com</div>`;
+
+  // Proje postu. Metinler sitedeki proje metinlerinden ve Instagram proje satırlarından; rakam yok.
+  const proje = (p) => `
+  <div class="post" data-id="${p.id}" style="--h:${p.h}; --s:${p.s || "80%"}">
+    <div class="bg" style="background-image:url(assets/ekran/${p.slug}.webp)"></div><div class="glow"></div><div class="shade"></div>
+    ${head(p.cap)}
+    <div class="macbook m2"><div class="lid"><img src="assets/ekran/${p.slug}.webp" alt=""><div class="gloss"></div></div></div>
+    <div class="iphone"><img src="assets/ekran/${p.slug}-m.webp" alt=""><div class="gloss"></div></div>
+    <div class="txt" data-fit><div class="kind">${p.kind}</div><div class="ttl">${p.ttl}</div><div class="sum">${p.sum}</div>
+      <div class="feat">${p.feat.map(([i, a, b]) => `<div><svg viewBox="0 0 24 24">${I[i]}</svg>${a}<small>${b || ""}</small></div>`).join("")}</div></div>
+    ${url}${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+  </div>`;
+
+  const WALL = ["nexos-investment", "alp-sigorta", "ambalaj-cini", "fur-crm", "horizonte", "karga", "pinnacle-yatirim", "bt-elevator", "dental-health",
+    "futurist", "velis-ltd", "grail", "sammys-hotel", "kabizzu", "pampas-investment"];
+
+  const POSTS = [
+    // ── Bölüm 1 · Tanışma ──
+    () => `<div class="post t" data-id="01-piton" style="--h:220">
+      <div class="wall">${WALL.map((s) => `<img src="assets/ekran/${s}.webp" alt="">`).join("")}</div><div class="wallfade"></div>
+      ${head("Tasarım · Yazılım · Yapay zekâ")}
+      <div class="txt" data-fit><div class="big">Siteniz, mağazanız,<br><span>programınız.</span></div>
+        <div class="lead">Tasarım, yazılım ve yapay zekâyı tek çatı altında toplayan bağımsız bir stüdyoyuz.</div>
+        <div class="chips"><b>Web sitesi</b><b>Online mağaza</b><b>Size özel program</b><b>Yapay zekâ</b></div></div>
+      ${url}</div>`,
+    () => proje({ id: "02-nexos", slug: "nexos-investment", h: 45, s: "90%", cap: "Gayrimenkul · KKTC", kind: "Web uygulaması · Emlak", ttl: "Nexos Investment",
+      sum: "Emlak ilanları tek panelden yönetilir. <span>Teklif dosyası anında hazırlanır.</span>",
+      feat: [["map", "İlanlar harita üzerinde"], ["lang", "Yabancı yatırımcıya beş dil", "tr · en · ru · de · fa"], ["doc", "Teklif dosyası anında hazır", "PDF veya PowerPoint"]] }),
+    () => proje({ id: "03-alp-sigorta", slug: "alp-sigorta", h: 205, cap: "Sigorta", kind: "Kurumsal site · Sigorta", ttl: "Alp Sigorta",
+      sum: "Sigorta hizmetleri tek sitede. <span>Müşteri size kolayca ulaşır.</span>",
+      feat: [["doc", "Sigorta türleri tek listede"], ["chat", "Teklif siteden istenir"], ["search", "Müşteriye bilgi sayfaları"]] }),
+    () => proje({ id: "04-fur-crm", slug: "fur-crm", h: 34, s: "55%", cap: "Kendi ürünümüz", kind: "Mobilya sektörü için CRM", ttl: "FurCRM",
+      sum: "Müşteri, teklif, sipariş ve fatura tek panelde. <span>Ne aldı, ne ödedi, ne kaldı; tek ekranda.</span>",
+      feat: [["kisi", "Toplam alışveriş ve ödenen tutar"], ["cal", "Taksit planı, ödenenler işaretli"], ["doc", "Teklif, sipariş ve fatura tek listede"]] }),
+    () => proje({ id: "05-ambalaj-cini", slug: "ambalaj-cini", h: 205, cap: "E-ticaret", kind: "Online mağaza · Ambalaj", ttl: "Ambalaj Cini",
+      sum: "Ambalaj ve temizlik ürünleri online. <span>Tüm iş tek ekrandan yönetilir.</span>",
+      feat: [["card", "Müşteri kartla ödeme yapar"], ["box", "Sipariş ve kargo takibi", "stok ve fatura da burada"], ["chart", "Google ve Facebook reklamları", "birlikte yönetildi"]] }),
+    () => `<div class="post t" data-id="06-surec" style="--h:205">
+      <div class="glow" style="background:radial-gradient(60% 40% at 30% 0%, hsl(205 70% 30% / .6), transparent 70%)"></div><div class="orb"></div>
+      ${head("Nasıl çalışıyoruz")}
+      <div class="txt"><div class="big">Teklifi veren de,<br>tasarlayan da<br><span>aynı kişi.</span></div></div>
+      <div class="steps">${["Keşif &amp; Analiz", "Teklif &amp; Kapsam", "Tasarım", "Geliştirme", "Yayın", "Destek &amp; Büyüme"].map((t, i) => `<div style="margin-left:${i * 44}px"><em>0${i + 1}</em>${t}</div>`).join("")}</div>
+      <div class="note">Altı adımda fikirden yayına.<br><span>Karşınızda tek muhatap.</span></div>
+      ${url}</div>`,
+
+    // ── Bölüm 2 · Derinleşme ──
+    () => proje({ id: "07-dental-health", slug: "dental-health", h: 355, s: "75%", cap: "Sağlık", kind: "Kurumsal site · Diş kliniği", ttl: "Dental Health",
+      sum: "Diş kliniği için güven veren bir site. <span>Hasta randevusunu siteden ister.</span>",
+      feat: [["doc", "Tedaviler tek bakışta"], ["cal", "Randevu talebi siteden"], ["phone", "Acil durumda telefon ilk ekranda"]] }),
+    () => `<div class="post t" data-id="08-karar" style="--h:0">
+      <div class="glow" style="background:radial-gradient(60% 40% at 70% 0%, hsl(0 0% 40% / .35), transparent 70%)"></div>
+      ${head("Sık sorulan")}
+      <div class="txt" data-fit><div class="big">Hazır site mi,<br><span>size özel site mi?</span></div>
+        <div class="lead">İkisi de olur, işinize göre değişir.</div></div>
+      <div class="two"><section><h3>Hazır site</h3><p>Hızlı açılır.</p><p>Ucuza çıkar.</p><p>Başka sitelere benzer.</p></section>
+        <section class="on"><h3>Size özel site</h3><p>Sizin işinize göre yapılır.</p><p>İstediğiniz her şey eklenir.</p><p>Daha uzun sürer, daha pahalıdır.</p></section></div>
+      <div class="pick"><div>Hazır site işinizi görür.<small>İşe yeni başladıysanız,<br>bütçeniz kısıtlıysa</small></div>
+        <div>Size özel site yaptırın.<small>Rakiplerinize benzemek<br>istemiyorsanız</small></div></div>
+      ${url}</div>`,
+    () => proje({ id: "09-pinnacle", slug: "pinnacle-yatirim", h: 200, s: "55%", cap: "Gayrimenkul · KKTC", kind: "Kurumsal site · Yatırım", ttl: "Pinnacle Yatırım",
+      sum: "Kuzey Kıbrıs'ta gayrimenkul yatırımı. <span>Portföy ve danışmanlık tek sitede.</span>",
+      feat: [["box", "Yatırım portföyü ve proje detayları"], ["chat", "Danışmanlık hizmetleri ayrı anlatılır"], ["phone", "Telefonda da aynı düzen"]], tag: "Saiber ortaklığı" }),
+    () => proje({ id: "10-horizonte", slug: "horizonte", h: 196, s: "60%", cap: "Gayrimenkul", kind: "Konsept çalışma · Konut projesi", ttl: "Horizonte",
+      sum: "Villa projesi için konsept site. <span>Alıcı evi gezer gibi seçer.</span>",
+      feat: [["map", "Konutlar genel planda", "tıklayıp seçilir"], ["bed", "Her konutta kat planı", "ayrı sayfada"], ["search", "Oda ve kata göre süzme"]], tag: "Konsept çalışma" }),
+    () => proje({ id: "11-bt-elevator", slug: "bt-elevator", h: 215, s: "30%", cap: "Sanayi · Eskişehir", kind: "Kurumsal site · Asansör", ttl: "BT Elevator",
+      sum: "Asansör firması için kurumsal site. <span>Birden fazla dilde, aramada bulunur.</span>",
+      feat: [["doc", "Ürünler ve hizmetler ayrı sayfalarda"], ["lang", "Çok dilli yapı"], ["search", "Google için hazırlanmış sayfalar"]] }),
+    () => `<div class="post t" data-id="12-kapanis" style="--h:355">
+      <div class="glow" style="background:radial-gradient(55% 38% at 50% 100%, hsl(355 70% 38% / .45), transparent 72%)"></div>
+      ${head("Piton")}
+      <div class="txt" data-fit><div class="big">Sıradaki iş<br><span>sizinki olsun.</span></div>
+        <div class="lead">Ne yapmak istediğinizi anlatın; size uyanı birlikte seçelim.</div></div>
+      <div class="svc">${[["Web sitesi", "kurumsal, tanıtım"], ["Online mağaza", "ödeme, kargo, stok"], ["Size özel program", "CRM, yönetim paneli"], ["Yapay zekâ", "işinize uyarsa"], ["Aramada görünmek", "Google ve yapay zekâ"]]
+        .map(([a, b], i) => `<div><em>0${i + 1}</em>${a}<small>${b}</small></div>`).join("")}</div>
+      <div class="contact"><b>pitonstudios.com</b><b>hi@pitonstudios.com</b></div></div>`,
+  ];
+  document.getElementById("all").innerHTML = POSTS.map((f) => f()).join("");
+</script></body></html>
