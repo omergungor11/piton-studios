@@ -23,6 +23,8 @@ export interface Sector {
    * icin slug degil translationKey tutulur; sayfa getAllPosts ile dile cozer).
    */
   blogSlugs?: string[];
+  /** Sektor sayfasindan link verilen bolge sayfalari (locations.ts slug'lari): isleri agirlikla o bolgede olan sektorler. */
+  locationSlugs?: string[];
 }
 
 export const SECTORS: Sector[] = [
@@ -37,6 +39,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "real-estate",
     icon: "⌂",
+    locationSlugs: ["kktc"],
     workSlugs: ["nexos-investment", "pampas-investment", "pinnacle-yatirim", "arslan-estates", "homes-in-mediterranean", "emlak-sync"],
     serviceSlugs: ["web-design", "web-app", "automation", "whatsapp-chatbot", "seo-geo", "maintenance-support"],
     faqIds: ["industries", "website-cost", "automation-tools", "multilingual", "tech-stack"],
@@ -45,6 +48,7 @@ export const SECTORS: Sector[] = [
   {
     slug: "transportation",
     icon: "➔",
+    locationSlugs: ["kktc"],
     workSlugs: ["welcome-pickups", "kibris-lefkosa-taksi", "kardesler-taxi", "jet-transfer-cyprus"],
     serviceSlugs: ["web-design", "web-app", "whatsapp-chatbot", "automation", "google-ads", "seo-geo"],
     faqIds: ["website-cost", "google-ads-vs-seo", "mobile-responsive", "automation-tools", "project-timeline"],

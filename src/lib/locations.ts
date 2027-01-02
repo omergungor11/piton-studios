@@ -11,6 +11,10 @@ import { PROJECT_LIST_WORKS } from "@/lib/project-list";
 
 export interface Location extends LandingEntry {
   region: "cyprus" | "turkey";
+  /** workSlugs'in hepsi bu bolgede yapilmis is: sayfada proje sayisi yazilir (digerlerinde bir kismi sektor referansi). */
+  ownWorks?: boolean;
+  /** Sayfadan link verilen sektor hub'lari (sectors.ts slug'lari). */
+  sectorSlugs?: string[];
 }
 
 /**
@@ -31,7 +35,7 @@ export const NORTH_CYPRUS_WORKS: Work[] = WORKS.filter(isNorthCyprusWork).sort(
 );
 
 export const LOCATIONS: Location[] = [
-  { slug: "kktc", region: "cyprus", workSlugs: NORTH_CYPRUS_WORKS.map((work) => work.slug), serviceSlugs: ["web-design", "web-app", "seo-geo", "google-ads"], faqIds: ["north-cyprus", "website-cost", "project-timeline", "multilingual", "remote-work"], blogKeys: ["multilingual-site", "website-cost", "seo-to-geo"] },
+  { slug: "kktc", region: "cyprus", ownWorks: true, sectorSlugs: ["real-estate", "transportation", "finance", "tourism"], workSlugs: NORTH_CYPRUS_WORKS.map((work) => work.slug), serviceSlugs: ["web-design", "web-app", "seo-geo", "google-ads"], faqIds: ["north-cyprus", "website-cost", "project-timeline", "multilingual", "remote-work"], blogKeys: ["multilingual-site", "website-cost", "seo-to-geo"] },
   { slug: "lefkosa", region: "cyprus", workSlugs: ["kibris-lefkosa-taksi", "arslan-group", "arslan-coin-center", "all-pro-cyprus"], serviceSlugs: ["web-design", "seo-geo", "google-ads"], faqIds: ["north-cyprus", "website-cost", "project-timeline", "mobile-responsive"], blogKeys: ["website-cost", "fast-website", "project-process"] },
   { slug: "bilecik", region: "turkey", workSlugs: ["ambalaj-cini", "dolmus-kontrol"], serviceSlugs: ["web-design", "web-app", "automation", "seo-geo"], faqIds: ["website-cost", "project-timeline", "after-launch-support", "seo-included"], blogKeys: ["website-cost", "project-process"] },
   { slug: "eskisehir", region: "turkey", workSlugs: ["bt-elevator"], serviceSlugs: ["web-design", "seo-geo", "google-ads"], faqIds: ["website-cost", "seo-included", "project-timeline", "remote-work"], blogKeys: ["website-cost", "seo-to-geo"] },

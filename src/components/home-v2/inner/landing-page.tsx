@@ -76,6 +76,12 @@ export default async function LandingPage({ kind, slug }: { kind: LandingKind; s
       { label: t('facts.projects'), value: String(sector.workSlugs.length) },
       ...(solutions.length > 0 ? [{ label: t('facts.solutions'), value: String(solutions.length) }] : []),
     ].filter((f) => f.value !== '0');
+    groups = [
+      {
+        title: common('relatedLocations'),
+        links: (sector.locationSlugs ?? []).map((id) => ({ href: href('/locations/[slug]', id), label: landingText(messages, 'locationItems', id).title })),
+      },
+    ];
   } else if (kind === 'solution') {
     const solution = getSolutionBySlug(slug)!;
     text = landingText(messages, 'solutionItems', slug);
@@ -100,12 +106,17 @@ export default async function LandingPage({ kind, slug }: { kind: LandingKind; s
     text = landingText(messages, 'locationItems', slug);
     entry = location;
     eyebrow = page(location.region === 'cyprus' ? 'cyprus' : 'turkey');
-    // Proje sayısı yazılmaz: şehir sayfasındaki işlerin bir kısmı sektör referansıdır, o şehirde yapılmış iş gibi okunmamalı.
+    // Proje sayısı yalnız ownWorks bölgede yazılır: diğer şehir sayfalarındaki işlerin bir kısmı sektör referansıdır.
     facts = [
       { label: t('facts.region'), value: eyebrow },
       { label: t('facts.services'), value: String(location.serviceSlugs.length) },
+      ...(location.ownWorks ? [{ label: t('facts.projects'), value: String(location.workSlugs.length) }] : []),
     ];
     groups = [
+      {
+        title: common('relatedSectors'),
+        links: (location.sectorSlugs ?? []).map((id) => ({ href: href('/sectors/[slug]', id), label: sectorTitle(id) })),
+      },
       {
         title: page('otherLocations'),
         links: LOCATIONS.filter((l) => l.slug !== slug)
