@@ -1,0 +1,185 @@
+---
+title: "Bots made 60% of web traffic in 2026: what Cloudflare's data means for your site"
+description: "Cloudflare's 2026 report: bots made 60% of HTML requests and AI training crawlers overtook Googlebot. What does it mean for your website?"
+date: 2027-01-02
+tags: ["SEO", "GEO", "Web infrastructure"]
+author: "Piton"
+draft: false
+translationKey: bot-traffic-2026
+sources:
+  - title: "Cloudflare Blog — Cloudflare Radar 2026 Year in Review (16 December 2026)"
+    url: "https://blog.cloudflare.com/radar-2026-year-in-review/"
+  - title: "Cloudflare Radar — 2026 Year in Review (report and data page)"
+    url: "https://radar.cloudflare.com/year-in-review/2026"
+  - title: "InfoQ — Cloudflare Radar 2026 (26 December 2026)"
+    url: "https://infoq.com/news/2026/12/cloudflare-radar-2026"
+  - title: "TechNode Global — Bots sent 60% of HTML requests on Cloudflare in 2026 (17 December 2026)"
+    url: "https://technode.global/2026/12/17/bots-sent-60-of-html-requests-on-cloudflare-in-2026/"
+faq:
+  - q: "How much of web traffic came from bots in 2026?"
+    a: "According to Cloudflare's 2026 year-end report, about 60% of HTML page requests on its network came from bots. On sites with steady traffic, human requests grew 27% over the year and automated requests grew 94%. These figures cover sites on Cloudflare, not the whole internet."
+  - q: "Do AI crawlers crawl more than Googlebot?"
+    a: "According to Cloudflare, AI training crawlers overtook Googlebot in February. In November 2026, 17.5% of verified bot requests were AI training and 13.1% were Googlebot. In the same month, search crawlers moved ahead again at 18.5%."
+  - q: "Should I block AI bots with robots.txt?"
+    a: "It's a business decision. Blocking search crawlers cuts your visibility; blocking AI training crawlers tries to limit the use of your content in model training but may also affect visibility in AI answers. First check your server logs to see which bots visit and how often, then decide per purpose."
+  - q: "Does bot traffic distort my Google Analytics reports?"
+    a: "Partly. Analytics tools filter most known bots but not all; automation that behaves like a browser can be counted as visits. When you see a sudden, unexplained spike in traffic, look at server logs and analytics data together."
+  - q: "Does bot traffic increase my hosting costs?"
+    a: "It can. Every bot request asks your server for pages, images or data. Caching, a content delivery network (CDN), rate limits and rules for unwanted bots reduce that load."
+---
+
+Have you ever wondered how much of your website's traffic comes from real people? Cloudflare's year-end report,
+published on 16 December 2026, gives a striking answer: about **60% of HTML page requests** on its network came from
+bots. This post covers the report's key figures for websites, which bots crawl and how much, and how a business site
+should prepare. We briefly explain what visibility in AI answers means [on our FAQ page](/en/faq#faq-llm-visibility).
+
+<Callout type="warn" title="These are the numbers Cloudflare sees">
+  Cloudflare serves a large share of the world's sites, but not the whole internet. The report's ratios are computed from
+  requests on Cloudflare's network, and the shares by bot type only cover bots that identify themselves and are
+  verified (verified bots). The ratio on your own site may differ.
+</Callout>
+
+<KeyTakeaways
+  title="Summary"
+  items={[
+    "According to Cloudflare, about 60% of HTML page requests in 2026 came from bots.",
+    "On sites with steady traffic, human requests grew 27% over the year and automated requests grew 94%.",
+    "AI training crawlers overtook Googlebot in February; in November, search crawlers moved ahead again at 18.5%.",
+    "Google's share of verified bot traffic fell from 37% in January to 26% in November.",
+    "For your site: separate bots by purpose, and read analytics and server load accordingly.",
+  ]}
+/>
+
+## What does the report say?
+
+[According to Cloudflare's blog post](https://blog.cloudflare.com/radar-2026-year-in-review/), 60% of HTML requests on
+its network came from bots throughout 2026. [The report's data page](https://radar.cloudflare.com/year-in-review/2026)
+gives the same ratio as 59.8% for the seven days to 10 December. The growth rate stands out most: on a set of sites
+whose traffic stayed steady all year, human requests grew 27% while automated requests grew 94%.
+
+<StatGrid
+  items={[
+    { value: "60%", label: "Share of HTML page requests on Cloudflare's network that came from bots, 2026", note: "CLOUDFLARE" },
+    { value: "+94%", label: "Growth in automated requests over the year on sites with steady traffic; human requests +27%", note: "CLOUDFLARE" },
+    { value: "87%", label: "Share of sites with a robots.txt file at the end of November", note: "CLOUDFLARE RADAR" },
+  ]}
+/>
+
+[InfoQ](https://infoq.com/news/2026/12/cloudflare-radar-2026) and
+[TechNode Global](https://technode.global/2026/12/17/bots-sent-60-of-html-requests-on-cloudflare-in-2026/), covering
+the report, draw the same picture: bot traffic is growing and its mix is changing.
+
+## Whose bots are crawling?
+
+Google still has the largest share of verified bot requests, but it is shrinking. According to Cloudflare, Google's
+share was 37% in January and fell to 26% in November. The report's data page gives these company shares for November:
+
+<BarChart
+  title="Company shares of verified bot requests, November 2026"
+  caption="Percent of verified bot requests on Cloudflare's network. The rest belongs to other companies and services. Source: Cloudflare Radar 2026 Year in Review."
+  unit="%"
+  max={30}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "Google", value: 26.1, highlight: true },
+    { label: "Meta", value: 16.0 },
+    { label: "Anthropic", value: 7.1 },
+    { label: "OpenAI", value: 6.2 },
+    { label: "Microsoft", value: 4.6 },
+  ]}
+/>
+
+The list includes AI companies alongside search engine companies. The ones reading your site's content are no longer
+just search engines.
+
+## What are bots crawling for?
+
+Cloudflare also groups verified bots by purpose. During the year, AI training crawlers overtook Googlebot in February;
+in November, search crawlers moved ahead again. According to the report, search crawlers tripled their share over the
+year.
+
+<BarChart
+  title="Shares of verified bot requests by purpose, November 2026"
+  caption="Percent. Cloudflare shows Googlebot separately because it crawls for both search and AI. Changes compare Q4 with Q1: search +10 points, training −2.8 points, Googlebot −6.9 points. Source: Cloudflare Radar 2026 Year in Review."
+  unit="%"
+  max={20}
+  dataTableLabel="Show data as a table"
+  data={[
+    { label: "Search crawlers", value: 18.5, highlight: true },
+    { label: "AI training", value: 17.5, highlight: true },
+    { label: "Googlebot", value: 13.1 },
+    { label: "AI agents", value: 1.0 },
+  ]}
+/>
+
+Each category means something different for a site:
+
+| Bot type | What it does | What it means for your site |
+| --- | --- | --- |
+| Search crawlers | Crawl pages to add them to a search index | A precondition for appearing in search results |
+| AI training crawlers | Collect content for model training | Bring no direct visits; allowing them is a business decision |
+| AI agents | Visit a site and act on a user's behalf | Few but new; your forms and flows need to work |
+| Googlebot | Crawls for Google's search and AI features | Blocking it cuts your Google visibility |
+
+Agents are still a small share (1%). According to Cloudflare, Claude made half of agent requests on average in Q4,
+having overtaken ChatGPT in September. The figure is small, but it shows that visits where an AI, not a person, browses
+your site on a user's behalf have begun. We describe how search is changing in
+[our post on 2026 search behaviour](/en/blog/how-people-searched-2026-long-queries).
+
+<BlogFigure name="bot-traffic-2026" alt="A diagram flowing left to right. On the left are four source rows, the top one highlighted. Light beams from all of them run to a glowing rules panel in the centre that holds a document icon. Four beams leave the panel: one to a site browser at top right, one to a globe, a faded one that ends at a cross next to a faded data stack, and the last to an action panel at bottom right." caption="Traffic to a site falls into four types: human visitors, search crawlers, AI training crawlers and AI agents working for a user. robots.txt rules can allow each type separately or ask it to stop." />
+
+## robots.txt is still the first gate
+
+According to the report, 87% of sites had a robots.txt file at the end of November. Only 9.6% used the extra lines
+Cloudflare proposes for stating how content may be used (Content Signals). robots.txt is a request, not a lock: bots
+that follow the rules comply, and for those that don't you need measures on the server or CDN side.
+
+<Callout type="tip" title="Measure first, then block">
+  Before blocking a bot, check in your server logs or CDN dashboard which bots visit and how often. Blocking search
+  crawlers by mistake can cost far more than the load bot traffic puts on your server.
+</Callout>
+
+## What it means for your site
+
+| Area | What to do |
+| --- | --- |
+| Analytics | Read server logs and analytics together when traffic spikes; if your conversion rate suddenly drops, check for bot visits |
+| Server load | Cache pages, use a CDN, rate-limit sources that send too many requests |
+| robots.txt | Stay open to search crawlers; make a deliberate decision on AI training crawlers and keep it in writing |
+| Forms | Protect quote and contact forms against spam and automated submissions without making life hard for real users |
+| Speed | Bots request pages too; light pages help both visitors and your server |
+
+We explain why page speed matters for both visitors and search in [our fast website post](/en/blog/how-to-build-a-fast-website),
+and why regular maintenance is needed in [our website maintenance post](/en/blog/why-website-maintenance-matters).
+
+## Checklist
+
+| Check | Yes / No |
+| --- | --- |
+| Can you see bot traffic separately in your server or CDN logs? | |
+| Does your robots.txt leave search crawlers unblocked? | |
+| Is your decision on AI training crawlers written down? | |
+| Are your pages cached and served through a CDN? | |
+| Do your forms have protection against spam and automated submissions? | |
+| Do you have a routine for checking sudden spikes in analytics? | |
+
+## Common mistakes
+
+- **Treating all bots as bad.** Without search crawlers you can't appear in search results.
+- **Mistaking robots.txt for a security measure.** The file is a request; it doesn't stop bots that ignore it.
+- **Counting a traffic rise as success right away.** Part of it may be bots; check conversion and engagement data too.
+- **Deciding once and forgetting.** The bot mix changed noticeably within one year; review your rules regularly.
+- **Applying the report's ratio directly to your site.** Cloudflare's data shows the general picture; your site's ratio is in your own logs.
+
+## Conclusion
+
+Cloudflare's 2026 data shows that a website now serves two separate audiences: people, and the bots that read, search
+or act on their behalf. Some of those bots are a precondition for your visibility; others are crawlers that bring you
+no direct visits. The right approach is neither to block them all nor to stay open to all; it is to see which bot comes
+for what and decide accordingly. The basics of GEO are in
+[our search visibility post](/en/blog/search-visibility-in-the-ai-era-seo-to-geo).
+
+If you want to measure your site's bot traffic and review robots.txt and caching settings, see our
+[SEO & GEO](/en/services/seo-geo), [Maintenance & Support](/en/services/maintenance-support) and
+[Cloud Ecosystem](/en/services/cloud-infrastructure) service pages, check prices on [our pricing page](/en/pricing), or
+[get in touch](/en/contact) directly.
